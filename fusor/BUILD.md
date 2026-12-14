@@ -1,0 +1,372 @@
+# Fusor F1: build and commissioning guide
+
+The order to build, test and first run the garage D-D fusor in `safety.md`, `cad/`, `pcb/` and `sw/`. A step starts only when the step before it has passed, and every pass mark is written in the run log with the date, the readings and who checked it. A missed pass mark sends you back to fix and repeat that step, never forward.
+
+Where a pass mark comes from `safety.md` (or `sw/SAFETY-LOGIC.md`, `pcb/HV-DESIGN.md`), the section is named. Where it is our own judgement, it says **judgement**. Costs and the two totals are in s.10 and in the TOTAL rows of `BOM.csv`.
+
+D-D only. **No tritium is ever bought or loaded** (`safety.md` s.6.3).
+
+---
+
+## 0. Before anything is bought or built
+
+| Gate | Pass mark | Source |
+|---|---|---|
+| CNSC | A written CNSC answer to the enquiry in `safety.md` s.8.6 is on file. **No HV supply parts, cathode or D2 are bought, and nothing is assembled as a fusor, before it arrives.** If CNSC says a licence is needed, follow REGDOC-1.4.1 or stop at step 3 (no plasma). | `safety.md` s.8.5 items 1-2 |
+| Electrical | The supply runs from an existing socket. Any new circuit or hard-wired supply has an electrical permit first. | `safety.md` s.5 (Mains), s.8.5 item 4 |
+| Place | The 3 m radiation line can be marked on the floor all round the chamber, nobody can be in the room above during runs, and the pump exhaust and relief line can reach outdoors. | `safety.md` s.4, s.6.1 |
+| Instruments | The X-ray survey meter (reads down to 30 keV), personal dosimeter, He-3 counter and bubble detectors are in hand before step 5. | `safety.md` s.9 item 1 |
+
+Step 1 (vacuum only, no cathode, no HV) can go ahead while the CNSC answer is awaited: an empty vacuum chamber is not a fusor. **Decided:** that reading of s.8.5 lets vacuum work start early, and the gate stays in front of every HV, cathode and D2 purchase.
+
+---
+
+## 1. Vacuum
+
+**Build** (parts and positions: `cad/`, `BOM.csv` vacuum rows):
+
+1. Inspect the 2.75 CF viewport under a bright light. Reject it if it has any scratch, pit, nick or chip (`safety.md` s.7).
+2. Assemble the 6.00 CF cross on its stand with new copper gaskets. Torque CF bolts in a star pattern until the flange faces meet evenly.
+3. Fit the arms (`cad/` names):
+   - +X viewport;
+   - -X gauge tee with the two KF16 adapters;
+   - +Y leak valve, blanked until step 4;
+   - -Y 6.00 CF blank;
+   - +Z feedthrough, blanked with a 2.75 CF blank until step 5;
+   - -Z the 6.00 to 4.50 reducer, the DN63CF gate valve, then the turbo.
+4. **Bolt the turbo with all its bolts**; nothing that holds it is sheet metal (`safety.md` s.7).
+5. KF foreline from the turbo, through the KF25 isolation valve, to the rough pump. Run the rough-pump exhaust hose outdoors (`safety.md` s.6.1).
+6. Fit the Pirani (VAC_P1) and capacitance gauge (VAC_P2) on the tee.
+
+**Test:**
+
+1. Rough down with the turbo off. Then start the turbo per its manual, and pump overnight.
+2. Gauge check (`sw/SAFETY-LOGIC.md` s.10 item 4): both gauges against their data sheets at atmosphere, at rough vacuum and at base.
+3. Rate of rise: close the gate valve with the turbo running and watch VAC_P2 for 10 minutes.
+4. Vent through the vent valve only, never from a gas bottle, and never above atmospheric (`safety.md` s.7).
+
+**Pass marks:**
+
+| Check | Pass mark | Source |
+|---|---|---|
+| Viewport | No visible flaw | `safety.md` s.7 |
+| Turbo mounting | Every bolt fitted and torqued | `safety.md` s.7 |
+| Base pressure after a night's pumping | VAC_P1 at the bottom of its range (≤ 1e-4 Torr) | judgement |
+| Rate of rise, gate closed | ≤ 1 mTorr per minute on VAC_P2. With the ~4 L chamber that is about 7e-5 Torr·L/s of air, under 0.2 % of the D2 feed at 10 mTorr with the throttled turbo (`safety.md` s.6.1). | judgement |
+| Gauges | Agree with their data sheets at the three points; each unplugged gauge reads as a fault | `sw/SAFETY-LOGIC.md` s.10 item 4 |
+| Venting | Vent valve only; chamber never above atmospheric | `safety.md` s.7 |
+
+If the rate of rise fails, find the leak by spraying isopropyl alcohol on one joint at a time and watching VAC_P1 jump. Remake that joint with a new gasket. **Judgement.**
+
+---
+
+## 2. HV supply into a dummy load
+
+**Wait for the CNSC answer before this step** (s.0).
+
+The supply is the home-built inverter and 3-stage Cockcroft-Walton in oil (`pcb/HV-DESIGN.md`). Every part of this step runs behind the interlock loop, with the cage shut, the key in and both E-stops wired, even on the bench (`pcb/HV-DESIGN.md` s.11, last line). The chamber is not connected.
+
+**Dummy loads.** Both sit in an earthed steel pail of transformer oil inside the cage, on the end of the HV cable, so the cable and bushing are tested too:
+
+- **L1, 10 MΩ** (10 × 1 MΩ Maxi-Mox in series): for the resonance search at a bus of 10 V or less, as `pcb/HV-DESIGN.md` s.11 step 2 asks. At about 12 kV it takes about 14 W.
+- **L2, 100 MΩ** (10 × 10 MΩ Maxi-Mox in series): for the ramp to 40 kV and the trip test. At 44 kV it takes about 19 W, about 2 W and 4.4 kV per part.
+
+**Decided:** use two loads, not one 10 MΩ load to full voltage. 10 MΩ at 44 kV dissipates about 194 W, far beyond the 2-5 W Maxi-Mox parts that can be bought, even in oil. The load is only there to calibrate the meter and prove the trips. The supply's current capability is proven later on the plasma (step 5), behind the ballast.
+
+**Build:**
+
+1. Leak-test the welded oil tank dry, with chalk wash outside the seams and kerosene inside. Look for dark spots after a few hours. Clean out the kerosene. **Never water.** (`safety.md` s.5, Oil.)
+2. Set the tank in the steel spill tray, which must hold more than 110 % of the oil.
+3. Fill the oil outdoors. Pot the HV cable through the bushing with Sylgard 184.
+4. Let it stand a full day before any HV, so the bubbles leave (`safety.md` s.5).
+5. Earthing: bond the chamber, cage frame and every panel, the stand, oil tank, turbo and controller return to the **one earth stud** on the tank (`safety.md` s.5; `pcb/HV-DESIGN.md` s.6).
+
+**Test, in this order** (`pcb/HV-DESIGN.md` s.11, steps 1-4):
+
+1. **Inverter alone** on a current-limited 48 V bench supply with a dummy primary load. Check the SG3525A dead time and the FET gate waveforms.
+2. **Trip comparators, with no transformer drive:**
+   - inject 2.20 V at the HV_MON input of the OVP comparator: the latch must trip;
+   - inject 2.80 V at I_MON: the latch must trip;
+   - FAULT_n must go high again while HV_ENABLE is still low (`sw/SAFETY-LOGIC.md` s.10 item 10).
+3. **Setpoint polarity, before the transformer is connected:** 10 % PWM on HV_SETPOINT must give 0.25 V at V_SP, not 2.25 V. Check I_LIMIT the same way (`sw/SAFETY-LOGIC.md` s.10 item 9).
+4. **Resonance:** transformer in oil, CW, load L1, with the bus capped at 10 V by the jumper on Vc. Find the resonance, then set the bridge frequency just below it (`pcb/HV-DESIGN.md` s.11 step 2).
+5. **Calibrate HV_MON:** change to load L2, with the 1000:1 HV probe across it into a DMM. Raise the setpoint through 10, 20, 30 and 40 kV and read HV_MON against the probe at each step. Store the factor as `HV_MON_CAL_PERMILLE` in `sw/firmware/main/hal_pins.h` (probe kV ÷ indicated kV × 1000; the build refuses anything outside 950-1050, which means a wiring or divider fault). It corrects both the reading and the setpoint. Rebuild, flash, and repeat the 40 kV point (`pcb/HV-DESIGN.md` s.6; `sw/SAFETY-LOGIC.md` s.10 item 5).
+6. **Real over-voltage trip, hardware latch alone.** No firmware build can drive the output to 43 or 44 kV: the setpoint cap is 40 kV, no command asks for more than 42 kV, and there is no build with the OV trip off (`sw/SAFETY-LOGIC.md` s.10 item 11). So:
+   - disconnect the probe first (it is rated to 40 kV);
+   - unplug the controller from the inverter board. Drive V_SP and the enable input from a bench source, with the interlock loop and K1 still in circuit, so the door still kills HV;
+   - with L2 only, raise V_SP slowly from 2.00 V (40 kV) until the hardware latch trips; it should trip at HV_MON 2.20 V (44 kV);
+   - read the trip point on a DMM at HV_MON through the stored factor, then set V_SP to 0 V and earth the output with the stick before reconnecting anything.
+   **Decided** (this replaces a bench firmware build with its trip disabled: the firmware has no such build).
+   Then the **firmware trip, with HV off**: plug the controller back in, leave the inverter unpowered, and feed the controller's HV_MON pin from a bench source. Above 2.15 V (43 kV with the factor at 1000) it must latch `overvolt` (`sw/SAFETY-LOGIC.md` s.10 item 11).
+7. **Arc test through the dump** (`pcb/HV-DESIGN.md` s.11 step 4): at 20 kV on L2, open the cage door. The dump earths the cathode node and K1 drops. Check that FAULT and the 1-second recovery behave.
+8. **Discharge timing:** after `stop`, and after opening the loop, time the output on the HV_MON log from 40 kV down to below 1 kV (`sw/SAFETY-LOGIC.md` s.10 item 8).
+
+**This step does not go to -50 kV.** `pcb/HV-DESIGN.md` s.11 step 3 says "raise the bus step by step to the full -50 kV on the dummy load", but the hardware trip is set to 44 kV (`safety.md` s.3.5 item 5). Raising the bus past 44 kV only proves the trip. **Decided:** the ramp stops at 40 kV for calibration, then goes once into the 44 kV latch, driven from the bench with the controller unplugged. The CW's no-load capability is not tested above the trip, because nothing in F1 needs it.
+
+**Pass marks:**
+
+| Check | Pass mark | Source |
+|---|---|---|
+| Oil tank | No dark spots after the chalk and kerosene test; the tray holds more than 110 % of the oil; filled outdoors and stood one day | `safety.md` s.5 |
+| Earth | Every bonded part reads ≤ 0.5 Ω to the earth stud on a DMM after the leads are zeroed | `safety.md` s.5 asks for a meter check; the figure is a judgement |
+| Comparators | Latch trips at 2.20 V on HV_MON and 2.80 V on I_MON; FAULT_n clears while HV_ENABLE is low | `pcb/HV-DESIGN.md` s.3; `sw/SAFETY-LOGIC.md` s.10 item 10 |
+| Setpoint polarity | 0.25 V at V_SP for 10 % PWM | `sw/SAFETY-LOGIC.md` s.10 item 9 |
+| HV_MON | Agrees with the probe within ±2 % at each step, 10-40 kV, after the stored factor | judgement (the CRHV2512 string is ±1 %, the probe about ±1-2 %) |
+| Hardware OVP | Latches at 44 kV ± 1 kV with the controller unplugged (bench source on V_SP); the normal firmware latches `overvolt` with HV_MON above 2.15 V from a bench source, HV off | `safety.md` s.3.5 item 5; `sw/SAFETY-LOGIC.md` s.4 and s.10 item 11 |
+| Dump and K1 | Opening the door earths the output and drops K1 and the mains contactor | `safety.md` s.5; `pcb/HV-DESIGN.md` s.7 |
+| Discharge | 50 V or less within 1 minute, even with the dump disconnected (bleeders alone, about 16 s); below 1 kV timed and logged | `safety.md` s.5 |
+| HV feedthrough | Never more than 48 kV, ever; 44 kV in F1 | `safety.md` s.3.5 item 5, s.10 rule 2 |
+
+---
+
+## 3. Interlocks and warnings, on the whole system
+
+With the supply proven on the dummy load, wire the full loop on the chamber stand:
+
+- 24 V series loop: cage door switch, key switch, the E-stop on the controller lid, the E-stop on the operator station at the 3 m line, the oil-temperature switch and the vacuum-OK switch (`safety.md` s.5);
+- K1;
+- the dump solenoid;
+- the mains contactor;
+- the HV-ON beacon at the cage door;
+- the HV_WARN sounder;
+- the GM area monitor;
+- the wired USB station at the 3 m line, through the USB isolator.
+
+The HV cable still ends in the dummy load, not on the chamber.
+
+**Test** (`sw/SAFETY-LOGIC.md` s.10):
+
+1. With no transformer drive, open each loop element in turn: K1 drops, the dump closes and INTERLOCK_SENSE reads open (item 1).
+2. Hold the ESP32 in reset: HV_ENABLE must be off. Separately, lift the watchdog kick (GPIO11): HV_ENABLE must be off again (item 2).
+3. Sounder and beacon: hear and see them from the operator position and at the door (item 3).
+4. Unplug HV_MON with the inverter on a current-limited bench supply: the output is removed (`hv_monitor`, item 5).
+5. Measure the GM background for an hour, then set the GM trip from it (item 6).
+6. Low-voltage run on L2 at 5 kV: `stop`, `off`, a pulled USB cable and an open door must each remove HV (item 7).
+7. Over Wi-Fi/TCP, try `arm`, `start` and a setpoint change: each must be refused. `stop` and `off` must work (`safety.md` s.4; `sw/SAFETY-LOGIC.md` s.2).
+8. With the vacuum vented, the vacuum-OK element holds the loop open, so HV cannot be enabled.
+
+**Pass marks:**
+
+| Check | Pass mark | Source |
+|---|---|---|
+| Each loop element | Drops K1, closes the dump, reads open | `safety.md` s.5; `sw/SAFETY-LOGIC.md` s.10 item 1 |
+| Controller failure | HV_ENABLE off with the MCU in reset, and off with the watchdog kick lifted | `safety.md` s.5; `sw/SAFETY-LOGIC.md` s.10 item 2 |
+| Beacon | On in hardware above about 2 kV on HV_MON, and stays on while the output is charged | `safety.md` s.5 |
+| Warning | Sounder on at least 10 s before HV enables; heard at the operator position and the door | `safety.md` s.5; `sw/SAFETY-LOGIC.md` s.3 |
+| E-stops | Two, in series, one on each side of the cage | `safety.md` s.5 |
+| Commands | Only the wired USB link can arm, start or raise HV | `safety.md` s.4, s.10 rule 1 |
+| Grounding stick | Hangs at the cage door on a flexible copper lead to the earth stud | `safety.md` s.5 |
+
+---
+
+## 4. D2 train (built and leak-checked; the bottle stays shut)
+
+**Build, in order** (`safety.md` s.6.1):
+
+1. Bottle, strapped upright and away from the HV tank and heat.
+2. Lecture-bottle regulator, set to about 2 psig.
+3. Relief valve cracking at about 5 psig. Pipe its outlet outdoors with the pump exhaust.
+4. The 0.1 mm orifice.
+5. The Clippard proportional valve (D2_VALVE), normally closed.
+6. The manual leak valve on the +Y arm.
+
+The D2 bottle is delivered by the supplier, **never carried in a car** (`safety.md` s.6.2).
+
+**Test:**
+
+1. Pump the line through the leak valve with the bottle closed. Check that VAC_P2 does not rise with the leak valve shut.
+2. Prove the relief: feed regulated air or nitrogen from a separate cylinder, never the D2 bottle, and raise the regulator until the relief lifts.
+3. Leak-check every gas joint with the hydrogen tracer detector:
+   - with a 5 % H2 in N2 test gas, or with the D2 itself at the first fill;
+   - again after any change.
+4. With power off, D2_VALVE must stay shut. A `gas_feed` trip must close it (`sw/SAFETY-LOGIC.md` s.6).
+
+**Pass marks:**
+
+| Check | Pass mark | Source |
+|---|---|---|
+| Relief | Lifts at about 5 psig, well under the viewport's 15 psi; the outlet goes outdoors | `safety.md` s.6.1, s.7 |
+| Joints | No tracer response at any joint | `safety.md` s.6.1 |
+| Valve | Shut unpowered; shut on a trip | `safety.md` s.6.1 |
+| Chamber | Never above atmospheric | `safety.md` s.7 |
+| Storage | Bottle closed between runs, upright and strapped | `safety.md` s.6.1, s.10 rule 5 |
+
+The bottle valve is not opened to the chamber until step 7.
+
+---
+
+## 5. First plasma (no deuterium)
+
+**Build:**
+
+1. Fit the cathode:
+   - first the 304 SS practice grid, then the tantalum grid;
+   - on the stalk in its alumina sleeve, on the HV feedthrough at +Z.
+   - The grid sits more than 20 mm from the wall, and the HV terminal more than 100 mm in air from anything earthed. Measure both on the real part, as the CAD tests do (`safety.md` s.5).
+2. Fit the shielding, which is part of the vacuum system: **no shield, no HV** (`safety.md` s.3.5, s.10 rule 7):
+   - the 2 mm Pb-eq lead-glass shield on the viewport, with the camera hood;
+   - the 3 mm lead `ft_collar` round the feedthrough;
+   - the 1.6 mm lead `turbo_band`.
+3. Move the HV cable from the dummy load to the feedthrough. Close the cage and mark the 3 m line on the floor.
+
+**Run:**
+
+1. Pump to base. Throttle the gate valve, then let air in through the vent valve to about 10-20 mTorr. This is residual gas, not D2.
+2. Ramp from the wired USB station to 10 kV at 5 mA or less. The operator wears the dosimeter, and the survey meter reads at the operator position from the first second.
+3. Watch the glow on the camera only (`safety.md` s.10 rule 3).
+4. Test the pressure trip: open the vent a little until P2 rises past 40 mTorr. The `pressure` trip must drop HV (`sw/SAFETY-LOGIC.md` s.6).
+5. HV off. Wait for the dump, open the cage, and touch the stick to the stalk terminal, the HV cable end and the tank bushing before any hand goes in (`safety.md` s.5, s.10 rule 4).
+6. Read the viewport flange with the IR thermometer straight after HV off (`safety.md` s.3.5 item 6).
+
+**Pass marks:**
+
+| Check | Pass mark | Source |
+|---|---|---|
+| Shields | Lead glass, collar and band all fitted before HV | `safety.md` s.3.5, s.10 rule 7 |
+| Clearances | Grid more than 20 mm from the wall; HV terminal more than 100 mm from earth | `safety.md` s.5 |
+| Operator line at 10 kV | X-ray 1 µGy/h or less | `safety.md` s.9 item 3 |
+| Pressure trip | HV off when P2 > 40 mTorr | `sw/SAFETY-LOGIC.md` s.6 |
+| Viewport | Rise of 10 °C or less after the run, and never faster than 10 °C per minute | `safety.md` s.3.5 item 6, s.7 |
+| After HV | Dump, stick, then touch, every time | `safety.md` s.5, s.10 rule 4 |
+
+---
+
+## 6. Radiation survey (no deuterium)
+
+This is `safety.md` s.9 item 2, done in full before any D2.
+
+**Run:**
+
+1. Ramp 10, 20, 30 and 40 kV at 5 mA, then repeat at 10 mA and 20 mA. Hold each step until the reading is steady.
+2. At each step, read the X-ray survey meter at:
+   - the viewport shield, the feedthrough collar, the turbo band and the -Y blank;
+   - every cage panel and the operator position;
+   - above the feedthrough collar at ceiling height;
+   - the 3 m line all round;
+   - every occupied space within 5 m: the room above, the rooms beside, and outside the garage wall nearest the chamber.
+3. Log the date, kV, mA, pressure, every reading and the hours (`safety.md` s.9 item 6).
+
+**Pass marks** (`safety.md` s.9 item 3), at the voltage and current to be run:
+
+| Where | Pass mark |
+|---|---|
+| Cage panels and arm shields | No reading above twice the steel-wall figure of s.3.4 (190 µGy/h at 0.45 m, 40 kV, 20 mA) |
+| Operator line, 3 m | X-ray 1 µGy/h or less |
+| Occupied neighbouring spaces | 0.5 µSv/h or less in total; nobody is in the room above during runs whatever this reads |
+| Viewport | Rise of 10 °C or less (`safety.md` s.3.5 item 6); otherwise shorten runs or fit the stainless mesh screen |
+
+If a pass mark is missed:
+
+1. Find the unshielded path (usually an insulator, a window or a gap).
+2. Add 1.6 mm lead sheet over it.
+3. Resurvey (`safety.md` s.9 item 4).
+
+The hardware trip stays at 44 kV. It moves to 48 kV only after the cross and arms are wrapped in 1.6 mm lead and this whole survey passes again at 40 kV and at each step up (`safety.md` s.3.5 item 5, s.10 rule 2).
+
+---
+
+## 7. Deuterium and neutron counting
+
+**Run:**
+
+1. Survey passed (step 6) and the D2 train leak-checked (step 4).
+2. Open the bottle, and check the joints near the bottle with the tracer.
+3. Set the manual leak valve as a ceiling. Let the firmware hold 5-20 mTorr on D2_VALVE with the gate valve throttled.
+4. Repeat the step 6 ramp. The He-3 counter logs n/s every run, and a pair of bubble detectors sits at a measured distance for a timed run at 40 kV.
+5. Calibrate the He-3 counter against the bubble detectors (`safety.md` s.9 item 5).
+6. Read the operator line again. This time it is X-rays plus neutrons; the neutron dose is from the measured n/s through the s.4 table, or from the bubble detector at that point.
+7. Set the year's run budget: **hours = 800 µSv ÷ the measured µSv/h at the operator line** (`safety.md` s.4).
+8. After the first long runs, read the chamber steel with the survey meter for activation (`safety.md` s.4).
+9. Close the bottle at the end of the run.
+
+**Pass marks:**
+
+| Check | Pass mark | Source |
+|---|---|---|
+| Neutron rate | He-3 and bubble detectors agree within a factor of 2; measured rate 1e6 n/s or less. Above that, add 30 cm of HDPE or water on the operator side and resurvey. | `safety.md` s.4, s.9 item 3 |
+| Operator line | X-rays plus neutrons 3.5 µSv/h or less | `safety.md` s.9 item 3 |
+| Neighbouring spaces | 0.5 µSv/h or less total | `safety.md` s.9 item 3 |
+| Budget | Hours set from the measured rate and logged; stop for the year at 800 µSv | `safety.md` s.4, s.10 rule 6 |
+| Bottle | Closed after the run | `safety.md` s.6.1 |
+
+---
+
+## 8. Every session after commissioning
+
+The wall page is `safety.md` s.10. Before HV each time:
+
+- earth bond checked with the meter;
+- key in, cage shut;
+- everyone behind the 3 m line and nobody upstairs;
+- warning sounded and beacon on;
+- HV from the wired USB station only.
+
+After HV each time: dump, stick, touch.
+
+**Resurvey (step 6, and step 7 with D2) after any change to:**
+
+- the chamber, the shielding or the voltage (`safety.md` s.8.5 item 6);
+- the gas pressure, which changes the neutron budget (`safety.md` s.4).
+
+---
+
+## 9. Order at a glance
+
+```mermaid
+flowchart TD
+  G[0 CNSC answer, permit if a new circuit] --> V[1 Vacuum: base and rate of rise]
+  V --> H[2 HV into dummy loads: calibrate, 44 kV latch, dump, discharge]
+  H --> I[3 Interlocks and warnings on the whole system]
+  I --> D[4 D2 train built and leak-checked, bottle shut]
+  D --> P[5 First plasma in residual air, shields on]
+  P --> S[6 Radiation survey 10-40 kV, no D2]
+  S --> N[7 D2, neutron counting, run budget]
+  S -- pass mark missed --> L[add 1.6 mm lead, resurvey] --> S
+```
+
+---
+
+## 10. Cost
+
+All figures are in CAD and come from `BOM.csv`, which carries the link and the date for every price. USD prices are converted at 1 USD = 1.4428 CAD (Bank of Canada, 2026-12-14). Nothing has been ordered.
+
+**Two totals, delivered in Canada:**
+
+| | Parts | Delivered, mid case | Delivered, range by province |
+|---|---|---|---|
+| New parts | 47,117 | **56,992** | 53,430 (GST only) to 58,519 (15 % HST) |
+| Cost-down | 41,496 | **50,193** | 47,056 to 51,538 |
+
+- **Opened prices only:** 29,585 of the new-parts figure comes from pages that were opened. The other 17,532 comes from labelled estimates in the `est unit CAD` column: the 6-way cross, the gauges, the He-3 counter, the X-ray meter, the grounding stick, tantalum, alumina and aluminium plate. Four rows still have no figure: the orifice, the bubble detectors, the spill tray and the oil pail. The earthing, cage mesh and gasket-sheet rows are part-priced.
+- **Delivered** means parts, plus 8 % for shipping and the customs broker, plus 12 % sales tax (GST 5 % plus a provincial share, the mid case). US-made goods enter duty-free under CUSMA. German-, UK- and Chinese-made goods may pay MFN duty, mostly 0 % for pumps and instruments; it is not added. Hazmat freight for the D2 bottle is extra.
+- **Decided:** estimates sit in their own column and are never mixed with opened prices.
+- **Decided:** the delivered figure uses general Canadian rates, not a ship-to address.
+
+**The CAD 3,000 target is not reachable without cutting safety.**
+- Even after the cost-down, four vacuum parts come to about 15,000: the turbo (7,063), the 6-way cross (2,954, an estimate), the gate valve (2,864) and the leak valve (2,092).
+- Four instruments the safety case requires come to about 11,800: the He-3 neutron counter (5,627), the grounding stick (2,995), the CDG that reads the D2 pressure for the interlock (2,275) and the X-ray meter (885).
+
+What would reach the target is used parts bought by eye: a turbo from a classified listing and surplus CF. Those prices can't be opened from here, and nobody could check the parts before buying. The cheaper route is to spend in stages, as the build order allows. Step 1 (vacuum) needs only the vacuum rows. The He-3 counter, bubble detectors and D2 rows wait until steps 6 and 7 are close.
+
+**Cost-down options** (F5 item 2):
+
+| Item | Price | Risk | Change in CAD or `safety.md` | In the cost-down total? |
+|---|---|---|---|---|
+| Turbo: remanufactured Pfeiffer TPU 050, DN63CF inlet, KF16 outlet, 50 L/s H2 | USD 3,650 (5,266), 12-month warranty. Drive: remanufactured TCP 120, USD 1,245 (1,796), 3-month warranty. Together 7,063 against 10,179 new | Older pump with an oil-lubricated backing bearing that needs servicing. The drive match must be confirmed with the seller. Any used turbo can have a crash or bearing history: ask for the run-up time and the bearing record; on arrival, spin it up behind an inlet screen and listen before it goes on the cross | Same DN63CF inlet, so the -Z arm, reducer and gate valve stay as they are. The lead band `turbo_band` takes its inside diameter from the pump's housing; `catalog.TURBO` keeps the HiPace 80 figure (97 mm) until the pump is in hand, then `build.sh` is rerun. No `safety.md` change: pump speed is not a safety function, and the interlock reads pressure | Yes |
+| Turbo, cheaper: Pfeiffer TMH 071 P with TC600 and TPS 100, refurbished | USD 3,450 (4,978) complete | 60-day warranty only. Inlet flange not shown on the listing | Only if the inlet is confirmed DN63CF; otherwise the arm and reducer change | No, until the flange is confirmed |
+| Turbo: TMU 071 with TC 100, DN40CF | USD 5,350 (7,719) | Remanufactured, 12 months | DN40CF inlet: new reducer, gate valve and arm, and a lower conductance | No: dearer than the TPU 050 route, and the CAD changes |
+| Diffusion pump with an LN2 cold trap | Pump: no price could be opened (listing pages refused). Rebuilt Varian 316-4 trap USD 500 (721); 704 oil USD 26.21 per 100 cc | Fusors run at 5-20 mTorr with D2 flowing, so the pump runs throttled near its upper inlet limit. Overload sends oil back up the line, and oil on a -40 kV cathode turns to carbon and arcs. The cold trap needs LN2 every session. Brings new hazards: LN2 displacing oxygen in a closed garage, cold burns, and a hot oil heater near HV | `safety.md` would need a cryogen and hot-oil section, and the -Z arm, foreline and controller would all change | No. **Decided:** turbo kept. The saving is unproven and the hazards are new |
+| Used CF hardware | No used listings could be opened (eBay refuses automated reads). New from Duniway instead: four 6.00→2.75 reducers at USD 142 against 304, saving 935; 2.75 tee at USD 145 against 172 | Used flanges can hide knife-edge damage. Check every edge under a loupe and always fit new gaskets | Duniway's reducers have the same bores (6.00→2.75 is 1.50 in.; 6.00→4.50 is 2.50 in.). `catalog.REDUCER` now names them, with the 6.00→4.50 bore set to 2.50 in.; `build.sh` was rerun and 15/15 checks pass | Yes (new Duniway) |
+| HV route | Home-built 3-stage CW (`pcb/HV-DESIGN.md`) stays the cheapest. Bus supply cost-down: Mean Well SE-600-48 at USD 93.50 (135) against the SE-1000-48 (391) | The SE-600-48 gives about 480 W out, near 12 mA at 40 kV, so fewer neutrons | None. The 44 kV OVP, the 36.5 V bus OVP and the 25 mA current trip all sit on the inverter board, not in the bus supply | Yes |
+| HV, rejected | Used Glassman ER 50 kV 6 mA: USD 3,775 (5,447). AliExpress CX-600A "50 kV" module: CAD 158.99 | The Glassman costs more and limits the current to 6 mA. The CX-600A's polarity and current aren't shown, and it has no OVP or enable input | Either would still need the inverter board's OVP and interlocks in front of it | No |
+| Grid: 304 SS practice grid only, no tantalum | 0 (from stock) against about 436 | Lower temperature limit, so fewer neutrons | None | Yes |
+| HDPE moderator: two 12 × 24 in. sheets | USD 48.36 each (out of stock when checked) | Stock | None, same thickness | Yes |
+
+**Kept on purpose:**
+- No cut to any instrument `safety.md` relies on: the He-3 counter, X-ray meter, dosimeter, grounding stick, CDG, Pirani, HV-ON beacon and E-stop chain. The only change there is one of order: the He-3 counter can be bought last.
+- The gate valve and the all-metal leak valve stay new. If a used leak valve turns up, Duniway rebuilds them for USD 550.
+- The lead-glass viewport shield stays with Accu-Glass, because it is fitted to their viewport.
+
+**Gauge substitutes:**
+- The ATO VG-PRN10 Pirani (USD 670.22) is cheaper than an Inficon PSG500, but its output curve is different. Using it means changing the firmware gauge table (`sw`).
+- **Decided:** it is listed as an estimate only, not as a cost-down.

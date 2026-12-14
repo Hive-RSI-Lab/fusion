@@ -27,8 +27,8 @@ CROSS = dict(flange="6.00", a=135.0, src="DN100CF 6-way cross, 270 mm face to fa
 
 # Zero-length reducers: a thick 6 in. flange tapped for the small flange.
 REDUCER = {
-    "6.00-2.75": dict(t=0.88 * IN, bore=1.50 * IN, src="Accu-Glass 200317 (1.50 in bore); thickness assumed"),
-    "6.00-4.50": dict(t=0.88 * IN, bore=2.37 * IN, src="Lesker RF600X450 class"),
+    "6.00-2.75": dict(t=0.88 * IN, bore=1.50 * IN, src="Accu-Glass 200317 or Duniway A0600X275T (both 1.50 in bore); thickness assumed"),
+    "6.00-4.50": dict(t=0.88 * IN, bore=2.50 * IN, src="Duniway A0600X450T (2.50 in bore, BOM F5); thickness assumed"),
 }
 
 # HV feedthrough, 2.75 in. CF, rated >= 50 kV DC. Envelope of a 50-60 kV
