@@ -30,3 +30,26 @@ Fixed so the mechanical, electronics and software work can run in parallel. Chan
 - The interlock loop works with the ESP32 removed: firmware can drop HV but can never hold it on.
 - Every HV-side ground is bonded to one earth point; the chamber is earthed.
 - Host protocol: newline-delimited JSON over Wi-Fi (TCP) and USB-CDC, one record per 100 ms: `{"t":ms,"kv":..,"ma":..,"p1":..,"p2":..,"n_cps":..,"gm_cps":..,"state":"..."}`.
+
+## Controller GPIO map (a3a45, firmware; ESP32-S3-WROOM-1)
+The firmware (`sw/firmware/main/hal_pins.h`) uses these pins; the controller board should match.
+
+| Signal | GPIO | Electrical need at the MCU pin |
+|---|---|---|
+| HV_MON | 1 (ADC1_CH0) | 0-3.0 V |
+| I_MON | 2 (ADC1_CH1) | 0-3.0 V |
+| VAC_P1 | 4 (ADC1_CH3) | gauge 0-10 V divided by 0.300 (10 V = 3.0 V). Open gauge wire must read high (>= 3.05 V, e.g. weak pull-up), so a disconnect is a fault, not "good vacuum" |
+| VAC_P2 | 5 (ADC1_CH4) | as VAC_P1 |
+| INTERLOCK_SENSE | 6 | opto from the 24 V loop: high = closed; low when the loop is open or the sense is unpowered |
+| HV_ENABLE | 7 | active high, external pull-down (off in reset and boot) |
+| NEUTRON_PULSE | 8 | 3.3 V pulses, pull-down |
+| GM_PULSE | 9 | 3.3 V pulses, pull-down |
+| FAULT | 10 | open drain, low = fault, pull-up to 3.3 V |
+| WDOG_KICK | 11 | toggles every 1 ms control tick while firmware is healthy. Recommended: a hardware retriggerable monostable (about 100 ms) gates HV_ENABLE with it, so a hung MCU drops HV |
+| HV_SETPOINT | 15 | 3.3 V PWM 1 kHz, pull-down |
+| I_LIMIT | 16 | 3.3 V PWM 1 kHz, pull-down |
+| D2_VALVE | 17 | 3.3 V PWM 1 kHz to the valve driver, pull-down (closed) |
+| PUMP_ON | 18 | relay driver, pull-down |
+| USB D-/D+ | 19/20 | native USB (CDC-ACM) to the host |
+
+Host protocol: the record also carries `n_tot`, `gm_tot` (cumulative pulse counts, so a lost line loses no counts), `set_kv`, `target_kv`, `p_sp`, `valve`, `il`, `arcs`, `fault`. Commands that can raise HV are accepted over USB only; TCP is read-only plus `stop` and `off`.
