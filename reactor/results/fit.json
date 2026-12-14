@@ -1,0 +1,599 @@
+{
+ "method": "R1b per-case fit: SPARC V2 (PRD), ARC V3A and ITER 500 MW with each paper's own dilution,\nprofile peaking and heating power, then the published external power held fixed.\n\nMethod (see benchmark.md section 6):\n  1. Each case runs at its published volume-averaged density, on a fine temperature grid.\n  2. Profiles, impurities, Ti/Te and peaking come from the paper (page or table cited in SETTINGS),\n     or are marked \"assumption:\" with the reason.\n  3. cfspopcon's power balance gives P_in = W / tau_E with tau_E = H * tau_98(P_in). The heating\n     that balance needs is P_aux_req = P_in + f_rad * P_rad - P_alpha - P_ohmic, where f_rad is\n     the share of core radiation the paper takes out of its loss power before tau_98 (cfspopcon\n     itself takes none out). The temperature T* where P_aux_req equals the published absorbed\n     external power is the operating point; P_fus and Q are read there.\n  4. Also reported: the model at the published (n, T) pinned, and the H98 the model would need\n     there to close the balance at the published heating power.",
+ "cfspopcon": "9.0.2",
+ "cases": {
+  "SPARC_PRD": {
+   "label": "SPARC V2 (Creely et al. 2020, JPP 86 865860502)",
+   "published": {
+    "P_fus": 140.0,
+    "Q": 11.0,
+    "n": 31.0,
+    "Te": 7.3,
+    "P_aux": 11.1,
+    "P_ohm": 1.7,
+    "tauE": 0.77
+   },
+   "q_denominator": "P_RF + P_ohmic",
+   "settings": {
+    "profiles": {
+     "value": "analytic",
+     "source": "Creely uses simplified parabolic profiles, X0/<X> = nu: Hillesheim 2026 p.12 names this as the departure from Creely; Creely p.12 defines nu as central over volume average"
+    },
+    "temperature_peaking": {
+     "value": 2.5,
+     "source": "Creely Table 2 (nu_Te 2.5) and p.13 text"
+    },
+    "ion_to_electron_temp_ratio": {
+     "value": 1.0,
+     "source": "Creely p.13: Te = Ti; Table 2"
+    },
+    "electron_density_peaking": {
+     "value": 1.43,
+     "source": "Creely p.12: nu_ne = nu_Angioni - 0.1, nu_ni = nu_Angioni - 0.2, so nu_ne = nu_ni + 0.1 with nu_ni = 1.33 from Table 2"
+    },
+    "ion_density_peaking": {
+     "value": 1.33,
+     "source": "Creely Table 2 (nu_ni 1.33)"
+    },
+    "normalized_inverse_temp_scale_length": {
+     "value": 2.5,
+     "source": "unused with parabolic profiles"
+    },
+    "impurities": {
+     "value": {
+      "Helium": 0.06,
+      "Tungsten": 1.5e-05,
+      "Oxygen": 0.0031
+     },
+     "source": "Creely p.13: He 6 %, W 1.5e-5 and a Z = 8 lump; the lump is oxygen at 3.1e-3 as in the cfsPOPCON SPARC PRD input (Body et al. 2023), which gives the Table 2 dilution 0.85. Creely's Zeff 1.5 cannot hold at the same time with these species (see zeff in results)"
+    },
+    "H": {
+     "value": 1.0,
+     "source": "Creely Table 2 (H98 1.0)"
+    },
+    "f_rad": {
+     "value": 1.0,
+     "source": "Creely p.10: P_loss in tau_98 does not include radiated power"
+    },
+    "radiated_power_method": {
+     "value": "PostJensen",
+     "source": "Creely p.13: bremsstrahlung plus impurity radiation from the average ion model of Jensen et al. 1977 (Post-Jensen), not Radas"
+    }
+   },
+   "fit": {
+    "temperature_peaking_input": 2.5,
+    "pinned": {
+     "P_fusion_MW": 141.95414032724267,
+     "Q": 11.09982405918984,
+     "P_ohmic_MW": 1.6888640009311717,
+     "P_alpha_MW": 28.390828065448535,
+     "P_radiation_MW": 8.154048146707309,
+     "P_in_MW": 22.963961408547874,
+     "tauE_s": 0.8989322500061766,
+     "W_MJ": 20.643045498040948,
+     "beta_N": 0.9210320860787242,
+     "greenwald_fraction": 0.363679789785494,
+     "Te_keV": 7.300000000000001,
+     "P_loss_published_heating_MW": 33.02564391967239,
+     "H98_needed": 0.8934713056232225,
+     "P_aux_required_MW": 1.0383174888754785,
+     "profiles": {
+      "electron_temp_profile": {
+       "axis": 18.25,
+       "rho095": 0.5621478774306345,
+       "volume_average_2rho": 7.328274266570375,
+       "peaking": 2.490354391244827
+      },
+      "electron_density_profile": {
+       "axis": 44.33,
+       "rho095": 16.216583914770005,
+       "volume_average_2rho": 31.065430116165565,
+       "peaking": 1.4269881290628559
+      },
+      "fuel_ion_density_profile": {
+       "axis": 35.22629555544553,
+       "rho095": 16.27248595320238,
+       "volume_average_2rho": 26.5277297567062,
+       "peaking": 1.3279046446309766
+      },
+      "ion_temp_profile": {
+       "axis": 18.25,
+       "rho095": 0.5621478774306345,
+       "volume_average_2rho": 7.328274266570375,
+       "peaking": 2.490354391244827
+      }
+     }
+    },
+    "roots_Te_keV": [
+     8.955082360638325
+    ],
+    "dilution": 0.8543850486404445,
+    "z_effective": 1.3372665271362916,
+    "electron_density_peaking": 1.43,
+    "ion_density_peaking": 1.33,
+    "core_impurity_concentration": {
+     "Helium": 0.06,
+     "Tungsten": 1.5e-05,
+     "Oxygen": 0.0031,
+     "Xenon (core seed)": 0.0
+    },
+    "edge_seed_argon_diagnostic_only": 0.005536963425097147,
+    "P_radiation_model_MW_pinned": 8.154048146707309,
+    "operating_point": {
+     "P_fusion_MW": 206.4423852652902,
+     "Q": 16.785504782273318,
+     "P_ohmic_MW": 1.1988487950215243,
+     "P_alpha_MW": 41.28847705305803,
+     "P_radiation_MW": 9.196727448544044,
+     "P_in_MW": 44.39059839953551,
+     "tauE_s": 0.5704609838244595,
+     "W_MJ": 25.322588110507827,
+     "beta_N": 1.129851806524042,
+     "greenwald_fraction": 0.363679789785494,
+     "Te_keV": 8.955082360638325,
+     "profiles": {
+      "electron_temp_profile": {
+       "axis": 22.375,
+       "rho095": 0.6892086990416684,
+       "volume_average_2rho": 8.98466502545272,
+       "peaking": 2.490354391244827
+      },
+      "electron_density_profile": {
+       "axis": 44.33,
+       "rho095": 16.216583914770005,
+       "volume_average_2rho": 31.065430116165565,
+       "peaking": 1.4269881290628559
+      },
+      "fuel_ion_density_profile": {
+       "axis": 35.22404280919857,
+       "rho095": 16.27144531634058,
+       "volume_average_2rho": 26.526033289828042,
+       "peaking": 1.327904644630977
+      },
+      "ion_temp_profile": {
+       "axis": 22.375,
+       "rho095": 0.6892086990416684,
+       "volume_average_2rho": 8.98466502545272,
+       "peaking": 2.490354391244827
+      }
+     }
+    }
+   },
+   "angioni_density_peaking_check": {
+    "electron": 1.424462599208437,
+    "ion": 1.3244625992084371,
+    "pinned_P_fusion_MW": 141.0740846263283,
+    "operating_P_fusion_MW": 219.7465932328753
+   },
+   "bounds": {
+    "P_fusion_pinned": {
+     "model": 141.95414032724267,
+     "published": 140.0,
+     "error": 0.013958145194590488,
+     "bound": 0.15,
+     "met": true
+    },
+    "P_fusion": {
+     "model": 206.4423852652902,
+     "published": 140.0,
+     "error": 0.4745884661806443,
+     "bound": 0.15,
+     "met": false
+    },
+    "Q": {
+     "model": 16.785504782273318,
+     "published": 11.0,
+     "error": 0.5259549802066652,
+     "bound": 0.25,
+     "met": false
+    }
+   }
+  },
+  "ARC_V3A": {
+   "label": "ARC V3A (Hillesheim et al. 2026, JPP doi:10.1017/S0022377826101706)",
+   "published": {
+    "P_fus": 1133.0,
+    "Q": 51.0,
+    "n": 24.4,
+    "Te": 11.4,
+    "P_aux": 21.5,
+    "P_ohm": 0.8,
+    "tauE": 0.93
+   },
+   "q_denominator": "P_RF + P_ohmic",
+   "settings": {
+    "profiles": {
+     "value": "prf",
+     "source": "Hillesheim p.12: model H-mode profiles with an edge transport barrier (Body et al. 2024 cfsPOPCON), not Creely's parabolic ones"
+    },
+    "temperature_peaking": {
+     "value": 2.5,
+     "source": "assumption: the paper does not state nu_T; p.11-12 lists Ti/Te, a/LT and H98 as its only departures from the SPARC PRD cfsPOPCON input (Body et al. 2023), which uses 2.5"
+    },
+    "ion_to_electron_temp_ratio": {
+     "value": 0.9,
+     "source": "Hillesheim p.12 (Ti/Te 0.9 from Howard 2026); Table 4 has 10.3/11.4"
+    },
+    "electron_density_peaking": {
+     "value": 1.52,
+     "source": "Hillesheim Table 3 (nu_ne 1.52, Angioni)"
+    },
+    "ion_density_peaking": {
+     "value": 1.42,
+     "source": "Hillesheim Table 3 (nu_ni = nu_ne - 0.1)"
+    },
+    "normalized_inverse_temp_scale_length": {
+     "value": 1.8,
+     "source": "Hillesheim p.12 (a/LT 1.8 from Howard 2026)"
+    },
+    "impurities": {
+     "value": {
+      "Helium": 0.06,
+      "Tungsten": 1.5e-05,
+      "Oxygen": 0.0031
+     },
+     "source": "Hillesheim p.11: Zeff and dilution 'equivalent to the assumptions for the SPARC PRD (Body et al. 2023)', i.e. that input's mix; Table 3 gives Zeff 1.52, dilution 0.85"
+    },
+    "H": {
+     "value": 0.9,
+     "source": "Hillesheim Table 3 (H98 0.9)"
+    },
+    "radiated_power_method": {
+     "value": "Radas",
+     "source": "assumption: the paper names no radiation model; the cfsPOPCON default is kept (it does not enter the balance, f_rad 0)"
+    },
+    "f_rad": {
+     "value": 0.0,
+     "source": "Hillesheim Table 4 balances with no radiation taken out: Wth/tauE = 231/0.93 = 248 = P_alpha 227 + P_RF 21.5 + P_ohm 0.8"
+    }
+   },
+   "fit": {
+    "temperature_peaking_input": 2.5,
+    "pinned": {
+     "P_fusion_MW": 1179.348110403042,
+     "Q": 53.08163870041454,
+     "P_ohmic_MW": 0.7176281531005572,
+     "P_alpha_MW": 235.86962208060842,
+     "P_radiation_MW": 54.28993447977567,
+     "P_in_MW": 247.29631519282887,
+     "tauE_s": 0.9638684457497634,
+     "W_MJ": 238.36111496455555,
+     "beta_N": 1.778957601268122,
+     "greenwald_fraction": 0.8893735102309119,
+     "Te_keV": 11.4,
+     "P_loss_published_heating_MW": 258.087250233709,
+     "H98_needed": 0.8881623289803561,
+     "P_aux_required_MW": 10.70906495911989,
+     "profiles": {
+      "electron_temp_profile": {
+       "axis": 28.56787491712379,
+       "rho095": 6.405769592072683,
+       "volume_average_2rho": 11.453302082057903,
+       "peaking": 2.494291577437446
+      },
+      "electron_density_profile": {
+       "axis": 37.10013818258236,
+       "rho095": 20.113428321342624,
+       "volume_average_2rho": 24.52399344110916,
+       "peaking": 1.512809823231808
+      },
+      "fuel_ion_density_profile": {
+       "axis": 29.58784573284044,
+       "rho095": 17.96484417918909,
+       "volume_average_2rho": 20.95185423266497,
+       "peaking": 1.4121826834167037
+      },
+      "ion_temp_profile": {
+       "axis": 25.711087425411407,
+       "rho095": 5.765192632865413,
+       "volume_average_2rho": 10.307971873852111,
+       "peaking": 2.494291577437446
+      }
+     }
+    },
+    "roots_Te_keV": [
+     11.70341081543592
+    ],
+    "dilution": 0.8542944649398286,
+    "z_effective": 1.3474996498962217,
+    "electron_density_peaking": 1.52,
+    "ion_density_peaking": 1.42,
+    "core_impurity_concentration": {
+     "Helium": 0.06,
+     "Tungsten": 1.5e-05,
+     "Oxygen": 0.0031,
+     "Xenon (core seed)": 0.0
+    },
+    "edge_seed_argon_diagnostic_only": 0.027724485816466263,
+    "P_radiation_model_MW_pinned": 54.28993447977567,
+    "operating_point": {
+     "P_fusion_MW": 1234.9158786982994,
+     "Q": 55.67581590788242,
+     "P_ohmic_MW": 0.680472051662624,
+     "P_alpha_MW": 246.98317573965994,
+     "P_radiation_MW": 54.8651873935989,
+     "P_in_MW": 269.16364779132255,
+     "tauE_s": 0.9091377005394585,
+     "W_MJ": 244.70478535124877,
+     "beta_N": 1.8263045290248492,
+     "greenwald_fraction": 0.8893735102309119,
+     "Te_keV": 11.70341081543592,
+     "profiles": {
+      "electron_temp_profile": {
+       "axis": 29.319661099153357,
+       "rho095": 6.5743424760745945,
+       "volume_average_2rho": 11.754704768427846,
+       "peaking": 2.494291577437446
+      },
+      "electron_density_profile": {
+       "axis": 37.10013818258236,
+       "rho095": 20.113428321342624,
+       "volume_average_2rho": 24.52399344110916,
+       "peaking": 1.512809823231808
+      },
+      "fuel_ion_density_profile": {
+       "axis": 29.587758588332512,
+       "rho095": 17.964791267682113,
+       "volume_average_2rho": 20.95179252357524,
+       "peaking": 1.4121826834167037
+      },
+      "ion_temp_profile": {
+       "axis": 26.38769498923802,
+       "rho095": 5.916908228467134,
+       "volume_average_2rho": 10.579234291585058,
+       "peaking": 2.4942915774374463
+      }
+     }
+    }
+   },
+   "angioni_density_peaking_check": {
+    "electron": 1.4321578419060343,
+    "ion": 1.3321578419060345,
+    "pinned_P_fusion_MW": 1112.526082291603,
+    "operating_P_fusion_MW": 1097.733705086768
+   },
+   "bounds": {
+    "P_fusion_pinned": {
+     "model": 1179.348110403042,
+     "published": 1133.0,
+     "error": 0.04090742312713336,
+     "bound": 0.15,
+     "met": true
+    },
+    "P_fusion": {
+     "model": 1234.9158786982994,
+     "published": 1133.0,
+     "error": 0.08995223186081147,
+     "bound": 0.15,
+     "met": true
+    },
+    "Q": {
+     "model": 55.67581590788242,
+     "published": 51.0,
+     "error": 0.09168266486043963,
+     "bound": 0.25,
+     "met": true
+    }
+   }
+  },
+  "ITER_Q10": {
+   "label": "ITER inductive 500 MW (ITER Technical Basis 2001, Plant Description Document ch.4)",
+   "published": {
+    "P_fus": 500.0,
+    "Q": 10.0,
+    "n": 11.3,
+    "Te": 8.9,
+    "P_aux": 50.0,
+    "P_ohm": 1.0,
+    "tauE": 3.4
+   },
+   "q_denominator": "P_aux (RF + NB)",
+   "settings": {
+    "profiles": {
+     "value": "prf",
+     "source": "ITER ch.4 p.28: H-mode with a pedestal (Table 4.5.2-1)"
+    },
+    "temperature_peaking": {
+     "value": 2.9999542236328125,
+     "source": "set so that Te at the pedestal top (rho 0.95) is 3.5 keV, the middle of Tped 3-4 keV in ITER ch.4 Table 4.5.2-1; 3.0 and 4.0 keV are run as the spread. The PRF fit table stops at nu_T 3.0, which at <Te> 8.9 keV gives Tped 3.8 keV, so targets below 3.8 keV are clipped to nu_T 3.0 (flagged in results)"
+    },
+    "ion_to_electron_temp_ratio": {
+     "value": 0.9101123595505617,
+     "source": "ITER Table 4.3.1-1 (<Ti> 8.1, <Te> 8.9)"
+    },
+    "electron_density_peaking": {
+     "value": 1.0,
+     "source": "ITER s.1.3.7: flat density profile; 1.0 is the flattest the PRF fit table allows"
+    },
+    "ion_density_peaking": {
+     "value": 1.0,
+     "source": "as electron density"
+    },
+    "normalized_inverse_temp_scale_length": {
+     "value": 2.5,
+     "source": "assumption: not stated; the cfsPOPCON default, kept"
+    },
+    "impurities": {
+     "value": {
+      "Helium": 0.032,
+      "Beryllium": 0.02,
+      "Argon": 0.0014
+     },
+     "source": "ITER Table 4.3.1-1: f_He average 3.2 %, f_Be 2 %, f_Ar 0.14 % (axis values, used as uniform: assumption); no W or O. Table Zeff 1.72"
+    },
+    "H": {
+     "value": 1.0,
+     "source": "ITER Table 4.3.1-1 (HH98 1.0)"
+    },
+    "f_rad": {
+     "value": 0.7704918032786885,
+     "source": "ITER Table 4.3.1-1: P_tot 151, P_loss 104, P_rad 61, so 47 of 61 MW is taken out before tau_98 (ch.4 p.7: P_loss is the power across the pedestal top)"
+    },
+    "radiated_power_method": {
+     "value": "Radas",
+     "source": "assumption: ch.4 gives P_rad 61 MW but no model; the cfsPOPCON default is kept and its P_rad is compared with 61 MW in the results"
+    }
+   },
+   "tped_spread": {
+    "Tped_3.0": {
+     "temperature_peaking": 2.9999542236328125,
+     "P_fusion_MW": 545.4742490187796,
+     "Q": 10.909484980375591,
+     "Te_keV": 9.257136469893885,
+     "pinned_P_fusion_MW": 506.07726271204876,
+     "Tped_achieved_keV": 3.8004107310681343,
+     "clipped_at_prf_limit": true
+    },
+    "Tped_3.5": {
+     "temperature_peaking": 2.9999542236328125,
+     "P_fusion_MW": 545.4742490187796,
+     "Q": 10.909484980375591,
+     "Te_keV": 9.257136469893885,
+     "pinned_P_fusion_MW": 506.07726271204876,
+     "Tped_achieved_keV": 3.8004107310681343,
+     "clipped_at_prf_limit": true
+    },
+    "Tped_4.0": {
+     "temperature_peaking": 2.4804840087890625,
+     "P_fusion_MW": 517.3261002232573,
+     "Q": 10.346522004465147,
+     "Te_keV": 9.132806278526358,
+     "pinned_P_fusion_MW": 490.64421337204715,
+     "Tped_achieved_keV": 4.000008045870517,
+     "clipped_at_prf_limit": false
+    }
+   },
+   "fit": {
+    "temperature_peaking_input": 2.9999542236328125,
+    "pinned": {
+     "P_fusion_MW": 506.07726271204876,
+     "Q": 10.121545254240976,
+     "P_ohmic_MW": 1.1700262788123488,
+     "P_alpha_MW": 101.21545254240975,
+     "P_radiation_MW": 54.62592986404664,
+     "P_in_MW": 104.02620729040898,
+     "tauE_s": 3.402039401052265,
+     "W_MJ": 353.9012559440017,
+     "beta_N": 1.801799945297578,
+     "greenwald_fraction": 0.9467801896800778,
+     "Te_keV": 8.9,
+     "P_loss_published_heating_MW": 110.29664761449766,
+     "H98_needed": 0.9820191122076651,
+     "P_aux_required_MW": 43.72955967591134,
+     "profiles": {
+      "electron_temp_profile": {
+       "axis": 26.746838254180588,
+       "rho095": 3.8004107310681343,
+       "volume_average_2rho": 8.93972124764435,
+       "peaking": 2.991909648326952
+      },
+      "electron_density_profile": {
+       "axis": 11.31055383049782,
+       "rho095": 11.941569142449175,
+       "volume_average_2rho": 11.36115374944444,
+       "peaking": 0.9955462341182475
+      },
+      "fuel_ion_density_profile": {
+       "axis": 9.39856344989626,
+       "rho095": 9.92290890071225,
+       "volume_average_2rho": 9.440609715349424,
+       "peaking": 0.9955462341182475
+      },
+      "ion_temp_profile": {
+       "axis": 24.34262807402952,
+       "rho095": 3.458800777713695,
+       "volume_average_2rho": 8.136150798417889,
+       "peaking": 2.9919096483269523
+      }
+     }
+    },
+    "roots_Te_keV": [
+     9.257136469893885
+    ],
+    "dilution": 0.8309551937725576,
+    "z_effective": 1.7269898727412072,
+    "electron_density_peaking": 1.0,
+    "ion_density_peaking": 1.0,
+    "core_impurity_concentration": {
+     "Helium": 0.032,
+     "Beryllium": 0.02,
+     "Argon": 0.0014,
+     "Xenon (core seed)": 0.0
+    },
+    "edge_seed_argon_diagnostic_only": 0.004042918063041552,
+    "P_radiation_model_MW_pinned": 54.62592986404664,
+    "operating_point": {
+     "P_fusion_MW": 545.4742490187796,
+     "Q": 10.909484980375591,
+     "P_ohmic_MW": 1.0882576854442927,
+     "P_alpha_MW": 109.09484980375589,
+     "P_radiation_MW": 54.614894613427325,
+     "P_in_MW": 118.10277885262504,
+     "tauE_s": 3.1168632326839303,
+     "W_MJ": 368.1007948778477,
+     "beta_N": 1.8741020207940462,
+     "greenwald_fraction": 0.9467801896800778,
+     "Te_keV": 9.257136469893885,
+     "profiles": {
+      "electron_temp_profile": {
+       "axis": 27.79868020799668,
+       "rho095": 3.949865085660701,
+       "volume_average_2rho": 9.291283319180927,
+       "peaking": 2.9919096483269514
+      },
+      "electron_density_profile": {
+       "axis": 11.31055383049782,
+       "rho095": 11.941569142449175,
+       "volume_average_2rho": 11.36115374944444,
+       "peaking": 0.9955462341182475
+      },
+      "fuel_ion_density_profile": {
+       "axis": 9.398461690326997,
+       "rho095": 9.922801463980992,
+       "volume_average_2rho": 9.440507500539328,
+       "peaking": 0.9955462341182475
+      },
+      "ion_temp_profile": {
+       "axis": 25.299922436491354,
+       "rho095": 3.594821033017042,
+       "volume_average_2rho": 8.456111784872526,
+       "peaking": 2.991909648326952
+      }
+     }
+    },
+    "Tped_target_keV": 3.5,
+    "Tped_achieved_keV": 3.8004107310681343,
+    "clipped_at_prf_limit": true
+   },
+   "angioni_density_peaking_check": {
+    "electron": 1.3558613413653344,
+    "ion": 1.2558613413653346,
+    "pinned_P_fusion_MW": 657.4484959392896,
+    "operating_P_fusion_MW": 927.8402758761426
+   },
+   "bounds": {
+    "P_fusion_pinned": {
+     "model": 506.07726271204876,
+     "published": 500.0,
+     "error": 0.012154525424097562,
+     "bound": 0.15,
+     "met": true
+    },
+    "P_fusion": {
+     "model": 545.4742490187796,
+     "published": 500.0,
+     "error": 0.09094849803755922,
+     "bound": 0.15,
+     "met": true
+    },
+    "Q": {
+     "model": 10.909484980375591,
+     "published": 10.0,
+     "error": 0.09094849803755922,
+     "bound": 0.25,
+     "met": true
+    }
+   }
+  }
+ }
+}

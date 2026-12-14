@@ -4,7 +4,7 @@ Before the lab trusts its 0-D model (cfspopcon 9.0.2 + `plant.py`) to rank new r
 
 ## Result in one paragraph
 
-The model reproduces the code's own reference case exactly. On published machines it gets fusion power right to within -23% to +66%, and confinement time to within ±20% where the design assumed H98 ≈ 1. Profile peaking explains only part of that spread (section 4); fuel dilution and density profiles must be fitted per machine before design scans. It does **not** reproduce published Q. At the published density and temperature the model's power balance closes with almost no external heating, so Q comes out at 50 to 2000 where the papers give 10 to 51. Q from this 0-D model is therefore not a ranking metric. Design scans (R2) will rank on fusion power, density limit, exhaust load and Q_eng with a floor on external power set separately for current drive and control. Q_plasma is reported but not trusted.
+The model reproduces the code's own reference case exactly. On published machines it gets fusion power right to within -23% to +66%, and confinement time to within ±20% where the design assumed H98 ≈ 1. Profile peaking explains only part of that spread (section 4); fuel dilution and density profiles must be fitted per machine before design scans. It does **not** reproduce published Q. At the published density and temperature the model's power balance closes with almost no external heating, so Q comes out at 50 to 2000 where the papers give 10 to 51. Q from this 0-D model is therefore not a ranking metric. Design scans (R2) will rank on fusion power, density limit, exhaust load and Q_eng with a floor on external power set separately for current drive and control. Q_plasma is reported but not trusted. Section 6 then fits each case to its own paper with the published external power held fixed: ARC V3A and ITER come within 10% on both P_fus and Q, while SPARC misses both (+47% and +53%) because of an energy-balance gap the paper does not let us close.
 
 ## 1. Code check: cfspopcon's own SPARC case
 
@@ -57,6 +57,82 @@ Until each case is fitted on those inputs, the model's fusion power carries an u
 - **`plant.py`** (thermal cycle, recirculating power) on ARC V0's published P_fus and P_aux gives a net of 171.5 MWe against the paper's 190 (-10%).
 - **PROCESS** (UKAEA systems code, commit 9536f7a) runs its `large_tokamak` reference to Q 10.9 and 400 MWe net, as documented.
 - **TORAX 2.0** (1-D transport) runs its `basic_config` reference in 5 s on CPU (final Q 3.2, H98 0.66). It is ready for profile-resolved checks of the 0-D points, the next step after this one.
+
+## 6. Per-case fit (R1b)
+
+Each published case is rerun with its own paper's dilution, profile shapes and peaking, Ti/Te and H98, instead of the SPARC example's settings. External power is then held at the published value. Script: `fit_cases.py`; results: `results/fit.json`. To rerun all three cases, run `heavy timeout 1500 ../.envs/sys/bin/python fit_cases.py` from `reactor/` (about 2.5 min); name cases as arguments to run only those. No setting was tuned to hit P_fus. Each one cites a page or table in the case's paper, or is marked as an assumption with the reason.
+
+**Method.** The density is held at the published volume average and Te is scanned from 4 to 25 keV (421 points). cfspopcon gives P_in = W/τE with τE = H·τ98(P_in). The heating that balance needs is P_aux_req = P_in + f_rad·P_rad − P_alpha − P_ohm, where f_rad is the share of core radiation the paper subtracts from its loss power before τ98. cfspopcon itself subtracts none. The **operating point** is the Te where P_aux_req equals the published absorbed external power; P_fus and Q are read there. The **pinned** point is the model at the published n and T, as in section 2. Q follows each paper's definition: P_fus/(P_RF + P_ohm) for SPARC and ARC, and P_fus/P_aux for ITER.
+
+| Machine | P_fus pinned / pub (MW) | err | P_fus at operating point (MW) | err | ±15% | Q at operating point / pub | err | ±25% | Te* / pub (keV) |
+|---|---|---|---|---|---|---|---|---|---|
+| SPARC V2 | 142 / 140 | +1.4% | 206 | +47% | **not met** | 16.8 / 11.0 | +53% | **not met** | 8.96 / 7.3 |
+| ARC V3A | 1179 / 1133 | +4.1% | 1235 | +9.0% | met | 55.7 / 51 | +9.2% | met | 11.70 / 11.4 |
+| ITER 500 MW | 506 / 500 | +1.2% | 545 | +9.1% | met | 10.9 / 10 | +9.1% | met | 9.26 / 8.9 |
+
+The bounds apply at the operating point, where external power is fixed. All three cases meet the P_fus bound when pinned. The section 2 errors of −23%, +30% and +66% were therefore caused by the inherited settings, not by the fusion and confinement physics. **SPARC misses both bounds once its published heating is fixed.** ARC V3A and ITER meet both.
+
+Further checks at the pinned point, model / paper:
+
+| Machine | W (MJ) | τE (s) | P_in or P_loss (MW) | P_rad (MW) | H98 needed at pub. heating | Z_eff | dilution | βN | f_GW |
+|---|---|---|---|---|---|---|---|---|---|
+| SPARC V2 | 20.6 / ≈22.3 (from Table 2) | 0.90 / 0.77 | 23.0 / ≈29 (Psep) | 8.2 / ≈11.8 (from Table 2) | 0.89 | 1.34 / 1.5 | 0.854 / 0.85 | 0.92 / 1.0 | 0.36 / 0.37 |
+| ARC V3A | 238 / 231 | 0.96 / 0.93 | 247 / 248 | 54 / — | 0.89 | 1.35 / 1.52 | 0.854 / 0.85 | 1.78 / 1.8 | 0.89 / — |
+| ITER 500 MW | 354 / 353 | 3.40 / 3.4 | 104 / 104 | 55 / 61 | 0.98 | 1.73 / 1.72 | 0.831 / — | 1.80 / 2.0 | 0.95 / — |
+
+### Settings and sources
+
+**SPARC V2** (Creely et al. 2020, JPP 86 865860502)
+- Profiles: analytic (parabolic), with peaking ν = X0/<X>. Creely p.12 defines ν this way; Hillesheim 2026 p.12 names the parabolic profiles as the point where ARC V3A departs from Creely.
+- Temperature peaking 2.5, Ti = Te: Creely Table 2 and p.13.
+- Ion density peaking 1.33: Table 2. Electron density peaking 1.43: Creely p.12 sets ν_ne = ν_Angioni − 0.1 and ν_ni = ν_Angioni − 0.2, so ν_ne = ν_ni + 0.1. The Angioni scaling computed by cfspopcon gives 1.42, which agrees.
+- Impurities He 6%, W 1.5e-5 and a Z = 8 lump: Creely p.13. The lump is oxygen at 3.1e-3, as in the cfsPOPCON SPARC PRD input (Body et al. 2023); this gives Table 2's dilution of 0.85 (model 0.854). With these species the model's Z_eff is 1.34, not Table 2's 1.5. Both numbers are stated as assumptions on p.13, and they cannot both hold with the species listed.
+- Radiation: Post-Jensen. Creely p.13 takes impurity radiation from the average-ion model of Jensen et al. 1977, plus bremsstrahlung.
+- f_rad 1.0: Creely p.10 says the P_loss used in τ98 excludes radiated power.
+- H98 1.0, P_RF 11.1 MW, P_ohm 1.7 MW: Table 2. P_ohm is in Q's denominator (p.14).
+
+**ARC V3A** (Hillesheim et al. 2026, JPP doi:10.1017/S0022377826101706)
+- Profiles: cfsPOPCON H-mode profiles (PRF) with an edge transport barrier (p.12).
+- Temperature peaking 2.5: **assumption.** The paper does not state ν_T. Pages 11–12 list Ti/Te, a/LT and H98 as its only departures from the SPARC PRD cfsPOPCON input (Body et al. 2023), and that input uses 2.5. The PRF profile reaches 2.49.
+- Ti/Te 0.9 and a/LT 1.8: p.12 (from Howard 2026). Table 4 gives 10.3 / 11.4 keV.
+- ν_ne 1.52 (Angioni) and ν_ni 1.42 = ν_ne − 0.1: Table 3.
+- Impurities: the SPARC PRD mix above. Page 11 calls Z_eff and dilution "equivalent to the assumptions for the SPARC PRD". Table 3 gives Z_eff 1.52 and dilution 0.85; the model gives 1.35 and 0.854, the same tension as SPARC.
+- H98 0.9: Table 3.
+- f_rad 0: Table 4 balances with no radiation removed, since W/τE = 231/0.93 = 248 MW = P_alpha 227 + P_RF 21.5 + P_ohm 0.8.
+- Radiation model: **assumption.** The paper names none, so the cfsPOPCON default (Radas) is kept. With f_rad 0 it does not enter the power balance.
+
+**ITER 500 MW** (ITER Technical Basis 2001, Plant Description Document ch.4)
+- Profiles: PRF H-mode with a pedestal (ch.4 p.28, Table 4.5.2-1).
+- Temperature peaking: set so that Te at ρ = 0.95 matches the pedestal temperature, 3–4 keV in Table 4.5.2-1. The PRF fit table stops at ν_T 3.0, which at <Te> 8.9 keV gives a pedestal temperature of 3.8 keV. Targets of 3.0 and 3.5 keV therefore both clip to ν_T 3.0, and `fit.json` flags them. The main case uses ν_T 3.0 (Tped 3.8 keV).
+- Ti/Te 8.1/8.9, Table 4.3.1-1.
+- Density peaking 1.0: §1.3.7 describes a flat density profile, and 1.0 is the flattest the PRF table allows. The model gives n_e(ρ 0.95)/<n_e> = 1.06. Table 4.5.2-1's n_ped/<n> of about 0.7–0.9 is in tension with this; noted, not resolved.
+- a/LT 2.5: **assumption.** It is not stated, so the cfsPOPCON default is kept.
+- Impurities He 3.2%, Be 2%, Ar 0.14%: Table 4.3.1-1. These are axis values, used here as uniform concentrations (**assumption**). The table has no W or O. Model Z_eff 1.73, against Table 4.3.1-1's 1.72.
+- f_rad 47/61: Table 4.3.1-1 gives P_tot 151, P_loss 104 and P_rad 61 MW, so 47 of the 61 MW is removed before τ98. Ch.4 p.7 defines P_loss as the power across the pedestal top.
+- Radiation model: **assumption.** Ch.4 gives P_rad 61 MW but no model, so the default (Radas) is kept. It gives 55 MW.
+- H98 1.0 and P_aux 50 MW: Table 4.3.1-1.
+
+### Why SPARC misses
+
+Pinned at Creely's n and T, the model reproduces P_fus (+1.4%). However, it closes the power balance with 1.0 MW of external heating instead of 11.1. At the published heating it settles 1.7 keV hotter, where P_fus is 206 MW. Equivalently, the model needs H98 = 0.89 at the published point, where the paper uses 1.0.
+
+Creely's own Table 2 locates the difference:
+- **Power across the separatrix.** Psep·B0/R0 = 191 MW·T/m gives Psep ≈ 191 × 1.85 / 12.2 ≈ 29 MW. The total heating is P_alpha 28 + P_RF 11.1 + P_ohm 1.7 ≈ 40.8 MW, so the paper radiates about 11.8 MW. Post-Jensen in cfspopcon radiates 8.2 MW (Radas, 8.9).
+- **Stored energy.** τE 0.77 s × 29 MW ≈ 22.3 MJ, and β = 0.012 is consistent with 21.5–23.4 MJ. The model's W is 20.6 MJ (−8%).
+- **Confinement scaling.** The model's τ98 constant agrees with Creely's (τE 0.77 s at 29 MW implies C ≈ 7.86, against 7.81 in cfspopcon). The scaling is not the problem.
+
+The model therefore loses about 10 MW less than the paper at the same n and T. SPARC runs near Q 11 on a small external power, so that gap moves the operating temperature a long way. Two variants were tried and rejected because each moves the error the wrong way or contradicts the paper:
+- Profile-integrated W gives β ≈ 0.014, while Creely's β 0.012 matches flat <n><T>.
+- Line-averaged density in τ98 is what Creely eq. 4.1 uses, but it moves the result away.
+
+Closing the gap would mean adding about 3.6 MW of radiation with no paper basis, or lowering H98 to 0.89 against Table 2. Both would be fits to P_fus, so neither was done. **The SPARC bound is not met, and the cause is this energy-balance gap, not dilution or peaking.**
+
+### Other findings
+
+- **Density peaking matters more than temperature peaking for ITER.** With Angioni density peaking (ν_ne 1.36) instead of ITER's flat profile, P_fus is 657 MW pinned and 928 MW at the operating point, +31% and +86%. The section 2 error of +66% was mostly this. For ARC the Angioni value, 1.43, is close to the paper's 1.52, giving 1113 MW pinned and 1098 MW at the operating point. For SPARC it gives 1.42 (141 / 220 MW).
+- **ITER pedestal spread.** At a pedestal temperature of 4.0 keV (ν_T 2.48), P_fus is 517 MW and Q 10.3 at the operating point, or 491 MW pinned. Lower pedestal temperatures cannot be reached in the PRF table. The ITER result is therefore 517–545 MW across the reachable part of the 3–4 keV range.
+- **Edge argon seed is a diagnostic only.** cfspopcon adds an edge argon concentration after the core physics (SPARC 0.0055, ARC 0.028, ITER 0.004) to hold the separatrix power limit. It does not feed back into dilution, Z_eff or P_rad. `fit.json` reports it apart from the core impurities, which carry no seed.
+- **For R2:** use these settings for the nearest published machine. Prefer each paper's own density profile over Angioni. Treat P_fus near a SPARC-like point, small external power and high Q, as uncertain by about ±50% until TORAX checks the radiation and stored energy.
 
 ## What changes because of this
 
