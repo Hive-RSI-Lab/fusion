@@ -90,7 +90,7 @@ The supply is the home-built inverter and 3-stage Cockcroft-Walton in oil (`pcb/
    - FAULT_n must go high again while HV_ENABLE is still low (`sw/SAFETY-LOGIC.md` s.10 item 10).
 3. **Setpoint polarity, before the transformer is connected:** 10 % PWM on HV_SETPOINT must give 0.25 V at V_SP, not 2.25 V. Check I_LIMIT the same way (`sw/SAFETY-LOGIC.md` s.10 item 9).
 4. **Resonance:** transformer in oil, CW, load L1, with the bus capped at 10 V by the jumper on Vc. Find the resonance, then set the bridge frequency just below it (`pcb/HV-DESIGN.md` s.11 step 2).
-5. **Calibrate HV_MON:** change to load L2, with the 1000:1 HV probe across it into a DMM. Raise the setpoint through 10, 20, 30 and 40 kV and read HV_MON against the probe at each step. Store the factor as `HV_MON_CAL_PERMILLE` in `sw/firmware/main/hal_pins.h` (probe kV ÷ indicated kV × 1000; the build refuses anything outside 950-1050, which means a wiring or divider fault). It corrects both the reading and the setpoint. Rebuild, flash, and repeat the 40 kV point (`pcb/HV-DESIGN.md` s.6; `sw/SAFETY-LOGIC.md` s.10 item 5).
+5. **Calibrate HV_MON:** change to load L2, with the 1000:1 HV probe across it into a DMM. Raise the setpoint through 10, 20, 30 and 36 kV and read HV_MON against the probe at each step. **Decided:** the probe tops out at 36 kV, 90 % of its 40 kV rating, so it is never at its limit; 40 kV is read on HV_MON alone, through the factor. Store the factor as `HV_MON_CAL_PERMILLE` in `sw/firmware/main/hal_pins.h` (probe kV ÷ indicated kV × 1000; the build refuses anything outside 980-1020. The hardware latch reads HV_MON raw and trips at 44 kV times the factor, so a larger error means fixing the divider or R_OVP, not the factor). It corrects both the reading and the setpoint. Rebuild, flash, and repeat the 36 kV point (`pcb/HV-DESIGN.md` s.6; `sw/SAFETY-LOGIC.md` s.10 item 5).
 6. **Real over-voltage trip, hardware latch alone.** No firmware build can drive the output to 43 or 44 kV: the setpoint cap is 40 kV, no command asks for more than 42 kV, and there is no build with the OV trip off (`sw/SAFETY-LOGIC.md` s.10 item 11). So:
    - disconnect the probe first (it is rated to 40 kV);
    - unplug the controller from the inverter board. Drive V_SP and the enable input from a bench source, with the interlock loop and K1 still in circuit, so the door still kills HV;
@@ -101,7 +101,7 @@ The supply is the home-built inverter and 3-stage Cockcroft-Walton in oil (`pcb/
 7. **Arc test through the dump** (`pcb/HV-DESIGN.md` s.11 step 4): at 20 kV on L2, open the cage door. The dump earths the cathode node and K1 drops. Check that FAULT and the 1-second recovery behave.
 8. **Discharge timing:** after `stop`, and after opening the loop, time the output on the HV_MON log from 40 kV down to below 1 kV (`sw/SAFETY-LOGIC.md` s.10 item 8).
 
-**This step does not go to -50 kV.** `pcb/HV-DESIGN.md` s.11 step 3 says "raise the bus step by step to the full -50 kV on the dummy load", but the hardware trip is set to 44 kV (`safety.md` s.3.5 item 5). Raising the bus past 44 kV only proves the trip. **Decided:** the ramp stops at 40 kV for calibration, then goes once into the 44 kV latch, driven from the bench with the controller unplugged. The CW's no-load capability is not tested above the trip, because nothing in F1 needs it.
+**This step does not go to -50 kV.** `pcb/HV-DESIGN.md` s.11 step 3 says "raise the bus step by step to the full -50 kV on the dummy load", but the hardware trip is set to 44 kV (`safety.md` s.3.5 item 5). Raising the bus past 44 kV only proves the trip. **Decided:** the ramp stops at 40 kV (probe to 36 kV), then goes once into the 44 kV latch, driven from the bench with the controller unplugged. The CW's no-load capability is not tested above the trip, because nothing in F1 needs it.
 
 **Pass marks:**
 
@@ -111,7 +111,7 @@ The supply is the home-built inverter and 3-stage Cockcroft-Walton in oil (`pcb/
 | Earth | Every bonded part reads ≤ 0.5 Ω to the earth stud on a DMM after the leads are zeroed | `safety.md` s.5 asks for a meter check; the figure is a judgement |
 | Comparators | Latch trips at 2.20 V on HV_MON and 2.80 V on I_MON; FAULT_n clears while HV_ENABLE is low | `pcb/HV-DESIGN.md` s.3; `sw/SAFETY-LOGIC.md` s.10 item 10 |
 | Setpoint polarity | 0.25 V at V_SP for 10 % PWM | `sw/SAFETY-LOGIC.md` s.10 item 9 |
-| HV_MON | Agrees with the probe within ±2 % at each step, 10-40 kV, after the stored factor | judgement (the CRHV2512 string is ±1 %, the probe about ±1-2 %) |
+| HV_MON | Agrees with the probe within ±2 % at each step, 10-36 kV, after the stored factor; factor between 980 and 1020 | judgement (the CRHV2512 string is ±1 %, the probe about ±1-2 %) |
 | Hardware OVP | Latches at 44 kV ± 1 kV with the controller unplugged (bench source on V_SP); the normal firmware latches `overvolt` with HV_MON above 2.15 V from a bench source, HV off | `safety.md` s.3.5 item 5; `sw/SAFETY-LOGIC.md` s.4 and s.10 item 11 |
 | Dump and K1 | Opening the door earths the output and drops K1 and the mains contactor | `safety.md` s.5; `pcb/HV-DESIGN.md` s.7 |
 | Discharge | 50 V or less within 1 minute, even with the dump disconnected (bleeders alone, about 16 s); below 1 kV timed and logged | `safety.md` s.5 |
