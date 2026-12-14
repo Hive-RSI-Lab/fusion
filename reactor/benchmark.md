@@ -1,6 +1,6 @@
 # R1 benchmark: does our model reproduce published designs?
 
-Before the lab trusts its 0-D model (cfspopcon 9.0.2 + `plant.py`) to rank new reactor designs, it has to reproduce designs other people already worked out. Published values and their sources are in `benchmarks.md`. To rerun: `python reactor/benchmark.py --json reactor/results/benchmark.json` (about 5 min).
+Before the lab trusts its 0-D model (cfspopcon 9.0.2 + `plant.py`) to rank new reactor designs, it has to reproduce designs other people already worked out. Published values and their sources are in `benchmarks.md`. To rerun: `python reactor/benchmark.py --json reactor/results/benchmark.json` (about 5 min). `results/ARC.json`, `ITER_Q10.json` and `SPARC_PRD.json` are R0 smoke runs of `run_popcon.py`, which picks the highest-Q point in each grid (ARC there: Q 163 at 163 MW). They show the toolchain runs; they are not operating points and nothing should be read from them.
 
 ## Result in one paragraph
 
