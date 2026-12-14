@@ -10,8 +10,8 @@ Targets for the systems-code runs (ladder rung R1). Compiled 2026-12-14 from the
 
 1. **Q means different things.** SPARC and ARC V3A count ohmic plus RF power in the denominator (ARC V3A states `Q = Pfus / (Pohm + PRF,launched)` [ARC3]). ARC V0's plasma gain 13.6 is `525 / (25 + 13.6)`, external RF only [ARC1]. ITER counts added heating [ITER]. STEP quotes `Qsci` against EC + EBW power [STEP1].
 2. **κ and δ at the separatrix or at the 95% surface** differ by about 10% and 30%. Each table says which.
-3. **H98 above 1 leaves the validated scaling.** ARC V0 (1.8) and every STEP point (1.19 to 1.36 with radiation correction) do. Per `goals.md`, any design of ours that does the same is flagged.
-4. **IPB98(y,2)**, as printed in [ITER]: `τE = 0.0562 H Ip^0.93 BT^0.15 P^-0.69 n19^0.41 M^0.19 R^1.97 ε^0.58 κa^0.78` (Ip MA, BT T, P MW, n19 line-average density in 1e19 m^-3, M in amu, `κa = V / (2π² R a²)`); RMS error 0.13 [ITER] (14.5% quoted in [ARC3]).
+3. **H98 above 1 leaves the validated scaling.** ARC V0 (1.8) and every STEP point (1.19 to 1.62 with radiation correction; 1.03 to 1.43 uncorrected) do. Per `goals.md`, any design of ours that does the same is flagged.
+4. **IPB98(y,2)**, as printed in [ITER]: `τE = 0.0562 H Ip^0.93 BT^0.15 P^-0.69 n19^0.41 M^0.19 R^1.97 ε^0.58 κa^0.78` (Ip MA, BT T, P MW, n19 density in 1e19 m^-3, line-average by the usual definition of this scaling, M in amu, `κa = V / (2π² R a²)`); RMS error 0.13 [ITER] (14.5% quoted in [ARC3]).
 
 ## SPARC (V2 primary reference discharge, full-field H-mode)
 
@@ -89,7 +89,7 @@ Inductive variants in the same paper, both 525 MW, Qp 13.5, fG 0.9 [ARC1]:
 | Te, Ti | 11.4, 10.3 (Ti/Te = 0.9) | [ARC3] T3, T4 |
 | Zeff; dilution (nD+nT)/ne | 1.52; 0.85 | [ARC3] T3 |
 | a/LTe; νne; νni | 1.8; 1.52; 1.42 | [ARC3] T3 |
-| P_RF absorbed, P_ohmic (MW) | 21.5, 0.8 (RF plant ≥ 50 MW coupled) | [ARC3] T4, T2 |
+| P_RF absorbed, P_ohmic (MW) | 21.5, 0.8 (RF limit 50 MW coupled, maximum) | [ARC3] T4, T2 |
 | P_fus; P_alpha (MW) | 1133; 227 | [ARC3] T4 |
 | Q | 51 | [ARC3] T2 |
 | H98(y,2) | 0.9 | [ARC3] T3 |
@@ -102,7 +102,7 @@ Inductive variants in the same paper, both 525 MW, Qp 13.5, fG 0.9 [ARC1]:
 | Code | cfsPOPCON (open source), with FreeGS; higher-fidelity models in a companion paper | [ARC3] |
 | Confinement | IPB98(y,2) with H = 0.9 | [ARC3] |
 
-The paper's own spread: medium-fidelity models give ≈ 900 MW (up to 1.3 GW depending on assumptions), gyrokinetic modelling lower; pedestal height is the largest lever; the L-H threshold is uncertain by about a factor of two [ARC3].
+The paper's own spread: P_fus about 600 to 1300 MW; medium-fidelity models give ≈ 900 MW (up to 1.3 GW depending on assumptions), gyrokinetic modelling lower; pedestal height is the largest lever; the L-H threshold is uncertain by about a factor of two [ARC3].
 
 ## ITER (inductive Q = 10, 500 MW)
 
@@ -160,7 +160,7 @@ STEP is a spherical tokamak with a fully non-inductive flat top. Two published g
 - Fuel: D-T (equal D and T at the separatrix) [STEP1].
 - Codes: JETTO (1.5-D, transport rescaled to hit targets: the paper calls this assumption integration, not prediction), PROCESS, FIESTA/ESCO, SOLPS-ITER, MARS, Europed, SANCO. IPB98(y,2) is used to judge the confinement assumed, not to predict it [STEP1].
 
-**SPP-2** (R 4.3 m). The team reports that SPP-1's 1.5 m inner build made shielding the TF coils very hard, and moved to explore [STEP3]: Rgeo 4.3 m, A 1.8 (a ≈ 2.4 m, derived), Bgeo 3.0 T, Ip ≈ 21 MA, P_aux ≈ 150 MW, P_fus 1.5 to 1.8 GW at fG ≈ 1, Zeff 3.3 (≈ 1.4 in runs without argon seeding in the model), Ti < Te in the core. A low-radiation variant gives ≈ 1.3 GW at P_sep/R ≈ 47 MW/m. It is an exploration, not a frozen design point.
+**SPP-2** (R 4.3 m). The team reports that SPP-1's 1.5 m inner build made shielding the TF coils very hard, and moved to explore [STEP3]: Rgeo 4.3 m, A 1.8 (a ≈ 2.4 m, derived), Bgeo 3.0 T, Ip ≈ 21 MA, P_aux ≈ 150 MW, P_fus 1.5 to 1.8 GW at fG ≈ 1, Zeff 3.3 (≈ 1.4 in runs without argon seeding in the model), Ti < Te in the core. A variant with current drive mostly by electron Bernstein waves (EB-HQ) runs at fG 1.4 with Qfus about 30. A low-radiation variant gives ≈ 1.3 GW at P_sep/R ≈ 47 MW/m. It is an exploration, not a frozen design point.
 
 ## Suggested acceptance checks
 
