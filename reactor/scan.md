@@ -24,7 +24,7 @@ PT, R0 9.0 m, B0 7.0 T, q* 2.6, Ip 18.5 MA, pulsed (7 200 s flat-top, 60 s dwell
 
 | | IPB98(y,2) | 2026 fit | Limit | Pass |
 |---|---|---|---|---|
-| n (10²⁰ m⁻³, volume) / T (keV), nominal | 8.8 / 18 | 8.0 / 21 | | |
+| n (10¹⁹ m⁻³, volume) / T (keV), nominal | 8.8 / 18 | 8.0 / 21 | | |
 | P_fus / P_heat absorbed (MW) | 2 245 / 56 | 2 223 / 59 | | |
 | Q_eng, cycle-averaged, nominal | **3.15** | **3.09** | ≥ 3 | yes |
 | Q_eng, adverse, same (n, T) | fails: needs 528 MW heating | fails: needs 358 MW heating | > 1 | no |

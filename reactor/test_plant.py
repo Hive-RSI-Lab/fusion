@@ -229,6 +229,24 @@ class Compat(unittest.TestCase):
         self.assertAlmostEqual(b["Q_plasma"], 525 / 38.6)
         self.assertGreater(b["P_net"], 0)
 
+    def test_benchmark_json_matches_ledger(self):
+        """results/benchmark.json holds Q_eng and P_net from this ledger; a ledger change must regenerate it
+        (heavy --quick ../.envs/sys/bin/python benchmark.py --json results/benchmark.json)."""
+        import json
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", "benchmark.json")
+        with open(path) as f:
+            cases = json.load(f)
+        n = 0
+        for case, points in cases.items():
+            for name, row in points.items():
+                if not isinstance(row, dict) or "Q_eng" not in row:
+                    continue
+                b = Plant(P_fus=row["P_fusion"], P_aux=row["P_auxiliary_launched"]).balance()
+                self.assertAlmostEqual(row["Q_eng"], b["Q_eng"], delta=6e-4, msg=f"{case} {name}")
+                self.assertAlmostEqual(row["P_net"], b["P_net"], delta=6e-2, msg=f"{case} {name}")
+                n += 1
+        self.assertGreaterEqual(n, 12)
+
     def test_cli_runs(self):
         import io, contextlib
         buf = io.StringIO()
