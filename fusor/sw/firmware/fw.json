@@ -1,0 +1,340 @@
+{
+  "idf": "v5.5.6",
+  "target": "esp32s3",
+  "host_tests": "test/host",
+  "qemu": {
+    "expect": "fusor: ready",
+    "timeout": 120,
+    "settle": 3,
+    "http_port": 3333,
+    "sdkconfig": [
+      "CONFIG_FUSOR_SIM=y",
+      "CONFIG_ETH_USE_OPENETH=y",
+      "# CONFIG_ESPTOOLPY_FLASHMODE_QIO is not set",
+      "CONFIG_ESPTOOLPY_FLASHMODE_DIO=y",
+      "# CONFIG_SPIRAM is not set"
+    ],
+    "scenarios": {
+      "cycle": {
+        "about": "pump down, ramp to 15 kV, run, stop",
+        "steps": [
+          {
+            "send": "{\"cmd\":\"pump\",\"on\":true}",
+            "timeout": 10,
+            "expect": "\"state\":\"PUMPDOWN\""
+          },
+          {
+            "log": "\"state\":\"READY\"",
+            "timeout": 150
+          },
+          {
+            "send": "{\"cmd\":\"arm\"}",
+            "timeout": 10,
+            "expect": "\"armed\":1"
+          },
+          {
+            "send": "{\"cmd\":\"start\",\"kv\":15}",
+            "timeout": 10,
+            "expect": "\"state\":\"HV_RAMP\""
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "log": "\"state\":\"RUN\"",
+            "timeout": 5
+          },
+          {
+            "send": "{\"cmd\":\"stop\"}",
+            "timeout": 10,
+            "expect": "\"hv\":0"
+          }
+        ]
+      },
+      "interlock": {
+        "about": "interlock opens during a run",
+        "steps": [
+          {
+            "send": "{\"cmd\":\"pump\",\"on\":true}",
+            "timeout": 10,
+            "expect": "\"state\":\"PUMPDOWN\""
+          },
+          {
+            "log": "\"state\":\"READY\"",
+            "timeout": 150
+          },
+          {
+            "send": "{\"cmd\":\"arm\"}",
+            "timeout": 10,
+            "expect": "\"armed\":1"
+          },
+          {
+            "send": "{\"cmd\":\"start\",\"kv\":15}",
+            "timeout": 10,
+            "expect": "\"state\":\"HV_RAMP\""
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "log": "\"state\":\"RUN\"",
+            "timeout": 5
+          },
+          {
+            "set": "plant.interlock_open = 1"
+          },
+          {
+            "log": "\"state\":\"FAULT\".*\"fault\":\"interlock\"",
+            "timeout": 10
+          }
+        ]
+      },
+      "host-lost": {
+        "about": "the host goes quiet with HV on",
+        "steps": [
+          {
+            "send": "{\"cmd\":\"pump\",\"on\":true}",
+            "timeout": 10,
+            "expect": "\"state\":\"PUMPDOWN\""
+          },
+          {
+            "log": "\"state\":\"READY\"",
+            "timeout": 150
+          },
+          {
+            "send": "{\"cmd\":\"arm\"}",
+            "timeout": 10,
+            "expect": "\"armed\":1"
+          },
+          {
+            "send": "{\"cmd\":\"start\",\"kv\":15}",
+            "timeout": 10,
+            "expect": "\"state\":\"HV_RAMP\""
+          },
+          {
+            "log": "\"fault\":\"host_lost\"",
+            "timeout": 20
+          }
+        ]
+      }
+    }
+  }
+}

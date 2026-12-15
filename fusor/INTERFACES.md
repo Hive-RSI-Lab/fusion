@@ -32,10 +32,11 @@ Fixed so the mechanical, electronics and software work can run in parallel. Chan
 - Every HV-side ground is bonded to one earth point; the chamber is earthed.
 - Hardware over-voltage trip on HV_MON, independent of firmware: 44 kV (2.20 V) for first light; raised to 48 kV (2.40 V) at most, and only after the added lead shielding and a resurvey (`safety.md` s.3.5, s.9). Operating point stays at or below 45 kV.
 - The HV-ON beacon is driven in hardware from HV_ENABLE, not by firmware.
+- The inverter's FAULT latch clears **while HV_ENABLE is low** (not on the next rising edge), so FAULT reads inactive before the firmware re-enables after an arc (`sw/SAFETY-LOGIC.md` s.5).
 - HV is raised only from the wired USB operator station (USB cable up to 5 m with a USB isolator, the second E-stop and the key beside it, at or beyond the 3 m radiation line). Wi-Fi/TCP can only watch, `stop` and `off`.
 - Host protocol: newline-delimited JSON over Wi-Fi (TCP) and USB-CDC, one record per 100 ms: `{"t":ms,"kv":..,"ma":..,"p1":..,"p2":..,"n_cps":..,"gm_cps":..,"state":"..."}`.
 
-## Controller GPIO map (a3a45, firmware; ESP32-S3-WROOM-1)
+## Controller GPIO map (firmware; ESP32-S3-WROOM-1)
 The firmware (`sw/firmware/main/hal_pins.h`) uses these pins; the controller board should match.
 
 | Signal | GPIO | Electrical need at the MCU pin |

@@ -1,0 +1,24 @@
+menu "Fusor controller"
+
+    config FUSOR_SIM
+        bool "Run against the plant model instead of the hardware"
+        default n
+        help
+            For QEMU and a bare dev board. No pin is driven and no sensor read.
+
+    config FUSOR_TCP_PORT
+        int "TCP telemetry port"
+        default 3333
+
+    config FUSOR_WIFI_SSID
+        string "Wi-Fi network name (empty: Wi-Fi off)"
+        default ""
+
+    config FUSOR_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default ""
+        help
+            Set it with menuconfig. It is stored in sdkconfig, which is
+            ignored by git: never put it in sdkconfig.defaults.
+
+endmenu
