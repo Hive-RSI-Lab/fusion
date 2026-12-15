@@ -255,7 +255,7 @@ ARC 2015 comes within 13% of the published stored energy and matches its 23 T pe
    - FLiBe pump fraction f_pump 1% (ARC's in-vessel loops need 0.43% [KUANG]; this doubles that, with margin for the heat exchanger and piping).
 7. **ARC 2015 validation** uses f_pump = 0, because the paper does not count pumping. The full-ledger column counts it.
 8. **0-D plant.** There are no transients, no availability model beyond a fixed capacity factor 0.8, and no tritium-breeding constraint. R3 (neutronics) owns TBR and M_n. This model takes M_n as an input (default 1.2).
-9. **Effect on R1 benchmark.** `benchmark.py` uses the old `Plant` interface, which now runs the full ledger with 50% heating wall-plug (the scan uses ICRF at 70%). `benchmark.md` section 3 and `results/benchmark.json` hold the full-ledger values (regenerated 2026-12-14 in the R5 review, `../review/R-review.md` finding 12); `test_benchmark_json_matches_ledger` fails if a ledger change leaves the stored file behind.
+9. **Effect on R1 benchmark.** `benchmark.py` uses the old `Plant` interface, which now runs the full ledger with 50% heating wall-plug (the scan uses ICRF at 70%). `benchmark.md` section 3 and `results/benchmark.json` hold the full-ledger values (regenerated 2026-12-14 in the R5 review, `../review/R-review.md` finding 10); `test_benchmark_json_matches_ledger` fails if a ledger change leaves the stored file behind.
 
 ## Review
 
