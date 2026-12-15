@@ -29,9 +29,9 @@ LEG = dict(w=C.TSLOT["w"])
 CAGE = dict(x0=-450.0, x1=850.0, y=900.0, h=1700.0, mesh_t=1.6, door_w=600.0, door_h=1500.0)
 COLLAR = dict(id=1.245 * C.IN + 12, wall=4.0, pb=3.0, h=40.0)
 HOOD = dict(od=60.0, len=90.0, plate_t=6.0, cam=32.0)
-TANK = dict(l=500.0, w=290.0, h=250.0, wall=3.0, lid_t=8.0, flange=25.0, oil=205.0,
-            bush_x=190.0, bush_y=-30.0)   # inside sizes; boards.md: node at (420, 95, 50) from the T1-end corner, bushing
-                                          # above it at (440, 115), i.e. (+190, -30) from the tank centre; oil 205 mm deep
+TANK = dict(l=650.0, w=290.0, h=250.0, wall=3.0, lid_t=8.0, flange=25.0, oil=205.0,
+            bush_x=265.0, bush_y=-30.0)   # inside sizes; boards.md: node at (570, 95, 50) from the T1-end corner, bushing
+                                          # above it at (590, 115), i.e. (+265, -30) from the tank centre; oil 205 mm deep
 BUSHING = dict(od=60.0, h=110.0, skirt_od=90.0, skirts=5, bore=9.0, base=100.0, spigot=80.0)  # spigot end ~25 mm under the oil
 ENCL = dict(l=150.0, w=120.0, h=90.0, wall=2.4, board=(100.0, 80.0), board_x=12.0, hole_in=4.0, estop=22.5)   # h: room for a 22 mm E-stop contact block (~55 mm) above the board
 TBAND = dict(id=C.TURBO["body_d"] + 1.0, pb=1.6, al=1.0, h=60.0)   # lead band on the turbo housing, below the KF16 stub

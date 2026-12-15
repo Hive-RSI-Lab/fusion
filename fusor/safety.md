@@ -219,7 +219,7 @@ The supply (electronics track) can deliver 50 kV at 20 mA, and about 60 kV with 
 
 **Oil.**
 
-- The multiplier is oil-immersed in an aluminium tank inside the cage, sized to the board layout in `cad/boards.md` (about 30 L of Diala S4 ZX-I, a mineral transformer oil).
+- The multiplier is oil-immersed in an aluminium tank inside the cage, sized to the board layout in `cad/boards.md` (about 39 L of Diala S4 ZX-I, a mineral transformer oil).
 - An oil-temperature switch is in the loop.
 - The tank sits in a steel spill tray that holds more than the oil. Fill it outdoors, and let it stand a day before HV so air bubbles leave.
 - **Leak test the welded tank dry, not with water** (water spoils transformer oil): chalk wash on the outside of the seams, kerosene on the inside, and look for dark spots after a few hours; or use dye penetrant. Clean the kerosene out before filling. That is ordinary shop practice; a judgement.

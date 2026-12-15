@@ -11,6 +11,7 @@ potential: "hv" (cathode side), "ground", "insulator" or "none".
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 from build123d import Part, Pos, Rot
@@ -60,6 +61,8 @@ U.STALK_LEN = round(S["rod_len"], 1)
 U.SLEEVE_LEN = round(S["sleeve_len"], 1)
 
 TANK_AT = (560.0, 0.0)          # tank centre on the floor (x, y)
+TANK_ROT = 90.0                 # tank length along world Y (T1 end toward the door, -Y): 650 + flanges fits the 900 cage
+                                # depth, not the 600 mm between the stand and the +X panel
 ENCL_AT = (560.0, -U.CAGE["y"] / 2 - 2 * U.CAGE["mesh_t"] - 1.0, 1150.0 + FLOOR)   # outside the -Y face, by the door
 
 
@@ -150,10 +153,13 @@ def build() -> list[Item]:
 
     # ---- HV oil tank
     tx, ty = TANK_AT
-    add("tank_body", Pos(tx, ty, FLOOR) * U.tank_body(), "tank", "ground", False)
+    add("tank_body", Pos(tx, ty, FLOOR) * Rot(0, 0, TANK_ROT) * U.tank_body(), "tank", "ground", False)
     top = FLOOR + U.TANK["h"] + U.TANK["wall"]
-    add("tank_lid", Pos(tx, ty, top) * U.tank_lid(), "tank", "ground", False)
-    add("bushing", Pos(tx + U.TANK["bush_x"], ty + U.TANK["bush_y"], top + U.TANK["lid_t"]) * U.bushing(), "tank", "insulator", False)
+    add("tank_lid", Pos(tx, ty, top) * Rot(0, 0, TANK_ROT) * U.tank_lid(), "tank", "ground", False)
+    a = math.radians(TANK_ROT)
+    bx = U.TANK["bush_x"] * math.cos(a) - U.TANK["bush_y"] * math.sin(a)
+    by = U.TANK["bush_x"] * math.sin(a) + U.TANK["bush_y"] * math.cos(a)
+    add("bushing", Pos(tx + bx, ty + by, top + U.TANK["lid_t"]) * Rot(0, 0, TANK_ROT) * U.bushing(), "tank", "insulator", False)
 
     # ---- controller enclosure, outside the cage on the door side
     ex, ey, ez = ENCL_AT
