@@ -1,0 +1,66 @@
+# Orszag-Tang vortex (Orszag & Tang 1979, J. Fluid Mech. 90, 129; set-up of Toth 2000, JCP 161, 605).
+# The pgen reads no parameters: B0 = 1/sqrt(4 pi), d0 = 25/(36 pi), p0 = 5/(12 pi), v0 = 1, box [-0.5,0.5]^2.
+# Driven by sim/validation/orszag_tang.py, which overrides the grid size and tlim.
+
+<job>
+basename   = OT
+
+<mesh>
+nghost    = 2
+nx1       = 256
+x1min     = -0.5
+x1max     = 0.5
+ix1_bc    = periodic
+ox1_bc    = periodic
+nx2       = 256
+x2min     = -0.5
+x2max     = 0.5
+ix2_bc    = periodic
+ox2_bc    = periodic
+nx3       = 1
+x3min     = -0.5
+x3max     = 0.5
+ix3_bc    = periodic
+ox3_bc    = periodic
+
+<meshblock>
+nx1       = 256
+nx2       = 256
+nx3       = 1
+
+<time>
+evolution  = dynamic
+integrator = rk2
+cfl_number = 0.4
+nlim       = -1
+tlim       = 0.5
+ndiag      = -1
+
+<mhd>
+eos         = ideal
+reconstruct = plm
+rsolver     = hlld
+gamma       = 1.666666667
+
+<problem>
+pgen_name   = orszag_tang
+
+<output1>
+file_type   = hst
+data_format = %.15e
+dt          = 0.05
+
+<output2>
+file_type  = vtk
+variable   = mhd_w_d
+dt         = 0.5
+
+<output3>
+file_type  = vtk
+variable   = mhd_divb
+dt         = 0.5
+
+<output4>
+file_type  = vtk
+variable   = mhd_bcc
+dt         = 0.5

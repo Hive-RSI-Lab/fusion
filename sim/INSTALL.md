@@ -1,0 +1,53 @@
+# Sim lab: install
+
+Everything installs under `.envs/` in the repo (gitignored) with no root: the CUDA toolkit and compilers
+come from conda-forge, and only the NVIDIA driver comes from the system. Rebuild with
+
+    bash sim/install.sh all        # or one step: cpu | env | warpx | athenak
+
+The steps are idempotent (an existing env is kept; delete its folder to rebuild it). Put the build
+through `heavy` on the tower: the WarpX CUDA build needs about 2 GB per nvcc job, so
+`JOBS=3 H2_HEAVY_JOB_MAX_MB=7000 heavy timeout 14400 bash sim/install.sh warpx`.
+
+## Versions
+
+| Piece | Version | Where it comes from |
+|---|---|---|
+| GPU | NVIDIA GeForce RTX 5060 Ti, 8 GB, Blackwell sm_120 | the tower |
+| NVIDIA driver | 595.99.02 | system |
+| micromamba | 2.10.0 | `micro.mamba.pm`, fetched by `install.sh` if missing |
+| **CPU WarpX** (`.envs/warpx`) | WarpX 26.12 (conda-forge `warpx-26.12`, AMReX / pyAMReX 26.12, double precision, no MPI), Python 3.11.18, numpy 2.4.6, scipy 1.17.1, openPMD-api 0.17.1, pytest 9.2.0 | `install.sh cpu` |
+| GPU toolchain (`.envs/simgpu`) | CUDA 12.9 (nvcc 12.9.86), gcc/g++ 14.4.0, Python 3.12.16, libcusparse-dev 12.5.10.65, libcublas-dev 12.9.2.10 | `install.sh env` |
+| **GPU WarpX** (`.envs/simsrc/warpx`) | tag 26.12, commit a95aa20 (2026-12-03); dims 1, 2, RZ, 3; CUDA, double precision, no MPI, no FFT, no QED, openPMD on | `install.sh warpx` (source build, pip-installs `pywarpx` into `simgpu`) |
+| **AthenaK** (`.envs/simsrc/athenak`) | commit c5a0d7f9 (2026-09-11), Kokkos 4.7.02 submodule, CUDA, `Kokkos_ARCH_BLACKWELL120` | `install.sh athenak` |
+
+The CPU WarpX env is the fallback for every WarpX deck and what the first validation numbers were
+measured with. The GPU build is the same WarpX release built from source for sm_120.
+
+## Notes from the build
+
+- WarpX 26.12 needs the cuSPARSE and cuBLAS headers at configure time even with FFT off
+  (`libcusparse-dev`, `libcublas-dev` in the env step). Without them the CMake configure fails.
+- AMReX 26.12 includes `cuda_profiler_api.h`, which conda ships in its own package (`cuda-profiler-api`).
+  Without it the GPU build stops early, in `AMReX_GpuDevice.cpp`. An env made before the
+  package was added to the env step needs
+  `micromamba install -p .envs/simgpu -c conda-forge cuda-profiler-api cuda-version=12.9`.
+- AthenaK builds one binary per problem generator. `build_built_in_pgens` holds the built-in tests
+  (Orszag-Tang, linear waves, shock tubes and more). Set `ATHENAK_PGENS="path/to/pgen.cpp"` to build
+  our own generators next to it.
+- The RZ hybrid-PIC decks write B_theta from Python, because the RZ build ignores parsed
+  B_x/B_y initial fields (see `validation/bennett.py`).
+- At run time, `sim/run.py` sets `LD_LIBRARY_PATH` to `.envs/simgpu/lib` so that `pywarpx` and AthenaK
+  find the conda CUDA runtime.
+
+## Checking an install
+
+    .envs/warpx/bin/python -c "import pywarpx; from pywarpx import picmi"
+    .envs/simgpu/bin/python -c "import pywarpx"            # GPU build
+    python3 sim/run.py submit sim/validation/athenak/orszag_tang.athinput \
+        mesh/nx1=128 mesh/nx2=128 meshblock/nx1=128 meshblock/nx2=128 --quick
+
+Then run the validation tests (`sim/VALIDATION.md`):
+
+    .envs/warpx/bin/python -m pytest sim/validation/test_validation.py            # fast checks, seconds
+    SIMLAB_SLOW=1 heavy timeout 3600 .envs/warpx/bin/python -m pytest sim/validation/test_validation.py

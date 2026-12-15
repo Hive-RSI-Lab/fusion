@@ -1,0 +1,45 @@
+heavy: waiting for a quick slot or memory (8524 MB available, stall 2%)
+baseline 1.57e+04 3s
+p 5 mTorr 9.49e+03 5s
+p 20 mTorr 2.34e+04 4s
+b 75 mm 2.54e+04 7s
+b 100 mm 3.75e+04 20s
+T 0.95 1.83e+04 4s
+T 0.80 1.18e+04 3s
+slow ions D+ 6.31e+04 2s
+slow ions D3+ 1.32e+04 4s
+slow ions 20/30/50 % 2.47e+04 7s
+birth volume 2.8e+04 3s
+V 30 kV 4.33e+03 3s
+V 44 kV (trip) 2.34e+04 4s
+ds 0.1 mm (resolution) 1.54e+04 8s
+seed 2 (statistics) 1.5e+04 3s
+sim/runs/fusor_yield/fusor_yield.py:189: RuntimeWarning: invalid value encountered in divide
+  kmult = born[1:G + 1] / born[:G]
+lit 34 kV 30 mA 2 mTorr 4.94e+03 vs 1.2e+06
+lit 30 kV 30 mA 1 mTorr 1.63e+03 vs 7.2e+04
+lit 38 kV 8 mA 5.9 mTorr 4.72e+03 vs 1.25e+04
+
+| case | fusions / cathode ion | yield n/s, 15 mA, gamma 1.5 | band 10-20 mA, gamma 1-2 | fusion by fast neutrals |
+|---|---|---|---|---|
+| baseline | 4.18e-13 | 1.57e+04 | 8.7e+03 - 2.6e+04 | 44% |
+| p 5 mTorr | 2.53e-13 | 9.49e+03 | 5.3e+03 - 1.6e+04 | 30% |
+| p 20 mTorr | 6.25e-13 | 2.34e+04 | 1.3e+04 - 3.9e+04 | 63% |
+| b 75 mm | 6.78e-13 | 2.54e+04 | 1.4e+04 - 4.2e+04 | 55% |
+| b 100 mm | 1e-12 | 3.75e+04 | 2.1e+04 - 6.2e+04 | 60% |
+| T 0.95 | 4.9e-13 | 1.83e+04 | 1e+04 - 3.1e+04 | 47% |
+| T 0.80 | 3.15e-13 | 1.18e+04 | 6.6e+03 - 2e+04 | 45% |
+| slow ions D+ | 1.69e-12 | 6.31e+04 | 3.5e+04 - 1.1e+05 | 50% |
+| slow ions D3+ | 3.53e-13 | 1.32e+04 | 7.3e+03 - 2.2e+04 | 49% |
+| slow ions 20/30/50 % | 6.6e-13 | 2.47e+04 | 1.4e+04 - 4.1e+04 | 48% |
+| birth volume | 7.49e-13 | 2.8e+04 | 1.6e+04 - 4.7e+04 | 46% |
+| V 30 kV | 1.16e-13 | 4.33e+03 | 2.4e+03 - 7.2e+03 | 47% |
+| V 44 kV (trip) | 6.24e-13 | 2.34e+04 | 1.3e+04 - 3.9e+04 | 44% |
+| ds 0.1 mm (resolution) | 4.11e-13 | 1.54e+04 | 8.6e+03 - 2.6e+04 | 46% |
+| seed 2 (statistics) | 4e-13 | 1.5e+04 | 8.3e+03 - 2.5e+04 | 44% |
+
+| literature point (other fusors) | model, gamma 1.5, our grid | measured |
+|---|---|---|
+| lit 34 kV 30 mA 2 mTorr | 4.94e+03 | 1.2e+06 |
+| lit 30 kV 30 mA 1 mTorr | 1.63e+03 | 7.2e+04 |
+| lit 38 kV 8 mA 5.9 mTorr | 4.72e+03 | 1.25e+04 |
