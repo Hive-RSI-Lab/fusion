@@ -10,7 +10,7 @@ export const meta = {
   ],
 }
 
-// Reusable: args = { round: 'r1', walls: [ids to run], extra: 'text added to every proposer brief' }
+// Reusable: args = { round: 'r1', walls: [ids to run], extra: 'text added to every brief', stop_after, given } (see below)
 // Run from the fusion repo root. Outputs land in research/invent/<wall>-<slug>/.
 const A = args || {}
 const ROUND = A.round || 'r1'
@@ -18,19 +18,19 @@ const EXTRA = A.extra || ''
 
 const WALLS = [
   { id: 'w1', name: 'Radiation: bremsstrahlung and synchrotron',
-    lens: 'Electron radiation caps advanced fuels (D-He3, p-B11) and hot plasmas. Think about where the photons go and who pays for the electrons: photon recapture and reflection, Te << Ti operation and what holds it, spectrum-selective walls, photon-to-electric conversion of the X-ray flux, suppressing emission at source.' },
+    lens: 'Electron radiation caps advanced fuels (D-He3, p-B11) and hot plasmas. Seed directions: photon recapture and reflection, Te << Ti operation and what holds it, spectrum-selective walls, photon-to-electric conversion of the X-ray flux, suppressing emission at source.' },
   { id: 'w2', name: 'Transport across the field',
-    lens: 'Cross-field heat and particle loss sets size and therefore every fixed load. Think about what actually carries the heat (turbulence, neoclassical, orbit loss), what removes the drive (shear flow, field geometry, electric fields, kinetic stabilisation, large-orbit ions), and confinement schemes where the energy-carrying ions are not thermal.' },
+    lens: 'Cross-field heat and particle loss sets size and therefore every fixed load. The heat is carried by turbulence, neoclassical transport and orbit loss. Seed directions: removing the turbulent drive (shear flow, field geometry, electric fields, kinetic stabilisation, large-orbit ions), and confinement schemes where the energy-carrying ions are not thermal.' },
   { id: 'w3', name: 'Cross-section and reactivity',
-    lens: 'Reactivity per unit pressure sets power density. Think about which part of the distribution reacts, nuclear structure (resonances, spin, isomers), keeping a beam or tail away from Maxwellian at an affordable power cost, channeling alpha energy into fuel ions instead of electrons, catalysis.' },
+    lens: 'Reactivity per unit pressure sets power density. Seed directions: the part of the distribution that reacts, nuclear structure (resonances, spin, isomers), keeping a beam or tail away from Maxwellian at an affordable power cost, channeling alpha energy into fuel ions instead of electrons, catalysis.' },
   { id: 'w4', name: 'Recirculating power',
-    lens: 'On the ARC ledger the heating and current drive draw (89 MW) and site loads dominate the recirculating power. Think about removing the need for driven current or heating, wall-plug efficiency of drivers, recovering pulsed or magnetic energy, self-sustained burn control, cryo and site loads that scale with size.' },
+    lens: 'On the ARC ledger the heating and current drive draw (89 MW) and site loads dominate the recirculating power. Seed directions: removing the need for driven current or heating, wall-plug efficiency of drivers, recovering pulsed or magnetic energy, self-sustained burn control, cryo and site loads that scale with size.' },
   { id: 'w5', name: 'Ash and fuel cycle',
-    lens: 'Helium ash dilutes fuel; tritium breeding and inventory cost power and size; He-3 has no supply. Think about selective ash removal (and getting its energy back), fuel cycles that breed their own scarce isotope in the plasma, fuel-cycle loads per MW, burn fraction.' },
+    lens: 'Helium ash dilutes fuel; tritium breeding and inventory cost power and size; He-3 has no supply. Seed directions: selective ash removal (and getting its energy back), fuel cycles that breed their own scarce isotope in the plasma, fuel-cycle loads per MW, burn fraction.' },
   { id: 'w6', name: 'First wall, neutrons and materials',
-    lens: 'Wall loading caps power density and the blanket sets M_n. Think about energy multiplication in the blanket, structure-free or flowing walls, moving the neutron energy where it is worth more (higher temperature, fission-free multiplication), and what lets a smaller device carry the same power.' },
+    lens: 'Wall loading caps power density and the blanket sets M_n. Seed directions: energy multiplication in the blanket, structure-free or flowing walls, moving the neutron energy where it is worth more (higher temperature, fission-free multiplication), and what lets a smaller device carry the same power.' },
   { id: 'w7', name: 'Heat-to-electricity conversion',
-    lens: 'eta_th 0.40 throws away 60 % of all fusion energy. Think about direct conversion of charged particles (electrostatic, travelling wave, inductive), very high temperature cycles a liquid blanket could feed, topping cycles, converting X-rays or neutrons more directly.' },
+    lens: 'eta_th 0.40 throws away 60 % of all fusion energy. Seed directions: direct conversion of charged particles (electrostatic, travelling wave, inductive), very high temperature cycles a liquid blanket could feed, topping cycles, converting X-rays or neutrons more directly.' },
   { id: 'hx', name: 'Cross-wall hybrids',
     lens: 'Combinations nobody has published where breaking one wall unlocks another (for example a radiation trick that only pays with direct conversion, or a transport gain that only matters with an aneutronic fuel). Each hybrid must model every wall it touches.' },
 ]
@@ -49,7 +49,7 @@ Prior work you must read before proposing: research/novel/r1/SUMMARY.md (survivo
 Honesty rules:
 - Every cross-section, scaling, rate and efficiency is cited (author, year, journal or arXiv id, equation or table) or tagged [invented]. Tag every assumption [measured], [extrapolated] or [invented].
 - A result that leans on an unvalidated assumption is labelled "speculative", never a win.
-- Physical laws are not negotiable: energy conservation, the second law (no free sorting of a thermal plasma), Liouville, detailed balance, Rider's non-equilibrium bounds; if you think you escape one, say exactly how and what it costs.
+- Physical laws are not negotiable: energy conservation, the second law (no free sorting of a thermal plasma), Liouville, detailed balance, Rider's non-equilibrium bounds; a mechanism that appears to escape one must have its README state exactly how and what it costs.
 
 House rules: write only inside the folders named in your task. Do not git commit, do not push, do not post on the board. Write no absolute home paths, no personal names, emails or places into files (repo-relative paths only). Save nothing to memory about anyone. ${EXTRA}
 `
@@ -76,9 +76,9 @@ const MECH_SCHEMA = {
         required: ['slug', 'name', 'one_line', 'kind', 'Q_eng', 'label', 'decisive_uncertainty', 'cheapest_experiment'],
       },
     },
-    discarded: { type: 'array', items: { type: 'string' }, description: 'ideas tried on paper and dropped, each with the number that killed it' },
+    rejected_file: { type: 'string', description: 'repo-relative path of the rejected.md written for this wall' },
   },
-  required: ['mechanisms', 'discarded'],
+  required: ['mechanisms', 'rejected_file'],
 }
 
 const VERDICT_SCHEMA = {
@@ -148,13 +148,15 @@ const proposePrompt = (w) => `${COMMON}
 YOUR TASK: you are the proposer for wall ${w.id.toUpperCase()}, ${w.name}.
 ${w.lens}
 
-Work from first principles: what sets this wall, what quantity would have to change, and by how much, for the whole plant to beat Q_eng 2? Generate at least five candidate mechanisms on paper (the seed ideas above are seeds, not a list to copy; the best ones are ones nobody has written up). Kill the weak ones with back-of-envelope numbers yourself. Keep the 2 or 3 strongest and build each properly:
+Deliverables: 2 or 3 mechanism folders for this wall (the seed directions are seeds, not a list to copy; mechanisms nobody has written up are preferred), plus one rejected.md. Each mechanism folder:
 
 research/invent/${w.id}-<short-slug>/
   model.py   runs in under a few minutes with .envs/sys/bin/python from the repo root, uses common/physics.py and common/ledger.py (sys.path insert of research/invent/common), prints the key physics numbers and the ledger report at a nominal, a pessimistic and an optimistic point.
   README.md  the mechanism; the physics chain step by step with numbers; a table of every input with its citation and tag; the ledger result and which load or channel dominates; the sensitivity (which single assumption moves it below the bar); the decisive uncertainty; the cheapest experiment that would settle it (real lab, rough cost); an honest label (credible / speculative / fails).
 
-Run every model.py and make sure the numbers in README.md are the ones it prints. A mechanism that fails the bar can still be kept if it is the best on this wall and the write-up says it fails; record the dropped ideas with their killing number in the returned 'discarded' list. Aim to finish within about 45 minutes of work.`
+research/invent/rejected/${w.id}.md  a table of further mechanisms for this wall that do not reach the bar, each row giving the mechanism, the calculation and the number that rules it out, with citations, written as a physics result like the READMEs.
+
+Run every model.py and make sure the numbers in README.md are the ones it prints. A mechanism that fails the bar can still be delivered if it is the best on this wall and the README says it fails. Aim to finish within about 45 minutes of work. Return the structured result: one entry per mechanism folder, and the path of rejected.md.`
 
 const refutePrompt = (w, mechs) => `${COMMON}
 YOUR TASK: you are the refuter for wall ${w.id.toUpperCase()}, ${w.name}. You did not propose these. Your job is to kill them if they deserve it; your corrected numbers will stand over the proposer's.
@@ -183,17 +185,22 @@ ${deeps.map(d => `- ${d.slug}: ${d.method}. Claimed: ${d.result} (claim_holds ${
 Write research/invent/<slug>/deep/check.md for each (do not edit other files) and return the final verdict, final Q_eng with a range, the single decisive uncertainty and the cheapest experiment that would settle it. Same verdict rules as the refuter: 'survives' only on measured or well-extrapolated physics; leaning on an unvalidated assumption is 'speculative'.`
 
 const walls = A.walls ? WALLS.filter(w => A.walls.includes(w.id)) : WALLS
+// A.stop_after: 'propose' | 'refute' | 'deep' ends each wall's chain early (for a test run).
+// A.given: { wallId: proposerResult } reuses an earlier proposer result instead of re-proposing.
+const STOP = A.stop_after || ''
+const GIVEN = A.given || {}
 log(`round ${ROUND}: ${walls.length} walls`)
 
 const results = await pipeline(
   walls,
-  (w) => agent(proposePrompt(w), { label: `propose:${w.id}`, phase: 'Propose', schema: MECH_SCHEMA, effort: 'high' }),
+  (w) => GIVEN[w.id] ? GIVEN[w.id] : agent(proposePrompt(w), { label: `propose:${w.id}`, phase: 'Propose', schema: MECH_SCHEMA, effort: 'high' }),
   async (prop, w) => {
-    if (!prop || !prop.mechanisms.length) return { wall: w.id, prop, verdicts: [] }
+    if (!prop || !prop.mechanisms.length || STOP === 'propose') return { wall: w.id, prop, verdicts: [] }
     const v = await agent(refutePrompt(w, prop.mechanisms), { label: `refute:${w.id}`, phase: 'Refute', schema: VERDICT_SCHEMA, effort: 'high' })
     return { wall: w.id, prop, verdicts: v ? v.verdicts : [] }
   },
   async (r, w) => {
+    if (STOP === 'refute') return { ...r, deeps: [] }
     const keep = r.verdicts.filter(v => v.verdict !== 'killed' && v.deep_sim)
     const dropped = r.verdicts.length - keep.length
     if (dropped) log(`${w.id}: ${dropped} killed by refuter, ${keep.length} to deep simulation`)
@@ -202,7 +209,7 @@ const results = await pipeline(
     return { ...r, deeps: deeps.filter(Boolean) }
   },
   async (r, w) => {
-    if (!r.deeps.length) return { ...r, checks: [] }
+    if (!r.deeps.length || STOP === 'deep') return { ...r, checks: [] }
     const c = await agent(checkPrompt(w, r.deeps), { label: `check:${w.id}`, phase: 'Check', schema: CHECK_SCHEMA, effort: 'high' })
     return { ...r, checks: c ? c.checks : [] }
   },
