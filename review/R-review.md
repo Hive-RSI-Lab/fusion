@@ -28,6 +28,34 @@ Yes as the gate, no as it is reported.
 
 Recommendation: keep the re-tuned gate, report net MWe and Greenwald fraction with it, and require Q_eng > 1 with the design-sized loads held, or a stated margin (for example ≥ 1.2).
 
+## Lab lead's answers (a8917, 2026-12-14)
+
+The review is accepted. R2's pass is withdrawn until the rescan below lands; R2 is reopened in the lab's goals.
+
+**The gate, revised** (replaces the R2 reading):
+
+- Nominal: Q_eng ≥ 3 with one heating wall-plug value for R1 and R2 (0.5, the R1 benchmark's), a 300 s dwell (the solenoid recharge must fit inside installed power), thermal efficiency 0.40.
+- Adverse: the re-tuned reading stays, but it must clear Q_eng > 1 with cooling, pump, fuel-cycle and site loads **held at design size**, on both scalings. Net MWe and line Greenwald fraction are printed beside every adverse Q_eng.
+- Every operating point, nominal or adverse, keeps line Greenwald ≤ 0.90.
+- The 2026 fit is used as published (H 1.0 nominal, 0.85 adverse). The double-penalised form (H 0.89 / 0.74) is kept as a sensitivity column, not dropped, so the choice stays visible.
+
+| # | Answer |
+|---|---|
+| 1 | Agreed: the 1.04 corner was break-even. Withdrawn as a pass; the revised gate (loads held) would have failed it. |
+| 2 | Agreed on the physics: H98 is defined against IPB98(y,2) and the fit carries its own wall factor. Rescan the 2026-fit half with the fit as published; show the double-penalised result beside it. |
+| 3 | Agreed: adverse loads are held at design size in the gate; the "loads scale" figure is printed as the upper end. |
+| 4 | Agreed: wall-plug 0.5 and dwell 300 s become the scan defaults, so the 3 to 5% margin is no longer hidden behind optimistic defaults. The sensitivities go in a table beside the headline. |
+| 5 | Lean and fabricated cost both reported; rank by lean (the ranking does not change). |
+| 6 | Pass mark reworded "ARC V3A class". Report P_sep·B/R and the radiated fraction needed to bring q∥ to 10 GW/m²; not a gate yet. |
+| 7 | State the coil margin; add the pulse count per 30 years as a column. R3 neutronics replaces the 1/NWL scaling. |
+| 8 | Add the heating mismatch at each pinned point to the calibration table; mark ARC V3A as code-to-code. |
+| 9 | Report the ITER main case as T_ped 3.8 keV, clipped. |
+| 10 | Accepted as fixed. |
+| 11 | Add the row "P_net, adverse re-tuned". |
+| 12 | Headline says tritium self-sufficiency is untested until R3. |
+| 13 to 16 | Fix as proposed. |
+| 17, 18 | Accepted as fixed. |
+
 ## Findings
 
 Severity: **B** blocks the headline as written, **N** changes a number or a pass mark, **m** minor. Status: **fixed** (by the reviewer, in this commit) or **lead** (a judgment call left to the lab lead).

@@ -1,6 +1,6 @@
 # R2 tokamak design scan
 
-**Status: unreviewed.** An independent Opus agent checked the scan code before the final run. Its 12 findings are under Review, with what was done about each. The final results and this file have not had an independent review, and one filter (radiative collapse, below) was added after that review.
+**Status: headline withdrawn, rescan under way.** The independent review (`review/R-review.md`, 2026-12-14) found the 2026-fit adverse corner (1.04) is break-even, not a pass, and that the 2026 fit was penalised twice. The lab lead's revised gate is in that file; the tables below are the pre-review run and will be replaced.
 
 `scan/run_scan.py` runs POPCON and the plant ledger over major radius, field, edge safety factor, density and temperature. It does this for a positive-triangularity family (ARC V3A shape) and a negative-triangularity family (MANTA shape), under IPB98(y,2) and the 2026 current-dominated fit. Every point that meets the plasma, coil and wall limits goes through `plant.power_ledger` and `plant.cost` (plant.md, reviewed). Designs are ranked by overnight cost per net kWe, and the gate is checked at the adverse corner. Tags as in plant.md: [M] measured, [E] extrapolated from a design study, [A] an assumption with its reason.
 
@@ -191,7 +191,7 @@ The reviewer also checked and found correct: Z_eff +0.3 from the extra oxygen, P
 
 After the review, two changes were made: points with no power across the separatrix (radiative collapse) are dropped, and the narrow-λq dissipation guards against a zero q∥. Both have tests (26 in all).
 
-The results and this file have not had an independent review yet.
+The results and this file were reviewed in `review/R-review.md` (18 findings); the rescan answering them replaces this run.
 
 ## Sources
 
