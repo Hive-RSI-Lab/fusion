@@ -1,0 +1,11 @@
+rung,item,qty,unit_price,currency,unit_low_cad,unit_high_cad,url,opened,status,notes
+group:pulsed_platform,"UltraVolt 30C24-P125 capacitor charger, 30 kV 125 W, 24 V in",1,2246.64,USD,3241.452192,3241.452192,https://www.electronicsdatasheets.com/parts/ultravolt/30C24-P125,2026-12-14,priced,"Arrow price on the page (DigiKey 2,774.29, Mouser 2,877.07)"
+group:pulsed_platform,"Hofstra FLASH triggered spark gap, 5-50 kV, 100 kA max, 18 nH",1,1678.0,USD,2421.0184,2421.0184,https://www.hofstragroup.com/triggered-spark-gaps.html,2026-12-14,priced,"~1,500 C cumulative between maintenance (page); 100 kA peak each: the platform carries one, rungs that need more buy parallel gaps (switch.py, bom extra-gap rows)"
+group:pulsed_platform,"Trigger generator, 20-30 kV pulse for the spark gap",1,,CAD,300.0,1500.0,,,assumption,
+group:pulsed_platform,Dump resistor and HV relay (normally-closed crowbar to ground),1,,CAD,400.0,1500.0,,,assumption,
+group:pulsed_platform,"Parallel-plate collector, Mylar/Kapton insulation, clamps",1,,CAD,300.0,900.0,,,assumption,
+group:pulsed_platform,Rogowski coil with integrator,1,,CAD,50.0,150.0,,,assumption,
+group:pulsed_platform,HV resistive divider 30 kV,1,,CAD,300.0,1200.0,,,assumption,
+group:pulsed_platform,"Enclosure, door interlock, key switch, beacon",1,,CAD,500.0,1500.0,,,assumption,
+group:pulsed_platform,24 V supply for charger and controller,1,,CAD,100.0,250.0,,,assumption,
+group:pulsed_platform,"Rigol DHO804 oscilloscope, 70 MHz, 4 ch, 1.25 GSa/s",1,459.0,USD,662.2452000000001,662.2452000000001,https://www.transcat.com/rigol-dho804-70mhz-1-25gsa-s-4-channels,2026-12-14,priced,"currency not labelled on the page, taken as USD"

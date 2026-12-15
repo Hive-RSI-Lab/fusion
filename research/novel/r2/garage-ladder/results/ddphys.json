@@ -1,0 +1,93 @@
+{
+ "check_Ti_15keV_p_MeVcm2g": 229.6,
+ "check_Ti_15keV_p_eVcm2_per_atom": 1.8249761402123055e-14,
+ "thick_target_table": "thick_target_yield.csv",
+ "r1_crosscheck": [
+  {
+   "E_lab_keV": 10,
+   "Yp_r1_crude": 5.708840844444398e-12,
+   "Yp_pstar": 1.2905612904984074e-12,
+   "ratio_r1_over_pstar": 4.4235333001810995,
+   "eps_pstar_over_r1": 4.423538340672315
+  },
+  {
+   "E_lab_keV": 20,
+   "Yp_r1_crude": 3.5404232148300357e-10,
+   "Yp_pstar": 8.004435189544961e-11,
+   "ratio_r1_over_pstar": 4.423076870500969,
+   "eps_pstar_over_r1": 4.422421621586557
+  },
+  {
+   "E_lab_keV": 30,
+   "Yp_r1_crude": 2.219861145010849e-09,
+   "Yp_pstar": 5.095530664781419e-10,
+   "ratio_r1_over_pstar": 4.356486676360868,
+   "eps_pstar_over_r1": 4.294576768471161
+  }
+ ],
+ "hfng": {
+  "measured_total_n_per_s": 300000000.0,
+  "measured_tag": "M",
+  "model_Y_at_3.7mA_range": [
+   396876513.6830131,
+   1132969190.230683
+  ],
+  "model_over_measured_at_3.7mA_range": [
+   1.3229217122767103,
+   3.77656396743561
+  ],
+  "implied_current_mA_range": [
+   0.9797265535296626,
+   2.796839726541646
+  ],
+  "model_Y_at_7.4mA_two_sources_range": [
+   793753027.3660262,
+   2265938380.461366
+  ],
+  "model_over_measured_at_7.4mA_range": [
+   2.6458434245534206,
+   7.55312793487122
+  ],
+  "model_over_measured_if_3e8_was_one_source_at_3.7mA": [
+   1.3229217122767103,
+   3.77656396743561
+  ],
+  "model_over_measured_at_1.85mA_review_G_figure": [
+   0.6614608561383551,
+   1.888281983717805
+  ],
+  "model_over_measured_bracket_one_or_two_sources": [
+   1.3229217122767103,
+   7.55312793487122
+  ],
+  "measured_flux_ratio_19hole_over_1hole": 2.2115384615384612,
+  "model_ratio_linear_in_current": 2.6428571428571432,
+  "consistent": true,
+  "note": "model needs I_needed mA to make 3e8 n/s; consistent if <= 3.7 mA (one source) or 7.4 mA (two sources)"
+ },
+ "r1_at_40kV_10mA": {
+  "n_per_s_range": [
+   3523.4897711478916,
+   193845395.2570122
+  ],
+  "n_per_J_range": [
+   8.808724427869729,
+   484613.4881425305
+  ],
+  "nominal_n_per_s": 2091683.3602787924,
+  "p10_p90_n_per_s": [
+   27940.89474798675,
+   40343418.35621302
+  ],
+  "Q_sci_range": [
+   1.0302586691184865e-11,
+   5.667985772729349e-07
+  ]
+ },
+ "r1_all_points_n_per_s_range": [
+  237.42603219042678,
+  546035706.9036111
+ ],
+ "r1_prior_width_decades": 4.740482473863814,
+ "r1_prior_sigma_ln": 2.7419308617707054
+}

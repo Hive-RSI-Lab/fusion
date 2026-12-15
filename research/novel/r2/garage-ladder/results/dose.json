@@ -1,0 +1,105 @@
+{
+ "R0": {
+  "nom_nom_dose_uSv_bare": 2.7661658633684034,
+  "hi_hi_dose_uSv_bare": 69.15414658421008,
+  "hi_hi_HDPE_cm": 0.0,
+  "per_unit_hi": 1.3830829316842017,
+  "neighbour_dist_m_hi": 4.9895383323826294,
+  "unit": "uSv/h at 3 m"
+ },
+ "R1": {
+  "nom_nom_dose_uSv_bare": 13.830829316842017,
+  "hi_hi_dose_uSv_bare": 41.49248795052605,
+  "hi_hi_HDPE_cm": 0.0,
+  "per_unit_hi": 1.3830829316842017,
+  "neighbour_dist_m_hi": 4.9895383323826294,
+  "unit": "uSv/h at 3 m"
+ },
+ "R2": {
+  "neutrons": 0,
+  "dose_uSv_bare": 0.0
+ },
+ "R3a": {
+  "nom_nom_dose_uSv_bare": 0.038582844543035254,
+  "hi_hi_dose_uSv_bare": 0.257680955405179,
+  "hi_hi_HDPE_cm": 0.0,
+  "per_unit_hi": 0.000257680955405179,
+  "neighbour_dist_m_hi": null,
+  "unit": "uSv/shot at 3 m"
+ },
+ "R3b": {
+  "nom_nom_dose_uSv_bare": 2.467139772523508,
+  "hi_hi_dose_uSv_bare": 149.59424989096328,
+  "hi_hi_HDPE_cm": 0.0,
+  "per_unit_hi": 0.14959424989096326,
+  "neighbour_dist_m_hi": null,
+  "unit": "uSv/shot at 3 m"
+ },
+ "R4": {
+  "nom_nom_dose_uSv_bare": 0.02025411434701821,
+  "hi_hi_dose_uSv_bare": 0.5631042915524967,
+  "hi_hi_HDPE_cm": 0.0,
+  "per_unit_hi": 0.0005631042915524967,
+  "neighbour_dist_m_hi": null,
+  "unit": "uSv/shot at 3 m"
+ },
+ "R5": {
+  "neutrons": 0,
+  "dose_uSv_bare": 0.0
+ },
+ "Orbitron": {
+  "nom_nom_dose_uSv_bare": 2.7661658633684034,
+  "hi_hi_dose_uSv_bare": 69.15414658421008,
+  "hi_hi_HDPE_cm": 0.0,
+  "per_unit_hi": 1.3830829316842017,
+  "neighbour_dist_m_hi": 4.9895383323826294,
+  "unit": "uSv/h at 3 m"
+ },
+ "ladder": {
+  "recommended (R0+R1+R2+R4) | nom_nom": {
+   "N_total": 43252719045.24226,
+   "dose_uSv_bare": 16.617249294557435,
+   "HDPE_cm_for_800uSv": 0.0,
+   "fraction_of_budget_bare": 0.020771561618196793
+  },
+  "recommended (R0+R1+R2+R4) | hi_hi": {
+   "N_total": 289465693345.7493,
+   "dose_uSv_bare": 111.20973882628863,
+   "HDPE_cm_for_800uSv": 0.0,
+   "fraction_of_budget_bare": 0.13901217353286077
+  },
+  "with R3b add-on (R0+R1+R2+R4+R3b) | nom_nom": {
+   "N_total": 49674389776.34531,
+   "dose_uSv_bare": 19.084389067080945,
+   "HDPE_cm_for_800uSv": 0.0,
+   "fraction_of_budget_bare": 0.02385548633385118
+  },
+  "with R3b add-on (R0+R1+R2+R4+R3b) | hi_hi": {
+   "N_total": 678841693345.7494,
+   "dose_uSv_bare": 260.8039887172519,
+   "HDPE_cm_for_800uSv": 0.0,
+   "fraction_of_budget_bare": 0.3260049858965649
+  },
+  "everything with neutrons (R0+R1+R3a+R3b+R4+Orbitron) | nom_nom": {
+   "N_total": 56974816321.40128,
+   "dose_uSv_bare": 21.889137774992385,
+   "HDPE_cm_for_800uSv": 0.0,
+   "fraction_of_budget_bare": 0.02736142221874048
+  },
+  "everything with neutrons (R0+R1+R3a+R3b+R4+Orbitron) | hi_hi": {
+   "N_total": 859512406155.6667,
+   "dose_uSv_bare": 330.2158162568672,
+   "HDPE_cm_for_800uSv": 0.0,
+   "fraction_of_budget_bare": 0.412769770321084
+  }
+ },
+ "dose_per_n_pSv_3m": {
+  "0cm": 0.0003841897032456116,
+  "5cm": 0.00019655617029104032,
+  "10cm": 7.96545342869126e-05,
+  "20cm": 1.2589096409214809e-05,
+  "30cm": 3.7415917193691844e-06
+ },
+ "photon_fraction_at_30cm": 0.7561553252002788,
+ "budget_uSv": 800.0
+}

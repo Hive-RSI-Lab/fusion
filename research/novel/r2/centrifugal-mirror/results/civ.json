@@ -1,0 +1,119 @@
+{
+ "model": "Critical-ionization-velocity (CIV) clamp and neutral control for the rotating plasma.\n\nAlfven's CIV: a neutral gas flowing through a magnetized plasma at speed u is ionized\nanomalously once (1/2) m_n u^2 exceeds the ionization energy; the pickup of every new ion costs\nm u^2 of drive energy, so dense enough neutrals clamp u near v_CIV. MCX ran above v_CIV only by\n~2x (HR mode) and attributed its ordinary-mode limit to neutrals at the end insulator. A reactor\nneeds u/v_CIV ~ 100-200, so the question is how low the neutral density must be held.\n\nThree numbers per operating point (all from the MCTrans state; constants marked [A]):\n 1. n_crit_core: neutral density in the core at which charge-exchange drag equals the rest of\n    the drive power (drive doubles). MCTrans drag scales linearly with n_n, so\n    n_crit = n_n_code * (P_drive - P_cx) / P_cx.\n 2. f_back: fraction of the end-loss particle flux that may return as neutrals into the core\n    before n_n reaches n_crit_core. Neutral influx needed to hold n_n: n_n v_n/4 * area.\n 3. P_CIV: drive power spent re-accelerating recycled neutrals that are ionized inside the\n    rotating exhaust flux tube near the electrodes: P_CIV = xi * P_par(R_e), where\n    xi = R_rec * p1 / (p1 + p_pump), p1 = 1 - exp(-d/lambda) is the chance a recycled neutral\n    is ionized/charge-exchanged in the exhaust before it is pumped, lambda = v_n / (n_ex <sv>).",
+ "v_CIV_D_ms": 36098.18502238506,
+ "cases": {
+  "lo": {
+   "v_n": 30000.0,
+   "sv": 1e-13,
+   "d": 3.0,
+   "p_pump": 0.01,
+   "R_rec": 1.0
+  },
+  "nom": {
+   "v_n": 17000.0,
+   "sv": 5e-14,
+   "d": 1.0,
+   "p_pump": 0.03,
+   "R_rec": 1.0
+  },
+  "hi": {
+   "v_n": 10000.0,
+   "sv": 3e-14,
+   "d": 0.3,
+   "p_pump": 0.1,
+   "R_rec": 0.9
+  }
+ },
+ "reference_point": {
+  "throat": {
+   "lo": {
+    "case": "lo",
+    "u_over_vCIV": 184.77383269723467,
+    "u_exhaust_over_vCIV": 75.43360132110189,
+    "n_exhaust_m3": 182859047142355.22,
+    "lambda_m": 1640.6079146111426,
+    "p_capture": 0.001826919618457934,
+    "xi": 0.15447129746334903,
+    "P_CIV_W": 1323304.1149360233,
+    "n_crit_core_m3": 17516666666666.666,
+    "p_crit_core_Pa": 7.255310495e-08,
+    "f_back_allowed": 0.09996841328918732,
+    "gas_puff_n_edge_m3": 175222013537362.88
+   },
+   "nom": {
+    "case": "nom",
+    "u_over_vCIV": 184.77383269723467,
+    "u_exhaust_over_vCIV": 75.43360132110189,
+    "n_exhaust_m3": 182859047142355.22,
+    "lambda_m": 1859.355636559295,
+    "p_capture": 0.0005376761272462005,
+    "xi": 0.017606975887941825,
+    "P_CIV_W": 150833.09344003495,
+    "n_crit_core_m3": 17516666666666.666,
+    "p_crit_core_Pa": 7.255310495e-08,
+    "f_back_allowed": 0.056648767530539476,
+    "gas_puff_n_edge_m3": 309215318007110.94
+   },
+   "hi": {
+    "case": "hi",
+    "u_over_vCIV": 184.77383269723467,
+    "u_exhaust_over_vCIV": 75.43360132110189,
+    "n_exhaust_m3": 182859047142355.22,
+    "lambda_m": 1822.8976829012695,
+    "p_capture": 0.00016455960101136036,
+    "xi": 0.0014786032255337637,
+    "P_CIV_W": 12666.70096540591,
+    "n_crit_core_m3": 17516666666666.666,
+    "p_crit_core_Pa": 7.255310495e-08,
+    "f_back_allowed": 0.033322804429729104,
+    "gas_puff_n_edge_m3": 525666040612088.7
+   }
+  },
+  "mid": {
+   "lo": {
+    "case": "lo",
+    "u_over_vCIV": 184.77383269723467,
+    "u_exhaust_over_vCIV": 184.77383269723467,
+    "n_exhaust_m3": 30476507857059.203,
+    "lambda_m": 9843.647487666854,
+    "p_capture": 0.00030471864241155,
+    "xi": 0.029570787227261797,
+    "P_CIV_W": 1519938.4634812563,
+    "n_crit_core_m3": 60350000000000.0,
+    "p_crit_core_Pa": 2.4996650145000004e-07,
+    "f_back_allowed": 0.34442019459576334,
+    "gas_puff_n_edge_m3": 175222013537362.88
+   },
+   "nom": {
+    "case": "nom",
+    "u_over_vCIV": 184.77383269723467,
+    "u_exhaust_over_vCIV": 184.77383269723467,
+    "n_exhaust_m3": 30476507857059.203,
+    "lambda_m": 11156.13381935577,
+    "p_capture": 8.963277055806795e-05,
+    "xi": 0.002978858906040599,
+    "P_CIV_W": 153113.34777048678,
+    "n_crit_core_m3": 60350000000000.0,
+    "p_crit_core_Pa": 2.4996650145000004e-07,
+    "f_back_allowed": 0.19517144360426592,
+    "gas_puff_n_edge_m3": 309215318007110.94
+   },
+   "hi": {
+    "case": "hi",
+    "u_over_vCIV": 184.77383269723467,
+    "u_exhaust_over_vCIV": 184.77383269723467,
+    "n_exhaust_m3": 30476507857059.203,
+    "lambda_m": 10937.386097407618,
+    "p_capture": 2.7428480903646246e-05,
+    "xi": 0.0002467886377584363,
+    "P_CIV_W": 12684.935980783626,
+    "n_crit_core_m3": 60350000000000.0,
+    "p_crit_core_Pa": 2.4996650145000004e-07,
+    "f_back_allowed": 0.11480673153192111,
+    "gas_puff_n_edge_m3": 525666040612088.7
+   }
+  }
+ },
+ "note_fueling": "f_back < 1 means that fuelling the core by gas puffing alone would exceed n_crit_core: the fuel (rate = ion loss rate) must enter mostly as pellets or energetic beams.",
+ "MCX_note": "MCX HR mode exceeded v_CIV by >2x; reactor needs ~190x (u = 6.7e6 m/s)."
+}

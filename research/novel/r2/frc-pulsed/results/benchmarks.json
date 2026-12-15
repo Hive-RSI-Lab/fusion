@@ -1,0 +1,301 @@
+{
+ "B1_lossless_vs_spencer": [
+  {
+   "CR": 2,
+   "T_ratio_ode": 1.8497091588535608,
+   "T_ratio_spencer": 1.8219804961521322,
+   "n_ratio_ode": 2.162502132215844,
+   "n_ratio_spencer": 2.195413182768783,
+   "l_ratio_ode": 0.6089200262716044,
+   "l_ratio_spencer": 0.5997918174754192,
+   "x_ratio_ode": 0.8079330693088366,
+   "x_ratio_spencer": 0.8079330720145728
+  },
+  {
+   "CR": 3,
+   "T_ratio_ode": 2.617081958266346,
+   "T_ratio_spencer": 2.5633030218689994,
+   "n_ratio_ode": 3.4389446503853223,
+   "n_ratio_spencer": 3.5110948347565123,
+   "l_ratio_ode": 0.46434923969749586,
+   "l_ratio_spencer": 0.4548072378180876,
+   "x_ratio_ode": 0.7131706445147382,
+   "x_ratio_spencer": 0.7131706471704253
+  },
+  {
+   "CR": 5,
+   "T_ratio_ode": 4.019464396481825,
+   "T_ratio_spencer": 3.9168564924519034,
+   "n_ratio_ode": 6.219734157088718,
+   "n_ratio_spencer": 6.382669379942054,
+   "l_ratio_ode": 0.3340601770382612,
+   "l_ratio_spencer": 0.3255323726623893,
+   "x_ratio_ode": 0.6094418932920667,
+   "x_ratio_spencer": 0.6094418959022297
+  },
+  {
+   "CR": 7,
+   "T_ratio_ode": 5.313646926552031,
+   "T_ratio_spencer": 5.16518848372439,
+   "n_ratio_ode": 9.221538554838753,
+   "n_ratio_spencer": 9.48658507901502,
+   "l_ratio_ode": 0.27033221496722076,
+   "l_ratio_spencer": 0.2627793815546164,
+   "x_ratio_ode": 0.5495027014048672,
+   "x_ratio_spencer": 0.5495027039938081
+  }
+ ],
+ "B1_FRXC_LSM": {
+  "field": "0.4 -> 2 T in 55 us (OSTI 5424187) => CR <= 5 [M]",
+  "T_rise_measured": "about 4x [M] (Ma et al. 2022, citing FRX-C/LSM)",
+  "T_rise_spencer_CR5": {
+   "0.0": 4.036807244224898,
+   "0.25": 3.9168564924519034,
+   "0.5": 3.8090847171987097,
+   "1.0": 3.6238983183884783
+  },
+  "note": "Spencer T ratio at CR 5 for x_s1=0.8 over eps in [0,1]"
+ },
+ "B2_IPA_C": {
+  "inputs": {
+   "B": 2.0,
+   "Ti_keV": 3.0,
+   "Ep_J": 10000.0,
+   "psi_Wb": 0.002,
+   "rc": 0.1
+  },
+  "x_s": 0.3169202883774542,
+  "r_s": 0.03169202883774542,
+  "n": 3.311223405177837e+21,
+  "l_s": 1.9912688994803374,
+  "elong": 31.415926535897928,
+  "tau_N": 4.15406346808481e-05,
+  "N_neut_eq7": 1335693943469.1877,
+  "N_neut_eq6": 727059692005.642,
+  "published_X": 850000000000.0,
+  "ratio_eq7": 1.571404639375515,
+  "ratio_eq6": 0.8553643435360494
+ },
+ "B3_merging": [
+  {
+   "case": "C-2 (250 km/s each)",
+   "eta": 0.6,
+   "T_pre_keV": 0.0,
+   "Tt_model": 0.26093344437756605,
+   "measured": ">0.5 keV, >60% conversion [M]"
+  },
+  {
+   "case": "C-2 (250 km/s each)",
+   "eta": 0.6,
+   "T_pre_keV": 0.2,
+   "Tt_model": 0.46093344437756606,
+   "measured": ">0.5 keV, >60% conversion [M]"
+  },
+  {
+   "case": "C-2 (250 km/s each)",
+   "eta": 0.6,
+   "T_pre_keV": 0.3,
+   "Tt_model": 0.560933444377566,
+   "measured": ">0.5 keV, >60% conversion [M]"
+  },
+  {
+   "case": "C-2 (250 km/s each)",
+   "eta": 1.0,
+   "T_pre_keV": 0.0,
+   "Tt_model": 0.43488907396261006,
+   "measured": ">0.5 keV, >60% conversion [M]"
+  },
+  {
+   "case": "C-2 (250 km/s each)",
+   "eta": 1.0,
+   "T_pre_keV": 0.2,
+   "Tt_model": 0.6348890739626101,
+   "measured": ">0.5 keV, >60% conversion [M]"
+  },
+  {
+   "case": "C-2 (250 km/s each)",
+   "eta": 1.0,
+   "T_pre_keV": 0.3,
+   "Tt_model": 0.73488907396261,
+   "measured": ">0.5 keV, >60% conversion [M]"
+  },
+  {
+   "case": "C-2W (1000 km/s relative)",
+   "eta": 0.6,
+   "T_pre_keV": 0.0,
+   "Tt_model": 1.0437337775102642,
+   "measured": ">1.5 keV [M]"
+  },
+  {
+   "case": "C-2W (1000 km/s relative)",
+   "eta": 0.6,
+   "T_pre_keV": 0.2,
+   "Tt_model": 1.2437337775102641,
+   "measured": ">1.5 keV [M]"
+  },
+  {
+   "case": "C-2W (1000 km/s relative)",
+   "eta": 0.6,
+   "T_pre_keV": 0.5,
+   "Tt_model": 1.5437337775102642,
+   "measured": ">1.5 keV [M]"
+  },
+  {
+   "case": "C-2W (1000 km/s relative)",
+   "eta": 1.0,
+   "T_pre_keV": 0.0,
+   "Tt_model": 1.7395562958504402,
+   "measured": ">1.5 keV [M]"
+  },
+  {
+   "case": "C-2W (1000 km/s relative)",
+   "eta": 1.0,
+   "T_pre_keV": 0.2,
+   "Tt_model": 1.9395562958504402,
+   "measured": ">1.5 keV [M]"
+  },
+  {
+   "case": "C-2W (1000 km/s relative)",
+   "eta": 1.0,
+   "T_pre_keV": 0.5,
+   "Tt_model": 2.2395562958504405,
+   "measured": ">1.5 keV [M]"
+  }
+ ],
+ "B3_v_needed": {
+  "Tt1=1.0keV": {
+   "v_each_eta06": 489412.58759600314,
+   "v_each_eta1": 379097.3602367197
+  },
+  "Tt1=1.5keV": {
+   "v_each_eta06": 599405.5566526917,
+   "v_each_eta1": 464297.5477080122
+  },
+  "Tt1=3.0keV": {
+   "v_each_eta06": 847687.4675800311,
+   "v_each_eta1": 656615.88894524
+  },
+  "Tt1=5.0keV": {
+   "v_each_eta06": 1094359.8149087334,
+   "v_each_eta1": 847687.467580031
+  }
+ },
+ "B4_C2_confinement": {
+  "cases": [
+   {
+    "x_s": 0.6,
+    "elong": 2.0,
+    "r_s": 0.5,
+    "n": 1e+20,
+    "tauN_slough_ms": 0.7014924247785236
+   },
+   {
+    "x_s": 0.6,
+    "elong": 3.0,
+    "r_s": 0.5,
+    "n": 1e+20,
+    "tauN_slough_ms": 0.8591492495675467
+   },
+   {
+    "x_s": 0.6,
+    "elong": 5.0,
+    "r_s": 0.5,
+    "n": 1e+20,
+    "tauN_slough_ms": 1.109156911827236
+   },
+   {
+    "x_s": 0.7,
+    "elong": 2.0,
+    "r_s": 0.5,
+    "n": 1e+20,
+    "tauN_slough_ms": 0.7935611849973273
+   },
+   {
+    "x_s": 0.7,
+    "elong": 3.0,
+    "r_s": 0.5,
+    "n": 1e+20,
+    "tauN_slough_ms": 0.9719099914609084
+   },
+   {
+    "x_s": 0.7,
+    "elong": 5.0,
+    "r_s": 0.5,
+    "n": 1e+20,
+    "tauN_slough_ms": 1.2547304036468974
+   },
+   {
+    "x_s": 0.8,
+    "elong": 2.0,
+    "r_s": 0.5,
+    "n": 1e+20,
+    "tauN_slough_ms": 0.8830269833351767
+   },
+   {
+    "x_s": 0.8,
+    "elong": 3.0,
+    "r_s": 0.5,
+    "n": 1e+20,
+    "tauN_slough_ms": 1.0814827691401439
+   },
+   {
+    "x_s": 0.8,
+    "elong": 5.0,
+    "r_s": 0.5,
+    "n": 1e+20,
+    "tauN_slough_ms": 1.3961882513633526
+   }
+  ],
+  "tauN_range_ms": [
+   0.7014924247785236,
+   1.3961882513633526
+  ],
+  "measured": "diamagnetic lifetime up to 2 ms; flux decay well above LSX theta-pinch scaling; n=2 onset ~0.9 ms (C-2, PRL 105 045003) [M]",
+  "reading": "ratio lifetime/tau_N ~ 1.5-6 -> f_tau band 1-3 (lifetime is an upper bound on tau_N)"
+ },
+ "B5_ringback": [
+  {
+   "L": 6e-08,
+   "C": 1e-05,
+   "R": 0.005,
+   "Q": 15.491933384829668,
+   "eta_analytic": 0.81636425260617,
+   "eta_ode": 0.8163642526061275,
+   "I_peak_ode": 245683.16323986737,
+   "t_half": 2.4347356274602793e-06
+  },
+  {
+   "L": 6e-08,
+   "C": 1e-05,
+   "R": 0.002,
+   "Q": 38.72983346207417,
+   "eta_analytic": 0.9220808827058644,
+   "eta_ode": 0.9220808827058166,
+   "I_peak_ode": 253057.152626161,
+   "t_half": 2.433670019877367e-06
+  },
+  {
+   "L": 1e-06,
+   "C": 0.001,
+   "R": 0.001,
+   "Q": 31.62277660168379,
+   "eta_analytic": 0.9054182356260059,
+   "eta_ode": 0.9054182356259574,
+   "I_peak_ode": 617092.5363159882,
+   "t_half": 9.935830322219142e-05
+  }
+ ],
+ "B5_Q_needed": {
+  "0.8": 14.078796519492954,
+  "0.9": 29.81755199255645,
+  "0.95": 61.24762878073768,
+  "0.98": 155.5035473322654
+ },
+ "B6_C2_state": {
+  "B1_model": 0.1712706695981096,
+  "tauN1_ms": 1.1504238476573416,
+  "psi_model_mWb": 94.1609685423445,
+  "psi_measured_mWb": "~15 [M]",
+  "note": "C-2 inputs r_s 0.5 m, n_e 1e20, Tt 0.55 keV; x_s, E assumed"
+ }
+}

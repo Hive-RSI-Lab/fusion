@@ -1,0 +1,126 @@
+== benchmark
+  this model, ARC 2015                          rebco    50  P_net   140.4  overnight    3425 M$    24387 $/kWe  plant.py 3509
+  this model, ARC 2026                          rebco    50  P_net   363.3  overnight    5467 M$    15050 $/kWe  plant.py 5554
+  1costingfe forward, ARC inputs (270 MWe)      rebco    50  P_net   270.0  overnight    2540 M$     9406 $/kWe
+  this model, ARC 2015                          rebco   100  P_net   140.4  overnight    5020 M$    35749 $/kWe  plant.py 4766
+  this model, ARC 2026                          rebco   100  P_net   363.3  overnight    8276 M$    22780 $/kWe  plant.py 7767
+  1costingfe forward, ARC inputs (270 MWe)      rebco   100  P_net   270.0  overnight    3139 M$    11627 $/kWe
+  this model, ARC 2015                          rebco   200  P_net   140.4  overnight    8211 M$    58472 $/kWe  plant.py 7279
+  this model, ARC 2026                          rebco   200  P_net   363.3  overnight   13893 M$    38241 $/kWe  plant.py 12191
+  1costingfe forward, ARC inputs (270 MWe)      rebco   200  P_net   270.0  overnight    4339 M$    16069 $/kWe
+  1costingfe forward, ARC inputs at 636.75 MWe  rebco    50  P_net   636.8  overnight    3601 M$     5655 $/kWe
+  1costingfe forward, ARC inputs at 636.75 MWe  rebco   100  P_net   636.8  overnight    4200 M$     6597 $/kWe
+== ARC 2026 coil grid
+  rebco    35 k_coil 2.0  overnight    3533  coils    559
+  rebco    35 k_coil 3.0  overnight    3970  coils    838
+  rebco    35 k_coil 4.5  overnight    4625  coils   1257
+  rebco    50 k_coil 2.0  overnight    3907  coils    798
+  rebco    50 k_coil 3.0  overnight    4531  coils   1197
+  rebco    50 k_coil 4.5  overnight    5467  coils   1796
+  rebco   100 k_coil 2.0  overnight    5155  coils   1596
+  rebco   100 k_coil 3.0  overnight    6404  coils   2394
+  rebco   100 k_coil 4.5  overnight    8276  coils   3591
+== fixed floor
+  DT, superconducting              414 M$
+  DT, no magnets                   370 M$
+  D-He3, superconducting           321 M$
+== minimum units  (Q1: smallest unit with Q_eng >= 1; N50: smallest with 50 MWe net)
+  tokamak          Qmax 2.134  Q1  1858 M$ (P_fus 33 MW, Q 1.00, net 0.0 MWe)  N50  3378 M$  R0 2.20 m, B0 6.25 T
+                   N50 unit: R0 2.82 m, B0 8.20 T
+  sfs              Qmax 1.116  Q1  1324 M$ (P_fus 98 MW, Q 1.00, net 0.0 MWe)  N50  3981 M$  L 3.0 m at 2.62 Hz, bank 35 MJ
+                   N50 unit: L 8.1 m at 10.00 Hz, bank 94 MJ
+  mirror           Qmax 1.530  Q1   989 M$ (P_fus 44 MW, Q 1.00, net 0.0 MWe)  N50  3471 M$  L 8.7 m = 1 x 8.7 m, CIV+ins 0.00 MW, cryo 0.84 MWe
+                   N50 unit: L 58.5 m = 3 x 19.5 m, CIV+ins 0.00 MW, cryo 5.39 MWe
+  liquidline       Qmax 1.240  Q1  1628 M$ (P_fus 49 MW, Q 1.00, net 0.0 MWe)  N50     - M$  0.161 Hz x 304 MJ
+  magfuse          Qmax 1.254  Q1  1839 M$ (P_fus 51 MW, Q 1.00, net 0.0 MWe)  N50     - M$  0.129 Hz x 400 MJ, 108 MJ stored
+  uvfi             Qmax 1.135  Q1  1253 M$ (P_fus 84 MW, Q 1.00, net 0.0 MWe)  N50     - M$  1.84 Hz x 45.3 MJ
+  steadymag        Qmax 0.999  Q1     - M$ (P_fus - MW, Q -, net - MWe)  N50     - M$  
+  qi_stellarator   Qmax 1.026  Q1  1378 M$ (P_fus 556 MW, Q 1.00, net 0.0 MWe)  N50     - M$  P_fus 556 MW, island cost 0 (floor)
+  dhe3_st          Qmax 1.030  Q1   572 M$ (P_fus 269 MW, Q 1.00, net 0.0 MWe)  N50     - M$  P_fus 269 MW, island cost 0 (floor)
+  tokamak_H1.0     Qmax 2.134  Q1  5021 M$ (P_fus 525 MW, Q 1.97, net 140.4 MWe)  N50  5021 M$  R0 3.30 m, B0 9.20 T
+                   N50 unit: R0 3.30 m, B0 9.20 T
+  tokamak_H1.3     Qmax 2.134  Q1  3367 M$ (P_fus 206 MW, Q 1.79, net 49.5 MWe)  N50  3378 M$  R0 2.82 m, B0 8.19 T
+                   N50 unit: R0 2.82 m, B0 8.20 T
+  mirror_r2_3MV    Qmax 1.119  Q1  1832 M$ (P_fus 103 MW, Q 1.00, net 0.0 MWe)  N50 10401 M$  L 23.7 m = 2 x 11.9 m, q_max 10 MW/m2, CIV+ins 0.28 MW, cryo 2.21 MWe, 3 MV, p_f(20 m) 4.33 MW/m, Q_p 2.85
+                   N50 unit: L 192.1 m = 10 x 19.2 m, q_max 10 MW/m2, CIV+ins 3.43 MW, cryo 17.46 MWe, 3 MV, p_f(20 m) 4.33 MW/m, Q_p 2.85
+  mirror_r2_5MV    Qmax 1.602  Q1   868 M$ (P_fus 45 MW, Q 1.00, net 0.0 MWe)  N50  2476 M$  L 5.0 m = 1 x 5.0 m, q_max 10 MW/m2, CIV+ins 0.07 MW, cryo 0.55 MWe, 5 MV, p_f(20 m) 9.05 MW/m, Q_p 2.44
+                   N50 unit: L 33.7 m = 2 x 16.9 m, q_max 10 MW/m2, CIV+ins 1.07 MW, cryo 3.37 MWe, 5 MV, p_f(20 m) 9.05 MW/m, Q_p 2.44
+== vs baseline (H<=1.3)
+  plant.py coil prices   sfs             Q1 ratio 0.393  vs uncapped 0.712  N50 ratio 1.179
+  plant.py coil prices   mirror          Q1 ratio 0.294  vs uncapped 0.532  N50 ratio 1.028
+  plant.py coil prices   liquidline      Q1 ratio 0.484  vs uncapped 0.876  N50 ratio -
+  plant.py coil prices   magfuse         Q1 ratio 0.546  vs uncapped 0.990  N50 ratio -
+  plant.py coil prices   uvfi            Q1 ratio 0.372  vs uncapped 0.674  N50 ratio -
+  plant.py coil prices   steadymag       Q1 ratio -  vs uncapped -  N50 ratio -
+  plant.py coil prices   qi_stellarator  Q1 ratio 0.409  vs uncapped 0.742  N50 ratio -  (floor)
+  plant.py coil prices   dhe3_st         Q1 ratio 0.170  vs uncapped 0.308  N50 ratio -  (floor)
+  plant.py coil prices   mirror_r2_3MV   Q1 ratio 0.544  vs uncapped 0.986  N50 ratio 3.079
+  plant.py coil prices   mirror_r2_5MV   Q1 ratio 0.258  vs uncapped 0.467  N50 ratio 0.733
+  anchored coil prices   sfs             Q1 ratio 0.901  vs uncapped 1.564  N50 ratio 2.700
+  anchored coil prices   mirror          Q1 ratio 0.465  vs uncapped 0.808  N50 ratio 1.304
+  anchored coil prices   liquidline      Q1 ratio 1.108  vs uncapped 1.923  N50 ratio -
+  anchored coil prices   magfuse         Q1 ratio 1.252  vs uncapped 2.172  N50 ratio -
+  anchored coil prices   uvfi            Q1 ratio 0.853  vs uncapped 1.480  N50 ratio -
+  anchored coil prices   steadymag       Q1 ratio -  vs uncapped -  N50 ratio -
+  anchored coil prices   qi_stellarator  Q1 ratio 0.938  vs uncapped 1.627  N50 ratio -  (floor)
+  anchored coil prices   dhe3_st         Q1 ratio 0.389  vs uncapped 0.675  N50 ratio -  (floor)
+  anchored coil prices   mirror_r2_3MV   Q1 ratio 0.748  vs uncapped 1.298  N50 ratio 3.592
+  anchored coil prices   mirror_r2_5MV   Q1 ratio 0.433  vs uncapped 0.751  N50 ratio 1.049
+== N50 tornado, 5 MV mirror / H<=1.3 tokamak
+  central: central ratio 0.733 (L 33.7 m = 2 x 16.9 m, q_max 10 MW/m2, CIV+ins 1.07 MW, cryo 3.37 MWe, 5 MV, p_f(20 m) 9.05 MW/m, Q_p 2.44)
+    eta_th           0.35 -> 1.074       0.45 -> 0.611
+    rebco            35.0 -> 0.921      300.0 -> 0.593
+    q_max             5.0 -> 0.886       20.0 -> 0.676
+    eta_in            0.8 -> 0.898       0.95 -> 0.699
+    k_coil            2.0 -> 0.877        6.0 -> 0.688
+    M                1.05 -> 0.793        1.2 -> 0.654
+    k_throat          1.0 -> 0.677        4.0 -> 0.789
+    k_cryo            0.5 -> 0.711        2.0 -> 0.817
+    f_pump          0.005 -> 0.723       0.03 -> 0.800
+    P_site_floor      3.0 -> 0.733       10.0 -> 0.786
+    c_insul           5.0 -> 0.719       50.0 -> 0.761
+    k_hv              1.0 -> 0.721        5.0 -> 0.744
+    fh_floor         30.0 -> 0.730      186.0 -> 0.746
+    ic_floor         10.0 -> 0.734       85.0 -> 0.740
+    P_fuel_floor      1.0 -> 0.735        4.0 -> 0.739
+    T_build           4.0 -> 0.734        8.0 -> 0.732
+    c_charge          0.1 -> 0.733        0.3 -> 0.733
+    all_mirror_adverse   ratio 2.429  (L 92.9 m = 10 x 9.3 m, q_max 5 MW/m2, CIV+ins 0.87 MW, cryo 18.60 MWe, 5 MV, p_f(20 m) 7.32 MW/m, Q_p 5.09)
+    all_adverse          ratio 2.974  (L 119.3 m = 12 x 9.9 m, q_max 5 MW/m2, CIV+ins 1.16 MW, cryo 23.78 MWe, 5 MV, p_f(20 m) 7.32 MW/m, Q_p 5.09)
+  anchored: central ratio 1.049 (L 33.7 m = 2 x 16.9 m, q_max 10 MW/m2, CIV+ins 1.07 MW, cryo 3.37 MWe, 5 MV, p_f(20 m) 9.05 MW/m, Q_p 2.44)
+    eta_th           0.35 -> 1.420       0.45 -> 0.889
+    eta_in            0.8 -> 1.223       0.95 -> 1.003
+    q_max             5.0 -> 1.157       20.0 -> 1.004
+    M                1.05 -> 1.092        1.2 -> 0.950
+    k_cryo            0.5 -> 1.013        2.0 -> 1.138
+    c_insul           5.0 -> 1.017       50.0 -> 1.113
+    f_pump          0.005 -> 1.036       0.03 -> 1.100
+    k_hv              1.0 -> 1.023        5.0 -> 1.076
+    k_throat          1.0 -> 1.029        4.0 -> 1.069
+    P_site_floor      3.0 -> 1.049       10.0 -> 1.083
+    ic_floor         10.0 -> 1.053       85.0 -> 1.046
+    fh_floor         30.0 -> 1.051      186.0 -> 1.044
+    P_fuel_floor      1.0 -> 1.052        4.0 -> 1.055
+    T_build           4.0 -> 1.050        8.0 -> 1.049
+    c_charge          0.1 -> 1.049        0.3 -> 1.049
+    all_mirror_adverse   ratio 2.877  (L 92.9 m = 10 x 9.3 m, q_max 5 MW/m2, CIV+ins 0.87 MW, cryo 18.60 MWe, 5 MV, p_f(20 m) 7.32 MW/m, Q_p 5.09)
+    all_adverse          ratio 3.416  (L 119.3 m = 12 x 9.9 m, q_max 5 MW/m2, CIV+ins 1.16 MW, cryo 23.78 MWe, 5 MV, p_f(20 m) 7.32 MW/m, Q_p 5.09)
+== T_build check (uniform 6 yr vs old per-concept)
+  central/sfs                      T_old 4.0  Q1 1324 -> 1256  N50 3981 -> 3779
+  central/mirror                   T_old 5.0  Q1 989 -> 963  N50 3471 -> 3380
+  central/liquidline               T_old 6.0  Q1 1628 -> 1628  N50 - -> -
+  central/magfuse                  T_old 6.0  Q1 1839 -> 1839  N50 - -> -
+  central/uvfi                     T_old 5.0  Q1 1253 -> 1221  N50 - -> -
+  central/steadymag                T_old 5.0  Q1 - -> -  N50 - -> -
+  central/qi_stellarator           T_old 8.0  Q1 1378 -> 1444  N50 - -> -
+  central/dhe3_st                  T_old 6.0  Q1 572 -> 572  N50 - -> -
+  central/mirror_r2_5MV            T_old 5.0  Q1 868 -> 846  N50 2476 -> 2412
+  anchored/sfs                     T_old 4.0  Q1 1324 -> 1256  N50 3981 -> 3779
+  anchored/mirror                  T_old 5.0  Q1 684 -> 667  N50 1922 -> 1873
+  anchored/liquidline              T_old 6.0  Q1 1628 -> 1628  N50 - -> -
+  anchored/magfuse                 T_old 6.0  Q1 1839 -> 1839  N50 - -> -
+  anchored/uvfi                    T_old 5.0  Q1 1253 -> 1221  N50 - -> -
+  anchored/steadymag               T_old 5.0  Q1 - -> -  N50 - -> -
+  anchored/qi_stellarator          T_old 8.0  Q1 1378 -> 1444  N50 - -> -
+  anchored/dhe3_st                 T_old 6.0  Q1 572 -> 572  N50 - -> -
+  anchored/mirror_r2_5MV           T_old 5.0  Q1 636 -> 620  N50 1547 -> 1508

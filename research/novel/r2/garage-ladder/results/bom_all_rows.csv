@@ -1,0 +1,54 @@
+rung,item,qty,unit_price,currency,unit_low_cad,unit_high_cad,url,opened,status,notes
+group:fusor,"Existing fusor: chamber, pumps, 40-50 kV supply, D2 feed, He-3 counter, survey meter, interlocks",1,,CAD,29168.38,47132.37,fusor/BOM.csv,,reuse,"low = priced rows of fusor/BOM.csv, high = its TOTAL row with estimates"
+group:pulsed_platform,"UltraVolt 30C24-P125 capacitor charger, 30 kV 125 W, 24 V in",1,2246.64,USD,3241.452192,3241.452192,https://www.electronicsdatasheets.com/parts/ultravolt/30C24-P125,2026-12-14,priced,"Arrow price on the page (DigiKey 2,774.29, Mouser 2,877.07)"
+group:pulsed_platform,"Hofstra FLASH triggered spark gap, 5-50 kV, 100 kA max, 18 nH",1,1678.0,USD,2421.0184,2421.0184,https://www.hofstragroup.com/triggered-spark-gaps.html,2026-12-14,priced,"~1,500 C cumulative between maintenance (page); 100 kA peak each: the platform carries one, rungs that need more buy parallel gaps (switch.py, bom extra-gap rows)"
+group:pulsed_platform,"Trigger generator, 20-30 kV pulse for the spark gap",1,,CAD,300.0,1500.0,,,assumption,
+group:pulsed_platform,Dump resistor and HV relay (normally-closed crowbar to ground),1,,CAD,400.0,1500.0,,,assumption,
+group:pulsed_platform,"Parallel-plate collector, Mylar/Kapton insulation, clamps",1,,CAD,300.0,900.0,,,assumption,
+group:pulsed_platform,Rogowski coil with integrator,1,,CAD,50.0,150.0,,,assumption,
+group:pulsed_platform,HV resistive divider 30 kV,1,,CAD,300.0,1200.0,,,assumption,
+group:pulsed_platform,"Enclosure, door interlock, key switch, beacon",1,,CAD,500.0,1500.0,,,assumption,
+group:pulsed_platform,24 V supply for charger and controller,1,,CAD,100.0,250.0,,,assumption,
+group:pulsed_platform,"Rigol DHO804 oscilloscope, 70 MHz, 4 ch, 1.25 GSa/s",1,459.0,USD,662.2452000000001,662.2452000000001,https://www.transcat.com/rigol-dho804-70mhz-1-25gsa-s-4-channels,2026-12-14,priced,"currency not labelled on the page, taken as USD"
+group:bank_195uF,"CFO 32349 capacitor, 195 uF measured (206 nominal), 22 kV, 40 nH, used as-is",1,695.0,USD,1002.7460000000001,1002.7460000000001,https://www.surplussales.com/Capacitors/MaxwellList.html,2026-12-14,priced,nameplate 47 kJ at 22 kV; used 2.4-14 kJ at 5-12 kV; reversal rating not stated (gate before R2)
+group:bank_195uF,Reversal gate: hard limit on the charger program input and an overvoltage comparator tripping the dump relay,1,,CAD,50.0,300.0,,,assumption,review issue E
+group:pulsed_detectors,EPIC plastic scintillator 50x50 mm (EJ-200/BC-408 equivalent),1,145.0,USD,209.20600000000002,209.20600000000002,https://www.epic-scintillator.com/Plastic-scintillator/diameter-50x50mm,2026-12-14,priced,time-resolved hard X-ray / neutron TOF on the pinch rungs
+group:pulsed_detectors,onsemi MICROFJ-60035-TSV SiPM 6 mm,4,64.45-70.77,USD,92.98846,102.106956,https://www.findchips.com/search/MICROFJ-60035-TSV-TR,2026-12-14,priced,Newark/Avnet range on findchips
+group:pulsed_detectors,SiPM bias and summing board,1,,CAD,50.0,200.0,,,assumption,
+group:demos_chamber,"demos #2 glow-paschen chamber, pump and 2 kV supply",1,,CAD,700.0,1200.0,demos/README.md,,reuse,"estimate in demos/README.md, not an opened price"
+R0,"HDPE moderator block and fixture for the fusor's He-3 counter (fixed geometry, 0.5 m)",1,,CAD,100.0,300.0,,,assumption,
+R0,"BTI bubble detectors, pair (cross-calibration of the He-3 efficiency)",1,,CAD,300.0,600.0,,,assumption,fusor/BOM.csv lists them quote-only
+R1,"Advent TI2275 Ti foil 0.025 mm, 99.6% (50x50 GBP 118, 100x100 GBP 146)",1,118.0-146.0,GBP,218.9372,270.8884,https://www.advent-rm.com/en-GB/Products/Pure-Metals/Titanium/Form/Foil/Line/TI2275,2026-12-14,priced,
+R1,Advent PD1961 Pd foil 0.025 mm 99.95% (smallest size),1,281.0,GBP,521.3674,521.3674,https://www.advent-rm.com/en-GB/Products/Pure-Metals/Palladium/Form/Foil/Line/PD1961,2026-12-14,priced,"second target: loading fraction differs from Ti, tests the loading term"
+R1,Water-cooled Cu target holder,1,,CAD,150.0,600.0,,,assumption,
+R1,Secondary-electron suppressor ring and bias,1,,CAD,100.0,400.0,,,assumption,
+R1,Target HV/cooling feedthrough,1,,CAD,150.0,400.0,,,assumption,
+R1,Thermocouple on the target,1,,CAD,20.0,60.0,,,assumption,
+R1,"Thermo 000360.FH Ti foil 0.025 mm, 25x75 mm",1,224.65,CAD,224.65,224.65,https://www.thermofisher.com/order/catalog/product/000360.FH,2026-12-14,alternative,"alternative to TI2275, not in totals"
+R2,"Dummy load inductor, 100 nH air-core strap, with 1-25 mOhm shunt set",1,,CAD,50.0,200.0,,,assumption,
+R2,"Hofstra FLASH triggered spark gap, extra unit in parallel",2,1678.0,USD,2421.0184,2421.0184,https://www.hofstragroup.com/triggered-spark-gaps.html,2026-12-14,priced,"extra gaps alone 1-2, in ladder 1-2 (need allocation); qty = high end"
+R2,Per extra gap: trigger fan-out (isolation/coupling) and busbar header share,2,,CAD,250.0,900.0,,,assumption,review issue A; current sharing between parallel gaps is not tested here
+R4,SFS electrodes and nozzle (Cu/W insert),1,,CAD,600.0,2000.0,,,assumption,
+R4,Insulator (alumina or Lexan),1,,CAD,100.0,400.0,,,assumption,
+R4,Fast gas-puff valve,1,,CAD,150.0,800.0,,,assumption,
+R4,B-dot probes x4 (m=0/m=1 on the column),1,,CAD,50.0,200.0,,,assumption,
+R4,He cylinder and regulator (first light on He),1,,CAD,150.0,400.0,,,assumption,
+R4,"Hofstra FLASH triggered spark gap, extra unit in parallel",3,1678.0,USD,2421.0184,2421.0184,https://www.hofstragroup.com/triggered-spark-gaps.html,2026-12-14,priced,"extra gaps alone 1-3, in ladder 0-1 (need allocation); qty = high end"
+R4,Per extra gap: trigger fan-out (isolation/coupling) and busbar header share,3,,CAD,250.0,900.0,,,assumption,review issue A; current sharing between parallel gaps is not tested here
+R3a,"CFO 31161 capacitor 0.7 uF 50 kV 20 nH (315 J at 30 kV, PF-400J class)",1,1400.0,USD,2019.92,2019.92,https://www.surplussales.com/Capacitors/MaxwellList.html,2026-12-14,priced,
+R3a,"DPF anode/cathode (Cu, PF-400J geometry)",1,,CAD,200.0,800.0,,,assumption,
+R3a,Pyrex insulator sleeve,1,,CAD,30.0,150.0,,,assumption,
+R3a,"Hofstra FLASH triggered spark gap, extra unit in parallel",1,1678.0,USD,2421.0184,2421.0184,https://www.hofstragroup.com/triggered-spark-gaps.html,2026-12-14,priced,"extra gaps alone 1-1, in ladder 0-0 (need allocation); qty = high end"
+R3a,Per extra gap: trigger fan-out (isolation/coupling) and busbar header share,1,,CAD,250.0,900.0,,,assumption,review issue A; current sharing between parallel gaps is not tested here
+R3b,"Long-anode DPF head, 0.45-0.55 m anode, 18.5/40 mm radii",1,,CAD,800.0,2500.0,,,assumption,
+R3b,Pyrex insulator sleeve,1,,CAD,30.0,150.0,,,assumption,
+R3b,"Hofstra FLASH triggered spark gap, extra unit in parallel",3,1678.0,USD,2421.0184,2421.0184,https://www.hofstragroup.com/triggered-spark-gaps.html,2026-12-14,priced,"extra gaps alone 2-3, in ladder 1-0 (need allocation); qty = high end"
+R3b,Per extra gap: trigger fan-out (isolation/coupling) and busbar header share,3,,CAD,250.0,900.0,,,assumption,review issue A; current sharing between parallel gaps is not tested here
+R5,"Magnet4less NR023 N42 ring 3 in OD x 1.75 in ID x 1 in, axial",2,111.0,USD,160.1508,160.1508,https://www.magnet4less.com/strong-neodymium-ring-3-in-od-x-1.75-in-id-x-1-in-rare-earth-n42,2026-12-14,priced,1 ring per stack (mirror.py pick)
+R5,Glass tube 40 mm ID,1,,CAD,80.0,250.0,,,assumption,
+R5,Central rod and HV feedthrough,1,,CAD,100.0,400.0,,,assumption,
+R5,600 V bias supply (clamp is <= 178 V),1,,CAD,300.0,1200.0,,,assumption,
+R5,H2/He/Ar lecture bottles,1,,CAD,200.0,600.0,,,assumption,
+R5,Magnet fixture (non-magnetic),1,,CAD,100.0,300.0,,,assumption,
+Orbitron,Orbitron anode wire and cylindrical cathode,1,,CAD,300.0,1000.0,,,assumption,
+Orbitron,Second HV feedthrough,1,,CAD,150.0,400.0,,,assumption,

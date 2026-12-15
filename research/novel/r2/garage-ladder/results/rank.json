@@ -1,0 +1,1032 @@
+{
+ "info_nominal": {
+  "R0": {
+   "bits": 2.5822854087678904,
+   "per_scenario": [
+    2.5822119739942644,
+    2.5823168804141274,
+    2.5823273718952793
+   ],
+   "prior_width": 2.0,
+   "unit": "decades of n/s"
+  },
+  "Orbitron": {
+   "bits": 2.5822854087678904,
+   "per_scenario": [
+    2.5822119739942644,
+    2.5823168804141274,
+    2.5823273718952793
+   ],
+   "prior_width": 2.0,
+   "unit": "decades of n/s"
+  },
+  "R1": {
+   "bits": 3.242010223901873,
+   "per_scenario": [
+    3.241956153022097,
+    3.2420372593417612,
+    3.2420372593417612
+   ],
+   "prior_width": 3.159532384473721,
+   "unit": "decades of n/s (p10-p90 of the model prior)"
+  },
+  "R3a": {
+   "bits": 0.8378568124926945,
+   "per_scenario": [
+    0.8378568124926946,
+    0.8378568124926946,
+    0.8378568124926946
+   ],
+   "prior_width": 0.6036186673293685,
+   "unit": "decades of n/shot",
+   "scatter_ln": 0.75
+  },
+  "R3b": {
+   "bits": 2.8993907561950323,
+   "per_scenario": [
+    2.8993907561950323,
+    2.8993907561950323,
+    2.8993907561950323
+   ],
+   "prior_width": 2.5196848011584043,
+   "unit": "decades of n/shot",
+   "scatter_ln": 0.75
+  },
+  "R4": {
+   "bits": 4.607590251227153,
+   "per_scenario": [
+    3.615215039655193,
+    3.6054629174714705,
+    3.602092796554794
+   ],
+   "prior_width": 4.092227927438584,
+   "unit": "decades of n/shot at a 100 kA pinch",
+   "scatter_ln": 0.75,
+   "S_100kA": [
+    22.482314905030837,
+    105438.09048453232,
+    278015.46448798844
+   ],
+   "bits_yield": 3.6075902512271525,
+   "bits_stability": 1.0
+  },
+  "R2": {
+   "bits": 4.688376205677351,
+   "prior_width": 0.6867834606184227,
+   "unit": "k (linear)",
+   "k_prior": [
+    0.12497578717039198,
+    0.8117592477888147
+   ],
+   "E_return_prior": [
+    0.015618947378859114,
+    0.6589530763706622
+   ],
+   "shots": 50,
+   "bits_one_gap_dummy": 4.172184648324989,
+   "k_prior_one_gap_dummy": [
+    0.42555108852186935,
+    0.9057605200001699
+   ]
+  },
+  "R5": {
+   "bits": 3.0997189001552523,
+   "prior_width": 0.9542425094393249,
+   "unit": "decades of V_clamp",
+   "note": "no confinement bits: gap/rho_i < 3 for every design"
+  }
+ },
+ "Q": {
+  "R0": {
+   "n_per_J": [
+    12.5,
+    166.66666666666666,
+    2500.0
+   ],
+   "Q_sci": [
+    1.461986178525e-11,
+    1.9493149047e-10,
+    2.92397235705e-09
+   ],
+   "Q_eng": [
+    2.4122771945662505e-12,
+    5.321629689831e-11,
+    1.1842088046052501e-09
+   ]
+  },
+  "Orbitron": {
+   "n_per_J": [
+    12.5,
+    166.66666666666666,
+    2500.0
+   ],
+   "Q_sci": [
+    1.461986178525e-11,
+    1.9493149047e-10,
+    2.92397235705e-09
+   ],
+   "Q_eng": [
+    2.4122771945662505e-12,
+    5.321629689831e-11,
+    1.1842088046052501e-09
+   ]
+  },
+  "R1": {
+   "n_per_J": [
+    69.85223686996687,
+    2500.0,
+    2500.0
+   ],
+   "Q_sci": [
+    8.169840387435678e-11,
+    2.92397235705e-09,
+    2.92397235705e-09
+   ],
+   "Q_eng": [
+    1.3480236639268869e-11,
+    7.982444534746499e-10,
+    1.1842088046052501e-09
+   ],
+   "model_uncapped_n_per_J": [
+    8.808724427869729,
+    484613.4881425305
+   ]
+  },
+  "R3a": {
+   "n_per_J": [
+    530.404719672812,
+    1062.7147624970396,
+    2129.247015610652
+   ],
+   "Q_sci": [
+    6.203554953488627e-10,
+    1.24293943558812e-09,
+    2.4903437659907027e-09
+   ],
+   "Q_eng": [
+    1.0235865673256235e-10,
+    3.3932246591555674e-10,
+    1.0085892252262346e-09
+   ]
+  },
+  "R3b": {
+   "n_per_J": [
+    335.2565424368398,
+    6098.452736090259,
+    110933.33333333336
+   ],
+   "Q_sci": [
+    3.9211234504219196e-10,
+    7.132682888441543e-09,
+    1.2974640005683204e-07
+   ],
+   "Q_eng": [
+    6.469853693196168e-11,
+    1.9472224285445415e-09,
+    5.2547292023016977e-08
+   ]
+  },
+  "R4": {
+   "n_per_J": [
+    0.0027234451474312422,
+    12.77247726034918,
+    177.5500186241946
+   ],
+   "Q_sci": [
+    3.1853113308123656e-15,
+    1.493854817612429e-11,
+    2.0766053858034306e-10
+   ],
+   "Q_eng": [
+    5.255763695840404e-16,
+    4.0782236520819305e-12,
+    8.410251812503894e-11
+   ],
+   "n_per_J_100kA_model": [
+    0.0035945625902894566,
+    114.05762645661065
+   ]
+  }
+ },
+ "rank_nominal": [
+  {
+   "cost_basis": "alone_on_existing_lab_cad",
+   "rank": 1,
+   "rung": "R0",
+   "tier": "calibration",
+   "bits": 2.5822854087678904,
+   "weight": 0.3,
+   "cost_lo_cad": 400.0,
+   "cost_hi_cad": 900.0,
+   "weighted_bits_per_kCAD": 1.2911427043839452,
+   "what": "He-3 efficiency and fusor n/J: the absolute scale every later neutron number hangs on"
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad",
+   "rank": 2,
+   "rung": "R1",
+   "tier": "calibration",
+   "bits": 3.242010223901873,
+   "weight": 0.3,
+   "cost_lo_cad": 1160.3046,
+   "cost_hi_cad": 2252.2558,
+   "weighted_bits_per_kCAD": 0.6016456358615763,
+   "what": "beam-target thick-target yield model (stopping + loading) used by beam-driven and hot-ion families"
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad",
+   "rank": 3,
+   "rung": "Orbitron",
+   "tier": "training",
+   "bits": 2.5822854087678904,
+   "weight": 0.1,
+   "cost_lo_cad": 450.0,
+   "cost_hi_cad": 1400.0,
+   "weighted_bits_per_kCAD": 0.32533738122812417,
+   "what": "IEC variant; family killed in r1 (Polywell/cusp row), same yield class as the fusor"
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad",
+   "rank": 4,
+   "rung": "R4",
+   "tier": "gate",
+   "bits": 4.607590251227153,
+   "weight": 1.0,
+   "cost_lo_cad": 13679.640032,
+   "cost_hi_cad": 29208.150815999998,
+   "weighted_bits_per_kCAD": 0.23050719440526574,
+   "what": "SFS yield at 100-150 kA (exponent n) and column stability during current ramp-down: r1 #1 and #10"
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad",
+   "rank": 5,
+   "rung": "R5",
+   "tier": "training",
+   "bits": 3.0997189001552523,
+   "weight": 0.1,
+   "cost_lo_cad": 1100.3016,
+   "cost_hi_cad": 3070.3016,
+   "weighted_bits_per_kCAD": 0.16864595136282645,
+   "what": "CIV clamp only; ions unmagnetised so no centrifugal confinement information (mirror.py)"
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad",
+   "rank": 6,
+   "rung": "R2",
+   "tier": "commissioning",
+   "bits": 4.688376205677351,
+   "weight": 0.5,
+   "cost_lo_cad": 12048.480192000003,
+   "cost_hi_cad": 21469.498592000004,
+   "weighted_bits_per_kCAD": 0.14575228517604302,
+   "what": "ring-back recovery fraction k vs circuit resistance: r1 #1 decisive question, circuit half"
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad",
+   "rank": 7,
+   "rung": "R3b",
+   "tier": "calibration",
+   "bits": 2.8993907561950323,
+   "weight": 0.3,
+   "cost_lo_cad": 16130.658432,
+   "cost_hi_cad": 28058.150815999998,
+   "weighted_bits_per_kCAD": 0.04088579384546568,
+   "what": "DPF yield at 3.5 kJ on the shared bank; focus-jets-ct track"
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad",
+   "rank": 8,
+   "rung": "R3a",
+   "tier": "calibration",
+   "bits": 0.8378568124926945,
+   "weight": 0.3,
+   "cost_lo_cad": 13826.814032000002,
+   "cost_hi_cad": 20433.288016000002,
+   "weighted_bits_per_kCAD": 0.014954120324235558,
+   "what": "pulsed detector timing/efficiency on a device with a published yield (PF-400J class); focus-jets-ct track"
+  },
+  {
+   "cost_basis": "ladder_marginal_cad",
+   "rank": 1,
+   "rung": "R0",
+   "tier": "calibration",
+   "bits": 2.5822854087678904,
+   "weight": 0.3,
+   "cost_lo_cad": 400.0,
+   "cost_hi_cad": 900.0,
+   "weighted_bits_per_kCAD": 1.2911427043839452,
+   "what": "He-3 efficiency and fusor n/J: the absolute scale every later neutron number hangs on"
+  },
+  {
+   "cost_basis": "ladder_marginal_cad",
+   "rank": 2,
+   "rung": "R4",
+   "tier": "gate",
+   "bits": 4.607590251227153,
+   "weight": 1.0,
+   "cost_lo_cad": 1681.15984,
+   "cost_hi_cad": 7938.652224,
+   "weighted_bits_per_kCAD": 1.261234839381953,
+   "what": "SFS yield at 100-150 kA (exponent n) and column stability during current ramp-down: r1 #1 and #10"
+  },
+  {
+   "cost_basis": "ladder_marginal_cad",
+   "rank": 3,
+   "rung": "R1",
+   "tier": "calibration",
+   "bits": 3.242010223901873,
+   "weight": 0.3,
+   "cost_lo_cad": 1160.3046,
+   "cost_hi_cad": 2252.2558,
+   "weighted_bits_per_kCAD": 0.6016456358615763,
+   "what": "beam-target thick-target yield model (stopping + loading) used by beam-driven and hot-ion families"
+  },
+  {
+   "cost_basis": "ladder_marginal_cad",
+   "rank": 4,
+   "rung": "Orbitron",
+   "tier": "training",
+   "bits": 2.5822854087678904,
+   "weight": 0.1,
+   "cost_lo_cad": 450.0,
+   "cost_hi_cad": 1400.0,
+   "weighted_bits_per_kCAD": 0.32533738122812417,
+   "what": "IEC variant; family killed in r1 (Polywell/cusp row), same yield class as the fusor"
+  },
+  {
+   "cost_basis": "ladder_marginal_cad",
+   "rank": 5,
+   "rung": "R3b",
+   "tier": "calibration",
+   "bits": 2.8993907561950323,
+   "weight": 0.3,
+   "cost_lo_cad": 2650.0,
+   "cost_hi_cad": 3501.0184,
+   "weighted_bits_per_kCAD": 0.28556690266084683,
+   "what": "DPF yield at 3.5 kJ on the shared bank; focus-jets-ct track"
+  },
+  {
+   "cost_basis": "ladder_marginal_cad",
+   "rank": 6,
+   "rung": "R5",
+   "tier": "training",
+   "bits": 3.0997189001552523,
+   "weight": 0.1,
+   "cost_lo_cad": 1100.3016,
+   "cost_hi_cad": 3070.3016,
+   "weighted_bits_per_kCAD": 0.16864595136282645,
+   "what": "CIV clamp only; ions unmagnetised so no centrifugal confinement information (mirror.py)"
+  },
+  {
+   "cost_basis": "ladder_marginal_cad",
+   "rank": 7,
+   "rung": "R2",
+   "tier": "commissioning",
+   "bits": 4.688376205677351,
+   "weight": 0.5,
+   "cost_lo_cad": 12048.480192000003,
+   "cost_hi_cad": 21469.498592000004,
+   "weighted_bits_per_kCAD": 0.14575228517604302,
+   "what": "ring-back recovery fraction k vs circuit resistance: r1 #1 decisive question, circuit half"
+  },
+  {
+   "cost_basis": "ladder_marginal_cad",
+   "rank": 8,
+   "rung": "R3a",
+   "tier": "calibration",
+   "bits": 0.8378568124926945,
+   "weight": 0.3,
+   "cost_lo_cad": 2249.92,
+   "cost_hi_cad": 2969.92,
+   "weighted_bits_per_kCAD": 0.09723780490321687,
+   "what": "pulsed detector timing/efficiency on a device with a published yield (PF-400J class); focus-jets-ct track"
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad_r4pays",
+   "rank": 1,
+   "rung": "R0",
+   "tier": "calibration",
+   "bits": 2.5822854087678904,
+   "weight": 0.3,
+   "cost_lo_cad": 400.0,
+   "cost_hi_cad": 900.0,
+   "weighted_bits_per_kCAD": 1.2911427043839452,
+   "what": "He-3 efficiency and fusor n/J: the absolute scale every later neutron number hangs on"
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad_r4pays",
+   "rank": 2,
+   "rung": "R1",
+   "tier": "calibration",
+   "bits": 3.242010223901873,
+   "weight": 0.3,
+   "cost_lo_cad": 1160.3046,
+   "cost_hi_cad": 2252.2558,
+   "weighted_bits_per_kCAD": 0.6016456358615763,
+   "what": "beam-target thick-target yield model (stopping + loading) used by beam-driven and hot-ion families"
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad_r4pays",
+   "rank": 3,
+   "rung": "Orbitron",
+   "tier": "training",
+   "bits": 2.5822854087678904,
+   "weight": 0.1,
+   "cost_lo_cad": 450.0,
+   "cost_hi_cad": 1400.0,
+   "weighted_bits_per_kCAD": 0.32533738122812417,
+   "what": "IEC variant; family killed in r1 (Polywell/cusp row), same yield class as the fusor"
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad_r4pays",
+   "rank": 4,
+   "rung": "R4",
+   "tier": "gate",
+   "bits": 4.607590251227153,
+   "weight": 1.0,
+   "cost_lo_cad": 13679.640032,
+   "cost_hi_cad": 29208.150815999998,
+   "weighted_bits_per_kCAD": 0.23050719440526574,
+   "what": "SFS yield at 100-150 kA (exponent n) and column stability during current ramp-down: r1 #1 and #10"
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad_r4pays",
+   "rank": 5,
+   "rung": "R2",
+   "tier": "commissioning",
+   "bits": 4.172184648324989,
+   "weight": 0.5,
+   "cost_lo_cad": 9377.461792000002,
+   "cost_hi_cad": 14827.461792000002,
+   "weighted_bits_per_kCAD": 0.1769120710328076,
+   "what": "ring-back recovery fraction k vs circuit resistance: r1 #1 decisive question, circuit half"
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad_r4pays",
+   "rank": 6,
+   "rung": "R5",
+   "tier": "training",
+   "bits": 3.0997189001552523,
+   "weight": 0.1,
+   "cost_lo_cad": 1100.3016,
+   "cost_hi_cad": 3070.3016,
+   "weighted_bits_per_kCAD": 0.16864595136282645,
+   "what": "CIV clamp only; ions unmagnetised so no centrifugal confinement information (mirror.py)"
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad_r4pays",
+   "rank": 7,
+   "rung": "R3b",
+   "tier": "calibration",
+   "bits": 2.8993907561950323,
+   "weight": 0.3,
+   "cost_lo_cad": 16130.658432,
+   "cost_hi_cad": 28058.150815999998,
+   "weighted_bits_per_kCAD": 0.04088579384546568,
+   "what": "DPF yield at 3.5 kJ on the shared bank; focus-jets-ct track"
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad_r4pays",
+   "rank": 8,
+   "rung": "R3a",
+   "tier": "calibration",
+   "bits": 0.8378568124926945,
+   "weight": 0.3,
+   "cost_lo_cad": 13826.814032000002,
+   "cost_hi_cad": 20433.288016000002,
+   "weighted_bits_per_kCAD": 0.014954120324235558,
+   "what": "pulsed detector timing/efficiency on a device with a published yield (PF-400J class); focus-jets-ct track"
+  },
+  {
+   "cost_basis": "ladder_marginal_cad_r4pays",
+   "rank": 1,
+   "rung": "R0",
+   "tier": "calibration",
+   "bits": 2.5822854087678904,
+   "weight": 0.3,
+   "cost_lo_cad": 400.0,
+   "cost_hi_cad": 900.0,
+   "weighted_bits_per_kCAD": 1.2911427043839452,
+   "what": "He-3 efficiency and fusor n/J: the absolute scale every later neutron number hangs on"
+  },
+  {
+   "cost_basis": "ladder_marginal_cad_r4pays",
+   "rank": 2,
+   "rung": "R1",
+   "tier": "calibration",
+   "bits": 3.242010223901873,
+   "weight": 0.3,
+   "cost_lo_cad": 1160.3046,
+   "cost_hi_cad": 2252.2558,
+   "weighted_bits_per_kCAD": 0.6016456358615763,
+   "what": "beam-target thick-target yield model (stopping + loading) used by beam-driven and hot-ion families"
+  },
+  {
+   "cost_basis": "ladder_marginal_cad_r4pays",
+   "rank": 3,
+   "rung": "R4",
+   "tier": "gate",
+   "bits": 4.607590251227153,
+   "weight": 1.0,
+   "cost_lo_cad": 4352.17824,
+   "cost_hi_cad": 14580.689024,
+   "weighted_bits_per_kCAD": 0.5784042699330209,
+   "what": "SFS yield at 100-150 kA (exponent n) and column stability during current ramp-down: r1 #1 and #10"
+  },
+  {
+   "cost_basis": "ladder_marginal_cad_r4pays",
+   "rank": 4,
+   "rung": "Orbitron",
+   "tier": "training",
+   "bits": 2.5822854087678904,
+   "weight": 0.1,
+   "cost_lo_cad": 450.0,
+   "cost_hi_cad": 1400.0,
+   "weighted_bits_per_kCAD": 0.32533738122812417,
+   "what": "IEC variant; family killed in r1 (Polywell/cusp row), same yield class as the fusor"
+  },
+  {
+   "cost_basis": "ladder_marginal_cad_r4pays",
+   "rank": 5,
+   "rung": "R3b",
+   "tier": "calibration",
+   "bits": 2.8993907561950323,
+   "weight": 0.3,
+   "cost_lo_cad": 2650.0,
+   "cost_hi_cad": 3501.0184,
+   "weighted_bits_per_kCAD": 0.28556690266084683,
+   "what": "DPF yield at 3.5 kJ on the shared bank; focus-jets-ct track"
+  },
+  {
+   "cost_basis": "ladder_marginal_cad_r4pays",
+   "rank": 6,
+   "rung": "R2",
+   "tier": "commissioning",
+   "bits": 4.172184648324989,
+   "weight": 0.5,
+   "cost_lo_cad": 9377.461792000002,
+   "cost_hi_cad": 14827.461792000002,
+   "weighted_bits_per_kCAD": 0.1769120710328076,
+   "what": "ring-back recovery fraction k vs circuit resistance: r1 #1 decisive question, circuit half"
+  },
+  {
+   "cost_basis": "ladder_marginal_cad_r4pays",
+   "rank": 7,
+   "rung": "R5",
+   "tier": "training",
+   "bits": 3.0997189001552523,
+   "weight": 0.1,
+   "cost_lo_cad": 1100.3016,
+   "cost_hi_cad": 3070.3016,
+   "weighted_bits_per_kCAD": 0.16864595136282645,
+   "what": "CIV clamp only; ions unmagnetised so no centrifugal confinement information (mirror.py)"
+  },
+  {
+   "cost_basis": "ladder_marginal_cad_r4pays",
+   "rank": 8,
+   "rung": "R3a",
+   "tier": "calibration",
+   "bits": 0.8378568124926945,
+   "weight": 0.3,
+   "cost_lo_cad": 2249.92,
+   "cost_hi_cad": 2969.92,
+   "weighted_bits_per_kCAD": 0.09723780490321687,
+   "what": "pulsed detector timing/efficiency on a device with a published yield (PF-400J class); focus-jets-ct track"
+  }
+ ],
+ "stability": [
+  {
+   "cost_basis": "alone_on_existing_lab_cad",
+   "rung": "R0",
+   "nominal_rank": 1,
+   "best": 1,
+   "worst": 3,
+   "frac_at_nominal": 0.8806584362139918,
+   "frac_top3": 1.0
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad",
+   "rung": "Orbitron",
+   "nominal_rank": 3,
+   "best": 1,
+   "worst": 5,
+   "frac_at_nominal": 0.3559670781893004,
+   "frac_top3": 0.6069958847736625
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad",
+   "rung": "R1",
+   "nominal_rank": 2,
+   "best": 2,
+   "worst": 6,
+   "frac_at_nominal": 0.6111111111111112,
+   "frac_top3": 0.742798353909465
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad",
+   "rung": "R3a",
+   "nominal_rank": 8,
+   "best": 7,
+   "worst": 8,
+   "frac_at_nominal": 0.9814814814814815,
+   "frac_top3": 0.0
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad",
+   "rung": "R3b",
+   "nominal_rank": 7,
+   "best": 5,
+   "worst": 7,
+   "frac_at_nominal": 0.845679012345679,
+   "frac_top3": 0.0
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad",
+   "rung": "R4",
+   "nominal_rank": 4,
+   "best": 2,
+   "worst": 6,
+   "frac_at_nominal": 0.3148148148148148,
+   "frac_top3": 0.4012345679012346
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad",
+   "rung": "R2",
+   "nominal_rank": 6,
+   "best": 1,
+   "worst": 7,
+   "frac_at_nominal": 0.44650205761316875,
+   "frac_top3": 0.15020576131687244
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad",
+   "rung": "R5",
+   "nominal_rank": 5,
+   "best": 2,
+   "worst": 8,
+   "frac_at_nominal": 0.2222222222222222,
+   "frac_top3": 0.09876543209876543
+  },
+  {
+   "cost_basis": "ladder_marginal_cad",
+   "rung": "R0",
+   "nominal_rank": 1,
+   "best": 1,
+   "worst": 4,
+   "frac_at_nominal": 0.5,
+   "frac_top3": 0.977366255144033
+  },
+  {
+   "cost_basis": "ladder_marginal_cad",
+   "rung": "Orbitron",
+   "nominal_rank": 4,
+   "best": 2,
+   "worst": 7,
+   "frac_at_nominal": 0.257201646090535,
+   "frac_top3": 0.26337448559670784
+  },
+  {
+   "cost_basis": "ladder_marginal_cad",
+   "rung": "R1",
+   "nominal_rank": 3,
+   "best": 2,
+   "worst": 6,
+   "frac_at_nominal": 0.5205761316872428,
+   "frac_top3": 0.6872427983539094
+  },
+  {
+   "cost_basis": "ladder_marginal_cad",
+   "rung": "R3a",
+   "nominal_rank": 8,
+   "best": 5,
+   "worst": 8,
+   "frac_at_nominal": 0.6255144032921811,
+   "frac_top3": 0.0
+  },
+  {
+   "cost_basis": "ladder_marginal_cad",
+   "rung": "R3b",
+   "nominal_rank": 5,
+   "best": 4,
+   "worst": 7,
+   "frac_at_nominal": 0.22016460905349794,
+   "frac_top3": 0.0
+  },
+  {
+   "cost_basis": "ladder_marginal_cad",
+   "rung": "R4",
+   "nominal_rank": 2,
+   "best": 1,
+   "worst": 3,
+   "frac_at_nominal": 0.3333333333333333,
+   "frac_top3": 1.0
+  },
+  {
+   "cost_basis": "ladder_marginal_cad",
+   "rung": "R2",
+   "nominal_rank": 7,
+   "best": 2,
+   "worst": 8,
+   "frac_at_nominal": 0.29218106995884774,
+   "frac_top3": 0.053497942386831275
+  },
+  {
+   "cost_basis": "ladder_marginal_cad",
+   "rung": "R5",
+   "nominal_rank": 6,
+   "best": 3,
+   "worst": 8,
+   "frac_at_nominal": 0.2242798353909465,
+   "frac_top3": 0.018518518518518517
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad_r4pays",
+   "rung": "R0",
+   "nominal_rank": 1,
+   "best": 1,
+   "worst": 4,
+   "frac_at_nominal": 0.8724279835390947,
+   "frac_top3": 0.9979423868312757
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad_r4pays",
+   "rung": "Orbitron",
+   "nominal_rank": 3,
+   "best": 1,
+   "worst": 5,
+   "frac_at_nominal": 0.3395061728395062,
+   "frac_top3": 0.5864197530864198
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad_r4pays",
+   "rung": "R1",
+   "nominal_rank": 2,
+   "best": 2,
+   "worst": 6,
+   "frac_at_nominal": 0.6049382716049383,
+   "frac_top3": 0.7345679012345679
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad_r4pays",
+   "rung": "R3a",
+   "nominal_rank": 8,
+   "best": 7,
+   "worst": 8,
+   "frac_at_nominal": 0.9814814814814815,
+   "frac_top3": 0.0
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad_r4pays",
+   "rung": "R3b",
+   "nominal_rank": 7,
+   "best": 5,
+   "worst": 7,
+   "frac_at_nominal": 0.8580246913580247,
+   "frac_top3": 0.0
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad_r4pays",
+   "rung": "R4",
+   "nominal_rank": 4,
+   "best": 2,
+   "worst": 6,
+   "frac_at_nominal": 0.3271604938271605,
+   "frac_top3": 0.3662551440329218
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad_r4pays",
+   "rung": "R2",
+   "nominal_rank": 5,
+   "best": 1,
+   "worst": 7,
+   "frac_at_nominal": 0.15843621399176955,
+   "frac_top3": 0.21604938271604937
+  },
+  {
+   "cost_basis": "alone_on_existing_lab_cad_r4pays",
+   "rung": "R5",
+   "nominal_rank": 6,
+   "best": 2,
+   "worst": 8,
+   "frac_at_nominal": 0.3333333333333333,
+   "frac_top3": 0.09876543209876543
+  },
+  {
+   "cost_basis": "ladder_marginal_cad_r4pays",
+   "rung": "R0",
+   "nominal_rank": 1,
+   "best": 1,
+   "worst": 5,
+   "frac_at_nominal": 0.7037037037037037,
+   "frac_top3": 0.9753086419753086
+  },
+  {
+   "cost_basis": "ladder_marginal_cad_r4pays",
+   "rung": "Orbitron",
+   "nominal_rank": 4,
+   "best": 1,
+   "worst": 7,
+   "frac_at_nominal": 0.21604938271604937,
+   "frac_top3": 0.3292181069958848
+  },
+  {
+   "cost_basis": "ladder_marginal_cad_r4pays",
+   "rung": "R1",
+   "nominal_rank": 2,
+   "best": 2,
+   "worst": 6,
+   "frac_at_nominal": 0.49382716049382713,
+   "frac_top3": 0.6790123456790124
+  },
+  {
+   "cost_basis": "ladder_marginal_cad_r4pays",
+   "rung": "R3a",
+   "nominal_rank": 8,
+   "best": 5,
+   "worst": 8,
+   "frac_at_nominal": 0.6481481481481481,
+   "frac_top3": 0.0
+  },
+  {
+   "cost_basis": "ladder_marginal_cad_r4pays",
+   "rung": "R3b",
+   "nominal_rank": 5,
+   "best": 3,
+   "worst": 7,
+   "frac_at_nominal": 0.23045267489711935,
+   "frac_top3": 0.16049382716049382
+  },
+  {
+   "cost_basis": "ladder_marginal_cad_r4pays",
+   "rung": "R4",
+   "nominal_rank": 3,
+   "best": 1,
+   "worst": 6,
+   "frac_at_nominal": 0.3004115226337449,
+   "frac_top3": 0.742798353909465
+  },
+  {
+   "cost_basis": "ladder_marginal_cad_r4pays",
+   "rung": "R2",
+   "nominal_rank": 6,
+   "best": 1,
+   "worst": 8,
+   "frac_at_nominal": 0.19753086419753085,
+   "frac_top3": 0.09465020576131687
+  },
+  {
+   "cost_basis": "ladder_marginal_cad_r4pays",
+   "rung": "R5",
+   "nominal_rank": 7,
+   "best": 3,
+   "worst": 8,
+   "frac_at_nominal": 0.2777777777777778,
+   "frac_top3": 0.018518518518518517
+  }
+ ],
+ "R4_ladder_score_by_extra_gaps": {
+  "0": {
+   "cost_cad": [
+    1681.15984,
+    4617.6338240000005
+   ],
+   "score": 1.6537109495396807
+  },
+  "1": {
+   "cost_cad": [
+    4352.17824,
+    7938.652224
+   ],
+   "score": 0.7838755629825328
+  },
+  "2": {
+   "cost_cad": [
+    7023.19664,
+    11259.670624
+   ],
+   "score": 0.518135791641004
+  },
+  "3": {
+   "cost_cad": [
+    9694.21504,
+    14580.689024
+   ],
+   "score": 0.3875506792678644
+  }
+ },
+ "R4_rank1_share_by_basis": {
+  "alone_on_existing_lab_cad": 0.0,
+  "ladder_marginal_cad": 0.5,
+  "alone_on_existing_lab_cad_r4pays": 0.0,
+  "ladder_marginal_cad_r4pays": 0.205761316872428
+ },
+ "top_pick_counts": {
+  "alone_on_existing_lab_cad": {
+   "R0": 428,
+   "Orbitron": 54,
+   "R2": 4
+  },
+  "ladder_marginal_cad": {
+   "R4": 243,
+   "R0": 243
+  },
+  "alone_on_existing_lab_cad_r4pays": {
+   "R0": 424,
+   "Orbitron": 52,
+   "R2": 10
+  },
+  "ladder_marginal_cad_r4pays": {
+   "R4": 100,
+   "R0": 342,
+   "Orbitron": 36,
+   "R2": 8
+  }
+ },
+ "packages": [
+  {
+   "package": "R2+R4 (r1 #1 bench test)",
+   "weighted_bits": 6.951778354065828,
+   "cost_lo_cad": 13729.640032000003,
+   "cost_hi_cad": 29408.150816000005,
+   "weighted_bits_per_kCAD": 0.3459652532648532
+  },
+  {
+   "package": "R0+R1 (fusor add-ons)",
+   "weighted_bits": 1.747288689800929,
+   "cost_lo_cad": 1560.3046,
+   "cost_hi_cad": 3152.2558,
+   "weighted_bits_per_kCAD": 0.7878603507545275
+  },
+  {
+   "package": "R2+R4+R3b",
+   "weighted_bits": 7.821595580924338,
+   "cost_lo_cad": 17230.658432000004,
+   "cost_hi_cad": 32058.150816000005,
+   "weighted_bits_per_kCAD": 0.33279376900539914
+  },
+  {
+   "package": "R0+R1+R2+R4 (recommended)",
+   "weighted_bits": 8.699067043866757,
+   "cost_lo_cad": 15289.944632000002,
+   "cost_hi_cad": 32560.406616000004,
+   "weighted_bits_per_kCAD": 0.3898744828794624
+  }
+ ],
+ "scan_points": 486,
+ "gate_only_alone": [
+  [
+   "R2",
+   0.29150457035208605
+  ],
+  [
+   "R4",
+   0.23050719440526574
+  ]
+ ],
+ "assumptions": {
+  "N_UL": 10.0,
+  "SIG_SYS": [
+   0.15,
+   0.3,
+   0.5
+  ],
+  "W_CAL": [
+   0.1,
+   0.3,
+   0.5
+  ],
+  "W_TR": [
+   0.03,
+   0.1,
+   0.2
+  ],
+  "ETA_DRV": [
+   0.5,
+   0.9
+  ],
+  "ETA_TH": [
+   0.33,
+   0.45
+  ],
+  "K_SIG_SHOT": 0.02,
+  "K_SYS": [
+   0.005,
+   0.01,
+   0.03
+  ],
+  "R2_shots": 50,
+  "W_COM": [
+   0.3,
+   0.5,
+   1.0
+  ],
+  "bases": [
+   "alone_on_existing_lab_cad",
+   "ladder_marginal_cad",
+   "alone_on_existing_lab_cad_r4pays",
+   "ladder_marginal_cad_r4pays"
+  ],
+  "scatter_ln_pulsed": 0.75,
+  "R4_stability_prior_bits": 1.0
+ }
+}

@@ -1,0 +1,332 @@
+{
+ "benchmark_eq16": [
+  {
+   "Y4pi": 100000.0,
+   "aDB_counts": 0.0,
+   "rel_err": 0.05605574756129671,
+   "paper_bound": 0.1,
+   "within": true
+  },
+  {
+   "Y4pi": 100000.0,
+   "aDB_counts": 1.0,
+   "rel_err": 0.05613091367389116,
+   "paper_bound": 0.1,
+   "within": true
+  },
+  {
+   "Y4pi": 100000.0,
+   "aDB_counts": 3.0,
+   "rel_err": 0.05672865723376345,
+   "paper_bound": 0.1,
+   "within": true
+  },
+  {
+   "Y4pi": 10000.0,
+   "aDB_counts": 0.0,
+   "rel_err": 0.17600036458671275,
+   "paper_bound": 0.2,
+   "within": true
+  },
+  {
+   "Y4pi": 10000.0,
+   "aDB_counts": 1.0,
+   "rel_err": 0.178379908778023,
+   "paper_bound": 0.2,
+   "within": true
+  },
+  {
+   "Y4pi": 10000.0,
+   "aDB_counts": 3.0,
+   "rel_err": 0.19638100728852528,
+   "paper_bound": 0.2,
+   "within": true
+  },
+  {
+   "Y4pi": 2000.0,
+   "aDB_counts": 0.0,
+   "rel_err": 0.3932966670779906,
+   "paper_bound": 0.4,
+   "within": true
+  },
+  {
+   "Y4pi": 2000.0,
+   "aDB_counts": 1.0,
+   "rel_err": 0.41924200214155044,
+   "paper_bound": 0.4,
+   "within": false
+  },
+  {
+   "Y4pi": 2000.0,
+   "aDB_counts": 3.0,
+   "rel_err": 0.5868701394343179,
+   "paper_bound": 0.4,
+   "within": false
+  }
+ ],
+ "detection_limit_3sigma": [
+  {
+   "aDB_counts": 0.0,
+   "scale": 1.0,
+   "Y4pi_min": 2784.6310422525426
+  },
+  {
+   "aDB_counts": 0.0,
+   "scale": 10.0,
+   "Y4pi_min": 27846.310422525425
+  },
+  {
+   "aDB_counts": 0.0,
+   "scale": 100.0,
+   "Y4pi_min": 278463.10422525427
+  },
+  {
+   "aDB_counts": 1.0,
+   "scale": 1.0,
+   "Y4pi_min": 3034.819272889611
+  },
+  {
+   "aDB_counts": 1.0,
+   "scale": 10.0,
+   "Y4pi_min": 30348.19272889611
+  },
+  {
+   "aDB_counts": 1.0,
+   "scale": 100.0,
+   "Y4pi_min": 303481.92728896113
+  },
+  {
+   "aDB_counts": 3.0,
+   "scale": 1.0,
+   "Y4pi_min": 4354.076329844095
+  },
+  {
+   "aDB_counts": 3.0,
+   "scale": 10.0,
+   "Y4pi_min": 43540.76329844095
+  },
+  {
+   "aDB_counts": 3.0,
+   "scale": 100.0,
+   "Y4pi_min": 435407.6329844096
+  },
+  {
+   "aDB_counts": 10.0,
+   "scale": 1.0,
+   "Y4pi_min": 10216.495309022808
+  },
+  {
+   "aDB_counts": 10.0,
+   "scale": 10.0,
+   "Y4pi_min": 102164.95309022808
+  },
+  {
+   "aDB_counts": 10.0,
+   "scale": 100.0,
+   "Y4pi_min": 1021649.5309022809
+  }
+ ],
+ "rel_err_at_1e8": {
+  "scale1.0": 0.007258516656283098,
+  "scale10.0": 0.008973709323769702,
+  "scale100.0": 0.018963586734178802
+ },
+ "rel_err_at_1e6": {
+  "scale1.0": 0.018963586734178802,
+  "scale10.0": 0.05672865723376345,
+  "scale100.0": 0.19638100728852528
+ },
+ "FNII_shot_CV": 0.6799494486516848,
+ "milestone": {
+  "E_bank_J": 2940.0,
+  "Y_per_J": 30000.0,
+  "Y_needed": 88200000.0,
+  "UNU_benchmark_Y_per_J": 34482.75862068965,
+  "fit_prediction_Y": 127834678.45317513,
+  "fit_prediction_Y_per_J": 43481.18314733848,
+  "fit_scatter_dex": 0.21023220316193889,
+  "P_reach_from_fit_population": 0.7783630725234343,
+  "lee_model_Y_14kV_3torr": 29010755.64774413,
+  "lee_model_Ipeak_kA": 160.46575513703158,
+  "lee_over_measured_UNU": 0.2901075564774413,
+  "lee_range_12_15kV_2_4torr": [
+   13821163.59721221,
+   42249773.96608897
+  ],
+  "shots": [
+   {
+    "shot_CV": 0.3,
+    "total_CV": 0.30059876517015954,
+    "shots_for_10pct_mean": 10,
+    "shots_to_claim_milestone_95": {
+     "true_mean_1.1x_milestone": 30,
+     "true_mean_1.2x_milestone": 9,
+     "true_mean_1.5x_milestone": 3
+    },
+    "shots_to_claim_milestone_95_with_80pct_power": {
+     "true_mean_1.1x_milestone": 68,
+     "true_mean_1.2x_milestone": 21,
+     "true_mean_1.5x_milestone": 6
+    },
+    "monte_carlo_check": {
+     "true_mean_1.1x_milestone": {
+      "N_50pct_rule": 30,
+      "P_pass_at_N_50pct_rule": 0.496,
+      "N_80pct_rule": 68,
+      "P_pass_at_N_80pct_rule": 0.8215,
+      "N_80pct_MC": 66
+     },
+     "true_mean_1.2x_milestone": {
+      "N_50pct_rule": 9,
+      "P_pass_at_N_50pct_rule": 0.4405,
+      "N_80pct_rule": 21,
+      "P_pass_at_N_80pct_rule": 0.83875,
+      "N_80pct_MC": 20
+     },
+     "true_mean_1.5x_milestone": {
+      "N_50pct_rule": 3,
+      "P_pass_at_N_50pct_rule": 0.339,
+      "N_80pct_rule": 6,
+      "P_pass_at_N_80pct_rule": 0.827,
+      "N_80pct_MC": 6
+     }
+    }
+   },
+   {
+    "shot_CV": 0.5,
+    "total_CV": 0.5003594883899223,
+    "shots_for_10pct_mean": 26,
+    "shots_to_claim_milestone_95": {
+     "true_mean_1.1x_milestone": 82,
+     "true_mean_1.2x_milestone": 25,
+     "true_mean_1.5x_milestone": 7
+    },
+    "shots_to_claim_milestone_95_with_80pct_power": {
+     "true_mean_1.1x_milestone": 188,
+     "true_mean_1.2x_milestone": 56,
+     "true_mean_1.5x_milestone": 14
+    },
+    "monte_carlo_check": {
+     "true_mean_1.1x_milestone": {
+      "N_50pct_rule": 82,
+      "P_pass_at_N_50pct_rule": 0.496,
+      "N_80pct_rule": 188,
+      "P_pass_at_N_80pct_rule": 0.8265,
+      "N_80pct_MC": 177
+     },
+     "true_mean_1.2x_milestone": {
+      "N_50pct_rule": 25,
+      "P_pass_at_N_50pct_rule": 0.49275,
+      "N_80pct_rule": 56,
+      "P_pass_at_N_80pct_rule": 0.83575,
+      "N_80pct_MC": 50
+     },
+     "true_mean_1.5x_milestone": {
+      "N_50pct_rule": 7,
+      "P_pass_at_N_50pct_rule": 0.46125,
+      "N_80pct_rule": 14,
+      "P_pass_at_N_80pct_rule": 0.864,
+      "N_80pct_MC": 13
+     }
+    }
+   },
+   {
+    "shot_CV": 0.68,
+    "total_CV": 0.6802643733298289,
+    "shots_for_10pct_mean": 47,
+    "shots_to_claim_milestone_95": {
+     "true_mean_1.1x_milestone": 152,
+     "true_mean_1.2x_milestone": 46,
+     "true_mean_1.5x_milestone": 12
+    },
+    "shots_to_claim_milestone_95_with_80pct_power": {
+     "true_mean_1.1x_milestone": 347,
+     "true_mean_1.2x_milestone": 104,
+     "true_mean_1.5x_milestone": 26
+    },
+    "monte_carlo_check": {
+     "true_mean_1.1x_milestone": {
+      "N_50pct_rule": 152,
+      "P_pass_at_N_50pct_rule": 0.501,
+      "N_80pct_rule": 347,
+      "P_pass_at_N_80pct_rule": 0.826,
+      "N_80pct_MC": 322
+     },
+     "true_mean_1.2x_milestone": {
+      "N_50pct_rule": 46,
+      "P_pass_at_N_50pct_rule": 0.5055,
+      "N_80pct_rule": 104,
+      "P_pass_at_N_80pct_rule": 0.8445,
+      "N_80pct_MC": 91
+     },
+     "true_mean_1.5x_milestone": {
+      "N_50pct_rule": 12,
+      "P_pass_at_N_50pct_rule": 0.50175,
+      "N_80pct_rule": 26,
+      "P_pass_at_N_80pct_rule": 0.88925,
+      "N_80pct_MC": 21
+     }
+    }
+   },
+   {
+    "shot_CV": 0.7,
+    "total_CV": 0.70025682261712,
+    "shots_for_10pct_mean": 50,
+    "shots_to_claim_milestone_95": {
+     "true_mean_1.1x_milestone": 161,
+     "true_mean_1.2x_milestone": 48,
+     "true_mean_1.5x_milestone": 12
+    },
+    "shots_to_claim_milestone_95_with_80pct_power": {
+     "true_mean_1.1x_milestone": 367,
+     "true_mean_1.2x_milestone": 110,
+     "true_mean_1.5x_milestone": 28
+    },
+    "monte_carlo_check": {
+     "true_mean_1.1x_milestone": {
+      "N_50pct_rule": 161,
+      "P_pass_at_N_50pct_rule": 0.504,
+      "N_80pct_rule": 367,
+      "P_pass_at_N_80pct_rule": 0.83175,
+      "N_80pct_MC": 341
+     },
+     "true_mean_1.2x_milestone": {
+      "N_50pct_rule": 48,
+      "P_pass_at_N_50pct_rule": 0.502,
+      "N_80pct_rule": 110,
+      "P_pass_at_N_80pct_rule": 0.84775,
+      "N_80pct_MC": 97
+     },
+     "true_mean_1.5x_milestone": {
+      "N_50pct_rule": 12,
+      "P_pass_at_N_50pct_rule": 0.47325,
+      "N_80pct_rule": 28,
+      "P_pass_at_N_80pct_rule": 0.8955,
+      "N_80pct_MC": 22
+     }
+    }
+   }
+  ]
+ },
+ "dose": {
+  "fluence_per_cm2_at_1m_per_1e8n": 795.7747154594767,
+  "Sv_per_shot_1e8n_at_1m": {
+   "h300pSv": 2.38732414637843e-07,
+   "h400pSv": 3.183098861837907e-07,
+   "h450pSv": 3.580986219567645e-07
+  },
+  "shots_per_year_to_1mSv": {
+   "1m": 3141.592653589793,
+   "3m": 28274.333882308136,
+   "5m": 78539.81633974482,
+   "10m": 314159.2653589793
+  },
+  "note": "unshielded, isotropic point source; ignores room scatter (raises dose) and any shield (lowers it)"
+ },
+ "tritium_bred": {
+  "atoms_per_shot": 100000000.0,
+  "Bq_per_shot": 0.17826979237649407,
+  "Bq_after_1e4_shots": 1782.6979237649407,
+  "note": "trace tritium made by D-D in the fill gas; no tritium is loaded"
+ }
+}

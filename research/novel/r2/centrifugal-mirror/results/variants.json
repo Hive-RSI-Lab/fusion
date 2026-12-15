@@ -1,0 +1,267 @@
+{
+ "variants": {
+  "paper": {
+   "env": {},
+   "zeff": 3.0,
+   "note": "upstream MCTrans: NRL DT fit, no dilution, Zeff=3"
+  },
+  "bh": {
+   "env": {
+    "MCT_REACTIVITY": "BH"
+   },
+   "zeff": 3.0,
+   "note": "Bosch-Hale, no dilution"
+  },
+  "bh_C": {
+   "env": {
+    "MCT_REACTIVITY": "BH",
+    "MCT_FUEL_FRACTION": "0.6"
+   },
+   "zeff": 3.0,
+   "note": "Bosch-Hale, carbon Zeff=3 (f=0.60)"
+  },
+  "bh_O": {
+   "env": {
+    "MCT_REACTIVITY": "BH",
+    "MCT_FUEL_FRACTION": "0.7142857142857143"
+   },
+   "zeff": 3.0,
+   "note": "BASELINE: Bosch-Hale, oxygen Zeff=3 (f=0.714)"
+  },
+  "bh_Ar": {
+   "env": {
+    "MCT_REACTIVITY": "BH",
+    "MCT_FUEL_FRACTION": "0.8823529411764706"
+   },
+   "zeff": 3.0,
+   "note": "Bosch-Hale, argon Zeff=3 (f=0.882)"
+  },
+  "bh_O_pickup": {
+   "env": {
+    "MCT_REACTIVITY": "BH",
+    "MCT_FUEL_FRACTION": "0.7142857142857143",
+    "MCT_PICKUP_HEATING": "1"
+   },
+   "zeff": 3.0,
+   "note": "baseline + pickup heating of replacement ions"
+  },
+  "clean": {
+   "env": {
+    "MCT_REACTIVITY": "BH",
+    "MCT_FUEL_FRACTION": "0.9285714285714286"
+   },
+   "zeff": 1.5,
+   "note": "optimistic: Bosch-Hale, oxygen Zeff=1.5 (f=0.929)"
+  },
+  "bh_O_Rmext": {
+   "env": {
+    "MCT_REACTIVITY": "BH",
+    "MCT_FUEL_FRACTION": "0.7142857142857143"
+   },
+   "zeff": 3.0,
+   "note": "baseline physics, mirror ratio beyond the task range (10-16) at 2-3 MV"
+  },
+  "clean_pickup": {
+   "env": {
+    "MCT_REACTIVITY": "BH",
+    "MCT_FUEL_FRACTION": "0.9285714285714286",
+    "MCT_PICKUP_HEATING": "1"
+   },
+   "zeff": 1.5,
+   "note": "optimistic + pickup heating"
+  },
+  "bh_Ar_pickup": {
+   "env": {
+    "MCT_REACTIVITY": "BH",
+    "MCT_FUEL_FRACTION": "0.8823529411764706",
+    "MCT_PICKUP_HEATING": "1"
+   },
+   "zeff": 3.0,
+   "note": "argon Zeff=3 + pickup heating"
+  },
+  "bh_Ar_rec": {
+   "env": {
+    "MCT_REACTIVITY": "BH",
+    "MCT_FUEL_FRACTION": "0.8823529411764706",
+    "MCT_RECOMB_EION_KEV": "4.4082"
+   },
+   "zeff": 3.0,
+   "note": "argon Zeff=3 + argon recombination radiation (no line radiation)"
+  },
+  "bh_Ar_rec_pickup": {
+   "env": {
+    "MCT_REACTIVITY": "BH",
+    "MCT_FUEL_FRACTION": "0.8823529411764706",
+    "MCT_RECOMB_EION_KEV": "4.4082",
+    "MCT_PICKUP_HEATING": "1"
+   },
+   "zeff": 3.0,
+   "note": "argon Zeff=3 + recombination radiation + pickup heating"
+  },
+  "bh_O_rec": {
+   "env": {
+    "MCT_REACTIVITY": "BH",
+    "MCT_FUEL_FRACTION": "0.7142857142857143",
+    "MCT_RECOMB_EION_KEV": "0.8708"
+   },
+   "zeff": 3.0,
+   "note": "baseline + oxygen recombination radiation"
+  },
+  "clean_rec": {
+   "env": {
+    "MCT_REACTIVITY": "BH",
+    "MCT_FUEL_FRACTION": "0.9285714285714286",
+    "MCT_RECOMB_EION_KEV": "0.8708"
+   },
+   "zeff": 1.5,
+   "note": "clean (oxygen Zeff=1.5) + oxygen recombination radiation"
+  }
+ },
+ "lite_grid_for_non_baseline": {
+  "V": [
+   1000000.0,
+   1500000.0,
+   2000000.0,
+   2500000.0,
+   3000000.0,
+   4000000.0,
+   5000000.0
+  ],
+  "B": [
+   17.0,
+   20.0,
+   25.0
+  ],
+  "R": [
+   4.0,
+   5.0,
+   6.0,
+   7.0,
+   8.0
+  ],
+  "S": [
+   1.0
+  ],
+  "A": [
+   0.0,
+   20.0
+  ]
+ },
+ "low_density_grid_baseline": {
+  "V": [
+   1000000.0,
+   1500000.0,
+   2000000.0,
+   2500000.0,
+   3000000.0
+  ],
+  "B": [
+   17.0,
+   20.0,
+   25.0
+  ],
+  "R": [
+   4.0,
+   5.0,
+   6.0,
+   7.0,
+   8.0
+  ],
+  "S": [
+   0.02,
+   0.05,
+   0.1,
+   0.2,
+   0.3
+  ],
+  "A": [
+   0.0,
+   5.0
+  ]
+ },
+ "low_density_grid_variants": {
+  "V": [
+   2500000.0,
+   3000000.0
+  ],
+  "B": [
+   17.0,
+   20.0,
+   25.0
+  ],
+  "R": [
+   7.0,
+   8.0
+  ],
+  "S": [
+   0.02,
+   0.05,
+   0.1,
+   0.2,
+   0.3,
+   0.5,
+   1.0
+  ],
+  "A": [
+   0.0
+  ]
+ },
+ "baseline": "bh_O",
+ "grid": {
+  "V": [
+   1000000.0,
+   1500000.0,
+   2000000.0,
+   2500000.0,
+   3000000.0,
+   4000000.0,
+   5000000.0
+  ],
+  "Bmax": [
+   17.0,
+   20.0,
+   25.0
+  ],
+  "Rm": [
+   4.0,
+   5.0,
+   6.0,
+   7.0,
+   8.0
+  ],
+  "dens_scale": [
+   0.5,
+   1.0,
+   1.5
+  ],
+  "aux_level_MW": [
+   0.0,
+   5.0,
+   20.0,
+   50.0
+  ],
+  "width_m": [
+   0.04,
+   0.0477,
+   0.0569,
+   0.0679,
+   0.0809,
+   0.0965,
+   0.1151,
+   0.1373,
+   0.1638,
+   0.1954,
+   0.233,
+   0.2779,
+   0.3315,
+   0.3953,
+   0.4715,
+   0.5624,
+   0.6707,
+   0.8
+  ],
+  "gap": 1.5,
+  "length": 20.0,
+  "Te_keep_keV": 5.0
+ }
+}

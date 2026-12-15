@@ -1,0 +1,20 @@
+family,round1,evidence,effect,r2_verdict,Q_eng,note
+SFS Z-pinch with field recovery,rank 1 (1.3-3.4),zap-1,neutral,survives,1.3-3.4 only if r >= 0.6 is shown,"FuZE-Q >1e10 n/pulse [M, snippet]; no recovery fraction or Q published"
+Centrifugal mirror + end-loss DEC,rank 2 (1.0-2.2),wham-1;wham-2;wham-3,neutral-to-weakened,survives,1.0-2.2 at DEC <= 0.34-0.48,WHAM 17 T held [M]; DEC 34% net single stage [M] caps the converter leg below the 60%+ often assumed
+Hot-ion D-He3 ST + SyCD,rank 3 (0.7-2),east-3,neutral,survives,0.7-2,"EAST 1066 s at H98 1.3, f_bs 0.5 [M] shows long non-inductive pulses but at 0.3 MA, far from ST burn"
+LiquidLine (rep-rated MagLIF),rank 4 (1.3-2.1),,neutral,survives,1.3-2.1,no new 2025-26 measured gain for magnetized liners found
+UV fast ignition,rank 5 (0.6-3),nif-5;nif-9,weakened,survives,0.6-3 (needs G >= 22),indirect-drive best G 4.13 [M]; G needed for Q_eng 1 at eta_d 0.1 is 22
+QI stellarator (Astra B ash-breathing),rank 6 (1.81-1.90 at tau 1 s),w7x-8;w7x-9;stel-1;stel-2;iss04-1,kills the 80 m3 point,killed,0.27-0.35 self-consistent at f_ren 0.8-1.1 (0.47-0.74 at fixed 86 MW),needs f_ren 2.2-3.1 for Q_eng 1; measured 0.8-1.1
+QI stellarator at reactor scale (Stellaris/Infinity Two/Helios),implicit baseline,w7x-1;w7x-2;stel-1;stel-2;inf2-1;inf2-2;thea-1;thea-2,strengthened,survives,"0.99-1.13 at f_ren 0.8; 1.99-2.68 at f_ren 1.0; 3.87-7.82 at f_ren 1.15 (0-D, V 425 m3, 9 T, n_e <= 3.17e20, house load 5-15% + 20-50 MW; uncapped 1.06-1.23 at f_ren 0.8; 2.09-2.89 at f_ren 1.0; 4.01-8.63 at f_ren 1.15)",W7-X 43 s record [M] and f_ren 0.8-1.1 [M] match design assumptions 1.0-1.15; Helios assumes 1.4; tau_E must grow by at most about 10x from the W7-X record-phase lower bound 0.116 s; our ISS04 reads 14% below the paper tau at point A
+SteadyMag IFE,rank 7 (0.7-1.9 at G 30),nif-5;nif-7,weakened,survives,0.7-1.9 if G 30 is reached,best G 4.13; 2026 shots 3.8 and below
+MagFuse,rank 8 (0.2-1.7),,neutral,survives,0.2-1.7,no new data
+PolAC (mirror add-on),rank 9 (x1.2-1.5),wham-1,neutral,survives,x1.2-1.5 on host,WHAM gives a host for the 0.857 Omega_cD check
+Garage micro-pinch ladder (D-D),rank 10 (demo),zap-1,neutral,survives,not a reactor,
+Lock-in screening spectrometer,rank 11 (instrument),,neutral,survives,instrument,
+In-injector DNP,rank 12 (x1.04-1.08),,neutral,survives,x1.04-1.08,
+Greenwald-free Li-wall pulsed tokamak,killed (beta-limited),nt-1;nt-2;nt-3,neutral,killed,<1 at R < 2.9 m,"NT f_G about 2 [M] shows density is reachable, but the kill was the beta limit at f_GW 0.36; NT beta_N 1.6-2 does not lift it"
+LiHF / ARC-class HTS tokamak,killed (collapses to ARC),sparc-1;hh70-1;west-1;east-1,neutral,killed,1.7-2.5 = ARC baseline,"SPARC about 80% built, no plasma [M]; HH70 11,339 s at 0.9 keV is a company claim"
+DCRM (simple mirror + DEC),killed (Q_p 0.75-1.3),wham-2,confirms kill,killed,<1,DEC 34% [M] re-confirms
+Pulsed FRC / FRC doublet,round-2 track,hel-1;tae-1,neutral,survives,unknown: no recovery or tau_E published,Helion D-T pulses without yield [M]; TAE Norm without tau_E [M]
+Levitated dipole (round-1 30 m3 point),flagged unsupported,dip-1;dip-2;dip-3;dip-4;dip-5;dip-6;dip-7;dip-8,kills the 30 m3 point,killed,"0.13-0.19 flat, 0.54-0.86 (Simpson B peaking 6.84) to 0.66-1.05 (Simpson A peaking 8.28), at <beta> 4.4-4.8%, tau 0.65 s-inf, V 30 m3","tau 0.65 s and beta 0.40 are hot-electron values; designs use <beta> 4.4-4.8%; Q_eng 1 needs <beta> 0.047-0.060 even with Simpson peaking; alpha confinement at 30 m3, 3 T unchecked"
+Levitated dipole at Simpson scale,new,dip-6;dip-7;dip-8,new design evidence,survives,about 3.4 [X] (3.0 with 25 MW house load),V 7.4e3-1.4e4 m3; tau 3.5-5.9 s and alpha heating not measured in any dipole

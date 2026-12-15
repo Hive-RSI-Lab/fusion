@@ -1,0 +1,829 @@
+{
+ "assumptions": {
+  "R_RECOV": 0.6,
+  "P_NET_TARGET": 100000000.0,
+  "EROSION_kg_per_C": {
+   "zaphd_low_0.01mg_per_C": 1e-08,
+   "zaphd_high_0.1mg_per_C": 1e-07,
+   "carbon_arc_0.25mg_per_C": 2.5e-07,
+   "tungsten_hp_8mg_per_C": 8e-06
+  },
+  "H_SUB_C": 59700000.0,
+  "H_VAP_BI": 920000.0,
+  "RHO_C": 1800.0,
+  "RECESSION_ALLOWED": 0.01,
+  "R_EL": [
+   0.01,
+   0.03,
+   0.05,
+   0.1
+  ],
+  "F_MELT_W": 50000000.0,
+  "F_SUB_C": 70000000.0,
+  "R_WALL": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "V_DEV": 2200.0,
+  "I_DEV": [
+   300.0,
+   3000.0
+  ],
+  "SW_LIFE": [
+   100000000.0,
+   10000000000.0
+  ],
+  "CENTURY": {
+   "rep_hz": 0.2,
+   "I_A": 500000.0,
+   "bi_kg": 1100.0
+  }
+ },
+ "points": {
+  "clamped_nominal": {
+   "I_pk": 1500000.0,
+   "ell": 0.75,
+   "tau": 1e-05,
+   "T_pk": 32.0,
+   "f_end": 0.2,
+   "clamp": 1,
+   "yfac": 1.0,
+   "adiabat": "fuze",
+   "Q_r06": 5.821044952955297,
+   "E_fus_MJ": 52.179,
+   "E_heat_MJ": 60.07562827786116,
+   "E_drv_MJ": 2.7313765,
+   "E_net_e_MJ": 20.42375596780947,
+   "rep_Hz_100MWe": 4.896259050373162,
+   "charge_C": 31.534049999999997,
+   "erosion": {
+    "zaphd_low_0.01mg_per_C": {
+     "mg_per_shot": 0.31534049999999997,
+     "kg_per_fpy": 48.72828580446169,
+     "lifetime_h_R5cm": 25.434063221811403,
+     "lifetime_shots_R5cm": 448314.34405520617
+    },
+    "zaphd_high_0.1mg_per_C": {
+     "mg_per_shot": 3.153405,
+     "kg_per_fpy": 487.2828580446169,
+     "lifetime_h_R5cm": 2.54340632218114,
+     "lifetime_shots_R5cm": 44831.43440552062
+    },
+    "carbon_arc_0.25mg_per_C": {
+     "mg_per_shot": 7.883512499999999,
+     "kg_per_fpy": 1218.2071451115423,
+     "lifetime_h_R5cm": 1.0173625288724562,
+     "lifetime_shots_R5cm": 17932.573762208245
+    },
+    "tungsten_hp_8mg_per_C": {
+     "mg_per_shot": 252.27239999999998,
+     "kg_per_fpy": 38982.628643569355,
+     "lifetime_h_R5cm": 0.031792579027264255,
+     "lifetime_shots_R5cm": 560.3929300690077
+    }
+   },
+   "E_end_electrode_MJ": 7.87709,
+   "E_el_parts_MJ": {
+    "end_flow": 1.915,
+    "alpha_escape": 5.1961,
+    "electrode_ohmic": 0.76599
+   },
+   "sublimation_bound_C_kg_per_shot": 0.13194455611390285,
+   "vaporisation_bound_Bi_kg_per_shot": 8.562054347826088,
+   "heat_flux_factor": {
+    "R1cm": {
+     "F_MJ_m2_s05": 6107513.562606792,
+     "over_W_melt": 122150.27125213583,
+     "over_C_sub": 87250.1937515256
+    },
+    "R3cm": {
+     "F_MJ_m2_s05": 678612.6180674213,
+     "over_W_melt": 13572.252361348425,
+     "over_C_sub": 9694.465972391732
+    },
+    "R5cm": {
+     "F_MJ_m2_s05": 244300.54250427164,
+     "over_W_melt": 4886.010850085433,
+     "over_C_sub": 3490.007750061023
+    },
+    "R10cm": {
+     "F_MJ_m2_s05": 61075.13562606791,
+     "over_W_melt": 1221.5027125213583,
+     "over_C_sub": 872.5019375152558
+    }
+   },
+   "R_el_needed_for_W_melt_m": 3.495000304036265,
+   "mean_power_end_electrode_MW": 38.56827320310393,
+   "P_neutron_MW": 204.3535655819073,
+   "first_wall": {
+    "Rw0.5m": {
+     "neutron_MW_m2_cylinder": 86.73034693550495,
+     "neutron_MW_m2_sphere": 65.04776020162872,
+     "radiation_MW_m2_cylinder": 8.727962705571704,
+     "neutron_J_m2_per_shot_cyl": 17713594.408142053
+    },
+    "Rw1m": {
+     "neutron_MW_m2_cylinder": 43.36517346775248,
+     "neutron_MW_m2_sphere": 16.26194005040718,
+     "radiation_MW_m2_cylinder": 4.363981352785852,
+     "neutron_J_m2_per_shot_cyl": 8856797.204071026
+    },
+    "Rw2m": {
+     "neutron_MW_m2_cylinder": 21.68258673387624,
+     "neutron_MW_m2_sphere": 4.065485012601795,
+     "radiation_MW_m2_cylinder": 2.181990676392926,
+     "neutron_J_m2_per_shot_cyl": 4428398.602035513
+    }
+   },
+   "recovery_switches": {
+    "V_rec_MV": 0.1941,
+    "V_drive_pk_MV": 0.1941,
+    "n_series": 89,
+    "n_parallel_I0.3kA": 5000,
+    "n_devices_I0.3kA": 445000,
+    "n_parallel_I3kA": 500,
+    "n_devices_I3kA": 44500,
+    "cycles_per_fpy": 154525935.629777,
+    "device_life_fpy": [
+     0.6471405566479552,
+     64.71405566479552
+    ]
+   },
+   "rep_over_century": 24.48129525186581,
+   "I_over_century": 3.0
+  },
+  "free_nominal": {
+   "I_pk": 4000000.0,
+   "ell": 0.75,
+   "tau": 1e-05,
+   "T_pk": 48.0,
+   "f_end": 0.2,
+   "clamp": 0,
+   "yfac": 1.0,
+   "adiabat": "fuze",
+   "Q_r06": 5.5966943924649275,
+   "E_fus_MJ": 289.76,
+   "E_heat_MJ": 332.6311835505941,
+   "E_drv_MJ": 16.148244,
+   "E_net_e_MJ": 113.05623641589246,
+   "rep_Hz_100MWe": 0.884515557656958,
+   "charge_C": 81.53880000000001,
+   "erosion": {
+    "zaphd_low_0.01mg_per_C": {
+     "mg_per_shot": 0.8153880000000001,
+     "kg_per_fpy": 22.761809605385547,
+     "lifetime_h_R5cm": 54.44902331262519,
+     "lifetime_shots_R5cm": 173379.62958927616
+    },
+    "zaphd_high_0.1mg_per_C": {
+     "mg_per_shot": 8.153880000000001,
+     "kg_per_fpy": 227.61809605385545,
+     "lifetime_h_R5cm": 5.4449023312625195,
+     "lifetime_shots_R5cm": 17337.962958927616
+    },
+    "carbon_arc_0.25mg_per_C": {
+     "mg_per_shot": 20.384700000000002,
+     "kg_per_fpy": 569.0452401346387,
+     "lifetime_h_R5cm": 2.1779609325050076,
+     "lifetime_shots_R5cm": 6935.185183571047
+    },
+    "tungsten_hp_8mg_per_C": {
+     "mg_per_shot": 652.3104000000001,
+     "kg_per_fpy": 18209.447684308438,
+     "lifetime_h_R5cm": 0.06806127914078149,
+     "lifetime_shots_R5cm": 216.7245369865952
+    }
+   },
+   "E_end_electrode_MJ": 42.7692,
+   "E_el_parts_MJ": {
+    "end_flow": 17.203,
+    "alpha_escape": 18.685,
+    "electrode_ohmic": 6.8812
+   },
+   "sublimation_bound_C_kg_per_shot": 0.7164020100502513,
+   "vaporisation_bound_Bi_kg_per_shot": 46.48826086956522,
+   "heat_flux_factor": {
+    "R1cm": {
+     "F_MJ_m2_s05": 32966141.986182414,
+     "over_W_melt": 659322.8397236483,
+     "over_C_sub": 470944.8855168916
+    },
+    "R3cm": {
+     "F_MJ_m2_s05": 3662904.6651313794,
+     "over_W_melt": 73258.09330262759,
+     "over_C_sub": 52327.209501876845
+    },
+    "R5cm": {
+     "F_MJ_m2_s05": 1318645.6794472963,
+     "over_W_melt": 26372.91358894593,
+     "over_C_sub": 18837.795420675662
+    },
+    "R10cm": {
+     "F_MJ_m2_s05": 329661.4198618241,
+     "over_W_melt": 6593.228397236482,
+     "over_C_sub": 4709.4488551689155
+    }
+   },
+   "R_el_needed_for_W_melt_m": 8.119869701686403,
+   "mean_power_end_electrode_MW": 37.83002278854197,
+   "P_neutron_MW": 205.00572520010252,
+   "first_wall": {
+    "Rw0.5m": {
+     "neutron_MW_m2_cylinder": 87.00713207396012,
+     "neutron_MW_m2_sphere": 65.2553490554701,
+     "radiation_MW_m2_cylinder": 8.752640145112673,
+     "neutron_J_m2_per_shot_cyl": 98366988.93622416
+    },
+    "Rw1m": {
+     "neutron_MW_m2_cylinder": 43.50356603698006,
+     "neutron_MW_m2_sphere": 16.313837263867526,
+     "radiation_MW_m2_cylinder": 4.376320072556337,
+     "neutron_J_m2_per_shot_cyl": 49183494.46811208
+    },
+    "Rw2m": {
+     "neutron_MW_m2_cylinder": 21.75178301849003,
+     "neutron_MW_m2_sphere": 4.078459315966882,
+     "radiation_MW_m2_cylinder": 2.1881600362781684,
+     "neutron_J_m2_per_shot_cyl": 24591747.23405604
+    }
+   },
+   "recovery_switches": {
+    "V_rec_MV": 0.48853,
+    "V_drive_pk_MV": 0.48853,
+    "n_series": 223,
+    "n_parallel_I0.3kA": 13334,
+    "n_devices_I0.3kA": 2973482,
+    "n_parallel_I3kA": 1334,
+    "n_devices_I3kA": 297482,
+    "cycles_per_fpy": 27915310.999653593,
+    "device_life_fpy": [
+     3.582263511276694,
+     358.22635112766943
+    ]
+   },
+   "rep_over_century": 4.42257778828479,
+   "I_over_century": 8.0
+  },
+  "free_optimistic": {
+   "I_pk": 2000000.0,
+   "ell": 0.75,
+   "tau": 1e-05,
+   "T_pk": 32.0,
+   "f_end": 0.1,
+   "clamp": 0,
+   "yfac": 1.0,
+   "adiabat": "anchor",
+   "Q_r06": 4.854450226702185,
+   "E_fus_MJ": 45.072,
+   "E_heat_MJ": 51.59014994803002,
+   "E_drv_MJ": 3.1171343,
+   "E_net_e_MJ": 17.326854424695853,
+   "rep_Hz_100MWe": 5.771388017058113,
+   "charge_C": 37.817,
+   "erosion": {
+    "zaphd_low_0.01mg_per_C": {
+     "mg_per_shot": 0.37817,
+     "kg_per_fpy": 68.88177685032696,
+     "lifetime_h_R5cm": 17.99254256367649,
+     "lifetime_shots_R5cm": 373831.00037427805
+    },
+    "zaphd_high_0.1mg_per_C": {
+     "mg_per_shot": 3.7817,
+     "kg_per_fpy": 688.8177685032695,
+     "lifetime_h_R5cm": 1.799254256367649,
+     "lifetime_shots_R5cm": 37383.10003742781
+    },
+    "carbon_arc_0.25mg_per_C": {
+     "mg_per_shot": 9.45425,
+     "kg_per_fpy": 1722.0444212581738,
+     "lifetime_h_R5cm": 0.7197017025470597,
+     "lifetime_shots_R5cm": 14953.240014971121
+    },
+    "tungsten_hp_8mg_per_C": {
+     "mg_per_shot": 302.536,
+     "kg_per_fpy": 55105.42148026156,
+     "lifetime_h_R5cm": 0.022490678204595615,
+     "lifetime_shots_R5cm": 467.28875046784754
+    }
+   },
+   "E_end_electrode_MJ": 7.21303,
+   "E_el_parts_MJ": {
+    "end_flow": 1.5748,
+    "alpha_escape": 5.0083,
+    "electrode_ohmic": 0.62993
+   },
+   "sublimation_bound_C_kg_per_shot": 0.1208212730318258,
+   "vaporisation_bound_Bi_kg_per_shot": 7.84025,
+   "heat_flux_factor": {
+    "R1cm": {
+     "F_MJ_m2_s05": 5521669.001687562,
+     "over_W_melt": 110433.38003375125,
+     "over_C_sub": 78880.98573839375
+    },
+    "R3cm": {
+     "F_MJ_m2_s05": 613518.7779652848,
+     "over_W_melt": 12270.375559305696,
+     "over_C_sub": 8764.55397093264
+    },
+    "R5cm": {
+     "F_MJ_m2_s05": 220866.76006750247,
+     "over_W_melt": 4417.33520135005,
+     "over_C_sub": 3155.2394295357494
+    },
+    "R10cm": {
+     "F_MJ_m2_s05": 55216.69001687562,
+     "over_W_melt": 1104.3338003375125,
+     "over_C_sub": 788.8098573839374
+    }
+   },
+   "R_el_needed_for_W_melt_m": 3.3231518176837973,
+   "mean_power_end_electrode_MW": 41.62919490868069,
+   "P_neutron_MW": 208.06986422857696,
+   "first_wall": {
+    "Rw0.5m": {
+     "neutron_MW_m2_cylinder": 88.30759306783348,
+     "neutron_MW_m2_sphere": 66.23069480087511,
+     "radiation_MW_m2_cylinder": 7.1404498679194415,
+     "neutron_J_m2_per_shot_cyl": 15300928.096816316
+    },
+    "Rw1m": {
+     "neutron_MW_m2_cylinder": 44.15379653391674,
+     "neutron_MW_m2_sphere": 16.55767370021878,
+     "radiation_MW_m2_cylinder": 3.5702249339597207,
+     "neutron_J_m2_per_shot_cyl": 7650464.048408158
+    },
+    "Rw2m": {
+     "neutron_MW_m2_cylinder": 22.07689826695837,
+     "neutron_MW_m2_sphere": 4.139418425054695,
+     "radiation_MW_m2_cylinder": 1.7851124669798604,
+     "neutron_J_m2_per_shot_cyl": 3825232.024204079
+    }
+   },
+   "recovery_switches": {
+    "V_rec_MV": 0.24839,
+    "V_drive_pk_MV": 0.24839,
+    "n_series": 113,
+    "n_parallel_I0.3kA": 6667,
+    "n_devices_I0.3kA": 753371,
+    "n_parallel_I3kA": 667,
+    "n_devices_I3kA": 75371,
+    "cycles_per_fpy": 182145005.81835404,
+    "device_life_fpy": [
+     0.5490131313274986,
+     54.901313132749856
+    ]
+   },
+   "rep_over_century": 28.856940085290564,
+   "I_over_century": 4.0
+  },
+  "clamped_anchor": {
+   "I_pk": 1500000.0,
+   "ell": 0.75,
+   "tau": 1e-05,
+   "T_pk": 32.0,
+   "f_end": 0.2,
+   "clamp": 1,
+   "yfac": 1.0,
+   "adiabat": "anchor",
+   "Q_r06": 5.776994968725183,
+   "E_fus_MJ": 46.033,
+   "E_heat_MJ": 52.935388517886174,
+   "E_drv_MJ": 2.441329,
+   "E_net_e_MJ": 18.01545985901897,
+   "rep_Hz_100MWe": 5.550788088816818,
+   "charge_C": 29.43285,
+   "erosion": {
+    "zaphd_low_0.01mg_per_C": {
+     "mg_per_shot": 0.2943285,
+     "kg_per_fpy": 51.56131196589856,
+     "lifetime_h_R5cm": 24.036593612297064,
+     "lifetime_shots_R5cm": 480319.3350679283
+    },
+    "zaphd_high_0.1mg_per_C": {
+     "mg_per_shot": 2.9432849999999995,
+     "kg_per_fpy": 515.6131196589855,
+     "lifetime_h_R5cm": 2.403659361229707,
+     "lifetime_shots_R5cm": 48031.93350679283
+    },
+    "carbon_arc_0.25mg_per_C": {
+     "mg_per_shot": 7.3582125,
+     "kg_per_fpy": 1289.032799147464,
+     "lifetime_h_R5cm": 0.9614637444918827,
+     "lifetime_shots_R5cm": 19212.773402717132
+    },
+    "tungsten_hp_8mg_per_C": {
+     "mg_per_shot": 235.4628,
+     "kg_per_fpy": 41249.049572718846,
+     "lifetime_h_R5cm": 0.030045742015371333,
+     "lifetime_shots_R5cm": 600.3991688349104
+    }
+   },
+   "E_end_electrode_MJ": 7.2795,
+   "E_el_parts_MJ": {
+    "end_flow": 1.7175,
+    "alpha_escape": 4.875,
+    "electrode_ohmic": 0.687
+   },
+   "sublimation_bound_C_kg_per_shot": 0.12193467336683417,
+   "vaporisation_bound_Bi_kg_per_shot": 7.9125,
+   "heat_flux_factor": {
+    "R1cm": {
+     "F_MJ_m2_s05": 5643501.605433198,
+     "over_W_melt": 112870.03210866395,
+     "over_C_sub": 80621.45150618853
+    },
+    "R3cm": {
+     "F_MJ_m2_s05": 627055.7339370219,
+     "over_W_melt": 12541.11467874044,
+     "over_C_sub": 8957.93905624317
+    },
+    "R5cm": {
+     "F_MJ_m2_s05": 225740.0642173279,
+     "over_W_melt": 4514.801284346558,
+     "over_C_sub": 3224.8580602475413
+    },
+    "R10cm": {
+     "F_MJ_m2_s05": 56435.01605433197,
+     "over_W_melt": 1128.7003210866394,
+     "over_C_sub": 806.2145150618853
+    }
+   },
+   "R_el_needed_for_W_melt_m": 3.3596135508219387,
+   "mean_power_end_electrode_MW": 40.40696189254203,
+   "P_neutron_MW": 204.38358257055248,
+   "first_wall": {
+    "Rw0.5m": {
+     "neutron_MW_m2_cylinder": 86.74308654115725,
+     "neutron_MW_m2_sphere": 65.05731490586794,
+     "radiation_MW_m2_cylinder": 7.7998861519629665,
+     "neutron_J_m2_per_shot_cyl": 15627165.936296271
+    },
+    "Rw1m": {
+     "neutron_MW_m2_cylinder": 43.37154327057863,
+     "neutron_MW_m2_sphere": 16.264328726466985,
+     "radiation_MW_m2_cylinder": 3.8999430759814833,
+     "neutron_J_m2_per_shot_cyl": 7813582.968148136
+    },
+    "Rw2m": {
+     "neutron_MW_m2_cylinder": 21.685771635289314,
+     "neutron_MW_m2_sphere": 4.066082181616746,
+     "radiation_MW_m2_cylinder": 1.9499715379907416,
+     "neutron_J_m2_per_shot_cyl": 3906791.484074068
+    }
+   },
+   "recovery_switches": {
+    "V_rec_MV": 0.19062,
+    "V_drive_pk_MV": 0.19062,
+    "n_series": 87,
+    "n_parallel_I0.3kA": 5000,
+    "n_devices_I0.3kA": 435000,
+    "n_parallel_I3kA": 500,
+    "n_devices_I3kA": 43500,
+    "cycles_per_fpy": 175182872.08305877,
+    "device_life_fpy": [
+     0.5708320614391308,
+     57.08320614391308
+    ]
+   },
+   "rep_over_century": 27.753940444084087,
+   "I_over_century": 3.0
+  },
+  "clamped_yield0.15": {
+   "I_pk": 6000000.0,
+   "ell": 0.75,
+   "tau": 1e-05,
+   "T_pk": 32.0,
+   "f_end": 0.2,
+   "clamp": 1,
+   "yfac": 0.15,
+   "adiabat": "fuze",
+   "Q_r06": 4.490905207209757,
+   "E_fus_MJ": 381.63,
+   "E_heat_MJ": 442.2438353789869,
+   "E_drv_MJ": 29.12511,
+   "E_net_e_MJ": 143.8466241106817,
+   "rep_Hz_100MWe": 0.6951848930639886,
+   "charge_C": 122.54280000000001,
+   "erosion": {
+    "zaphd_low_0.01mg_per_C": {
+     "mg_per_shot": 1.2254280000000002,
+     "kg_per_fpy": 26.88593348582321,
+     "lifetime_h_R5cm": 46.09690426016564,
+     "lifetime_shots_R5cm": 115365.137251263
+    },
+    "zaphd_high_0.1mg_per_C": {
+     "mg_per_shot": 12.254280000000001,
+     "kg_per_fpy": 268.85933485823205,
+     "lifetime_h_R5cm": 4.609690426016563,
+     "lifetime_shots_R5cm": 11536.5137251263
+    },
+    "carbon_arc_0.25mg_per_C": {
+     "mg_per_shot": 30.635700000000003,
+     "kg_per_fpy": 672.1483371455802,
+     "lifetime_h_R5cm": 1.8438761704066253,
+     "lifetime_shots_R5cm": 4614.60549005052
+    },
+    "tungsten_hp_8mg_per_C": {
+     "mg_per_shot": 980.3424000000001,
+     "kg_per_fpy": 21508.746788658565,
+     "lifetime_h_R5cm": 0.05762113032520704,
+     "lifetime_shots_R5cm": 144.20642156407874
+    }
+   },
+   "E_end_electrode_MJ": 44.7129,
+   "E_el_parts_MJ": {
+    "end_flow": 28.236,
+    "alpha_escape": 5.1829,
+    "electrode_ohmic": 11.294
+   },
+   "sublimation_bound_C_kg_per_shot": 0.7489597989949749,
+   "vaporisation_bound_Bi_kg_per_shot": 48.60097826086957,
+   "heat_flux_factor": {
+    "R1cm": {
+     "F_MJ_m2_s05": 36016214.61041008,
+     "over_W_melt": 720324.2922082016,
+     "over_C_sub": 514517.35157728684
+    },
+    "R3cm": {
+     "F_MJ_m2_s05": 4001801.623378898,
+     "over_W_melt": 80036.03246757796,
+     "over_C_sub": 57168.59461969854
+    },
+    "R5cm": {
+     "F_MJ_m2_s05": 1440648.584416403,
+     "over_W_melt": 28812.97168832806,
+     "over_C_sub": 20580.694063091472
+    },
+    "R10cm": {
+     "F_MJ_m2_s05": 360162.14610410074,
+     "over_W_melt": 7203.242922082015,
+     "over_C_sub": 5145.173515772868
+    }
+   },
+   "R_el_needed_for_W_melt_m": 8.487192069278281,
+   "mean_power_end_electrode_MW": 31.08373260508081,
+   "P_neutron_MW": 212.20954492587416,
+   "first_wall": {
+    "Rw0.5m": {
+     "neutron_MW_m2_cylinder": 90.064528123292,
+     "neutron_MW_m2_sphere": 67.54839609246902,
+     "radiation_MW_m2_cylinder": 13.709590348152595,
+     "neutron_J_m2_per_shot_cyl": 129554783.22657105
+    },
+    "Rw1m": {
+     "neutron_MW_m2_cylinder": 45.032264061646,
+     "neutron_MW_m2_sphere": 16.887099023117255,
+     "radiation_MW_m2_cylinder": 6.854795174076298,
+     "neutron_J_m2_per_shot_cyl": 64777391.61328553
+    },
+    "Rw2m": {
+     "neutron_MW_m2_cylinder": 22.516132030823,
+     "neutron_MW_m2_sphere": 4.221774755779314,
+     "radiation_MW_m2_cylinder": 3.427397587038149,
+     "neutron_J_m2_per_shot_cyl": 32388695.806642763
+    }
+   },
+   "recovery_switches": {
+    "V_rec_MV": 0.65709,
+    "V_drive_pk_MV": 1.2635,
+    "n_series": 299,
+    "n_parallel_I0.3kA": 20000,
+    "n_devices_I0.3kA": 5980000,
+    "n_parallel_I3kA": 2000,
+    "n_devices_I3kA": 598000,
+    "cycles_per_fpy": 21940035.225099478,
+    "device_life_fpy": [
+     4.5578778235323725,
+     455.7877823532373
+    ]
+   },
+   "rep_over_century": 3.4759244653199426,
+   "I_over_century": 12.0
+  },
+  "clamped_anchor_yield0.15": {
+   "I_pk": 6000000.0,
+   "ell": 0.75,
+   "tau": 1e-05,
+   "T_pk": 16.0,
+   "f_end": 0.2,
+   "clamp": 1,
+   "yfac": 0.15,
+   "adiabat": "anchor",
+   "Q_r06": 4.550056679929856,
+   "E_fus_MJ": 135.31,
+   "E_heat_MJ": 160.36017602313945,
+   "E_drv_MJ": 9.87733,
+   "E_net_e_MJ": 50.34695577768188,
+   "rep_Hz_100MWe": 1.986217407891991,
+   "charge_C": 81.7728,
+   "erosion": {
+    "zaphd_low_0.01mg_per_C": {
+     "mg_per_shot": 0.817728,
+     "kg_per_fpy": 51.25929717371336,
+     "lifetime_h_R5cm": 24.178214883459965,
+     "lifetime_shots_R5cm": 172883.48865581307
+    },
+    "zaphd_high_0.1mg_per_C": {
+     "mg_per_shot": 8.177280000000001,
+     "kg_per_fpy": 512.5929717371337,
+     "lifetime_h_R5cm": 2.417821488345996,
+     "lifetime_shots_R5cm": 17288.348865581305
+    },
+    "carbon_arc_0.25mg_per_C": {
+     "mg_per_shot": 20.4432,
+     "kg_per_fpy": 1281.482429342834,
+     "lifetime_h_R5cm": 0.9671285953383987,
+     "lifetime_shots_R5cm": 6915.339546232523
+    },
+    "tungsten_hp_8mg_per_C": {
+     "mg_per_shot": 654.1824,
+     "kg_per_fpy": 41007.437738970686,
+     "lifetime_h_R5cm": 0.03022276860432496,
+     "lifetime_shots_R5cm": 216.10436081976636
+    }
+   },
+   "E_end_electrode_MJ": 21.2686,
+   "E_el_parts_MJ": {
+    "end_flow": 13.956,
+    "alpha_escape": 1.7303,
+    "electrode_ohmic": 5.5823
+   },
+   "sublimation_bound_C_kg_per_shot": 0.35625795644891123,
+   "vaporisation_bound_Bi_kg_per_shot": 23.11804347826087,
+   "heat_flux_factor": {
+    "R1cm": {
+     "F_MJ_m2_s05": 19984521.815899678,
+     "over_W_melt": 399690.4363179935,
+     "over_C_sub": 285493.1687985668
+    },
+    "R3cm": {
+     "F_MJ_m2_s05": 2220502.4239888526,
+     "over_W_melt": 44410.04847977705,
+     "over_C_sub": 31721.46319984075
+    },
+    "R5cm": {
+     "F_MJ_m2_s05": 799380.8726359869,
+     "over_W_melt": 15987.617452719738,
+     "over_C_sub": 11419.726751942671
+    },
+    "R10cm": {
+     "F_MJ_m2_s05": 199845.21815899672,
+     "over_W_melt": 3996.9043631799345,
+     "over_C_sub": 2854.931687985668
+    }
+   },
+   "R_el_needed_for_W_melt_m": 6.322107530863371,
+   "mean_power_end_electrode_MW": 42.2440635614916,
+   "P_neutron_MW": 214.97044657518808,
+   "first_wall": {
+    "Rw0.5m": {
+     "neutron_MW_m2_cylinder": 91.23629117630236,
+     "neutron_MW_m2_sphere": 68.42721838222677,
+     "radiation_MW_m2_cylinder": 12.312182671447923,
+     "neutron_J_m2_per_shot_cyl": 45934695.17173002
+    },
+    "Rw1m": {
+     "neutron_MW_m2_cylinder": 45.61814558815118,
+     "neutron_MW_m2_sphere": 17.106804595556692,
+     "radiation_MW_m2_cylinder": 6.1560913357239615,
+     "neutron_J_m2_per_shot_cyl": 22967347.58586501
+    },
+    "Rw2m": {
+     "neutron_MW_m2_cylinder": 22.80907279407559,
+     "neutron_MW_m2_sphere": 4.276701148889173,
+     "radiation_MW_m2_cylinder": 3.0780456678619807,
+     "neutron_J_m2_per_shot_cyl": 11483673.792932505
+    }
+   },
+   "recovery_switches": {
+    "V_rec_MV": 0.31403,
+    "V_drive_pk_MV": 1.5613,
+    "n_series": 143,
+    "n_parallel_I0.3kA": 20000,
+    "n_devices_I0.3kA": 2860000,
+    "n_parallel_I3kA": 2000,
+    "n_devices_I3kA": 286000,
+    "cycles_per_fpy": 62685021.393071234,
+    "device_life_fpy": [
+     1.5952774327529113,
+     159.52774327529113
+    ]
+   },
+   "rep_over_century": 9.931087039459955,
+   "I_over_century": 12.0
+  },
+  "clamped_measured_flow": {
+   "I_pk": 1500000.0,
+   "ell": 0.75,
+   "tau": 1e-05,
+   "T_pk": 32.0,
+   "f_end": 0.5,
+   "clamp": 1,
+   "yfac": 1.0,
+   "adiabat": "fuze",
+   "Q_r06": 6.079228593434137,
+   "E_fus_MJ": 109.83,
+   "E_heat_MJ": 126.63606306378988,
+   "E_drv_MJ": 5.3113065,
+   "E_net_e_MJ": 42.839092297573494,
+   "rep_Hz_100MWe": 2.3343165001109103,
+   "charge_C": 36.1386,
+   "erosion": {
+    "zaphd_low_0.01mg_per_C": {
+     "mg_per_shot": 0.361386,
+     "kg_per_fpy": 26.623678393498608,
+     "lifetime_h_R5cm": 46.550979302086965,
+     "lifetime_shots_R5cm": 391192.98869225907
+    },
+    "zaphd_high_0.1mg_per_C": {
+     "mg_per_shot": 3.6138599999999994,
+     "kg_per_fpy": 266.2367839349861,
+     "lifetime_h_R5cm": 4.655097930208697,
+     "lifetime_shots_R5cm": 39119.29886922591
+    },
+    "carbon_arc_0.25mg_per_C": {
+     "mg_per_shot": 9.034649999999997,
+     "kg_per_fpy": 665.5919598374651,
+     "lifetime_h_R5cm": 1.862039172083479,
+     "lifetime_shots_R5cm": 15647.719547690363
+    },
+    "tungsten_hp_8mg_per_C": {
+     "mg_per_shot": 289.1087999999999,
+     "kg_per_fpy": 21298.942714798883,
+     "lifetime_h_R5cm": 0.05818872412760872,
+     "lifetime_shots_R5cm": 488.99123586532386
+    }
+   },
+   "E_end_electrode_MJ": 19.5466,
+   "E_el_parts_MJ": {
+    "end_flow": 6.3447,
+    "alpha_escape": 10.664,
+    "electrode_ohmic": 2.5379
+   },
+   "sublimation_bound_C_kg_per_shot": 0.3274137353433836,
+   "vaporisation_bound_Bi_kg_per_shot": 21.246304347826086,
+   "heat_flux_factor": {
+    "R1cm": {
+     "F_MJ_m2_s05": 15435524.72660225,
+     "over_W_melt": 308710.494532045,
+     "over_C_sub": 220507.49609431784
+    },
+    "R3cm": {
+     "F_MJ_m2_s05": 1715058.3029558056,
+     "over_W_melt": 34301.16605911611,
+     "over_C_sub": 24500.832899368652
+    },
+    "R5cm": {
+     "F_MJ_m2_s05": 617420.98906409,
+     "over_W_melt": 12348.4197812818,
+     "over_C_sub": 8820.299843772715
+    },
+    "R10cm": {
+     "F_MJ_m2_s05": 154355.2472660225,
+     "over_W_melt": 3087.10494532045,
+     "over_C_sub": 2205.0749609431787
+    }
+   },
+   "R_el_needed_for_W_melt_m": 5.556172194344278,
+   "mean_power_end_electrode_MW": 45.62795090106792,
+   "P_neutron_MW": 205.0703176760381,
+   "first_wall": {
+    "Rw0.5m": {
+     "neutron_MW_m2_cylinder": 87.03454597217798,
+     "neutron_MW_m2_sphere": 65.27590947913347,
+     "radiation_MW_m2_cylinder": 6.004127323172416,
+     "neutron_J_m2_per_shot_cyl": 37284809.47979535
+    },
+    "Rw1m": {
+     "neutron_MW_m2_cylinder": 43.51727298608899,
+     "neutron_MW_m2_sphere": 16.31897736978337,
+     "radiation_MW_m2_cylinder": 3.002063661586208,
+     "neutron_J_m2_per_shot_cyl": 18642404.739897676
+    },
+    "Rw2m": {
+     "neutron_MW_m2_cylinder": 21.758636493044495,
+     "neutron_MW_m2_sphere": 4.079744342445842,
+     "radiation_MW_m2_cylinder": 1.501031830793104,
+     "neutron_J_m2_per_shot_cyl": 9321202.369948838
+    }
+   },
+   "recovery_switches": {
+    "V_rec_MV": 0.20531,
+    "V_drive_pk_MV": 0.20531,
+    "n_series": 94,
+    "n_parallel_I0.3kA": 5000,
+    "n_devices_I0.3kA": 470000,
+    "n_parallel_I3kA": 500,
+    "n_devices_I3kA": 47000,
+    "cycles_per_fpy": 73671028.74350032,
+    "device_life_fpy": [
+     1.3573856875023287,
+     135.73856875023287
+    ]
+   },
+   "rep_over_century": 11.671582500554551,
+   "I_over_century": 3.0
+  }
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "rows": [
+  {
+   "rung": "R0",
+   "device": "D2 fusor (electrostatic accelerator, ~40 kV, d = 2 amu)",
+   "crosses_CNSC_threshold": true,
+   "reading": "Class II prescribed equipment (d) on the plain words; fusion is also 'nuclear energy'. Use needs a certified model or a research licence (s.10). Written CNSC enquiry first; already a BUILD gate in fusor/safety.md s.8.",
+   "clauses": "SOR/2000-205 s.1, Class II prescribed equipment (d): \"a particle accelerator that is capable of producing nuclear energy and has a beam energy of less than 50 MeV for beams of particles with a mass equal to or less than 4 atomic mass units\" | NSCA s.2: \"nuclear energy means any form of energy released in the course of nuclear fission or nuclear fusion or of any other nuclear transmutation\" | SOR/2000-205 s.10: \"No person shall use Class II prescribed equipment unless (a) it is a certified model; or (b) it is used in accordance with a licence that authorizes its use for development purposes or for scientific research that is not conducted on humans\" | SOR/2000-205 s.9 (licence-free possession): \"does not contain a nuclear substance\" | CNSC particle accelerator page: \"can be categorized as either Class IB or Class II facilities\" | DIS-22-01: \"capable of producing nuclear energy, with no explicit upper or lower limit on beam energy\""
+  },
+  {
+   "rung": "Orbitron",
+   "device": "D2 orbitron IEC (electrostatic, ~40 kV)",
+   "crosses_CNSC_threshold": true,
+   "reading": "Same as R0.",
+   "clauses": "SOR/2000-205 s.1, Class II prescribed equipment (d): \"a particle accelerator that is capable of producing nuclear energy and has a beam energy of less than 50 MeV for beams of particles with a mass equal to or less than 4 atomic mass units\" | SOR/2000-205 s.10: \"No person shall use Class II prescribed equipment unless (a) it is a certified model; or (b) it is used in accordance with a licence that authorizes its use for development purposes or for scientific research that is not conducted on humans\""
+  },
+  {
+   "rung": "R1",
+   "device": "D+ beam onto a Ti/Pd target on the fusor HV",
+   "crosses_CNSC_threshold": true,
+   "reading": "A beam-target neutron generator: the clearest case of Class II (d). Same enquiry as R0; describe the target mode in it.",
+   "clauses": "SOR/2000-205 s.1, Class II prescribed equipment (d): \"a particle accelerator that is capable of producing nuclear energy and has a beam energy of less than 50 MeV for beams of particles with a mass equal to or less than 4 atomic mass units\" | SOR/2000-205 s.10: \"No person shall use Class II prescribed equipment unless (a) it is a certified model; or (b) it is used in accordance with a licence that authorizes its use for development purposes or for scientific research that is not conducted on humans\" | SOR/2000-205 s.15(14)(a): \"its radiation dose rate at 30 cm is not greater than 200 \u00b5Sv per hour when it is being operated in the manner that produces the maximum dose rate\""
+  },
+  {
+   "rung": "R2",
+   "device": "capacitor bank ring-back into a dummy inductor, no gas",
+   "crosses_CNSC_threshold": false,
+   "reading": "Not nuclear: no nuclear substance, no fusion. Electrical safety only.",
+   "clauses": ""
+  },
+  {
+   "rung": "R3a",
+   "device": "D2 plasma focus, 315 J",
+   "crosses_CNSC_threshold": true,
+   "reading": "Ambiguous class: a DPF accelerates d in the pinch and makes fusion neutrons. It is either Class II (d) (accelerator capable of producing nuclear energy) or arguably a 'fusion reactor' (Class IA). Either way it needs the CNSC answer before any D2 shot.",
+   "clauses": "SOR/2000-205 s.1, Class II prescribed equipment (d): \"a particle accelerator that is capable of producing nuclear energy and has a beam energy of less than 50 MeV for beams of particles with a mass equal to or less than 4 atomic mass units\" | NSCA s.2, nuclear facility (a); SOR/2000-204 s.1 Class IA (a): \"nuclear fission or fusion reactor or subcritical nuclear assembly\" | NSCA s.2: \"nuclear energy means any form of energy released in the course of nuclear fission or nuclear fusion or of any other nuclear transmutation\" | DIS-22-01: \"capable of producing nuclear energy, with no explicit upper or lower limit on beam energy\""
+  },
+  {
+   "rung": "R3b",
+   "device": "D2 plasma focus on the shared bank, 3.5 kJ",
+   "crosses_CNSC_threshold": true,
+   "reading": "As R3a.",
+   "clauses": "SOR/2000-205 s.1, Class II prescribed equipment (d): \"a particle accelerator that is capable of producing nuclear energy and has a beam energy of less than 50 MeV for beams of particles with a mass equal to or less than 4 atomic mass units\" | NSCA s.2, nuclear facility (a); SOR/2000-204 s.1 Class IA (a): \"nuclear fission or fusion reactor or subcritical nuclear assembly\""
+  },
+  {
+   "rung": "R4",
+   "device": "SFS pinch: He and H2 shots, then D2",
+   "crosses_CNSC_threshold": true,
+   "reading": "He shots: outside the NSCA (no nuclear substance, no nuclear energy). H2 shots: natural H has D/H = 0.000156, so the device is technically 'capable' (<= 0.024 n/shot computed); flag it in the enquiry. D2 shots: as R3a.",
+   "clauses": "SOR/2000-205 s.1, Class II prescribed equipment (d): \"a particle accelerator that is capable of producing nuclear energy and has a beam energy of less than 50 MeV for beams of particles with a mass equal to or less than 4 atomic mass units\" | NSCA s.2, nuclear facility (a); SOR/2000-204 s.1 Class IA (a): \"nuclear fission or fusion reactor or subcritical nuclear assembly\" | SOR/2000-205 s.9 (licence-free possession): \"does not contain a nuclear substance\" | SOR/2000-207 s.5(1)(d): \"deuterium or a compound containing deuterium, if the quantity of deuterium is less than 10 kg in any calendar year\""
+  },
+  {
+   "rung": "R5",
+   "device": "NdFeB mirror glow in H2/He/Ar at <= ~200 V",
+   "crosses_CNSC_threshold": false,
+   "reading": "No meaningful fusion: sigma_DD(0.5 keV c.m.) = 5.61e-42 cm^2 vs 2.69e-27 at 20 keV, and the ions here have < 0.2 keV. Outside CNSC licensing; keep D2 out of it to avoid argument.",
+   "clauses": ""
+  }
+ ],
+ "quotes": {
+  "nuclear_energy": [
+   "NSCA s.2",
+   "nuclear energy means any form of energy released in the course of nuclear fission or nuclear fusion or of any other nuclear transmutation"
+  ],
+  "nuclear_substance_D": [
+   "NSCA s.2, nuclear substance (a)",
+   "deuterium, thorium, uranium or an element with an atomic number greater than 92"
+  ],
+  "facility_reactor": [
+   "NSCA s.2, nuclear facility (a); SOR/2000-204 s.1 Class IA (a)",
+   "nuclear fission or fusion reactor or subcritical nuclear assembly"
+  ],
+  "class2_d": [
+   "SOR/2000-205 s.1, Class II prescribed equipment (d)",
+   "a particle accelerator that is capable of producing nuclear energy and has a beam energy of less than 50 MeV for beams of particles with a mass equal to or less than 4 atomic mass units"
+  ],
+  "class1b": [
+   "SOR/2000-204 s.1",
+   "Class IB nuclear facility means any of the following nuclear facilities: (a) a facility that includes a particle accelerator, other than a particle accelerator described in paragraphs (d) and (e) of the definition Class II prescribed equipment"
+  ],
+  "s9": [
+   "SOR/2000-205 s.9 (licence-free possession)",
+   "does not contain a nuclear substance"
+  ],
+  "s10": [
+   "SOR/2000-205 s.10",
+   "No person shall use Class II prescribed equipment unless (a) it is a certified model; or (b) it is used in accordance with a licence that authorizes its use for development purposes or for scientific research that is not conducted on humans"
+  ],
+  "s15_14": [
+   "SOR/2000-205 s.15(14)(a)",
+   "its radiation dose rate at 30 cm is not greater than 200 \u00b5Sv per hour when it is being operated in the manner that produces the maximum dose rate"
+  ],
+  "D_exempt": [
+   "SOR/2000-207 s.5(1)(d)",
+   "deuterium or a compound containing deuterium, if the quantity of deuterium is less than 10 kg in any calendar year"
+  ],
+  "cnsc_pa": [
+   "CNSC particle accelerator page",
+   "can be categorized as either Class IB or Class II facilities"
+  ],
+  "dis2201": [
+   "DIS-22-01",
+   "capable of producing nuclear energy, with no explicit upper or lower limit on beam energy"
+  ]
+ },
+ "sources": {
+  "NSCA": "https://laws-lois.justice.gc.ca/eng/acts/N-28.3/ (XML: https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/N-28.3.xml)",
+  "SOR-2000-204": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2000-204/ (XML mirror, same repo)",
+  "SOR-2000-205": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2000-205/ (XML mirror, same repo)",
+  "SOR-2000-207": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2000-207/ (XML mirror, same repo)",
+  "CNSC-PA": "https://cnsc-ccsn.gc.ca/eng/nuclear-substances/particle-accelerator-facilities (modified 2021-11-29)",
+  "DIS-22-01": "https://www.cnsc-ccsn.gc.ca/eng/acts-and-regulations/consultation/history/proposal-to-amend-class2-nuclear-facilities-prescribed-equipment-regulations-dis-22-01/ (modified 2022-12-21)"
+ },
+ "general": [
+  "There is no de minimis neutron-rate threshold in these texts: 'capable of producing nuclear energy' is the test.",
+  "Deuterium itself is a nuclear substance, but possession under 10 kg/y is exempt (SOR/2000-207 s.5(1)(d)); the device, not the gas, is what needs the licence.",
+  "X-ray emitting devices are provincially regulated in Ontario (open question: whether a pinch or DPF falls under the X-ray rules)."
+ ],
+ "sigma_DD_0p5keV_cm2": 5.607567553389853e-42,
+ "sigma_DD_20keV_cm2": 2.6913404532942884e-27
+}

@@ -1,0 +1,374 @@
+{
+ "inputs": {
+  "V": 5000000.0,
+  "B_mid": 3.0,
+  "B_throat": 18.0,
+  "n20": 0.6,
+  "width": 0.25,
+  "gap": 1.5,
+  "length": 20.0,
+  "zeff": 3.0
+ },
+ "paper_table5": {
+  "Te_keV": 56.0,
+  "Ti_keV": 45.0,
+  "Mach": 4.5,
+  "MachA": 1.25,
+  "beta_pct": 27.0,
+  "rho_star": 0.091,
+  "E_kin": 290000000.0,
+  "E_th": 74000000.0,
+  "capacitance": 2.3e-05,
+  "P_alpha_heat": 25000000.0,
+  "Q_par_e": 19000000.0,
+  "Q_par_i": 7500000.0,
+  "Q_perp_i": 2300000.0,
+  "P_brems": 2200000.0,
+  "P_cyc": 2600000.0,
+  "Q_cx": 81000.0,
+  "P_visc_heat": 9000000.0,
+  "P_drive_cx": 2100000.0,
+  "tau_E": 2.2,
+  "n_neutral": 2100000000000.0,
+  "nTtau": 5.9e+21,
+  "P_drive_par": 8600000.0,
+  "P_in": 20000000.0,
+  "Q_sci": 7.0,
+  "P_thermal": 170000000.0,
+  "neutron_rate": 2.4e+19
+ },
+ "comparison": [
+  {
+   "key": "Te_keV",
+   "paper_printed": "56",
+   "paper": 56.0,
+   "mctrans": 56.3,
+   "rel_err": 0.005357142857142838,
+   "within_rounding": true
+  },
+  {
+   "key": "Ti_keV",
+   "paper_printed": "45",
+   "paper": 45.0,
+   "mctrans": 44.7,
+   "rel_err": -0.006666666666666599,
+   "within_rounding": true
+  },
+  {
+   "key": "Mach",
+   "paper_printed": "4.5",
+   "paper": 4.5,
+   "mctrans": 4.54,
+   "rel_err": 0.008888888888888946,
+   "within_rounding": true
+  },
+  {
+   "key": "MachA",
+   "paper_printed": "1.25",
+   "paper": 1.25,
+   "mctrans": 1.25,
+   "rel_err": 0.0,
+   "within_rounding": true
+  },
+  {
+   "key": "beta_pct",
+   "paper_printed": "0.27",
+   "paper": 27.0,
+   "mctrans": 27.1,
+   "rel_err": 0.0037037037037037646,
+   "within_rounding": true
+  },
+  {
+   "key": "rho_star",
+   "paper_printed": "0.091",
+   "paper": 0.091,
+   "mctrans": 0.0909,
+   "rel_err": -0.001098901098901095,
+   "within_rounding": true
+  },
+  {
+   "key": "E_kin",
+   "paper_printed": "290",
+   "paper": 290000000.0,
+   "mctrans": 285000000.0,
+   "rel_err": -0.017241379310344862,
+   "within_rounding": false
+  },
+  {
+   "key": "E_th",
+   "paper_printed": "74",
+   "paper": 74000000.0,
+   "mctrans": 74300000.0,
+   "rel_err": 0.004054054054054124,
+   "within_rounding": true
+  },
+  {
+   "key": "capacitance",
+   "paper_printed": "23",
+   "paper": 2.3e-05,
+   "mctrans": 2.28e-05,
+   "rel_err": -0.008695652173913104,
+   "within_rounding": true
+  },
+  {
+   "key": "P_alpha_heat",
+   "paper_printed": "25",
+   "paper": 25000000.0,
+   "mctrans": 24900000.0,
+   "rel_err": -0.0040000000000000036,
+   "within_rounding": true
+  },
+  {
+   "key": "Q_par_e",
+   "paper_printed": "19",
+   "paper": 19000000.0,
+   "mctrans": 19000000.0,
+   "rel_err": 0.0,
+   "within_rounding": true
+  },
+  {
+   "key": "Q_par_i",
+   "paper_printed": "7.5",
+   "paper": 7500000.0,
+   "mctrans": 7460000.0,
+   "rel_err": -0.005333333333333301,
+   "within_rounding": true
+  },
+  {
+   "key": "Q_perp_i",
+   "paper_printed": "2.3",
+   "paper": 2300000.0,
+   "mctrans": 2340000.0,
+   "rel_err": 0.017391304347825987,
+   "within_rounding": true
+  },
+  {
+   "key": "P_brems",
+   "paper_printed": "2.2",
+   "paper": 2200000.0,
+   "mctrans": 2210000.0,
+   "rel_err": 0.00454545454545463,
+   "within_rounding": true
+  },
+  {
+   "key": "P_cyc",
+   "paper_printed": "2.6",
+   "paper": 2600000.0,
+   "mctrans": 2620000.0,
+   "rel_err": 0.007692307692307665,
+   "within_rounding": true
+  },
+  {
+   "key": "Q_cx",
+   "paper_printed": "81",
+   "paper": 81000.0,
+   "mctrans": 81200.0,
+   "rel_err": 0.0024691358024691024,
+   "within_rounding": true
+  },
+  {
+   "key": "P_visc_heat",
+   "paper_printed": "9.0",
+   "paper": 9000000.0,
+   "mctrans": 8950000.0,
+   "rel_err": -0.005555555555555536,
+   "within_rounding": false
+  },
+  {
+   "key": "P_drive_cx",
+   "paper_printed": "2.1",
+   "paper": 2100000.0,
+   "mctrans": 2110000.0,
+   "rel_err": 0.004761904761904745,
+   "within_rounding": true
+  },
+  {
+   "key": "tau_E",
+   "paper_printed": "2.2",
+   "paper": 2.2,
+   "mctrans": 2.2,
+   "rel_err": 0.0,
+   "within_rounding": true
+  },
+  {
+   "key": "n_neutral",
+   "paper_printed": "2.1e12",
+   "paper": 2100000000000.0,
+   "mctrans": 2110000000000.0,
+   "rel_err": 0.004761904761904745,
+   "within_rounding": true
+  },
+  {
+   "key": "nTtau",
+   "paper_printed": "5.9e21",
+   "paper": 5.9e+21,
+   "mctrans": 5.89e+21,
+   "rel_err": -0.0016949152542373724,
+   "within_rounding": true
+  },
+  {
+   "key": "P_drive_par (throat exhaust)",
+   "paper_printed": "8.6",
+   "paper": 8600000.0,
+   "mctrans": 8570000.0,
+   "rel_err": -0.0034883720930232176,
+   "within_rounding": true
+  },
+  {
+   "key": "P_in (throat exhaust)",
+   "paper_printed": "20",
+   "paper": 20000000.0,
+   "mctrans": 19600000.0,
+   "rel_err": -0.020000000000000018,
+   "within_rounding": true
+  },
+  {
+   "key": "Q_sci (throat exhaust)",
+   "paper_printed": "7.0",
+   "paper": 7.0,
+   "mctrans": 6.95,
+   "rel_err": -0.0071428571428571175,
+   "within_rounding": true
+  },
+  {
+   "key": "P_thermal (throat exhaust)",
+   "paper_printed": "170",
+   "paper": 170000000.0,
+   "mctrans": 174000000.0,
+   "rel_err": 0.0235294117647058,
+   "within_rounding": true
+  },
+  {
+   "key": "neutron_rate (P_n / 14.1 MeV)",
+   "paper_printed": "2.4e19",
+   "paper": 2.4e+19,
+   "mctrans": 4.824996376710802e+19,
+   "rel_err": 1.010415156962834,
+   "within_rounding": false
+  }
+ ],
+ "throat_exhaust": {
+  "P_drive_par": 8570000.0,
+  "P_in": 19600000.0,
+  "Q_sci": 6.95,
+  "R_exhaust": 0.663,
+  "P_thermal_code": 174000000.0
+ },
+ "reconciliation_68_125_140": {
+  "P_fus_alpha_plus_neutron_MW": 136.3,
+  "P_alpha_birth_MW": 27.3,
+  "P_alpha_retained_MW": 24.9,
+  "P_alpha_prompt_loss_MW": 2.38,
+  "P_neutron_MW": 109.0,
+  "from_Q_times_Pin_MW": 136.22,
+  "Q_sci_throat": 6.95,
+  "P_in_throat_MW": 19.6,
+  "from_5x_retained_alpha_MW": 124.5,
+  "from_paper_neutron_rate_MW": 67.63748878094401,
+  "neutron_rate_code_per_s": 4.824996376710802e+19,
+  "paper_rate_over_code_rate": 0.49740969995009177,
+  "Q_sci_mid_exhaust_code_default": 2.18,
+  "P_in_mid_exhaust_MW": 62.5,
+  "verdict": "140 MW = Q_sci x P_in with throat exhaust = full fusion power (alpha + neutron). 125 MW = 5 x retained alpha heating (omits prompt alpha loss). 68 MW = the paper neutron rate x 17.6 MeV; that rate is half of P_n / 14.1 MeV (factor-2 slip in the paper). With the code-default exhaust at the plasma mid-radius the drive is ~3x larger and Q_sci ~2.2."
+ },
+ "ion_barrier_identity": {
+  "chi_i_code": 4.787265181518152,
+  "chi_i_formula": 4.790120639271649,
+  "rel_diff": 0.0005964695176110535,
+  "W_keV": 483.80218456643655
+ },
+ "bosch_hale": {
+  "sigv_10keV_python": 1.1361654705836233e-16,
+  "sigv_10keV_table": 1.136e-16,
+  "rel_err": 0.00014566072502031346,
+  "bh_over_nrl_at_ref_Ti": 0.788905513911166,
+  "patched_cpp_P_alpha": 21900000.0,
+  "python_P_alpha_same_state": 21958889.382295035,
+  "cpp_vs_python_rel": -0.002681801491404956,
+  "ref_point_BH": {
+   "Te": 52.5,
+   "Ti": 47.4,
+   "P_fus_MW": 109.8,
+   "Q_sci_mid": 2.07
+  }
+ },
+ "linearity_in_length": [
+  {
+   "L": 10.0,
+   "Te": 43.5,
+   "Ti": 52.4,
+   "P_fus_per_m": 2874000.0,
+   "P_drive_per_m": 1730000.0,
+   "P_end_per_m": 637000.0
+  },
+  {
+   "L": 20.0,
+   "Te": 43.5,
+   "Ti": 52.4,
+   "P_fus_per_m": 2870000.0,
+   "P_drive_per_m": 1735000.0,
+   "P_end_per_m": 638000.0
+  },
+  {
+   "L": 40.0,
+   "Te": 43.5,
+   "Ti": 52.4,
+   "P_fus_per_m": 2870000.0,
+   "P_drive_per_m": 1735000.0,
+   "P_end_per_m": 637000.0
+  }
+ ],
+ "patch_identity": {
+  "identical": true,
+  "sha256_pristine": "caedebe9340a71b26ad2ab6aed6804be08eb81ad5e4838017b677ca1f91e4bf4",
+  "sha256_r2_switches_off": "caedebe9340a71b26ad2ab6aed6804be08eb81ad5e4838017b677ca1f91e4bf4",
+  "n_bytes": 3259
+ },
+ "pristine_mid_exhaust": {
+  "Te_keV": 56.3,
+  "Ti_keV": 44.7,
+  "rho_star": 0.0909,
+  "nu_star_i": 6.84e-05,
+  "volume_m3": 51.1,
+  "R_inner": 1.5,
+  "R_outer": 1.75,
+  "r_throat_outer": 0.714,
+  "R_exhaust": 1.62,
+  "P_alpha_heat": 24900000.0,
+  "alpha_loss_rate": 4.24e+18,
+  "P_alpha_prompt": 2380000.0,
+  "Mach": 4.54,
+  "MachA": 1.25,
+  "u_ms": 6670000.0,
+  "P_visc_heat": 8950000.0,
+  "P_brems": 2210000.0,
+  "P_cyc": 2620000.0,
+  "P_loss_total": 33800000.0,
+  "Q_perp_i": 2340000.0,
+  "Q_par_i": 7460000.0,
+  "Q_cx": 81200.0,
+  "Q_par_e": 19000000.0,
+  "P_rad": 4830000.0,
+  "I_A": 12.5,
+  "P_drive_code": 62500000.0,
+  "P_drive_visc": 8950000.0,
+  "P_drive_par_code": 51400000.0,
+  "P_drive_cx": 2110000.0,
+  "E_kin": 285000000.0,
+  "E_th": 74300000.0,
+  "tau_E": 2.2,
+  "tau_par": 2.81,
+  "tau_i": 10.5,
+  "fuel_rate": 2.89e+20,
+  "n_neutral": 2110000000000.0,
+  "capacitance": 2.28e-05,
+  "beta_pct": 27.1,
+  "nTtau": 5.89e+21,
+  "P_alpha_fus": 27300000.0,
+  "P_neutron": 109000000.0,
+  "P_thermal_code": 174000000.0,
+  "Q_sci_code": 2.18,
+  "Q_eng_code": 2.08,
+  "_ok": true
+ }
+}

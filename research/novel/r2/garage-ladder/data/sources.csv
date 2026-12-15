@@ -1,0 +1,28 @@
+key,url_or_path,opened,what_was_taken,tag
+PSTAR,https://physics.nist.gov/cgi-bin/Star/ap_table.pl,2026-12-14,"Proton stopping powers in Ti, Pd, Cu, Mo (data/pstar_*.txt); deuteron stopping by velocity scaling",M
+HFNG,https://arxiv.org/pdf/1803.03723,2026-12-14,"Ayllon et al. (Waltz co-author), High Flux Neutron Generator (HFNG): ~3e8 n/s total, two ion sources, 3.7 mA Child-Langmuir estimate per source (7.4 mA both); benchmark for src/ddphys.py",M
+PF400J,https://plasmafocus.net/IPFS/associates/Isotopapers/APL%202003%20PF-400J%20neutron%20P%20Silva%20et%20al.pdf,2026-12-14,"Silva et al., APL 83, 3269 (2003): C 880 nF, L0 38 nH, 30 kV, 400 J, I_peak 127 kA, Y 1.06e6 n/shot (benchmark for src/pinch.py)",M
+FuZE,https://arxiv.org/pdf/2408.05171,2026-12-14,"Ryan et al. (Zap Energy/LLNL/UW), FuZE at -25 kV: abstract 'average plasma currents of 370 kA and ... 4e7 neutrons per discharge'; body 'mean plasma current of 336 kA and neutron yield of 4e7' over 433 discharges. Anchor Y0=4e7 at I0 in {336,370} kA (nominal 336). Exponent 4.1-4.9 from research/novel/r1/small-scale.critique.md",M
+NSCA,https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/N-28.3.xml,2026-12-14,"NSCA s.2 definitions: nuclear energy, nuclear substance, nuclear facility (official Justice Canada XML)",M
+SOR-2000-204,https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/SOR-2000-204.xml,2026-12-14,Class IA (fusion reactor) and Class IB (accelerator) definitions,M
+SOR-2000-205,https://laws-lois.justice.gc.ca/eng/regulations/SOR-2000-205/page-1.html,2026-12-14,Class II prescribed equipment (d); s.9 licence-free possession; s.10 use; s.15(14) 200 uSv/h at 30 cm,M
+SOR-2000-207,https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/SOR-2000-207.xml,2026-12-14,s.5(1)(d) deuterium < 10 kg/y exemption from nuclear-substance licensing,M
+CNSC-PA,https://cnsc-ccsn.gc.ca/eng/nuclear-substances/particle-accelerator-facilities,2026-12-14,Accelerators can be Class IB or Class II,M
+CNSC-RAD-PA,https://www.cnsc-ccsn.gc.ca/eng/resources/radiation/particle-accelerators/,2026-12-14,Context on accelerator licensing (no numeric threshold),M
+DIS-22-01,https://www.cnsc-ccsn.gc.ca/eng/acts-and-regulations/consultation/history/proposal-to-amend-class2-nuclear-facilities-prescribed-equipment-regulations-dis-22-01/,2026-12-14,"'capable of producing nuclear energy, with no explicit upper or lower limit on beam energy'",M
+CAP-CFO,https://www.surplussales.com/Capacitors/MaxwellList.html,2026-12-14,Maxwell/CFO surplus capacitors: CFO 32349 (195 uF) USD 695; CFO 31161 USD 1400,M
+SPARKGAP,https://hofstragroup.com/triggered-spark-gaps.html,2026-12-14,"Hofstra FLASH triggered spark gap: 5-50 kV, 100 kA max, 18 nH, ~1500 C between maintenance, USD 1678. No higher-current model listed (FLARE is also 100 kA); 125-300 kA rungs need 2-4 in parallel (src/switch.py)",M
+HVPSU,https://www.electronicsdatasheets.com/parts/ultravolt/30C24-P125,2026-12-14,"UltraVolt 30C24-P125 charger (30 kV 125 W), part page for this model: USD 2246.64 Arrow",M
+SCOPE,https://www.transcat.com/rigol-dho804-70mhz-1-25gsa-s-4-channels,2026-12-14,Rigol DHO804 USD 459,M
+SCINT,https://www.epic-scintillator.com/Plastic-scintillator/diameter-50x50mm,2026-12-14,50x50 mm plastic scintillator USD 145,M
+SIPM,https://www.findchips.com/search/MICROFJ-60035-TSV-TR,2026-12-14,onsemi MICROFJ-60035 SiPM USD 64.45-70.77,M
+TI-FOIL,https://www.advent-rm.com/en-GB/Products/Pure-Metals/Titanium/Form/Foil/Line/TI2275,2026-12-14,Ti foil TI2275 GBP 118-146,M
+TI-FOIL-ALT,https://www.thermofisher.com/order/catalog/product/000360.FH,2026-12-14,"Ti foil 000360.FH CAD 224.65 (alternative, not in totals)",M
+PD-FOIL,https://www.advent-rm.com/en-GB/Products/Pure-Metals/Palladium/Form/Foil/Line/PD1961,2026-12-14,Pd foil PD1961 GBP 281,M
+NDFEB,https://www.magnet4less.com/strong-neodymium-ring-3-in-od-x-1.75-in-id-x-1-in-rare-earth-n42,2026-12-14,"NR023 N42 ring 3 in OD x 1.75 in ID x 1 in, USD 111 each (109 at 10-19, 108 at 20+); geometry for src/mirror.py",M
+FUSOR-BOM,fusor/BOM.csv,lab file,Fusor build total: TOTAL new parts opened prices 29168.38 CAD; incl. estimates 47132.37 CAD; FX 1.4428 USD and 1.8554 GBP (Bank of Canada 2026-12-14),M
+FUSOR-SAFETY,fusor/safety.md,lab file,800 uSv/y operator stop level; 0.5 uSv/h neighbour rule; h*(10)=416 pSv cm2; 1e6 n/s design case; CNSC gate s.8,M
+FUSOR-IF,fusor/INTERFACES.md,lab file,"Supply envelope 50 kV / 20 mA, OVP 44 kV",M
+DEMOS,demos/README.md,lab file,"Existing demo chamber reused (vacuum, gauges)",M
+R1-SMALL,research/novel/r1/small-scale.md and small-scale.critique.md,lab file,"Round-1 small-scale family, decisive question, SFS bench estimate 8-14k CAD",X
+ENDF,ENDF/B-VIII.0 HDF5 library under .envs/nucdata,installed,Neutron and photon cross sections for src/shield_openmc.py,M

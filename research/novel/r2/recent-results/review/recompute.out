@@ -1,0 +1,30 @@
+== 1. Astra B, A 10, iota 0.9, B 6 T, <beta> 5%, T 15 keV, V 80 m3, no ash
+   a 0.740 m  R 7.40 m  ne 1.490e+20  Pf 343 MW  W 85.9 MJ
+   f_ren  tau_SC(s)  W/tau(MW)  Q_SC   tau_FP(s)  Q_FP
+   0.80   0.0253       3402   0.277   0.238     0.513
+   1.00   0.0448       1920   0.296   0.298     0.589
+   1.10   0.0572       1504   0.309   0.327     0.629
+   1.40   0.1061        810   0.360   0.417     0.758
+   f_ren needed for Q_eng = 1 (SC, A 10, iota 0.9): 2.68
+   best SC Q_eng at f_ren 1 over T 4-30 keV and <beta> 1-10% (no other change): 0.425 at T 6 keV, beta 0.1
+   same at f_ren 1.4: 0.710 at T 7 keV, beta 0.1
+
+== 2. Simpson dipole: <p> from the paper stored energy U_p, and implied peaking
+   A: <p> from U_p 26.6 kPa; implied peaking at 10/15/20 keV 8.88 / 8.28 / 9.32
+   B: <p> from U_p 23.7 kPa; implied peaking at 10/15/20 keV 7.33 / 6.84 / 7.69
+   (track used W = tau (Paux + Pfus/5): <p> 30.5 / 33.5 kPa, peaking at 15 keV 6.3 / ~3.6)
+
+== 3. Round-1 geometry, 30 m3, 3 T, T 15 keV, tau 0.65 s and inf, house load 25 MW, fa 0.9,
+      Psyn 2 MW, Pimp 3 MW, peaking applied to Pf and Pbr (same convention as the track)
+   flat          beta 0.0437: tau 0.65: Pf   6.1 MW Q_eng 0.18 | tau inf: Pf   6.1 MW Q_eng 0.13
+   flat          beta 0.0484: tau 0.65: Pf   7.5 MW Q_eng 0.19 | tau inf: Pf   7.5 MW Q_eng 0.15
+   track 6.3     beta 0.0437: tau 0.65: Pf  38.7 MW Q_eng 0.50 | tau inf: Pf  38.7 MW Q_eng 0.65
+   track 6.3     beta 0.0484: tau 0.65: Pf  47.4 MW Q_eng 0.59 | tau inf: Pf  47.4 MW Q_eng 0.80
+   U_p A @15keV  beta 0.0437: tau 0.65: Pf  50.9 MW Q_eng 0.66 | tau inf: Pf  50.9 MW Q_eng 0.85
+   U_p A @15keV  beta 0.0484: tau 0.65: Pf  62.4 MW Q_eng 0.81 | tau inf: Pf  62.4 MW Q_eng 1.05
+   U_p B @15keV  beta 0.0437: tau 0.65: Pf  42.0 MW Q_eng 0.54 | tau inf: Pf  42.0 MW Q_eng 0.71
+   U_p B @15keV  beta 0.0484: tau 0.65: Pf  51.5 MW Q_eng 0.65 | tau inf: Pf  51.5 MW Q_eng 0.86
+   beta for Q_eng 1, peaking track 6.3, tau 0.65: 0.0630
+   beta for Q_eng 1, peaking track 6.3, tau inf: 0.0542
+   beta for Q_eng 1, peaking U_p A @15keV, tau 0.65: 0.0533
+   beta for Q_eng 1, peaking U_p A @15keV, tau inf: 0.0473

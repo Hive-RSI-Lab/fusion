@@ -1,0 +1,469 @@
+start 2026-12-14T21:07:17-05:00
+=== tandem ===
+heavy: waiting for a quick slot or memory (9514 MB available, stall 0%)
+Benchmark MINIMARS (choke 26 T, R_p0 13.13): C_cal=1.283 n_c=1.77e+20 tau_ax=30.1 s P_ax=20.5 MW (8.4% of alpha) P_trap0=206 MW, prompt alpha loss 3.84%
+  published Q_eng=5.35; model lab eff Q_eng=2.29 (footprint site 89.3 MW), fixed70 2.44, per_length 2.96; eff 0.6, no site: 4.60
+Prompt alpha loss (25 T chokes): B_c first-orbit loss-cone | uniform-field orbit code vs closed form
+    1.0 T  0.1842  0.0156 | 0.1480 0.1480  (gap 0.1: 0.3870, 0.4: 0.0086)
+   1.25 T  0.0635  0.0192 | 0.0532 0.0532  (gap 0.1: 0.2099, 0.4: 0.0000)
+    1.5 T  0.0202  0.0232 | 0.0174 0.0174  (gap 0.1: 0.1113, 0.4: 0.0000)
+    2.0 T  0.0010  0.0304 | 0.0009 0.0009  (gap 0.1: 0.0324, 0.4: 0.0000)
+   2.67 T  0.0000  0.0399 | 0.0000 0.0000  (gap 0.1: 0.0062, 0.4: 0.0000)
+    3.5 T  0.0000  0.0520 | 0.0000 0.0000  (gap 0.1: 0.0005, 0.4: 0.0000)
+    5.0 T  0.0000  0.0736 | 0.0000 0.0000  (gap 0.1: 0.0000, 0.4: 0.0000)
+site f_ax B_ch nu R_p f_phys | shortest Q_eng>=1: L_c B_c L_tot P_fus | Q_eng>=2 | Qmax | B_c opt interior
+footprint  0.0   17 1 13.13    1 | 120 m 2.00T 164 m   562 MW Q1.03 | 200 m 2.67T 244 m  2973 MW Q2.44 | 2.44 | True
+footprint  0.0   17 1 13.13    3 | none | none | 0.55 | None
+footprint  0.0   17 1 13.13   10 | none | none | 0.27 | None
+footprint  0.0   20 1 13.13    1 | 100 m 2.00T 141 m   468 MW Q1.27 | 160 m 2.67T 201 m  2379 MW Q2.52 | 3.12 | True
+footprint  0.0   20 1 13.13    3 | none | none | 0.78 | None
+footprint  0.0   20 1 13.13   10 | none | none | 0.31 | None
+footprint  0.0   25 1 13.13    1 |  60 m 2.00T  97 m   281 MW Q1.09 | 100 m 2.67T 137 m  1487 MW Q2.43 | 3.82 | True
+footprint  0.0   25 1 13.13    3 | 160 m 2.00T 197 m   749 MW Q1.04 | none | 1.51 | True
+footprint  0.0   25 1 13.13   10 | none | none | 0.40 | None
+footprint  0.0   26 1 13.13    1 |  60 m 2.00T  96 m   281 MW Q1.23 |  82 m 2.67T 118 m  1219 MW Q2.29 | 3.94 | True
+footprint  0.0   26 1 13.13    3 | 160 m 2.00T 196 m   749 MW Q1.18 | none | 1.54 | True
+footprint  0.0   26 1 13.13   10 | none | none | 0.42 | None
+footprint  0.1   17 1 13.13    1 | 160 m 2.00T 204 m   749 MW Q1.40 | none | 1.88 | True
+footprint  0.1   17 1 13.13    3 | none | none | 0.53 | None
+footprint  0.1   17 1 13.13   10 | none | none | 0.27 | None
+footprint  0.1   20 1 13.13    1 | 100 m 2.00T 141 m   468 MW Q1.09 | 160 m 2.67T 201 m  2379 MW Q2.49 | 2.73 | True
+footprint  0.1   20 1 13.13    3 | none | none | 0.72 | None
+footprint  0.1   20 1 13.13   10 | none | none | 0.30 | None
+footprint  0.1   25 1 13.13    1 |  70 m 2.00T 107 m   328 MW Q1.20 | 100 m 2.67T 137 m  1487 MW Q2.38 | 3.75 | True
+footprint  0.1   25 1 13.13    3 | 200 m 2.00T 237 m   936 MW Q1.28 | none | 1.28 | True
+footprint  0.1   25 1 13.13   10 | none | none | 0.39 | None
+footprint  0.1   26 1 13.13    1 |  60 m 2.00T  96 m   281 MW Q1.06 | 100 m 2.67T 136 m  1487 MW Q2.47 | 3.87 | True
+footprint  0.1   26 1 13.13    3 | 160 m 2.00T 196 m   749 MW Q1.03 | none | 1.46 | True
+footprint  0.1   26 1 13.13   10 | none | none | 0.41 | None
+footprint  0.2   17 1 13.13    1 | 160 m 2.00T 204 m   749 MW Q1.18 | none | 1.54 | True
+footprint  0.2   17 1 13.13    3 | none | none | 0.50 | None
+footprint  0.2   17 1 13.13   10 | none | none | 0.26 | None
+footprint  0.2   20 1 13.13    1 | 120 m 2.00T 161 m   562 MW Q1.23 | 200 m 2.67T 241 m  2973 MW Q2.68 | 2.68 | True
+footprint  0.2   20 1 13.13    3 | none | none | 0.67 | None
+footprint  0.2   20 1 13.13   10 | none | none | 0.30 | None
+footprint  0.2   25 1 13.13    1 |  70 m 2.00T 107 m   328 MW Q1.04 | 120 m 2.67T 157 m  1784 MW Q2.56 | 3.69 | True
+footprint  0.2   25 1 13.13    3 | 200 m 2.00T 237 m   936 MW Q1.10 | none | 1.10 | True
+footprint  0.2   25 1 13.13   10 | none | none | 0.38 | None
+footprint  0.2   26 1 13.13    1 |  70 m 2.00T 106 m   328 MW Q1.14 | 100 m 2.67T 136 m  1487 MW Q2.14 | 3.80 | True
+footprint  0.2   26 1 13.13    3 | 200 m 2.00T 236 m   936 MW Q1.22 | none | 1.22 | True
+footprint  0.2   26 1 13.13   10 | none | none | 0.40 | None
+fixed70    0.0   17 1 13.13    1 | 120 m 2.00T 164 m   562 MW Q1.25 | 160 m 2.00T 204 m   749 MW Q2.13 | 2.96 | True
+fixed70    0.0   17 1 13.13    3 | none | none | 0.68 | None
+fixed70    0.0   17 1 13.13   10 | none | none | 0.30 | None
+fixed70    0.0   20 1 13.13    1 |  82 m 2.00T 123 m   384 MW Q1.03 | 160 m 2.00T 201 m   749 MW Q2.34 | 3.44 | True
+fixed70    0.0   20 1 13.13    3 | 200 m 1.50T 241 m   296 MW Q1.01 | none | 1.01 | True
+fixed70    0.0   20 1 13.13   10 | none | none | 0.35 | None
+fixed70    0.0   25 1 13.13    1 |  60 m 2.00T  97 m   281 MW Q1.11 | 100 m 2.67T 137 m  1487 MW Q2.70 | 4.19 | True
+fixed70    0.0   25 1 13.13    3 | 160 m 1.50T 197 m   237 MW Q1.13 | 200 m 2.00T 237 m   936 MW Q2.23 | 2.23 | True
+fixed70    0.0   25 1 13.13   10 | none | none | 0.47 | None
+fixed70    0.0   26 1 13.13    1 |  60 m 2.00T  96 m   281 MW Q1.25 |  82 m 2.67T 118 m  1219 MW Q2.44 | 4.33 | True
+fixed70    0.0   26 1 13.13    3 | 160 m 1.50T 196 m   237 MW Q1.14 | 200 m 2.00T 236 m   936 MW Q2.30 | 2.30 | True
+fixed70    0.0   26 1 13.13   10 | none | none | 0.50 | None
+fixed70    0.1   17 1 13.13    1 | 120 m 2.00T 164 m   562 MW Q1.08 | 200 m 2.00T 244 m   936 MW Q2.45 | 2.45 | True
+fixed70    0.1   17 1 13.13    3 | none | none | 0.64 | None
+fixed70    0.1   17 1 13.13   10 | none | none | 0.29 | None
+fixed70    0.1   20 1 13.13    1 | 100 m 2.00T 141 m   468 MW Q1.29 | 160 m 2.00T 201 m   749 MW Q2.31 | 3.38 | True
+fixed70    0.1   20 1 13.13    3 | none | none | 0.90 | None
+fixed70    0.1   20 1 13.13   10 | none | none | 0.34 | None
+fixed70    0.1   25 1 13.13    1 |  70 m 2.00T 107 m   328 MW Q1.29 | 100 m 2.67T 137 m  1487 MW Q2.64 | 4.12 | True
+fixed70    0.1   25 1 13.13    3 | 160 m 1.50T 197 m   237 MW Q1.06 | none | 1.76 | True
+fixed70    0.1   25 1 13.13   10 | none | none | 0.45 | None
+fixed70    0.1   26 1 13.13    1 |  60 m 2.00T  96 m   281 MW Q1.07 | 100 m 2.67T 136 m  1487 MW Q2.75 | 4.26 | True
+fixed70    0.1   26 1 13.13    3 | 160 m 1.50T 196 m   237 MW Q1.13 | 200 m 2.00T 236 m   936 MW Q2.14 | 2.14 | True
+fixed70    0.1   26 1 13.13   10 | none | none | 0.48 | None
+fixed70    0.2   17 1 13.13    1 | 160 m 1.50T 204 m   237 MW Q1.15 | 200 m 2.00T 244 m   936 MW Q2.41 | 2.41 | True
+fixed70    0.2   17 1 13.13    3 | none | none | 0.60 | None
+fixed70    0.2   17 1 13.13   10 | none | none | 0.29 | None
+fixed70    0.2   20 1 13.13    1 | 100 m 2.00T 141 m   468 MW Q1.11 | 160 m 2.00T 201 m   749 MW Q2.27 | 3.32 | True
+fixed70    0.2   20 1 13.13    3 | none | none | 0.81 | None
+fixed70    0.2   20 1 13.13   10 | none | none | 0.34 | None
+fixed70    0.2   25 1 13.13    1 |  70 m 2.00T 107 m   328 MW Q1.10 | 120 m 2.00T 157 m   562 MW Q2.06 | 4.04 | True
+fixed70    0.2   25 1 13.13    3 | 200 m 1.50T 237 m   296 MW Q1.31 | none | 1.43 | True
+fixed70    0.2   25 1 13.13   10 | none | none | 0.44 | None
+fixed70    0.2   26 1 13.13    1 |  70 m 2.00T 106 m   328 MW Q1.22 | 100 m 2.67T 136 m  1487 MW Q2.35 | 4.18 | True
+fixed70    0.2   26 1 13.13    3 | 160 m 1.50T 196 m   237 MW Q1.01 | none | 1.65 | True
+fixed70    0.2   26 1 13.13   10 | none | none | 0.46 | None
+per_length 0.0   17 1 13.13    1 | 100 m 1.50T 144 m   148 MW Q1.19 | 160 m 2.00T 204 m   749 MW Q2.53 | 3.09 | True
+per_length 0.0   17 1 13.13    3 | none | none | 0.74 | None
+per_length 0.0   17 1 13.13   10 | none | none | 0.31 | None
+per_length 0.0   20 1 13.13    1 |  70 m 1.50T 111 m   104 MW Q1.09 | 100 m 2.00T 141 m   468 MW Q2.09 | 3.61 | True
+per_length 0.0   20 1 13.13    3 | 200 m 1.50T 241 m   296 MW Q1.16 | none | 1.16 | True
+per_length 0.0   20 1 13.13   10 | none | none | 0.37 | None
+per_length 0.0   25 1 13.13    1 |  50 m 1.50T  87 m    74 MW Q1.21 |  70 m 2.00T 107 m   328 MW Q2.32 | 4.32 | True
+per_length 0.0   25 1 13.13    3 | 120 m 1.50T 157 m   178 MW Q1.03 | 200 m 2.00T 237 m   936 MW Q2.48 | 2.48 | True
+per_length 0.0   25 1 13.13   10 | none | none | 0.50 | None
+per_length 0.0   26 1 13.13    1 |  50 m 1.50T  86 m    74 MW Q1.23 |  60 m 2.00T  96 m   281 MW Q2.15 | 4.44 | True
+per_length 0.0   26 1 13.13    3 | 120 m 1.50T 156 m   178 MW Q1.16 | 200 m 2.00T 236 m   936 MW Q2.57 | 2.57 | True
+per_length 0.0   26 1 13.13   10 | none | none | 0.53 | None
+per_length 0.1   17 1 13.13    1 | 100 m 1.50T 144 m   148 MW Q1.04 | 160 m 2.00T 204 m   749 MW Q2.33 | 2.74 | True
+per_length 0.1   17 1 13.13    3 | none | none | 0.69 | None
+per_length 0.1   17 1 13.13   10 | none | none | 0.30 | None
+per_length 0.1   20 1 13.13    1 |  82 m 1.50T 123 m   121 MW Q1.21 | 120 m 2.00T 161 m   562 MW Q2.48 | 3.55 | True
+per_length 0.1   20 1 13.13    3 | 200 m 1.50T 241 m   296 MW Q1.02 | none | 1.02 | True
+per_length 0.1   20 1 13.13   10 | none | none | 0.36 | None
+per_length 0.1   25 1 13.13    1 |  50 m 1.50T  87 m    74 MW Q1.05 |  70 m 2.00T 107 m   328 MW Q2.01 | 4.24 | True
+per_length 0.1   25 1 13.13    3 | 160 m 1.50T 197 m   237 MW Q1.42 | none | 1.91 | True
+per_length 0.1   25 1 13.13   10 | none | none | 0.48 | None
+per_length 0.1   26 1 13.13    1 |  50 m 1.50T  86 m    74 MW Q1.17 |  70 m 2.00T 106 m   328 MW Q2.35 | 4.35 | True
+per_length 0.1   26 1 13.13    3 | 120 m 1.50T 156 m   178 MW Q1.02 | 200 m 2.00T 236 m   936 MW Q2.37 | 2.37 | True
+per_length 0.1   26 1 13.13   10 | none | none | 0.51 | None
+per_length 0.2   17 1 13.13    1 | 120 m 1.50T 164 m   178 MW Q1.17 | 200 m 2.00T 244 m   936 MW Q2.70 | 2.70 | True
+per_length 0.2   17 1 13.13    3 | none | none | 0.65 | None
+per_length 0.2   17 1 13.13   10 | none | none | 0.30 | None
+per_length 0.2   20 1 13.13    1 |  82 m 1.50T 123 m   121 MW Q1.05 | 160 m 2.00T 201 m   749 MW Q2.76 | 3.49 | True
+per_length 0.2   20 1 13.13    3 | none | none | 0.91 | None
+per_length 0.2   20 1 13.13   10 | none | none | 0.35 | None
+per_length 0.2   25 1 13.13    1 |  60 m 1.50T  97 m    89 MW Q1.19 |  82 m 2.00T 119 m   384 MW Q2.25 | 4.16 | True
+per_length 0.2   25 1 13.13    3 | 160 m 1.50T 197 m   237 MW Q1.20 | none | 1.63 | True
+per_length 0.2   25 1 13.13   10 | none | none | 0.46 | None
+per_length 0.2   26 1 13.13    1 |  50 m 1.50T  86 m    74 MW Q1.01 |  82 m 2.00T 118 m   384 MW Q2.50 | 4.27 | True
+per_length 0.2   26 1 13.13    3 | 160 m 1.50T 196 m   237 MW Q1.34 | none | 1.79 | True
+per_length 0.2   26 1 13.13   10 | none | none | 0.49 | None
+Optimistic corner nu 0, R_p 3 (footprint, f_ax 0):
+    17 T f_phys    1 |  20 m 2.67T  46 m   297 MW Q1.28 | Qmax 5.96
+    17 T f_phys    3 |  50 m 2.00T  76 m   234 MW Q1.17 | Qmax 4.17
+    17 T f_phys   10 | 160 m 2.00T 186 m   749 MW Q1.26 | Qmax 1.59
+    20 T f_phys    1 |  15 m 2.67T  40 m   223 MW Q1.33 | Qmax 6.42
+    20 T f_phys    3 |  40 m 2.00T  65 m   187 MW Q1.24 | Qmax 4.67
+    20 T f_phys   10 | 120 m 2.00T 145 m   562 MW Q1.34 | Qmax 2.63
+    25 T f_phys    1 |  10 m 2.67T  34 m   149 MW Q1.32 | Qmax 6.92
+    25 T f_phys    3 |  25 m 2.00T  49 m   117 MW Q1.08 | Qmax 5.50
+    25 T f_phys   10 |  70 m 2.00T  94 m   328 MW Q1.11 | Qmax 3.54
+    26 T f_phys    1 |  10 m 2.67T  34 m   149 MW Q1.54 | Qmax 7.00
+    26 T f_phys    3 |  25 m 2.00T  49 m   117 MW Q1.10 | Qmax 5.63
+    26 T f_phys   10 |  70 m 2.00T  94 m   328 MW Q1.26 | Qmax 3.66
+Sensitivity (25 T, f_phys 1, footprint, f_ax 0):
+  site_b_2m         60 m 2.00T  97 m   281 MW Q1.18
+  site_b_3m         60 m 2.00T  97 m   281 MW Q1.09
+  site_b_5m         70 m 2.00T 107 m   328 MW Q1.17
+  wall_gap_0.1m     60 m 2.00T  97 m   281 MW Q1.04
+  wall_gap_0.2m     60 m 2.00T  97 m   281 MW Q1.09
+  wall_gap_0.4m     60 m 2.00T  97 m   281 MW Q1.09
+  T_20keV           82 m 2.00T 119 m   560 MW Q1.02
+  T_25keV           70 m 2.00T 107 m   399 MW Q1.17
+  T_30keV           60 m 2.00T  97 m   281 MW Q1.09
+  T_35keV           60 m 2.00T  97 m   230 MW Q1.09
+  T_40keV           60 m 2.67T  97 m   601 MW Q1.26
+  no_alpha_loss     60 m 2.00T  97 m   281 MW Q1.14
+Ponderomotive plug, cheapest per end:
+  B10_Q1e+04_boltz: delta 0.05 Q 1e+04 f 65 MHz E 11 MV/m (1.1x Kilpatrick) quiver 5280 keV P_wall 12.8 MW P_abs 0.3 MW total 13.1 MW/end
+  B10_Q1e+04_fulln: delta 0.05 Q 1e+04 f 65 MHz E 11 MV/m (1.1x Kilpatrick) quiver 5280 keV P_wall 12.8 MW P_abs 24.4 MW total 37.2 MW/end
+  B10_Q1e+05_boltz: delta 0.05 Q 1e+05 f 65 MHz E 11 MV/m (1.1x Kilpatrick) quiver 5280 keV P_wall 1.3 MW P_abs 0.3 MW total 1.6 MW/end
+  B10_Q1e+05_fulln: delta 0.20 Q 1e+05 f 77 MHz E 25 MV/m (2.4x Kilpatrick) quiver 1320 keV P_wall 8.6 MW P_abs 6.1 MW total 14.7 MW/end
+  B17_Q1e+04_boltz: delta 0.05 Q 1e+04 f 110 MHz E 18 MV/m (1.5x Kilpatrick) quiver 5280 keV P_wall 36.9 MW P_abs 0.2 MW total 37.1 MW/end
+  B17_Q1e+04_fulln: delta 0.05 Q 1e+04 f 110 MHz E 18 MV/m (1.5x Kilpatrick) quiver 5280 keV P_wall 36.9 MW P_abs 14.4 MW total 51.3 MW/end
+  B17_Q1e+05_boltz: delta 0.05 Q 1e+05 f 110 MHz E 18 MV/m (1.5x Kilpatrick) quiver 5280 keV P_wall 3.7 MW P_abs 0.2 MW total 3.9 MW/end
+  B17_Q1e+05_fulln: delta 0.10 Q 1e+05 f 116 MHz E 27 MV/m (2.2x Kilpatrick) quiver 2640 keV P_wall 8.7 MW P_abs 7.2 MW total 15.9 MW/end
+  B25_Q1e+04_boltz: delta 0.05 Q 1e+04 f 162 MHz E 27 MV/m (2.0x Kilpatrick) quiver 5280 keV P_wall 79.8 MW P_abs 0.1 MW total 80.0 MW/end
+  B25_Q1e+04_fulln: delta 0.05 Q 1e+04 f 162 MHz E 27 MV/m (2.0x Kilpatrick) quiver 5280 keV P_wall 79.8 MW P_abs 9.8 MW total 89.6 MW/end
+  B25_Q1e+05_boltz: delta 0.05 Q 1e+05 f 162 MHz E 27 MV/m (2.0x Kilpatrick) quiver 5280 keV P_wall 8.0 MW P_abs 0.1 MW total 8.1 MW/end
+  B25_Q1e+05_fulln: delta 0.05 Q 1e+05 f 162 MHz E 27 MV/m (2.0x Kilpatrick) quiver 5280 keV P_wall 8.0 MW P_abs 9.8 MW total 17.8 MW/end
+RF-plugged tandem, shortest machine with Q_eng >= 1 per plug power per end:
+  P_plug 5.0 MW/end: L_c 10 m B_c 2.67 T P_fus 149 MW Q_eng 1.57
+  P_plug 10.0 MW/end: L_c 10 m B_c 2.67 T P_fus 149 MW Q_eng 1.34
+  P_plug 20.0 MW/end: L_c 10 m B_c 2.67 T P_fus 149 MW Q_eng 1.09
+  P_plug 50.0 MW/end: L_c 10 m B_c 3.50 T P_fus 439 MW Q_eng 1.48
+  P_plug 100.0 MW/end: L_c 10 m B_c 3.50 T P_fus 439 MW Q_eng 1.06
+  P_plug 200.0 MW/end: L_c 10 m B_c 5.00 T P_fus 1828 MW Q_eng 1.71
+Ponderomotive field penetration (cold plasma, left-hand ion-resonant component):
+  B_rf   10 T delta 0.05 n 1.8e+20: L -1.58e+04 skin 0.59 cm a_rf 25.8 cm a/skin 44 n_max 9.2e+16 (n/n_max 1930)
+  B_rf   10 T delta 0.05 n 2.1e+18: L -1.88e+02 skin 5.38 cm a_rf 25.8 cm a/skin 5 n_max 9.2e+16 (n/n_max 23)
+  B_rf   10 T delta 0.10 n 1.8e+20: L -7.47e+03 skin 0.81 cm a_rf 25.8 cm a/skin 32 n_max 1.7e+17 (n/n_max 1019)
+  B_rf   10 T delta 0.10 n 2.1e+18: L -8.86e+01 skin 7.43 cm a_rf 25.8 cm a/skin 3 n_max 1.8e+17 (n/n_max 12)
+  B_rf   10 T delta 0.30 n 1.8e+20: L -1.94e+03 skin 1.24 cm a_rf 25.8 cm a/skin 21 n_max 4.1e+17 (n/n_max 436)
+  B_rf   10 T delta 0.30 n 2.1e+18: L -2.22e+01 skin 11.54 cm a_rf 25.8 cm a/skin 2 n_max 4.2e+17 (n/n_max 5)
+  B_rf   10 T delta 0.50 n 1.8e+20: L -8.29e+02 skin 1.35 cm a_rf 25.8 cm a/skin 19 n_max 4.8e+17 (n/n_max 366)
+  B_rf   10 T delta 0.50 n 2.1e+18: L -8.96e+00 skin 12.99 cm a_rf 25.8 cm a/skin 2 n_max 5.4e+17 (n/n_max 4)
+  B_rf   17 T delta 0.05 n 1.8e+20: L -5.46e+03 skin 0.59 cm a_rf 19.8 cm a/skin 34 n_max 1.6e+17 (n/n_max 1135)
+  B_rf   17 T delta 0.05 n 2.1e+18: L -6.45e+01 skin 5.41 cm a_rf 19.8 cm a/skin 4 n_max 1.6e+17 (n/n_max 13)
+  B_rf   17 T delta 0.10 n 1.8e+20: L -2.58e+03 skin 0.81 cm a_rf 19.8 cm a/skin 24 n_max 3.0e+17 (n/n_max 599)
+  B_rf   17 T delta 0.10 n 2.1e+18: L -3.00e+01 skin 7.51 cm a_rf 19.8 cm a/skin 3 n_max 3.1e+17 (n/n_max 7)
+  B_rf   17 T delta 0.30 n 1.8e+20: L -6.69e+02 skin 1.24 cm a_rf 19.8 cm a/skin 16 n_max 6.9e+17 (n/n_max 256)
+  B_rf   17 T delta 0.30 n 2.1e+18: L -7.04e+00 skin 12.06 cm a_rf 19.8 cm a/skin 2 n_max 7.9e+17 (n/n_max 3)
+  B_rf   17 T delta 0.50 n 1.8e+20: L -2.86e+02 skin 1.35 cm a_rf 19.8 cm a/skin 15 n_max 8.2e+17 (n/n_max 215)
+  B_rf   17 T delta 0.50 n 2.1e+18: L -2.45e+00 skin 14.62 cm a_rf 19.8 cm a/skin 1 n_max 1.2e+18 (n/n_max 2)
+  B_rf   25 T delta 0.05 n 1.8e+20: L -2.52e+03 skin 0.59 cm a_rf 16.3 cm a/skin 28 n_max 2.3e+17 (n/n_max 772)
+  B_rf   25 T delta 0.05 n 2.1e+18: L -2.93e+01 skin 5.46 cm a_rf 16.3 cm a/skin 3 n_max 2.4e+17 (n/n_max 9)
+  B_rf   25 T delta 0.10 n 1.8e+20: L -1.19e+03 skin 0.81 cm a_rf 16.3 cm a/skin 20 n_max 4.3e+17 (n/n_max 407)
+  B_rf   25 T delta 0.10 n 2.1e+18: L -1.33e+01 skin 7.66 cm a_rf 16.3 cm a/skin 2 n_max 4.7e+17 (n/n_max 5)
+  B_rf   25 T delta 0.30 n 1.8e+20: L -3.09e+02 skin 1.24 cm a_rf 16.3 cm a/skin 13 n_max 1.0e+18 (n/n_max 174)
+  B_rf   25 T delta 0.30 n 2.1e+18: L -2.72e+00 skin 13.20 cm a_rf 16.3 cm a/skin 1 n_max 1.4e+18 (n/n_max 2)
+  B_rf   25 T delta 0.50 n 1.8e+20: L -1.32e+02 skin 1.35 cm a_rf 16.3 cm a/skin 12 n_max 1.2e+18 (n/n_max 146)
+  B_rf   25 T delta 0.50 n 2.1e+18: L -5.93e-01 skin 20.18 cm a_rf 16.3 cm a/skin 1 n_max 3.2e+18 (n/n_max 1)
+=== tandem done in 105 s ===
+=== pops ===
+heavy: waiting for a quick slot or memory (8057 MB available, stall 0%)
+PRL benchmark: predicted 416 kHz vs measured 350 kHz (ratio 1.19)
+  compression gain check s0/s_c=3: numeric 6.4 analytic 5.7
+  compression gain check s0/s_c=10: numeric 64.7 analytic 63.7
+  compression gain check s0/s_c=30: numeric 574.3 analytic 573.0
+DT_NN {'tau_0.0001': {'Q_pl': 7.269717295230552e-07, 'phi0_kV': 300.0, 'r0': 0.003, 's_c_frac': 0.003, 'P_fus_W': 0.00043678717298794526, 'T_c': 66.66126666666668}, 'tau_0.01': {'Q_pl': 7.26971729523055e-05, 'phi0_kV': 300.0, 'r0': 0.003, 's_c_frac': 0.003, 'P_fus_W': 0.00043678717298794526, 'T_c': 66.66126666666668}, 'tau_1': {'Q_pl': 0.00726971729523055, 'phi0_kV': 300.0, 'r0': 0.003, 's_c_frac': 0.003, 'P_fus_W': 0.00043678717298794526, 'T_c': 66.66126666666668}, 'tau_e_for_Q1_s': 137.55693094916785}
+DT_QN-hot {'tau_0.0001': {'Q_pl': 0.0026246568684265633, 'phi0_kV': 100.0, 'r0': 0.1, 's_c_frac': 0.003, 'P_fus_W': 13125889.217070527, 'T_c': 22.22042222222222}, 'tau_0.01': {'Q_pl': 0.25740841752375326, 'phi0_kV': 100.0, 'r0': 0.01, 's_c_frac': 0.003, 'P_fus_W': 13125.889217070524, 'T_c': 22.22042222222222}, 'tau_1': {'Q_pl': 8.79478342500694, 'phi0_kV': 100.0, 'r0': 1.0, 's_c_frac': 0.003, 'P_fus_W': 13125889217.070524, 'T_c': 22.220422222222222}, 'tau_e_for_Q1_s': 0.041208475887364794, 'tau_e_for_Q5_s': 0.30623841917651623, 'brem_over_fusion': 0.07561110906655324}
+DT_QN-cold {'no_cusp_loss_upper_bound': {'Q_pl': 51.18830524237315, 'phi0_kV': 300.0, 'r0': 1.0, 's_c_frac': 0.01, 'n_ic': 1e+22, 'f_w': 0.75, 'Te': 16.286043071371942, 'T_c': 16.651666666666664, 'P_fus_W': 1302.9103106187422, 'virial_ratio': 3.726285891268304e-06, 'boltzmann_mismatch': 100000000.00000004}, 'min_boltzmann_mismatch_all_rows': 1234567.9012345676, 'point': {'Q_pl_max': 7.118522901710383, 'at': {'phi0_kV': 300.0, 'r0': 1.0, 's_c_frac': 0.03, 'n_ic': 1e+22, 'f_w': 0.75, 'P_fus_W': 104530.51567686397, 'tau_cusp_cold': 1.8238153486431912}, 'Q_pl_max_Pfus_le_100MW': 7.118522901710383, 'at_small': {'phi0_kV': 300.0, 'r0': 1.0, 'n_ic': 1e+22, 'P_fus_W': 104530.51567686397}}, 'line': {'Q_pl_max': 0.04225175436023837, 'at': {'phi0_kV': 100.0, 'r0': 1.0, 's_c_frac': 0.03, 'n_ic': 1e+22, 'f_w': 0.25, 'P_fus_W': 104530.51567686397, 'tau_cusp_cold': 0.0014722309665259233}, 'Q_pl_max_Pfus_le_100MW': 0.04225175436023837, 'at_small': {'phi0_kV': 100.0, 'r0': 1.0, 'n_ic': 1e+22, 'P_fus_W': 104530.51567686397}}, 'hybrid': {'Q_pl_max': 0.014137977386694475, 'at': {'phi0_kV': 100.0, 'r0': 1.0, 's_c_frac': 0.03, 'n_ic': 1e+22, 'f_w': 0.25, 'P_fus_W': 104530.51567686397, 'tau_cusp_cold': 0.0003791495849793758}, 'Q_pl_max_Pfus_le_100MW': 0.014137977386694475, 'at_small': {'phi0_kV': 100.0, 'r0': 1.0, 'n_ic': 1e+22, 'P_fus_W': 104530.51567686397}}}
+DD_NN {'tau_0.0001': {'Q_pl': 7.777665086396147e-09, 'phi0_kV': 300.0, 'r0': 0.003, 's_c_frac': 0.003, 'P_fus_W': 4.6730625244021655e-06, 'T_c': 66.66126666666668}, 'tau_0.01': {'Q_pl': 7.777665086396146e-07, 'phi0_kV': 300.0, 'r0': 0.003, 's_c_frac': 0.003, 'P_fus_W': 4.6730625244021655e-06, 'T_c': 66.66126666666668}, 'tau_1': {'Q_pl': 7.777665086396146e-05, 'phi0_kV': 300.0, 'r0': 0.003, 's_c_frac': 0.003, 'P_fus_W': 4.6730625244021655e-06, 'T_c': 66.66126666666668}, 'tau_e_for_Q1_s': 12857.32914559528}
+DD_QN-hot {'tau_0.0001': {'Q_pl': 1.2433049029074362e-05, 'phi0_kV': 100.0, 'r0': 0.01, 's_c_frac': 0.003, 'P_fus_W': 62.17758448702242, 'T_c': 22.22042222222222}, 'tau_0.01': {'Q_pl': 0.0012193485228748535, 'phi0_kV': 100.0, 'r0': 0.01, 's_c_frac': 0.003, 'P_fus_W': 62.17758448702242, 'T_c': 22.22042222222222}, 'tau_1': {'Q_pl': 0.05691224700196688, 'phi0_kV': 300.0, 'r0': 0.003, 's_c_frac': 0.003, 'P_fus_W': 1.0618111797073053, 'T_c': 66.66126666666668}, 'tau_e_for_Q1_s': None, 'tau_e_for_Q5_s': None, 'brem_over_fusion': 4.8567855890671}
+DD_QN-cold {'no_cusp_loss_upper_bound': {'Q_pl': 0.21862992073809448, 'phi0_kV': 300.0, 'r0': 1.0, 's_c_frac': 0.01, 'n_ic': 1e+22, 'f_w': 0.75, 'Te': 16.286043071371942, 'T_c': 16.651666666666664, 'P_fus_W': 5.698911647482085, 'virial_ratio': 3.726285891268304e-06, 'boltzmann_mismatch': 100000000.00000004}, 'min_boltzmann_mismatch_all_rows': 1234567.9012345676, 'point': {'Q_pl_max': 0.0311015679004198, 'at': {'phi0_kV': 300.0, 'r0': 1.0, 's_c_frac': 0.03, 'n_ic': 1e+22, 'f_w': 0.75, 'P_fus_W': 456.7047090919299, 'tau_cusp_cold': 1.8238153486431912}, 'Q_pl_max_Pfus_le_100MW': 0.0311015679004198, 'at_small': {'phi0_kV': 300.0, 'r0': 1.0, 'n_ic': 1e+22, 'P_fus_W': 456.7047090919299}}, 'line': {'Q_pl_max': 0.0001845856871371135, 'at': {'phi0_kV': 300.0, 'r0': 1.0, 's_c_frac': 0.03, 'n_ic': 1e+22, 'f_w': 0.25, 'P_fus_W': 3097.39462952826, 'tau_cusp_cold': 0.0004929995386648359}, 'Q_pl_max_Pfus_le_100MW': 0.0001845856871371135, 'at_small': {'phi0_kV': 300.0, 'r0': 1.0, 'n_ic': 1e+22, 'P_fus_W': 3097.39462952826}}, 'hybrid': {'Q_pl_max': 6.0212635772577175e-05, 'at': {'phi0_kV': 100.0, 'r0': 1.0, 's_c_frac': 0.03, 'n_ic': 1e+22, 'f_w': 0.25, 'P_fus_W': 456.7047090919299, 'tau_cusp_cold': 0.0003791495849793758}, 'Q_pl_max_Pfus_le_100MW': 6.0212635772577175e-05, 'at_small': {'phi0_kV': 100.0, 'r0': 1.0, 'n_ic': 1e+22, 'P_fus_W': 456.7047090919299}}}
+DT_QN-hot_cusp {'point': {'min_Pfus_for_Q1_W': 5670384141.774464, 'at': {'r0': 0.3, 'B': 20.0, 'phi0_kV': 100.0, 'tau_e': 0.02005242466944793}, 'Q_pl_max_Pfus_le_100MW': 0.029150416855148555, 'at_small': {'r0': 0.3, 'B': 5.0, 'phi0_kV': 30.0, 'tau_e': 0.007438530050907715, 'P_fus_W': 13523201.076874271}}, 'line': {'min_Pfus_for_Q1_W': None, 'at': None, 'Q_pl_max_Pfus_le_100MW': 2.1577853696008826e-05, 'at_small': {'r0': 0.3, 'B': 5.0, 'phi0_kV': 30.0, 'tau_e': 5.3852959959864985e-06, 'P_fus_W': 13523201.076874271}}, 'hybrid': {'min_Pfus_for_Q1_W': None, 'at': None, 'Q_pl_max_Pfus_le_100MW': 5.594187373742628e-06, 'at_small': {'r0': 0.3, 'B': 5.0, 'phi0_kV': 30.0, 'tau_e': 1.39615331349107e-06, 'P_fus_W': 13523201.076874271}}}
+DD_QN-hot_cusp {'point': {'min_Pfus_for_Q1_W': None, 'at': None, 'Q_pl_max_Pfus_le_100MW': 0.023239167603263756, 'at_small': {'r0': 10.0, 'B': 2.0, 'phi0_kV': 100.0, 'tau_e': 7.426823951647383, 'P_fus_W': 99484135.17923595}}, 'line': {'min_Pfus_for_Q1_W': None, 'at': None, 'Q_pl_max_Pfus_le_100MW': 1.1013486358992284e-05, 'at_small': {'r0': 3.0, 'B': 5.0, 'phi0_kV': 30.0, 'tau_e': 0.0005385295995986499, 'P_fus_W': 69134488.58623564}}, 'hybrid': {'min_Pfus_for_Q1_W': None, 'at': None, 'Q_pl_max_Pfus_le_100MW': 2.8587160109685992e-06, 'at_small': {'r0': 3.0, 'B': 5.0, 'phi0_kV': 30.0, 'tau_e': 0.000139615331349107, 'P_fus_W': 69134488.58623564}}}
+cusp tau_e at the round-1 point (s): {'point': 0.29974212147719814, 'line': 0.00010387366844241652, 'hybrid': 2.6833037031422357e-05}
+Park 2015 cusp benchmark: measured tau_e >= 2.10e-06 s; model point 8.89e-06 line 1.58e-07 hybrid 4.08e-08 s
+  margin DT point: {'r0': 0.3, 'B': 5.0, 'phi0_kV': 30.0, 'tau_e_s': 0.007438530050907715, 'transit_s': 6.094779606495268e-09, 'transits_in_model': 1220475.6416426278, 'Q_pl': 0.029150416855148555, 'transits_over_park2015_measured': 4068.2521388087594}
+  margin DT line: {'r0': 0.3, 'B': 5.0, 'phi0_kV': 30.0, 'tau_e_s': 5.3852959959864985e-06, 'transit_s': 6.094779606495268e-09, 'transits_in_model': 883.5915888159983, 'Q_pl': 2.1577853696008826e-05, 'transits_over_park2015_measured': 2.9453052960533275}
+  margin DT hybrid: {'r0': 0.3, 'B': 5.0, 'phi0_kV': 30.0, 'tau_e_s': 1.39615331349107e-06, 'transit_s': 6.094779606495268e-09, 'transits_in_model': 229.0736340987909, 'Q_pl': 5.594187373742628e-06, 'transits_over_park2015_measured': 0.763578780329303}
+  margin DD point: {'r0': 10.0, 'B': 2.0, 'phi0_kV': 100.0, 'tau_e_s': 7.426823951647383, 'transit_s': 1.2168894672429445e-07, 'transits_in_model': 61031212.37850819, 'Q_pl': 0.023239167603263756, 'transits_over_park2015_measured': 203437.3745950273}
+  margin DD line: {'r0': 3.0, 'B': 5.0, 'phi0_kV': 30.0, 'tau_e_s': 0.0005385295995986499, 'transit_s': 6.094779606495268e-08, 'transits_in_model': 8835.915888159983, 'Q_pl': 1.1013486358992284e-05, 'transits_over_park2015_measured': 29.453052960533277}
+  margin DD hybrid: {'r0': 3.0, 'B': 5.0, 'phi0_kV': 30.0, 'tau_e_s': 0.000139615331349107, 'transit_s': 6.094779606495268e-08, 'transits_in_model': 2290.7363409879094, 'Q_pl': 2.8587160109685992e-06, 'transits_over_park2015_measured': 7.635787803293032}
+QN-hot, s_c independence: [{'s_c_frac': 0.003, 'Q': 0.0026246568684265633}, {'s_c_frac': 0.01, 'Q': 0.002622779764053071}, {'s_c_frac': 0.03, 'Q': 0.002606173737723506}]
+=== pops done in 66 s ===
+=== sqwell_qi ===
+heavy: waiting for a quick slot or memory (9379 MB available, stall 0%)
+ledger check: [{'P_fus': 525.0, 'P_heat': 38.6, 'R0': 3.3, 'Q_eng_plant': 1.5958626593698486, 'Q_eng_vec': 1.5958626593698488}, {'P_fus': 958.0, 'P_heat': 1.0, 'R0': 8.0, 'Q_eng_plant': 3.133373884125547, 'Q_eng_vec': 3.133373884125547}, {'P_fus': 2000.0, 'P_heat': 20.0, 'R0': 18.5, 'Q_eng_plant': 1.6373943446218433, 'Q_eng_vec': 1.6373943446218433}]
+W7-X: [{'P_MW': 4.0, 'tau_ISS04_s': 0.2672806432847349, 'tau_meas_s': 0.2}, {'P_MW': 5.0, 'tau_ISS04_s': 0.23326651440437599, 'tau_meas_s': 0.2}, {'P_MW': 6.0, 'tau_ISS04_s': 0.2087141242083944, 'tau_meas_s': 0.2}]
+Helios: {'published': {'P_fus': 958, 'beta': 0.027, 'tauE': 1.8, 'H': 1.4, 'P_gross_e': 438, 'P_net_e': 390, 'Q_eng_derived_gross_over_gross_minus_net': 9.125, 'Q_eng_derived_gross_over_aux70': 6.257142857142857, 'note': 'Helios paper states no plant Q: P_gross 438 MWe and P_net 390 MWe (Sec 4.4), ~70 MW auxiliary (Sec 4.6)'}, 'ours_at_published_peaks': {'an0.3_aT1.0': {'P_fus': 1465.2618013347376, 'beta': 0.03778710889396064, 'tauE': 2.071706168424911, 'P_aux': -51.409649735691005, 'wall': 1.9033597443223027}, 'an0.5_aT1.0': {'P_fus': 1323.4999438703728, 'beta': 0.034764117111295116, 'tauE': 1.9358168840580119, 'P_aux': -32.73178385320111, 'wall': 1.7192125751732539}, 'an0.5_aT1.5': {'P_fus': 1050.867626403219, 'beta': 0.028970115800459176, 'tauE': 2.5746099093734944, 'P_aux': -55.06205816266987, 'wall': 1.3650660481870278}}, 'lab_ledger_Q_eng_at_958MW': 3.133373884125547, 'ours_best_at_beta3': {'R': 8.0, 'A': 4.444444444444445, 'a': 1.7999999999999998, 'B': 6.0, 'H': 1.4, 'beta_max': 0.03, 'Q_eng': 3.12598614419716, 'P_fus': 989.2159207916847, 'P_heat': 2.0, 'n0': 1.9999999999999998, 'T0': 18.0, 'beta': 0.029797814666824383, 'tauE': 2.302697498964783, 'wall': 1.284981127852033}}
+A_min: [(0.3, 0.05, 66.7), (0.3, 0.1, 33.3), (0.3, 0.15, 22.2), (0.45, 0.05, 44.4), (0.45, 0.1, 22.2), (0.45, 0.15, 14.8), (0.6, 0.05, 33.3), (0.6, 0.1, 16.7), (0.6, 0.15, 11.1)]
+CIEMAT-pw1 point: {'H1.0': {'R': 18.5, 'A': 12.7, 'a': 1.4566929133858268, 'B': 5.5, 'H': 1.0, 'beta_max': 0.03, 'Q_eng': 0.4054643974985632, 'P_fus': 880.1391887212516, 'P_heat': 301.66630971278437, 'n0': 2.7, 'T0': 11.0, 'beta': 0.02925603621833668, 'tauE': 0.989715068007005, 'wall': 0.6000355787279484}, 'H1.4': {'R': 18.5, 'A': 12.7, 'a': 1.4566929133858268, 'B': 5.5, 'H': 1.4, 'beta_max': 0.03, 'Q_eng': 0.731349181388278, 'P_fus': 978.297020592783, 'P_heat': 76.6267584630628, 'n0': 2.3, 'T0': 13.0, 'beta': 0.029453046563241284, 'tauE': 1.8587437664188466, 'wall': 0.6669547572038982}}
+B 5.5 H 1.0 bmax 0.03 A   4.5  R_min(Q>=1) 9.0  P_fus 897   R_min(Q>=2) 11.0  P_fus 1724
+B 5.5 H 1.0 bmax 0.03 A   8.0  R_min(Q>=1) 16.0  P_fus 1595   R_min(Q>=2) 19.0  P_fus 2811
+B 5.5 H 1.0 bmax 0.03 A  12.7  R_min(Q>=1) 27.0  P_fus 3021   R_min(Q>=2) 40.0  P_fus 10790
+B 5.5 H 1.0 bmax 0.03 A  15.0  R_min(Q>=1) 34.0  P_fus 4582   R_min(Q>=2) 56.0  P_fus 21223
+B 5.5 H 1.0 bmax 0.03 A  20.0  R_min(Q>=1) 46.0  P_fus 6382   R_min(Q>=2) None  P_fus None
+B 5.5 H 1.0 bmax 0.03 A  30.0  R_min(Q>=1) None  P_fus None   R_min(Q>=2) None  P_fus None
+B 5.5 H 1.0 bmax 0.05 A   4.5  R_min(Q>=1) 7.5  P_fus 1493   R_min(Q>=2) 8.5  P_fus 2206
+B 5.5 H 1.0 bmax 0.05 A   8.0  R_min(Q>=1) 13.0  P_fus 2460   R_min(Q>=2) 16.0  P_fus 4570
+B 5.5 H 1.0 bmax 0.05 A  12.7  R_min(Q>=1) 21.0  P_fus 4114   R_min(Q>=2) 25.0  P_fus 6918
+B 5.5 H 1.0 bmax 0.05 A  15.0  R_min(Q>=1) 25.0  P_fus 4976   R_min(Q>=2) 30.0  P_fus 8569
+B 5.5 H 1.0 bmax 0.05 A  20.0  R_min(Q>=1) 34.0  P_fus 6684   R_min(Q>=2) 42.0  P_fus 13407
+B 5.5 H 1.0 bmax 0.05 A  30.0  R_min(Q>=1) 54.0  P_fus 12728   R_min(Q>=2) None  P_fus None
+B 5.5 H 1.4 bmax 0.03 A   4.5  R_min(Q>=1) 7.0  P_fus 419   R_min(Q>=2) 8.0  P_fus 663
+B 5.5 H 1.4 bmax 0.03 A   8.0  R_min(Q>=1) 13.0  P_fus 850   R_min(Q>=2) 17.0  P_fus 2087
+B 5.5 H 1.4 bmax 0.03 A  12.7  R_min(Q>=1) 21.0  P_fus 1506   R_min(Q>=2) 40.0  P_fus 10790
+B 5.5 H 1.4 bmax 0.03 A  15.0  R_min(Q>=1) 26.0  P_fus 2049   R_min(Q>=2) 56.0  P_fus 21223
+B 5.5 H 1.4 bmax 0.03 A  20.0  R_min(Q>=1) 42.0  P_fus 5036   R_min(Q>=2) None  P_fus None
+B 5.5 H 1.4 bmax 0.03 A  30.0  R_min(Q>=1) None  P_fus None   R_min(Q>=2) None  P_fus None
+B 5.5 H 1.4 bmax 0.05 A   4.5  R_min(Q>=1) 5.5  P_fus 589   R_min(Q>=2) 6.5  P_fus 968
+B 5.5 H 1.4 bmax 0.05 A   8.0  R_min(Q>=1) 10.0  P_fus 1120   R_min(Q>=2) 12.0  P_fus 1928
+B 5.5 H 1.4 bmax 0.05 A  12.7  R_min(Q>=1) 16.0  P_fus 1728   R_min(Q>=2) 19.0  P_fus 3037
+B 5.5 H 1.4 bmax 0.05 A  15.0  R_min(Q>=1) 19.0  P_fus 2218   R_min(Q>=2) 23.0  P_fus 3914
+B 5.5 H 1.4 bmax 0.05 A  20.0  R_min(Q>=1) 26.0  P_fus 3197   R_min(Q>=2) 38.0  P_fus 10261
+B 5.5 H 1.4 bmax 0.05 A  30.0  R_min(Q>=1) 42.0  P_fus 5878   R_min(Q>=2) None  P_fus None
+B 5.5 H 2.0 bmax 0.03 A   4.5  R_min(Q>=1) 5.0  P_fus 153   R_min(Q>=2) 6.0  P_fus 290
+B 5.5 H 2.0 bmax 0.03 A   8.0  R_min(Q>=1) 9.5  P_fus 351   R_min(Q>=2) 17.0  P_fus 2087
+B 5.5 H 2.0 bmax 0.03 A  12.7  R_min(Q>=1) 17.0  P_fus 828   R_min(Q>=2) 40.0  P_fus 10790
+B 5.5 H 2.0 bmax 0.03 A  15.0  R_min(Q>=1) 24.0  P_fus 1671   R_min(Q>=2) 56.0  P_fus 21223
+B 5.5 H 2.0 bmax 0.03 A  20.0  R_min(Q>=1) 42.0  P_fus 5036   R_min(Q>=2) None  P_fus None
+B 5.5 H 2.0 bmax 0.03 A  30.0  R_min(Q>=1) None  P_fus None   R_min(Q>=2) None  P_fus None
+B 5.5 H 2.0 bmax 0.05 A   4.5  R_min(Q>=1) 4.0  P_fus 226   R_min(Q>=2) 5.0  P_fus 441
+B 5.5 H 2.0 bmax 0.05 A   8.0  R_min(Q>=1) 7.5  P_fus 480   R_min(Q>=2) 8.5  P_fus 685
+B 5.5 H 2.0 bmax 0.05 A  12.7  R_min(Q>=1) 12.0  P_fus 779   R_min(Q>=2) 15.0  P_fus 1565
+B 5.5 H 2.0 bmax 0.05 A  15.0  R_min(Q>=1) 15.0  P_fus 1071   R_min(Q>=2) 21.0  P_fus 3079
+B 5.5 H 2.0 bmax 0.05 A  20.0  R_min(Q>=1) 20.0  P_fus 1428   R_min(Q>=2) 38.0  P_fus 10261
+B 5.5 H 2.0 bmax 0.05 A  30.0  R_min(Q>=1) 34.0  P_fus 3267   R_min(Q>=2) None  P_fus None
+B 6.0 H 1.0 bmax 0.03 A   4.5  R_min(Q>=1) 8.0  P_fus 868   R_min(Q>=2) 9.0  P_fus 1263
+B 6.0 H 1.0 bmax 0.03 A   8.0  R_min(Q>=1) 14.0  P_fus 1472   R_min(Q>=2) 17.0  P_fus 2899
+B 6.0 H 1.0 bmax 0.03 A  12.7  R_min(Q>=1) 23.0  P_fus 2591   R_min(Q>=2) 29.0  P_fus 5771
+B 6.0 H 1.0 bmax 0.03 A  15.0  R_min(Q>=1) 28.0  P_fus 3685   R_min(Q>=2) 40.0  P_fus 10856
+B 6.0 H 1.0 bmax 0.03 A  20.0  R_min(Q>=1) 40.0  P_fus 6043   R_min(Q>=2) None  P_fus None
+B 6.0 H 1.0 bmax 0.03 A  30.0  R_min(Q>=1) None  P_fus None   R_min(Q>=2) None  P_fus None
+B 6.0 H 1.0 bmax 0.05 A   4.5  R_min(Q>=1) 6.5  P_fus 1309   R_min(Q>=2) 8.0  P_fus 2271
+B 6.0 H 1.0 bmax 0.05 A   8.0  R_min(Q>=1) 12.0  P_fus 2691   R_min(Q>=2) 14.0  P_fus 3851
+B 6.0 H 1.0 bmax 0.05 A  12.7  R_min(Q>=1) 18.0  P_fus 3490   R_min(Q>=2) 22.0  P_fus 5929
+B 6.0 H 1.0 bmax 0.05 A  15.0  R_min(Q>=1) 22.0  P_fus 4717   R_min(Q>=2) 26.0  P_fus 7016
+B 6.0 H 1.0 bmax 0.05 A  20.0  R_min(Q>=1) 30.0  P_fus 6729   R_min(Q>=2) 38.0  P_fus 11252
+B 6.0 H 1.0 bmax 0.05 A  30.0  R_min(Q>=1) 46.0  P_fus 10781   R_min(Q>=2) None  P_fus None
+B 6.0 H 1.4 bmax 0.03 A   4.5  R_min(Q>=1) 6.0  P_fus 366   R_min(Q>=2) 7.0  P_fus 640
+B 6.0 H 1.4 bmax 0.03 A   8.0  R_min(Q>=1) 11.0  P_fus 714   R_min(Q>=2) 13.0  P_fus 1297
+B 6.0 H 1.4 bmax 0.03 A  12.7  R_min(Q>=1) 18.0  P_fus 1366   R_min(Q>=2) 29.0  P_fus 5771
+B 6.0 H 1.4 bmax 0.03 A  15.0  R_min(Q>=1) 22.0  P_fus 1787   R_min(Q>=2) 40.0  P_fus 10856
+B 6.0 H 1.4 bmax 0.03 A  20.0  R_min(Q>=1) 32.0  P_fus 3094   R_min(Q>=2) None  P_fus None
+B 6.0 H 1.4 bmax 0.03 A  30.0  R_min(Q>=1) None  P_fus None   R_min(Q>=2) None  P_fus None
+B 6.0 H 1.4 bmax 0.05 A   4.5  R_min(Q>=1) 5.0  P_fus 615   R_min(Q>=2) 6.0  P_fus 1119
+B 6.0 H 1.4 bmax 0.05 A   8.0  R_min(Q>=1) 8.5  P_fus 926   R_min(Q>=2) 10.0  P_fus 1622
+B 6.0 H 1.4 bmax 0.05 A  12.7  R_min(Q>=1) 14.0  P_fus 1696   R_min(Q>=2) 16.0  P_fus 2636
+B 6.0 H 1.4 bmax 0.05 A  15.0  R_min(Q>=1) 17.0  P_fus 2177   R_min(Q>=2) 19.0  P_fus 3164
+B 6.0 H 1.4 bmax 0.05 A  20.0  R_min(Q>=1) 22.0  P_fus 2654   R_min(Q>=2) 27.0  P_fus 5163
+B 6.0 H 1.4 bmax 0.05 A  30.0  R_min(Q>=1) 36.0  P_fus 5380   R_min(Q>=2) None  P_fus None
+B 6.0 H 2.0 bmax 0.03 A   4.5  R_min(Q>=1) 4.5  P_fus 155   R_min(Q>=2) 5.5  P_fus 314
+B 6.0 H 2.0 bmax 0.03 A   8.0  R_min(Q>=1) 8.5  P_fus 362   R_min(Q>=2) 12.0  P_fus 1030
+B 6.0 H 2.0 bmax 0.03 A  12.7  R_min(Q>=1) 14.0  P_fus 643   R_min(Q>=2) 29.0  P_fus 5771
+B 6.0 H 2.0 bmax 0.03 A  15.0  R_min(Q>=1) 17.0  P_fus 825   R_min(Q>=2) 40.0  P_fus 10856
+B 6.0 H 2.0 bmax 0.03 A  20.0  R_min(Q>=1) 30.0  P_fus 2576   R_min(Q>=2) None  P_fus None
+B 6.0 H 2.0 bmax 0.03 A  30.0  R_min(Q>=1) None  P_fus None   R_min(Q>=2) None  P_fus None
+B 6.0 H 2.0 bmax 0.05 A   4.5  R_min(Q>=1) 3.5  P_fus 204   R_min(Q>=2) 4.5  P_fus 472
+B 6.0 H 2.0 bmax 0.05 A   8.0  R_min(Q>=1) 6.5  P_fus 428   R_min(Q>=2) 7.5  P_fus 692
+B 6.0 H 2.0 bmax 0.05 A  12.7  R_min(Q>=1) 11.0  P_fus 856   R_min(Q>=2) 12.0  P_fus 1124
+B 6.0 H 2.0 bmax 0.05 A  15.0  R_min(Q>=1) 13.0  P_fus 1013   R_min(Q>=2) 15.0  P_fus 1574
+B 6.0 H 2.0 bmax 0.05 A  20.0  R_min(Q>=1) 17.0  P_fus 1275   R_min(Q>=2) 26.0  P_fus 4610
+B 6.0 H 2.0 bmax 0.05 A  30.0  R_min(Q>=1) 27.0  P_fus 2294   R_min(Q>=2) None  P_fus None
+B 8.0 H 1.0 bmax 0.03 A   4.5  R_min(Q>=1) 5.0  P_fus 639   R_min(Q>=2) 6.0  P_fus 1207
+B 8.0 H 1.0 bmax 0.03 A   8.0  R_min(Q>=1) 9.0  P_fus 1178   R_min(Q>=2) 11.0  P_fus 2352
+B 8.0 H 1.0 bmax 0.03 A  12.7  R_min(Q>=1) 15.0  P_fus 2270   R_min(Q>=2) 17.0  P_fus 3445
+B 8.0 H 1.0 bmax 0.03 A  15.0  R_min(Q>=1) 17.0  P_fus 2259   R_min(Q>=2) 20.0  P_fus 4022
+B 8.0 H 1.0 bmax 0.03 A  20.0  R_min(Q>=1) 23.0  P_fus 3299   R_min(Q>=2) 27.0  P_fus 5566
+B 8.0 H 1.0 bmax 0.03 A  30.0  R_min(Q>=1) 36.0  P_fus 5623   R_min(Q>=2) None  P_fus None
+B 8.0 H 1.0 bmax 0.05 A   4.5  R_min(Q>=1) 5.0  P_fus 858   R_min(Q>=2) 6.0  P_fus 1307
+B 8.0 H 1.0 bmax 0.05 A   8.0  R_min(Q>=1) 8.5  P_fus 1521   R_min(Q>=2) 10.0  P_fus 2030
+B 8.0 H 1.0 bmax 0.05 A  12.7  R_min(Q>=1) 14.0  P_fus 2365   R_min(Q>=2) 17.0  P_fus 3732
+B 8.0 H 1.0 bmax 0.05 A  15.0  R_min(Q>=1) 17.0  P_fus 3035   R_min(Q>=2) 20.0  P_fus 4357
+B 8.0 H 1.0 bmax 0.05 A  20.0  R_min(Q>=1) 22.0  P_fus 3700   R_min(Q>=2) 27.0  P_fus 5795
+B 8.0 H 1.0 bmax 0.05 A  30.0  R_min(Q>=1) 34.0  P_fus 6452   R_min(Q>=2) None  P_fus None
+B 8.0 H 1.4 bmax 0.03 A   4.5  R_min(Q>=1) 4.0  P_fus 343   R_min(Q>=2) 4.5  P_fus 509
+B 8.0 H 1.4 bmax 0.03 A   8.0  R_min(Q>=1) 7.0  P_fus 581   R_min(Q>=2) 8.0  P_fus 905
+B 8.0 H 1.4 bmax 0.03 A  12.7  R_min(Q>=1) 11.0  P_fus 895   R_min(Q>=2) 13.0  P_fus 1618
+B 8.0 H 1.4 bmax 0.03 A  15.0  R_min(Q>=1) 13.0  P_fus 1059   R_min(Q>=2) 15.0  P_fus 1697
+B 8.0 H 1.4 bmax 0.03 A  20.0  R_min(Q>=1) 18.0  P_fus 1581   R_min(Q>=2) 23.0  P_fus 3666
+B 8.0 H 1.4 bmax 0.03 A  30.0  R_min(Q>=1) 28.0  P_fus 2897   R_min(Q>=2) None  P_fus None
+B 8.0 H 1.4 bmax 0.05 A   4.5  R_min(Q>=1) 3.5  P_fus 428   R_min(Q>=2) 4.5  P_fus 764
+B 8.0 H 1.4 bmax 0.05 A   8.0  R_min(Q>=1) 6.5  P_fus 867   R_min(Q>=2) 7.5  P_fus 1118
+B 8.0 H 1.4 bmax 0.05 A  12.7  R_min(Q>=1) 10.0  P_fus 1253   R_min(Q>=2) 12.0  P_fus 1817
+B 8.0 H 1.4 bmax 0.05 A  15.0  R_min(Q>=1) 12.0  P_fus 1552   R_min(Q>=2) 14.0  P_fus 2224
+B 8.0 H 1.4 bmax 0.05 A  20.0  R_min(Q>=1) 16.0  P_fus 2069   R_min(Q>=2) 19.0  P_fus 2908
+B 8.0 H 1.4 bmax 0.05 A  30.0  R_min(Q>=1) 25.0  P_fus 3508   R_min(Q>=2) None  P_fus None
+B 8.0 H 2.0 bmax 0.03 A   4.5  R_min(Q>=1) 3.0  P_fus 145   R_min(Q>=2) 3.5  P_fus 255
+B 8.0 H 2.0 bmax 0.03 A   8.0  R_min(Q>=1) 5.0  P_fus 212   R_min(Q>=2) 6.0  P_fus 401
+B 8.0 H 2.0 bmax 0.03 A  12.7  R_min(Q>=1) 8.0  P_fus 344   R_min(Q>=2) 10.0  P_fus 747
+B 8.0 H 2.0 bmax 0.03 A  15.0  R_min(Q>=1) 10.0  P_fus 482   R_min(Q>=2) 14.0  P_fus 1470
+B 8.0 H 2.0 bmax 0.03 A  20.0  R_min(Q>=1) 14.0  P_fus 815   R_min(Q>=2) 23.0  P_fus 3666
+B 8.0 H 2.0 bmax 0.03 A  30.0  R_min(Q>=1) 22.0  P_fus 1405   R_min(Q>=2) None  P_fus None
+B 8.0 H 2.0 bmax 0.05 A   4.5  R_min(Q>=1) 3.0  P_fus 362   R_min(Q>=2) 3.0  P_fus 362
+B 8.0 H 2.0 bmax 0.05 A   8.0  R_min(Q>=1) 4.5  P_fus 386   R_min(Q>=2) 5.5  P_fus 682
+B 8.0 H 2.0 bmax 0.05 A  12.7  R_min(Q>=1) 7.5  P_fus 709   R_min(Q>=2) 8.5  P_fus 998
+B 8.0 H 2.0 bmax 0.05 A  15.0  R_min(Q>=1) 8.5  P_fus 740   R_min(Q>=2) 10.0  P_fus 1205
+B 8.0 H 2.0 bmax 0.05 A  20.0  R_min(Q>=1) 12.0  P_fus 1327   R_min(Q>=2) 14.0  P_fus 1738
+B 8.0 H 2.0 bmax 0.05 A  30.0  R_min(Q>=1) 18.0  P_fus 1990   R_min(Q>=2) None  P_fus None
+=== sqwell_qi done in 259 s ===
+=== lihf ===
+heavy: waiting for a quick slot or memory (9948 MB available, stall 0%)
+ARC benchmark: {'V': 141.0, 'P_fus': 470.3956493998702, 'P_fus_pub': 525, 'beta_N': 2.4646276897156834, 'beta_N_pub': 2.59, 'beta_T': 0.01849181991129505, 'beta_T_pub': 0.019, 'W_MJ': 131.7121448371916, 'tauE': 1.0657937484765887, 'tauE_pub': 0.64, 'H98': 1.925450306855559, 'H98_pub': 1.8, 'P_brem': 9.097860027850496, 'Ip_from_q95_7p2': 7.699863420894363, 'Ip_pub': 7.8, 'gamma_CD_implied_by_ARC': 0.49523760000000006, 'Q_eng_lab_ledger': 1.8358918214967168, 'Q_e_pub': 3.0}
+base      H 1.0 {}                 R 2.0  Q_eng 0.18  P_fus    29  T 5.0 n 2.00 q95 4.5  P_CD 23 P_NBI 0
+base      H 1.0 {}                 R 2.3  Q_eng 0.26  P_fus    85  T 5.0 n 2.80 q95 4.5  P_CD 53 P_NBI 0
+base      H 1.0 {}                 R 2.6  Q_eng 0.44  P_fus   170  T 5.5 n 2.88 q95 4.5  P_CD 80 P_NBI 0
+base      H 1.0 {}                 R 3.0  Q_eng 0.83  P_fus   619  T 8.0 n 2.80 q95 4.5  P_CD 117 P_NBI 0
+base      H 1.0 {}                 R 3.3  Q_eng 1.20  P_fus  1211  T 10.0 n 2.72 q95 4.5  P_CD 147 P_NBI 0
+base      H 1.0 {}                 R 3.6  Q_eng 1.52  P_fus  2015  T 12.0 n 2.64 q95 4.5  P_CD 179 P_NBI 0
+base      H 1.3 {}                 R 2.0  Q_eng 0.23  P_fus    29  T 5.0 n 2.00 q95 4.5  P_CD 23 P_NBI 0
+base      H 1.3 {}                 R 2.3  Q_eng 0.44  P_fus   111  T 5.5 n 2.80 q95 4.5  P_CD 53 P_NBI 0
+base      H 1.3 {}                 R 2.6  Q_eng 0.79  P_fus   337  T 8.0 n 2.56 q95 4.5  P_CD 71 P_NBI 0
+base      H 1.3 {}                 R 3.0  Q_eng 1.24  P_fus   781  T 12.0 n 2.16 q95 4.5  P_CD 91 P_NBI 0
+base      H 1.3 {}                 R 3.3  Q_eng 1.50  P_fus  1218  T 15.0 n 2.00 q95 4.5  P_CD 108 P_NBI 0
+base      H 1.3 {}                 R 3.6  Q_eng 1.70  P_fus  1741  T 17.5 n 1.92 q95 4.5  P_CD 131 P_NBI 0
+base      H 1.8 {}                 R 2.0  Q_eng 0.37  P_fus    33  T 6.0 n 1.68 q95 4.5  P_CD 19 P_NBI 0
+base      H 1.8 {}                 R 2.3  Q_eng 0.73  P_fus   128  T 10.0 n 1.52 q95 4.5  P_CD 29 P_NBI 0
+base      H 1.8 {}                 R 2.6  Q_eng 1.04  P_fus   299  T 13.5 n 1.52 q95 4.5  P_CD 42 P_NBI 0
+base      H 1.8 {}                 R 3.0  Q_eng 1.34  P_fus   656  T 16.5 n 1.60 q95 4.5  P_CD 67 P_NBI 0
+base      H 1.8 {}                 R 3.3  Q_eng 1.53  P_fus  1057  T 18.0 n 1.68 q95 4.5  P_CD 91 P_NBI 0
+base      H 1.8 {}                 R 3.6  Q_eng 1.70  P_fus  1741  T 17.5 n 1.92 q95 4.5  P_CD 131 P_NBI 0
+li_ideal  H 1.0 {}                 R 2.0  Q_eng 0.17  P_fus    28  T 7.0 n 1.60 q95 4.5  P_CD 19 P_NBI 0
+li_ideal  H 1.0 {}                 R 2.3  Q_eng 0.23  P_fus    91  T 6.5 n 2.64 q95 4.5  P_CD 50 P_NBI 0
+li_ideal  H 1.0 {}                 R 2.6  Q_eng 0.35  P_fus   241  T 7.5 n 2.88 q95 4.5  P_CD 80 P_NBI 0
+li_ideal  H 1.0 {}                 R 3.0  Q_eng 0.68  P_fus   495  T 8.5 n 2.80 q95 4.5  P_CD 117 P_NBI 0
+li_ideal  H 1.0 {}                 R 3.3  Q_eng 1.10  P_fus  1172  T 11.0 n 2.72 q95 4.5  P_CD 147 P_NBI 0
+li_ideal  H 1.0 {}                 R 3.6  Q_eng 1.60  P_fus  2191  T 13.5 n 2.64 q95 4.5  P_CD 179 P_NBI 0
+li_ideal  H 1.3 {}                 R 2.0  Q_eng 0.19  P_fus    28  T 7.0 n 1.60 q95 4.5  P_CD 19 P_NBI 0
+li_ideal  H 1.3 {}                 R 2.3  Q_eng 0.34  P_fus    95  T 7.0 n 2.40 q95 4.5  P_CD 46 P_NBI 0
+li_ideal  H 1.3 {}                 R 2.6  Q_eng 0.67  P_fus   286  T 8.5 n 2.64 q95 4.5  P_CD 73 P_NBI 0
+li_ideal  H 1.3 {}                 R 3.0  Q_eng 1.30  P_fus   849  T 13.5 n 2.16 q95 4.5  P_CD 91 P_NBI 0
+li_ideal  H 1.3 {}                 R 3.3  Q_eng 1.62  P_fus  1322  T 17.0 n 1.92 q95 4.5  P_CD 104 P_NBI 0
+li_ideal  H 1.3 {}                 R 3.6  Q_eng 1.91  P_fus  1920  T 21.0 n 1.76 q95 4.5  P_CD 120 P_NBI 0
+li_ideal  H 1.8 {}                 R 2.0  Q_eng 0.29  P_fus    28  T 7.0 n 1.60 q95 4.5  P_CD 19 P_NBI 0
+li_ideal  H 1.8 {}                 R 2.3  Q_eng 0.67  P_fus   124  T 11.0 n 1.52 q95 4.5  P_CD 29 P_NBI 0
+li_ideal  H 1.8 {}                 R 2.6  Q_eng 1.09  P_fus   310  T 16.5 n 1.36 q95 4.5  P_CD 38 P_NBI 0
+li_ideal  H 1.8 {}                 R 3.0  Q_eng 1.51  P_fus   682  T 21.5 n 1.36 q95 4.5  P_CD 57 P_NBI 0
+li_ideal  H 1.8 {}                 R 3.3  Q_eng 1.69  P_fus   932  T 22.0 n 1.36 q95 5.0  P_CD 66 P_NBI 0
+li_ideal  H 1.8 {}                 R 3.6  Q_eng 1.91  P_fus  1847  T 22.0 n 1.68 q95 4.5  P_CD 114 P_NBI 0
+li_ideal  H 2.0 {}                 R 2.0  Q_eng 0.34  P_fus    29  T 8.0 n 1.36 q95 4.5  P_CD 16 P_NBI 0
+li_ideal  H 2.0 {}                 R 2.3  Q_eng 0.77  P_fus   134  T 13.5 n 1.28 q95 4.5  P_CD 24 P_NBI 0
+li_ideal  H 2.0 {}                 R 2.6  Q_eng 1.17  P_fus   296  T 19.0 n 1.20 q95 4.5  P_CD 33 P_NBI 0
+li_ideal  H 2.0 {}                 R 3.0  Q_eng 1.51  P_fus   682  T 21.5 n 1.36 q95 4.5  P_CD 57 P_NBI 0
+li_ideal  H 2.0 {}                 R 3.3  Q_eng 1.69  P_fus   932  T 22.0 n 1.36 q95 5.0  P_CD 66 P_NBI 0
+li_ideal  H 2.0 {}                 R 3.6  Q_eng 1.91  P_fus  1847  T 22.0 n 1.68 q95 4.5  P_CD 114 P_NBI 0
+li_ideal  H 1.3 {'P_Li': 1.0}      R 2.0  Q_eng 0.20  P_fus    28  T 7.0 n 1.60 q95 4.5  P_CD 19 P_NBI 0
+li_ideal  H 1.3 {'P_Li': 1.0}      R 2.3  Q_eng 0.35  P_fus    95  T 7.0 n 2.40 q95 4.5  P_CD 46 P_NBI 0
+li_ideal  H 1.3 {'P_Li': 1.0}      R 2.6  Q_eng 0.69  P_fus   286  T 8.5 n 2.64 q95 4.5  P_CD 73 P_NBI 0
+li_ideal  H 1.3 {'P_Li': 1.0}      R 3.0  Q_eng 1.32  P_fus   849  T 13.5 n 2.16 q95 4.5  P_CD 91 P_NBI 0
+li_ideal  H 1.3 {'P_Li': 1.0}      R 3.3  Q_eng 1.64  P_fus  1322  T 17.0 n 1.92 q95 4.5  P_CD 104 P_NBI 0
+li_ideal  H 1.3 {'P_Li': 1.0}      R 3.6  Q_eng 1.92  P_fus  1920  T 21.0 n 1.76 q95 4.5  P_CD 120 P_NBI 0
+li_ideal  H 1.3 {'P_Li': 10.0}     R 2.0  Q_eng 0.19  P_fus    28  T 7.0 n 1.60 q95 4.5  P_CD 19 P_NBI 0
+li_ideal  H 1.3 {'P_Li': 10.0}     R 2.3  Q_eng 0.33  P_fus    95  T 7.0 n 2.40 q95 4.5  P_CD 46 P_NBI 0
+li_ideal  H 1.3 {'P_Li': 10.0}     R 2.6  Q_eng 0.66  P_fus   286  T 8.5 n 2.64 q95 4.5  P_CD 73 P_NBI 0
+li_ideal  H 1.3 {'P_Li': 10.0}     R 3.0  Q_eng 1.28  P_fus   849  T 13.5 n 2.16 q95 4.5  P_CD 91 P_NBI 0
+li_ideal  H 1.3 {'P_Li': 10.0}     R 3.3  Q_eng 1.60  P_fus  1322  T 17.0 n 1.92 q95 4.5  P_CD 104 P_NBI 0
+li_ideal  H 1.3 {'P_Li': 10.0}     R 3.6  Q_eng 1.89  P_fus  1920  T 21.0 n 1.76 q95 4.5  P_CD 120 P_NBI 0
+li_nbi    H 1.3 {'f_conv': 1.0}    R 2.0  Q_eng 0.10  P_fus    26  T 22.0 n 0.48 q95 4.5  P_CD 6 P_NBI 2956
+li_nbi    H 1.3 {'f_conv': 1.0}    R 2.3  Q_eng 0.10  P_fus    70  T 22.0 n 0.64 q95 4.5  P_CD 12 P_NBI 2539
+li_nbi    H 1.3 {'f_conv': 1.0}    R 2.6  Q_eng 0.11  P_fus    77  T 22.0 n 0.56 q95 4.5  P_CD 16 P_NBI 1266
+li_nbi    H 1.3 {'f_conv': 1.0}    R 3.0  Q_eng 0.11  P_fus    87  T 22.0 n 0.48 q95 4.5  P_CD 20 P_NBI 642
+li_nbi    H 1.3 {'f_conv': 1.0}    R 3.3  Q_eng 0.12  P_fus   116  T 22.0 n 0.48 q95 4.5  P_CD 26 P_NBI 525
+li_nbi    H 1.3 {'f_conv': 1.0}    R 3.6  Q_eng 0.13  P_fus   105  T 22.0 n 0.40 q95 5.0  P_CD 24 P_NBI 438
+li_nbi    H 1.8 {'f_conv': 1.0}    R 2.0  Q_eng 0.10  P_fus    26  T 22.0 n 0.48 q95 4.5  P_CD 6 P_NBI 1035
+li_nbi    H 1.8 {'f_conv': 1.0}    R 2.3  Q_eng 0.11  P_fus    70  T 22.0 n 0.64 q95 4.5  P_CD 12 P_NBI 889
+li_nbi    H 1.8 {'f_conv': 1.0}    R 2.6  Q_eng 0.12  P_fus    77  T 22.0 n 0.56 q95 4.5  P_CD 16 P_NBI 443
+li_nbi    H 1.8 {'f_conv': 1.0}    R 3.0  Q_eng 0.13  P_fus    87  T 22.0 n 0.48 q95 5.0  P_CD 18 P_NBI 342
+li_nbi    H 1.8 {'f_conv': 1.0}    R 3.3  Q_eng 0.13  P_fus   116  T 22.0 n 0.48 q95 5.5  P_CD 21 P_NBI 427
+li_nbi    H 1.8 {'f_conv': 1.0}    R 3.6  Q_eng 0.13  P_fus   105  T 22.0 n 0.40 q95 6.0  P_CD 20 P_NBI 397
+li_nbi    H 2.0 {'f_conv': 1.0}    R 2.0  Q_eng 0.10  P_fus    26  T 22.0 n 0.48 q95 4.5  P_CD 6 P_NBI 737
+li_nbi    H 2.0 {'f_conv': 1.0}    R 2.3  Q_eng 0.11  P_fus    70  T 22.0 n 0.64 q95 4.5  P_CD 12 P_NBI 633
+li_nbi    H 2.0 {'f_conv': 1.0}    R 2.6  Q_eng 0.13  P_fus    77  T 22.0 n 0.56 q95 4.5  P_CD 16 P_NBI 316
+li_nbi    H 2.0 {'f_conv': 1.0}    R 3.0  Q_eng 0.13  P_fus    87  T 22.0 n 0.48 q95 5.5  P_CD 16 P_NBI 326
+li_nbi    H 2.0 {'f_conv': 1.0}    R 3.3  Q_eng 0.13  P_fus   116  T 22.0 n 0.48 q95 6.0  P_CD 20 P_NBI 409
+li_nbi    H 2.0 {'f_conv': 1.0}    R 3.6  Q_eng 0.13  P_fus   105  T 22.0 n 0.40 q95 7.0  P_CD 17 P_NBI 368
+li_nbi    H 2.0 {'f_conv': 0.5}    R 2.0  Q_eng 0.14  P_fus    31  T 20.0 n 0.56 q95 4.5  P_CD 6 P_NBI 73
+li_nbi    H 2.0 {'f_conv': 0.5}    R 2.3  Q_eng 0.22  P_fus    70  T 22.0 n 0.64 q95 4.5  P_CD 12 P_NBI 53
+li_nbi    H 2.0 {'f_conv': 0.5}    R 2.6  Q_eng 0.32  P_fus   101  T 22.0 n 0.64 q95 4.5  P_CD 18 P_NBI 36
+li_nbi    H 2.0 {'f_conv': 0.5}    R 3.0  Q_eng 0.34  P_fus   119  T 22.0 n 0.56 q95 5.5  P_CD 19 P_NBI 37
+li_nbi    H 2.0 {'f_conv': 0.5}    R 3.3  Q_eng 0.34  P_fus   116  T 22.0 n 0.48 q95 6.0  P_CD 20 P_NBI 34
+li_nbi    H 2.0 {'f_conv': 0.5}    R 3.6  Q_eng 0.35  P_fus   151  T 22.0 n 0.48 q95 7.0  P_CD 21 P_NBI 47
+li_nbi    H 2.0 {'f_conv': 0.25}   R 2.0  Q_eng 0.21  P_fus    34  T 13.5 n 0.80 q95 4.5  P_CD 9 P_NBI 24
+li_nbi    H 2.0 {'f_conv': 0.25}   R 2.3  Q_eng 0.36  P_fus    68  T 18.0 n 0.72 q95 4.5  P_CD 14 P_NBI 17
+li_nbi    H 2.0 {'f_conv': 0.25}   R 2.6  Q_eng 0.49  P_fus   128  T 22.0 n 0.72 q95 4.5  P_CD 20 P_NBI 18
+li_nbi    H 2.0 {'f_conv': 0.25}   R 3.0  Q_eng 0.53  P_fus   155  T 22.0 n 0.64 q95 5.5  P_CD 22 P_NBI 19
+li_nbi    H 2.0 {'f_conv': 0.25}   R 3.3  Q_eng 0.54  P_fus   206  T 22.0 n 0.64 q95 6.0  P_CD 26 P_NBI 27
+li_nbi    H 2.0 {'f_conv': 0.25}   R 3.6  Q_eng 0.56  P_fus   205  T 22.0 n 0.56 q95 7.0  P_CD 24 P_NBI 25
+li_nbi    H 3.0 {'f_conv': 0.25}   R 2.0  Q_eng 0.35  P_fus    34  T 17.5 n 0.64 q95 4.5  P_CD 7 P_NBI 7
+li_nbi    H 3.0 {'f_conv': 0.25}   R 2.3  Q_eng 0.54  P_fus    86  T 21.5 n 0.72 q95 5.0  P_CD 12 P_NBI 9
+li_nbi    H 3.0 {'f_conv': 0.25}   R 2.6  Q_eng 0.58  P_fus   128  T 22.0 n 0.72 q95 6.0  P_CD 15 P_NBI 14
+li_nbi    H 3.0 {'f_conv': 0.25}   R 3.0  Q_eng 0.62  P_fus   155  T 22.0 n 0.64 q95 8.0  P_CD 15 P_NBI 16
+li_nbi    H 3.0 {'f_conv': 0.25}   R 3.3  Q_eng 0.61  P_fus   206  T 22.0 n 0.64 q95 8.0  P_CD 20 P_NBI 25
+li_nbi    H 3.0 {'f_conv': 0.25}   R 3.6  Q_eng 0.59  P_fus   205  T 22.0 n 0.56 q95 8.0  P_CD 21 P_NBI 24
+H match: {'R': 2.6, 'H_base': 1.0, 'Q_base': 0.438039504600308, 'H_li_ideal_to_match': 1.11029052734375, 'H_li_nbi_fconv1_to_match': None, 'H_li_nbi_fconv025_to_match': 1.833709716796875}
+H match: {'R': 2.6, 'H_base': 1.3, 'Q_base': 0.7928040062813351, 'H_li_ideal_to_match': 1.3875732421875, 'H_li_nbi_fconv1_to_match': None, 'H_li_nbi_fconv025_to_match': None}
+H match: {'R': 2.6, 'H_base': 1.8, 'Q_base': 1.0444391692214703, 'H_li_ideal_to_match': 1.698089599609375, 'H_li_nbi_fconv1_to_match': None, 'H_li_nbi_fconv025_to_match': None}
+H match: {'R': 3.0, 'H_base': 1.0, 'Q_base': 0.8293647029753498, 'H_li_ideal_to_match': 1.065643310546875, 'H_li_nbi_fconv1_to_match': None, 'H_li_nbi_fconv025_to_match': None}
+H match: {'R': 3.0, 'H_base': 1.3, 'Q_base': 1.2407990864684937, 'H_li_ideal_to_match': 1.26068115234375, 'H_li_nbi_fconv1_to_match': None, 'H_li_nbi_fconv025_to_match': None}
+H match: {'R': 3.0, 'H_base': 1.8, 'Q_base': 1.3439829870497468, 'H_li_ideal_to_match': 1.337554931640625, 'H_li_nbi_fconv1_to_match': None, 'H_li_nbi_fconv025_to_match': None}
+H match: {'R': 3.3, 'H_base': 1.0, 'Q_base': 1.2024544224010654, 'H_li_ideal_to_match': 1.029052734375, 'H_li_nbi_fconv1_to_match': None, 'H_li_nbi_fconv025_to_match': None}
+H match: {'R': 3.3, 'H_base': 1.3, 'Q_base': 1.5047322091512088, 'H_li_ideal_to_match': 1.163665771484375, 'H_li_nbi_fconv1_to_match': None, 'H_li_nbi_fconv025_to_match': None}
+H match: {'R': 3.3, 'H_base': 1.8, 'Q_base': 1.5306805525276999, 'H_li_ideal_to_match': 1.184814453125, 'H_li_nbi_fconv1_to_match': None, 'H_li_nbi_fconv025_to_match': None}
+sens {'gamma': 0.3, 'B_coil': 23.0, 'arm': 'base', 'H': 1.3, 'R': 2.6, 'Q_eng': 0.7928040062813351, 'P_fus': 336.6701555243315}
+sens {'gamma': 0.3, 'B_coil': 23.0, 'arm': 'base', 'H': 1.3, 'R': 3.0, 'Q_eng': 1.2407990864684937, 'P_fus': 780.5790002537271}
+sens {'gamma': 0.3, 'B_coil': 23.0, 'arm': 'li_ideal', 'H': 1.3, 'R': 2.6, 'Q_eng': 0.6741888407174952, 'P_fus': 286.2808811010673}
+sens {'gamma': 0.3, 'B_coil': 23.0, 'arm': 'li_ideal', 'H': 1.3, 'R': 3.0, 'Q_eng': 1.2996528911171832, 'P_fus': 848.710256909257}
+sens {'gamma': 0.3, 'B_coil': 23.0, 'arm': 'li_ideal', 'H': 1.8, 'R': 2.6, 'Q_eng': 1.0949344972109067, 'P_fus': 309.88343041766836}
+sens {'gamma': 0.3, 'B_coil': 23.0, 'arm': 'li_ideal', 'H': 1.8, 'R': 3.0, 'Q_eng': 1.5082292588456632, 'P_fus': 682.129604779533}
+sens {'gamma': 0.3, 'B_coil': 26.0, 'arm': 'base', 'H': 1.3, 'R': 2.6, 'Q_eng': 1.036945227861004, 'P_fus': 558.176664693852}
+sens {'gamma': 0.3, 'B_coil': 26.0, 'arm': 'base', 'H': 1.3, 'R': 3.0, 'Q_eng': 1.4708295132967744, 'P_fus': 1147.4956062717404}
+sens {'gamma': 0.3, 'B_coil': 26.0, 'arm': 'li_ideal', 'H': 1.3, 'R': 2.6, 'Q_eng': 0.9942412079341236, 'P_fus': 540.1186057338034}
+sens {'gamma': 0.3, 'B_coil': 26.0, 'arm': 'li_ideal', 'H': 1.3, 'R': 3.0, 'Q_eng': 1.588794726300758, 'P_fus': 1257.3370949016314}
+sens {'gamma': 0.3, 'B_coil': 26.0, 'arm': 'li_ideal', 'H': 1.8, 'R': 2.6, 'Q_eng': 1.322967220016487, 'P_fus': 456.00359599231933}
+sens {'gamma': 0.3, 'B_coil': 26.0, 'arm': 'li_ideal', 'H': 1.8, 'R': 3.0, 'Q_eng': 1.6710889847415389, 'P_fus': 1068.631618796037}
+sens {'gamma': 0.49, 'B_coil': 23.0, 'arm': 'base', 'H': 1.3, 'R': 2.6, 'Q_eng': 0.970146119193352, 'P_fus': 314.8575148051086}
+sens {'gamma': 0.49, 'B_coil': 23.0, 'arm': 'base', 'H': 1.3, 'R': 3.0, 'Q_eng': 1.6939486307461358, 'P_fus': 837.2311568478707}
+sens {'gamma': 0.49, 'B_coil': 23.0, 'arm': 'li_ideal', 'H': 1.3, 'R': 2.6, 'Q_eng': 0.6920345569422529, 'P_fus': 272.9848279055972}
+sens {'gamma': 0.49, 'B_coil': 23.0, 'arm': 'li_ideal', 'H': 1.3, 'R': 3.0, 'Q_eng': 1.6476953775912606, 'P_fus': 828.2605459864008}
+sens {'gamma': 0.49, 'B_coil': 23.0, 'arm': 'li_ideal', 'H': 1.8, 'R': 2.6, 'Q_eng': 1.440735694988473, 'P_fus': 330.9995681316979}
+sens {'gamma': 0.49, 'B_coil': 23.0, 'arm': 'li_ideal', 'H': 1.8, 'R': 3.0, 'Q_eng': 2.0280551088305643, 'P_fus': 682.129604779533}
+sens {'gamma': 0.49, 'B_coil': 26.0, 'arm': 'base', 'H': 1.3, 'R': 2.6, 'Q_eng': 1.3494422446530856, 'P_fus': 543.7789341320744}
+sens {'gamma': 0.49, 'B_coil': 26.0, 'arm': 'base', 'H': 1.3, 'R': 3.0, 'Q_eng': 2.0063595653521222, 'P_fus': 1204.5394264859603}
+sens {'gamma': 0.49, 'B_coil': 26.0, 'arm': 'li_ideal', 'H': 1.3, 'R': 2.6, 'Q_eng': 1.1901110586390535, 'P_fus': 506.05313338557414}
+sens {'gamma': 0.49, 'B_coil': 26.0, 'arm': 'li_ideal', 'H': 1.3, 'R': 3.0, 'Q_eng': 2.137048174173508, 'P_fus': 1319.1502486344657}
+sens {'gamma': 0.49, 'B_coil': 26.0, 'arm': 'li_ideal', 'H': 1.8, 'R': 2.6, 'Q_eng': 1.7663484461172911, 'P_fus': 488.5200632855424}
+sens {'gamma': 0.49, 'B_coil': 26.0, 'arm': 'li_ideal', 'H': 1.8, 'R': 3.0, 'Q_eng': 2.2487974346802577, 'P_fus': 1068.631618796037}
+=== lihf done in 39 s ===
+end 2026-12-14T21:15:06-05:00; results written to research/novel/r2/killed-second-look/results
+lihf.json
+pops.json
+run.log
+sqwell_qi.json
+tandem_ponderomotive.json
+tandem_scan.csv
+tandem_summary.json

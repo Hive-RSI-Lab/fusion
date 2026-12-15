@@ -1,0 +1,134 @@
+{
+ "model": "End insulator under DC voltage and neutron/gamma dose: length, leakage power, RIED margin.\n\nThe end insulator must hold the full drive voltage V between the central electrode and the\ngrounded end wall, while seeing the 14 MeV neutron and gamma field from the plasma column.\n\nModel (all inputs are cited or marked as assumptions; the lo/nom/hi set is scanned):\n  L_ins  = V / E_hold                          axial insulator length\n  Gamma  = (P_n/L) / (4 pi) * (1/d - 1/(d+L))  neutron energy flux on axis at distance d from\n                                               the end of a uniform line source of length L\n  Ddot   = Gamma * k_dose * g_gamma / S         ionizing dose rate in alumina, S = shield factor\n  sigma  = sigma0 + K * Ddot                    radiation-induced conductivity (RIC), linear in Ddot\n  P_ins  = sigma * V^2 * A / L_ins  per end     ohmic leakage, A = 2 pi R_ins t (annular wall)\n  q_vol  = sigma * (V/L_ins)^2                  volumetric heating in the insulator\n  RIED   : E = V/L_ins compared with the reported RIED threshold field (if hot, 300-550 C)\n  Arc    : stored energy 1/2 C V^2 (C from MCTrans) that a flashover would dump.",
+ "cases": {
+  "lo": {
+   "E_hold": 2000000.0,
+   "d": 10.0,
+   "kerma": 3e-15,
+   "g": 1.0,
+   "S": 1000.0,
+   "K": 2e-12,
+   "sigma0": 1e-15,
+   "t": 0.05
+  },
+  "nom": {
+   "E_hold": 1000000.0,
+   "d": 3.0,
+   "kerma": 4e-15,
+   "g": 1.5,
+   "S": 10.0,
+   "K": 1.4e-10,
+   "sigma0": 1e-12,
+   "t": 0.1
+  },
+  "hi": {
+   "E_hold": 500000.0,
+   "d": 1.5,
+   "kerma": 6e-15,
+   "g": 2.0,
+   "S": 1.0,
+   "K": 1.4e-09,
+   "sigma0": 1e-07,
+   "t": 0.3
+  }
+ },
+ "RIED_field_Vpm": 70000.0,
+ "R_ins_m": 1.014,
+ "reference_point_5MV": {
+  "lo": {
+   "case": "lo",
+   "V": 5000000.0,
+   "L_ins_m": 2.5,
+   "E_field_Vpm": 2000000.0,
+   "neutron_flux_Wm2": 28913.147995027663,
+   "dose_rate_Gys": 0.038396101187700454,
+   "sigma_Spm": 7.77922023754009e-14,
+   "area_m2": 0.31855749507400505,
+   "P_leak_W_per_end": 0.2478128912499778,
+   "q_vol_Wm3": 0.31116880950160364,
+   "E_over_RIED": 28.571428571428573,
+   "L_ins_for_RIED_m": 71.42857142857143,
+   "E_stored_J": 285000000.0
+  },
+  "nom": {
+   "case": "nom",
+   "V": 5000000.0,
+   "L_ins_m": 5.0,
+   "E_field_Vpm": 1000000.0,
+   "neutron_flux_Wm2": 125709.33910881587,
+   "dose_rate_Gys": 33.387914076261254,
+   "sigma_Spm": 4.675307970676576e-09,
+   "area_m2": 0.6371149901480101,
+   "P_leak_W_per_end": 14893.5439583826,
+   "q_vol_Wm3": 4675.307970676576,
+   "E_over_RIED": 14.285714285714286,
+   "L_ins_for_RIED_m": 71.42857142857143,
+   "E_stored_J": 285000000.0
+  },
+  "hi": {
+   "case": "hi",
+   "V": 5000000.0,
+   "L_ins_m": 10.0,
+   "E_field_Vpm": 500000.0,
+   "neutron_flux_Wm2": 268959.5162328154,
+   "dose_rate_Gys": 1428.6921372167608,
+   "sigma_Spm": 2.100168992103465e-06,
+   "area_m2": 1.91134497044403,
+   "P_leak_W_per_end": 10035368.600348664,
+   "q_vol_Wm3": 525042.2480258662,
+   "E_over_RIED": 7.142857142857143,
+   "L_ins_for_RIED_m": 71.42857142857143,
+   "E_stored_J": 285000000.0
+  }
+ },
+ "reference_column_at_3MV": {
+  "lo": {
+   "case": "lo",
+   "V": 3000000.0,
+   "L_ins_m": 1.5,
+   "E_field_Vpm": 2000000.0,
+   "neutron_flux_Wm2": 28913.147995027663,
+   "dose_rate_Gys": 0.038396101187700454,
+   "sigma_Spm": 7.77922023754009e-14,
+   "area_m2": 0.31855749507400505,
+   "P_leak_W_per_end": 0.14868773474998667,
+   "q_vol_Wm3": 0.31116880950160364,
+   "E_over_RIED": 28.571428571428573,
+   "L_ins_for_RIED_m": 42.857142857142854,
+   "E_stored_J": 102600000.0
+  },
+  "nom": {
+   "case": "nom",
+   "V": 3000000.0,
+   "L_ins_m": 3.0,
+   "E_field_Vpm": 1000000.0,
+   "neutron_flux_Wm2": 125709.33910881587,
+   "dose_rate_Gys": 33.387914076261254,
+   "sigma_Spm": 4.675307970676576e-09,
+   "area_m2": 0.6371149901480101,
+   "P_leak_W_per_end": 8936.12637502956,
+   "q_vol_Wm3": 4675.307970676576,
+   "E_over_RIED": 14.285714285714286,
+   "L_ins_for_RIED_m": 42.857142857142854,
+   "E_stored_J": 102600000.0
+  },
+  "hi": {
+   "case": "hi",
+   "V": 3000000.0,
+   "L_ins_m": 6.0,
+   "E_field_Vpm": 500000.0,
+   "neutron_flux_Wm2": 268959.5162328154,
+   "dose_rate_Gys": 1428.6921372167608,
+   "sigma_Spm": 2.100168992103465e-06,
+   "area_m2": 1.91134497044403,
+   "P_leak_W_per_end": 6021221.160209198,
+   "q_vol_Wm3": 525042.2480258662,
+   "E_over_RIED": 7.142857142857143,
+   "L_ins_for_RIED_m": 42.857142857142854,
+   "E_stored_J": 102600000.0
+  }
+ },
+ "CMFX_voltage_held_V": 70000.0,
+ "ratio_3MV_to_CMFX": 42.857142857142854,
+ "note": "Leakage power is small in every case but hi; the decisive insulator issues are holding V at all (no device has held >~1 MV DC against a rotating plasma), RIED at E >> 0.07 MV/m if the insulator runs hot, and the arc energy 1/2 C V^2."
+}

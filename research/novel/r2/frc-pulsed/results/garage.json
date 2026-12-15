@@ -1,0 +1,278 @@
+{
+ "design": {
+  "r_coil_m": 0.05,
+  "l_coil_m": 0.3,
+  "r_tube_m": 0.045,
+  "C_uF": 20.0,
+  "V0_kV": 15.0,
+  "E0_J": 2250.0,
+  "L_coil_nH": 28.605890676161852,
+  "L_ext_nH": 29.999999999999996,
+  "L_total_nH": 58.60589067616185,
+  "I_peak_ideal_kA": 277.09942307672026,
+  "B_peak_T": 1.0092557090624248,
+  "dIdt_kA_per_us": 255.94696756483734,
+  "T_half_us": 3.4012261217014332,
+  "fill_mTorr": 20.0,
+  "N_fill": 2.5159792976853704e+18,
+  "n_D_fill_m3": 1.3182898500197598e+21,
+  "fuel": "D2 only (no tritium)"
+ },
+ "vacuum_ringback": [
+  {
+   "R_mohm": 3.0,
+   "Q": 18.04406499473532,
+   "eta_analytic": 0.840151048210239,
+   "eta_ode": 0.840151048210192,
+   "I_peak_kA": 265.49636871638694,
+   "t_half_us": 3.4025326744348576
+  },
+  {
+   "R_mohm": 5.0,
+   "Q": 10.82643899684119,
+   "eta_analytic": 0.7478986595258995,
+   "eta_ode": 0.7478986595258618,
+   "I_peak_kA": 258.2399803733951,
+   "t_half_us": 3.404859157354251
+  },
+  {
+   "R_mohm": 8.0,
+   "Q": 6.766524373025744,
+   "eta_analytic": 0.6277851443711886,
+   "eta_ode": 0.6277851443711571,
+   "I_peak_kA": 248.00829506489893,
+   "t_half_us": 3.4105500126586876
+  }
+ ],
+ "Q_needed": {
+  "0.8": 14.07879651949295,
+  "0.9": 29.81755199255643,
+  "0.95": 61.24762878073779,
+  "0.98": 155.50354733226538
+ },
+ "plasma_estimates": [
+  {
+   "f_N": 0.3,
+   "x_s": 0.4,
+   "n_m3": 5.005381774293771e+21,
+   "T_tot_keV": 0.4649462995192199,
+   "Ti_keV": 0.3254624096634539,
+   "W_p_J": 84.33983874357814,
+   "E_sink_J": 96.83607279495375,
+   "tauN_us": 8.426338876799305,
+   "t_field_on_us": 3.4012261217014332,
+   "neutrons_per_shot": 259.0927450868084
+  },
+  {
+   "f_N": 0.3,
+   "x_s": 0.5,
+   "n_m3": 3.203444335548015e+21,
+   "T_tot_keV": 0.6909443139934058,
+   "Ti_keV": 0.48366101979538406,
+   "W_p_J": 125.3351883502562,
+   "E_sink_J": 137.8314224016318,
+   "tauN_us": 11.013641516398593,
+   "t_field_on_us": 3.4012261217014332,
+   "neutrons_per_shot": 3771.429652808788
+  },
+  {
+   "f_N": 0.3,
+   "x_s": 0.6,
+   "n_m3": 2.2246141219083442e+21,
+   "T_tot_keV": 0.9324194811010439,
+   "Ti_keV": 0.6526936367707307,
+   "W_p_J": 169.13804617598,
+   "E_sink_J": 181.63428022735562,
+   "tauN_us": 13.707189969651852,
+   "t_field_on_us": 3.4012261217014332,
+   "neutrons_per_shot": 21052.42410426445
+  },
+  {
+   "f_N": 0.5,
+   "x_s": 0.4,
+   "n_m3": 8.342302957156286e+21,
+   "T_tot_keV": 0.2789677797115319,
+   "Ti_keV": 0.19527744579807232,
+   "W_p_J": 84.33983874357814,
+   "E_sink_J": 96.83607279495375,
+   "tauN_us": 11.448488985952173,
+   "t_field_on_us": 3.4012261217014332,
+   "neutrons_per_shot": 6.283247808990297
+  },
+  {
+   "f_N": 0.5,
+   "x_s": 0.5,
+   "n_m3": 5.339073892580025e+21,
+   "T_tot_keV": 0.41456658839604343,
+   "Ti_keV": 0.2901966118772304,
+   "W_p_J": 125.3351883502562,
+   "E_sink_J": 137.8314224016318,
+   "tauN_us": 14.963741126396432,
+   "t_field_on_us": 3.4012261217014332,
+   "neutrons_per_shot": 171.05504062958397
+  },
+  {
+   "f_N": 0.5,
+   "x_s": 0.6,
+   "n_m3": 3.7076902031805734e+21,
+   "T_tot_keV": 0.5594516886606263,
+   "Ti_keV": 0.3916161820624384,
+   "W_p_J": 169.13804617598,
+   "E_sink_J": 181.63428022735562,
+   "tauN_us": 18.623344692199346,
+   "t_field_on_us": 3.4012261217014332,
+   "neutrons_per_shot": 1454.9248872183368
+  },
+  {
+   "f_N": 0.8,
+   "x_s": 0.4,
+   "n_m3": 1.334768473145006e+22,
+   "T_tot_keV": 0.17435486231970743,
+   "Ti_keV": 0.1220484036237952,
+   "W_p_J": 84.33983874357814,
+   "E_sink_J": 96.83607279495375,
+   "tauN_us": 15.178196124784709,
+   "t_field_on_us": 3.4012261217014332,
+   "neutrons_per_shot": 0.08972013630337262
+  },
+  {
+   "f_N": 0.8,
+   "x_s": 0.5,
+   "n_m3": 8.54251822812804e+21,
+   "T_tot_keV": 0.2591041177475272,
+   "Ti_keV": 0.18137288242326902,
+   "W_p_J": 125.3351883502562,
+   "E_sink_J": 137.8314224016318,
+   "tauN_us": 19.838652756328095,
+   "t_field_on_us": 3.4012261217014332,
+   "neutrons_per_shot": 4.81646882674074
+  },
+  {
+   "f_N": 0.8,
+   "x_s": 0.6,
+   "n_m3": 5.932304325088918e+21,
+   "T_tot_keV": 0.3496573054128915,
+   "Ti_keV": 0.24476011378902401,
+   "W_p_J": 169.13804617598,
+   "E_sink_J": 181.63428022735562,
+   "tauN_us": 24.690487852546976,
+   "t_field_on_us": 3.4012261217014332,
+   "neutrons_per_shot": 64.70029427578149
+  }
+ ],
+ "plasma_mid": {
+  "f_N": 0.5,
+  "x_s": 0.5,
+  "n_m3": 5.339073892580025e+21,
+  "T_tot_keV": 0.41456658839604343,
+  "Ti_keV": 0.2901966118772304,
+  "W_p_J": 125.3351883502562,
+  "E_sink_J": 137.8314224016318,
+  "tauN_us": 14.963741126396432,
+  "t_field_on_us": 3.4012261217014332,
+  "neutrons_per_shot": 171.05504062958397
+ },
+ "sink_fraction_of_bank": 0.061258409956280804,
+ "eta_vac_at_R_mid": 0.7478986595258618,
+ "loaded_ringback": {
+  "f_ret=0.0": {
+   "E_sink_J": 137.8314224016318,
+   "eta": 0.697293030582702,
+   "R_p_mohm": 2.4492145180660274,
+   "delta_eta_vs_vac": 0.050605628943159786
+  },
+  "f_ret=0.5": {
+   "E_sink_J": 75.16382822650371,
+   "eta": 0.7202752190672329,
+   "R_p_mohm": 1.3060807484085415,
+   "delta_eta_vs_vac": 0.027623440458628856
+  },
+  "f_ret=0.9": {
+   "E_sink_J": 25.029752886401226,
+   "eta": 0.7386931595267382,
+   "R_p_mohm": 0.42746829215248694,
+   "delta_eta_vs_vac": 0.009205499999123568
+  }
+ },
+ "sigma_eta_per_shot": 0.006,
+ "shots_for_3sigma_fret_0_vs_0p5": 2,
+ "f_ret_systematic_from_Wp": 0.2,
+ "cost_CAD": {
+  "items": [
+   {
+    "item": "energy-storage capacitors, 20 uF total at >=15 kV (surplus, low-inductance)",
+    "lo": 1000,
+    "hi": 3200
+   },
+   {
+    "item": "HV charger 15-20 kV, ~1 kJ/s, with dump relay and bleeder",
+    "lo": 1500,
+    "hi": 4000
+   },
+   {
+    "item": "triggered spark gap + trigger generator (no mercury ignitrons)",
+    "lo": 500,
+    "hi": 1500
+   },
+   {
+    "item": "single-turn coil (Cu sheet, r 5 cm, l 30 cm) + parallel-plate collector",
+    "lo": 200,
+    "hi": 600
+   },
+   {
+    "item": "quartz tube 90 mm ID x 0.5 m, end flanges, O-rings",
+    "lo": 300,
+    "hi": 900
+   },
+   {
+    "item": "vacuum: rotary + small turbo (used), valves, KF fittings",
+    "lo": 2000,
+    "hi": 5000
+   },
+   {
+    "item": "gauges (Pirani + capacitance manometer for the D2 fill)",
+    "lo": 300,
+    "hi": 800
+   },
+   {
+    "item": "D2 cylinder (lecture bottle) + regulator + needle valve",
+    "lo": 400,
+    "hi": 900
+   },
+   {
+    "item": "bias bank (~100 J, 5 kV) + preionisation (RF or ringing theta)",
+    "lo": 800,
+    "hi": 2500
+   },
+   {
+    "item": "HV probes (2), Rogowski coil, integrators",
+    "lo": 400,
+    "hi": 1200
+   },
+   {
+    "item": "DIY flux loops / B-dot probes, excluded-flux array",
+    "lo": 150,
+    "hi": 500
+   },
+   {
+    "item": "4-channel 12-bit scope >=200 MHz",
+    "lo": 1500,
+    "hi": 4000
+   },
+   {
+    "item": "optional: He-3 / BF3 neutron monitor (used)",
+    "lo": 1000,
+    "hi": 3000
+   },
+   {
+    "item": "safety: interlocked enclosure, dump stick, grounding, H2/D2 detector, PPE",
+    "lo": 800,
+    "hi": 2000
+   }
+  ],
+  "total_lo": 10850,
+  "total_hi": 30100,
+  "total_no_neutron_lo": 9850,
+  "total_no_neutron_hi": 27100
+ }
+}

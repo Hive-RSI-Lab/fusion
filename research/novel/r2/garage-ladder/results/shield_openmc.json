@@ -1,0 +1,72 @@
+{
+ "particles_per_batch": 50000,
+ "batches": 10,
+ "rows": [
+  {
+   "t_cm": 0.0,
+   "dose_pSv_per_n_neutron": 0.0003841897032456116,
+   "dose_relerr_neutron": 0.0,
+   "fluence_per_cm2_neutron": 8.841122660414518e-07,
+   "dose_pSv_per_n_photon": 0.0,
+   "dose_relerr_photon": 0.0,
+   "fluence_per_cm2_photon": 0.0,
+   "dose_pSv_per_n_total": 0.0003841897032456116,
+   "transmission_vs_bare": 1.0
+  },
+  {
+   "t_cm": 5.0,
+   "dose_pSv_per_n_neutron": 0.00019559981292530926,
+   "dose_relerr_neutron": 0.0013331669417097033,
+   "fluence_per_cm2_neutron": 7.414183049889153e-07,
+   "dose_pSv_per_n_photon": 9.563573657310658e-07,
+   "dose_relerr_photon": 0.006502335402358142,
+   "fluence_per_cm2_photon": 1.4578156883222027e-07,
+   "dose_pSv_per_n_total": 0.00019655617029104032,
+   "transmission_vs_bare": 0.5116122806794289
+  },
+  {
+   "t_cm": 10.0,
+   "dose_pSv_per_n_neutron": 7.686244068543447e-05,
+   "dose_relerr_neutron": 0.0012872308854891133,
+   "fluence_per_cm2_neutron": 4.01789328460428e-07,
+   "dose_pSv_per_n_photon": 2.7920936014781326e-06,
+   "dose_relerr_photon": 0.0035855136547731483,
+   "fluence_per_cm2_photon": 4.86312353133791e-07,
+   "dose_pSv_per_n_total": 7.96545342869126e-05,
+   "transmission_vs_bare": 0.2073312574855491
+  },
+  {
+   "t_cm": 20.0,
+   "dose_pSv_per_n_neutron": 8.984664484279694e-06,
+   "dose_relerr_neutron": 0.007818001804887799,
+   "fluence_per_cm2_neutron": 6.454190834340998e-08,
+   "dose_pSv_per_n_photon": 3.6044319249351146e-06,
+   "dose_relerr_photon": 0.002610270520477813,
+   "fluence_per_cm2_photon": 7.600856739162262e-07,
+   "dose_pSv_per_n_total": 1.2589096409214809e-05,
+   "transmission_vs_bare": 0.03276791726291173
+  },
+  {
+   "t_cm": 30.0,
+   "dose_pSv_per_n_neutron": 9.123672160429081e-07,
+   "dose_relerr_neutron": 0.02216389906072708,
+   "fluence_per_cm2_neutron": 7.406793915851318e-09,
+   "dose_pSv_per_n_photon": 2.8292245033262762e-06,
+   "dose_relerr_photon": 0.0025998328791271147,
+   "fluence_per_cm2_photon": 6.866713508456267e-07,
+   "dose_pSv_per_n_total": 3.7415917193691844e-06,
+   "transmission_vs_bare": 0.009738917226985631
+  }
+ ],
+ "benchmark_unshielded": {
+  "r_cm": 300.0,
+  "analytic_fluence_per_cm2": 8.841941282883074e-07,
+  "openmc_fluence_per_cm2_t0": 8.841122660414518e-07,
+  "ratio_openmc_over_analytic": 0.999907415980002,
+  "icrp116_AP_pSvcm2_2.45MeV": 429.95,
+  "hstar10_pSvcm2_used_in_fusor_safety": 416.0,
+  "analytic_dose_pSv_per_n_AP": 0.00038015926545755777,
+  "analytic_dose_pSv_per_n_hstar10": 0.0003678247573679359
+ },
+ "openmc_version": "0.16.0"
+}
