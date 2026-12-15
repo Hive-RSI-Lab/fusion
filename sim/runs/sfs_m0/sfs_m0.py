@@ -154,6 +154,9 @@ def snapshot():
     rec["t"].append(step * dt / tA)
     rec["a_z"].append(a_z)
     rec["n_core"].append(float(n[r_n <= 0.5 * a].mean()))
+    print(f"diag step {step}/{nsteps} t/tA {step * dt / tA:.2f} a_mean/a {a_z.mean() / a:.4f} "
+          f"n_core/n0 {rec['n_core'][-1] / n0:.3f} finite {bool(np.isfinite(rho).all())} wall {time.time() - t0:.0f}s",
+          flush=True)
 
 
 callbacks.installafterstep(snapshot)

@@ -42,9 +42,14 @@ mm_boot() {
 step_cpu() {
   # CPU WarpX from conda-forge (no GPU, no compile): the fallback for every deck, and what the
   # validation numbers in VALIDATION.md were first measured with.
-  [ -x "$ENVS/warpx/bin/python" ] && { echo "env exists: $ENVS/warpx"; return; }
-  mm_boot
-  "$MM" create -y -p "$ENVS/warpx" -c conda-forge python=3.11 "warpx=$WARPX_TAG" numpy scipy matplotlib pytest
+  if [ -x "$ENVS/warpx/bin/python" ]; then
+    echo "env exists: $ENVS/warpx"
+  else
+    mm_boot
+    "$MM" create -y -p "$ENVS/warpx" -c conda-forge python=3.11 "warpx=$WARPX_TAG" numpy scipy matplotlib pytest
+  fi
+  # numba for the test-particle codes (runs/alpha_mirror)
+  "$ENVS/warpx/bin/python" -c "import numba" 2>/dev/null || "$ENVS/warpx/bin/python" -m pip install "numba==0.68.1"
 }
 
 step_warpx() {

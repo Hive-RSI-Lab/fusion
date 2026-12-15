@@ -16,7 +16,7 @@ through `heavy` on the tower: the WarpX CUDA build needs about 2 GB per nvcc job
 | GPU | NVIDIA GeForce RTX 5060 Ti, 8 GB, Blackwell sm_120 | the tower |
 | NVIDIA driver | 595.99.02 | system |
 | micromamba | 2.10.0 | `micro.mamba.pm`, fetched by `install.sh` if missing |
-| **CPU WarpX** (`.envs/warpx`) | WarpX 26.12 (conda-forge `warpx-26.12`, AMReX / pyAMReX 26.12, double precision, no MPI), Python 3.11.18, numpy 2.4.6, scipy 1.17.1, openPMD-api 0.17.1, pytest 9.2.0 | `install.sh cpu` |
+| **CPU WarpX** (`.envs/warpx`) | WarpX 26.12 (conda-forge `warpx-26.12`, AMReX / pyAMReX 26.12, double precision, no MPI), Python 3.11.18, numpy 2.4.6, scipy 1.17.1, openPMD-api 0.17.1, pytest 9.2.0, numba 0.68.1 (pip, for the test-particle codes) | `install.sh cpu` |
 | GPU toolchain (`.envs/simgpu`) | CUDA 12.9 (nvcc 12.9.86), gcc/g++ 14.4.0, Python 3.12.16, libcusparse-dev 12.5.10.65, libcublas-dev 12.9.2.10 | `install.sh env` |
 | **GPU WarpX** (`.envs/simsrc/warpx`) | tag 26.12, commit a95aa20 (2026-12-03); dims 1, 2, RZ, 3; CUDA, double precision, no MPI, no FFT, no QED, openPMD on | `install.sh warpx` (source build, pip-installs `pywarpx` into `simgpu`) |
 | **AthenaK** (`.envs/simsrc/athenak`) | commit c5a0d7f9 (2026-09-11), Kokkos 4.7.02 submodule, CUDA, `Kokkos_ARCH_BLACKWELL120` | `install.sh athenak` |
