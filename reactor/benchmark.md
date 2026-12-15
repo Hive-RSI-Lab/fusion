@@ -32,10 +32,12 @@ These let the model choose n and T freely while requiring P_fus within ±5% of t
 
 | Machine | P_fus (MW) | Q | n_e (1e19) | T_e (keV) | τE (s) | Q_eng (plant.py) | P_net (MW) |
 |---|---|---|---|---|---|---|---|
-| SPARC V2 | 145 | 16.7 | 30 | 8.6 | 0.64 | 2.2 | 39 |
-| ARC V3A | 1106 | 78 | 20 | 12.0 | 0.92 | 5.8 | 439 |
-| ITER 500 MW | 478 | 83 | 6.5 | 11.5 | 2.77 | 5.2 | 185 |
-| ARC V0 | 505 | 106 | 14.7 | 13.7 | 1.14 | 5.4 | 197 |
+| SPARC V2 | 145 | 16.7 | 30 | 8.6 | 0.64 | 1.7 | 29 |
+| ARC V3A | 1106 | 78 | 20 | 12.0 | 0.92 | 4.3 | 401 |
+| ITER 500 MW | 478 | 83 | 6.5 | 11.5 | 2.77 | 3.8 | 166 |
+| ARC V0 | 505 | 106 | 14.7 | 13.7 | 1.14 | 4.0 | 179 |
+
+Q_eng and P_net are from the R4 full ledger (`plant.md`: FLiBe pumping, tritium plant, site and cooling loads counted; 50% heating wall-plug, blanket gain 1.2, 40% thermal). The first-cut ledger gave 2.2 / 5.8 / 5.2 / 5.4. These matched points need only 5 to 14 MW of heating, so they flatter Q_eng; R2 uses a current-drive floor instead.
 
 ## 4. Profile-peaking sensitivity
 
