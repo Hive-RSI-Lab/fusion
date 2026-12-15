@@ -1,0 +1,133 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Fusion lab</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font: 26px/1.45 "Noto Sans", sans-serif; color: #e8eaf0; background: #0d0f14;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+section { width: 1280px; height: 720px; padding: 64px 72px; position: relative;
+          overflow: hidden; break-after: page; background: #0d0f14; }
+h1 { font-size: 68px; line-height: 1.1; }
+h2 { font-size: 40px; margin-bottom: 30px; }
+p, li { max-width: 1100px; }
+ul { list-style: none; }
+li { margin-bottom: 18px; padding-left: 26px; position: relative; }
+li::before { content: ""; position: absolute; left: 0; top: .65em; width: 10px; height: 2px; background: #9b7bff; }
+.src { position: absolute; left: 72px; bottom: 28px; font-size: 16px; color: #7c8294; }
+.dim { color: #9aa0b2; }
+.big { color: #b9a4ff; font-weight: 700; }
+table { border-collapse: collapse; width: 100%; font-size: 23px; }
+td { padding: 12px 18px 12px 0; border-bottom: 1px solid #262a36; vertical-align: top; }
+td.f { color: #7c8294; font-size: 16px; white-space: nowrap; text-align: right; padding-right: 0; }
+.cols { display: flex; gap: 40px; }
+.cols > div { flex: 1; min-width: 0; }
+img { display: block; width: 100%; height: 330px; object-fit: cover; border-radius: 8px; margin-bottom: 22px; }
+.hero { position: absolute; right: 0; top: 0; width: 620px; height: 720px; border-radius: 0; margin: 0; }
+</style>
+
+<section>
+  <img class="hero" src="../fusor/fusor_cutaway.jpg" alt="">
+  <div style="width:560px">
+    <h1 style="margin-top:150px">Fusion lab</h1>
+    <p style="margin-top:28px">Net-energy fusion on paper first, and fusion you can measure in a garage.</p>
+    <p class="dim" style="margin-top:40px; font-size:20px">github.com/Hive-RSI-Lab/fusion · 14 December 2026</p>
+  </div>
+</section>
+
+<section>
+  <h2>The goal</h2>
+  <ul>
+    <li>A reactor design that closes at <span class="big">net electricity</span>: engineering gain Q<sub>eng</sub> &gt; 1.</li>
+    <li>Checked in open fusion codes against published machines, each assumption marked measured, extrapolated or new.</li>
+    <li>Demonstrators one person can build that make real fusion, shown by measured neutrons.</li>
+    <li>Complete build packages: CAD, boards, software, bill of materials, safety case.</li>
+  </ul>
+  <div class="src">goals.md</div>
+</section>
+
+<section>
+  <h2>Why not net energy at home</h2>
+  <ul>
+    <li>A hobby fusor (40 kV, 10 mA, up to 10<sup>7</sup> neutrons/s) returns about <span class="big">3×10<sup>−8</sup></span> of its input power.</li>
+    <li>A tabletop magnetic bottle would need plasma pressure <span class="big">7 to 300,000 times</span> its magnetic pressure to ignite D-T. Stable machines run below 0.1.</li>
+    <li>The smallest machine designed for Q &gt; 1, SPARC, has a 1.85 m major radius and 12.2 T superconducting magnets.</li>
+    <li>NIF's best shot: 8.6 MJ out for 2.08 MJ of laser light, but the lasers draw hundreds of MJ.</li>
+  </ul>
+  <p class="dim" style="margin-top:28px">So the home build makes fusion at a net loss, and the net-energy machine is a design.</p>
+  <div class="src">feasibility/README.md</div>
+</section>
+
+<section>
+  <h2>Two tracks</h2>
+  <div class="cols">
+    <div>
+      <img src="../reactor/tokamak_cutaway.jpg" alt="" style="object-fit:contain; background:#0b0d12">
+      <p><span class="big">Reactor</span> · compact high-field HTS tokamak, D-T fuel, FLiBe blanket. A design, not a build.</p>
+    </div>
+    <div>
+      <img src="../fusor/fusor_machine.jpg" alt="">
+      <p><span class="big">Garage fusor</span> · D-D only, about 40 kV, measured neutrons. Lethal voltage and radiation are designed for.</p>
+    </div>
+  </div>
+  <div class="src">README.md, goals.md · reactor image: concept at the benchmark point, not the final design</div>
+</section>
+
+<section>
+  <h2>Reactor: key numbers</h2>
+  <table>
+    <tr><td>Model against cfspopcon's SPARC regression case</td><td><span class="big">exact</span> (Q 12.74, 115.8 MW)</td><td class="f">reactor/benchmark.md</td></tr>
+    <tr><td>ARC V3A and ITER after a per-case fit</td><td><span class="big">+9 %</span> on fusion power and Q</td><td class="f">goals.md R1</td></tr>
+    <tr><td>SPARC at its published heating power</td><td>model runs hot, <span class="big">+47 %</span> fusion power</td><td class="f">goals.md R1</td></tr>
+    <tr><td>ARC V0, every plant load counted</td><td>Q<sub>eng</sub> <span class="big">2.41</span> nominal (needs ≥ 3)</td><td class="f">reactor/plant.md</td></tr>
+    <tr><td>ARC V0, adverse corner</td><td>Q<sub>eng</sub> <span class="big">0.89</span> (needs &gt; 1)</td><td class="f">reactor/plant.md</td></tr>
+  </table>
+  <p class="dim" style="margin-top:30px">The starting design fails both gates. The design scan has to find one that passes.</p>
+</section>
+
+<section>
+  <h2>Garage fusor: key numbers</h2>
+  <div class="cols">
+    <div style="flex:1.25">
+      <table>
+        <tr><td>Cathode</td><td><span class="big">−40 kV</span>, 10–20 mA</td></tr>
+        <tr><td>Planning neutron rate</td><td><span class="big">10<sup>4</sup>–10<sup>6</sup></span> n/s</td></tr>
+        <tr><td>New parts, delivered in Canada</td><td><span class="big">CAD 57,313</span></td></tr>
+        <tr><td>Cost-down route</td><td><span class="big">CAD 50,514</span></td></tr>
+      </table>
+      <p class="dim" style="margin-top:30px; font-size:22px">The CAD 3,000 target is not reachable without cutting safety instruments. Nothing has been bought.</p>
+    </div>
+    <div><img src="../fusor/fusor_chamber.jpg" alt="" style="height:400px"></div>
+  </div>
+  <div class="src">fusor/safety.md, fusor/BUILD.md s.10 (totals include estimates), goals.md F5</div>
+</section>
+
+<section>
+  <h2>Home experiments and boards</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>Small builds, each showing one piece of a reactor or the fusor.</li>
+        <li>First package written: an HTS coil in liquid nitrogen.</li>
+        <li>Fusor boards with fabrication files: high-voltage multiplier, ballast, metering.</li>
+      </ul>
+    </div>
+    <div>
+      <img src="../boards/cw-bleeder_3d.jpg" alt="" style="height:190px; object-fit:contain">
+      <img src="../boards/hv-metering_3d.jpg" alt="" style="height:190px; object-fit:contain">
+    </div>
+  </div>
+  <div class="src">demos/README.md, demos/hts-coil/, fusor/pcb/*/</div>
+</section>
+
+<section>
+  <h2>Next</h2>
+  <ul>
+    <li><span class="big">Design scan</span>: find a point with Q<sub>eng</sub> ≥ 3 nominal and &gt; 1 in the adverse corner.</li>
+    <li><span class="big">Neutronics</span>: tritium breeding ratio above 1.1 and shielded coils.</li>
+    <li><span class="big">Fusor electronics</span>: every board passing its checks, with fabrication files.</li>
+    <li><span class="big">Independent reviews</span> of the reactor work and the fusor.</li>
+    <li>Then the decision to build, on the costed bill of materials.</li>
+  </ul>
+  <div class="src">goals.md, ladder R2, R3, F3, R5, F6, F7</div>
+</section>
