@@ -1,0 +1,45 @@
+family,n,ok,feasible,solid,top_limiting,top_speculative,top_error
+centrifugal,11320,9430,3555,0,insulator_voltage 3096; end_heat_flux 2444; coil_peak_field 2064,centrifugal_stability 3555; centrifugal_insulator 1890; bosch_hale_DT 17,ValueError:  no ion power balance (1035); ValueError:  no electron power balance (855)
+dpf,11320,11320,11320,0,neutron_wall_load 11320,dpf_dt_dd_ratio 11320; dpf_rep_rate 7861; dpf_yield_fit 5602,
+dpf+dc,11320,11320,11320,1978,neutron_wall_load 11320,dpf_rep_rate 7900; dpf_dt_dd_ratio 6444; dpf_yield_fit 5621,
+frc_pulsed,11320,11320,7347,0,frc_tilt_compression 5919; coil_peak_field 2225; neutron_wall_load 1742,frc_slough_tau_N 8581; frc_formation_efficiency 7347; frc_recovery_high 2959,
+frc_pulsed+dc,11320,11320,7747,0,frc_tilt_compression 6520; coil_peak_field 2143; neutron_wall_load 1408,frc_slough_tau_N 9695; frc_formation_efficiency 7747; frc_rep_rate 3480,
+frc_pulsed+spin,11320,11320,7903,0,frc_tilt_compression 7463; coil_peak_field 1425; radiation_collapse 1295,frc_slough_tau_N 8870; spin_polarised 7903; frc_formation_efficiency 7903,
+frc_pulsed+spin+dc,11320,11320,8165,0,frc_tilt_compression 6673; coil_peak_field 2036; radiation_collapse 1453,frc_slough_tau_N 9616; spin_polarised 8165; frc_formation_efficiency 8165,
+frc_steady,11320,11320,8743,1717,frc_tilt_s_over_E 10357; neutron_wall_load 716; coil_peak_field 217,frc_c2_tau_E 17336; bosch_hale_DT 1876; synchrotron_linear 766,
+frc_steady+dc,11320,11320,8964,1645,frc_tilt_s_over_E 10523; neutron_wall_load 472; coil_peak_field 292,frc_c2_tau_E 17557; bosch_hale_DT 1707; he3_supply 1081,
+frc_steady+spin,11320,11320,8820,0,frc_tilt_s_over_E 10402; neutron_wall_load 664; coil_peak_field 205,frc_c2_tau_E 17759; spin_polarised 8820; bosch_hale_DT 1606,
+frc_steady+spin+dc,11320,11320,8880,0,frc_tilt_s_over_E 10311; neutron_wall_load 719; coil_peak_field 243,frc_c2_tau_E 17582; spin_polarised 8880; bosch_hale_DT 1440,
+iec,11320,11320,5834,1255,rider_nonequilibrium 5086; grid_heat 3508; space_charge 1613,iec_gridded_rate 4749; polywell_ion_energy 2078; polywell_cusp_loss 2078,
+iec+dc,11320,11320,6045,0,rider_nonequilibrium 5148; grid_heat 3199; space_charge 1623,dc_radial 6045; iec_gridded_rate 4802; polywell_ion_energy 2515,
+inv_aneutronic_cf_bypass,11320,11320,4754,0,burning_balance 6151; end_heat_flux 2948; insulator_voltage 1135,inv_aneutronic_twdec 5674; inv_aneutronic_cf_product_split 4754; centrifugal_stability 4754,
+inv_aneutronic_frc_twdec,11320,11320,6290,0,end_heat_flux 8512; coil_peak_field 2386; beam_orbit_in_separatrix 422,inv_aneutronic_twdec 6341; inv_aneutronic_frc_tilt 6330; inv_aneutronic_frc_product_orbit 6290,
+inv_assist_hotion_tok,11320,11320,1074,0,confinement_H 2376; beam_penetration 2099; hot_ion_balance 1798,inv_assist_nbi_stopping 1074; inv_assist_beam_hotion 1074; ipb98y2 459,
+inv_assist_magfi,11320,11320,3881,0,fi_ignition 4037; chamber_fluence 3388; chamber_clearing 2409,inv_assist_fi_assembly 4038; inv_assist_magfi_coupling 3881; inv_assist_shortpulse_laser 3881,
+inv_compress_frc_vortex,11320,11320,2154,0,frc_tilt_sstar 7153; frc_lifetime 2867; rep_rate 826,inv_compress_frc_tilt_sstar 2154; inv_compress_alpha_deposition 2154; inv_compress_liquid_liner_min_radius 2154,
+inv_compress_frc_zpinch,11320,11320,3803,0,frc_tilt_sstar 5282; implosion_time 3413; driver_rep_rate 1761,inv_compress_frc_tilt_sstar 3803; inv_compress_alpha_deposition 3803; inv_compress_zpinch_implosion_time 3803,
+inv_endplug_cf_tandem,11320,11240,4419,0,insulator_voltage 3927; end_heat_flux 3186; coil_peak_field 2943,inv_endplug_cf_plug_power 7163; inv_endplug_cf_plug_compat 5467; inv_endplug_cf_plug_spin 4650,ValueError:  no electron power balance (80)
+inv_endplug_linked_mirror,11320,11062,3776,0,confinement_fren 3870; coil_peak_field 1963; divertor_Psep_R 1723,iss04 4445; inv_endplug_link_iss04 4335; inv_endplug_link_pass_loss 3776,ValueError:  no warm-plasma power balance in 0.05-300 keV (253); ValueError:  bend radius too small for plasma + blanket (5)
+inv_small_cu_rfp,11320,11320,2230,0,cs_flux 4022; confinement_H 3945; divertor_Psep_R 2224,inv_small_rfp_beta 4460; inv_small_rfp_confinement 3673; inv_small_rfp_ohmic 2230,
+inv_small_cu_st,11320,11320,1470,0,confinement_H 5800; divertor_Psep_R 3482; tritium_breeding 1723,inv_small_cp_return_limbs 1470; inv_small_outboard_tbr 1470; inv_small_cp_recast 1470,
+inv_wildcard_bs_stellamak,11320,11320,1621,0,confinement_H 5052; divertor_Psep_R 3372; external_transform_floor 1362,inv_wildcard_beta_equiv_current 3242; inv_wildcard_fext_floor 1621; inv_wildcard_conf_blend 1621,
+inv_wildcard_liquid_stell,11320,11320,2786,0,confinement_fren 4265; divertor_Psep_R 3381; coil_peak_field 1709,iss04 6271; inv_wildcard_liquid_3d 2786; inv_wildcard_flibe_surface_heat 2786,
+laser_icf,11320,11320,6251,1121,laser_rep_rate 4388; target_gain 3372; chamber_fluence 1693,icf_target_gain_measured 8238; icf_direct_drive 3474; pulsed_chamber_clearing 1591,
+maglif,11320,11320,6002,0,driver_rep_rate 8413; chamber_fluence 2907,maglif_energy_recovery 6002; maglif_yield_measured 4357; pulsed_chamber_clearing 2492,
+mirror,11320,7365,5277,4517,coil_peak_field 5090; fast_ion_flr 1395; beta 880,gasdynamic_loss 667; axisym_mirror_mhd 667; bosch_hale_DT 108,ValueError:  no warm-plasma power balance in 0.01-300 keV (3955)
+mtf,11320,11320,6403,0,rep_rate 4766; target_lifetime 4137; chamber_fluence 2417,mtf_target 6403; mtf_adiabatic_compression 6403; mtf_liner_coupling 6403,
+stellarator,11320,11320,1741,9,confinement_fren 5634; divertor_Psep_R 3563; coil_peak_field 1153,iss04 3011,
+stellarator+fuel,11320,11320,1598,4,confinement_fren 5740; divertor_Psep_R 2505; radiation_collapse 1208,iss04 2924,
+stellarator+hotion,11320,11320,1375,4,confinement_fren 4420; divertor_Psep_R 3829; ion_heating_balance 1825,iss04 2460; hot_ion 223,
+stellarator+spin,11320,11320,1739,0,confinement_fren 4528; divertor_Psep_R 4515; coil_peak_field 1176,iss04 2559; spin_polarised 1739,
+tandem,11320,11306,6595,0,beta 4362; neutron_wall_load 3530; coil_peak_field 3414,tandem_plug_power 6595; tandem_mhd 6595,ValueError:  choke field below 1.5 B_c (14)
+tokamak,11320,11162,1610,748,divertor_Psep_R 3295; confinement_H 2985; cs_flux 1924,ipb98y2 1036,ValueError:  geometry (158)
+tokamak+fuel,11320,11183,1688,796,confinement_H 4271; divertor_Psep_R 2411; cs_flux 1303,ipb98y2 1095; he3_supply 50,ValueError:  geometry (137)
+tokamak+fuel+dc,11320,11116,1598,0,confinement_H 4288; divertor_Psep_R 2359; cs_flux 1264,dc_divertor 1598; ipb98y2 1080; he3_supply 89,ValueError:  geometry (204)
+tokamak+fuel+mirrorwall,11320,11099,1540,0,confinement_H 4174; divertor_Psep_R 2568; vertical_stability 1416,sync_wall_reflectivity 1540; ipb98y2 1031; he3_supply 53,ValueError:  geometry (221)
+tokamak+hotion,11320,11140,1442,547,divertor_Psep_R 3756; confinement_H 3035; cs_flux 1274,ipb98y2 1069; hot_ion 204,ValueError:  geometry (180)
+tokamak+spin,11320,11140,1586,0,divertor_Psep_R 3959; confinement_H 2771; cs_flux 1667,spin_polarised 1586; ipb98y2 873,ValueError:  geometry (180)
+zpinch_sfs,11320,10446,7888,1741,electrode_heat_load 9111; radiation_collapse 1335,sfs_adiabatic_radius 4845; sfs_yield_shortfall 4845; sfs_quiescent_duration 4354,ValueError:  physics (714); ValueError:  geometry (160)
+zpinch_sfs+dc,11320,10754,7748,1492,electrode_heat_load 9748; radiation_collapse 1006,sfs_adiabatic_radius 4850; sfs_yield_shortfall 4850; pinch_recovery 3778,ValueError:  physics (411); ValueError:  geometry (155)
+zpinch_sfs+spin,11320,10443,7679,0,electrode_heat_load 9149; radiation_collapse 1294,spin_polarised 7679; sfs_adiabatic_radius 4822; sfs_yield_shortfall 4822,ValueError:  physics (684); ValueError:  geometry (193)
+zpinch_sfs+spin+dc,11320,10517,7897,0,electrode_heat_load 9139; radiation_collapse 1378,spin_polarised 7897; sfs_adiabatic_radius 4888; sfs_yield_shortfall 4888,ValueError:  physics (649); ValueError:  geometry (154)
