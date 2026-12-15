@@ -107,7 +107,7 @@ part. Prices and links are in `../BOM.csv`.
 | inside_cage | chamber, HV, port, pump, detector and tank items lie inside the cage |
 | controller_outside_cage | the controller enclosure is outside the -Y face |
 | bushing_creepage | the tank bushing creepage path is ≥ 250 mm (it is 280 mm) |
-| tank_fits_boards | the tank is at least boards.md's 650 × 290 × 230 inside, oil 205 mm deep (25-40 L) with ≥ 25 mm head space, and the bushing sits over the cathode node with its spigot ≥ 20 mm under the oil |
+| tank_fits_boards | the tank is at least boards.md's 650 × 290 × 240 inside, oil ≥ 215 mm deep (25-45 L) with ≥ 25 mm head space, and the bushing sits over the cathode node with its spigot ≥ 20 mm under the oil |
 | shielding_present | the lead-glass shield, feedthrough lead collar and turbo lead band are in the assembly; the glass covers the viewport flange |
 | metal_earthed | every chamber, stand, cage and tank metal part, and each shield, is at ground potential |
 | hv_inside_earthed_barrier | nothing at HV potential reaches past the cage walls |
@@ -133,7 +133,8 @@ part. Prices and links are in `../BOM.csv`.
 - Decided: added X-ray shielding: a lead-glass shield on the viewport, a 3 mm lead collar on the feedthrough and a 1.6 mm lead band on the turbo. Sizes are confirmed or changed by the survey in `../safety.md` s.9.
 - Decided: the HV exit is an acetal bushing with skirts, giving 280 mm of creepage against a 250 mm test floor (7 mm/kV at 40 kV, 5.8 mm/kV at the 48 kV most the hardware trip is ever set to).
 - Decided: assumed thicknesses (reducers, lead-glass shield) and gauge envelopes are flagged in `catalog.py`. Confirm them against the delivered parts before machining anything that mates with them.
-- Decided: the oil tank is 650 × 290 × 250 inside, sized to `boards.md` (the finished hv-ballast and hv-metering boards set the length; 25 mm head space over the 230 mm minimum); oil 205 mm deep, about 39 L. The bushing sits over the cathode node at (+265, -30) from the tank centre and its 80 mm spigot ends about 27 mm under the oil.
+- Decided: the oil tank is 650 × 290 × 250 inside, sized to `boards.md` (the finished hv-ballast and hv-metering boards set the length; the layout needs 240 high once every HV item stands 60 mm up on its standoffs); oil 215 mm deep, 40.5 L gross and about 38.7 L to fill, with 35 mm head space. The bushing sits over the cathode node at (+265, -30) from the tank centre and its 80 mm spigot ends about 37 mm under the oil.
+- Decided: the tank's penetrations follow `boards.md` s.5. The LV primary feedthrough (two studs) and the 4-pin sense feedthrough are pads at z 150 on the T1-end wall, with an M8 star-point stud above the oil line. The KSD301 oil-temperature switch clamps to a solid pad on the outside of the other end wall, below the oil, so the tank has no thermowell hole and nothing for temperature enters the oil. The lid keeps only the bushing and the fill/breather plug.
 - Decided: the tank stands with its length along Y (rotated 90°, T1 and LV end toward the door side), centred at x 560. Lengthwise along X its 706 mm lid would not fit the 600 mm between the stand and the +X panel; along Y it fits the 900 mm cage depth with no cage change. The bushing lands about 185 mm from the +Y mesh (it was 100 mm from the +X mesh). The inverter box (not modelled) goes beside the tank on the -X side (about 135 mm free between the tank flange and the stand legs) or outside the cage with the LV leads through a gland.
 - Decided: the turbo gets a manual DN63CF gate valve as a throttle and isolation valve, and the foreline a KF16 valve (envelopes not yet modelled; see Not modelled).
 - Decided: git keeps STEP, drawings and renders; it ignores most STL (they are rebuilt).

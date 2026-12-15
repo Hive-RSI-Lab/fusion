@@ -29,10 +29,11 @@ LEG = dict(w=C.TSLOT["w"])
 CAGE = dict(x0=-450.0, x1=850.0, y=900.0, h=1700.0, mesh_t=1.6, door_w=600.0, door_h=1500.0)
 COLLAR = dict(id=1.245 * C.IN + 12, wall=4.0, pb=3.0, h=40.0)
 HOOD = dict(od=60.0, len=90.0, plate_t=6.0, cam=32.0)
-TANK = dict(l=650.0, w=290.0, h=250.0, wall=3.0, lid_t=8.0, flange=25.0, oil=205.0,
-            bush_x=265.0, bush_y=-30.0)   # inside sizes; boards.md: node at (570, 95, 50) from the T1-end corner, bushing
-                                          # above it at (590, 115), i.e. (+265, -30) from the tank centre; oil 205 mm deep
-BUSHING = dict(od=60.0, h=110.0, skirt_od=90.0, skirts=5, bore=9.0, base=100.0, spigot=80.0)  # spigot end ~25 mm under the oil
+TANK = dict(l=650.0, w=290.0, h=250.0, wall=3.0, lid_t=8.0, flange=25.0, oil=215.0,
+            bush_x=265.0, bush_y=-30.0)   # inside sizes; boards.md: node at (568, 95, 70) from the T1-end corner, bushing
+                                          # above it at (590, 115), i.e. (+265, -30) from the tank centre; oil 215 mm deep.
+                                          # The T1 end is local -X: LV and sense feedthroughs and the star stud go there.
+BUSHING = dict(od=60.0, h=110.0, skirt_od=90.0, skirts=5, bore=9.0, base=100.0, spigot=80.0)  # spigot end ~37 mm under the oil
 ENCL = dict(l=150.0, w=120.0, h=90.0, wall=2.4, board=(100.0, 80.0), board_x=12.0, hole_in=4.0, estop=22.5)   # h: room for a 22 mm E-stop contact block (~55 mm) above the board
 TBAND = dict(id=C.TURBO["body_d"] + 1.0, pb=1.6, al=1.0, h=60.0)   # lead band on the turbo housing, below the KF16 stub
 MOD = dict(w=120.0, h=120.0, l=240.0, bore=26.5, depth=215.0)
@@ -232,11 +233,19 @@ def tank_body() -> Part:
     body = box + fl
     for x, y in _lid_bolts():
         body -= Pos(x, y, H - 6) * cyl(2.5, 6)        # M6 tapped (5.0 drill)
-    # drain boss on the short side, PT100 boss on the other
+    # T1 end (-X): drain boss, LV primary feedthrough, 4-pin sense feedthrough, star-point stud (boards.md s.5)
     body += Pos(-L / 2, 0, 20) * Rot(0, -90, 0) * cyl(12, 15)
     body -= Pos(-L / 2 + s, 0, 20) * Rot(0, -90, 0) * cyl(6.5, 15 + s)   # 1/4 BSPP drain plug
-    body += Pos(L / 2, 0, 60) * Rot(0, 90, 0) * cyl(12, 15)
-    body -= Pos(L / 2 - s, 0, 60) * Rot(0, 90, 0) * cyl(6.5, 15 + s)     # PT100 thermowell
+    for y, r_hole, what in ((-70.0, 12.5, "LV primary feedthrough, 2 studs >= 30 A"),
+                            (70.0, 8.0, "sense feedthrough, 4 pins MON_HV MON_I EARTH SHIELD")):
+        body += Pos(-L / 2, y, 150) * Rot(0, -90, 0) * cyl(r_hole + 12, 8)       # weld-on pad, 4 x M5 for the bulkhead
+        body -= Pos(-L / 2 + s, y, 150) * Rot(0, -90, 0) * cyl(r_hole, 8 + s)
+    body += Pos(-L / 2, 0, 230) * Rot(0, -90, 0) * cyl(8, 25)                    # star-point stud boss, M8, above the oil
+    # KSD301 oil-temperature switch: a solid clamp pad on the outside of the +X wall below the oil line.
+    # No hole: the switch reads the oil through the wall and its leads never enter the tank.
+    body += Pos(L / 2, 0, 120) * Rot(0, 90, 0) * cyl(12, 6)
+    body -= Pos(L / 2 + 2, -9, 120) * Rot(0, 90, 0) * cyl(1.25, 4)               # 2 x M3 blind, 4 deep in the 6 mm pad
+    body -= Pos(L / 2 + 2, 9, 120) * Rot(0, 90, 0) * cyl(1.25, 4)
     return body
 
 
@@ -267,7 +276,6 @@ def tank_lid() -> Part:
         lid -= Pos(t["bush_x"] + b["base"] / 2 * 0.8 * math.cos(a),
                    t["bush_y"] + b["base"] / 2 * 0.8 * math.sin(a), 0) * cyl(2.5, t["lid_t"])
     lid -= Pos(-t["l"] / 3, t["w"] / 4, 0) * cyl(10, t["lid_t"])            # fill / breather, M27 plug
-    lid -= Pos(-t["l"] / 3, -t["w"] / 4, 0) * cyl(10, t["lid_t"])           # LV cable gland M20
     return lid
 
 
@@ -388,12 +396,14 @@ PARTS: list[Spec] = [
     Spec("tank_body", "HV oil tank", "5052-H32 aluminium 3 mm, TIG welded, kerosene/chalk leak test of every seam", 1, tank_body,
          {"inside": f'{TANK["l"]:g} x {TANK["w"]:g} x {TANK["h"]:g}', "wall": TANK["wall"],
           f'oil {TANK["oil"]:g} deep': f'{TANK["l"] * TANK["w"] * TANK["oil"] / 1e6:.1f} L'},
-         "Top flange 25 x 6 with 16 x M6 tapped; drain plug and PT100 thermowell bosses. Size from boards.md (cathode "
-         "node and T1-T3 fit inside with >= 25 mm head space). Earthed to the single earth point. Stands in a spill tray."),
+         "Top flange 25 x 6 with 16 x M6 tapped. T1 end: drain boss, LV primary feedthrough and 4-pin sense feedthrough "
+         "pads at z 150, M8 star-point stud above the oil. +X end: solid KSD301 clamp pad below the oil line (no hole). "
+         "Size from boards.md (oil 215 deep, 35 mm head space). The star stud takes metering EARTH, the dump contact, "
+         "the cable shield and mains PE; not COM, not the T1 core. Stands in a spill tray."),
     Spec("tank_lid", "HV oil tank lid", "5052 aluminium 8 mm, nitrile gasket 3 mm", 1, tank_lid,
          {"size": f'{TANK["l"] + 2 * TANK["wall"] + 2 * TANK["flange"]:g} x {TANK["w"] + 2 * TANK["wall"] + 2 * TANK["flange"]:g}',
           "thick": TANK["lid_t"]},
-         "Openings: HV bushing spigot hole with 4 x M6 tapped (bushing over the cathode node, boards.md), fill/breather plug, LV cable gland."),
+         "Openings: HV bushing spigot hole with 4 x M6 tapped (bushing over the cathode node, boards.md), fill/breather plug. The LV and sense leads pass the T1-end wall, not the lid."),
     Spec("bushing", "HV exit bushing", "Acetal (POM) rod, machined", 1, bushing,
          {"OD": BUSHING["od"], "skirt OD": BUSHING["skirt_od"], "height": BUSHING["h"], "bore": BUSHING["bore"]},
          "HV cable (60 kV DC silicone) passes through the bore; the bore is potted with Sylgard 184 (degassed) so no "

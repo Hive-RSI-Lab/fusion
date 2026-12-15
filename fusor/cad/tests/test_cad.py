@@ -101,13 +101,14 @@ def test_bushing_creepage():
 
 
 def test_tank_fits_boards():
-    """boards.md: smallest tank inside 650 x 290 x 230, oil 205 deep (~39 L), >= 25 mm head space,
-    bushing above the cathode node with its inner end submerged."""
+    """boards.md: tank inside at least 650 x 290 x 240, oil 215 deep (40.5 L gross, ~38.7 L to fill, three 20 L
+    drums), >= 25 mm head space, bushing above the cathode node with its inner end submerged."""
     t = U.TANK
-    assert t["l"] >= 650 and t["w"] >= 290 and t["h"] >= 230, t
+    assert t["l"] >= 650 and t["w"] >= 290 and t["h"] >= 240, t
     assert t["h"] - t["oil"] >= 25, "head space"
     litres = t["l"] * t["w"] * t["oil"] / 1e6
-    assert 25 <= litres <= 40, litres
+    assert 25 <= litres <= 45, litres                      # three 20 L drums hold 60 L
+    assert t["oil"] >= 215, "boards.md: HV items 60 up on standoffs need 215 of oil"
     assert U.bushing_immersion() >= 20, U.bushing_immersion()
     # bushing centre over the node (570, 95) region, within 30 mm of boards.md's (590, 115)
     bx, by = t["l"] / 2 + t["bush_x"], t["w"] / 2 + t["bush_y"]

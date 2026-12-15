@@ -138,9 +138,13 @@ Controls 1-3 are modelled in the CAD (`cad/`); 5 is a hardware requirement on th
 4. **Blank and reducer flanges.** These are 17-20 mm of stainless and need nothing.
 5. **Voltage limit, in hardware.**
    - Above 40 kV the steel wall leaks roughly 40× more (s.3.4), so the 40 kV limit cannot rest on firmware or on the operator alone.
-   - **The inverter's hardware over-voltage trip is set to 44 kV (HV_MON 2.20 V) for the F1 build**, not the 55 kV in the first board design. It latches and opens HV_ENABLE with no microcontroller in the path. The firmware keeps its own 40 kV setpoint cap and 45 kV trip (`sw/SAFETY-LOGIC.md` s.4) as a second layer. This is a requirement on the electronics track.
+   - **The inverter's hardware over-voltage trip is set to 44 kV (HV_MON 2.159 V, R_OVP 3.48 kΩ) for the F1 build**, not the 55 kV in the first board design. It latches and opens HV_ENABLE with no microcontroller in the path. HV_MON reads 2 % low (scale 0.980, divider at the cathode node), and the 2.159 V already allows for that. The firmware keeps its own 40 kV setpoint cap and 43 kV trip (`sw/SAFETY-LOGIC.md` s.4) as a second layer. This is a requirement on the electronics track.
+   - **Bounds on the output** (`pcb/HV-DESIGN.md` s.3, s.7):
+     - One fault (HV_MON failing low) is caught by the load-compensated **bus OVP** (V_bus above 31.46 V + 0.278 V/mA), which latches at about 43-44 kV. The HV_MON OVP at 44.0 kV backs it the other way.
+     - A double fault (HV_MON low and I_MON reading high) is capped by the 35.2 V buck ceiling at **48.6 kV** with no load, under the feedthrough's 50 kV.
+     - At 20 mA the same ceiling allows about 41 kV, so -40 kV is reachable across 10-20 mA.
    - The same trip protects the HV feedthrough. The multiplier reaches about 60 kV with no load (`pcb/HV-DESIGN.md`), and the feedthrough is rated 50 kV.
-   - **Going higher is a physical change, made only after two steps:** wrap the cross and its arms in 1.6 mm lead sheet, keeping the flanges and bolts reachable, then resurvey (s.9) at 40 kV and at each step up. Only then change the trip resistor to 48 kV (HV_MON 2.40 V), which keeps 2 kV under the feedthrough rating, and run at 45 kV or below. F1 never runs at 50 kV; the 50 kV rows in s.3.4 are the fault bound.
+   - **Going higher is a physical change, made only after two steps:** wrap the cross and its arms in 1.6 mm lead sheet, keeping the flanges and bolts reachable, then resurvey (s.9) at 40 kV and at each step up. Only then change the trip to 48 kV (R_OVP 1.37 kΩ, HV_MON 2.353 V, with R_BUSOVP 174 kΩ for the bus OVP), which keeps 2 kV under the feedthrough rating, and run at 45 kV or below. F1 never runs at 50 kV; the 50 kV rows in s.3.4 are the fault bound.
 6. **Viewport heating.** Electrons that stream down the +X arm strike the viewport itself, heat it and make X-rays at the glass. The lead glass still covers those. After the first runs at each new power, read the viewport flange with an IR thermometer as soon as HV is off. If it has risen more than 10 °C, shorten runs, or fit a grounded 304 stainless mesh screen in the arm's gasket plane. That is a judgement.
 7. **Monitoring.**
    - A Geiger area monitor (GM_PULSE in `INTERFACES.md`) logs every run.
@@ -208,7 +212,10 @@ The supply (electronics track) can deliver 50 kV at 20 mA, and about 60 kV with 
 
 **Earthing.**
 
-- Chamber, cage frame and every panel, stand, oil tank, turbo and the controller return are all bonded to **one earth point**.
+- Chamber, cage frame and every panel, stand, oil tank, turbo and the controller return are all bonded to **one earth point**: a single star-point stud on the tank.
+- The star point takes metering EARTH, the dump contact, the HV cable shield and mains PE. It does **not** take the multiplier's COM or the T1 core.
+- COM reaches earth only through the metering shunt (100 Ω with its gas-discharge tube). A second path from COM to earth would bypass the shunt and blind I_MON, and with it the 28 mA trip.
+- The T1 transformer core sits on G10 and is **never earthed**.
 - The chamber is the anode. A failed earth bond would leave it floating at up to the supply voltage through the plasma, so check the bond with a meter before each session.
 
 **Clearances in the CAD:**
@@ -219,8 +226,12 @@ The supply (electronics track) can deliver 50 kV at 20 mA, and about 60 kV with 
 
 **Oil.**
 
-- The multiplier is oil-immersed in an aluminium tank inside the cage, sized to the board layout in `cad/boards.md` (about 39 L of Diala S4 ZX-I, a mineral transformer oil).
-- An oil-temperature switch is in the loop.
+- The multiplier is oil-immersed in an aluminium tank inside the cage, sized to the board layout in `cad/boards.md` (215 mm deep, about 39 L of Diala S4 ZX-I, a mineral transformer oil).
+- An oil-temperature switch (KSD301, opens at 60 °C) is in the loop. It is clamped to the **outside face of the tank wall, below the oil line**; its leads never enter the tank.
+- Every HV item in the tank stands **at least 60 mm up on G10 or PTFE standoffs** (1 mm/kV of creepage).
+- The dump push rod runs at least 60 mm in oil.
+- The HV cable end and the cut end of its shield sit **at least 50 mm below the oil surface**.
+- The LV primary feedthrough (two studs, 30 A or more) and the 4-pin sense feedthrough (MON_HV, MON_I, EARTH, SHIELD, to the inverter's J_OUT) pass the tank wall at the T1 end (`cad/boards.md` s.5).
 - The tank sits in a steel spill tray that holds more than the oil. Fill it outdoors, and let it stand a day before HV so air bubbles leave.
 - **Leak test the welded tank dry, not with water** (water spoils transformer oil): chalk wash on the outside of the seams, kerosene on the inside, and look for dark spots after a few hours; or use dye penetrant. Clean the kerosene out before filling. That is ordinary shop practice; a judgement.
 - The HV cable passes the bushing bore sealed with a degassed silicone potting compound (Sylgard 184 class), not a bead of building silicone, which traps air.

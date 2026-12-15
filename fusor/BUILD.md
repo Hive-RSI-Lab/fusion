@@ -77,42 +77,50 @@ The supply is the home-built inverter and 3-stage Cockcroft-Walton in oil (`pcb/
 
 1. Leak-test the welded oil tank dry, with chalk wash outside the seams and kerosene inside. Look for dark spots after a few hours. Clean out the kerosene. **Never water.** (`safety.md` s.5, Oil.)
 2. Set the tank in the steel spill tray, which must hold more than 110 % of the oil.
-3. Fill the oil outdoors. Pot the HV cable through the bushing with Sylgard 184.
-4. Let it stand a full day before any HV, so the bubbles leave (`safety.md` s.5).
-5. Earthing: bond the chamber, cage frame and every panel, the stand, oil tank, turbo and controller return to the **one earth stud** on the tank (`safety.md` s.5; `pcb/HV-DESIGN.md` s.6).
+3. Fit the boards in the tank to `cad/boards.md`:
+   - every HV item stands at least 60 mm up on G10 or PTFE standoffs (1 mm/kV of creepage);
+   - the T1 core sits on G10 and is never earthed;
+   - the dump push rod runs at least 60 mm in oil;
+   - the LV primary feedthrough (two studs, 30 A or more) and the 4-pin sense feedthrough (MON_HV, MON_I, EARTH, SHIELD, wired to the inverter's J_OUT) go through the wall at the T1 end;
+   - the KSD301 oil-temperature switch is clamped to the outside face of the wall, below the oil line. Its leads never enter the tank.
+4. Fill the oil outdoors to 215 mm (about 38.7 L; three 20 L drums, the third for the top-up after degassing, an oil test sample and spills). Pot the HV cable through the bushing with Sylgard 184. The cable end and the cut end of its shield must sit at least 50 mm below the oil surface.
+5. Let it stand a full day before any HV, so the bubbles leave (`safety.md` s.5).
+6. Earthing: bond the chamber, cage frame and every panel, the stand, oil tank, turbo and controller return to the **one star-point stud** on the tank (`safety.md` s.5; `pcb/HV-DESIGN.md` s.6). The stud takes metering EARTH, the dump contact, the HV cable shield and mains PE. It does not take the multiplier's COM, which reaches earth only through the 100 Ω metering shunt and its gas-discharge tube; a second COM-to-earth path would blind I_MON. Check with the meter that COM and the T1 core read open to the stud with the shunt lifted.
 
 **Test, in this order** (`pcb/HV-DESIGN.md` s.11, steps 1-4):
 
 1. **Inverter alone** on a current-limited 48 V bench supply with a dummy primary load. Check the SG3525A dead time and the FET gate waveforms.
 2. **Trip comparators, with no transformer drive:**
-   - inject 2.20 V at the HV_MON input of the OVP comparator: the latch must trip;
+   - inject 2.159 V at the HV_MON input of the OVP comparator: the latch must trip (2.159 ± 0.01 V);
    - inject 2.80 V at I_MON: the latch must trip;
    - FAULT_n must go high again while HV_ENABLE is still low (`sw/SAFETY-LOGIC.md` s.10 item 10).
 3. **Setpoint polarity, before the transformer is connected:** 10 % PWM on HV_SETPOINT must give 0.25 V at V_SP, not 2.25 V. Check I_LIMIT the same way (`sw/SAFETY-LOGIC.md` s.10 item 9).
 4. **Resonance:** transformer in oil, CW, load L1, with the bus capped at 10 V by the jumper on Vc. Find the resonance, then set the bridge frequency just below it (`pcb/HV-DESIGN.md` s.11 step 2).
 5. **Calibrate HV_MON:** change to load L2, with the 1000:1 HV probe across it into a DMM. Raise the setpoint through 10, 20, 30 and 36 kV and read HV_MON against the probe at each step. **Decided:** the probe tops out at 36 kV, 90 % of its 40 kV rating, so it is never at its limit; 40 kV is read on HV_MON alone, through the factor. Store the factor as `HV_MON_CAL_PERMILLE` in `sw/firmware/main/hal_pins.h` (probe kV ÷ indicated kV × 1000; the build refuses anything outside 980-1020. The hardware latch reads HV_MON raw and trips at 44 kV times the factor, so a larger error means fixing the divider or R_OVP, not the factor). It corrects both the reading and the setpoint. Rebuild, flash, and repeat the 36 kV point (`pcb/HV-DESIGN.md` s.6; `sw/SAFETY-LOGIC.md` s.10 item 5).
-6. **Real over-voltage trip, hardware latch alone.** No firmware build can drive the output to 43 or 44 kV: the setpoint cap is 40 kV, no command asks for more than 42 kV, and there is no build with the OV trip off (`sw/SAFETY-LOGIC.md` s.10 item 11). So:
+6. **Real over-voltage trips, hardware latches alone.** No firmware build can drive the output to 43 or 44 kV: the setpoint cap is 40 kV, no command asks for more than 42 kV, and there is no build with the OV trip off (`sw/SAFETY-LOGIC.md` s.10 item 11). So:
    - disconnect the probe first (it is rated to 40 kV);
    - unplug the controller from the inverter board. Drive V_SP and the enable input from a bench source, with the interlock loop and K1 still in circuit, so the door still kills HV;
-   - with L2 only, raise V_SP slowly from 2.00 V (40 kV) until the hardware latch trips; it should trip at HV_MON 2.20 V (44 kV);
-   - read the trip point on a DMM at HV_MON through the stored factor, then set V_SP to 0 V and earth the output with the stick before reconnecting anything.
+   - with L2 only, raise V_SP slowly from 2.00 V (40 kV) until a latch trips. The **bus OVP** should latch first, at about 42.6-43.4 kV on the calibrated HV_MON reading; **pass is a latch between 42 and 44.5 kV**;
+   - read the trip point on a DMM at HV_MON through the stored factor, and note the no-load kV per bus volt. If it is above 1.38 kV/V, scale R_BUSOVP and R_CEIL down as `pcb/HV-DESIGN.md` s.3 says, and repeat;
+   - set V_SP to 0 V and earth the output with the stick before reconnecting anything;
+   - then test the **HV_MON OVP by injection**, with the HV off and the divider cable unplugged: a negative bench source through 150 kΩ into the MON_HV pin of J_OUT. It must latch at **2.159 ± 0.01 V** on HV_MON (44.0 kV true; HV_MON reads 2 % low).
    **Decided** (this replaces a bench firmware build with its trip disabled: the firmware has no such build).
    Then the **firmware trip, with HV off**: plug the controller back in, leave the inverter unpowered, and feed the controller's HV_MON pin from a bench source. Above 2.15 V (43 kV with the factor at 1000) it must latch `overvolt` (`sw/SAFETY-LOGIC.md` s.10 item 11).
 7. **Arc test through the dump** (`pcb/HV-DESIGN.md` s.11 step 4): at 20 kV on L2, open the cage door. The dump earths the cathode node and K1 drops. Check that FAULT and the 1-second recovery behave.
 8. **Discharge timing:** after `stop`, and after opening the loop, time the output on the HV_MON log from 40 kV down to below 1 kV (`sw/SAFETY-LOGIC.md` s.10 item 8).
 
-**This step does not go to -50 kV.** `pcb/HV-DESIGN.md` s.11 step 3 says "raise the bus step by step to the full -50 kV on the dummy load", but the hardware trip is set to 44 kV (`safety.md` s.3.5 item 5). Raising the bus past 44 kV only proves the trip. **Decided:** the ramp stops at 40 kV (probe to 36 kV), then goes once into the 44 kV latch, driven from the bench with the controller unplugged. The CW's no-load capability is not tested above the trip, because nothing in F1 needs it.
+**This step never goes to -50 kV** (`pcb/HV-DESIGN.md` s.11 step 3 says the same): the trips sit at 43-44 kV and the feedthrough is rated 50 kV (`safety.md` s.3.5 item 5). The ramp stops at 40 kV (probe to 36 kV), then goes once into the bus OVP latch, driven from the bench with the controller unplugged; the HV_MON OVP is proved by injection with the HV off. The CW's no-load capability is not tested above the trips, because nothing in F1 needs it. If both HV_MON and I_MON fail together, the 35.2 V buck ceiling still caps the output at 48.6 kV with no load (`pcb/HV-DESIGN.md` s.3).
 
 **Pass marks:**
 
 | Check | Pass mark | Source |
 |---|---|---|
-| Oil tank | No dark spots after the chalk and kerosene test; the tray holds more than 110 % of the oil; filled outdoors and stood one day | `safety.md` s.5 |
-| Earth | Every bonded part reads ≤ 0.5 Ω to the earth stud on a DMM after the leads are zeroed | `safety.md` s.5 asks for a meter check; the figure is a judgement |
-| Comparators | Latch trips at 2.20 V on HV_MON and 2.80 V on I_MON; FAULT_n clears while HV_ENABLE is low | `pcb/HV-DESIGN.md` s.3; `sw/SAFETY-LOGIC.md` s.10 item 10 |
+| Oil tank | No dark spots after the chalk and kerosene test; the tray holds more than 110 % of the oil; HV items ≥ 60 mm up on G10/PTFE; cable end and shield cut ≥ 50 mm under the oil; KSD301 outside the wall; filled outdoors and stood one day | `safety.md` s.5 |
+| Earth | Every bonded part reads ≤ 0.5 Ω to the star-point stud on a DMM after the leads are zeroed; COM and the T1 core read open to it with the shunt lifted | `safety.md` s.5 asks for a meter check; the figure is a judgement |
+| Comparators | Latch trips at 2.159 ± 0.01 V on HV_MON and 2.80 V on I_MON; FAULT_n clears while HV_ENABLE is low | `pcb/HV-DESIGN.md` s.3; `sw/SAFETY-LOGIC.md` s.10 item 10 |
 | Setpoint polarity | 0.25 V at V_SP for 10 % PWM | `sw/SAFETY-LOGIC.md` s.10 item 9 |
 | HV_MON | Agrees with the probe within ±2 % at each step, 10-36 kV, after the stored factor; factor between 980 and 1020 | judgement (the CRHV2512 string is ±1 %, the probe about ±1-2 %) |
-| Hardware OVP | Latches at 44 kV ± 1 kV with the controller unplugged (bench source on V_SP); the normal firmware latches `overvolt` with HV_MON above 2.15 V from a bench source, HV off | `safety.md` s.3.5 item 5; `sw/SAFETY-LOGIC.md` s.4 and s.10 item 11 |
+| Hardware OVP | Bus OVP latches between 42 and 44.5 kV with the controller unplugged (bench source on V_SP); HV_MON OVP latches at 2.159 ± 0.01 V by injection into J_OUT MON_HV, HV off, divider unplugged; the normal firmware latches `overvolt` with HV_MON above 2.15 V from a bench source, HV off | `safety.md` s.3.5 item 5; `sw/SAFETY-LOGIC.md` s.4 and s.10 item 11 |
 | Dump and K1 | Opening the door earths the output and drops K1 and the mains contactor | `safety.md` s.5; `pcb/HV-DESIGN.md` s.7 |
 | Discharge | 50 V or less within 1 minute, even with the dump disconnected (bleeders alone, about 16 s); below 1 kV timed and logged | `safety.md` s.5 |
 | HV feedthrough | Never more than 48 kV, ever; 44 kV in F1 | `safety.md` s.3.5 item 5, s.10 rule 2 |
@@ -334,10 +342,10 @@ All figures are in CAD and come from `BOM.csv`, which carries the link and the d
 
 | | Parts | Delivered, mid case | Delivered, range by province |
 |---|---|---|---|
-| New parts | 47,132 | **57,011** | 53,448 (GST only) to 58,538 (15 % HST) |
-| Cost-down | 41,511 | **50,212** | 47,074 to 51,557 |
+| New parts | 47,381 | **57,313** | 53,731 (GST only) to 58,848 (15 % HST) |
+| Cost-down | 41,761 | **50,514** | 47,356 to 51,867 |
 
-- **Opened prices only:** 29,168 of the new-parts figure comes from pages that were opened. The other 17,964 comes from labelled estimates in the `est unit CAD` column: the 6-way cross, the gauges, the He-3 counter, the X-ray meter, the grounding stick, tantalum, alumina and aluminium plate. Four rows still have no figure: the orifice, the bubble detectors, the spill tray and the oil pail. The earthing, cage mesh and gasket-sheet rows are part-priced.
+- **Opened prices only:** 29,417 of the new-parts figure comes from pages that were opened. The other 17,964 comes from labelled estimates in the `est unit CAD` column: the 6-way cross, the gauges, the He-3 counter, the X-ray meter, the grounding stick, tantalum, alumina and aluminium plate. Four rows still have no figure: the orifice, the bubble detectors, the spill tray and the oil pail. The earthing, cage mesh and gasket-sheet rows are part-priced.
 - **Delivered** means parts, plus 8 % for shipping and the customs broker, plus 12 % sales tax (GST 5 % plus a provincial share, the mid case). US-made goods enter duty-free under CUSMA. German-, UK- and Chinese-made goods may pay MFN duty, mostly 0 % for pumps and instruments; it is not added. Hazmat freight for the D2 bottle is extra.
 - **Decided:** estimates sit in their own column and are never mixed with opened prices.
 - **Decided:** the delivered figure uses general Canadian rates, not a ship-to address.
