@@ -27,3 +27,4 @@ The lab runs without anyone outside it. The ladder in `goals.md` says what has t
 | `fusor/` | garage D-D fusor: safety, CAD, boards, firmware, BOM |
 | `demos/` | home experiments |
 | `review/` | independent reviews and how each finding was handled |
+| `site/` | public results page, built from `origin/main` every 2 h; see `site/README.md` |

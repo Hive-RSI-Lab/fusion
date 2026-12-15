@@ -21,9 +21,6 @@ Needs Python 3.9+ and Pillow.
 
 ## Updating it
 
-Each build is the whole site. To keep it current, rebuild after a push to `main` and upload `site/out/`. Two ways, neither switched on:
-
-- A user timer on the build machine that fetches, rebuilds and uploads when `origin/main` moved. Off until `SITE_AUTOBUILD=1` is set in its environment file.
-- A post-push step in whatever pushes to `main`, behind the same flag.
+Each build is the whole site. A user timer on the build machine runs every 2 h: it fetches `origin/main`, builds into a scratch folder, and stops if the output matches what is live. Otherwise it runs the privacy grep and a page check (no errors, no overflow at four widths, alt text, image sizes); if either fails it reports the failure and uploads nothing. Only then does it upload the build. Commits that touch only `site/` stay out of the timeline but still rebuild the page.
 
 The upload step depends on how the site is hosted; it holds no secrets in this repo.
