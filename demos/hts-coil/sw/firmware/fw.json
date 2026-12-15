@@ -1,0 +1,256 @@
+{
+  "idf": "v5.5.6",
+  "target": "esp32s3",
+  "host_tests": "test/host",
+  "qemu": {
+    "expect": "hts: ready",
+    "timeout": 120,
+    "settle": 3,
+    "sdkconfig": [
+      "CONFIG_HTS_SIM=y",
+      "# CONFIG_ESPTOOLPY_FLASHMODE_QIO is not set",
+      "CONFIG_ESPTOOLPY_FLASHMODE_DIO=y",
+      "# CONFIG_SPIRAM is not set"
+    ],
+    "scenarios": {
+      "hold": {
+        "about": "button, arm, ramp to 20 A, hold, ramp down, disarm",
+        "steps": [
+          {
+            "wait": 2
+          },
+          {
+            "set": "sim_button = 1"
+          },
+          {
+            "wait": 1
+          },
+          {
+            "send": "{\"cmd\":\"arm\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"arm\",\"ok\":true"
+          },
+          {
+            "send": "{\"cmd\":\"set\",\"a\":20}",
+            "timeout": 10,
+            "expect": "\"reply\":\"set\",\"ok\":true"
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "log": "\"state\":\"HOLD\"",
+            "timeout": 5
+          },
+          {
+            "send": "{\"cmd\":\"set\",\"a\":0}",
+            "timeout": 10,
+            "expect": "\"reply\":\"set\",\"ok\":true"
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "log": "\"state\":\"ARMED\"",
+            "timeout": 5
+          },
+          {
+            "send": "{\"cmd\":\"disarm\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"disarm\",\"ok\":true"
+          },
+          {
+            "log": "\"state\":\"SAFE\"",
+            "timeout": 5
+          }
+        ]
+      },
+      "trip-reset": {
+        "about": "operator trip at 10 A, then reset once the current is gone",
+        "steps": [
+          {
+            "wait": 2
+          },
+          {
+            "set": "sim_button = 1"
+          },
+          {
+            "wait": 1
+          },
+          {
+            "send": "{\"cmd\":\"arm\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"arm\",\"ok\":true"
+          },
+          {
+            "send": "{\"cmd\":\"set\",\"a\":10}",
+            "timeout": 10,
+            "expect": "\"reply\":\"set\",\"ok\":true"
+          },
+          {
+            "wait": 1
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 1
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 1
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "log": "\"state\":\"HOLD\"",
+            "timeout": 5
+          },
+          {
+            "send": "{\"cmd\":\"trip\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"trip\",\"ok\":true"
+          },
+          {
+            "log": "\"state\":\"TRIP\",\"fault\":\"operator\"",
+            "timeout": 5
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "send": "{\"cmd\":\"reset\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"reset\",\"ok\":true"
+          },
+          {
+            "log": "\"state\":\"SAFE\"",
+            "timeout": 5
+          }
+        ]
+      },
+      "loop-open": {
+        "about": "the safety loop opens while armed",
+        "steps": [
+          {
+            "wait": 2
+          },
+          {
+            "set": "sim_button = 1"
+          },
+          {
+            "wait": 1
+          },
+          {
+            "send": "{\"cmd\":\"arm\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"arm\",\"ok\":true"
+          },
+          {
+            "send": "{\"cmd\":\"set\",\"a\":10}",
+            "timeout": 10,
+            "expect": "\"reply\":\"set\",\"ok\":true"
+          },
+          {
+            "wait": 1
+          },
+          {
+            "set": "plant.loop_open = 1"
+          },
+          {
+            "log": "\"state\":\"TRIP\",\"fault\":\"loop_open\"",
+            "timeout": 10
+          }
+        ]
+      },
+      "host-lost": {
+        "about": "the host goes quiet with current on",
+        "steps": [
+          {
+            "wait": 2
+          },
+          {
+            "set": "sim_button = 1"
+          },
+          {
+            "wait": 1
+          },
+          {
+            "send": "{\"cmd\":\"arm\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"arm\",\"ok\":true"
+          },
+          {
+            "send": "{\"cmd\":\"set\",\"a\":10}",
+            "timeout": 10,
+            "expect": "\"reply\":\"set\",\"ok\":true"
+          },
+          {
+            "log": "\"fault\":\"host_lost\"",
+            "timeout": 20
+          }
+        ]
+      }
+    }
+  }
+}
