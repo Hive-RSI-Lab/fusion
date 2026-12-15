@@ -240,6 +240,9 @@ def timeline(repo):
         key = sha[:7]
         if key in TIMELINE and TIMELINE[key] is None:
             continue
+        paths = [f for f in files.split("\n") if f]
+        if paths and all(f.startswith("site/") for f in paths):
+            continue  # changes to this page are not lab progress
         if key in TIMELINE:
             title, line = TIMELINE[key]
         else:
