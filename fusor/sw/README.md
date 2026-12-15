@@ -132,8 +132,8 @@ bubble detector too.
 ## Calibrate
 
 HV monitor: during bring-up (`../BUILD.md` step 5), set `HV_MON_CAL_PERMILLE`
-in `firmware/main/hal_pins.h` to probe kV / indicated kV x 1000 (980 to
-1020), then rebuild and flash. The other calibrations run on the computer:
+in `firmware/main/hal_pins.h` to probe kV / indicated kV x 1000 (1020 as
+designed; 1000 to 1025), then rebuild and flash. The other calibrations run on the computer:
 
 ```sh
 # bubble detector: sensitivity is printed on the vial

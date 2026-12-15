@@ -21,7 +21,7 @@ It has not yet driven real hardware.
 | Interlock loop, E-stop, key | K1, mains contactor, dump to earth | no |
 | K1 contact in the HV_ENABLE opto loop | inverter enable | no |
 | HV_ENABLE = GPIO7 AND watchdog monostable (about 100 ms) | inverter enable | only to stay on |
-| Inverter OVP 44 kV (48 kV only after the lead wrap and a new survey), over-current 28 mA, bridge over-current, bus over-voltage 36.5 V (latched) | inverter | no |
+| Inverter OVP 44 kV (48 kV only after the lead wrap and a new survey), over-current 28 mA, bridge over-current, load-compensated bus over-voltage (V_bus above 31.46 V + 0.278 V/mA × I_out), all latched | inverter | no |
 | Bleeders, time constant 2.7 s | stored charge | no |
 | HV-ON beacon, driven from the enable gate and HV_MON | warning light | no |
 | Pre-ramp sounder (HV_WARN) | warning sound | **yes** |
@@ -175,10 +175,12 @@ or below 50 cps. It goes to PUMPDOWN (pump on) or SAFE, never to HV. A new
 
 - **One HV divider serves regulation, the HV_MON over-voltage latch and the
   firmware.** If it reads low, all three are wrong together. The independent
-  backstop is the inverter's bus over-voltage latch (V_bus above 36.5 V, its own
-  divider and comparator, `../pcb/HV-DESIGN.md` s.3), which by design holds the
-  no-load output to about 50 kV; that is still above the 44 kV first-light trip,
-  and the bus-volt to kV ratio has to be measured at bring-up. A wholly dead or
+  backstop is the inverter's bus over-voltage latch (V_bus above 31.46 V +
+  0.278 V/mA × I_out, its own divider and comparator, `../pcb/HV-DESIGN.md`
+  s.3), which by design latches at about 43.4 kV ideal output (42.6 to 43.4 kV
+  expected) at any load. If HV_MON reads low and I_MON reads high together,
+  only the 35.2 V bus ceiling is left, 48.6 kV ideal. The bus-volt to kV ratio
+  has to be measured at bring-up (`../BUILD.md` step 6). A wholly dead or
   unplugged HV_MON is caught 300 ms after HV is enabled (every enable, retries
   included, starts at a 2 kV setpoint so the monitor has to answer at once), or
   300 ms after it dies in a run. **In those 300 ms the analog loop may already be
@@ -208,10 +210,11 @@ or below 50 cps. It goes to PUMPDOWN (pump on) or SAFE, never to HV. A new
 4. Gauge readings against the gauge data sheets at atmosphere, rough vacuum and
    base pressure; unplug each and see `gauge`.
 5. HV_MON and I_MON against an independent meter at low voltage. The HV_MON
-   factor from the probe goes in `HV_MON_CAL_PERMILLE` (`hal_pins.h`); it
-   corrects the reading and the setpoint, not the hardware latch, which trips at
-   44 kV times the factor; so the build takes 980 to 1020 only, and a larger
-   error is fixed in the divider or R_OVP. Then unplug
+   factor from the probe goes in `HV_MON_CAL_PERMILLE` (`hal_pins.h`; 1020 as
+   designed, because HV_MON reads 2 % low). It corrects the reading and the
+   setpoint, not the hardware latch, which trips at 2.159 V on HV_MON, that is
+   43.2 kV times the factor (44.0 kV at 1020); so the build takes 1000 to 1025
+   only, and a larger error is fixed in the divider or R_OVP. Then unplug
    HV_MON with the inverter on a current-limited bench supply and see that the
    output is removed (`hv_monitor`). With HV_MON connected, confirm it reads
    above 0.5 kV within 300 ms of every enable (the 2 kV first step); a slower
@@ -227,7 +230,7 @@ or below 50 cps. It goes to PUMPDOWN (pump on) or SAFE, never to HV. A new
 10. Trip the inverter's latch on the bench and see that FAULT_n goes high again
     while HV_ENABLE is still low.
 11. Firmware over-voltage trip, HV off: feed HV_MON from a bench source and see
-    `overvolt` above 2.15 V (43 kV with the factor at 1000). There is no build with this trip disabled,
+    `overvolt` above 43 kV (2.11 V with the factor at 1020). There is no build with this trip disabled,
     and no command or build setting can ask for more than 42 kV, so test the
     hardware latch with the controller unplugged: bench sources drive V_SP and the
     enable, and the probe is read on a meter.
@@ -244,7 +247,11 @@ or below 50 cps. It goes to PUMPDOWN (pump on) or SAFE, never to HV. A new
 - Decided: the pump keeps its state in FAULT.
 - Decided: any abnormal restart latches a fault until the operator resets it.
 - Decided: `hv_stuck` delay of 10 s, set by the bleeder time constant.
-- Decided: firmware over-voltage trip 1 kV below the hardware OVP, so a slow
-  over-voltage is reported by name before the inverter latches.
+- Decided: firmware over-voltage trip 1 kV below the HV_MON OVP, so a slow
+  over-voltage is reported by name before that latch (the gap is 1 kV at a
+  factor of 1020 and 0.2 kV at 1000, where the latch may win). The bus latch (42.6 to
+  43.4 kV) may act first; the firmware then sees FAULT_n and handles it as an
+  arc. That is safe, but a 42 kV setpoint (the highest a config can give) sits
+  close enough for nuisance trips.
 - Decided: P2 over range is excused in PUMPDOWN only until P1 reads below
   50 mTorr.

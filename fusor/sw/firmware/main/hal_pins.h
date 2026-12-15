@@ -24,10 +24,11 @@
 #define HV_MON_KV_PER_V     20.0f   /* 3.0 V = 60 kV */
 /* HV probe kV per indicated kV, in thousandths, from the bring-up calibration
  * (../../BUILD.md step 5). Corrects both the reading and the setpoint. */
-#define HV_MON_CAL_PERMILLE 1000
-/* The hardware latch reads HV_MON raw, so it trips at 44 kV x this factor:
- * beyond 2 % it leaves 44 +/- 1 kV and could act before the 43 kV trip. */
-_Static_assert(HV_MON_CAL_PERMILLE >= 980 && HV_MON_CAL_PERMILLE <= 1020,
+#define HV_MON_CAL_PERMILLE 1020   /* design value: HV_MON reads 2 % low */
+/* The hardware latch reads HV_MON raw (2.159 V), so it trips at 43.2 kV x this
+ * factor: below 1000 it could act before the 43 kV trip, above 1025 it is past
+ * 44.25 kV. */
+_Static_assert(HV_MON_CAL_PERMILLE >= 1000 && HV_MON_CAL_PERMILLE <= 1025,
                "fix the divider or R_OVP, do not correct this much in firmware");
 #define I_MON_MA_PER_V      10.0f   /* 3.0 V = 30 mA */
 #define GAUGE_DIVIDER       0.300f  /* pin volts = gauge volts * this */
