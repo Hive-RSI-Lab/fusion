@@ -16,6 +16,11 @@ Q_eng = gross electric / recirculating electric, steady-state or cycle-averaged.
 Rules for users (from the r1 critiques): every channel the mechanism itself creates must
 appear here (driver power, converter losses, extra radiation, coil power, pumping of a liquid
 wall...). If you leave one out the refuter will add it and its number stands.
+
+Lesson from r1 for the bar: ARC's 13.6 MW of ICRF is current drive, not only heating
+(Sorbom et al. 2015, sec. 3.3-3.4: it drives about 1.1 MA of the plasma current). A mechanism
+that removes it must replace that current; three r1 mechanisms gained by dropping it as if it
+were heating and were killed for it.
 """
 from __future__ import annotations
 

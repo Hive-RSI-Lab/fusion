@@ -1,0 +1,4 @@
+heavy: this job may need 7463 MB (it peaked at 6963 MB in the last 7 days), so it starts when the jobs slice has that much room
+heavy: queued (heavy --status); a free slot goes to the agent with the fewest jobs running, then the oldest job. If this takes under 5 min, cancel and use heavy --quick. If your run ends while it waits, end with a Waiting: line naming this job.
+heavy: next in line, waiting: heavy jobs hold 8240 MB of their 12288 MB, running JVMs may still grow by 902 MB, and this job needs room for 7463 MB
+heavy: smaller jobs behind this one may start for up to 30 min while it waits for room; then it holds the line until the slice has room for it

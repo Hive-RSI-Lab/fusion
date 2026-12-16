@@ -1,0 +1,6 @@
+heavy: queued (heavy --status); a free slot goes to the agent with the fewest jobs running, then the oldest job. If this takes under 5 min, cancel and use heavy --quick. If your run ends while it waits, end with a Waiting: line naming this job.
+heavy: got slot9 after 870s
+2026-12-16 01:48:08,744 [    INFO] Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+2026-12-16 01:48:08,744 [    INFO] Unable to initialize backend 'proxy': The 'proxy' backend requires the address of an IFRT Proxy server. Set it via the JAX_BACKEND_TARGET environment variable or the jax_backend_target config option, e.g. JAX_BACKEND_TARGET=grpc://localhost:29000.
+2026-12-16 01:48:08,744 [ WARNING] An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+done in 24 s -> research/invent/w4-inductive-ignited-arc/conv/torax/pulse_eped_n25.nc; sim_error SimError.NO_ERROR
