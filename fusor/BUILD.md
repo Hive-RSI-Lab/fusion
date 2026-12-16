@@ -172,7 +172,7 @@ The HV cable still ends in the dummy load, not on the chamber.
 **Test** (`sw/SAFETY-LOGIC.md` s.10):
 
 1. With no transformer drive, open each loop element in turn: K1 drops, the dump closes, INTERLOCK_SENSE reads open (item 1), and the display says "reading invalid", not 0 kV.
-2. Hold the ESP32 in reset: HV_ENABLE must be off. Separately, lift the watchdog kick (GPIO11): HV_ENABLE must be off again (item 2).
+2. Hold the ESP32 in reset with the loop closed: HV_ENABLE must be off, and K1 must stay off (J6 reads 0 V, the mains contactor stays open). Separately, lift the watchdog kick (GPIO11): HV_ENABLE must be off again (item 2).
 3. Sounder and beacon: hear and see them from the operator position and at the door (item 3). Then time the beacon's hold with a stopwatch at the 5 kV run of item 6, once after `stop` and once after opening the door: it must stay lit at least 30 s each time.
 4. Unplug HV_MON with the inverter on a current-limited bench supply: the output is removed (`hv_monitor`, item 5).
 5. Measure the GM background for an hour, then set the GM trip from it (item 6).
@@ -180,8 +180,11 @@ The HV cable still ends in the dummy load, not on the chamber.
 7. Over Wi-Fi/TCP, try `arm`, `start` and a setpoint change: each must be refused. `stop` and `off` must work (`safety.md` s.4; `sw/SAFETY-LOGIC.md` s.2).
 8. With the vacuum vented, the vacuum-OK element holds the loop open, so HV cannot be enabled.
 9. Enable readback (EN_READBACK, GPIO13, `INTERFACES.md`), HV off:
-   - on a meter, GPIO13 reads high with the loop closed. Open the loop, wait a second and close it again: no `en_readback` fault may appear. This is the only test of the loop-side switch, so with the loop closed for at least a second and J_HV plugged in, open the interlock loop once after every power-up, before arming: `arm` is refused with "open the interlock loop once" until the controller has seen the test pass since its last restart (step 8);
-   - with the vacuum ready and `arm` accepted, send `stop` and unplug J_HV with the loop closed: the fault must be `en_readback`, and `reset` must be refused with "enable readback mismatch". A refused `arm` alone proves nothing, because it is refused for many other reasons.
+   - on a meter, GPIO13 reads high with the loop closed and K1 pulled in (`arm` accepted, K1_PERMIT high), and low with the loop closed before `arm`. Open the loop, wait a second and close it again: no `en_readback` fault may appear. This is the only test of the loop-side switch, so with the loop closed for at least a second and J_HV plugged in, open the interlock loop once after every power-up, before arming: `arm` is refused with "open the interlock loop once" until the controller has seen the test pass since its last restart (step 8);
+   - with the vacuum ready and `arm` accepted, send `stop` and unplug J_HV with the loop closed: the fault must be `en_readback`, K1 must drop (J6 to 0 V, the contactor opens), and `reset` must be refused with "enable readback mismatch". A refused `arm` alone proves nothing, because it is refused for many other reasons.
+10. K1_PERMIT (GPIO14, `INTERFACES.md`; `safety.md` s.5), HV off, J_HV plugged in, a meter on J6:
+   - loop closed, not armed: K1 and the mains contactor stay off and J6 reads 0 V. If the contactor pulls in as soon as the loop closes, the K1_PERMIT FET is shorted: stop and repair the board;
+   - `arm`: K1 pulls in, J6 reads about 24 V and GPIO13 goes high within 100 ms. `off` must drop K1 and J6 again (item 9 checks that a fault drops it too).
 
 **Pass marks:**
 
@@ -191,7 +194,8 @@ The HV cable still ends in the dummy load, not on the chamber.
 | Controller failure | HV_ENABLE off with the MCU in reset, and off with the watchdog kick lifted | `safety.md` s.5; `sw/SAFETY-LOGIC.md` s.10 item 2 |
 | Beacon | On in hardware while HV is asked for and above about 2 kV on HV_MON, then for at least 30 s more, also when the loop opens | `safety.md` s.5; `INTERFACES.md` |
 | Reading | "Reading invalid" whenever the loop is open; never 0 kV | `safety.md` s.5; `INTERFACES.md` |
-| Enable readback | No fault when the loop opens and closes; `en_readback` with J_HV unplugged, and `reset` refused | `INTERFACES.md`; `sw/SAFETY-LOGIC.md` s.3 |
+| Enable readback | No fault when the loop opens and closes; `en_readback` with J_HV unplugged, K1 dropped and `reset` refused | `INTERFACES.md`; `sw/SAFETY-LOGIC.md` s.3 |
+| K1_PERMIT | K1 off with the loop closed until `arm`, and off in reset; on within 100 ms of `arm`; off on `off` and on a fault | `safety.md` s.5; `INTERFACES.md` |
 | Warning | Sounder on at least 10 s before HV enables; heard at the operator position and the door | `safety.md` s.5; `sw/SAFETY-LOGIC.md` s.3 |
 | E-stops | Two, in series, one on each side of the cage | `safety.md` s.5 |
 | Commands | Only the wired USB link can arm, start or raise HV | `safety.md` s.4, s.10 rule 1 |

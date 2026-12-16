@@ -210,7 +210,18 @@ The supply (electronics track) can deliver 50 kV at 20 mA, and about 60 kV with 
 - It is a 24 V series loop through the cage door switch, key switch, E-stops, oil temperature and vacuum-OK.
 - It drops HV_ENABLE in hardware, and **firmware can drop HV but can never hold it on**.
 - A hung controller drops HV through the watchdog monostable. Only the safety task's own code may kick it, never a timer peripheral that would keep running after a hang.
-- Two switches in series, one on the loop side and one on the logic side, drive HV_ENABLE. A readback (EN_READBACK) shows if either has failed short, and a mismatch blocks arming, so one hidden fault cannot wait for a second.
+- Two switches in series, one on the loop side and one on the logic side, drive HV_ENABLE. A readback (EN_READBACK) shows if either has failed short, and a mismatch drops K1_PERMIT and HV_ENABLE and blocks arming, so one hidden fault cannot wait for a second.
+- **K1 needs the loop and the firmware** (K1_PERMIT, GPIO14, `INTERFACES.md`). With the key in and the loop closed, the loop-side switch would otherwise be on all the time, and one shorted part in the logic-side chain (watchdog gate, FET, opto, FET) would enable HV as soon as the loop closed. So K1's coil return goes through a FET that GPIO14 drives, with a pull-down: K1 pulls in only with the loop closed **and** K1_PERMIT high. K1 stays off with the MCU in reset or removed. The firmware raises K1_PERMIT only when armed or arming, with HV_ENABLE low and the setpoint at zero. It drops it on any fault, on `off` and whenever it is not armed or arming. Dropping it opens K1, which removes the inverter enable's loop-side supply and the mains contactor feed, so firmware can take HV down even past a shorted logic-side switch.
+- Single faults in the enable path, and what still holds HV off:
+
+| Fault | What still holds HV off | How it is found |
+|---|---|---|
+| Logic-side switch shorted | K1_PERMIT stays low until `arm`, and the setpoint is still zero when it rises; K1 off removes the enable's supply and the contactor | EN_READBACK low with K1 on and HV_ENABLE low, within 100 ms of raising K1_PERMIT; the fault drops it again |
+| K1 contact 1 welded, or the loop-side switch shorted | The logic-side switch, and the contactor, which runs through K1 contact 2 from the loop | EN_READBACK high with K1 off, in the 20-200 ms after K1 drops |
+| K1_PERMIT FET shorted | The loop: opening it still drops K1. HV still needs HV_ENABLE through the logic side | EN_READBACK high with K1_PERMIT low and the loop closed (a mismatch, so arming is blocked); the contactor also pulls in before `arm` (`BUILD.md` step 3 item 10) |
+| MCU hung | The watchdog monostable drops HV_ENABLE | It is a hardware gate; nothing to detect |
+
+Dropping K1_PERMIT does **not** close the dump: the dump is fed from the loop and earths the output only when the loop opens. After a firmware stop the output decays through the bleeders, so a hand still goes in only after the loop is opened and the grounding stick is used.
 
 **Earthing.**
 
