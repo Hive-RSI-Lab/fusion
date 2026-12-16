@@ -73,7 +73,7 @@ python3 -m fusor_host run tcp:ADDRESS:3333 --gas d2  # watch, stop, off only
 
 | Type | Effect |
 |---|---|
-| `pump on`, `pump off` | pump relay (off is refused while HV is on) |
+| `pump on`, `pump off` | roughing pump, through its relay (off is refused while HV is on) |
 | `arm` | needed before each `start`; lapses after 10 s |
 | `start KV [MA [MTORR]]` | 10 s warning, then ramp; default 10 mA, 10 mTorr |
 | `set KV [MA [MTORR]]` | change the running point |
@@ -161,7 +161,9 @@ point source and carries a large error (20 % sensitivity plus counting).
 
 One JSON object per line, every 100 ms:
 
-`t` (ms), `kv`, `ma`, `p1`, `p2` (mTorr; `null` if unreadable), `n_cps`,
+`t` (ms), `kv`, `ma` (both `null` while the readings are invalid: loop open,
+or closed less than 500 ms; the host shows "reading invalid", never 0 kV),
+`p1`, `p2` (mTorr; `null` if unreadable), `n_cps`,
 `gm_cps`, `n_tot`, `gm_tot`, `state`, `set_kv`, `target_kv`, `p_sp`, `valve`
 (0-1), `il` (1 = loop closed), `arcs`, `pump`, `hv`, `armed`, `warn`, `fault`.
 

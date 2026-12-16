@@ -23,7 +23,7 @@ It has not yet driven real hardware.
 | HV_ENABLE = GPIO7 AND watchdog monostable (about 100 ms) | inverter enable | only to stay on |
 | Inverter OVP 44 kV (48 kV only after the lead wrap and a new survey), over-current 28 mA, bridge over-current, load-compensated bus over-voltage (V_bus above 31.46 V + 0.278 V/mA × I_out), all latched | inverter | no |
 | Bleeders, time constant 2.7 s | stored charge | no |
-| HV-ON beacon, driven from the enable gate and HV_MON | warning light | no |
+| HV-ON beacon, driven from the enable gate and HV_MON, held on for at least 30 s in hardware | warning light | no |
 | Pre-ramp sounder (HV_WARN) | warning sound | **yes** |
 | Everything in this file | HV_ENABLE, setpoints, valve | yes |
 
@@ -55,9 +55,11 @@ SAFE --pump on--> PUMPDOWN <--> READY --arm, start--> HV_RAMP <--> RUN
 
 - **READY**: P1 <= 100 mTorr and P2 <= 2 mTorr held for 5 s. It drops back to
   PUMPDOWN if either exceeds twice its limit.
-- **arm**: needs READY and a closed loop. It lapses after 10 s, when the loop
-  opens or when READY is lost.
-- **start**: needs READY, armed, loop closed, FAULT line inactive, both gauges
+- **arm**: needs READY, a closed loop, valid readings (below) and no
+  EN_READBACK fault. It lapses after 10 s, when the loop opens or when READY is
+  lost.
+- **start**: needs READY, armed, loop closed, valid readings, no EN_READBACK
+  fault, FAULT line inactive, both gauges
   good, a GM pulse in the last 60 s, `kv` from 5 to 40, `ma` above 0 and up to
   20, `mtorr` from 3 to 25. A `stop` disarms, so every run needs a new `arm`.
 - **Pre-ramp warning**: HV_WARN goes on at `start` and HV_ENABLE stays off for
@@ -69,6 +71,52 @@ SAFE --pump on--> PUMPDOWN <--> READY --arm, start--> HV_RAMP <--> RUN
   once), then 1 kV/s up, 5 kV/s down. A `set` to a higher value goes back to
   HV_RAMP and is rate limited the same way.
 - **Run time**: 600 s after `start`, HV is dropped (to PUMPDOWN, not a fault).
+
+### Readings valid only with the loop closed
+
+HV_MON, I_MON and the FAULT line come from the inverter, which runs on a 12 V
+supply the interlock loop also switches. With the loop open that supply dies:
+FAULT reads low and HV_MON reads 0. That is **not** "0 kV, safe" and it is not
+an inverter fault. So:
+
+- The readings are valid only after the loop has been closed for 500 ms
+  (`RD_SETTLE_MS`, a placeholder until the 12 V rise time is measured). Until
+  then, and at every moment the loop is open, they are *invalid*. Once settled
+  the flag stays set until the loop opens (a test covers the 49-day clock wrap).
+- While invalid, the record carries `"kv":null,"ma":null` (the `il` field
+  already says the loop is open), and the host shows "reading invalid" and
+  does not count the record as background or signal.
+- While invalid, the trips that read HV_MON, I_MON or the FAULT line
+  (`inverter`, `overvolt`, `overcurrent`, `hv_stuck`, `hv_monitor`) are not
+  evaluated; the arc detector never runs with the loop open, because the
+  `interlock` trip ends the HV states first. With the loop open HV is dropped by hardware and
+  the interlock trip has already fired in the HV states; a loop opened outside
+  the HV states raises no fault.
+- `arm`, `start` and `reset` are refused with "readings invalid" until they
+  are valid again.
+
+### EN_READBACK
+
+EN_READBACK (GPIO13, input, pull-down) shows the state of the HV_ENABLE drive to
+the inverter: high means the loop-side switch is on and the logic-side switch
+is off. It is tested against what the firmware drives:
+
+| Loop | HV_ENABLE | EN_READBACK must be | If not |
+|---|---|---|---|
+| closed (readings valid) | low | high | logic-side switch shorted, or J_HV unplugged |
+| closed (readings valid) | high | low | logic-side switch not conducting as driven |
+| open, 20 to 200 ms after it opened | low | low | loop-side switch shorted (HV_ENABLE could stay on with the logic side off) |
+
+- A mismatch held for 50 ms is fault `en_readback` in any state (it is checked in FAULT too, so a loop-side short seen then still latches). The
+  drive-side mismatch stops being true when the cause is gone, and the fault can
+  then be reset.
+- A loop-side short is only visible in the 20 to 200 ms after the loop opens,
+  while the inverter's 12 V is still up. Seeing it sets a flag that **only a
+  restart of the controller clears**: a later passing test does not. Until the
+  restart `arm`, `start` and `reset` are refused with "enable switch shorted".
+- A loop that was already open at power-up gives no credit and no test: the
+  window is taken only from an opening the firmware sees. The test therefore
+  has not run until the loop has been opened once since power-up (section 9).
 
 ## 4. Limits
 
@@ -118,10 +166,10 @@ first cause is the one reported.
 |---|---|---|
 | `loop` | control loop gap over 100 ms (2 s in the simulator build, which drives no pin) | HV states |
 | `interlock` | loop open (also dropped by hardware) | HV states |
-| `inverter` | FAULT line low for 1 s | all but FAULT |
-| `overvolt` | section 4 | all but FAULT |
-| `overcurrent` | section 4; an unreadable current counts as over | all but FAULT |
-| `hv_stuck` | HV disabled but above 5 kV for 10 s | all but FAULT |
+| `inverter` | FAULT line low for 1 s (readings valid) | all but FAULT |
+| `overvolt` | section 4 (readings valid) | all but FAULT |
+| `overcurrent` | section 4; an unreadable current counts as over (readings valid) | all but FAULT |
+| `hv_stuck` | HV disabled but above 5 kV for 10 s (readings valid) | all but FAULT |
 | `hv_monitor` | setpoint above 1 kV but HV_MON below 0.5 kV for 300 ms, or I_MON above 2 mA with HV_MON below 1 kV for 50 ms | HV enabled |
 | `gauge` | P1 or P2 out of range or unreadable for 100 ms | PUMPDOWN, READY, HV |
 | `gauge_disagree` | P2 below 1 mTorr while P1 above 500 mTorr for 2 s | PUMPDOWN, READY, HV |
@@ -131,6 +179,7 @@ first cause is the one reported.
 | `gm_dead` | no GM pulse for 60 s | READY, HV |
 | `host_lost` | no USB command for more than 3 s | HV states |
 | `arc` | section 5 | HV |
+| `en_readback` | EN_READBACK against the drive, section 3; held 50 ms | all states |
 | `reset` | the controller restarted abnormally | at boot |
 
 "HV states" are HV_RAMP and RUN, including the warning and arc back-off.
@@ -142,8 +191,8 @@ limit).
 `hv_stuck` waits 10 s because with no plasma the multiplier discharges only
 through its bleeders: from 43 kV to 5 kV takes about 6 s.
 
-**Reset** needs: state FAULT, FAULT line inactive, HV_MON below 5 kV, GM rate at
-or below 50 cps. It goes to PUMPDOWN (pump on) or SAFE, never to HV. A new
+**Reset** needs: state FAULT, valid readings, no EN_READBACK fault, FAULT line
+inactive, HV_MON below 5 kV, GM rate at or below 50 cps. It goes to PUMPDOWN (pump on) or SAFE, never to HV. A new
 `arm` and `start` are needed.
 
 ## 7. Failure of the controller itself
@@ -152,12 +201,14 @@ or below 50 cps. It goes to PUMPDOWN (pump on) or SAFE, never to HV. A new
 |---|---|
 | Power-up | All outputs driven off before anything else starts; external pull-downs hold them until then |
 | Control task hangs | Watchdog kicks stop, the monostable drops HV_ENABLE within about 100 ms; the task watchdog panics after 1 s |
+| Watchdog kick source | WDOG_KICK is toggled by a plain GPIO write in `hal_write`, called only from the control task after `fc_step`. It is never driven by LEDC, RMT or a timer, which would keep toggling with the CPU hung. The task watchdog is reset in the same iteration |
 | Panic, watchdog reset, brownout | Outputs off; boots into latched FAULT `reset` |
 | USB unplugged or host program stops | `host_lost` after 3 s |
 | ADC calibration missing | Boot halts with HV off |
 | One ADC read fails | The value is treated as bad, never as zero |
 | Gauge wire open | The pull-up drives the input over range: `gauge` |
 | Interlock sense wire open | Reads "open" (fail-safe) |
+| EN_READBACK wire open | Reads low (pull-down): with the loop closed and HV off that is a mismatch, `en_readback` |
 | HV_MON wire open | `hv_monitor` |
 | FAULT wire open | **Reads "no fault" (not fail-safe).** Arcs are still seen on HV_MON and I_MON; a wholly unplugged J_CTRL also removes HV_ENABLE |
 
@@ -198,6 +249,15 @@ or below 50 cps. It goes to PUMPDOWN (pump on) or SAFE, never to HV. A new
 - There is no firmware test of the dump, the contactor or the bleeders. Test them
   by hand (below).
 - The gauge curves and the 50 cps trip are placeholders until the parts exist.
+- **A shorted loop-side enable switch is seen only when the loop opens.** If the
+  loop is never opened after power-up it is untested, and the firmware does not
+  yet refuse `arm` for that. The operator opens the loop once after power-up
+  and checks that EN_READBACK stayed low (no `en_readback` fault); this step
+  belongs in `../BUILD.md`. Making a passed test since boot a condition of `arm`
+  is possible and is open for review.
+- The 500 ms settle of the readings and the 20 to 200 ms test window are
+  placeholders until the 12 V rise and fall times and the readback lag are
+  measured.
 
 ## 10. Checks before first HV on real hardware
 
@@ -234,6 +294,17 @@ or below 50 cps. It goes to PUMPDOWN (pump on) or SAFE, never to HV. A new
     and no command or build setting can ask for more than 42 kV, so test the
     hardware latch with the controller unplugged: bench sources drive V_SP and the
     enable, and the probe is read on a meter.
+12. EN_READBACK: with the loop closed and HV off it reads high; HV_ENABLE high
+    reads low. Short each enable switch in turn, and unplug J_HV: each ends in
+    `en_readback` within 100 ms (the loop-side short only after the loop is
+    opened). Open the loop once after every power-up and see that no
+    `en_readback` fault appears. Measure the inverter's 12 V up and down times
+    and the readback lag against the 500 ms and 20 to 200 ms placeholders.
+13. With the loop open the host shows "reading invalid", not 0 kV, and `arm`,
+    `start` and `reset` are refused with "readings invalid".
+14. WDOG_KICK: with the CPU halted in the debugger (not reset) the pin stops
+    toggling and HV_ENABLE drops within about 100 ms. This proves the kick is
+    not coming from LEDC, RMT or a timer.
 
 ## 11. Decisions
 
@@ -255,3 +326,9 @@ or below 50 cps. It goes to PUMPDOWN (pump on) or SAFE, never to HV. A new
   close enough for nuisance trips.
 - Decided: P2 over range is excused in PUMPDOWN only until P1 reads below
   50 mTorr.
+- Decided: readings count as valid only 500 ms after the loop closes; when
+  invalid the record sends `null`, not a new field, and the trips that read them
+  stand down.
+- Decided: a loop-side enable short found in the 20 to 200 ms window latches
+  until the controller restarts; a later passing test does not clear it.
+- Decided: EN_READBACK debounce 50 ms, as in `../INTERFACES.md`.

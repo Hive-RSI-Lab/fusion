@@ -64,7 +64,10 @@ def parse_command(text):
 def status_line(r):
     def n(v, d=1):
         return "-" if v is None else f"{v:.{d}f}"
-    return (f"{r['state']:<8} {n(r['kv'])} kV {n(r['ma'])} mA  p1 {n(r['p1'])}  "
+    # kv and ma are null while the loop is open or only just closed: never show
+    # that as 0 kV.
+    hv = "reading invalid" if r["kv"] is None else f"{n(r['kv'])} kV {n(r['ma'])} mA"
+    return (f"{r['state']:<8} {hv}  p1 {n(r['p1'])}  "
             f"p2 {n(r['p2'])} mTorr  n {r['n_cps']}/s (total {r['n_tot']})  "
             f"gm {r['gm_cps']}/s  fault {r['fault']}")
 

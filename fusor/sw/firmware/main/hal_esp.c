@@ -127,6 +127,12 @@ void hal_init(const fc_config_t *cfg)
         .pull_down_en = GPIO_PULLDOWN_ENABLE,
     };
     ESP_ERROR_CHECK(gpio_config(&sense));
+    gpio_config_t enrb = {
+        .pin_bit_mask = 1ULL << PIN_EN_READBACK,
+        .mode = GPIO_MODE_INPUT,
+        .pull_down_en = GPIO_PULLDOWN_ENABLE,   /* unplugged reads low */
+    };
+    ESP_ERROR_CHECK(gpio_config(&enrb));
     gpio_config_t fault = {
         .pin_bit_mask = 1ULL << PIN_FAULT,
         .mode = GPIO_MODE_INPUT,
@@ -193,6 +199,7 @@ void hal_read(fc_inputs_t *in)
     in->p2_v = gauge_volts(ADC_CH_VAC_P2, &gauge_f[1]);
 
     in->interlock_closed = gpio_get_level(PIN_INTERLOCK_SENSE) != 0;
+    in->en_readback = gpio_get_level(PIN_EN_READBACK) != 0;
     in->fault_in = atomic_exchange(&fault_latch, false) || gpio_get_level(PIN_FAULT) == 0;
 
     in->n_pulses = counter_take(pcnt_n, &last_n);
@@ -212,7 +219,10 @@ void hal_write(const fc_outputs_t *out)
     if (out->hv_enable)
         gpio_set_level(PIN_HV_ENABLE, 1);
 
-    /* one edge per control tick: the external monostable needs them */
+    /* One edge per control tick: the external monostable needs them. This is
+     * a plain GPIO write from control_task, which also runs every safety check
+     * (hal_write is called only from there). Never move it to a PWM, timer or
+     * RMT output: those keep toggling when the CPU hangs and would keep HV on. */
     kick = !kick;
     gpio_set_level(PIN_WDOG_KICK, kick);
 }

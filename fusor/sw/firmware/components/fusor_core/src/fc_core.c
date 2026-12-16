@@ -23,6 +23,15 @@ enum { PH_GAS, PH_RAMP, PH_BACKOFF, PH_HOLD };
 #define MAX_DT_MS       10      /* ramp and integrator never jump */
 #define BLIND_MTORR     1.0f    /* with the valve wide open */
 #define BLIND_MS        5000
+/* HV_MON, I_MON and FAULT are read through the inverter's 12 V, which comes up
+ * some time after the loop closes. Until then they are not readings. */
+#define RD_SETTLE_MS    500
+/* Loop-side switch test: EN_READBACK must stay low while the loop is open. It
+ * can only be looked at while the inverter's 12 V is still up, 20 to 200 ms
+ * after the loop opens. */
+#define EN_OPEN_FROM_MS 20
+#define EN_OPEN_TO_MS   200
+#define EN_MISMATCH_MS  50
 
 static bool hv_state(fc_state_t s)
 {
@@ -258,27 +267,47 @@ static void check_faults(fc_t *c, uint32_t now, uint32_t gap)
         enter_fault(c, FC_F_LOOP);
     if (hv && !in->interlock_closed)
         enter_fault(c, FC_F_INTERLOCK);
-    if (held(&c->t_faultline, live && in->fault_in, now, k->inverter_fault_ms))
+
+    /* EN_READBACK against the drive. Loop open: it must be low, and this is the
+     * only time a shorted loop-side switch can be seen. Loop closed: it must be
+     * the opposite of HV_ENABLE. */
+    uint32_t open_ms = now - c->il_since;
+    bool in_window = !in->interlock_closed && c->il_changed &&
+                     open_ms >= EN_OPEN_FROM_MS && open_ms <= EN_OPEN_TO_MS;
+    if (held(&c->t_en_open, in_window && in->en_readback, now, EN_MISMATCH_MS)) {
+        c->en_open_bad = true;
+        enter_fault(c, FC_F_EN_READBACK);
+    }
+    c->en_drive_bad = false;
+    if (c->rd_valid && in->en_readback == c->out.hv_enable)
+        c->en_drive_bad = true;
+    if (held(&c->t_en_drive, c->en_drive_bad, now, EN_MISMATCH_MS))
+        enter_fault(c, FC_F_EN_READBACK);
+
+    /* FAULT, HV_MON and I_MON are not readings while the loop is open or has
+     * only just closed: the conditions below then see no condition. */
+    bool rd = c->rd_valid;
+    if (held(&c->t_faultline, live && rd && in->fault_in, now, k->inverter_fault_ms))
         enter_fault(c, FC_F_INVERTER);
 
     /* a NaN monitor reading counts as over */
-    if (held(&c->t_overvolt, live && !(in->kv <= fc_kv_trip(k)), now, OVERVOLT_MS))
+    if (held(&c->t_overvolt, live && rd && !(in->kv <= fc_kv_trip(k)), now, OVERVOLT_MS))
         enter_fault(c, FC_F_OVERVOLT);
-    if (held(&c->t_overcur, live && !(in->ma <= k->ma_trip), now, OVERCUR_MS))
+    if (held(&c->t_overcur, live && rd && !(in->ma <= k->ma_trip), now, OVERCUR_MS))
         enter_fault(c, FC_F_OVERCURRENT);
-    if (held(&c->t_track, c->out.hv_enable &&
+    if (held(&c->t_track, rd && c->out.hv_enable &&
              in->kv > c->out.set_kv + k->kv_track_margin, now, TRACK_MS))
         enter_fault(c, FC_F_OVERVOLT);
-    if (held(&c->t_stuck, live && !c->out.hv_enable && in->kv > k->stuck_kv,
+    if (held(&c->t_stuck, live && rd && !c->out.hv_enable && in->kv > k->stuck_kv,
              now, k->stuck_ms))
         enter_fault(c, FC_F_HV_STUCK);
     /* no voltage while asking for some: a broken monitor or a dead short */
-    if (held(&c->t_mon, c->out.hv_enable && c->out.set_kv > 1.0f &&
+    if (held(&c->t_mon, rd && c->out.hv_enable && c->out.set_kv > 1.0f &&
              in->kv < 0.5f, now, HV_MON_MS))
         enter_fault(c, FC_F_HV_MON);
     /* A glow discharge needs kilovolts, so current with none read means the
      * divider is not telling the truth, whatever the setpoint says. */
-    if (held(&c->t_mon_i, c->out.hv_enable && in->ma > 2.0f && in->kv < 1.0f,
+    if (held(&c->t_mon_i, rd && c->out.hv_enable && in->ma > 2.0f && in->kv < 1.0f,
              now, HV_MON_I_MS))
         enter_fault(c, FC_F_HV_MON);
 
@@ -411,6 +440,22 @@ void fc_step(fc_t *c, uint32_t now, const fc_inputs_t *in, fc_outputs_t *out)
     count_pulses(c, now, in->n_pulses, in->gm_pulses);
     c->stepped = true;
 
+    /* loop state: readings are valid once it has been closed for RD_SETTLE_MS */
+    if (c->il_since == 0) {
+        c->il_prev = in->interlock_closed;
+        c->il_since = now ? now : 1;
+    } else if (in->interlock_closed != c->il_prev) {
+        c->il_prev = in->interlock_closed;
+        c->il_since = now ? now : 1;
+        c->il_changed = true;
+    }
+    /* Sticky once settled: the elapsed time wraps after 49.7 days of uptime,
+     * and readings must not drop out while the loop stays closed. */
+    if (!in->interlock_closed)
+        c->rd_valid = false;
+    else if (!c->rd_valid && now - c->il_since >= RD_SETTLE_MS)
+        c->rd_valid = true;
+
     if (c->armed && (now - c->armed_ms >= c->cfg.arm_timeout_ms ||
                      !in->interlock_closed || c->state != FC_READY))
         c->armed = false;
@@ -464,6 +509,18 @@ static const char *check_setpoints(const fc_t *c, const fc_cmd_t *cmd)
     return NULL;
 }
 
+/* Why arming, starting and reset must wait, or NULL. */
+static const char *en_blocks(const fc_t *c)
+{
+    if (c->en_open_bad)
+        return "enable switch shorted";
+    if (c->en_drive_bad)
+        return "enable readback mismatch";
+    if (!c->rd_valid)
+        return "readings invalid";
+    return NULL;
+}
+
 static const char *start(fc_t *c, const fc_cmd_t *cmd, uint32_t now)
 {
     if (c->state != FC_READY)
@@ -472,6 +529,9 @@ static const char *start(fc_t *c, const fc_cmd_t *cmd, uint32_t now)
         return "not armed";
     if (!c->in.interlock_closed)
         return "interlock open";
+    const char *en = en_blocks(c);
+    if (en)
+        return en;
     if (c->in.fault_in)
         return "inverter fault line active";
     if (!vacuum_ready(c, 2.0f))
@@ -504,6 +564,10 @@ static const char *reset_fault(fc_t *c)
 {
     if (c->state != FC_FAULT)
         return "not in fault";
+    /* with the loop open HV_MON reads 0 whatever the HV is */
+    const char *en = en_blocks(c);
+    if (en)
+        return en;
     if (c->in.fault_in)
         return "inverter fault line active";
     if (!(c->in.kv < c->cfg.stuck_kv))
@@ -568,6 +632,9 @@ const char *fc_command(fc_t *c, const fc_cmd_t *cmd, fc_src_t src, uint32_t now)
             return "not ready";
         if (!c->in.interlock_closed)
             return "interlock open";
+        const char *en = en_blocks(c);
+        if (en)
+            return en;
         c->armed = true;
         c->armed_ms = now;
         return NULL;
@@ -607,6 +674,7 @@ const char *fc_fault_name(fc_fault_t f)
         "none", "reset", "interlock", "arc", "inverter", "overvolt",
         "overcurrent", "hv_stuck", "hv_monitor", "gauge", "gauge_disagree",
         "pressure", "gas_feed", "xray", "gm_dead", "host_lost", "loop",
+        "en_readback",
     };
     return (unsigned)f < sizeof(n) / sizeof(n[0]) ? n[f] : "?";
 }

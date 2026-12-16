@@ -110,11 +110,14 @@ def check_label(path, gas):
 
 
 def _kind(rec, gas, min_kv):
+    # kv is null while the reading is invalid (loop open or just closed): such
+    # a record cannot show that HV is off, so it counts for nothing.
+    kv = rec["kv"]
     if rec["state"] == "RUN" and rec["hv"]:
-        if min_kv is not None and rec["kv"] < min_kv:
+        if min_kv is not None and (kv is None or kv < min_kv):
             return None
         return {"d2": "signal", "h2": "control"}.get(gas)
-    if not rec["hv"] and rec["state"] != "FAULT" and rec["kv"] < 1.0:
+    if not rec["hv"] and rec["state"] != "FAULT" and kv is not None and kv < 1.0:
         return "background"
     return None
 

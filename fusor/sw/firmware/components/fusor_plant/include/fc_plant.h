@@ -18,6 +18,9 @@ typedef enum {
 typedef struct {
     /* faults to inject */
     bool interlock_open;
+    bool en_loop_short;     /* loop-side enable switch shorted: readback high with the loop open */
+    bool en_logic_short;    /* logic-side enable switch shorted: readback low with the loop closed */
+    bool jhv_unplugged;     /* J_HV off: readback low with the loop closed */
     fc_plant_gauge_t p1_fail, p2_fail;
     float leak_mtorr_s;     /* air leak */
     bool gas_empty;         /* bottle empty */
@@ -38,6 +41,8 @@ typedef struct {
     float n_rate;           /* detected neutron counts per second */
     float p1_v, p2_v;
     int arc_left;
+    float il_s;             /* seconds since the loop last changed */
+    bool il_was_closed;
     uint32_t rng;
     fc_gauge_cal_t cal_p1, cal_p2;
 } fc_plant_t;

@@ -13,12 +13,13 @@
 #define PIN_NEUTRON_PULSE   8
 #define PIN_GM_PULSE        9
 #define PIN_FAULT           10  /* open drain, low = fault */
-#define PIN_WDOG_KICK       11
+#define PIN_WDOG_KICK       11  /* toggled in software by the control task only, see hal_write */
 #define PIN_HV_WARN         12
+#define PIN_EN_READBACK     13  /* input, pull-down: high = loop side on, logic side off */
 #define PIN_HV_SETPOINT     15
 #define PIN_I_LIMIT         16
 #define PIN_D2_VALVE        17
-#define PIN_PUMP_ON         18
+#define PIN_PUMP_ON         18  /* 24 V coil driver to an off-board relay; no mains here */
 
 /* signal scaling at the pin (fusor/INTERFACES.md) */
 #define HV_MON_KV_PER_V     20.0f   /* 3.0 V = 60 kV */

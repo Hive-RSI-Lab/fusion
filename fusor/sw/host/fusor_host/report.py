@@ -35,7 +35,8 @@ def summarise(path, gas, min_kv=None):
     signal = [r for r, g, _ in rows if analysis._kind(r, g, min_kv) == "signal"]
     out.update(
         duration_s=duration, arcs=arcs,
-        max_kv=max(r["kv"] for r in recs), max_ma=max(r["ma"] for r in recs),
+        max_kv=max([r["kv"] for r in recs if r["kv"] is not None], default=None),
+        max_ma=max([r["ma"] for r in recs if r["ma"] is not None], default=None),
         signal_kv=_mean([r["kv"] for r in signal]),
         signal_ma=_mean([r["ma"] for r in signal]),
         signal_mtorr=_mean([r["p2"] for r in signal]),
@@ -106,8 +107,11 @@ def markdown(path_gas_pairs, min_kv=None, notebook=None):
         if not s["records"]:
             lines += ["No telemetry.", ""]
             continue
-        lines.append(f"- {s['duration_s']:.0f} s of telemetry, {s['arcs']} arcs, "
-                     f"peak {s['max_kv']:.1f} kV and {s['max_ma']:.1f} mA")
+        if s["max_kv"] is None or s["max_ma"] is None:
+            peak = "no valid HV reading"
+        else:
+            peak = f"peak {s['max_kv']:.1f} kV and {s['max_ma']:.1f} mA"
+        lines.append(f"- {s['duration_s']:.0f} s of telemetry, {s['arcs']} arcs, {peak}")
         if s["signal_kv"] is not None:
             lines.append(f"- signal window: {_fmt(s['signal_kv'], 1)} kV, "
                          f"{_fmt(s['signal_ma'], 1)} mA, {_fmt(s['signal_mtorr'], 1)} mTorr")
@@ -133,9 +137,9 @@ def png(path_gas_pairs, out_path):
         recs = [r for r, _, _ in analysis.read_log(path, gas)]
         t = [r["t"] / 1000.0 for r in recs]
         kv, ma, pr, ct = (axes[i][col] for i in range(4))
-        kv.plot(t, [r["kv"] for r in recs])
-        ma.plot(t, [r["ma"] for r in recs])
         nan = float("nan")
+        kv.plot(t, [nan if r["kv"] is None else r["kv"] for r in recs])
+        ma.plot(t, [nan if r["ma"] is None else r["ma"] for r in recs])
         pr.semilogy(t, [r["p1"] or nan for r in recs], label="P1")
         pr.semilogy(t, [r["p2"] or nan for r in recs], label="P2")
         ct.plot(t, [r["n_cps"] for r in recs], label="neutron")

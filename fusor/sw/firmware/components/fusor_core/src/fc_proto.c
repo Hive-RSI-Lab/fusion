@@ -193,8 +193,8 @@ size_t fc_record(const fc_t *c, char *buf, size_t n)
         "\"p_sp\":%.2f,\"valve\":%.3f,\"il\":%d,\"arcs\":%lu,"
         "\"pump\":%d,\"hv\":%d,\"armed\":%d,\"warn\":%d,\"fault\":\"%s\"}\n",
         (unsigned long)c->now,
-        num(kv, sizeof(kv), c->in.kv, 2, true),
-        num(ma, sizeof(ma), c->in.ma, 2, true),
+        num(kv, sizeof(kv), c->in.kv, 2, c->rd_valid),
+        num(ma, sizeof(ma), c->in.ma, 2, c->rd_valid),
         num(p1, sizeof(p1), c->p1, 2, c->p1_st == FC_GAUGE_OK),
         num(p2, sizeof(p2), c->p2, 3, c->p2_st == FC_GAUGE_OK),
         (double)fc_n_cps(c), (double)fc_gm_cps(c), fc_state_name(c->state),

@@ -184,8 +184,10 @@ static void test_pulses_are_counted(void)
     for (uint32_t t = 1; t <= 5000; t++) {
         in.n_pulses = t % 100 == 0 ? 1 : 0;     /* 10 per second */
         in.gm_pulses = t % 500 == 0 ? 3 : 0;    /* 6 per second */
+        in.en_readback = !out.hv_enable;        /* the enable switch follows the drive */
         fc_step(&r.c, t, &in, &out);
     }
+    TEST_ASSERT_NOT_EQUAL(FC_FAULT, r.c.state);
     TEST_ASSERT_EQUAL_UINT32(50, r.c.n_tot);
     TEST_ASSERT_EQUAL_UINT32(30, r.c.gm_tot);
     TEST_ASSERT_EQUAL_FLOAT(10.0f, fc_n_cps(&r.c));

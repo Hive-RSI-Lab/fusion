@@ -31,6 +31,7 @@ typedef enum {
     FC_F_GM_DEAD,
     FC_F_HOST_LOST,
     FC_F_LOOP,          /* control loop stalled */
+    FC_F_EN_READBACK,   /* EN_READBACK disagrees with the HV_ENABLE drive */
 } fc_fault_t;
 
 typedef enum { FC_SRC_USB, FC_SRC_TCP } fc_src_t;
@@ -48,11 +49,12 @@ typedef struct {
 } fc_cmd_t;
 
 typedef struct {
-    float kv;               /* HV_MON, kV */
-    float ma;               /* I_MON, mA */
+    float kv;               /* HV_MON, kV: valid only while the inverter's 12 V is up */
+    float ma;               /* I_MON, mA: same */
     float p1_v;             /* VAC_P1, gauge volts */
     float p2_v;             /* VAC_P2, gauge volts */
     bool interlock_closed;
+    bool en_readback;       /* EN_READBACK: high = loop side on, logic side off */
     bool fault_in;          /* FAULT asserted now or since the last step */
     uint32_t n_pulses;      /* neutron pulses since the last step */
     uint32_t gm_pulses;
@@ -113,7 +115,17 @@ typedef struct {
 
     /* condition timers: 0 = not active, else time it began */
     uint32_t t_overvolt, t_overcur, t_track, t_stuck, t_mon, t_mon_i, t_gauge,
-             t_disagree, t_press, t_starve, t_blind, t_ready, t_faultline;
+             t_disagree, t_press, t_starve, t_blind, t_ready, t_faultline,
+             t_en_open, t_en_drive;
+
+    /* Loop and EN_READBACK. HV_MON, I_MON and FAULT mean something only while the
+     * inverter's 12 V is up, that is some time after the loop has closed. */
+    bool rd_valid;          /* readings valid: loop closed for RD_SETTLE_MS */
+    bool il_prev;           /* loop state at the last step */
+    uint32_t il_since;      /* when the loop last changed (0 = not seen to change) */
+    bool il_changed;        /* il_since is a real transition, not the boot state */
+    bool en_open_bad;       /* loop-side switch seen shorted; cleared only by a restart */
+    bool en_drive_bad;      /* EN_READBACK disagrees with the drive right now */
 
     /* counts */
     uint32_t n_tot, gm_tot;

@@ -45,6 +45,8 @@ void fc_plant_init(fc_plant_t *pl, const fc_config_t *cfg, uint32_t seed)
     memset(pl, 0, sizeof(*pl));
     pl->rng = seed ? seed : 1;
     pl->p = ATMOSPHERE;
+    pl->il_was_closed = true;
+    pl->il_s = 1.0f;
     pl->cal_p1 = cfg->p1;
     pl->cal_p2 = cfg->p2;
 }
@@ -136,6 +138,24 @@ void fc_plant_step(fc_plant_t *pl, float dt, const fc_outputs_t *out,
 
     in->interlock_closed = !pl->interlock_open;
     in->fault_in = pl->fault_line || (pl->fault_on_arc && arc_step);
+
+    /* The inverter's 12 V dies 200 ms after the loop opens and is back 300 ms
+     * after it closes. Without it FAULT reads low and HV_MON and I_MON read 0. */
+    bool closed = in->interlock_closed;
+    if (closed != pl->il_was_closed) {
+        pl->il_was_closed = closed;
+        pl->il_s = 0.0f;
+    }
+    pl->il_s += dt;
+    bool v12 = closed ? pl->il_s >= 0.3f : pl->il_s < 0.2f;
+    if (!v12) {
+        in->kv = 0.0f;
+        in->ma = 0.0f;
+        in->fault_in = true;
+    }
+    in->en_readback = closed ? (!out->hv_enable && !pl->en_logic_short &&
+                                !pl->jhv_unplugged)
+                             : (pl->en_loop_short && v12);
 
     /* detectors: background always; neutrons only with gas, voltage, current */
     float n = 0.02f;

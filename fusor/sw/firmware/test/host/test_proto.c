@@ -88,6 +88,17 @@ static void test_record_fits_and_marks_bad_gauges_null(void)
     TEST_ASSERT_NOT_NULL(strstr(buf, "\"p1\":null,\"p2\":null"));
     TEST_ASSERT_NOT_NULL(strstr(buf, "\"state\":\"SAFE\""));
 
+    /* readings are null until the loop has been closed a while */
+    c.in.kv = 12.0f;
+    c.in.ma = 3.0f;
+    c.rd_valid = false;
+    fc_record(&c, buf, sizeof(buf));
+    TEST_ASSERT_NOT_NULL(strstr(buf, "\"kv\":null"));
+    TEST_ASSERT_NOT_NULL(strstr(buf, "\"ma\":null"));
+    c.rd_valid = true;
+    fc_record(&c, buf, sizeof(buf));
+    TEST_ASSERT_NULL(strstr(buf, "\"kv\":null"));
+
     /* worst-case widths still fit */
     c.now = UINT32_MAX;
     c.n_tot = c.gm_tot = c.arcs = UINT32_MAX;

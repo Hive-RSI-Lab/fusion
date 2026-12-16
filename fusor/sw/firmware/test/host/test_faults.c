@@ -44,6 +44,9 @@ static void test_abnormal_reset_boots_into_fault(void)
     rig_run(&r, 10);
     TEST_ASSERT_EQUAL_STRING("FAULT", fc_state_name(r.c.state));
     TEST_ASSERT_EQUAL_STRING("reset", fc_fault_name(r.c.fault));
+    /* readings are not trusted until the loop has been closed a while */
+    TEST_ASSERT_EQUAL_STRING("readings invalid", rig_cmd(&r, "{\"cmd\":\"reset\"}"));
+    rig_run(&r, 600);
     TEST_ASSERT_NULL(rig_cmd(&r, "{\"cmd\":\"reset\"}"));
     TEST_ASSERT_EQUAL_STRING("SAFE", fc_state_name(r.c.state));
 }
@@ -67,6 +70,7 @@ static void run_with_monitor(float kv, float ma, uint32_t ms)
         r.now++;
         in.kv = kv;
         in.ma = ma;
+        in.en_readback = !r.out.hv_enable;    /* loop closed: mirrors the drive */
         in.gm_pulses = r.now % 500 == 0;
         if (r.now % 1000 == 0)
             rig_cmd(&r, "{\"cmd\":\"ping\"}");
@@ -239,12 +243,35 @@ static void test_pulse_rates_across_the_clock_wrap(void)
     for (int i = 0; i < 10000; i++, now++) {
         in.n_pulses = i % 100 == 0;     /* 10 per second */
         in.gm_pulses = i % 200 == 0;    /* 5 per second */
+        in.en_readback = !r.out.hv_enable;
         fc_step(&r.c, now, &in, &r.out);
         if (i > 2500) {
             TEST_ASSERT_FLOAT_WITHIN(1.0f, 10.0f, fc_n_cps(&r.c));
             TEST_ASSERT_FLOAT_WITHIN(1.0f, 5.0f, fc_gm_cps(&r.c));
         }
     }
+    TEST_ASSERT_NOT_EQUAL(FC_FAULT, r.c.state);
+}
+
+/* After 49.7 days of uptime the elapsed-time arithmetic wraps; readings must
+ * stay valid while the loop stays closed (and the trips must stay armed). */
+static void test_readings_stay_valid_across_the_clock_wrap(void)
+{
+    fc_inputs_t in = { .p1_v = 10.0f, .p2_v = 10.0f, .interlock_closed = true };
+    uint32_t now = 1000;
+    for (int i = 0; i < 1000; i++, now++) {
+        in.en_readback = !r.out.hv_enable;
+        fc_step(&r.c, now, &in, &r.out);
+    }
+    TEST_ASSERT_TRUE(r.c.rd_valid);
+    /* jump the clock 2^32 - 600 ms ahead: now - il_since wraps to < 500 */
+    now += UINT32_MAX - 600;
+    for (int i = 0; i < 2000; i++, now++) {
+        in.en_readback = !r.out.hv_enable;
+        fc_step(&r.c, now, &in, &r.out);
+        TEST_ASSERT_TRUE(r.c.rd_valid);
+    }
+    TEST_ASSERT_NOT_EQUAL(FC_FAULT, r.c.state);
 }
 
 static void test_radiation_trip(void)
@@ -405,6 +432,144 @@ static void test_stalled_loop(void)
     rig_expect_fault(&r, FC_F_LOOP, 1);
 }
 
+/* ---- EN_READBACK and invalid readings ---------------------------------- */
+
+/* Settle past the 500 ms the readings need after the loop closes. */
+static void settled(void) { rig_run(&r, 700); }
+
+static void test_loop_side_short_is_seen_when_the_loop_opens(void)
+{
+    settled();
+    r.pl.en_loop_short = true;
+    r.pl.interlock_open = true;
+    rig_run(&r, 400);
+    TEST_ASSERT_EQUAL_STRING("FAULT", fc_state_name(r.c.state));
+    TEST_ASSERT_EQUAL_STRING("en_readback", fc_fault_name(r.c.fault));
+    r.pl.interlock_open = false;
+    r.pl.en_loop_short = false;      /* even if it clears, a restart is needed */
+    rig_run(&r, 2000);
+    TEST_ASSERT_EQUAL_STRING("enable switch shorted", rig_cmd(&r, "{\"cmd\":\"reset\"}"));
+    TEST_ASSERT_EQUAL_STRING("FAULT", fc_state_name(r.c.state));
+}
+
+static void test_loop_side_short_in_run_reports_the_first_cause(void)
+{
+    rig_running(&r);
+    r.pl.en_loop_short = true;
+    r.pl.interlock_open = true;
+    rig_run(&r, 400);
+    TEST_ASSERT_FALSE(r.out.hv_enable);
+    TEST_ASSERT_EQUAL_STRING("interlock", fc_fault_name(r.c.fault));
+    r.pl.interlock_open = false;
+    r.pl.en_loop_short = false;
+    rig_run(&r, 2000);
+    TEST_ASSERT_EQUAL_STRING("enable switch shorted", rig_cmd(&r, "{\"cmd\":\"reset\"}"));
+}
+
+static void test_healthy_loop_opening_is_not_a_readback_fault(void)
+{
+    rig_ready(&r);
+    TEST_ASSERT_NULL(rig_cmd(&r, "{\"cmd\":\"arm\"}"));
+    r.pl.interlock_open = true;
+    rig_run(&r, 1000);
+    TEST_ASSERT_EQUAL_STRING("none", fc_fault_name(r.c.fault));
+    TEST_ASSERT_FALSE(r.c.en_open_bad);
+    r.pl.interlock_open = false;
+    rig_run(&r, 1000);
+    TEST_ASSERT_EQUAL_STRING("none", fc_fault_name(r.c.fault));
+}
+
+static void test_logic_side_short_is_a_fault_that_blocks_arming(void)
+{
+    rig_ready(&r);
+    r.pl.en_logic_short = true;
+    rig_run(&r, 20);
+    TEST_ASSERT_EQUAL_STRING("none", fc_fault_name(r.c.fault));  /* under 50 ms */
+    rig_run(&r, 100);
+    TEST_ASSERT_EQUAL_STRING("en_readback", fc_fault_name(r.c.fault));
+    TEST_ASSERT_FALSE(r.out.hv_enable);
+    TEST_ASSERT_NOT_NULL(rig_cmd(&r, "{\"cmd\":\"arm\"}"));
+    r.pl.en_logic_short = false;
+    rig_run(&r, 200);
+    TEST_ASSERT_NULL(rig_cmd(&r, "{\"cmd\":\"reset\"}"));   /* the drive mismatch clears */
+}
+
+static void test_j_hv_unplugged_is_a_fault(void)
+{
+    rig_ready(&r);
+    r.pl.jhv_unplugged = true;
+    rig_run(&r, 200);
+    TEST_ASSERT_EQUAL_STRING("en_readback", fc_fault_name(r.c.fault));
+    TEST_ASSERT_EQUAL_STRING("enable readback mismatch",
+                             rig_cmd(&r, "{\"cmd\":\"reset\"}"));
+}
+
+static void test_readback_stuck_with_hv_enabled_is_a_fault(void)
+{
+    rig_running(&r);
+    TEST_ASSERT_TRUE(r.out.hv_enable);
+    r.pl.en_logic_short = true;      /* a high readback while HV_ENABLE is high is wrong */
+    r.pl.jhv_unplugged = false;
+    /* the plant only shows high with HV off, so feed the readback by hand */
+    for (int k = 0; k < 200 && r.c.state != FC_FAULT; k++) {
+        r.now++;
+        fc_plant_step(&r.pl, 0.001f, &r.out, &r.in);
+        r.in.en_readback = true;
+        fc_step(&r.c, r.now, &r.in, &r.out);
+    }
+    TEST_ASSERT_EQUAL_STRING("en_readback", fc_fault_name(r.c.fault));
+    TEST_ASSERT_FALSE(r.out.hv_enable);
+}
+
+static void test_no_readback_fault_in_a_normal_run(void)
+{
+    rig_running(&r);
+    rig_run(&r, 3000);
+    TEST_ASSERT_EQUAL_STRING("none", fc_fault_name(r.c.fault));
+    TEST_ASSERT_NULL(rig_cmd(&r, "{\"cmd\":\"stop\"}"));
+    rig_run(&r, 3000);
+    TEST_ASSERT_EQUAL_STRING("none", fc_fault_name(r.c.fault));
+}
+
+static void test_open_loop_readings_are_invalid_not_a_fault(void)
+{
+    char buf[FC_RECORD_MAX];
+    rig_ready(&r);
+    TEST_ASSERT_TRUE(r.c.rd_valid);
+    r.pl.interlock_open = true;
+    rig_run(&r, 1000);
+    /* FAULT reads low and HV_MON 0 with the inverter's 12 V gone */
+    TEST_ASSERT_EQUAL_STRING("none", fc_fault_name(r.c.fault));
+    TEST_ASSERT_FALSE(r.c.rd_valid);
+    fc_record(&r.c, buf, sizeof(buf));
+    TEST_ASSERT_NOT_NULL(strstr(buf, "\"kv\":null"));
+    TEST_ASSERT_NOT_NULL(strstr(buf, "\"ma\":null"));
+    TEST_ASSERT_NOT_NULL(rig_cmd(&r, "{\"cmd\":\"arm\"}"));
+    /* closing the loop does not make them valid at once */
+    r.pl.interlock_open = false;
+    rig_run(&r, 100);
+    TEST_ASSERT_FALSE(r.c.rd_valid);
+    TEST_ASSERT_EQUAL_STRING("readings invalid", rig_cmd(&r, "{\"cmd\":\"arm\"}"));
+    rig_run(&r, 600);
+    TEST_ASSERT_TRUE(r.c.rd_valid);
+}
+
+static void test_reset_waits_for_valid_readings(void)
+{
+    rig_running(&r);
+    r.pl.interlock_open = true;
+    rig_run(&r, 10);
+    TEST_ASSERT_EQUAL_STRING("interlock", fc_fault_name(r.c.fault));
+    rig_run(&r, 5000);
+    TEST_ASSERT_EQUAL_STRING("readings invalid", rig_cmd(&r, "{\"cmd\":\"reset\"}"));
+    r.pl.interlock_open = false;
+    rig_run(&r, 100);
+    TEST_ASSERT_EQUAL_STRING("readings invalid", rig_cmd(&r, "{\"cmd\":\"reset\"}"));
+    rig_run(&r, 600);
+    TEST_ASSERT_NULL(rig_cmd(&r, "{\"cmd\":\"reset\"}"));
+}
+
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -430,6 +595,7 @@ int main(void)
     RUN_TEST(test_dead_gm_tube);
     RUN_TEST(test_dead_gm_blocks_start);
     RUN_TEST(test_pulse_rates_across_the_clock_wrap);
+    RUN_TEST(test_readings_stay_valid_across_the_clock_wrap);
     RUN_TEST(test_radiation_trip);
     RUN_TEST(test_hv_monitor_lost);
     RUN_TEST(test_hv_monitor_lost_before_an_arc_retry);
@@ -446,5 +612,14 @@ int main(void)
     RUN_TEST(test_host_silence_drops_hv);
     RUN_TEST(test_tcp_ping_is_no_heartbeat);
     RUN_TEST(test_stalled_loop);
+    RUN_TEST(test_loop_side_short_is_seen_when_the_loop_opens);
+    RUN_TEST(test_loop_side_short_in_run_reports_the_first_cause);
+    RUN_TEST(test_healthy_loop_opening_is_not_a_readback_fault);
+    RUN_TEST(test_logic_side_short_is_a_fault_that_blocks_arming);
+    RUN_TEST(test_j_hv_unplugged_is_a_fault);
+    RUN_TEST(test_readback_stuck_with_hv_enabled_is_a_fault);
+    RUN_TEST(test_no_readback_fault_in_a_normal_run);
+    RUN_TEST(test_open_loop_readings_are_invalid_not_a_fault);
+    RUN_TEST(test_reset_waits_for_valid_readings);
     return UNITY_END();
 }
