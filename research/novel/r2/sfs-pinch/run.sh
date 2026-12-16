@@ -20,12 +20,13 @@ SFS_PARTS="$SCR/parts" "$PY" src/stage_a_qmap.py --merge "$NP"
 echo "[3/7] Stage A benchmark vs FuZE / FuZE-Q / Shumlak anchor"
 "$PY" src/stage_a_bench.py
 echo "[4/7] Stage A analysis: cases, Q_eng map, sensitivity"
-heavy timeout 900 "$PY" src/stage_a_analysis.py
+OMP_NUM_THREADS=4 heavy --quick timeout 290 "$PY" src/stage_a_analysis.py
 for k in 0 1 2 3; do   # yfac scan, 73,920 runs in 4 interleaved parts
   OMP_NUM_THREADS=4 SFS_PARTS="$SCR/parts" heavy --quick timeout 290 "$PY" src/stage_a_yfac.py --part "$k/4"
 done
 SFS_PARTS="$SCR/parts" "$PY" src/stage_a_yfac.py --merge 4
 (cd src && "$PY" stage_a_pressure.py)
+OMP_NUM_THREADS=4 heavy timeout 900 "$PY" src/stage_a_edge.py   # edge check: tau to 20 us, ell to 10 m
 echo "[5/7] Stage C: WarpX hybrid-PIC RZ m=0 runs (6 + 2 cases, ~10 min each)"
 bash src/run_stage_c.sh
 bash src/run_stage_c_hi.sh

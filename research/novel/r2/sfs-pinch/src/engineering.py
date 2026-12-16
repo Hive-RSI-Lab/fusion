@@ -75,6 +75,11 @@ def assess(row):
                clamp=int(row.clamp), yfac=row.yfac, adiabat=row.adiabat,
                Q_r06=Q, E_fus_MJ=row.E_fus / 1e6, E_heat_MJ=E_heat / 1e6, E_drv_MJ=E_drv / 1e6,
                E_net_e_MJ=E_net / 1e6, rep_Hz_100MWe=rep, E_make_MJ=row.E_make / 1e6)
+    # --- stricter ledgers (review issue 6): end-electrode energy (end flow, escaped alphas,
+    # electrode ohmic) not recovered as heat; and wall-only (also drop the end magnetic energy U_end)
+    E_el_ = row.E_end + row.E_alpha_esc + row.E_Rend
+    for tag, Eh in (('Q_r06_no_el_heat', E_heat - E_el_), ('Q_r06_wall_only', E_heat - E_el_ - row.U_end)):
+        out[tag] = (ETA_TH * Eh + R_RECOV * row.E_conv) / (E_drv / ETA_CH + F_AUX * ETA_TH * Eh)
     # --- charge per shot: linear-ish rise (mean I/2), flat top, ramp-down (mean 0.55 I) [N]
     Qc = row.I_pk * (0.5 * row.t_rise + row.tau + 0.55 * row.t_ramp)
     out['charge_C'] = Qc
@@ -159,7 +164,8 @@ def main():
         a = assess(row)
         res['points'][cname] = a
         rows.append(dict(case=cname, I_MA=a['I_pk'] / 1e6, ell=a['ell'], tau_us=a['tau'] * 1e6,
-                         Q_r06=a['Q_r06'], E_net_MJe=a['E_net_e_MJ'], rep_Hz=a['rep_Hz_100MWe'],
+                         Q_r06=a['Q_r06'], Q_no_el_heat=a['Q_r06_no_el_heat'],
+                         Q_wall_only=a['Q_r06_wall_only'], E_net_MJe=a['E_net_e_MJ'], rep_Hz=a['rep_Hz_100MWe'],
                          charge_C=a['charge_C'],
                          erosion_mg_shot_lo=a['erosion']['zaphd_low_0.01mg_per_C']['mg_per_shot'],
                          erosion_mg_shot_hi=a['erosion']['zaphd_high_0.1mg_per_C']['mg_per_shot'],

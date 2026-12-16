@@ -82,7 +82,14 @@ def simulate(p, fdep, dt_max=2e-9, max_steps=400000, current_hold=False, record=
     Lam = P.MU0 * ell / (2 * np.pi)
     Lint = P.MU0 * ell / (8 * np.pi)
     a_pk_ad = (K * N ** (2 / 3) / Tpk) ** 0.75
-    I0 = I0_FRAC * Ipk
+    # formation state on the calibrated adiabat (revised after review, second pass): the column forms at
+    # I0 with a0 = a_ad(I0) = a_pk_ad (I_pk/I0)^1.5. The old code took I0 = 0.1 I_pk and capped a0 at 0.4 b;
+    # where the cap bound (FuZE adiabat, high I_pk, low T_pk) the column started BELOW its calibrated
+    # adiabat (lower entropy than FuZE) and every FuZE floor point with Q > 1.33 came from such starts.
+    # Now I0 is raised until a_ad(I0) fits inside 0.4 b. The ramp-down still ends at I_stop = 0.1 I_pk.
+    I_stop = I0_FRAC * Ipk
+    I0 = np.maximum(I_stop, Ipk * (a_pk_ad / (0.4 * B_WALL)) ** (2 / 3))
+    I0 = np.minimum(I0, 0.9 * Ipk)
     a0 = a_pk_ad * (Ipk / I0) ** 1.5
     a0 = np.minimum(a0, 0.4 * B_WALL)
     I = I0.copy(); la = np.log(a0); phi = np.ones(n); t = np.zeros(n)
@@ -206,7 +213,7 @@ def simulate(p, fdep, dt_max=2e-9, max_steps=400000, current_hold=False, record=
             Lj = L_EXT + Lint[jj] + Lam[jj] * np.log(B_WALL / aj)
             V_rec[jj] = (Lj + 1.5 * Lam[jj]) * I[jj] / tsw[jj]
             phase[jj] = 2; t_ph[jj] = tn[flat_done]
-        ramp_done = (ph == 2) & ((I[ii] <= I0[ii]) | (np.exp(la[ii]) >= 0.5 * B_WALL))
+        ramp_done = (ph == 2) & ((I[ii] <= I_stop[ii]) | (np.exp(la[ii]) >= 0.5 * B_WALL))
         acc['t_ramp'][ii[ramp_done]] = tn[ramp_done] - t_ph[ii[ramp_done]]
         coll = np.exp(la[ii]) < A_COLLAPSE
         bad = rise_fail | coll | (I[ii] <= 0)
@@ -219,6 +226,7 @@ def simulate(p, fdep, dt_max=2e-9, max_steps=400000, current_hold=False, record=
     acc['U_end'] = 3 * N * T_end * P.KEV * ell
     acc['Emag_end'] = 0.5 * (L_EXT + Lint + Lam * np.log(B_WALL / a_end)) * I ** 2
     acc['I_end'] = I; acc['a_end'] = a_end
+    acc['I0'] = I0; acc['a0'] = a0
     acc['N'] = N; acc['a_pk_ad'] = a_pk_ad; acc['V_r'] = V_r; acc['V_rec'] = V_rec
     acc['fdep_eff'] = acc['fdep_mean_num'] / np.maximum(acc['E_fus'] * 0.2, 1e-30)
     acc['E_field_pk_ad'] = 0.5 * (L_EXT + Lint + Lam * np.log(B_WALL / a_pk_ad)) * Ipk ** 2
@@ -283,7 +291,7 @@ def build_grid(axes):
 KEYS_OUT = ['E_src', 'E_conv', 'E_form', 'E_fus', 'E_fus_flat', 'E_alpha_esc', 'E_brem', 'E_sync', 'E_end',
             'E_Rend', 'E_ohm', 'E_flow', 'U_end', 'Vpk', 'V_r', 'V_rec', 'a_min', 'n_max', 'T_max', 'I_max',
             'fdep_eff', 'burnup', 'g_vA_max', 'g_vA_rise', 'closure', 'fail', 't_rise', 't_ramp', 'a_pk_ad',
-            'E_field_pk_ad', 'E_make']
+            'E_field_pk_ad', 'E_make', 'I0', 'a0']
 
 
 def full_grid(quick=False):

@@ -1,10 +1,131 @@
 # Sheared-flow-stabilised Z pinch (SFS), round 2: Stage A/B/C decision
 
-> **Superseded in part (2026-12-14).** The independent review (`REVIEW.md`) found that the short-column 5.8 comes from a radius floor not applied during the current rise. With the floor enforced, the verdict point is 0.62 (upper bound 1.26). The lab lead accepts the review; see `../SUMMARY.md`. The per-run table `results/stageA_runs.csv` (116 MB) is not in git; `run.sh` regenerates it.
+> **Second revision (2026-12-15).** Section 0 holds the current verdicts. The independent review (`REVIEW.md`) found that the first pass let the column fall below its radius floor during the current rise. With the floor enforced in every phase and formation started on the calibrated adiabat, the short column is killed and the long column is weak (1.215). Sections 1-6 are the original first pass, kept for the method and the record; section 7 is rewritten. See also `../SUMMARY.md`.
 
 Track `sfs-pinch`. Rerun everything with `bash run.sh` from this folder. That takes about 30 min of Stage A/B compute plus 8 WarpX runs of about 9 min each, all through the shared `heavy` scheduler. All results go to `results/`. Tags used below: [M] measured, [X] extrapolated or modelled by a source, [N] new (computed here), [A] assumption (the range scanned is given).
 
-## 1. Verdicts
+## 0. Second revision (2026-12-15): radius floor enforced, formation fixed
+
+This section holds the current verdicts. Sections 1-6 below are the original first-pass report, kept as written. Their numbers come from the `clamped_*` grid, which let the column collapse below its own adiabat during the current rise (see `REVIEW.md`). Section 7 has been rewritten for the new numbers. Every number here is [N] unless tagged.
+
+**What changed in the model** (`src/stage_a_qmap.py`):
+1. **The radius floor now holds in every phase.** The floor is $a \ge a_{ad}(I) = a_{pk,ad}(I_{pk}/I)^{1.5}$, and it now applies during the rise too. On the floor, if losses exceed heating, the column follows the adiabat and the missing power is booked as heater energy `E_make`. `E_make` is charged to the driver; `Q_free` leaves it uncharged and is an upper bound. The `floor_*` cases use this model and are the verdict cases. The `collapse_*` cases keep the old model for comparison.
+2. **Formation now starts on the calibrated adiabat.**
+   - The old code formed every column at 0.1 $I_{pk}$ and capped $a_0$ at 0.4 $b$. On the FuZE adiabat at high current and low temperature, that cap started the column below its adiabat, with less entropy than FuZE has.
+   - Every FuZE-adiabat floor point above $Q_{eng}$ 1.33 came from such a start. That includes the reviewer's best of 1.99 (6 MA, 3 m, 16 keV, $a_{pk,ad}$ 2.8 mm).
+   - Now the formation current is raised until $a_{ad}(I_0)$ fits inside 0.4 $b$. The ramp-down still ends at 0.1 $I_{pk}$.
+3. **New edge check.** `src/stage_a_edge.py` pushes τ to 20 µs and ℓ to 10 m, where the main grid's best points sit on its edge. Output: `results/stageA_edge.json`.
+
+**Verdicts.** All at $r$=0.6 and ≤ 3 MV, valid runs only, with `E_make` charged. The verdict case is `floor_nominal`: FuZE adiabat, $f_{end}$=0.2, Bennett-ideal reactivity ($y$=1).
+
+| concept | first pass | second revision | verdict |
+|---|---|---|---|
+| Short column (≤ 1 m), FuZE adiabat | survives, 5.8 (1.5 MA, 0.75 m) | best at 0.75 m is 0.68 (free 1.53); 0.66 at 1.5 MA, 0.75 m | **killed** |
+| Long column (3-5 m) with recovery, FuZE adiabat | survives, 2.1 at 5 m, τ ≤ 3 µs (2.8 at 10 µs) | 1.215 (6 MA, 4 m, 10 µs, 48 keV, 2.89 MV, free 1.56); 0.97 at 5 m, τ ≤ 3 µs | **weak, not promoted** |
+| Any length, anchor adiabat (Shumlak 2020 projection [X]) | not a separate verdict | 3.52 (6 MA, 1 m, 10 µs, 0.87 MV, free 4.03) | **survives on paper only** |
+| Field-energy recovery | killed as a lever (+0.2 out of 5.7) | FuZE adiabat: 0.89 at $r$=0, 1.215 at $r$=0.6 | **needed: it carries $Q$ across 1** |
+| $y$ ≤ 3 % | killed (0.70) | 0.53 (FuZE), 0.62 (anchor) | **killed (holds)** |
+
+The long column is weak, not promoted:
+- Its best point drops below 1 if any one input moves:
+  - τ ≤ 3 µs: 0.98;
+  - no recovery: 0.89;
+  - $y$=0.3: 0.71;
+  - $f_{end}$=0.5: 0.93;
+  - end-electrode heat not recovered at blanket grade: 0.98.
+- It reaches 1.5 only past the main grid's edge: 1.83 at 7 m, τ 20 µs, $t_{sw}$ 20 µs, 2.53 MV.
+- No point is consistent with the shear it needs (table below).
+- The kill test is not triggered. It asks for $Q$ ≥ 1 at $r$=0.8, τ ≤ 3 µs and ≤ 5 MV, and the best such point gives 1.163 (6 MA, 5 m, 3.61 MV).
+
+Long pulses and long columns go to round 3: `../../r3/sfs-long-column/`.
+
+The anchor adiabat survives on paper only, because it needs:
+- a 218 µm column at 12 TPa, which is 5,000× FuZE-3's measured 2.4 GPa [M];
+- about 124,000 Alfvén times of quiescence (FuZE's reference is 1,430);
+- a shear that no point has (below).
+
+Whether real columns follow the anchor or the FuZE adiabat is the factor of 3 in $Q$. It is an open measurement, not a modelling choice.
+
+**Best $Q_{eng}$ per case** (`results/stageA_summary.json`; 246,400 runs, 113,668 valid, max |closure| 0.0045 on valid runs). Columns are $r$=0.6 and ≤ 3 MV unless stated.
+
+| case | best (free) | $r$=0 | τ ≤ 3 µs | ℓ=0.75 m | 1.5 MA, 0.75 m | ℓ=5 m, τ ≤ 3 µs | $r$=0.8, τ ≤ 3 µs, ≤ 5 MV | points ≥ 1.5 |
+|---|---|---|---|---|---|---|---|---|
+| `floor_nominal` (FuZE, $f_{end}$ 0.2) | 1.215 (1.56) | 0.888 | 0.981 | 0.682 | 0.663 | 0.968 | 1.163 | 0 |
+| `floor_low_flow` (FuZE, $f_{end}$ 0.1) | 1.387 (1.54) | 0.971 | 1.065 | 0.871 | 0.811 | 1.030 | 1.256 | 0 |
+| `floor_measured_flow` (FuZE, $f_{end}$ 0.5) | 0.933 (1.46) | 0.713 | 0.816 | 0.513 | 0.502 | 0.816 | 0.944 | 0 |
+| `floor_y0.3` (FuZE, $y$ 0.3) | 0.714 (0.96) | 0.395 | 0.646 | 0.522 | 0.515 | 0.646 | 0.795 | 0 |
+| `floor_y0.15` | 0.593 (0.81) | 0.332 | 0.570 | 0.510 | 0.499 | 0.570 | 0.712 | 0 |
+| `floor_y0.03` | 0.531 (0.55) | 0.294 | 0.531 | 0.501 | 0.486 | 0.531 | 0.701 | 0 |
+| `floor_anchor` (anchor, $f_{end}$ 0.2) | 3.521 (4.03) | 3.302 | 2.765 | 2.997 | 1.883 | 2.034 | 2.866 | 1,071 |
+| `floor_optimistic` (anchor, $f_{end}$ 0.1) | 3.563 (3.64) | 3.241 | 2.671 | 3.420 | 2.167 | 1.865 | 2.786 | 1,102 |
+| `floor_anchor_y0.3` | 2.019 (2.27) | 1.671 | 1.551 | 1.200 | 0.946 | 1.454 | 1.696 | 47 |
+| `floor_anchor_y0.15` | 1.339 (1.46) | 0.962 | 1.054 | 0.803 | 0.692 | 1.002 | 1.271 | 0 |
+| `floor_anchor_y0.03` | 0.622 (0.88) | 0.367 | 0.586 | 0.517 | 0.510 | 0.586 | 0.732 | 0 |
+
+Only `floor_anchor`, `floor_optimistic` and `floor_anchor_y0.3` have any point with $Q_{eng}$ ≥ 1.5. No FuZE-adiabat case has one.
+
+**Edge check** (`results/stageA_edge.json`). Axes: I 4-10 MA, ℓ 3-10 m, τ and $t_{sw}$ 3/10/20 µs, $T_{pk}$ 32/48/70 keV; $r$=0.6, ≤ 3 MV. The left value in each cell is the best inside the main grid's limits (I ≤ 6 MA, ℓ ≤ 5 m, τ and $t_{sw}$ ≤ 10 µs, $T_{pk}$ ≤ 48 keV); the right value is the best on the whole edge grid. The edge grid leaves out ℓ < 3 m, so its anchor values are not comparable with the main grid's 1 m best.
+
+| adiabat, $f_{end}$ | $y$=1: inside main limits → extended | $y$=0.3 | $y$=0.15 |
+|---|---|---|---|
+| FuZE, 0.2 | 1.215 → 1.83 (6 MA, 7 m, 20 µs, 2.53 MV) | 0.714 → 0.924 | 0.593 → 0.699 |
+| FuZE, 0.5 | 0.933 → 1.409 (4 MA, 10 m, 20 µs) | 0.58 → 0.732 | 0.505 → 0.574 |
+| anchor, 0.2 | 2.833 → 4.047 (4 MA, 3 m, 20 µs, 0.86 MV) | 2.019 → 2.983 | 1.339 → 1.989 |
+| anchor, 0.5 | 3.22 → 4.228 (4 MA, 3 m, 20 µs) | 1.799 → 2.548 | 1.058 → 1.619 |
+
+Every extended best sits at τ = $t_{sw}$ = 20 µs, the new edge. Longer pulses help, but on the FuZE adiabat they still need $y$ near 1: at $y$=0.3 no FuZE point reaches 1, even at 10 m and 20 µs (114,000 Alfvén times). The anchor extended bests need 93,000-377,000 Alfvén times.
+
+**Reactivity needed** (`results/stageA_yfac_threshold.json`; 73,920 runs, 51,809 valid):
+- **FuZE adiabat:** $Q_{eng}$=1 needs $y$ ≥ 0.46 / 0.60 / never at $f_{end}$ 0.1 / 0.2 / 0.5. $Q_{eng}$=1.5 is not reached at any $y$ on that grid.
+- **Anchor adiabat:** $Q_{eng}$=1 needs $y$ ≥ 0.082 / 0.095 / 0.135, and $Q_{eng}$=1.5 needs 0.16 / 0.18 / 0.23.
+- **FuZE's measured $y$** is 0.003-0.15 at 200 kA and below 0.001 at 370 kA (section 3). Even the top of that range is below every FuZE-adiabat threshold.
+
+**Shear consistency** (`results/stageC_summary.json`, linear criterion at the best points):
+
+| case | $a/\rho_i$ | Alfvén times, flat-top | $\Delta v/v_A$ needed at $S_c$ 0.1 / 0.2 / 0.4 | one-way $f_{end}$ that implies ($S_c$ 0.1) | Stage A used |
+|---|---|---|---|---|---|
+| `floor_nominal` (6 MA, 4 m) | 17.0 | 38,030 | 1.70 / 3.39 / 6.78 | ≥ 0.85 | 0.2 |
+| `floor_anchor` (6 MA, 1 m) | 17.0 | 124,319 | 1.70 / 3.39 / 6.78 | ≥ 0.85 | 0.2 |
+| `floor_measured_flow` (4 MA, 5 m) | 11.3 | 57,049 | 1.13 at $S_c$ 0.1 | ≥ 0.57 | 0.5 |
+| `floor_anchor_y0.15` (4 MA, 5 m) | 13.8 | 92,450 | 1.38 at $S_c$ 0.1 | ≥ 0.69 | 0.2 |
+
+No floor point is self-consistent: the shear each one needs implies more end loss than it was run with. FuZE-Q's measured shear is $\Delta v/v_A$ = 0.20 [M] (section 3), 6-8× below what these points need at $S_c$ = 0.1.
+
+**Peak pressure** (`results/stageA_pressure.json`, $2n_{max}kT_{max}$):
+
+| case | $a_{min}$ | $n_{max}$ (m⁻³) | pressure | × FuZE-3 (2.4 GPa [M]) |
+|---|---|---|---|---|
+| `floor_nominal` | 713 µm | 7.3e25 | 1.13 TPa | 469× |
+| `floor_anchor` | 218 µm | 7.8e26 | 12.0 TPa | 5,016× |
+
+All 1,071 `floor_anchor` points with $Q_{eng}$ ≥ 1.5 have $a_{min}$ between 30 and 696 µm. The FuZE-adiabat verdict point now needs 1.1 TPa, compared with the first pass's 33 TPa.
+
+**Engineering at 100 MWe net** (`results/engineering.json`, best points):
+
+| | `floor_nominal` | `floor_anchor` |
+|---|---|---|
+| fusion / driver energy per shot | 230.5 / 116.2 MJ | 407.5 / 43.5 MJ |
+| heater energy `E_make` | 27.1 MJ | 6.6 MJ |
+| net electric per shot, rate | 29.0 MJe at 3.45 Hz | 146 MJe at 0.69 Hz |
+| heat into the end electrode per shot | 81.9 MJ (end flow 36.7, escaped alphas 30.6, ohmic 14.7) | 87.1 MJ |
+| $Q_{eng}$ if that heat is not recovered | 0.98 | 3.01 |
+| electrode radius to stay under tungsten melt | 11.2 m | 11.6 m |
+| electrode life at 5 cm, ZaP-HD erosion 0.01-0.1 mg/C [M] | 1.0-10.5 h | 5.2-51.6 h |
+| first-wall neutron load, 1 m cylinder | 25.3 MW/m² | 35.5 MW/m² |
+| SiC devices for recovery (0.3-3 kA each) | 2.6-26 M | 0.79-7.9 M |
+
+The end electrode remains an engineering kill for every point here, whatever the physics verdict.
+
+**Checks run for this revision:**
+- Bennett-adiabat ODE check at 200 kA: slope −1.490, where −1.5 is expected (`results/stageA_benchmark.json`).
+- The anchor benchmark still reproduces the Shumlak point: $P_f$ 3.117 TW against 3.1 TW [X].
+- Ten grid points rerun one at a time through `simulate` and `ledger` matched the grid values.
+- A stand-alone estimate at the verdict point matched.
+- The reviewer's floor model (`review/trueclamp.py`, `floorC`, in `review/trueclamp_grid.json`) agrees with this one wherever the formation fix does not bind. Anchor adiabat at $f_{end}$ 0.2: 3.521, 1.339 and 0.622 at $y$ = 1, 0.15 and 0.03 in both. Anchor at $f_{end}$ 0.5, $y$=0.15: 1.058 in both. FuZE, $y$=0.03: 0.531 in both. Where it binds (FuZE adiabat, high current, low temperature), the reviewer's grid still starts columns below their adiabat, which is where its 1.99 comes from.
+
+**Reproduce:** `bash run.sh`. The per-run table `results/stageA_runs.csv` (about 120 MB) is not in git; `run.sh` regenerates it.
+
+## 1. Verdicts (first pass, superseded by section 0)
 
 | concept | verdict | $Q_{eng}$ (best defensible, with conditions) | decisive numbers | weakest input |
 |---|---|---|---|---|
@@ -575,28 +696,34 @@ Every URL below was opened during this work. Tags in the text: [M] measured, [X]
 
 ## 7. What would change this verdict
 
-Each item names the measurement or calculation, the threshold that moves a verdict, and which way.
+Rewritten for the second revision. Each item names the measurement or calculation, the threshold that moves a verdict, and which way. All numbers are from the `floor_*` cases (section 0) [N].
 
-1. **The reactivity multiplier $y$ at reactor-relevant current.** This is the single largest lever.
-   - The family stays above $Q_{eng}$=1 for $y$ ≳ 0.06 and falls below it for $y$ ≲ 0.04 (section 4.1).
-   - A D-D yield measurement at ≥ 0.5 MA, compared against this model's Bennett-ideal prediction, would settle it:
-     - a measured $y$ above about 0.06 promotes the short column to a funded-design candidate;
-     - below about 0.04, it kills the D-T family under this model.
-   - FuZE today spans 0.003-0.15 at 200 kA and is below 0.001 at 370 kA (section 3), which is why this is the weakest input.
-2. **$m=0$ growth versus shear at $a/\rho_i$ ≥ 5.** The reactor points sit at $a/\rho_i$ = 5-30, and the linear criterion asks for $\Delta v/v_A$ = 0.5-2 (section 4.3).
-   - If a resolved simulation or experiment at that $a/\rho_i$ shows $S_c$ ≤ 0.05, the shear requirement drops below FuZE-Q's measured 0.20 and is consistent with $f_{end}$=0.2. The short column would then pass Stage C.
-   - If $S_c$ ≥ 0.4, or if growth persists at any shear, the family is killed on stability, whatever its $Q$.
-   - The WarpX runs here could not measure this, because the scaled column does not grow cleanly without shear; one sheared pair at $a/\rho_i$ = 9.3 points the right way but does not pass the growth test (section 4.3).
-3. **Flow during the current ramp-down.** If the gun flow decays on the column transit time, the linear model gives about 10⁴-10⁵ $m=0$ e-folds in the ramp. Recovery is then a liability, and the long-column-with-recovery concept would move from survives to killed.
-   - A measurement of $v_z(r,t)$ through a controlled current ramp-down on FuZE-class hardware would decide this.
-   - If the flow is sustained, the ramp is safe, but recovery still adds only 3-4 %.
-4. **Adiabatic compression beyond FuZE-3.** In the verdict case (`clamped_nominal`), all 1,074 valid points with $Q_{eng}$ ≥ 1.5 at $r$=0.6 and ≤ 3 MV need a peak pressure $2n_{max}kT_{max}$ of 0.38-38 TPa. That is 160-16,000× FuZE-3's measured 2.4 GPa [M][^zap2026], at $a_{min}$ = 21-790 µm (`results/stageA_pressure.json`, [N]).
-   - The verdict point itself (1.5 MA, 0.75 m) reaches 33 µm and 33 TPa, which is 13,600× FuZE-3.
-   - A demonstrated path along the formation adiabat to ≥ 100 GPa, with the column still quiescent, would turn the short column's weakest assumption into a measured one.
-   - If the column instead goes unstable or leaves its adiabat on compression, the high-$Q$ corner of the map is not reachable. This model has no way to say what $Q$ is then.
-5. **An end-electrode solution.** The pulse delivers 4900× tungsten melt at a 5 cm electrode.
-   - A liquid-metal or vapour-shielded end that survives 8 MJ in 17 µs at 5 Hz would remove the engineering kill on the short column.
-   - Without it, the short column survives physics but has no electrode. Longer columns spread the first-wall load but not the end load.
-6. **Self-consistency of end loss and shear.** The verdict point assumes $f_{end}$=0.2, while the shear it needs implies $f_{end}$ ≥ 0.26. The $f_{end}$=0.5 cases give $Q$ = 6.08 (`clamped_measured_flow`), so this does not lower $Q$ here. A 2-D model with sheared flow and end loss computed together could still move $Q$ either way.
-7. **A different alpha-heating response.** In this 0-D model, keeping more alpha energy expands the column and lowers $Q$ (section 4.1). A driver that holds radius against alpha heating, which this model does not include, would reverse the $\ell$ trend and could favour the long column again.
-
+1. **The reactivity multiplier $y$ at reactor-relevant current.** This is still the largest lever.
+   - On the FuZE adiabat, $Q_{eng}$=1 needs $y$ ≥ 0.60 at $f_{end}$ 0.2 (0.46 at 0.1; never at 0.5), and 1.5 is not reached at any $y$.
+   - On the anchor adiabat, $Q_{eng}$=1 needs $y$ ≥ 0.095, and 1.5 needs $y$ ≥ 0.18 (both at $f_{end}$ 0.2).
+   - FuZE today spans 0.003-0.15 at 200 kA and is below 0.001 at 370 kA (section 3).
+   - A D-D yield measurement at ≥ 0.5 MA, compared with this model's Bennett-ideal prediction, would settle it:
+     - $y$ ≥ 0.18 with the anchor adiabat confirmed (item 2) would make the anchor case a design candidate;
+     - $y$ ≤ 0.08 kills the family on both adiabats.
+2. **Which adiabat a real column follows.** This is the factor of 3 in $Q$ (1.215 against 3.52 at $y$=1).
+   - The FuZE adiabat comes from a 200 kA, 1 keV, 3 mm column [M]. The anchor is the Shumlak 2020 projection to 2 MA, 32 keV, 120 µm [X].
+   - Measuring $a(I)$ and $T(I)$ along a current ramp at ≥ 0.5 MA would decide between them:
+     - entropy held near the anchor line keeps the anchor case alive;
+     - entropy on or above the FuZE line leaves only the weak long column.
+3. **$m=0$ growth against shear at $a/\rho_i$ = 11-17.** The criterion is $\Delta v/v_A = S_c\,a/\rho_i$, and a one-way flow carrying that shear implies $f_{end}$ ≥ $\Delta v/2v_A$ (`src/stage_c_linear.py`).
+   - At $a/\rho_i$ = 17, the verdict point is consistent with its $f_{end}$=0.2 only if $S_c$ ≤ 0.024. It is consistent with FuZE-Q's measured shear of 0.20 only if $S_c$ ≤ 0.012.
+   - If a resolved simulation or experiment shows $S_c$ ≥ 0.1 at that $a/\rho_i$, the best points need $f_{end}$ ≥ 0.57-0.85. On the FuZE adiabat, $f_{end}$=0.5 already gives $Q$ < 1 (`floor_measured_flow`, 0.93), so the long column would be killed on stability.
+   - The WarpX runs in section 4.3 could not measure $S_c$.
+4. **Flow during the current ramp-down.** Recovery now carries the FuZE-adiabat column across 1: 0.89 at $r$=0, 1.215 at $r$=0.6.
+   - The first pass estimated about 10⁴-10⁵ $m=0$ e-folds in the ramp if the gun flow decays on the transit time. That estimate was not redone with the floor.
+   - If the flow cannot be held through the ramp-down, recovery is lost and the long column falls below 1.
+   - A measurement of $v_z(r,t)$ through a controlled ramp-down on FuZE-class hardware would decide this.
+5. **Compression beyond FuZE-3.** The FuZE-adiabat verdict point needs 1.13 TPa (469× FuZE-3's 2.4 GPa [M]) at $a$ = 713 µm. The anchor point needs 12 TPa (5,016×) at 218 µm.
+   - A demonstrated path to ≥ 100 GPa with the column still quiescent would make the first of these a modest extrapolation.
+   - The anchor case has no such path in sight.
+6. **An end-electrode solution.** The verdict point puts 82 MJ per shot (282 MW mean) into the end electrode. A tungsten end would need an 11 m radius to stay under melt.
+   - The FuZE-adiabat $Q_{eng}$ also depends on recovering that heat at blanket grade: 0.98 without it.
+   - A liquid-metal or vapour-shielded end that survives this, with its heat recovered, would remove the engineering kill. Without one, no point here has an electrode.
+7. **A different alpha-heating response.** In the 0-D model of the first pass, keeping more alpha energy expanded the column and lowered $Q$ (section 4.1). This was not rechecked with the floor.
+   - A driver that holds the radius against alpha heating could raise the long column's $Q$.
+   - Round 3 (`../../r3/sfs-long-column/`) is the place to test it, together with pulses longer than 20 µs.
