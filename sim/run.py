@@ -139,9 +139,11 @@ def status(a):
 def main():
     if len(sys.argv) >= 3 and sys.argv[1] == "_wait":
         return _wait(sys.argv[2])
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
+                                 allow_abbrev=False)
     sub = ap.add_subparsers(dest="what", required=True)
-    s = sub.add_parser("submit", help="run a deck")
+    # no prefix matching: a deck option such as --out must not be taken for --outdir
+    s = sub.add_parser("submit", help="run a deck", allow_abbrev=False)
     s.add_argument("deck")
     s.add_argument("--notify", help="board thread for heavy's finish post")
     s.add_argument("--timeout", type=int, default=1800, help="wall limit, s (default 1800)")
