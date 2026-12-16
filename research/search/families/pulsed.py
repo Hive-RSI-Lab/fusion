@@ -61,7 +61,7 @@ S_FLUENCE = scaling("pulsed_fluence_per_shot", "Yield per shot over chamber area
 S_CLEAR = scaling("pulsed_chamber_clearing", "Chamber clearing and target injection between shots: dry wall "
                   "with Xe fill <= 16 Hz (LIFE), liquid jet pocket <= 6 Hz (HYLIFE-II)",
                   "ICFGAIN,HYLIFE", {"Y_MJ": (0.0, 400.0)}, "E", 1.3,
-                  "designed for 132 MJ (LIFE) and 350 MJ (HYLIFE-II) shots; larger yields are flagged")
+                  "designed for 132 MJ (LIFE) and 350 MJ (HYLIFE-II) shots; larger yields are refused (hard limit chamber_yield)")
 
 # ---------------------------------------------------------------- laser ICF
 S_ICF_MEAS = scaling("icf_target_gain_measured", "Target gain measured on NIF: 1.5 (Dec 2022) to 4.13 "
@@ -95,6 +95,9 @@ def _chamber(ctx, Y_MJ, rep, P_n, R_ch, wall, info):
     A = 4 * math.pi * R_ch ** 2
     fl = Y_MJ / A
     wl = P_n / A
+    # no published chamber takes more than HYLIFE-II's 350 MJ shots (LIFE 132 MJ): above 400 MJ is a hard
+    # limit, not just a flag, so a speculative row cannot win by an unbuilt GJ-class chamber
+    ctx.margin("chamber_yield", Y_MJ / 400.0)
     if wall == "dry":
         ctx.margin("chamber_fluence", fl / ctx.use(S_FLUENCE, 0.4))
         ctx.margin("neutron_wall_load", wl / ctx.use(S_WALL, 4.0))
@@ -165,7 +168,7 @@ LASER_PARAMS = {
     "laser": Param(choices=("dpssl", "flashlamp")),
     "wall": Param(choices=("dry", "liquid")),
     "R_ch": Param(3.0, 12.0, log=True, doc="chamber (first wall) radius, m"),
-    "C_target": Param(0.1, 1e4, log=True, doc="target cost per shot, $"),
+    "C_target": Param(0.3, 1e4, log=True, doc="target cost per shot, $"),
 }
 
 # ---------------------------------------------------------------- MagLIF
@@ -267,7 +270,7 @@ MAGLIF_PARAMS = {
     "f_rec": Param(0.0, 0.5, doc="share of the bank's energy recovered after the shot"),
     "wall": Param(choices=("liquid", "dry")),
     "R_ch": Param(2.0, 10.0, log=True, doc="chamber radius, m"),
-    "C_shot": Param(10.0, 1e4, log=True, doc="transmission line + liner + fuel per shot, $"),
+    "C_shot": Param(30.0, 1e4, log=True, doc="transmission line + liner + fuel per shot, $"),
 }
 
 # ---------------------------------------------------------------- MTF
@@ -279,6 +282,9 @@ S_MTF_COUPLE = scaling("mtf_liner_coupling", "30 % of the liner's kinetic energy
                        "(the rest heats the liquid metal)", "MTF,LAB", {}, "S", 2.0)
 S_MTF_DRIVE = scaling("mtf_piston_drive", "Pistons/pneumatic drive wall plug to liner kinetic energy 50 %, "
                       "recovery of the liner's rebound energy at f_rec", "MTF,LAB", {}, "S", 1.5)
+S_MTF_DWELL = scaling("mtf_dwell", "Burn dwell 0.1 r_f/v: a liner turned round by the target's own pressure "
+                      "spends 3-12 % of r_f/v near peak compression (skeptic D's trajectory integral, lithium "
+                      "to lead liners)", "LAB", {}, "S", 3.0)
 S_MTF_REP = scaling("mtf_rep_rate", "Liquid liner re-forms and a new target is injected at <= 1 Hz "
                     "(General Fusion public design)", "MTF", {}, "S", 2.0)
 S_MTF_COST = scaling("mtf_driver_cost", "Compression system (pistons, valves, pumps) 40 M$ per MJ of liner "
@@ -300,7 +306,7 @@ def mtf_model(p, ctx):
     ph.check_rates(ctx, "DT", T)
     Vf = 4 / 3 * math.pi * rf ** 3
     V0 = 4 / 3 * math.pi * r0 ** 3
-    t_dwell = rf / v
+    t_dwell = ctx.use(S_MTF_DWELL, 0.1) * rf / v
     sv = float(ph.sigv_bh("DT", min(T, 100.0)))
     Y = n ** 2 / 4 * sv * ph.Q_MEV["DT"] * ph.MEV * Vf * t_dwell / 1e6       # MJ
     beta0 = p.get("beta0", 0.1)
@@ -315,8 +321,8 @@ def mtf_model(p, ctx):
     E_liner = max(E_liner, 1e-6)
     f_rec = p.get("f_rec", 0.0)
     eta_drv = ctx.use(S_MTF_DRIVE, 0.5)
-    if not 0 <= f_rec < 1:
-        raise ValueError("geometry: recovered share must be in [0, 1)")
+    if not 0 <= f_rec <= eta_c + 1e-12:
+        raise ValueError("geometry: recovered share must be in [0, coupled share]")
     ctx.margin("rep_rate", rep / ctx.use(S_MTF_REP, 1.0))
     R_ch = p.get("R_ch_over_r0", 3.0) * r0
     P_fus = Y * rep
@@ -341,7 +347,8 @@ MTF_PARAMS = {
     "CR": Param(3.0, 20.0, log=True, doc="radial compression ratio"),
     "v_liner": Param(100.0, 3000.0, log=True, doc="liner implosion speed, m/s"),
     "tau_target": Param(1e-4, 1e-2, log=True, doc="target energy lifetime, s"),
-    "f_rec": Param(0.0, 0.9, doc="share of the liner energy recovered on rebound"),
+    "f_rec": Param(0.0, 0.3, doc="share of the liner energy recovered as work on rebound; at most the 30 % "
+                                 "that coupled to the target, the rest is heat in the liquid metal"),
     "rep": Param(0.05, 2.0, log=True, doc="shots per second"),
 }
 

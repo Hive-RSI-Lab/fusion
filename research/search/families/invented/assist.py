@@ -83,7 +83,6 @@ S_BEAM_HOTION = scaling(
     "citation unverified: TFTR supershots reached Ti/Te 2-3 only transiently at low density with strong "
     "wall conditioning; no burning or high-density plasma has held it")
 
-_ETA_NBI = 0.25          # reactor/plant.py eta_wp["NBI"]; set through heating={"NBI": 1}
 _A_BEAM = 2.0            # deuterium beam
 _E_ALPHA = 3520.0        # keV
 _N_E = 160
@@ -333,7 +332,7 @@ MAGFI_PARAMS = {
     "E_ig": Param(0.02, 1.0, log=True, doc="short-pulse ignitor laser energy per shot, MJ"),
     "rho": Param(100.0, 600.0, log=True, doc="compressed fuel density, g/cc"),
     "alpha": Param(1.5, 3.0, doc="fuel isentrope (pressure over Fermi pressure)"),
-    "eta_h": Param(0.04, 0.12, doc="laser to compressed-fuel energy (hydrodynamic efficiency)"),
+    "eta_h": Param(0.04, 0.10, doc="laser to compressed-fuel energy (hydrodynamic efficiency; 0.10 is the assembly scaling's edge)"),
     "B_seed": Param(2.0, 40.0, log=True, doc="steady seed field at the target from the HTS solenoid, T"),
     "rep": Param(0.5, 16.0, log=True, doc="shots per second"),
     "R_ch": Param(3.0, 10.0, log=True, doc="chamber (first wall) radius, m"),

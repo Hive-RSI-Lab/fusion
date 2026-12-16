@@ -31,6 +31,33 @@ from plant import Assumptions, CostAssumptions, ARC_REF, MU0, RHO_W  # noqa: E40
 
 F_N_DT = plant.F_NEUTRON
 
+# ------------------------------------------------------------------ the harness's plant assumptions
+# Every concept in the search is scored on reactor/plant.py's ledger with plant.py's own house loads,
+# cryoplant, dwell treatment and heating wall-plug efficiencies (Assumptions() defaults: ICRF 0.70,
+# LHCD 0.36, ECRH 0.35, NBI 0.25), so a design's Q_eng sits beside the reactor design's. ETA_HEAT = 0.5
+# switches every heating system to one wall-plug, the convention of reactor/benchmark.md; it is not the
+# default because plant.py's ARC V0 figure (2.41) rests on ICRF at 0.70 and reads 2.00 at 0.5
+# (calibrate.py prints both). Drivers that are not plasma heating (a centrifugal drive, a polywell's
+# electron guns, pulsed-power banks) keep their own efficiencies.
+ETA_HEAT = None
+
+# A pulsed tokamak's cycle, from plant.PULSED_EXAMPLE: 300 s dwell, 60 s ramps up and down.
+PULSE = dict(t_dwell=plant.PULSED_EXAMPLE.t_dwell, t_ramp_up=plant.PULSED_EXAMPLE.t_ramp_up,
+             t_ramp_down=plant.PULSED_EXAMPLE.t_ramp_down)
+
+
+def harness_assumptions(**kw) -> Assumptions:
+    """plant.py's Assumptions with the harness's heating wall-plug (see ETA_HEAT)."""
+    if ETA_HEAT is not None:
+        kw.setdefault("eta_heat", ETA_HEAT)
+    return Assumptions(**kw)
+
+
+def heat_wallplug(system: str) -> float:
+    """Wall-plug efficiency of one heating system under the harness (for families that build their own
+    heating draw): ETA_HEAT, or plant.py's per-system value when ETA_HEAT is None."""
+    return ETA_HEAT if ETA_HEAT is not None else plant.Assumptions().eta_wp[system]
+
 
 # ------------------------------------------------------------------ geometry
 @dataclass(frozen=True)

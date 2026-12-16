@@ -191,7 +191,7 @@ STELLAMAK_PARAMS = {
     "q95": Param(3.0, 6.0, doc="edge safety factor from the total (bootstrap + 3D-coil) transform"),
     "fGW": Param(0.4, 1.5, doc="density over the Greenwald density of the equivalent current"),
     "T": Param(6.0, 25.0, doc="volume-average temperature, keV"),
-    "paux_frac": Param(0.005, 0.1, log=True, doc="heating kept on for control, share of P_fus"),
+    "paux_frac": Param(0.01, 0.1, log=True, doc="heating kept on for control, share of P_fus"),
     "magnet": Param(choices=("hts", "lts")),
 }
 
@@ -255,7 +255,7 @@ LIQ_PARAMS = {
     "iota": Param(0.5, 1.2, doc="rotational transform at r/a = 2/3"),
     "n_avg": Param(0.5, 6.0, log=True, doc="volume-average density, 1e20 m^-3"),
     "T": Param(4.0, 25.0, doc="volume-average temperature, keV"),
-    "paux_frac": Param(0.005, 0.1, log=True, doc="ECRH kept on for control, share of P_fus"),
+    "paux_frac": Param(0.01, 0.1, log=True, doc="ECRH kept on for control, share of P_fus"),
     "magnet": Param(choices=("hts", "lts")),
 }
 

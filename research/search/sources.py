@@ -29,6 +29,8 @@ SOURCES = {
     "ISS04": "H. Yamada et al., Characterization of energy confinement in net-current free plasmas "
              "using the extended International Stellarator Database, Nucl. Fusion 45 (2005) 1684; "
              "as written in arXiv:2004.11426 eq. A1 (via r2).",
+    "MARTIN": "Y.R. Martin et al., Power requirement for accessing the H-mode in ITER, J. Phys. Conf. Ser. "
+              "123 (2008) 012033: P_LH = 0.0488 n_e20^0.717 B_T^0.803 S^0.941 MW (deuterium; scales ~1/A_eff).",
     "TROYON": "F. Troyon et al., Beta limit in tokamaks, Plasma Phys. Control. Fusion 26 (1984) 209.",
     "MENARD": "J.E. Menard et al., Fusion nuclear science facilities and pilot plants based on the "
               "spherical tokamak, Nucl. Fusion 56 (2016) 106023: ST beta_N 4.5-6 and H98 1-1.5 designs.",

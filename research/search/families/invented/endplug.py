@@ -14,7 +14,7 @@ import math
 import numpy as np
 
 from ... import physics as ph
-from ...ledger import Design, Geometry, MU0, plant
+from ...ledger import Design, Geometry, MU0, plant, heat_wallplug
 from ...scaling import scaling
 from ...sources import SOURCES
 from ..base import Family, Param
@@ -24,9 +24,8 @@ from .. import stellarator as st
 MW = 1e-6
 KEV = ph.KEV
 
-# wall-plug efficiencies of the plant heating mix (reactor/plant.py eta_wp), used to blend the
-# DC drive (0.9) with the plug NBI/ECRH into one eta_heat for family 1
-_ETA_NBI, _ETA_ECRH = 0.25, 0.35
+# the plug NBI/ECRH draw at the harness's heating wall-plug (ledger.heat_wallplug) is blended with the
+# DC drive (0.9) into one eta_heat for family 1
 
 SOURCES.setdefault("INV_ENDPLUG_FOWLER", "T.K. Fowler, R.W. Moir, T.C. Simonen, A new simpler way to obtain "
                    "high fusion power gain in tandem mirrors, Nucl. Fusion 57 (2017) 056014 "
@@ -212,7 +211,7 @@ def model_cf_tandem(p, ctx):
            + 4 * mr._end_coil_kAm(Bm * Rm, r_w / math.sqrt(Rm) + shield))
     eta_d = ctx.use(mr.S_CF_DRIVE, 0.9)
     P_heat = P_drive + P_plug
-    P_wp = P_drive / eta_d + P_plug_nbi / _ETA_NBI + P_plug_ec / _ETA_ECRH
+    P_wp = P_drive / eta_d + P_plug_nbi / heat_wallplug("NBI") + P_plug_ec / heat_wallplug("ECRH")
     heating = {"ICRF": P_drive, "NBI": P_plug_nbi, "ECRH": P_plug_ec}
     d = Design(name=p.get("name", "cf_tandem"), geom=Geometry("cylinder", r=r_w, L=L + 2 * L_plug),
                P_fus=P_fus, P_heat=P_heat, f_n=f_n, eta_heat=P_heat / P_wp,
@@ -394,9 +393,11 @@ def model_linked(p, ctx):
     kAm = (2 * mr._coil_kAm(B0, r_w + shield, L_m) + 4 * mr._end_coil_kAm(B_s, a / math.sqrt(Rm) * 1.4 + shield)
            + plant.tf_coil(R_b, a, 1.0, B_s, _GAP, _GAP)["kAm"] * ctx.use(st.S_COIL_LEN, 1.6))
     P_heat = P_nbi + P_ecrh
+    # every magnetic family keeps at least 1 % of P_fus as heating for burn control
+    ctx.margin("heating_floor", 0.01 * P_fus / max(P_heat, 1e-9))
     d = Design(name=p.get("name", "linked_mirror"), geom=geom, P_fus=P_fus, P_heat=P_heat, f_n=f_n,
                heating={"NBI": P_nbi / P_heat, "ECRH": P_ecrh / P_heat},
-               blanket="flibe" if f_n > 0.2 else "thin", magnet=magnet, B0=B0, coil_kAm=kAm, fuel=fuel,
+               blanket="flibe" if f_n > 0.2 else "thin", magnet=magnet, B0=B_s, coil_kAm=kAm, fuel=fuel,
                f_dc=0.0)
     info = dict(P_fus=P_fus, P_n=P_n, P_ch=P_ch, P_fus_hot=P_hot, Q_sci=P_fus / P_heat, T=T,
                 E_mean=s["E_mean"], T_fast_eff=s["Tf"], n_hot=s["n_h"], n_warm=n_w, beta_bend=beta_s,

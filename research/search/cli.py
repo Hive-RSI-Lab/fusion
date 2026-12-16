@@ -1,6 +1,7 @@
 """Command line: validate the models, sweep, report, or score one point.
 
   python3 -m search validate              published machines against the models (table)
+  python3 -m search calibrate             the pinned ARC cases against reactor/plant.py (table)
   python3 -m search families              every family and hybrid, with its parameters
   python3 -m search score KEY [k=v ...]   one design, full record (defaults: mid-range)
   python3 -m search sweep [-n N] ...      Latin hypercube + differential evolution, all families
@@ -59,6 +60,9 @@ def main(argv=None):
     cmd, rest = argv[0], argv[1:]
     if cmd == "validate":
         sys.exit(_validate())
+    if cmd == "calibrate":
+        from .calibrate import main as m
+        sys.exit(m(rest))
     if cmd == "families":
         return _families()
     if cmd == "score":

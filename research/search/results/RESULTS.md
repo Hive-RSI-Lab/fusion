@@ -1,226 +1,310 @@
-# Concept search results (run `full4`)
+# Concept search results (run `full8`)
 
-498,080 evaluations over 44 families and hybrids (4,000 Latin-hypercube points each, then differential evolution on three objectives), 77 s. Every point is scored on the same whole-plant ledger (`reactor/plant.py`).
+8,666,240 evaluations over 44 families and hybrids (4,000 Latin-hypercube points each, then differential evolution on five objectives), 1452 s. Every point is scored on the same whole-plant ledger (`reactor/plant.py`).
 
 **Solid** = feasible (every margin within its limit) and resting only on measured or design-study scalings inside their validity ranges. **Speculative** = feasible only with an unvalidated (S) scaling or outside a scaling's range: listed, never counted as a win.
 
+## Calibration against the plant ledger
+
+The search's tokamak, pinned at `reactor/plant.py`'s reference plasmas and their heating mix (`calibrate.py`):
+
+| case | plant.py Q_eng | family on the case's assumptions | harness Q_eng | harness / plant.py | all heating at 0.5 | within 10% | harness, family's own heating mix |
+|---|---:|---:|---:|---:|---:|---|---:|
+| ARC 2015 | 1.966 | 1.966 | 1.836 | 0.934 | 2.000 | yes | 1.827 |
+| ARC V0 | 2.406 | 2.406 | 2.406 | 1.000 | 2.000 | yes | 1.827 |
+| pulsed example | 2.602 | 2.602 | 2.602 | 1.000 | 2.247 | yes | 2.602 |
+
 ## Families
 
-| family | evaluated | ran | feasible | solid | commonest limiting physics |
-|---|---:|---:|---:|---:|---|
-| centrifugal | 11,320 | 9,430 | 3,555 | 0 | insulator_voltage 3096; end_heat_flux 2444; coil_peak_field 2064 |
-| dpf | 11,320 | 11,320 | 11,320 | 0 | neutron_wall_load 11320 |
-| dpf+dc | 11,320 | 11,320 | 11,320 | 1,978 | neutron_wall_load 11320 |
-| frc_pulsed | 11,320 | 11,320 | 7,347 | 0 | frc_tilt_compression 5919; coil_peak_field 2225; neutron_wall_load 1742 |
-| frc_pulsed+dc | 11,320 | 11,320 | 7,747 | 0 | frc_tilt_compression 6520; coil_peak_field 2143; neutron_wall_load 1408 |
-| frc_pulsed+spin | 11,320 | 11,320 | 7,903 | 0 | frc_tilt_compression 7463; coil_peak_field 1425; radiation_collapse 1295 |
-| frc_pulsed+spin+dc | 11,320 | 11,320 | 8,165 | 0 | frc_tilt_compression 6673; coil_peak_field 2036; radiation_collapse 1453 |
-| frc_steady | 11,320 | 11,320 | 8,743 | 1,717 | frc_tilt_s_over_E 10357; neutron_wall_load 716; coil_peak_field 217 |
-| frc_steady+dc | 11,320 | 11,320 | 8,964 | 1,645 | frc_tilt_s_over_E 10523; neutron_wall_load 472; coil_peak_field 292 |
-| frc_steady+spin | 11,320 | 11,320 | 8,820 | 0 | frc_tilt_s_over_E 10402; neutron_wall_load 664; coil_peak_field 205 |
-| frc_steady+spin+dc | 11,320 | 11,320 | 8,880 | 0 | frc_tilt_s_over_E 10311; neutron_wall_load 719; coil_peak_field 243 |
-| iec | 11,320 | 11,320 | 5,834 | 1,255 | rider_nonequilibrium 5086; grid_heat 3508; space_charge 1613 |
-| iec+dc | 11,320 | 11,320 | 6,045 | 0 | rider_nonequilibrium 5148; grid_heat 3199; space_charge 1623 |
-| inv_aneutronic_cf_bypass | 11,320 | 11,320 | 4,754 | 0 | burning_balance 6151; end_heat_flux 2948; insulator_voltage 1135 |
-| inv_aneutronic_frc_twdec | 11,320 | 11,320 | 6,290 | 0 | end_heat_flux 8512; coil_peak_field 2386; beam_orbit_in_separatrix 422 |
-| inv_assist_hotion_tok | 11,320 | 11,320 | 1,074 | 0 | confinement_H 2376; beam_penetration 2099; hot_ion_balance 1798 |
-| inv_assist_magfi | 11,320 | 11,320 | 3,881 | 0 | fi_ignition 4037; chamber_fluence 3388; chamber_clearing 2409 |
-| inv_compress_frc_vortex | 11,320 | 11,320 | 2,154 | 0 | frc_tilt_sstar 7153; frc_lifetime 2867; rep_rate 826 |
-| inv_compress_frc_zpinch | 11,320 | 11,320 | 3,803 | 0 | frc_tilt_sstar 5282; implosion_time 3413; driver_rep_rate 1761 |
-| inv_endplug_cf_tandem | 11,320 | 11,240 | 4,419 | 0 | insulator_voltage 3927; end_heat_flux 3186; coil_peak_field 2943 |
-| inv_endplug_linked_mirror | 11,320 | 11,062 | 3,776 | 0 | confinement_fren 3870; coil_peak_field 1963; divertor_Psep_R 1723 |
-| inv_small_cu_rfp | 11,320 | 11,320 | 2,230 | 0 | cs_flux 4022; confinement_H 3945; divertor_Psep_R 2224 |
-| inv_small_cu_st | 11,320 | 11,320 | 1,470 | 0 | confinement_H 5800; divertor_Psep_R 3482; tritium_breeding 1723 |
-| inv_wildcard_bs_stellamak | 11,320 | 11,320 | 1,621 | 0 | confinement_H 5052; divertor_Psep_R 3372; external_transform_floor 1362 |
-| inv_wildcard_liquid_stell | 11,320 | 11,320 | 2,786 | 0 | confinement_fren 4265; divertor_Psep_R 3381; coil_peak_field 1709 |
-| laser_icf | 11,320 | 11,320 | 6,251 | 1,121 | laser_rep_rate 4388; target_gain 3372; chamber_fluence 1693 |
-| maglif | 11,320 | 11,320 | 6,002 | 0 | driver_rep_rate 8413; chamber_fluence 2907 |
-| mirror | 11,320 | 7,365 | 5,277 | 4,517 | coil_peak_field 5090; fast_ion_flr 1395; beta 880 |
-| mtf | 11,320 | 11,320 | 6,403 | 0 | rep_rate 4766; target_lifetime 4137; chamber_fluence 2417 |
-| stellarator | 11,320 | 11,320 | 1,741 | 9 | confinement_fren 5634; divertor_Psep_R 3563; coil_peak_field 1153 |
-| stellarator+fuel | 11,320 | 11,320 | 1,598 | 4 | confinement_fren 5740; divertor_Psep_R 2505; radiation_collapse 1208 |
-| stellarator+hotion | 11,320 | 11,320 | 1,375 | 4 | confinement_fren 4420; divertor_Psep_R 3829; ion_heating_balance 1825 |
-| stellarator+spin | 11,320 | 11,320 | 1,739 | 0 | confinement_fren 4528; divertor_Psep_R 4515; coil_peak_field 1176 |
-| tandem | 11,320 | 11,306 | 6,595 | 0 | beta 4362; neutron_wall_load 3530; coil_peak_field 3414 |
-| tokamak | 11,320 | 11,162 | 1,610 | 748 | divertor_Psep_R 3295; confinement_H 2985; cs_flux 1924 |
-| tokamak+fuel | 11,320 | 11,183 | 1,688 | 796 | confinement_H 4271; divertor_Psep_R 2411; cs_flux 1303 |
-| tokamak+fuel+dc | 11,320 | 11,116 | 1,598 | 0 | confinement_H 4288; divertor_Psep_R 2359; cs_flux 1264 |
-| tokamak+fuel+mirrorwall | 11,320 | 11,099 | 1,540 | 0 | confinement_H 4174; divertor_Psep_R 2568; vertical_stability 1416 |
-| tokamak+hotion | 11,320 | 11,140 | 1,442 | 547 | divertor_Psep_R 3756; confinement_H 3035; cs_flux 1274 |
-| tokamak+spin | 11,320 | 11,140 | 1,586 | 0 | divertor_Psep_R 3959; confinement_H 2771; cs_flux 1667 |
-| zpinch_sfs | 11,320 | 10,446 | 7,888 | 1,741 | electrode_heat_load 9111; radiation_collapse 1335 |
-| zpinch_sfs+dc | 11,320 | 10,754 | 7,748 | 1,492 | electrode_heat_load 9748; radiation_collapse 1006 |
-| zpinch_sfs+spin | 11,320 | 10,443 | 7,679 | 0 | electrode_heat_load 9149; radiation_collapse 1294 |
-| zpinch_sfs+spin+dc | 11,320 | 10,517 | 7,897 | 0 | electrode_heat_load 9139; radiation_collapse 1378 |
+Counts are over the Latin hypercube, an even sample of each family's box; the last column is the differential-evolution evaluations on top.
+
+| family | sampled | ran | feasible | solid | commonest limiting physics | DE evaluations |
+|---|---:|---:|---:|---:|---|---:|
+| centrifugal | 4,000 | 2,527 | 681 | 0 | insulator_voltage 1097; coil_peak_field 804; end_heat_flux 487 | 192,960 |
+| dpf | 4,000 | 4,000 | 4,000 | 0 | neutron_wall_load 4000 | 192,960 |
+| dpf+dc | 4,000 | 4,000 | 4,000 | 345 | neutron_wall_load 4000 | 192,960 |
+| frc_pulsed | 4,000 | 4,000 | 2,330 | 0 | frc_tilt_compression 3439; radiation_collapse 238; coil_peak_field 232 | 192,960 |
+| frc_pulsed+dc | 4,000 | 4,000 | 2,327 | 0 | frc_tilt_compression 3451; coil_peak_field 292; radiation_collapse 238 | 192,960 |
+| frc_pulsed+spin | 4,000 | 4,000 | 2,332 | 0 | frc_tilt_compression 3473; coil_peak_field 266; radiation_collapse 236 | 192,960 |
+| frc_pulsed+spin+dc | 4,000 | 4,000 | 2,325 | 0 | frc_tilt_compression 3435; coil_peak_field 301; radiation_collapse 238 | 192,960 |
+| frc_steady | 4,000 | 4,000 | 2,862 | 56 | frc_tilt_s_over_E 3570; neutron_wall_load 229; coil_peak_field 173 | 192,960 |
+| frc_steady+dc | 4,000 | 4,000 | 2,896 | 31 | frc_tilt_s_over_E 3736; coil_peak_field 175; neutron_wall_load 58 | 192,960 |
+| frc_steady+spin | 4,000 | 4,000 | 2,861 | 0 | frc_tilt_s_over_E 3710; coil_peak_field 168; neutron_wall_load 76 | 192,960 |
+| frc_steady+spin+dc | 4,000 | 4,000 | 2,872 | 0 | frc_tilt_s_over_E 3710; coil_peak_field 180; neutron_wall_load 68 | 192,960 |
+| iec | 4,000 | 4,000 | 1,194 | 11 | rider_nonequilibrium 1710; grid_heat 1122; space_charge 878 | 192,960 |
+| iec+dc | 4,000 | 4,000 | 1,183 | 0 | rider_nonequilibrium 1693; grid_heat 1099; space_charge 901 | 192,960 |
+| inv_aneutronic_cf_bypass | 4,000 | 4,000 | 782 | 0 | burning_balance 1658; end_heat_flux 982; insulator_voltage 875 | 192,960 |
+| inv_aneutronic_frc_twdec | 4,000 | 4,000 | 570 | 0 | end_heat_flux 3875; coil_peak_field 78; beam_orbit_in_separatrix 47 | 192,960 |
+| inv_assist_hotion_tok | 4,000 | 4,000 | 3 | 0 | beam_penetration 919; hot_ion_balance 756; radial_build 661 | 192,960 |
+| inv_assist_magfi | 4,000 | 4,000 | 450 | 0 | fi_ignition 2060; chamber_fluence 859; coil_peak_field 373 | 192,960 |
+| inv_compress_frc_vortex | 4,000 | 4,000 | 24 | 0 | frc_tilt_sstar 2936; frc_lifetime 899; chamber_yield 83 | 192,960 |
+| inv_compress_frc_zpinch | 4,000 | 4,000 | 429 | 0 | frc_tilt_sstar 1752; implosion_time 1746; driver_rep_rate 256 | 192,960 |
+| inv_endplug_cf_tandem | 4,000 | 3,927 | 1,263 | 0 | insulator_voltage 1649; coil_peak_field 1518; end_heat_flux 647 | 192,960 |
+| inv_endplug_linked_mirror | 4,000 | 3,805 | 889 | 0 | confinement_fren 1061; coil_peak_field 869; coil_gap 832 | 192,960 |
+| inv_small_cu_rfp | 4,000 | 4,000 | 104 | 0 | cs_flux 2005; confinement_H 1396; divertor_Psep_R 306 | 192,960 |
+| inv_small_cu_st | 4,000 | 4,000 | 19 | 0 | confinement_H 2750; divertor_Psep_R 1069; beta 75 | 192,960 |
+| inv_wildcard_bs_stellamak | 4,000 | 4,000 | 33 | 0 | confinement_H 1695; external_transform_floor 1202; divertor_Psep_R 921 | 192,960 |
+| inv_wildcard_liquid_stell | 4,000 | 4,000 | 92 | 0 | confinement_fren 2063; divertor_Psep_R 1327; beta 294 | 192,960 |
+| laser_icf | 4,000 | 4,000 | 1,684 | 31 | laser_rep_rate 1945; target_gain 1464; chamber_fluence 297 | 192,960 |
+| maglif | 4,000 | 4,000 | 1,366 | 0 | driver_rep_rate 3093; chamber_fluence 585; chamber_yield 322 | 192,960 |
+| mirror | 4,000 | 1,748 | 993 | 962 | coil_peak_field 1368; fast_ion_flr 338; beta 42 | 192,960 |
+| mtf | 4,000 | 4,000 | 2,080 | 0 | target_lifetime 2317; rep_rate 1682; chamber_fluence 1 | 192,960 |
+| stellarator | 4,000 | 4,000 | 83 | 1 | confinement_fren 2297; divertor_Psep_R 1174; beta 284 | 192,960 |
+| stellarator+fuel | 4,000 | 4,000 | 17 | 0 | confinement_fren 2445; radiation_collapse 1112; divertor_Psep_R 297 | 192,960 |
+| stellarator+hotion | 4,000 | 4,000 | 14 | 0 | confinement_fren 1457; divertor_Psep_R 1327; ion_heating_balance 845 | 192,960 |
+| stellarator+spin | 4,000 | 4,000 | 125 | 0 | confinement_fren 1839; divertor_Psep_R 1531; coil_peak_field 276 | 192,960 |
+| tandem | 4,000 | 3,990 | 1,760 | 0 | coil_peak_field 1664; neutron_wall_load 1557; beta 769 | 192,960 |
+| tokamak | 4,000 | 3,849 | 17 | 13 | divertor_Psep_R 1055; cs_flux 976; confinement_H 731 | 192,960 |
+| tokamak+fuel | 4,000 | 3,862 | 20 | 10 | LH_threshold 2290; divertor_Psep_R 451; radial_build 420 | 192,960 |
+| tokamak+fuel+dc | 4,000 | 3,821 | 13 | 0 | LH_threshold 2271; divertor_Psep_R 474; radial_build 405 | 192,960 |
+| tokamak+fuel+mirrorwall | 4,000 | 3,799 | 21 | 0 | LH_threshold 2126; divertor_Psep_R 524; radial_build 397 | 192,960 |
+| tokamak+hotion | 4,000 | 3,817 | 5 | 2 | divertor_Psep_R 1205; cs_flux 920; confinement_H 718 | 192,960 |
+| tokamak+spin | 4,000 | 3,822 | 17 | 0 | divertor_Psep_R 1337; cs_flux 922; confinement_H 642 | 192,960 |
+| zpinch_sfs | 4,000 | 3,584 | 2,649 | 293 | electrode_heat_load 2930; radiation_collapse 654 | 192,960 |
+| zpinch_sfs+dc | 4,000 | 3,579 | 2,614 | 133 | electrode_heat_load 2912; radiation_collapse 667 | 192,960 |
+| zpinch_sfs+spin | 4,000 | 3,578 | 2,599 | 0 | electrode_heat_load 2902; radiation_collapse 676 | 192,960 |
+| zpinch_sfs+spin+dc | 4,000 | 3,598 | 2,605 | 0 | electrode_heat_load 2938; radiation_collapse 660 | 192,960 |
 
 ## Ranked: best feasible design per family
 
-Tokamak baseline (best solid tokamak, counting a tokamak+fuel that chose D-T as a tokamak): Q_eng = 4.15.
+Tokamak baseline (best solid tokamak, counting a tokamak+fuel that chose D-T as a tokamak): Q_eng = 4.36 with plant.py's per-system heating wall-plugs; 4.1 with every heating system at 0.5 (for the design shown). Each row shows the cheapest design within 1 % of its family's best Q_eng, so a row's Q_eng can sit up to 1 % under that best; the baseline and the beats compare the bests. Best solid stellarator: Q_eng 3.77; 4.05 with every heating system at 0.5, so the tokamak's lead depends on its ICRF heating at 0.70 (the stellarator's ECRH is 0.35) and on the divertor limit (see the README).
 
-| # | family | class | fuel | Q_eng | Q_sci | P_net MW | overnight M$ | COE $/MWh | size m | limiting | least certain (1σ push → Q_eng) |
-|---:|---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | tokamak | solid | DT | 4.15 | 99 | 934 | 11855 | 215 | 7.6 | divertor_Psep_R 0.93 | psep_over_R → infeasible |
-| 2 | tokamak+fuel | solid | DT | 4.15 | 99 | 934 | 11855 | 215 | 7.6 | divertor_Psep_R 0.93 | psep_over_R → infeasible |
-| 3 | tokamak+hotion | solid | DT | 4.15 | 99 | 934 | 11855 | 215 | 7.6 | divertor_Psep_R 0.93 | psep_over_R → infeasible |
-| 4 | stellarator | solid | DT | 1.93 | 29.2 | 255 | 4306 | 298 | 7.9 | confinement_fren 0.95 | stell_coil_gap → infeasible |
-| 5 | stellarator+fuel | solid | DT | 1.93 | 29.2 | 255 | 4306 | 298 | 7.9 | confinement_fren 0.95 | stell_coil_gap → infeasible |
-| 6 | stellarator+hotion | solid | DT | 1.93 | 29.2 | 255 | 4306 | 298 | 7.9 | confinement_fren 0.95 | stell_coil_gap → infeasible |
-| 7 | laser_icf | solid | DT | 0.327 | 4.2 | -166 | 33209000 | – | 2.5 | laser_rep_rate 0.97 | laser_rep_dpssl → infeasible |
-| 8 | mirror | solid | DT | 0.216 | 0.0669 | -2423 | 7636 | – | 2.7 | fast_ion_flr 0.84 | mirror_flr → infeasible |
-| 9 | frc_steady+dc | solid | DT | 0.192 | 1.83e-10 | -7641 | 16864 | – | 2 | frc_tilt_s_over_E 0.11 | dc_open → 0.171 |
-| 10 | frc_steady | solid | DT | 0.0995 | 3.49e-12 | -12504 | 21252 | – | 2.6 | frc_tilt_s_over_E 0.15 | frc_c2_tau_E → 0.0994 |
-| 11 | zpinch_sfs+dc | solid | DDcat | 0.0554 | 2.54e-11 | -13 | 853 | – | 1.6 | electrode_heat_load 0.71 | bennett_relation → infeasible |
-| 12 | zpinch_sfs | solid | DT | 0.052 | 4.22e-10 | -12 | 931 | – | 2.4 | electrode_heat_load 0.99 | bennett_relation → infeasible |
-| 13 | dpf+dc | solid | DDcat | 0.0271 | 1.33e-06 | -11 | 865 | – | 1.8 | neutron_wall_load 0.00 | dpf_bank_energy → 0.0123 |
-| 14 | iec | solid | DD | 0.001 | 1.22e-08 | -8 | 772 | – | 1 | grid_heat 0.03 | iec_gridded_rate → 0.001 |
-| 15 | inv_assist_magfi | speculative | DT | 5.64 | 870 | 7889 | 62083 | 131 | 7.9 | chamber_fluence 0.98 | inv_assist_magfi_coupling → infeasible |
-| 16 | inv_endplug_linked_mirror | speculative | DT | 4.7 | 1.65e+03 | 1376 | 17269 | 218 | 9.3 | divertor_Psep_R 0.93 | inv_endplug_link_iss04 → infeasible |
-| 17 | inv_wildcard_liquid_stell | speculative | DT | 4.63 | 190 | 8756 | 52364 | 104 | 16 | sudo_density 0.98 | line_radiation → infeasible |
-| 18 | tokamak+fuel+dc | speculative | DT | 4.46 | 92.6 | 1268 | 14678 | 198 | 7.6 | tf_peak_field 0.97 | cs_flux → infeasible |
-| 19 | tokamak+fuel | speculative | DT | 4.43 | 77.8 | 2227 | 21274 | 164 | 8.5 | tf_peak_field 0.97 | synchrotron_albajar → infeasible |
-| 20 | tokamak+hotion | speculative | DT | 4.37 | 95.4 | 1111 | 12288 | 188 | 7.2 | confinement_H 0.96 | synchrotron_albajar → infeasible |
-| 21 | tokamak+spin | speculative | DT | 4.34 | 89.9 | 1642 | 17082 | 178 | 8.5 | divertor_Psep_R 0.87 | spin_polarised → infeasible |
-| 22 | inv_wildcard_bs_stellamak | speculative | DT | 4.11 | 182 | 589 | 9162 | 266 | 6.2 | divertor_Psep_R 0.97 | inv_wildcard_conf_blend → infeasible |
-| 23 | tokamak | speculative | DT | 4.07 | 85.9 | 581 | 7536 | 218 | 5.9 | greenwald 0.94 | line_radiation → infeasible |
-| 24 | laser_icf | speculative | DT | 4.02 | 150 | 1423 | 11294 | 132 | 3.4 | chamber_clearing 0.99 | icf_direct_drive → infeasible |
-| 25 | tandem | speculative | DT | 4.02 | 67.2 | 6195 | 38850 | 114 | 14 | neutron_wall_load 0.96 | neutron_wall_load → infeasible |
-| 26 | tokamak+fuel+mirrorwall | speculative | DT | 4.02 | 95.6 | 970 | 13080 | 228 | 8 | cs_flux 0.98 | line_radiation → infeasible |
-| 27 | stellarator+fuel | speculative | DT | 3.66 | 97.2 | 1023 | 11163 | 186 | 8.6 | coil_peak_field 0.85 | line_radiation → infeasible |
-| 28 | stellarator+spin | speculative | DT | 3.61 | 87.6 | 775 | 8234 | 181 | 7.2 | coil_gap 0.97 | spin_polarised → infeasible |
-| 29 | stellarator+hotion | speculative | DT | 3.61 | 99.8 | 1324 | 14849 | 190 | 10 | coil_peak_field 0.95 | line_radiation → infeasible |
-| 30 | stellarator | speculative | DT | 3.61 | 99.8 | 1324 | 14849 | 190 | 10 | coil_peak_field 0.95 | line_radiation → infeasible |
-| 31 | mtf | speculative | DT | 3.04 | 4.59 | 72 | 4077 | 899 | 2.2 | chamber_fluence 0.89 | mtf_adiabatic_compression → infeasible |
-| 32 | inv_small_cu_rfp | speculative | DT | 2.23 | 175 | 353 | 6630 | 308 | 7.7 | cs_flux 0.98 | inv_small_rfp_ohmic → infeasible |
-| 33 | inv_aneutronic_frc_twdec | speculative | DHe3 | 1.85 | 17.6 | 14810 | 122510 | 138 | 12 | coil_peak_field 0.38 | inv_aneutronic_frc_beam_sustain → 0.831 |
-| 34 | maglif | speculative | DT | 1.8 | 43.1 | 33 | 169530 | 77767 | 5.2 | driver_rep_rate 1.00 | maglif_design_yield → infeasible |
-| 35 | centrifugal | speculative | DT | 1.1 | 3.31 | 4 | 1550 | 6640 | 3 | insulator_voltage 0.98 | centrifugal_insulator → infeasible |
-| 36 | iec+dc | speculative | DT | 0.927 | 0.646 | -15444 | 1382100 | – | 4.6 | rider_nonequilibrium 0.98 | rider_nonequilibrium → infeasible |
-| 37 | inv_endplug_cf_tandem | speculative | DT | 0.882 | 2.5 | -7 | 2687 | – | 4 | end_heat_flux 0.98 | end_heat_flux → infeasible |
-| 38 | frc_pulsed+dc | speculative | DT | 0.794 | 1.23 | -55 | 4554 | – | 1.6 | coil_peak_field 0.98 | frc_slough_tau_N → infeasible |
-| 39 | frc_pulsed+spin+dc | speculative | DT | 0.721 | 1.2 | -58 | 3804 | – | 1.5 | coil_peak_field 0.93 | frc_slough_tau_N → infeasible |
-| 40 | frc_pulsed | speculative | DT | 0.706 | 1.17 | -79 | 4638 | – | 1.8 | coil_peak_field 0.90 | frc_slough_tau_N → infeasible |
-| 41 | frc_pulsed+spin | speculative | DT | 0.662 | 0.953 | -338 | 14494 | – | 3 | neutron_wall_load 0.82 | frc_slough_tau_N → infeasible |
-| 42 | inv_assist_hotion_tok | speculative | DT | 0.64 | 5.7 | -387 | 12398 | – | 8.3 | beam_penetration 0.98 | inv_assist_nbi_stopping → infeasible |
-| 43 | iec | speculative | DT | 0.632 | 0.793 | -146020 | 2311200 | – | 4.7 | rider_nonequilibrium 1.00 | rider_nonequilibrium → infeasible |
-| 44 | inv_aneutronic_cf_bypass | speculative | DHe3 | 0.415 | 7.65e-08 | -62 | 1842 | – | 3 | burning_balance 1.00 | end_heat_flux → infeasible |
-| 45 | inv_small_cu_st | speculative | DT | 0.41 | 3.2 | -255 | 3748 | – | 5.2 | tritium_breeding 0.97 | psep_over_R → infeasible |
-| 46 | frc_steady+spin+dc | speculative | DT | 0.345 | 1.22 | -23953 | 83028 | – | 14 | frc_tilt_s_over_E 1.00 | frc_s_over_e → infeasible |
-| 47 | dpf+dc | speculative | DT | 0.34 | 0.00124 | -309 | 1285 | – | 2.5 | neutron_wall_load 0.00 | dpf_bank_energy → 0.331 |
-| 48 | dpf | speculative | DT | 0.34 | 0.00124 | -309 | 1125 | – | 0.69 | neutron_wall_load 0.01 | dpf_bank_energy → 0.331 |
-| 49 | frc_steady+dc | speculative | DT | 0.288 | 0.786 | -25370 | 75905 | – | 15 | frc_tilt_s_over_E 0.97 | frc_s_over_e → infeasible |
-| 50 | frc_steady+spin | speculative | DT | 0.254 | 1.4 | -30621 | 85014 | – | 15 | frc_tilt_s_over_E 1.00 | frc_s_over_e → infeasible |
-| 51 | mirror | speculative | DT | 0.222 | 0.131 | -2126 | 7709 | – | 3 | coil_peak_field 0.91 | mirror_coil_hts → infeasible |
-| 52 | zpinch_sfs+dc | speculative | DT | 0.21 | 3.89e-06 | -22 | 982 | – | 0.89 | electrode_heat_load 0.96 | sfs_adiabatic_radius → infeasible |
-| 53 | zpinch_sfs | speculative | DT | 0.208 | 2.31e-06 | -21 | 1126 | – | 2 | electrode_heat_load 0.99 | sfs_adiabatic_radius → infeasible |
-| 54 | zpinch_sfs+spin+dc | speculative | DT | 0.208 | 3.46e-06 | -21 | 1126 | – | 2 | electrode_heat_load 0.99 | sfs_adiabatic_radius → infeasible |
-| 55 | zpinch_sfs+spin | speculative | DT | 0.208 | 3.46e-06 | -21 | 1126 | – | 2 | electrode_heat_load 0.99 | sfs_adiabatic_radius → infeasible |
-| 56 | frc_steady | speculative | DT | 0.193 | 0.845 | -37505 | 86916 | – | 15 | frc_tilt_s_over_E 0.98 | frc_s_over_e → infeasible |
-| 57 | inv_compress_frc_vortex | speculative | DT | 0.168 | 1.67e-05 | -568 | 19567 | – | 11 | rep_rate 0.94 | mtf_rep_rate → infeasible |
-| 58 | inv_compress_frc_zpinch | speculative | DT | 0.143 | 2.58e-05 | -75 | 23081 | – | 2 | frc_tilt_sstar 0.99 | inv_compress_frc_tilt_sstar → infeasible |
+The last column pushes the fixed design shown, which usually sits on several limits at once, so 'infeasible' there means that design breaks, not that the family does: re-optimised under the same push, the solid tokamak and stellarator lose only a few per cent (`REVIEW.md`, round 5).
+
+| # | family | class | fuel | Q_eng | Q_sci | P_fus MW | P_net MW | overnight M$ | M$ per net MWe | Q_eng at ≤500 MW fusion | COE $/MWh | size m | limiting | least certain (1σ push → Q_eng) |
+|---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| 1 | tokamak+hotion | solid | DT | 4.33 | 99.7 | 2926 | 1009 | 10843 | 10.7 | 2.98 | 181 | 6.6 | neutron_wall_load 0.99 | line_radiation → infeasible |
+| 2 | tokamak+fuel | solid | DT | 4.32 | 99.6 | 3071 | 1059 | 11342 | 10.7 | 2.99 | 181 | 6.8 | divertor_Psep_R 1.00 | line_radiation → infeasible |
+| 3 | tokamak | solid | DT | 4.31 | 98.6 | 2939 | 1013 | 10884 | 10.7 | 2.98 | 181 | 6.6 | neutron_wall_load 1.00 | line_radiation → infeasible |
+| 4 | stellarator+hotion | solid | DT | 3.81 | 99.9 | 3092 | 1077 | 9450 | 8.77 | 2.21 | 151 | 8 | beta 1.00 | line_radiation → infeasible |
+| 5 | stellarator | solid | DT | 3.77 | 100 | 2931 | 1017 | 9179 | 9.02 | 2.19 | 156 | 8 | beta 1.00 | line_radiation → infeasible |
+| 6 | stellarator+fuel | solid | DT | 3.77 | 100 | 2931 | 1017 | 9179 | 9.02 | 2.19 | 156 | 8 | beta 1.00 | line_radiation → infeasible |
+| 7 | laser_icf | solid | DT | 0.324 | 4.18 | 124 | -146 | 3702 | – | 0.324 | – | 2.7 | laser_rep_rate 0.92 | laser_rep_dpssl → infeasible |
+| 8 | mirror | solid | DT | 0.216 | 0.0647 | 32 | -1356 | 4727 | – | 0.216 | – | 2.2 | fast_ion_flr 0.79 | mirror_flr → infeasible |
+| 9 | frc_steady+dc | solid | DDcat | 0.191 | 3.21e-11 | 0 | -866 | 2593 | – | 0.191 | – | 1 | frc_tilt_s_over_E 0.15 | dc_open → 0.169 |
+| 10 | frc_steady | solid | DT | 0.0985 | 4.42e-10 | 0 | -846 | 2159 | – | 0.0985 | – | 1.1 | frc_tilt_s_over_E 0.19 | frc_c2_tau_E → 0.0965 |
+| 11 | zpinch_sfs+dc | solid | DDcat | 0.0583 | 2.61e-11 | 0 | -13 | 792 | – | 0.0583 | – | 0.77 | electrode_heat_load 0.91 | bennett_relation → infeasible |
+| 12 | zpinch_sfs | solid | DT | 0.0556 | 5.75e-10 | 0 | -13 | 792 | – | 0.0556 | – | 0.78 | electrode_heat_load 0.95 | bennett_relation → infeasible |
+| 13 | dpf+dc | solid | DDcat | 0.0271 | 1.33e-06 | 0 | -11 | 766 | – | 0.0271 | – | 0.29 | neutron_wall_load 0.00 | dpf_bank_energy → 0.0123 |
+| 14 | iec | solid | DD | 0.00101 | 9.59e-09 | 0 | -8 | 749 | – | 0.00101 | – | 0.17 | grid_heat 1.00 | iec_grid_radiative → infeasible |
+| 15 | inv_assist_magfi | speculative | DT | 5.06 | 443 | 2358 | 887 | 7831 | 8.83 | 4.19 | 146 | 2.6 | chamber_yield 1.00 | inv_assist_magfi_coupling → infeasible |
+| 16 | tokamak+fuel+dc | speculative | DT | 4.71 | 99.9 | 4179 | 1536 | 14397 | 9.38 | 3.38 | 160 | 6.9 | divertor_Psep_R 1.00 | synchrotron_albajar → infeasible |
+| 17 | tokamak+spin | speculative | DT | 4.65 | 99.4 | 8404 | 2950 | 23785 | 8.06 | 3.12 | 140 | 8.5 | vertical_stability 0.99 | spin_polarised → infeasible |
+| 18 | tokamak | speculative | DT | 4.63 | 98.5 | 7739 | 2721 | 21770 | 8 | 2.99 | 139 | 8.4 | confinement_H 1.00 | synchrotron_albajar → infeasible |
+| 19 | tokamak+fuel | speculative | DT | 4.62 | 99 | 7724 | 2711 | 21812 | 8.04 | 3 | 140 | 8.4 | cs_flux 1.00 | synchrotron_albajar → infeasible |
+| 20 | tokamak+hotion | speculative | DT | 4.62 | 99 | 7724 | 2711 | 21812 | 8.04 | 3.02 | 140 | 8.4 | cs_flux 1.00 | synchrotron_albajar → infeasible |
+| 21 | tokamak+fuel+mirrorwall | speculative | DT | 4.55 | 99.8 | 6648 | 2329 | 21051 | 9.04 | 3.04 | 155 | 8.5 | divertor_Psep_R 0.99 | sync_wall_reflectivity → infeasible |
+| 22 | tandem | speculative | DT | 4.25 | 76 | 17841 | 7253 | 43365 | 5.98 | 2.64 | 109 | 15 | neutron_wall_load 1.00 | neutron_wall_load → infeasible |
+| 23 | inv_wildcard_liquid_stell | speculative | DT | 4.09 | 99.8 | 44278 | 15793 | 95595 | 6.05 | 1.86 | 105 | 21 | liquid_surface_heat 1.00 | line_radiation → infeasible |
+| 24 | inv_wildcard_bs_stellamak | speculative | DT | 3.88 | 99.8 | 1264 | 443 | 5694 | 12.8 | 1.89 | 214 | 4.7 | divertor_Psep_R 1.00 | inv_wildcard_conf_blend → infeasible |
+| 25 | stellarator+fuel | speculative | DT | 3.85 | 100 | 30844 | 10777 | 74487 | 6.91 | 2.2 | 123 | 25 | neutron_wall_load 1.00 | line_radiation → infeasible |
+| 26 | stellarator+spin | speculative | DT | 3.85 | 100 | 30840 | 10776 | 73340 | 6.81 | 2.21 | 121 | 25 | neutron_wall_load 1.00 | spin_polarised → infeasible |
+| 27 | stellarator | speculative | DT | 3.85 | 100 | 30829 | 10772 | 74459 | 6.91 | 2.19 | 123 | 25 | beta 1.00 | line_radiation → infeasible |
+| 28 | stellarator+hotion | speculative | DT | 3.85 | 100 | 30832 | 10773 | 74322 | 6.9 | 2.21 | 122 | 25 | neutron_wall_load 1.00 | line_radiation → infeasible |
+| 29 | laser_icf | speculative | DT | 3.84 | 135 | 2400 | 836 | 7606 | 9.1 | 3.39 | 150 | 2.6 | chamber_clearing 1.00 | icf_direct_drive → infeasible |
+| 30 | inv_endplug_linked_mirror | speculative | DT | 3.76 | 99.7 | 9972 | 3457 | 39319 | 11.4 | 1.2 | 197 | 13 | heating_floor 1.00 | inv_endplug_link_iss04 → infeasible |
+| 31 | inv_small_cu_rfp | speculative | DT | 2.65 | 99 | 2025 | 548 | 5526 | 10.1 | 1.63 | 168 | 6.5 | divertor_Psep_R 1.00 | inv_small_rfp_confinement → infeasible |
+| 32 | inv_aneutronic_frc_twdec | speculative | DHe3 | 1.97 | 18.8 | 64642 | 17422 | 133370 | 7.66 | 0.245 | 128 | 13 | end_heat_flux 0.71 | inv_aneutronic_frc_product_orbit → infeasible |
+| 33 | centrifugal | speculative | DT | 1.46 | 4.36 | 128 | 26 | 2043 | 78.1 | 1.46 | 1316 | 3.2 | insulator_voltage 1.00 | centrifugal_insulator → infeasible |
+| 34 | maglif | speculative | DT | 1.3 | 17.4 | 40 | 4 | 2675 | 597 | 1.3 | 9575 | 2.6 | chamber_yield 1.00 | maglif_design_yield → infeasible |
+| 35 | inv_endplug_cf_tandem | speculative | DT | 1.28 | 3.9 | 152 | 22 | 2913 | 134 | 1.28 | 2290 | 4.2 | insulator_voltage 1.00 | centrifugal_insulator → infeasible |
+| 36 | inv_assist_hotion_tok | speculative | DT | 1.21 | 14.1 | 1807 | 157 | 12417 | 79 | 0.576 | 1317 | 9 | vertical_stability 1.00 | inv_assist_nbi_stopping → infeasible |
+| 37 | frc_pulsed+spin+dc | speculative | DT | 1.02 | 1.88 | 218 | 3 | 3566 | 1.42e+03 | 1.02 | 22029 | 1.5 | neutron_wall_load 1.00 | spin_polarised → infeasible |
+| 38 | iec+dc | speculative | DT | 1.01 | 0.814 | 303790 | 2330 | 3070200 | 1.32e+03 | 0.708 | 20187 | 4.8 | rider_nonequilibrium 1.00 | rider_nonequilibrium → infeasible |
+| 39 | frc_pulsed+spin | speculative | DT | 0.906 | 1.89 | 181 | -13 | 2886 | – | 0.906 | – | 1.4 | neutron_wall_load 1.00 | spin_polarised → infeasible |
+| 40 | frc_pulsed+dc | speculative | DT | 0.904 | 1.53 | 200 | -17 | 3410 | – | 0.904 | – | 1.4 | coil_peak_field 1.00 | neutron_wall_load → infeasible |
+| 41 | frc_pulsed | speculative | DT | 0.82 | 1.53 | 193 | -31 | 3263 | – | 0.82 | – | 1.4 | neutron_wall_load 1.00 | neutron_wall_load → infeasible |
+| 42 | mtf | speculative | DT | 0.685 | 1.77 | 227 | -65 | 7498 | – | 0.685 | – | 2 | chamber_fluence 1.00 | mtf_liner_coupling → infeasible |
+| 43 | iec | speculative | DT | 0.635 | 0.796 | 246280 | -137730 | 2209000 | – | 0.374 | – | 4.8 | rider_nonequilibrium 1.00 | rider_nonequilibrium → infeasible |
+| 44 | inv_small_cu_st | speculative | DT | 0.607 | 5.36 | 570 | -182 | 4975 | – | 0.569 | – | 6 | confinement_H 1.00 | psep_over_R → infeasible |
+| 45 | inv_aneutronic_cf_bypass | speculative | DHe3 | 0.444 | 1.06e-06 | 0 | -71 | 1836 | – | 0.444 | – | 2.9 | burning_balance 1.00 | end_heat_flux → infeasible |
+| 46 | frc_steady+spin+dc | speculative | DT | 0.374 | 1.44 | 13646 | -24728 | 94177 | – | 0.253 | – | 16 | frc_tilt_s_over_E 0.98 | frc_s_over_e → infeasible |
+| 47 | dpf+dc | speculative | DT | 0.336 | 0.00124 | 0 | -214 | 1002 | – | 0.336 | – | 0.35 | neutron_wall_load 0.03 | dpf_bank_energy → 0.324 |
+| 48 | dpf | speculative | DT | 0.336 | 0.00134 | 0 | -213 | 1001 | – | 0.336 | – | 0.32 | neutron_wall_load 0.04 | dpf_bank_energy → 0.324 |
+| 49 | frc_steady+dc | speculative | DT | 0.303 | 0.87 | 8818 | -29163 | 90484 | – | 0.238 | – | 16 | frc_tilt_s_over_E 0.97 | frc_s_over_e → infeasible |
+| 50 | frc_steady+spin | speculative | DT | 0.259 | 1.44 | 13876 | -29742 | 84106 | – | 0.157 | – | 16 | frc_tilt_s_over_E 0.98 | frc_s_over_e → infeasible |
+| 51 | mirror | speculative | DT | 0.233 | 0.204 | 133 | -1759 | 6753 | – | 0.233 | – | 2.9 | beta 0.98 | mirror_beta → infeasible |
+| 52 | zpinch_sfs+spin+dc | speculative | pB11 | 0.224 | 5.6e-08 | 0 | -22 | 790 | – | 0.224 | – | 0.58 | electrode_heat_load 1.00 | bennett_relation → infeasible |
+| 53 | zpinch_sfs | speculative | DT | 0.222 | 1.79e-06 | 0 | -22 | 836 | – | 0.222 | – | 0.43 | radiation_collapse 1.00 | sfs_adiabatic_radius → infeasible |
+| 54 | zpinch_sfs+spin | speculative | pB11 | 0.222 | 4.88e-08 | 0 | -22 | 658 | – | 0.222 | – | 0.76 | electrode_heat_load 1.00 | bennett_relation → infeasible |
+| 55 | zpinch_sfs+dc | speculative | pB11 | 0.222 | 1.64e-07 | 0 | -23 | 693 | – | 0.222 | – | 0.78 | electrode_heat_load 1.00 | sfs_adiabatic_radius → infeasible |
+| 56 | frc_steady | speculative | DT | 0.197 | 0.874 | 9048 | -34397 | 81265 | – | 0.146 | – | 16 | frc_tilt_s_over_E 0.98 | frc_s_over_e → infeasible |
+| 57 | inv_compress_frc_vortex | speculative | DT | 0.188 | 4.85e-05 | 0 | -523 | 16768 | – | 0.188 | – | 5.4 | rep_rate 1.00 | mtf_rep_rate → infeasible |
+| 58 | inv_compress_frc_zpinch | speculative | DT | 0.157 | 2.04e-05 | 0 | -164 | 33341 | – | 0.157 | – | 2 | driver_rep_rate 1.00 | maglif_rep_ltd → infeasible |
+
+## Small machines: fusion power at or under 500 MW
+
+Q_eng rewards size (fixed loads spread over a bigger plant), so this view caps the fusion power averaged over the cycle for every family (flat-top times duty for a pulsed tokamak, the shot-rate average for a pulsed driver; a pulsed tokamak's flat-top runs above the cap). The sweep optimises for it directly: evolution runs for Q_eng and for overnight cost per net MW, both under the cap. Q_eng above 1 is needed to go small but is not enough: a row that makes only a few MW net (a single-driver machine pinned below the cap by its driver's yield and rate) is not a plant. Cost per net MWe is overnight cost over net electric power; there is none where the plant makes no net power.
+
+### Best solid design per family
+
+Solid families that make net power under the cap: tokamak+fuel, tokamak+hotion, tokamak, stellarator+hotion, stellarator+fuel, stellarator.
+
+| family | fuel | Q_eng | Q_sci | P_fus MW, cycle average | P_net MW | size m | M$ per net MWe | limiting | least certain (1σ push → Q_eng) | cheapest design: M$ per net MWe (its Q_eng, P_net MW) |
+|---|---|---:|---:|---:|---:|---:|---:|---|---|---|
+| tokamak+fuel | DT | 2.99 | 96.7 | 498 | 156 | 4.4 | 26.1 | cs_flux 1.00 | cs_flux → infeasible | 22.9 (2.24, 130) |
+| tokamak+hotion | DT | 2.98 | 98.6 | 500 | 156 | 4.4 | 25.5 | vertical_stability 1.00 | cs_flux → infeasible | 20.4 (2.42, 137) |
+| tokamak | DT | 2.98 | 98.5 | 499 | 156 | 4.5 | 25.7 | vertical_stability 1.00 | cs_flux → infeasible | 24.6 (2.85, 152) |
+| stellarator+hotion | DT | 2.21 | 100 | 500 | 129 | 7.1 | 33.6 | coil_gap 1.00 | stell_coil_gap → infeasible | 24.9 (1.99, 117) |
+| stellarator+fuel | DT | 2.19 | 100 | 500 | 128 | 7.1 | 34.3 | coil_gap 0.99 | stell_coil_gap → infeasible | 25.4 (1.97, 116) |
+| stellarator | DT | 2.19 | 99.9 | 500 | 128 | 7.1 | 34.3 | coil_gap 0.99 | stell_coil_gap → infeasible | 25.4 (1.97, 116) |
+
+No solid design makes net power under the cap in: laser_icf (best Q_eng 0.32, limited by laser_rep_rate), mirror (best Q_eng 0.22, limited by fast_ion_flr), frc_steady+dc (best Q_eng 0.19, limited by frc_tilt_s_over_E), frc_steady (best Q_eng 0.10, limited by frc_tilt_s_over_E), zpinch_sfs+dc (best Q_eng 0.06, limited by electrode_heat_load), zpinch_sfs (best Q_eng 0.06, limited by electrode_heat_load), dpf+dc (best Q_eng 0.03, limited by neutron_wall_load), iec (best Q_eng 0.00, limited by grid_heat). Their rows are in `small.csv`.
+
+### Best speculative design per family
+
+These rest on at least one unvalidated or out-of-range scaling, so they show where a family might go small, not that it can.
+
+| family | fuel | Q_eng | Q_sci | P_fus MW, cycle average | P_net MW | size m | M$ per net MWe | limiting | least certain (1σ push → Q_eng) | cheapest design: M$ per net MWe (its Q_eng, P_net MW) |
+|---|---|---:|---:|---:|---:|---:|---:|---|---|---|
+| inv_assist_magfi | DT | 4.19 | 440 | 499 | 178 | 2.5 | 23.9 | chamber_fluence 0.98 | inv_assist_magfi_coupling → infeasible | 17 (3.92, 175) |
+| laser_icf | DT | 3.39 | 127 | 493 | 164 | 2.9 | 26.1 | target_gain 0.98 | icf_direct_drive → infeasible | 26.1 (3.39, 164) |
+| tokamak+fuel+dc | DT | 3.38 | 96.2 | 499 | 184 | 4.4 | 21.9 | cs_flux 1.00 | cs_flux → infeasible | 17.2 (2.74, 166) |
+| tokamak+spin | DT | 3.12 | 94.8 | 499 | 159 | 4.3 | 23.2 | vertical_stability 1.00 | cs_flux → infeasible | 18.1 (2.6, 144) |
+| tokamak+fuel+mirrorwall | DT | 3.04 | 98.1 | 500 | 157 | 4.6 | 25.4 | vertical_stability 0.99 | cs_flux → infeasible | 23.5 (2.1, 120) |
+| tokamak+hotion | DT | 3.02 | 91.6 | 490 | 154 | 4.5 | 25.6 | confinement_H 0.99 | cs_flux → infeasible | 20.4 (2.43, 137) |
+| tokamak+fuel | DT | 3 | 99.7 | 490 | 153 | 4.2 | 25.1 | vertical_stability 1.00 | cs_flux → infeasible | 21.6 (2.26, 127) |
+| tokamak | DT | 2.99 | 98.5 | 495 | 155 | 4.5 | 25.9 | vertical_stability 1.00 | cs_flux → infeasible | 24.6 (2.78, 150) |
+| tandem | DT | 2.64 | 47 | 498 | 160 | 5 | 25.9 | beta 1.00 | mirror_beta → infeasible | 22.3 (2.21, 147) |
+| stellarator+hotion | DT | 2.21 | 100 | 500 | 129 | 7.1 | 33.6 | coil_gap 1.00 | stell_coil_gap → infeasible | 24.9 (1.99, 117) |
+| stellarator+spin | DT | 2.21 | 99.9 | 500 | 129 | 7.1 | 31 | coil_gap 1.00 | stell_coil_gap → infeasible | 23.9 (1.99, 117) |
+| stellarator+fuel | DT | 2.2 | 96 | 500 | 129 | 7.1 | 33.9 | coil_gap 1.00 | stell_coil_gap → infeasible | 25.1 (1.98, 117) |
+| stellarator | DT | 2.19 | 92.2 | 500 | 128 | 7.1 | 34 | coil_gap 1.00 | stell_coil_gap → infeasible | 25.3 (1.98, 116) |
+| inv_wildcard_bs_stellamak | DT | 1.89 | 51.2 | 479 | 108 | 7.2 | 78.8 | confinement_H 1.00 | inv_wildcard_conf_blend → infeasible | 78.8 (1.89, 108) |
+| inv_wildcard_liquid_stell | DT | 1.86 | 99.7 | 500 | 109 | 8.2 | 46.9 | coil_gap 1.00 | stell_coil_gap → infeasible | 35 (1.66, 94) |
+| inv_small_cu_rfp | DT | 1.63 | 99.1 | 499 | 91 | 4.6 | 33.8 | heating_floor 0.99 | inv_small_rfp_ohmic → infeasible | 27.6 (1.6, 88) |
+| centrifugal | DT | 1.46 | 4.36 | 128 | 26 | 3.2 | 78.1 | insulator_voltage 1.00 | centrifugal_insulator → infeasible | 69.1 (1.39, 34) |
+| maglif | DT | 1.3 | 17.4 | 40 | 4 | 2.6 | 597 | chamber_yield 1.00 | maglif_design_yield → infeasible | 597 (1.3, 4) |
+| inv_endplug_cf_tandem | DT | 1.28 | 3.9 | 152 | 22 | 4.2 | 134 | insulator_voltage 1.00 | centrifugal_insulator → infeasible | 121 (1.24, 26) |
+| inv_endplug_linked_mirror | DT | 1.2 | 16 | 484 | 40 | 7.2 | 147 | coil_gap 1.00 | inv_endplug_link_iss04 → infeasible | 147 (1.2, 40) |
+| frc_pulsed+spin+dc | DT | 1.02 | 1.88 | 218 | 3 | 1.5 | 1.42e+03 | neutron_wall_load 1.00 | spin_polarised → infeasible | 1.42e+03 (1.02, 3) |
+| frc_pulsed+spin | DT | 0.906 | 1.89 | 181 | -13 | 1.4 | – | neutron_wall_load 1.00 | spin_polarised → infeasible | – |
+| frc_pulsed+dc | DT | 0.904 | 1.53 | 200 | -17 | 1.4 | – | coil_peak_field 1.00 | neutron_wall_load → infeasible | – |
+| frc_pulsed | DT | 0.82 | 1.53 | 193 | -31 | 1.4 | – | neutron_wall_load 1.00 | neutron_wall_load → infeasible | – |
+| iec+dc | DT | 0.708 | 4.04 | 17.1 | -4 | 3 | – | space_charge 0.94 | iec_grid_radiative → infeasible | – |
+| mtf | DT | 0.685 | 1.77 | 227 | -65 | 2 | – | chamber_fluence 1.00 | mtf_liner_coupling → infeasible | – |
+| inv_assist_hotion_tok | DT | 0.576 | 4.95 | 497 | -201 | 5.3 | – | vertical_stability 1.00 | inv_assist_nbi_stopping → infeasible | – |
+| inv_small_cu_st | DT | 0.569 | 4.52 | 500 | -189 | 6 | – | confinement_H 1.00 | psep_over_R → infeasible | – |
+| inv_aneutronic_cf_bypass | DHe3 | 0.444 | 1.06e-06 | 0.000105 | -71 | 2.9 | – | burning_balance 1.00 | end_heat_flux → infeasible | – |
+| iec | DT | 0.374 | 0.077 | 397 | -3788 | 4.3 | – | rider_nonequilibrium 0.96 | rider_nonequilibrium → infeasible | – |
+| dpf+dc | DT | 0.336 | 0.00124 | 0.333 | -214 | 0.35 | – | neutron_wall_load 0.03 | dpf_bank_energy → 0.324 | – |
+| dpf | DT | 0.336 | 0.00134 | 0.359 | -213 | 0.32 | – | neutron_wall_load 0.04 | dpf_bank_energy → 0.324 | – |
+| frc_steady+spin+dc | DT | 0.253 | 0.554 | 366 | -2107 | 11 | – | frc_tilt_s_over_E 0.40 | frc_c2_tau_E → 0.212 | – |
+| inv_aneutronic_frc_twdec | DHe3 | 0.245 | 0.176 | 409 | -6289 | 4.4 | – | coil_peak_field 0.21 | inv_aneutronic_frc_beam_sustain → 0.213 | – |
+| frc_steady+dc | DT | 0.238 | 0.439 | 446 | -3217 | 9.5 | – | frc_tilt_s_over_E 0.81 | frc_s_over_e → infeasible | – |
+| mirror | DT | 0.233 | 0.204 | 133 | -1759 | 2.9 | – | beta 0.98 | mirror_beta → infeasible | – |
+| zpinch_sfs+spin+dc | pB11 | 0.224 | 5.6e-08 | 8.79e-07 | -22 | 0.58 | – | electrode_heat_load 1.00 | bennett_relation → infeasible | – |
+| zpinch_sfs | DT | 0.222 | 1.79e-06 | 2.81e-05 | -22 | 0.43 | – | radiation_collapse 1.00 | sfs_adiabatic_radius → infeasible | – |
+| zpinch_sfs+spin | pB11 | 0.222 | 4.88e-08 | 7.65e-07 | -22 | 0.76 | – | electrode_heat_load 1.00 | bennett_relation → infeasible | – |
+| zpinch_sfs+dc | pB11 | 0.222 | 1.64e-07 | 2.61e-06 | -23 | 0.78 | – | electrode_heat_load 1.00 | sfs_adiabatic_radius → infeasible | – |
+| inv_compress_frc_vortex | DT | 0.188 | 4.85e-05 | 0.0146 | -523 | 5.4 | – | rep_rate 1.00 | mtf_rep_rate → infeasible | – |
+| inv_compress_frc_zpinch | DT | 0.157 | 2.04e-05 | 0.00154 | -164 | 2 | – | driver_rep_rate 1.00 | maglif_rep_ltd → infeasible | – |
+| frc_steady+spin | DT | 0.157 | 0.582 | 405 | -2528 | 13 | – | frc_tilt_s_over_E 0.49 | frc_c2_tau_E → 0.119 | – |
+| frc_steady | DT | 0.146 | 0.443 | 462 | -3739 | 11 | – | frc_tilt_s_over_E 0.71 | frc_s_over_e → infeasible | – |
 
 ## Beats the tokamak baseline
 
-- inv_assist_magfi: Q_eng 5.64, speculative (inv_assist_magfi_coupling is unvalidated (S); inv_assist_shortpulse_laser is unvalidated (S); inv_assist_fi_assembly: eta_h=0.114 outside [0.04, 0.1]; pulsed_chamber_clearing: Y_MJ=3.58e+03 outside [0, 400]). Limiting: chamber_fluence; least certain: inv_assist_magfi_coupling.
-- inv_endplug_linked_mirror: Q_eng 4.7, speculative (inv_endplug_link_pass_loss is unvalidated (S); inv_endplug_link_iss04 is unvalidated (S); inv_endplug_link_cell_beta is unvalidated (S); iss04: B_T=10.2 outside [0.5, 6]). Limiting: divertor_Psep_R; least certain: inv_endplug_link_iss04.
-- inv_wildcard_liquid_stell: Q_eng 4.63, speculative (inv_wildcard_liquid_3d is unvalidated (S); inv_wildcard_flibe_surface_heat is unvalidated (S); inv_wildcard_liquid_pump is unvalidated (S); iss04: a_m=3.8 outside [0.1, 2]; iss04: B_T=6.92 outside [0.5, 6]; iss04: n19=66.1 outside [0.5, 30]). Limiting: sudo_density; least certain: line_radiation.
-- tokamak+fuel+dc: Q_eng 4.46, speculative (dc_divertor is unvalidated (S); ipb98y2: Ip_MA=31.3 outside [0.3, 20]). Limiting: tf_peak_field; least certain: cs_flux.
-- tokamak+hotion: Q_eng 4.37, speculative (ipb98y2: H=1.15 outside [0, 1.05]; ipb98y2: Ip_MA=24.4 outside [0.3, 20]). Limiting: confinement_H; least certain: synchrotron_albajar.
-- tokamak+spin: Q_eng 4.34, speculative (spin_polarised is unvalidated (S); ipb98y2: Ip_MA=32 outside [0.3, 20]). Limiting: divertor_Psep_R; least certain: spin_polarised.
+- inv_assist_magfi: best Q_eng 5.09; shown design 5.06 (5.06 at 0.5 heating), speculative (inv_assist_magfi_coupling is unvalidated (S); inv_assist_shortpulse_laser is unvalidated (S); inv_assist_fi_assembly: rho=428 outside [50, 300]). Limiting: chamber_yield; least certain: inv_assist_magfi_coupling.
+- tokamak+fuel+dc: best Q_eng 4.71; shown design 4.71 (4.46 at 0.5 heating), speculative (dc_divertor is unvalidated (S); ipb98y2: H=1.14 outside [0, 1.05]; ipb98y2: Ip_MA=27.2 outside [0.3, 20]). Limiting: divertor_Psep_R; least certain: synchrotron_albajar. Its parent tokamak (speculative) reaches 4.64 alone.
+- tokamak+spin: best Q_eng 4.69; shown design 4.65 (4.4 at 0.5 heating), speculative (spin_polarised is unvalidated (S); ipb98y2: H=1.19 outside [0, 1.05]; ipb98y2: Ip_MA=50.5 outside [0.3, 20]). Limiting: vertical_stability; least certain: spin_polarised. Its parent tokamak (speculative) reaches 4.64 alone.
+- (not counted) tokamak+hotion: best Q_eng 4.64, no more than its parent tokamak (speculative) reaches alone (4.64), so the modifier adds nothing; it is above the baseline only through the parent.
+- (not counted) tokamak+fuel+mirrorwall: best Q_eng 4.57, no more than its parent tokamak (speculative) reaches alone (4.64), so the modifier adds nothing; it is above the baseline only through the parent.
+- (not counted) tokamak (speculative): best Q_eng 4.64, the baseline's own machine outside its scalings' ranges (ipb98y2: H=1.2 outside [0, 1.05]; ipb98y2: Ip_MA=51 outside [0.3, 20]). The hybrids above stand on it.
 
 ## Pareto front, solid: Q_eng against overnight cost
 
-73 points on the front; 25 shown, spread evenly from cheapest to highest gain (all in `pareto.csv`).
+199 points on the front; 25 shown, spread evenly from cheapest to highest gain (all in `pareto.csv`).
 
 | family | fuel | Q_eng | P_net MW | overnight M$ | size m | limiting |
 |---|---|---:|---:|---:|---:|---|
 | zpinch_sfs+dc | pB11 | 0.0023 | -10 | 610 | 0.96 | electrode_heat_load |
-| dpf+dc | DDcat | 0.0139 | -10 | 765 | 0.31 | neutron_wall_load |
-| dpf+dc | DDcat | 0.0248 | -11 | 766 | 0.3 | neutron_wall_load |
-| dpf+dc | DDcat | 0.027 | -11 | 766 | 0.3 | neutron_wall_load |
-| zpinch_sfs+dc | DT | 0.0286 | -11 | 768 | 0.43 | electrode_heat_load |
-| zpinch_sfs+dc | DT | 0.0364 | -11 | 772 | 0.51 | electrode_heat_load |
-| zpinch_sfs+dc | DT | 0.0438 | -12 | 784 | 0.7 | electrode_heat_load |
-| zpinch_sfs+dc | DDcat | 0.0516 | -12 | 786 | 0.7 | electrode_heat_load |
-| frc_steady+dc | DT | 0.0662 | -17 | 792 | 0.69 | frc_tilt_s_over_E |
-| frc_steady+dc | DT | 0.101 | -27 | 810 | 0.62 | frc_tilt_s_over_E |
-| frc_steady+dc | DDcat | 0.129 | -40 | 839 | 0.73 | frc_tilt_s_over_E |
-| frc_steady+dc | DT | 0.139 | -39 | 872 | 1.2 | frc_tilt_s_over_E |
-| frc_steady+dc | DDcat | 0.167 | -73 | 924 | 0.91 | frc_tilt_s_over_E |
-| frc_steady+dc | DT | 0.173 | -105 | 1004 | 1.1 | frc_tilt_s_over_E |
-| frc_steady+dc | DT | 0.179 | -139 | 1063 | 0.92 | frc_tilt_s_over_E |
-| mirror | DT | 0.187 | -121 | 1123 | 0.88 | fast_ion_flr |
-| mirror | DT | 0.196 | -215 | 1380 | 1 | fast_ion_flr |
-| tokamak | DT | 0.21 | -120 | 2045 | 4.9 | tf_peak_field |
-| tokamak | DT | 0.297 | -231 | 2560 | 5.4 | tf_peak_field |
-| tokamak | DT | 1.05 | 4 | 3765 | 4.8 | vertical_stability |
-| tokamak | DT | 3.2 | 202 | 4328 | 4.3 | vertical_stability |
-| tokamak+fuel | DT | 3.61 | 352 | 5918 | 5.4 | greenwald |
-| tokamak | DT | 3.72 | 491 | 7438 | 5.9 | vertical_stability |
-| tokamak+hotion | DT | 4.02 | 656 | 8870 | 6.8 | cs_flux |
-| tokamak | DT | 4.15 | 934 | 11855 | 7.6 | divertor_Psep_R |
+| dpf+dc | DDcat | 0.0184 | -10 | 765 | 0.3 | neutron_wall_load |
+| zpinch_sfs | DT | 0.0351 | -11 | 768 | 0.43 | electrode_heat_load |
+| zpinch_sfs | DT | 0.0504 | -12 | 788 | 0.73 | electrode_heat_load |
+| frc_steady+dc | DDcat | 0.122 | -30 | 827 | 0.82 | frc_tilt_s_over_E |
+| frc_steady+dc | DT | 0.165 | -62 | 909 | 1 | frc_tilt_s_over_E |
+| mirror | DT | 0.187 | -134 | 1227 | 1.9 | fast_ion_flr |
+| mirror | DT | 0.198 | -267 | 1657 | 2.5 | fast_ion_flr |
+| tokamak+fuel | DT | 0.586 | -42 | 2191 | 5.1 | tf_peak_field |
+| tokamak+hotion | DT | 2.31 | 122 | 2718 | 5.4 | vertical_stability |
+| tokamak+hotion | DT | 2.42 | 137 | 2792 | 5.3 | vertical_stability |
+| tokamak+hotion | DT | 2.61 | 177 | 3074 | 5.5 | vertical_stability |
+| tokamak | DT | 2.82 | 145 | 3720 | 4.3 | cs_flux |
+| tokamak | DT | 2.87 | 153 | 3754 | 4.3 | vertical_stability |
+| tokamak | DT | 2.93 | 161 | 3818 | 4.4 | vertical_stability |
+| tokamak+fuel | DT | 3.04 | 196 | 4017 | 4.3 | vertical_stability |
+| tokamak | DT | 3.18 | 206 | 4233 | 4.4 | vertical_stability |
+| tokamak+fuel | DT | 3.38 | 297 | 5647 | 5.4 | vertical_stability |
+| stellarator | DT | 3.43 | 513 | 6098 | 7.1 | coil_gap |
+| tokamak | DT | 3.64 | 400 | 6566 | 5.9 | cs_flux |
+| tokamak+fuel | DT | 3.93 | 548 | 7711 | 5.8 | divertor_Psep_R |
+| tokamak | DT | 4.23 | 797 | 8773 | 6.2 | divertor_Psep_R |
+| tokamak | DT | 4.32 | 903 | 9949 | 6.2 | vertical_stability |
+| tokamak+fuel | DT | 4.34 | 949 | 10292 | 6.3 | vertical_stability |
+| tokamak+fuel | DT | 4.36 | 986 | 10582 | 6.4 | neutron_wall_load |
 
 ## Pareto front, speculative: Q_eng against overnight cost
 
-116 points on the front; 25 shown, spread evenly from cheapest to highest gain (all in `pareto.csv`).
+310 points on the front; 25 shown, spread evenly from cheapest to highest gain (all in `pareto.csv`).
 
 | family | fuel | Q_eng | P_net MW | overnight M$ | size m | limiting |
 |---|---|---:|---:|---:|---:|---|
 | iec+dc | pB11 | 0.000185 | -8 | 587 | 0.1 | grid_heat |
-| iec | pB11 | 0.000446 | -8 | 587 | 0.12 | grid_heat |
-| frc_pulsed+spin+dc | pB11 | 0.00419 | -10 | 589 | 0.13 | frc_tilt_compression |
-| frc_pulsed+dc | pB11 | 0.0259 | -11 | 590 | 0.19 | frc_tilt_compression |
-| frc_pulsed+spin+dc | pB11 | 0.113 | -13 | 594 | 0.25 | frc_tilt_compression |
-| frc_pulsed+spin+dc | pB11 | 0.214 | -29 | 606 | 0.23 | coil_peak_field |
-| frc_pulsed+spin | pB11 | 0.287 | -52 | 635 | 0.48 | frc_tilt_compression |
-| frc_pulsed+spin | pB11 | 0.325 | -137 | 734 | 0.96 | frc_tilt_compression |
-| frc_pulsed+spin+dc | pB11 | 0.334 | -243 | 867 | 1.5 | frc_tilt_compression |
-| frc_pulsed+spin+dc | DT | 0.414 | -39 | 984 | 0.54 | coil_peak_field |
-| mtf | DT | 0.639 | -5 | 1173 | 0.68 | chamber_fluence |
-| mtf | DT | 1.28 | 4 | 1485 | 1.2 | rep_rate |
-| mtf | DT | 1.93 | 17 | 1904 | 1.4 | rep_rate |
-| mtf | DT | 2.3 | 26 | 2263 | 1.5 | chamber_fluence |
-| mtf | DT | 2.66 | 46 | 3052 | 1.8 | chamber_fluence |
-| mtf | DT | 3.04 | 72 | 4077 | 2.2 | chamber_fluence |
-| inv_assist_magfi | DT | 3.78 | 330 | 5099 | 3.6 | fi_ignition |
-| inv_assist_magfi | DT | 4.41 | 433 | 7666 | 3.1 | coil_peak_field |
-| inv_assist_magfi | DT | 5.15 | 1342 | 13374 | 4.5 | fi_ignition |
-| inv_assist_magfi | DT | 5.46 | 3331 | 23516 | 6.1 | chamber_fluence |
-| inv_assist_magfi | DT | 5.52 | 5999 | 33168 | 7.5 | chamber_fluence |
-| inv_assist_magfi | DT | 5.55 | 6481 | 35041 | 7.4 | chamber_fluence |
-| inv_assist_magfi | DT | 5.56 | 5303 | 36443 | 6.6 | chamber_fluence |
-| inv_assist_magfi | DT | 5.57 | 7330 | 39408 | 7.6 | chamber_fluence |
-| inv_assist_magfi | DT | 5.64 | 7889 | 62083 | 7.9 | chamber_fluence |
+| iec+dc | pB11 | 0.000695 | -8 | 588 | 0.15 | grid_heat |
+| frc_pulsed+spin | pB11 | 0.0235 | -14 | 590 | 0.14 | frc_tilt_compression |
+| frc_pulsed+dc | pB11 | 0.22 | -33 | 608 | 0.23 | coil_peak_field |
+| frc_pulsed+spin+dc | pB11 | 0.327 | -160 | 808 | 0.88 | coil_peak_field |
+| centrifugal | DT | 0.918 | -3 | 1281 | 2.2 | insulator_voltage |
+| centrifugal | DT | 1.25 | 9 | 1588 | 2.6 | insulator_voltage |
+| centrifugal | DT | 1.42 | 18 | 1774 | 2.9 | insulator_voltage |
+| centrifugal | DT | 1.47 | 21 | 1858 | 3 | insulator_voltage |
+| tandem | DT | 1.58 | 33 | 2190 | 3.5 | beta |
+| inv_assist_magfi | DT | 3.06 | 80 | 2508 | 2.5 | fi_ignition |
+| inv_assist_magfi | DT | 3.66 | 132 | 2761 | 2.4 | fi_ignition |
+| inv_assist_magfi | DT | 3.81 | 149 | 2861 | 2.4 | fi_ignition |
+| inv_assist_magfi | DT | 3.91 | 169 | 2950 | 2.4 | fi_ignition |
+| inv_assist_magfi | DT | 3.95 | 175 | 2986 | 2.4 | fi_ignition |
+| inv_assist_magfi | DT | 4.06 | 203 | 3153 | 2.4 | fi_ignition |
+| inv_assist_magfi | DT | 4.32 | 285 | 3670 | 2.7 | fi_ignition |
+| inv_assist_magfi | DT | 4.91 | 794 | 6227 | 2.5 | chamber_fluence |
+| inv_assist_magfi | DT | 4.96 | 870 | 6546 | 2.6 | chamber_clearing |
+| inv_assist_magfi | DT | 4.97 | 884 | 6614 | 2.6 | chamber_clearing |
+| inv_assist_magfi | DT | 4.97 | 890 | 6640 | 2.6 | fi_ignition |
+| inv_assist_magfi | DT | 4.98 | 895 | 6664 | 2.6 | chamber_clearing |
+| inv_assist_magfi | DT | 4.98 | 898 | 6682 | 2.6 | chamber_clearing |
+| inv_assist_magfi | DT | 5.06 | 887 | 7831 | 2.6 | chamber_yield |
+| inv_assist_magfi | DT | 5.09 | 904 | 8144 | 2.6 | chamber_yield |
 
 ## Pareto front, solid: Q_eng against size
 
-50 points on the front; 25 shown, spread evenly from cheapest to highest gain (all in `pareto.csv`).
+115 points on the front; 25 shown, spread evenly from cheapest to highest gain (all in `pareto.csv`).
 
 | family | fuel | Q_eng | P_net MW | overnight M$ | size m | limiting |
 |---|---|---:|---:|---:|---:|---|
-| iec | DT | 0.000294 | -8 | 752 | 0.1 | grid_heat |
-| iec | DT | 0.000408 | -8 | 753 | 0.12 | grid_heat |
-| iec | DT | 0.000453 | -8 | 753 | 0.13 | grid_heat |
-| iec | DD | 0.000619 | -8 | 748 | 0.14 | grid_heat |
-| iec | DD | 0.000701 | -8 | 749 | 0.15 | grid_heat |
-| iec | DD | 0.000785 | -8 | 749 | 0.16 | grid_heat |
-| iec | DD | 0.000902 | -8 | 749 | 0.17 | grid_heat |
-| iec | DD | 0.001 | -8 | 749 | 0.17 | grid_heat |
-| iec | DD | 0.001 | -8 | 750 | 0.22 | grid_heat |
-| dpf+dc | DDcat | 0.027 | -11 | 766 | 0.3 | neutron_wall_load |
-| dpf+dc | DDcat | 0.027 | -11 | 766 | 0.3 | neutron_wall_load |
-| zpinch_sfs+dc | DT | 0.0279 | -11 | 768 | 0.43 | electrode_heat_load |
-| zpinch_sfs | DT | 0.0339 | -11 | 772 | 0.5 | electrode_heat_load |
-| mirror | DT | 0.146 | -77 | 1121 | 0.61 | coil_peak_field |
-| mirror | DT | 0.21 | -2278 | 6419 | 0.69 | beta |
-| mirror | DT | 0.211 | -1395 | 4416 | 1 | coil_peak_field |
-| mirror | DT | 0.213 | -2147 | 6442 | 1.2 | coil_peak_field |
-| mirror | DT | 0.215 | -1899 | 6010 | 2.4 | fast_ion_flr |
-| laser_icf | DT | 0.327 | -166 | 33209000 | 2.5 | laser_rep_rate |
-| tokamak | DT | 3.2 | 202 | 4328 | 4.3 | vertical_stability |
-| tokamak | DT | 3.5 | 298 | 5434 | 4.9 | vertical_stability |
-| tokamak+fuel | DT | 3.65 | 538 | 7985 | 5.5 | vertical_stability |
-| tokamak | DT | 3.72 | 491 | 7438 | 5.9 | vertical_stability |
-| tokamak | DT | 3.93 | 659 | 8305 | 6.2 | divertor_Psep_R |
-| tokamak | DT | 4.15 | 934 | 11855 | 7.6 | divertor_Psep_R |
+| iec | DT | 0.000256 | -8 | 752 | 0.1 | grid_heat |
+| iec | DD | 0.000399 | -8 | 748 | 0.11 | grid_heat |
+| iec | DT | 0.000513 | -8 | 753 | 0.13 | grid_heat |
+| iec | DT | 0.000722 | -8 | 753 | 0.15 | grid_heat |
+| iec | DD | 0.000867 | -8 | 749 | 0.16 | grid_heat |
+| iec | DD | 0.000987 | -8 | 749 | 0.17 | grid_heat |
+| iec | DD | 0.00101 | -8 | 749 | 0.17 | grid_heat |
+| zpinch_sfs+dc | DDcat | 0.0394 | -11 | 771 | 0.48 | electrode_heat_load |
+| mirror | DT | 0.208 | -597 | 2419 | 0.58 | coil_peak_field |
+| mirror | DT | 0.214 | -1292 | 4210 | 0.84 | coil_peak_field |
+| mirror | DT | 0.216 | -2172 | 6487 | 1.5 | beta |
+| mirror | DT | 0.216 | -2349 | 7026 | 1.8 | coil_peak_field |
+| mirror | DT | 0.217 | -2062 | 6391 | 2.2 | beta |
+| tokamak+fuel | DT | 0.364 | -162 | 2788 | 3.2 | vertical_stability |
+| tokamak+fuel | DT | 0.427 | -171 | 3562 | 3.7 | tf_peak_field |
+| tokamak | DT | 2.61 | 147 | 3786 | 4 | cs_flux |
+| tokamak | DT | 2.8 | 152 | 3863 | 4.1 | vertical_stability |
+| tokamak | DT | 2.92 | 176 | 4106 | 4.2 | vertical_stability |
+| tokamak | DT | 3.14 | 204 | 4332 | 4.3 | vertical_stability |
+| tokamak+fuel | DT | 3.3 | 226 | 4565 | 4.5 | vertical_stability |
+| tokamak+fuel | DT | 3.57 | 356 | 6478 | 5.4 | vertical_stability |
+| tokamak+fuel | DT | 4.1 | 639 | 8162 | 5.8 | vertical_stability |
+| tokamak+hotion | DT | 4.29 | 865 | 9631 | 6.1 | divertor_Psep_R |
+| tokamak+fuel | DT | 4.34 | 930 | 10123 | 6.3 | vertical_stability |
+| tokamak+fuel | DT | 4.36 | 986 | 10582 | 6.4 | neutron_wall_load |
 
-Files: `ranked.csv` (with each design's parameters), `pareto.csv`, `families.csv`.
+Files: `ranked.csv` (with each design's parameters), `small.csv`, `pareto.csv`, `families.csv`.

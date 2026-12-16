@@ -10,7 +10,7 @@ from __future__ import annotations
 import math
 import traceback
 
-from .ledger import evaluate as ledger_evaluate
+from .ledger import evaluate as ledger_evaluate, harness_assumptions
 from .scaling import Ctx
 
 # Plant-level judgement scalings live here so every family is scored the same way.
@@ -30,7 +30,7 @@ def score(family, p: dict, mult: dict | None = None, *, keep_info=True) -> dict:
     ctx = Ctx(mult)
     try:
         d, info = family.model(p, ctx)
-        r = ledger_evaluate(d)
+        r = ledger_evaluate(d, harness_assumptions())
     except (ValueError, ZeroDivisionError, OverflowError, FloatingPointError) as e:
         return dict(family=family.key, ok=False, error=f"{type(e).__name__}: {e}",
                     trace=traceback.format_exc(limit=3), params=dict(p))

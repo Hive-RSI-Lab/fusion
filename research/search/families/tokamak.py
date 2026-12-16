@@ -15,7 +15,7 @@ import math
 import numpy as np
 
 from .. import physics as ph
-from ..ledger import Design, Geometry, BLANKETS, MAGNETS, MU0, CostAssumptions
+from ..ledger import Design, Geometry, BLANKETS, MAGNETS, MU0, CostAssumptions, PULSE
 from ..scaling import scaling
 from .base import Family, Param
 
@@ -42,6 +42,9 @@ S_CD = scaling("cd_efficiency", "Current drive efficiency gamma = n20 I R / P, 0
 S_PSEP = scaling("psep_over_R", "Divertor exhaust limit P_sep/R0 <= 32 MW/m, ARC's by-design value and the highest "
                  "in any published reactor design (ITER ~15, EU-DEMO 17; ASDEX Upgrade ~10 detached); core seeding "
                  "(c_W) is the swept way to radiate the rest", "ITER,ARC1,LAB", {}, "E", 1.3)
+S_LH = scaling("lh_threshold", "H-mode access: P_sep >= P_LH = 0.0488 n20^0.717 B^0.803 S^0.941 MW (Martin 2008, "
+               "deuterium) x 2/A_mean for the isotope; S = 4 pi^2 R0 a sqrt((1+kappa^2)/2)", "MARTIN",
+               {}, "M", 1.3, "fitted up to JET size; ITER-scale use is the published extrapolation, so no range")
 S_WALL = scaling("neutron_wall_load", "First-wall neutron load <= 4 MW/m^2 (blanket lifetime; ARC ~2.5)",
                  "ARC1,LAB", {}, "E", 1.3)
 S_TF = scaling("tf_peak_field", "Peak field on the TF winding: <= 23 T HTS (ARC; 20 T TFMC tested), "
@@ -151,10 +154,14 @@ def plasma(p, ctx):
     ctx.margin("confinement_H", H / 1.2)   # 1.2: about the best H98 held in good shots; above 1.05 is flagged
     P_sep = P_loss
     ctx.margin("divertor_Psep_R", P_sep / R0 / ctx.use(S_PSEP, 32.0))
+    # IPB98 holds only in H-mode: the power crossing the separatrix must stay above the L-H threshold
+    S_plasma = 4 * math.pi ** 2 * R0 * a * math.sqrt((1 + kappa ** 2) / 2)
+    P_LH = ctx.use(S_LH, 0.0488 * (n19 / 10) ** 0.717 * B0 ** 0.803 * S_plasma ** 0.941 * 2 / fp["A_mean"])
+    ctx.margin("LH_threshold", P_LH / P_sep)
     return dict(Ip=Ip, a=a, V=V, n_avg=n_avg, fGW=fGW, T=p["T"], Ti0=float(Ti[0]), Te0=float(Te[0]),
                 P_fus=P_fus, P_n=P_n, P_ch=P_ch, W=W, Zeff=Zeff, P_brems=P_br, P_line=P_line, P_sync=P_syn,
                 P_rad=P_rad, beta_N=beta_N, beta_p=beta_p, f_bs=f_bs, P_cd=P_cd, P_ohm=P_ohm, P_aux=P_aux,
-                P_loss=P_loss, tau_E=tau_req, H_req=H, eta=eta, Q_sci=P_fus / max(P_aux + P_ohm, 1e-6),
+                P_loss=P_loss, P_LH=P_LH, tau_E=tau_req, H_req=H, eta=eta, Q_sci=P_fus / max(P_aux + P_ohm, 1e-6),
                 nTtau=n_avg * p["T"] * tau_req)
 
 
@@ -200,17 +207,19 @@ def model(p, ctx):
         heating = {"LHCD": share, "ICRF": 1 - share} if share < 1 else {"LHCD": 1.0}
     else:
         heating = {"ICRF": 1.0}
+    heating = p.get("heating", heating)      # calibrate.py pins a reference machine's own mix; never swept
     d = Design(name=p.get("name", "tokamak"), geom=geom, P_fus=pl["P_fus"], P_heat=pl["P_aux"], f_n=f_n,
                heating=heating, blanket=blanket, magnet=magnet, B0=B0, fuel=fuel,
                P_extra={"ohmic": pl["P_ohm"] / 0.9} if pl["P_ohm"] > 0 else {},
-               t_flat=t_flat, t_dwell=p.get("t_dwell", 60.0) if t_flat else 0.0,
+               t_flat=t_flat, t_dwell=p.get("t_dwell", PULSE["t_dwell"]) if t_flat else 0.0,
+               t_ramp_up=PULSE["t_ramp_up"] if t_flat else 0.0, t_ramp_down=PULSE["t_ramp_down"] if t_flat else 0.0,
                f_dc=p.get("f_dc", 0.0))
     pl.update(B_peak=B_peak, wall_load=wall, t_tf=t_tf, r_cs=r_cs)
     return d, pl
 
 
 PARAMS = {
-    "R0": Param(1.5, 9.0, log=True, doc="major radius, m"),
+    "R0": Param(1.5, 8.5, log=True, doc="major radius, m (8.5: IPB98's database edge)"),
     "A": Param(1.5, 4.5, doc="aspect ratio"),
     "kappa": Param(1.5, 3.0, doc="separatrix elongation"),
     "B0": Param(3.0, 13.0, doc="field on axis, T"),

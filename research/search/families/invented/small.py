@@ -20,7 +20,7 @@ from __future__ import annotations
 import math
 
 from ... import physics as ph
-from ...ledger import Design, Geometry, CostAssumptions, MU0
+from ...ledger import Design, Geometry, CostAssumptions, MU0, heat_wallplug
 from ...scaling import scaling
 from ...sources import SOURCES
 from ..base import Family, Param
@@ -250,7 +250,9 @@ def cu_rfp_model(p, ctx):
     E_CS = (0.5 * L_p * (Ip * 1e6) ** 2 + W_oh) / 1e9     # GJ swung through the supplies each pulse
     # ohmic power counts as heating (wall plug 0.9) so Q_sci = P_fus / (P_ohm + P_aux)
     P_heat = P_ohm + P_aux
-    eta_heat = P_heat / (P_ohm / 0.9 + P_aux / 0.70) if P_heat > 0 else 0.9
+    # every magnetic family keeps at least 1 % of P_fus as heating for burn control (ohmic counts here)
+    ctx.margin("heating_floor", 0.01 * P_fus / max(P_heat, 1e-9))
+    eta_heat = P_heat / (P_ohm / 0.9 + P_aux / heat_wallplug("ICRF")) if P_heat > 0 else 0.9
     t_ramp = Ip / p["dIdt"]
     d = Design(name=p.get("name", "cu RFP"), geom=geom, P_fus=P_fus, P_heat=P_heat, f_n=P_n / P_fus,
                eta_heat=eta_heat, heating={"ICRF": 1.0}, blanket="flibe", magnet="copper", B0=1.6 * B_th,
