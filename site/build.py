@@ -134,16 +134,43 @@ def md_table(md, first_cell):
     return None
 
 
+def _num(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
+
+
 def bom_total(repo, path):
-    """(opened, incl. estimates) totals in CAD from a BOM.csv TOTAL rows."""
+    """(opened, incl. estimates) totals in CAD from a BOM.csv.
+
+    Uses its TOTAL rows when it has them. A BOM without TOTAL rows is summed
+    from its part rows: qty x `unit CAD` (opened prices), plus qty x
+    `est unit CAD` where a row has no opened price."""
     opened = incl = None
-    for row in csv.reader(io.StringIO(repo.text(path))):
+    rows = list(csv.reader(io.StringIO(repo.text(path))))
+    for row in rows:
         if row and row[0].startswith("TOTAL"):
             v = float(row[4])
             if "opened" in row[0]:
                 opened = v
             elif "incl" in row[0]:
                 incl = v
+    if opened is None and incl is None and rows:
+        head = [h.strip() for h in rows[0]]
+        iq, iu = head.index("qty"), head.index("unit CAD")
+        ie = head.index("est unit CAD") if "est unit CAD" in head else None
+        o = e = 0.0
+        for row in rows[1:]:
+            if len(row) <= iu or not row[0].strip():
+                continue
+            q = _num(row[iq]) or 0
+            u = _num(row[iu])
+            if u is not None:
+                o += q * u
+            elif ie is not None and len(row) > ie and _num(row[ie]) is not None:
+                e += q * _num(row[ie])
+        opened, incl = o, (o + e if e else None)
     return opened, incl
 
 
@@ -548,7 +575,7 @@ def page(ctx):
         if m["img_src"]:
             img = f'<div class="ph"><img src="{m["img_src"]}" width="{m["w"]}" height="{m["h"]}" alt="{esc(m["alt"])}" loading="lazy"></div>'
         cost = (f'≈ C${round(m["incl"], -2):,.0f} <small>incl. estimates</small>' if m["incl"]
-                else f'C${m["opened"]:,.0f}')
+                else f'C${m["opened"]:,.0f}' if m["opened"] is not None else 'cost pending')
         w(f'<article class="demo">{img}<div class="body"><div class="row"><h3><a href="{GITHUB}/tree/main/demos/{m["name"]}">{esc(demo_name(m["name"]))}</a></h3>'
           f'<span class="cost">{cost}</span></div><p>{esc(m["line"])}. Full build package, costed, not yet built.</p></div></article>')
     w('</div>')
