@@ -100,3 +100,12 @@ Retrofit one existing CW LH klystron design with a high-efficiency interaction c
 ## Combining
 
 This multiplier stacks with the alpha-channelling multiplier (w4-alpha-channel-lhcd), because it cheapens the seed LH. It is moot for the inductive concept (w4-inductive-ignited-arc), which has no LHCD.
+
+## Deep simulation
+
+See [deep/deep.md](deep/deep.md). The simulation is an 8 GHz tube with a 0.8 MW beam and 0.5 MW RF. It couples a 1-D large-signal disk code to a 2-D electrostatic multi-stage depressed collector solver, and each solver was validated on analytic cases. The scan covered perveance 0.2-0.6 µA/V^1.5, 6-10 cavities, drive back-off and copper Q0.
+
+- **Best total tube efficiency at the run point.** η_k is 0.777 at 1 dB output back-off: K 0.5, 6 cavities, 4 stages. That gives Q_eng 2.21, against the bar of η_k 0.61 and Q_eng 2.00.
+- **All 15 design and collector pairs.** η_k is 0.69-0.78.
+- **Without a depressed collector.** The backed-off interaction efficiency is only 0.52-0.59.
+- **Verdict: partly holds, speculative.** No collector met the 0.5 % back-streaming limit: back-streaming is 2-10 % at the run point. The interaction efficiency also comes from a 1-D code that has not been checked against PIC.

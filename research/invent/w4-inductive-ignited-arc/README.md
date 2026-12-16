@@ -155,3 +155,7 @@ The plasma-side question (Q_p ≳ 40 burn control) has no cheap test before a bu
 - The design is pulsed, so the gross electric is a cycle average through a thermal store. That is the source of the 220 vs 261 MW.
 - P_fus is held at 525 MW while R0 grows at fixed a. A bigger machine could make more fusion power, so the scored point is conservative on the plasma side. It is optimistic only in assuming that the TF coil, which also grows, adds nothing beyond the (R0/3.3)² cryo and site scaling.
 - Novelty is low: EU-DEMO is a pulsed inductive tokamak. What this folder adds is the HTS/ARC-specific number: removing LHCD lifts the ARC ledger from 1.84 to 3.24.
+
+## Deep simulation
+
+A whole-pulse 1.5-D transport and current-diffusion run (own validated numpy solver; TORAX needed more than 1 GB and did not run), Porcelli sawteeth, modified Rutherford equations for the 3/2 and 2/1 islands (checked against DIII-D 149388), and a reduced ECCD model (not TORBEAM-class) are in [deep/deep.md](deep/deep.md). Result: partly holds. Flux to the end of burn access 89.6 of 191.7 Wb, inductive f_bs 0.54, li3 0.50, flat-top 1.5 h. Holding the 2/1 island below locking takes 5.3 MW of continuous ECCD (0.9-17 MW over the scan), or 0.3 MW if on-demand control can react in 1-2 s. Re-run ledger Q_eng is 2.67 with continuous ECCD and 3.13 on demand, 1.98-3.43 over the scan. This is speculative: it needs H98 of about 2 at 5 MW of heating, and the L-H transition only just happens at 50 MW of access power.

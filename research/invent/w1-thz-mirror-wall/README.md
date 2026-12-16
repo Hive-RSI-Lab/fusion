@@ -111,3 +111,17 @@ Pass criterion: exposed-coupon R > 0.99, and mock-up R_eff ≥ 0.96 at ≥ 2 % o
   since the 1980s alongside Dawson-Kaw. What is new here is treating the vessel as a THz cavity whose openings are
   engineered, and taking the saving out of the ICRF wall-plug load. Even at its best this is a ≤ 0.25 lift on ARC, capped at 2.094.
 - Stacked with the asymmetric wall (research/invent/w1-syncd-arc), the nominal is 1.980. That is still below the bar.
+
+## Deep simulation
+
+A 3-D backward Monte Carlo photon-transport model of the ARC vessel. It uses local relativistic EC emission for
+harmonics 2-10 in X and O modes, a polarisation-resolved Fresnel wall with a roughness BRDF, black divertor throats with a
+detached-plasma absorber, and the LHCD, ICRF and port openings. The model puts the unmodified wall and the mirror wall on
+one footing.
+
+Results:
+- The mirror saves 1.32 ± 0.05 MW (1.28-1.47 MW across the cases), so **Q_eng is 1.858 (1.857-1.860)**, below the bar.
+- The unmodified vessel already behaves like R_w 0.942, not 0.8.
+- √(1−R_w) holds roughly above 0.9. The local exponent is 0.58-0.59, so the loss falls a little faster than the fit says.
+
+Details, validation and assumptions are in [deep/deep.md](deep/deep.md).

@@ -89,3 +89,11 @@ The cycle efficiency at about 600 C is being shown at MW scale by the STEP 10 MW
 - This is not new: sCO2 for FLiBe and fusion blankets is published (e.g. Linares et al., fusion sCO2 recuperator arrangements, Fusion Eng. Des. 2014). Here it is quantified only against the ARC bar.
 - An intercooled, highly recuperated helium cycle gets the same eta_th on paper (0.466), if its turbomachines really reach 95 %.
 - No credit is taken for the lower heat rejection of a more efficient cycle. The site-variable load stays proportional to P_wall, which is conservative.
+
+## Deep simulation
+
+The deep simulation is in [deep/deep.md](deep/deep.md). It couples a real-gas recompression cycle (maps, inventory control, 30-100 % load) with a 200-cell transient heater model that has a Stefan frozen layer.
+- Steady state: the salt-side wall stays above 732 K at every load without an intermediate loop. The worst case is full load, with a 34.5 K margin (23.8 K with pessimistic films). Part load only raises T4.
+- Hot-CO2 recirculation that restores a 40 K margin costs about 0.002 in Q_eng.
+- A salt-pump trip plugs the heater in 25-43 s unless the CO2 side is isolated within about 5 s.
+- Q_eng is 2.10 nominal (2.03-2.13). This is speculative. Verdict: the claim partly holds.

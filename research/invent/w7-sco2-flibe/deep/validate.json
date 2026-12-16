@@ -1,0 +1,139 @@
+{
+ "PTable h(T) max error, J/kg": {
+  "value": 2.2303443364216946,
+  "ref": 0.0,
+  "abs_err": 2.2303443364216946,
+  "tol": 300.0,
+  "ok": true,
+  "note": "300 random states 306-990 K, 7.4-20.5 MPa"
+ },
+ "PTable T(h) max error, K": {
+  "value": 0.0013499717489935392,
+  "ref": 0.0,
+  "abs_err": 0.0013499717489935392,
+  "tol": 0.1,
+  "ok": true,
+  "note": ""
+ },
+ "PTable h(s) max error, J/kg": {
+  "value": 1.0423442931496538,
+  "ref": 0.0,
+  "abs_err": 1.0423442931496538,
+  "tol": 300.0,
+  "ok": true,
+  "note": ""
+ },
+ "HeaterTable T(h) at 19.66 MPa max error, K": {
+  "value": 0.0007033998633687588,
+  "ref": 0.0,
+  "abs_err": 0.0007033998633687588,
+  "tol": 0.2,
+  "ok": true,
+  "note": ""
+ },
+ "cycle first-law closure (Wnet - Qin + Qcool)/Qin": {
+  "value": -1.7597375249438264e-06,
+  "ref": 0.0,
+  "abs_err": 1.7597375249438264e-06,
+  "tol": 0.0001,
+  "ok": true,
+  "note": ""
+ },
+ "recompression eta at 550 C, 20 MPa (Dostal 2004 MIT-ANP-TR-100 basis: 45.3 %)": {
+  "value": 0.453000328083732,
+  "ref": 0.453,
+  "abs_err": 3.280837319596941e-07,
+  "tol": 0.001,
+  "ok": true,
+  "note": "calibration target via lumped dP d"
+ },
+ "compressor map normalisation eta*(phi_d)": {
+  "value": 1.0,
+  "ref": 1.0,
+  "abs_err": 0.0,
+  "tol": 1e-12,
+  "ok": true,
+  "note": ""
+ },
+ "off-design solve at L=1: eta vs design": {
+  "value": 0.4744082132925318,
+  "ref": 0.4744081306510532,
+  "abs_err": 8.264147860481685e-08,
+  "tol": 0.0002,
+  "ok": true,
+  "note": ""
+ },
+ "off-design solve at L=1: mass flow ratio": {
+  "value": 0.9999999982173265,
+  "ref": 1.0,
+  "abs_err": 1.7826734532988553e-09,
+  "tol": 0.002,
+  "ok": true,
+  "note": ""
+ },
+ "off-design solve at L=1: T4, K": {
+  "value": 714.8101055485855,
+  "ref": 714.8101057104012,
+  "abs_err": 1.618157057237113e-07,
+  "tol": 0.5,
+  "ok": true,
+  "note": ""
+ },
+ "march vs analytic counterflow e-NTU: salt hot-end T, K": {
+  "value": 926.8779713760399,
+  "ref": 926.8783201331977,
+  "abs_err": 0.00034875715778071026,
+  "tol": 0.05,
+  "ok": true,
+  "note": "NTU 3.176, Cr 0.656, 200 cells RK2"
+ },
+ "transient steady state: salt outlet vs march (same hot inlet), K": {
+  "value": 800.3112375979515,
+  "ref": 799.9999999999962,
+  "abs_err": 0.3112375979552553,
+  "tol": 1.0,
+  "ok": true,
+  "note": ""
+ },
+ "transient steady state energy balance (Q_salt - Q_co2)/Q": {
+  "value": 5.682634475904279e-12,
+  "ref": 0.0,
+  "abs_err": 5.682634475904279e-12,
+  "tol": 0.002,
+  "ok": true,
+  "note": ""
+ },
+ "grid: min salt-side wall T, 200 vs 800 cells, K": {
+  "value": 767.2053081590798,
+  "ref": 766.6693860533696,
+  "abs_err": 0.5359221057101422,
+  "tol": 1.0,
+  "ok": true,
+  "note": ""
+ },
+ "grid: min salt-side wall T, 200-cell transient vs 200-step RK2 march, K": {
+  "value": 767.2053081590798,
+  "ref": 766.4891678446915,
+  "abs_err": 0.7161403143883263,
+  "tol": 1.5,
+  "ok": true,
+  "note": ""
+ },
+ "frozen layer at cold end after 60 s vs quasi-steady Stefan, mm": {
+  "value": 3.036590452018527,
+  "ref": 3.0489492503401854,
+  "abs_err": 0.012358798321658426,
+  "tol": 0.15244746251700927,
+  "ok": true,
+  "note": "Tc 650.1 K; wall heat capacity delays the start"
+ },
+ "Neumann/quasi-steady growth ratio dT=20 K": {
+  "value": 0.9826382104842326
+ },
+ "Neumann/quasi-steady growth ratio dT=60 K": {
+  "value": 0.951623969305132
+ },
+ "Neumann/quasi-steady growth ratio dT=100 K": {
+  "value": 0.9245637955649494
+ }
+}
