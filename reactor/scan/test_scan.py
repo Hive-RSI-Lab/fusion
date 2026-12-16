@@ -309,6 +309,30 @@ class Gate(unittest.TestCase):
             s.HELD = old
         self.assertAlmostEqual(float(q[0]), led2["Q_eng"], places=9)
 
+    def test_held_loads_larger_adverse_keeps_own_size(self):
+        """held(): a re-tuned adverse point larger than the design keeps its own (larger) loads, not the design's:
+        the loads sit at the larger of the two sizes. Fully larger it equals the plain adverse ledger; with more
+        fusion but less heat to the cycle only the fuel-cycle load stays at its own size."""
+        op = plant.OperatingPoint(P_fus=525, P_heat=38.6, R0=3.3, a=1.13, kappa=1.84, B0=9.2,
+                                  t_flat=1800, t_dwell=300, t_ramp_up=60, t_ramp_down=60)
+        asm = s.scan_asm("full")
+        led = plant.power_ledger(op, asm)
+        asm2 = s.adverse_asm(asm, 12.0)
+        aop = replace(op, P_fus=700, P_heat=45.0)
+        led2 = plant.power_ledger(aop, asm2)
+        self.assertGreater(led2["P_th_burn"], led["P_th_burn"])
+        A = s.adv_arrays([led2], [aop], asm2)
+        q, pn = s.held(A, asm2, led["P_th_burn"], op.P_fus)
+        self.assertAlmostEqual(float(q[0]), led2["Q_eng"], places=9)
+        self.assertAlmostEqual(float(pn[0]), led2["P_net"], places=6)
+        # mixed: fusion above design, heat to the cycle below it -> pumps/site held up, fuel cycle at own size
+        P_th_big = led2["P_th_burn"] * 1.2
+        q, pn = s.held(A, asm2, P_th_big, op.P_fus)
+        r_th = P_th_big / led2["P_th_burn"]
+        ref = plant.power_ledger(aop, replace(asm2, f_pump=asm2.f_pump * r_th, f_site=asm2.f_site * r_th))
+        self.assertAlmostEqual(float(q[0]), ref["Q_eng"], places=9)
+        self.assertAlmostEqual(float(pn[0]), ref["P_net"], places=6)
+
     def test_headline_without_site_loads(self):
         op = plant.OperatingPoint(P_fus=525, P_heat=38.6, R0=3.3, a=1.13, kappa=1.84, B0=9.2,
                                   t_flat=1800, t_dwell=300, t_ramp_up=60, t_ramp_down=60)

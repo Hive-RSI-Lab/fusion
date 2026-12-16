@@ -21,7 +21,7 @@ One pair of rows per machine and mode, at the installed heating with the highest
 | Family | R0 (m) | B0 (T) | q* | Scaling | Mode | Installed heating (MW) | Ip (MA) | n (1e19) | T (keV) | fGW line | P_fus (MW) | P_heat (MW) | Q_eng nom | P_net nom (MWe) | adverse re-tuned, loads held: Q_eng (MWe net, fGW line) | upper end, loads scale: Q_eng (MWe net) | strict, same n, T: Q_eng (MWe net, fGW line) | $/kWe net, lean | $/kWe net, fabricated | COE lean ($/MWh) | Gate |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | PT | 7.5 | 11.0 | 3.36 | IPB98 | pulsed | 50 | 18.8 | 8.8 | 21.0 | 0.62 | 1553 | 39 | 2.80 | 455 | 1.79 (245, 0.78) | 1.91 (264) | - | 20,640 | 157,810 | 350 | fail |
-| PT | 7.5 | 11.0 | 3.36 | ITPA26 | pulsed | 50 | 18.8 | 7.1 | 30.0 | 0.50 | 1379 | 28 | 2.86 | 408 | 2.71 (483, 0.78) | 2.49 (459) | 0.93 (-43, 0.45) | 22,361 | 175,634 | 379 | fail |
+| PT | 7.5 | 11.0 | 3.36 | ITPA26 | pulsed | 50 | 18.8 | 7.1 | 30.0 | 0.50 | 1379 | 28 | 2.86 | 408 | 2.49 (459, 0.78) | 2.49 (459) | 0.93 (-43, 0.45) | 22,361 | 175,634 | 379 | fail |
 | PT | 7.0 | 9.0 | 3.0 | IPB98 | pulsed | 75 | 16.1 | 10.3 | 16.0 | 0.74 | 1251 | 26 | 2.83 | 364 | 1.04 (14, 0.86) | 1.15 (44) | - | 21,006 | 118,672 | 358 | fail |
 | PT | 7.0 | 9.0 | 3.0 | ITPA26 | pulsed | 75 | 16.1 | 8.1 | 22.0 | 0.58 | 1116 | 23 | 2.79 | 326 | 1.16 (52, 0.82) | 1.23 (69) | 0.85 (-76, 0.53) | 22,819 | 131,893 | 389 | fail |
 | PT | 9.5 | 9.0 | 3.36 | IPB98 | pulsed | 75 | 19.5 | 7.5 | 20.0 | 0.82 | 2201 | 44 | 2.86 | 651 | 1.44 (174, 0.89) | 1.73 (238) | - | 18,801 | 130,767 | 325 | fail |
@@ -31,7 +31,7 @@ One pair of rows per machine and mode, at the installed heating with the highest
 | PT | 8.0 | 9.0 | 3.36 | IPB98 | pulsed | 100 | 16.4 | 9.0 | 16.0 | 0.82 | 1403 | 29 | 2.76 | 407 | 0.97 (-9, 0.89) | 1.10 (31) | - | 22,467 | 141,306 | 385 | fail |
 | PT | 8.0 | 9.0 | 3.36 | ITPA26 | pulsed | 100 | 16.4 | 8.5 | 21.0 | 0.78 | 1767 | 42 | 2.84 | 522 | 0.95 (-21, 0.89) | 1.09 (34) | - | 18,657 | 111,291 | 319 | fail |
 | PT | 6.5 | 9.0 | 2.6 | IPB98 | pulsed | 30 | 17.2 | 10.0 | 18.0 | 0.58 | 1099 | 23 | 2.81 | 311 | 1.96 (196, 0.89) | 2.01 (201) | - | 21,298 | 117,749 | 363 | fail |
-| PT | 6.5 | 9.0 | 2.6 | ITPA26 | pulsed | 30 | 17.2 | 7.9 | 28.0 | 0.46 | 1069 | 26 | 2.75 | 311 | 2.21 (244, 0.86) | 2.18 (241) | 0.90 (-51, 0.41) | 21,280 | 117,885 | 362 | fail |
+| PT | 6.5 | 9.0 | 2.6 | ITPA26 | pulsed | 30 | 17.2 | 7.9 | 28.0 | 0.46 | 1069 | 26 | 2.75 | 311 | 2.18 (241, 0.86) | 2.18 (241) | 0.90 (-51, 0.41) | 21,280 | 117,885 | 362 | fail |
 | PT | 9.0 | 9.0 | 3.36 | IPB98 | pulsed | 75 | 18.4 | 8.4 | 19.0 | 0.86 | 2164 | 57 | 2.73 | 627 | 1.23 (85, 0.89) | 1.55 (162) | - | 18,352 | 120,362 | 316 | fail |
 | PT | 9.0 | 9.0 | 3.36 | ITPA26 | pulsed | 75 | 18.4 | 7.2 | 26.0 | 0.74 | 2197 | 59 | 2.73 | 636 | 1.29 (129, 0.86) | 1.52 (185) | - | 18,178 | 118,755 | 313 | fail |
 | PT | 7.5 | 10.0 | 3.36 | IPB98 | pulsed | 50 | 17.1 | 9.6 | 18.0 | 0.74 | 1538 | 40 | 2.76 | 448 | 0.97 (-8, 0.71) | 1.21 (50) | - | 19,996 | 134,972 | 341 | fail |
@@ -77,12 +77,12 @@ One row per machine and mode. A dash means no point on that design meets the lim
 
 | Family | R0 | B0 | q* | Mode | Inst. heating | Ip (MA) | T (keV) IPB98 / 2026 | P_fus IPB98 / 2026 | Q_eng IPB98 / 2026 / 2026 double-penalised | adverse Q_eng IPB98 / 2026 / double-penalised | $/kWe IPB98 / 2026 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| PT | 7.5 | 11.0 | 3.36 | pulsed | 50 | 18.8 | 21.0 / 30.0 | 1553 / 1379 | 2.80 / 2.86 / 2.89 | 1.79 / 2.71 / 1.00 | 20,640 / 22,361 |
+| PT | 7.5 | 11.0 | 3.36 | pulsed | 50 | 18.8 | 21.0 / 30.0 | 1553 / 1379 | 2.80 / 2.86 / 2.89 | 1.79 / 2.49 / 1.00 | 20,640 / 22,361 |
 | PT | 7.0 | 9.0 | 3.0 | pulsed | 75 | 16.1 | 16.0 / 23.0 | 1251 / 1336 | 2.83 / 2.65 / 2.84 | 1.04 / 1.11 / 0.58 | 21,006 / 20,418 |
 | PT | 9.5 | 9.0 | 3.36 | pulsed | 75 | 19.5 | 20.0 / 28.0 | 2201 / 2465 | 2.86 / 2.79 / 2.72 | 1.44 / 1.59 / 0.70 | 18,801 / 17,569 |
 | PT | 8.0 | 9.0 | 3.0 | pulsed | 50 | 18.4 | 19.0 / 28.0 | 1590 / 1817 | 2.87 / 2.78 / 2.80 | 1.69 / 1.81 / 0.69 | 19,538 / 17,994 |
 | PT | 8.0 | 9.0 | 3.36 | pulsed | 100 | 16.4 | 16.0 / 21.0 | 1403 / 1767 | 2.76 / 2.84 / 2.42 | 0.97 / 0.95 / 0.55 | 22,467 / 18,657 |
-| PT | 6.5 | 9.0 | 2.6 | pulsed | 30 | 17.2 | 18.0 / 28.0 | 1099 / 1069 | 2.81 / 2.75 / 2.65 | 1.96 / 2.21 / - | 21,298 / 21,280 |
+| PT | 6.5 | 9.0 | 2.6 | pulsed | 30 | 17.2 | 18.0 / 28.0 | 1099 / 1069 | 2.81 / 2.75 / 2.65 | 1.96 / 2.18 / - | 21,298 / 21,280 |
 | PT | 9.0 | 9.0 | 3.36 | pulsed | 75 | 18.4 | 19.0 / 26.0 | 2164 / 2197 | 2.73 / 2.73 / 2.91 | 1.23 / 1.29 / 0.61 | 18,352 / 18,178 |
 | PT | 7.5 | 10.0 | 3.36 | pulsed | 50 | 17.1 | 18.0 / 25.0 | 1538 / 1524 | 2.76 / 2.73 / 2.66 | 0.97 / 1.16 / - | 19,996 / 20,251 |
 | PT | 9.0 | 7.0 | 2.6 | pulsed | 75 | 18.5 | 18.0 / 26.0 | 2048 / 2219 | 2.72 / 2.83 / 2.75 | 1.12 / 1.39 / 0.63 | 17,242 / 16,001 |
@@ -184,7 +184,7 @@ Cycle-averaged electric loads (MW): heating and current drive 74.6, cryoplant 14
 
 | Family | R0 (m) | B0 (T) | q* | Scaling | Mode | Installed heating (MW) | Ip (MA) | n (1e19) | T (keV) | fGW line | P_fus (MW) | P_heat (MW) | Q_eng nom | P_net nom (MWe) | adverse re-tuned, loads held: Q_eng (MWe net, fGW line) | upper end, loads scale: Q_eng (MWe net) | strict, same n, T: Q_eng (MWe net, fGW line) | $/kWe net, lean | $/kWe net, fabricated | COE lean ($/MWh) | Gate |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| PT | 7.5 | 11.0 | 3.36 | ITPA26 | pulsed | 50 | 18.8 | 7.1 | 30.0 | 0.50 | 1379 | 28 | 2.86 | 408 | 2.71 (483, 0.78) | 2.49 (459) | 0.93 (-43, 0.45) | 22,361 | 175,634 | 379 | fail |
+| PT | 7.5 | 11.0 | 3.36 | ITPA26 | pulsed | 50 | 18.8 | 7.1 | 30.0 | 0.50 | 1379 | 28 | 2.86 | 408 | 2.49 (459, 0.78) | 2.49 (459) | 0.93 (-43, 0.45) | 22,361 | 175,634 | 379 | fail |
 
 | Margin | Value | Limit | Pass |
 |---|---|---|---|
@@ -220,8 +220,8 @@ Cycle-averaged electric loads (MW): heating and current drive 74.6, cryoplant 14
 | current drive / absorbed heating (MW) | - / 27.9 | P_heat >= P_fus/50 | yes |
 | Q_eng nominal, cycle average | 2.86 | >= 3.0 | NO |
 | P_net nominal (MWe) | 408 | reported | - |
-| Q_eng adverse, re-tuned inside the installed heating, loads held (the gate) | 2.71 | > 1.0 | yes |
-| P_net adverse, re-tuned, loads held (MWe) | 483 | reported | - |
+| Q_eng adverse, re-tuned inside the installed heating, loads held (the gate) | 2.49 | > 1.0 | yes |
+| P_net adverse, re-tuned, loads held (MWe) | 459 | reported | - |
 | re-tuned adverse n (1e19) / T (keV) / P_fus (MW) / P_heat (MW) | 12.3 / 17.0 / 1729 / 43.7 | inside installed heating | yes |
 | re-tuned adverse Greenwald line / NWL / coil life | 0.78 / 1.71 / 10.4 | same limits | yes |
 | upper end: Q_eng / P_net adverse re-tuned with the loads scaling | 2.49 / 459 | reported | - |
@@ -240,15 +240,15 @@ The same machine, mode and installed heating (PT R7.5 B11.0 q*3.36 pulsed 50 MW)
 
 | Case | IPB98(y,2) | 2026 fit |
 |---|---|---|
-| base (wall-plug 0.5, dwell 300 s, thermal 0.40, M_n 1.2, fGW line <= 0.90, loads held) | 2.80 / 1.79 (245 MWe) / 20,640 / fail | 2.86 / 2.71 (483 MWe) / 22,361 / fail |
-| heating wall-plug 0.7 | 3.06 / 1.79 (245 MWe) / 19,736 / pass | 3.08 / 2.71 (483 MWe) / 21,566 / pass |
-| heating wall-plug 0.4 | 2.61 / 1.79 (245 MWe) / 21,504 / fail | 2.70 / 2.71 (483 MWe) / 23,106 / fail |
-| dwell 60 s | 2.87 / 1.88 (278 MWe) / 20,285 / fail | 2.93 / 2.80 (519 MWe) / 21,975 / fail |
-| dwell 600 s | 2.72 / 1.70 (210 MWe) / 21,652 / fail | 2.77 / 2.60 (443 MWe) / 23,477 / fail |
-| thermal efficiency 0.38 | 2.66 / 1.70 (218 MWe) / 22,213 / fail | 2.72 / 2.57 (444 MWe) / 24,056 / fail |
-| blanket multiplication 1.1 | 2.68 / 1.71 (215 MWe) / 22,414 / fail | 2.74 / 2.58 (437 MWe) / 24,287 / fail |
-| Greenwald cap 0.85 (line) | 2.80 / 1.79 (245 MWe) / 20,640 / fail | 2.86 / 2.71 (483 MWe) / 22,361 / fail |
-| adverse fusion power -5 % in the ledger | 2.80 / 1.71 (219 MWe) / 20,640 / fail | 2.86 / 2.61 (405 MWe) / 22,361 / fail |
+| base (wall-plug 0.5, dwell 300 s, thermal 0.40, M_n 1.2, fGW line <= 0.90, loads held) | 2.80 / 1.79 (245 MWe) / 20,640 / fail | 2.86 / 2.49 (459 MWe) / 22,361 / fail |
+| heating wall-plug 0.7 | 3.06 / 1.79 (245 MWe) / 19,736 / pass | 3.08 / 2.49 (459 MWe) / 21,566 / pass |
+| heating wall-plug 0.4 | 2.61 / 1.79 (245 MWe) / 21,504 / fail | 2.70 / 2.49 (459 MWe) / 23,106 / fail |
+| dwell 60 s | 2.87 / 1.88 (278 MWe) / 20,285 / fail | 2.93 / 2.58 (495 MWe) / 21,975 / fail |
+| dwell 600 s | 2.72 / 1.70 (210 MWe) / 21,652 / fail | 2.77 / 2.39 (419 MWe) / 23,477 / fail |
+| thermal efficiency 0.38 | 2.66 / 1.70 (218 MWe) / 22,213 / fail | 2.72 / 2.36 (421 MWe) / 24,056 / fail |
+| blanket multiplication 1.1 | 2.68 / 1.71 (215 MWe) / 22,414 / fail | 2.74 / 2.38 (415 MWe) / 24,287 / fail |
+| Greenwald cap 0.85 (line) | 2.80 / 1.79 (245 MWe) / 20,640 / fail | 2.86 / 2.49 (459 MWe) / 22,361 / fail |
+| adverse fusion power -5 % in the ledger | 2.80 / 1.71 (219 MWe) / 20,640 / fail | 2.86 / 2.53 (397 MWe) / 22,361 / fail |
 | adverse loads scale with power (upper end) | 2.80 / 1.91 (264 MWe) / 20,640 / fail | 2.86 / 2.49 (459 MWe) / 22,361 / fail |
 | 2026 fit x family H98 (double-penalised) | - | 2.89 / 1.00 (1 MWe) / 19,803 / fail |
 
@@ -258,10 +258,10 @@ The same machine, mode and installed heating (PT R7.5 B11.0 q*3.36 pulsed 50 MW)
 |---|---|---|---|---|---|---|---|
 | full | the gate | 0 | none | - | - | - | - |
 | full | strict reading | 0 | none | - | - | - | - |
-| no site loads | the gate | 3792 | PT R10.0 B7.0 q*2.6 pulsed 100 MW | 4.52 / 6.29 | 2.93 / 4.00 | - / - | 12,966 / 12,034 |
-| no site loads | strict reading | 167 | none | - | - | - | - |
+| no site loads | the gate | 3741 | PT R10.0 B7.0 q*2.6 pulsed 100 MW | 4.52 / 6.29 | 2.93 / 4.00 | - / - | 12,966 / 12,034 |
+| no site loads | strict reading | 165 | none | - | - | - | - |
 
 Headline design with the site and cooling loads set to zero (same operating points, nominal, adverse re-tuned and adverse at the same n, T, recomputed in the ledger, loads held):
 
 - IPB98(y,2): without site loads Q_eng 5.75 nominal, 3.09 adverse re-tuned, - adverse same n, T; with them 2.80, 1.79 and -.
-- 2026 fit: without site loads Q_eng 6.36 nominal, 4.71 adverse re-tuned, 1.16 adverse same n, T; with them 2.86, 2.71 and 0.93.
+- 2026 fit: without site loads Q_eng 6.36 nominal, 4.53 adverse re-tuned, 1.16 adverse same n, T; with them 2.86, 2.49 and 0.93.

@@ -5,7 +5,7 @@ Written 2026-12-16 for ladder rung N1. Four ideas went through the lab's benchma
 **How to read the numbers.**
 - Q_eng is gross electric ÷ recirculated electric, from `reactor/plant.py`.
 - Each cell is nominal / adverse on IPB98(y,2), then the same on the 2026 fit, with net MWe in brackets.
-- The adverse case is the scan's re-tuned adverse plasma with heating wall-plug 0.40, the cryoplant ×2 and every load held at design size.
+- The adverse case is the scan's re-tuned adverse plasma with heating wall-plug 0.40, the cryoplant ×2 and every load held at the larger of its design size and the adverse point's own size (held loads never fall below design).
 - The gate: nominal ≥ 3 and adverse > 1 on both scalings, with line-average Greenwald ≤ 0.90. Heating wall-plug and η_th are fixed at 0.5 and 0.40 unless a test backs another value.
 - Tags: [N] computed by this lab, [X] a source's model, [M] measured.
 
@@ -27,14 +27,14 @@ SPARC is the one benchmark the 0-D model misses (+47 % P_fus, +53 % Q with its h
 
 | Idea | How it would shrink the machine | Codes | R7.5 Q_eng, IPB98 | R7.5 Q_eng, 2026 fit | Verdict |
 |---|---|---|---|---|---|
-| Baseline at the gate (M 1.2) | — | plant.py, cfspopcon | 2.80 (455) / 1.79 (245) | 2.86 (408) / 2.71 (483) | fails nominal |
-| Own blanket, 3 cm Be (M 1.190) | — | OpenMC, plant.py, cfspopcon | 2.79 (451) / 1.79 (242) | 2.85 (404) / 2.69 (478) | fails nominal |
-| **1. Thick beryllium multiplier**, 20 cm all round, 4 % ports (M 1.437 at blanket temperature) | more heat per fusion neutron, so less fusion power, and a smaller machine, per net MWe | OpenMC, plant.py, cfspopcon | **3.06 (553) / 1.98 (317)** | **3.12 (494) / 2.99 (591)** | **lead, not yet proven** |
-| 1a. same, 20 cm outboard / 3 cm inboard, 4 % ports (M 1.348) | as above, less Be and no inboard build | OpenMC, plant.py, cfspopcon | 2.96 (516) / 1.91 (290) | 3.03 (462) / 2.89 (551) | fails IPB98 nominal |
-| **2. sCO2 direct cycle** (η_th 0.464, seal make-up 2.0 MW) | higher cycle efficiency per MW of heat | plant.py, cfspopcon | 3.18 (563) / 2.04 (329) | 3.25 (503) / 3.08 (601) | **held**: passes only at its own η_th |
-| 2a. sCO2 behind an intermediate loop (η_th 0.447) | as above, avoids freezing salt in the heat exchanger | plant.py, cfspopcon | 2.86 (514) / 1.86 (286) | 2.91 (459) / 2.81 (551) | fails nominal |
-| **3. High-efficiency klystron current drive**, klystron 0.70 (chain 0.495) | cheaper current drive, less recirculated power | plant.py, cfspopcon | 2.79 (455) / 1.79 (244) | 2.86 (407) / 2.70 (482) | **killed**: no gain over the gate's 0.5 |
-| 3a. same, klystron 0.60 (chain 0.425) | — | plant.py, cfspopcon | 2.66 (442) / 1.68 (225) | 2.74 (398) / 2.54 (465) | worse than the gate |
+| Baseline at the gate (M 1.2) | — | plant.py, cfspopcon | 2.80 (455) / 1.79 (245) | 2.86 (408) / 2.49 (459) | fails nominal |
+| Own blanket, 3 cm Be (M 1.190) | — | OpenMC, plant.py, cfspopcon | 2.79 (451) / 1.79 (242) | 2.85 (404) / 2.48 (455) | fails nominal |
+| **1. Thick beryllium multiplier**, 20 cm all round, 4 % ports (M 1.437 at blanket temperature) | more heat per fusion neutron, so less fusion power, and a smaller machine, per net MWe | OpenMC, plant.py, cfspopcon | **3.06 (553) / 1.98 (317)** | **3.12 (494) / 2.73 (564)** | **lead, not yet proven** |
+| 1a. same, 20 cm outboard / 3 cm inboard, 4 % ports (M 1.348) | as above, less Be and no inboard build | OpenMC, plant.py, cfspopcon | 2.96 (516) / 1.91 (290) | 3.03 (462) / 2.64 (525) | fails IPB98 nominal |
+| **2. sCO2 direct cycle** (η_th 0.464, seal make-up 2.0 MW) | higher cycle efficiency per MW of heat | plant.py, cfspopcon | 3.18 (563) / 2.04 (329) | 3.25 (503) / 2.83 (576) | **held**: passes only at its own η_th |
+| 2a. sCO2 behind an intermediate loop (η_th 0.447) | as above, avoids freezing salt in the heat exchanger | plant.py, cfspopcon | 2.86 (514) / 1.86 (286) | 2.91 (459) / 2.56 (522) | fails nominal |
+| **3. High-efficiency klystron current drive**, klystron 0.70 (chain 0.495) | cheaper current drive, less recirculated power | plant.py, cfspopcon | 2.79 (455) / 1.79 (244) | 2.86 (407) / 2.48 (458) | **killed**: no gain over the gate's 0.5 |
+| 3a. same, klystron 0.60 (chain 0.425) | — | plant.py, cfspopcon | 2.66 (442) / 1.68 (225) | 2.74 (398) / 2.35 (441) | worse than the gate |
 | **4. Inductive ignited ARC** (no current drive, ignited H-mode) | drop the current-drive plant | cfspopcon, TORAX, own 1-D | P_fus 4.9 MW converged; Q_eng 1.05 (H-mode locked, no ECCD), 0.83 with 7.5 MW ECCD, against a bar of about 2.4 | — | **killed** at grid convergence |
 
 Regenerate: idea 1 with `reactor/scan/what_if.py blankets` (writes `reactor/results/what_if_blankets.md`); ideas 2 and 3 with `research/invent/r2-stack/stack.py` (writes `stack.md`; the net MWe above come from the same `r75()` call, reading `d["nom"]["P_net"]` and the adverse `P_net`); idea 4 with `research/invent/w4-inductive-ignited-arc/conv/` (see `conv.md`).
@@ -52,7 +52,7 @@ Regenerate: idea 1 with `reactor/scan/what_if.py blankets` (writes `reactor/resu
 
 ### 2. sCO2 direct cycle: held, not counted
 
-- **Result [N].** At its own efficiency (0.464 net, from the deep study of the round-1 survivor, `research/invent/w7-sco2-flibe/deep/`) the R7.5 machine passes with the gate's own blanket: 3.18 / 3.25 nominal, 2.04 / 3.08 adverse, about 500 to 560 MWe net.
+- **Result [N].** At its own efficiency (0.464 net, from the deep study of the round-1 survivor, `research/invent/w7-sco2-flibe/deep/`) the R7.5 machine passes with the gate's own blanket: 3.18 / 3.25 nominal, 2.04 / 2.83 adverse, about 500 to 560 MWe net.
 - **Why held.** The gate fixes η_th at 0.40 until a test backs a higher value. The direct heat exchanger has a freezing risk: FLiBe freezes at 732 K and the CO2 enters at about 715 K. In the deep check a channel freezes at steady state below about 52 % of mean salt flow, and a pump trip plugs the exchanger in 37 s unless the CO2 is isolated fast. Tritium permeation into the CO2 is not priced. The intermediate loop that removes these risks drops the cycle to 0.447, and the machine fails at 2.86 / 2.91.
 - **What would count.** A loop test or a vendor-qualified design of a salt-to-CO2 printed-circuit exchanger that holds the salt above freezing at the CO2 inlet temperature.
 

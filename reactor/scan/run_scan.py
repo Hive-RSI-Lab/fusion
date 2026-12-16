@@ -121,7 +121,7 @@ SCAN_ASM = dict(eta_heat=0.5)
 # Blanket choice (plant.BLANKETS): its multiplication in the ledger, its Be layer in the cost, its extra radial
 # build in the TF coil. "assumed" is the screening M 1.2 with no Be account; a SCAN_ASM M_n overrides it.
 BLANKET = "assumed"
-HELD = True          # adverse cooling, pump, fuel-cycle and site loads held at design size (the gate)
+HELD = True          # adverse cooling, pump, fuel-cycle and site loads held at the larger of design and adverse size (the gate)
 ADV_PFUS = 1.0       # multiplier on the adverse fusion power in the ledger (sensitivity only)
 Q_PAR_DIV = 10.0     # GW/m^2: radiated fraction needed to bring q_par to this is reported
 YEARS = 30.0         # plant life for the pulse count, at plant.CostAssumptions' capacity factor
@@ -129,7 +129,8 @@ YEARS = 30.0         # plant life for the pulse count, at plant.CostAssumptions'
 T_KG_PER_MW_FPY = 1e6 / (17.59 * 1.602176634e-13) * 5.0074e-27 * 3.156e7
 PHI_CS_ARC3, R0_ARC3 = 215.0, 4.62     # ARC V3A CS flux, Wb; scaled with R0^2 (same CS field and build)
 GW_Q = 10.0                            # GW-class check: Q_plasma >= 10
-HEAT_FLOOR = 1 / 50                    # pulsed: absorbed heating >= P_fus/50 (ARC V3A runs ~23 MW at 1133 MW)
+HEAT_FLOOR = 1 / 50                    # pulsed: absorbed heating >= P_fus/50 (ARC V3A: 21.5 MW RF absorbed
+                                       # + 0.8 MW ohmic at 1133 MW, [ARC3] Table 4, i.e. P_fus/52.7 RF alone)
 GAMMA_CD = 0.3                         # steady state: current-drive efficiency, 1e20 A/(W m^2) (ECCD, ITER class)
 P_INST = [20, 30, 50, 75, 100, 150, 200, 300]   # installed absorbed heating levels, MW
 # HTS: ARC V0's winding pack carries ~520 A/mm^2 at 23 T peak. Holding the build fractions, J scales
@@ -349,16 +350,19 @@ def adv_arrays(leds, ops, asm):
 
 def held(A, asm, P_th_nom, P_fus_nom):
     """(Q_eng, P_net) of adverse points with the coolant pumps, the cooling water/air/BOP load and the fuel cycle
-    held at the size of the nominal point they are built for (the gate's reading), instead of scaling with the
-    adverse thermal and fusion power. Closed form on plant.power_ledger: those loads are linear in P_th_burn
-    and P_fus, so the held ledger is the adverse one plus the differences (pump heat goes to the coolant and
-    the turbine). test_scan checks it against power_ledger with the loads rescaled. With HELD off the loads
-    scale (the upper end)."""
+    held at the larger of the size of the nominal point they are built for and the adverse point's own size (the
+    gate's reading), instead of scaling with the adverse thermal and fusion power. A weaker adverse plasma does
+    not shrink the plant's loads; a re-tuned adverse plasma larger than the design (it can run at higher density)
+    carries its own larger loads, not the design's. Closed form on plant.power_ledger: those loads are linear in
+    P_th_burn and P_fus, so the held ledger is the adverse one plus the shortfall to design size, never minus
+    (pump heat goes to the coolant and the turbine). test_scan checks both sides against power_ledger with the
+    loads rescaled. With HELD off the loads scale (the upper end)."""
     on = 1.0 if HELD else 0.0
-    dth = on * (P_th_nom - A["Pth"])
+    dth = on * np.maximum(P_th_nom - A["Pth"], 0.0)
+    dfus = on * np.maximum(P_fus_nom - A["Pf"], 0.0)
     dpump = asm.f_pump * dth
     Eg = A["Eg"] + asm.eta_th * A["k"] * asm.f_pump_heat * dpump * A["tc"]
-    Er = A["Er"] + (dpump + asm.p_fuel_cycle * on * (P_fus_nom - A["Pf"]) + asm.f_site * dth) * A["tc"]
+    Er = A["Er"] + (dpump + asm.p_fuel_cycle * dfus + asm.f_site * dth) * A["tc"]
     return Eg / Er, (Eg - Er) / A["tc"]
 
 
