@@ -82,7 +82,7 @@ the wait has been tens of minutes.
   charge exchange and fast neutrals. Results and assumptions are in its README.
 - `runs/sfs_m0/`: m = 0 (sausage) stability of a sheared-flow Z-pinch (`research/novel/r1/SUMMARY.md`,
   rank 1). Hybrid-PIC in RZ, with an ideal-MHD linear solver (`linear_m0.py`) for comparison.
-  In progress.
+  First look only: one seed per shear at 450 kA; the 150 kA case crashes (see its README).
 
 ## Tests
 

@@ -53,13 +53,14 @@ ap.add_argument("--eps", type=float, default=0.005, help="seed amplitude per mod
 ap.add_argument("--tA", type=float, default=15.0, help="run length in a/v_A")
 ap.add_argument("--dt_tA", type=float, default=1 / 160, help="upper bound on dt / t_A")
 ap.add_argument("--substeps", type=int, default=0, help="field substeps (0: from the whistler limit)")
+ap.add_argument("--floor", type=float, default=0.01, help="density floor in Ohm's law / n_bg")
 ap.add_argument("--n_diag", type=int, default=0, help="diagnostic interval in steps (0: ~t_A/10)")
 ap.add_argument("--t_fit0", type=float, default=1.0, help="growth fit starts at this t/t_A")
 ap.add_argument("--seed", type=int, default=1)
 ap.add_argument("--out", default="sfs_m0.json")
 A = ap.parse_args()
 
-from pywarpx import picmi, callbacks, fields
+from pywarpx import picmi, callbacks, fields, particle_containers
 
 QE, MU0, M_D = simlab.QE, simlab.MU0, simlab.M_D
 a, T = A.a, A.T
@@ -104,7 +105,7 @@ grid = picmi.CylindricalGrid(
     lower_boundary_conditions_particles=["none", "periodic"],
     upper_boundary_conditions_particles=["reflecting", "periodic"],
     warpx_max_grid_size=max(nr, nz), warpx_blocking_factor=8)
-solver = picmi.HybridPICSolver(grid=grid, gamma=1.0, Te=T, n0=n0, n_floor=0.01 * nbg,
+solver = picmi.HybridPICSolver(grid=grid, gamma=1.0, Te=T, n0=n0, n_floor=A.floor * nbg,
                                plasma_resistivity=2.5e-8, plasma_hyper_resistivity=1e-13 * (dr / 1.875e-4) ** 4,
                                substeps=substeps)
 dist = picmi.AnalyticDistribution(density_expression=dens, momentum_expressions=[None, None, uz],
@@ -138,7 +139,16 @@ sim.add_applied_field(picmi.LoadInitialFieldFromPython(load_from_python=load_B, 
 
 r_n = np.arange(nr + 1) * dr
 w_r = r_n <= rmax - 2 * dr                  # the wall nodes carry a deposition artefact
-rec = dict(t=[], a_z=[], n_core=[])
+rec = dict(t=[], a_z=[], n_core=[], cell_step=[], n_min=[])
+
+
+def cell_step():
+    """Largest distance an ion covers in one step, in cells. Well above 1, treat the run as suspect: ions then
+    cross more than the deposition stencil in a single step."""
+    pc = particle_containers.ParticleContainerWrapper("ions")
+    u = [pc.get_particle_real_arrays(k, 0, copy_to_host=True) for k in ("ux", "uy", "uz")]
+    v2 = max((float((x**2 + y**2 + z**2).max()) for x, y, z in zip(*u) if len(x)), default=0.0)
+    return math.sqrt(v2) * dt / dr
 
 
 def snapshot():
@@ -154,8 +164,11 @@ def snapshot():
     rec["t"].append(step * dt / tA)
     rec["a_z"].append(a_z)
     rec["n_core"].append(float(n[r_n <= 0.5 * a].mean()))
+    rec["cell_step"].append(cell_step())
+    rec["n_min"].append(float(n[w_r].min()))
     print(f"diag step {step}/{nsteps} t/tA {step * dt / tA:.2f} a_mean/a {a_z.mean() / a:.4f} "
-          f"n_core/n0 {rec['n_core'][-1] / n0:.3f} finite {bool(np.isfinite(rho).all())} wall {time.time() - t0:.0f}s",
+          f"n_core/n0 {rec['n_core'][-1] / n0:.3f} n_min/nbg {rec['n_min'][-1] / nbg:.3f} "
+          f"cells/step {rec['cell_step'][-1]:.2f} finite {bool(np.isfinite(rho).all())} wall {time.time() - t0:.0f}s",
           flush=True)
 
 
@@ -182,7 +195,10 @@ for m in range(1, nz // 4 + 1):
                      resolved=bool(np.isfinite(g) and g > 0 and r2 >= 0.8 and efolds >= 1.5)))
 drift = dict(a_mean_end=float(amean[-1] / amean[0] - 1), a_mean_max=float(np.max(np.abs(amean / amean[0] - 1))),
              n_core_max=float(np.max(np.abs(np.array(rec["n_core"]) / rec["n_core"][0] - 1))))
+cell_max = float(max(rec["cell_step"]))
 res_lim = []
+if cell_max > 1:
+    res_lim.append(f"fast ions (up to {cell_max:.1f} cells per step)")
 if A.a_dr < 16:
     res_lim.append(f"coarse grid (a/dr = {A.a_dr:g} < 16)")
 if A.ppc < 128:
@@ -199,7 +215,8 @@ res = dict(test="sfs_m0", a=a, I_B=I_B, T_eV=T, n0=n0, nbg=nbg, nbg_rel=A.nbg, V
            rho_i=rho_i, d_i=d_i, a_rho_i=a / rho_i, a_d_i=a / d_i, nr=nr, nz=nz, dr=dr, Lz=Lz, ppc=A.ppc,
            dt=dt, substeps=substeps, nsteps=nsteps, n_diag=n_diag, eps=A.eps, modes=modes, wall_s=wall,
            t=t, a_mean=amean, A_m={str(m): np.abs(F[:, m]) for m in range(1, nz // 4 + 1)},
-           a_z_first=az[0], a_z_last=az[-1], fits=fits, drift=drift, limits=res_lim, note=note)
+           a_z_first=az[0], a_z_last=az[-1], fits=fits, drift=drift, floor=A.floor, seed=A.seed,
+           cell_step=rec["cell_step"], n_min=rec["n_min"], limits=res_lim, note=note)
 simlab.write_result(A.out, res)
 print(note)
 for f in fits:
