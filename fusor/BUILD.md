@@ -37,13 +37,20 @@ Step 1 (vacuum only, no cathode, no HV) can go ahead while the CNSC answer is aw
 4. **Bolt the turbo with all its bolts**; nothing that holds it is sheet metal (`safety.md` s.7).
 5. KF foreline from the turbo, through the KF25 isolation valve, to the rough pump. Run the rough-pump exhaust hose outdoors (`safety.md` s.6.1).
 6. Fit the Pirani (VAC_P1) and capacitance gauge (VAC_P2) on the tee.
+7. **Pump relay, in its own closed box at the pump.** No mains goes to the controller board: its `PUMP_ON` output (J_PUMP) only drives a 24 V coil (`INTERFACES.md`; `pcb/README.md`, controller outputs).
+   - Relay or contactor: 24 V DC coil with a current inside the J_PUMP rating; contacts with a **motor** rating of at least 1/2 HP at 120 V AC and not below the current on the pump's nameplate. A plain resistive amp rating is not enough.
+   - Mains side: a cord and plug in, a socket out, so the pump's own cord is not cut. The contact switches the hot wire only. Neutral and earth go straight through, and a metal box is bonded to that earth.
+   - The coil pair enters through its own gland, with a barrier or a fixed gap between it and the mains wiring, and strain relief on every cable.
+   - Work on the box only with its plug pulled out, and close its cover before plugging it in.
+   - **Decided:** a box with a plug and a socket, so the pump stays a plug-in appliance on an existing socket (`safety.md` s.5, Mains).
 
 **Test:**
 
-1. Rough down with the turbo off. Then start the turbo per its manual, and pump overnight.
-2. Gauge check (`sw/SAFETY-LOGIC.md` s.10 item 4): both gauges against their data sheets at atmosphere, at rough vacuum and at base.
-3. Rate of rise: close the gate valve with the turbo running and watch VAC_P2 for 10 minutes.
-4. Vent through the vent valve only, never from a gas bottle, and never above atmospheric (`safety.md` s.7).
+1. Pump relay box, before the pump is plugged into it. Unplugged from the wall, check with a meter: no continuity from either coil wire to hot, neutral or earth; the box and the socket's earth pin both read through to the plug's earth pin; hot is open with the coil off and reads through with 24 V on the coil. Close the cover. Then run the pump from it with the KF25 isolation valve closed: `pump on` and `pump off` switch it, and pulling the coil cable stops it. Until the controller is built, use a 24 V bench supply on the coil.
+2. Rough down with the turbo off. Then start the turbo per its manual, and pump overnight. Close the KF25 isolation valve before the rough pump is ever switched off.
+3. Gauge check (`sw/SAFETY-LOGIC.md` s.10 item 4): both gauges against their data sheets at atmosphere, at rough vacuum and at base.
+4. Rate of rise: close the gate valve with the turbo running and watch VAC_P2 for 10 minutes.
+5. Vent through the vent valve only, never from a gas bottle, and never above atmospheric (`safety.md` s.7).
 
 **Pass marks:**
 
@@ -51,6 +58,7 @@ Step 1 (vacuum only, no cathode, no HV) can go ahead while the CNSC answer is aw
 |---|---|---|
 | Viewport | No visible flaw | `safety.md` s.7 |
 | Turbo mounting | Every bolt fitted and torqued | `safety.md` s.7 |
+| Pump relay | Coil isolated from mains and earth; box earthed; the pump stops when the coil loses its 24 V | `INTERFACES.md`; the checks are a judgement |
 | Base pressure after a night's pumping | VAC_P1 at the bottom of its range (≤ 1e-4 Torr) | judgement |
 | Rate of rise, gate closed | ≤ 1 mTorr per minute on VAC_P2. With the ~4 L chamber that is about 7e-5 Torr·L/s of air, under 0.2 % of the D2 feed at 10 mTorr with the throttled turbo (`safety.md` s.6.1). | judgement |
 | Gauges | Agree with their data sheets at the three points; each unplugged gauge reads as a fault | `sw/SAFETY-LOGIC.md` s.10 item 4 |
@@ -77,39 +85,57 @@ The supply is the home-built inverter and 3-stage Cockcroft-Walton in oil (`pcb/
 
 1. Leak-test the welded oil tank dry, with chalk wash outside the seams and kerosene inside. Look for dark spots after a few hours. Clean out the kerosene. **Never water.** (`safety.md` s.5, Oil.)
 2. Set the tank in the steel spill tray, which must hold more than 110 % of the oil.
-3. Fit the boards in the tank to `cad/boards.md`:
+3. Measure each of the six bleeder boards before it goes on its capacitor: put 48 V across the board in series with a DMM on its DC volts range (10 MΩ input). 1 GΩ reads 0.475 V; pass is 0.45-0.50 V. An open bleeder leaves a charged capacitor inside the tank that HV_MON does not show and the stick may not reach. Then fit the boards in the tank to `cad/boards.md`:
    - every HV item stands at least 60 mm up on G10 or PTFE standoffs (1 mm/kV of creepage);
    - the T1 core sits on G10 and is never earthed;
    - the dump push rod runs at least 60 mm in oil;
-   - the LV primary feedthrough (two studs, 30 A or more) and the 4-pin sense feedthrough (MON_HV, MON_I, EARTH, SHIELD, wired to the inverter's J_OUT) go through the wall at the T1 end;
+   - the LV primary feedthrough (two studs, 30 A or more) and the 4-pin sense feedthrough (MON_HV, MON_I, EARTH, SHIELD, from J_OUT on the metering board to J_MON on the inverter) go through the wall at the T1 end;
    - the KSD301 oil-temperature switch is clamped to the outside face of the wall, below the oil line. Its leads never enter the tank.
 4. Fill the oil outdoors to 215 mm (about 38.7 L; three 20 L drums, the third for the top-up after degassing, an oil test sample and spills). Pot the HV cable through the bushing with Sylgard 184. The cable end and the cut end of its shield must sit at least 50 mm below the oil surface.
 5. Let it stand a full day before any HV, so the bubbles leave (`safety.md` s.5).
 6. Earthing: bond the chamber, cage frame and every panel, the stand, oil tank, turbo and controller return to the **one star-point stud** on the tank (`safety.md` s.5; `pcb/HV-DESIGN.md` s.6). The stud takes metering EARTH, the dump contact, the HV cable shield and mains PE. It does not take the multiplier's COM, which reaches earth only through the 100 Ω metering shunt and its gas-discharge tube; a second COM-to-earth path would blind I_MON. Check with the meter that COM and the T1 core read open to the stud with the shunt lifted.
 
+**Every time the cage is opened, from here to the end of this document:**
+
+1. HV off, setpoint to 0, key out. The dump closes.
+2. Wait 60 seconds by the clock. Do not go by the beacon: it is dark whenever the controller is unplugged or off.
+3. Open the cage. Touch the stick to the HV cable end and the tank bushing (from step 5, the stalk terminal too), and **leave it hooked on** while anything is touched or changed.
+4. Take the stick off last, then shut the cage.
+
+**What drives the inverter in each test:**
+
+- **Items 1-4 and 6: bench sources**, with the controller's J_HV cable unplugged from the inverter's J_CTRL. The enable is 12 V through 1 kΩ (about 10 mA) into pin 11, returned from pin 12; never without the resistor. The setpoint (pin 7) and the current limit (pin 8) are PWM inputs, so each needs a 0-5 V, 1 kHz pulse source, returned to pin 1. V_SP is the duty × 2.5 V, so 80 % asks for 40 kV. I_SP is the duty × 2.0 V: hold it at 10 % (2 mA). An unplugged pin 8 means 0 mA, and the supply then makes no voltage at all.
+- **Items 5, 7 and 8, and step 3 items 6 and 9: the normal firmware.** It refuses `start` without good gauges, the pressure at its setpoint and GM pulses, so have the step 1 chamber pumped, the manual leak valve and D2_VALVE fitted on it with room air (**not D2**) at the inlet, and the GM monitor running. The HV cable stays on the dummy load. Never fake a gauge or the vacuum-OK switch to get past a refusal.
+- In every item that makes HV, the interlock loop, K1 and the dump are in circuit, so opening the door removes the 48 V and earths the output.
+- Bench gear (current-limited supplies, a two-channel pulse generator, a DMM and an oscilloscope) is assumed to be on hand; it is not in `BOM.csv`.
+
 **Test, in this order** (`pcb/HV-DESIGN.md` s.11, steps 1-4):
 
 1. **Inverter alone** on a current-limited 48 V bench supply with a dummy primary load. Check the SG3525A dead time and the FET gate waveforms.
-2. **Trip comparators, with no transformer drive:**
-   - inject 2.159 V at the HV_MON input of the OVP comparator: the latch must trip (2.159 ± 0.01 V);
-   - inject 2.80 V at I_MON: the latch must trip;
-   - FAULT_n must go high again while HV_ENABLE is still low (`sw/SAFETY-LOGIC.md` s.10 item 10).
+2. **Trip comparators, with the primary leads off J_PRI and the divider cable off J_MON.** The trip latch is held clear whenever the enable is low, so a trip can only be seen with the enable on:
+   - 48 V on, V_SP at 0 V, enable on;
+   - **HV_MON OVP:** feed a negative bench source through 150 kΩ into J_MON pin 1 (MON_HV), returned to pin 3 (EARTH). Raise it slowly from zero to about -2.2 V. It must latch at **2.159 ± 0.01 V** on HV_MON (44.0 kV true; HV_MON reads 2 % low);
+   - turn the enable off: FAULT_n must go high again (`sw/SAFETY-LOGIC.md` s.10 item 10). Set the source back to zero;
+   - **over-current:** enable on again, then raise a positive source on J_MON pin 2 (MON_I). It must latch at 2.80 V on I_MON.
 3. **Setpoint polarity, before the transformer is connected:** 10 % PWM on HV_SETPOINT must give 0.25 V at V_SP, not 2.25 V. Check I_LIMIT the same way (`sw/SAFETY-LOGIC.md` s.10 item 9).
-4. **Resonance:** transformer in oil, CW, load L1, with the bus capped at 10 V by the jumper on Vc. Find the resonance, then set the bridge frequency just below it (`pcb/HV-DESIGN.md` s.11 step 2).
-5. **Calibrate HV_MON:** change to load L2, with the 1000:1 HV probe across it into a DMM. Raise the setpoint through 10, 20, 30 and 36 kV and read HV_MON against the probe at each step. **Decided:** the probe tops out at 36 kV, 90 % of its 40 kV rating, so it is never at its limit; 40 kV is read on HV_MON alone, through the factor. Store the factor as `HV_MON_CAL_PERMILLE` in `sw/firmware/main/hal_pins.h` (probe kV ÷ indicated kV × 1000; about 1020 as designed; the build refuses anything outside 1000-1025. The hardware latch reads HV_MON raw and trips at 43.2 kV times the factor, so a larger error means fixing the divider or R_OVP, not the factor). It corrects both the reading and the setpoint. Rebuild, flash, and repeat the 36 kV point (`pcb/HV-DESIGN.md` s.6; `sw/SAFETY-LOGIC.md` s.10 item 5).
+4. **Resonance:** take off the item 2 sources and refit the primary leads and the divider cable. Transformer in oil, CW, load L1, with the bus capped at 10 V by the jumper on Vc. Find the resonance, then set the bridge frequency just below it (`pcb/HV-DESIGN.md` s.11 step 2).
+5. **Calibrate HV_MON:** open the cage as above, stick on. Take off the bench sources, refit J_HV, and change to load L2, with the 1000:1 HV probe across it into a DMM. Raise the setpoint through 10, 20, 30 and 36 kV and read HV_MON against the probe at each step. **Decided:** the probe tops out at 36 kV, 90 % of its 40 kV rating, so it is never at its limit; 40 kV is read on HV_MON alone, through the factor. Store the factor as `HV_MON_CAL_PERMILLE` in `sw/firmware/main/hal_pins.h` (probe kV ÷ indicated kV × 1000; about 1020 as designed; the build refuses anything outside 1000-1025. The hardware latch reads HV_MON raw and trips at 43.2 kV times the factor, so a larger error means fixing the divider or R_OVP, not the factor, and then repeating item 2). It corrects both the reading and the setpoint. **Decided:** take the factor from the 20 and 30 kV points, where the probe is at its best, ±2 % (±4 % at 40 kV, on its seller's page, `BOM.csv`). If it falls outside 1000-1025, check the HV_MON chain by injection (item 2) before changing a part, because the probe alone can be that far out. Rebuild, flash, and repeat the 36 kV point (`pcb/HV-DESIGN.md` s.6; `sw/SAFETY-LOGIC.md` s.10 item 5).
 6. **Real over-voltage trips, hardware latches alone.** No firmware build can drive the output to 43 or 44 kV: the setpoint cap is 40 kV, no command asks for more than 42 kV, and there is no build with the OV trip off (`sw/SAFETY-LOGIC.md` s.10 item 11). So:
-   - disconnect the probe first (it is rated to 40 kV);
-   - unplug the controller from the inverter board. Drive V_SP and the enable input from a bench source, with the interlock loop and K1 still in circuit, so the door still kills HV;
-   - with L2 only, raise V_SP slowly from 2.00 V (40 kV) until a latch trips. The **bus OVP** should latch first, at about 42.6-43.4 kV on the calibrated HV_MON reading; **pass is a latch between 42 and 44.5 kV**;
+   - open the cage as above, stick on. Take the probe off (it is rated to 40 kV), unplug J_HV from the inverter and connect the bench sources. Stick off, cage shut;
+   - with L2 only, raise V_SP slowly from 2.00 V (40 kV) until a latch trips. The **bus OVP** should latch first, at about 42.6-43.4 kV on the calibrated HV_MON reading; **pass is a latch between 42 and 44.5 kV**. If nothing has latched at 44.5 kV, turn the enable off and find out why;
    - read the trip point on a DMM at HV_MON through the stored factor, and note the no-load kV per bus volt. If it is above 1.38 kV/V, scale R_BUSOVP and R_CEIL down as `pcb/HV-DESIGN.md` s.3 says, and repeat;
-   - set V_SP to 0 V and earth the output with the stick before reconnecting anything;
-   - then test the **HV_MON OVP by injection**, with the HV off and the divider cable unplugged: a negative bench source through 150 kΩ into the MON_HV pin of J_OUT. It must latch at **2.159 ± 0.01 V** on HV_MON (44.0 kV true; HV_MON reads 2 % low).
+   - the HV_MON OVP is not reached here. Item 2 proved it by injection, before there was any HV; repeat item 2 if R_OVP, the divider or the HV_MON circuit is ever changed.
    **Decided** (this replaces a bench firmware build with its trip disabled: the firmware has no such build).
-   Then the **firmware trip, with HV off**: plug the controller back in, leave the inverter unpowered, and feed the controller's HV_MON pin from a bench source. Above 43 kV (2.11 V with the factor at 1020) it must latch `overvolt` (`sw/SAFETY-LOGIC.md` s.10 item 11).
-7. **Arc test through the dump** (`pcb/HV-DESIGN.md` s.11 step 4): at 20 kV on L2, open the cage door. The dump earths the cathode node and K1 drops. Check that FAULT and the 1-second recovery behave.
-8. **Discharge timing:** after `stop`, and after opening the loop, time the output on the HV_MON log from 40 kV down to below 1 kV (`sw/SAFETY-LOGIC.md` s.10 item 8).
+   Then the **firmware trip, with HV off**: set V_SP to 0, open the cage as above, unplug the 48 V supply from the wall, and leave the J_HV cable unplugged from the inverter. The controller's HV side normally runs from the inverter's 12 V, so feed J_HV from the bench: 12 V on pin 2 (current limit 100 mA), ground on pin 1, and the test voltage on HV_MON, pin 3. Link pin 11 to pin 12 to stand in for the inverter's enable opto, or the firmware faults on `en_readback` first. Keep the interlock loop closed, or the reading counts as invalid. Send `reset` with the test voltage at 0, then take it to 2.2 V within 5 seconds (held above 5 kV for 10 s with HV off, it trips `hv_stuck` instead). It must latch `overvolt` above 43 kV (2.11 V with the factor at 1020; `sw/SAFETY-LOGIC.md` s.10 item 11).
+   **Put everything back before item 7,** stick on: take off every bench source and the pin 11-12 link, refit J_HV, check the primary leads and the divider cable, connect the probe across L2, plug the 48 V supply in. Stick off, cage shut. Ask for 5 kV first and check that HV_MON follows the probe.
+7. **Arc test through the dump** (`pcb/HV-DESIGN.md` s.11 step 4): at 20 kV on L2, open the cage door a hand's width and **do not reach in**. The dump earths the cathode node and K1 drops.
+   - Watch the output on the 1000:1 probe across L2, **not on HV_MON**. Opening the loop cuts the inverter's supply, so HV_MON then reads 0 and FAULT reads low whatever the output is doing (`INTERFACES.md`). The display must say "reading invalid", never 0 kV.
+   - Close the door again. FAULT must clear once the inverter's 12 V is back, and HV must stay off until it is armed and started again.
+8. **Discharge timing** (`sw/SAFETY-LOGIC.md` s.10 item 8). The two cases need different instruments:
+   - **Loop opened** (dump working): on the probe across L2, from 36 kV or less. A DMM cannot follow a 90 µs dump; it must read below 1 kV within 1 second.
+   - **Bleeders alone:** open the cage as above, stick on, then take L2 and the probe off the cable end and leave that end under the oil. Both are loads (100 MΩ and 1000 MΩ) and would make the bleeders look faster than they are. Raise to 20 kV, send `stop` and **leave the loop closed**: the dump stays open and the inverter's 12 V stays up, so HV_MON is valid. Log it from 20 kV to below 1 kV and fit the time constant. Expect about 1.4 s: the 0.9 nF output column into its own 3 GΩ of bleeders and the 3 GΩ divider in parallel. **Pass is 2.0 s or less.** About 2.7 s means the divider is discharging the column alone and the bleeders are open. This checks the output column only; the other three bleeders are checked by the measurement in Build item 3. Then open the cage as above.
 
-**This step never goes to -50 kV** (`pcb/HV-DESIGN.md` s.11 step 3 says the same): the trips sit at 43-44 kV and the feedthrough is rated 50 kV (`safety.md` s.3.5 item 5). The ramp stops at 40 kV (probe to 36 kV), then goes once into the bus OVP latch, driven from the bench with the controller unplugged; the HV_MON OVP is proved by injection with the HV off. The CW's no-load capability is not tested above the trips, because nothing in F1 needs it. If both HV_MON and I_MON fail together, the 35.2 V buck ceiling still caps the output at 48.6 kV with no load (`pcb/HV-DESIGN.md` s.3).
+**This step never goes to -50 kV** (`pcb/HV-DESIGN.md` s.11 step 3 says the same): the trips sit at 43-44 kV and the feedthrough is rated 50 kV (`safety.md` s.3.5 item 5). The ramp stops at 40 kV (probe to 36 kV), then goes once into the bus OVP latch, driven from the bench with the controller unplugged; the HV_MON OVP is proved by injection with no transformer connected (item 2). The CW's no-load capability is not tested above the trips, because nothing in F1 needs it. If both HV_MON and I_MON fail together, the 35.2 V buck ceiling still caps the output at 48.6 kV with no load (`pcb/HV-DESIGN.md` s.3).
 
 **Pass marks:**
 
@@ -117,12 +143,12 @@ The supply is the home-built inverter and 3-stage Cockcroft-Walton in oil (`pcb/
 |---|---|---|
 | Oil tank | No dark spots after the chalk and kerosene test; the tray holds more than 110 % of the oil; HV items ≥ 60 mm up on G10/PTFE; cable end and shield cut ≥ 50 mm under the oil; KSD301 outside the wall; filled outdoors and stood one day | `safety.md` s.5 |
 | Earth | Every bonded part reads ≤ 0.5 Ω to the star-point stud on a DMM after the leads are zeroed; COM and the T1 core read open to it with the shunt lifted | `safety.md` s.5 asks for a meter check; the figure is a judgement |
-| Comparators | Latch trips at 2.159 ± 0.01 V on HV_MON and 2.80 V on I_MON; FAULT_n clears while HV_ENABLE is low | `pcb/HV-DESIGN.md` s.3; `sw/SAFETY-LOGIC.md` s.10 item 10 |
+| Comparators | With the enable on, the latch trips at 2.159 ± 0.01 V on HV_MON and 2.80 V on I_MON; FAULT_n clears when the enable goes low | `pcb/HV-DESIGN.md` s.3; `sw/SAFETY-LOGIC.md` s.10 item 10 |
 | Setpoint polarity | 0.25 V at V_SP for 10 % PWM | `sw/SAFETY-LOGIC.md` s.10 item 9 |
-| HV_MON | Agrees with the probe within ±2 % at each step, 10-36 kV, after the stored factor; factor between 1000 and 1025 | judgement (the CRHV2512 string is ±1 %, the probe about ±1-2 %) |
-| Hardware OVP | Bus OVP latches between 42 and 44.5 kV with the controller unplugged (bench source on V_SP); HV_MON OVP latches at 2.159 ± 0.01 V by injection into J_OUT MON_HV, HV off, divider unplugged; the normal firmware latches `overvolt` with HV_MON above 2.11 V (factor 1020) from a bench source, HV off | `safety.md` s.3.5 item 5; `sw/SAFETY-LOGIC.md` s.4 and s.10 item 11 |
-| Dump and K1 | Opening the door earths the output and drops K1 and the mains contactor | `safety.md` s.5; `pcb/HV-DESIGN.md` s.7 |
-| Discharge | 50 V or less within 1 minute, even with the dump disconnected (bleeders alone, about 16 s); below 1 kV timed and logged | `safety.md` s.5 |
+| HV_MON | Agrees with the probe within ±2 % at each step, 10-36 kV, after the stored factor; factor between 1000 and 1025 | judgement (the CRHV2512 string is ±1 %, the probe ±2 % from 20 to 30 kV and about ±3 % at 36 kV) |
+| Hardware OVP | Bus OVP latches between 42 and 44.5 kV with the controller unplugged (bench sources on J_CTRL); HV_MON OVP proved in item 2; the normal firmware latches `overvolt` with HV_MON above 2.11 V (factor 1020) from a bench source, HV off | `safety.md` s.3.5 item 5; `sw/SAFETY-LOGIC.md` s.4 and s.10 item 11 |
+| Dump and K1 | Opening the door earths the output (read on the probe, below 1 kV within 1 second) and drops K1 and the mains contactor; the display says "reading invalid" | `safety.md` s.5; `pcb/HV-DESIGN.md` s.7 |
+| Discharge | Every bleeder board 0.45-0.50 V on the meter before it is fitted. Time constant 2.0 s or less on HV_MON after `stop`, with the loop closed and L2 and the probe off. With the dump failed, each stage is then below 50 V in about 16 s, inside the 1 minute allowed | `safety.md` s.5; the 2.0 s is a judgement |
 | HV feedthrough | Never more than 48 kV, ever; 44 kV in F1 | `safety.md` s.3.5 item 5, s.10 rule 2 |
 
 ---
@@ -144,14 +170,17 @@ The HV cable still ends in the dummy load, not on the chamber.
 
 **Test** (`sw/SAFETY-LOGIC.md` s.10):
 
-1. With no transformer drive, open each loop element in turn: K1 drops, the dump closes and INTERLOCK_SENSE reads open (item 1).
+1. With no transformer drive, open each loop element in turn: K1 drops, the dump closes, INTERLOCK_SENSE reads open (item 1), and the display says "reading invalid", not 0 kV.
 2. Hold the ESP32 in reset: HV_ENABLE must be off. Separately, lift the watchdog kick (GPIO11): HV_ENABLE must be off again (item 2).
-3. Sounder and beacon: hear and see them from the operator position and at the door (item 3).
+3. Sounder and beacon: hear and see them from the operator position and at the door (item 3). Then time the beacon's hold with a stopwatch at the 5 kV run of item 6, once after `stop` and once after opening the door: it must stay lit at least 30 s each time.
 4. Unplug HV_MON with the inverter on a current-limited bench supply: the output is removed (`hv_monitor`, item 5).
 5. Measure the GM background for an hour, then set the GM trip from it (item 6).
 6. Low-voltage run on L2 at 5 kV: `stop`, `off`, a pulled USB cable and an open door must each remove HV (item 7).
 7. Over Wi-Fi/TCP, try `arm`, `start` and a setpoint change: each must be refused. `stop` and `off` must work (`safety.md` s.4; `sw/SAFETY-LOGIC.md` s.2).
 8. With the vacuum vented, the vacuum-OK element holds the loop open, so HV cannot be enabled.
+9. Enable readback (EN_READBACK, GPIO13, `INTERFACES.md`), HV off:
+   - on a meter, GPIO13 reads high with the loop closed. Open the loop, wait a second and close it again: no `en_readback` fault may appear. This is the only test of the loop-side switch, so do it once after every power-up (step 8);
+   - with the vacuum ready and `arm` accepted, send `stop` and unplug J_HV with the loop closed: the fault must be `en_readback`, and `reset` must be refused with "enable readback mismatch". A refused `arm` alone proves nothing, because it is refused for many other reasons.
 
 **Pass marks:**
 
@@ -159,7 +188,9 @@ The HV cable still ends in the dummy load, not on the chamber.
 |---|---|---|
 | Each loop element | Drops K1, closes the dump, reads open | `safety.md` s.5; `sw/SAFETY-LOGIC.md` s.10 item 1 |
 | Controller failure | HV_ENABLE off with the MCU in reset, and off with the watchdog kick lifted | `safety.md` s.5; `sw/SAFETY-LOGIC.md` s.10 item 2 |
-| Beacon | On in hardware above about 2 kV on HV_MON, and stays on while the output is charged | `safety.md` s.5 |
+| Beacon | On in hardware while HV is asked for and above about 2 kV on HV_MON, then for at least 30 s more, also when the loop opens | `safety.md` s.5; `INTERFACES.md` |
+| Reading | "Reading invalid" whenever the loop is open; never 0 kV | `safety.md` s.5; `INTERFACES.md` |
+| Enable readback | No fault when the loop opens and closes; `en_readback` with J_HV unplugged, and `reset` refused | `INTERFACES.md`; `sw/SAFETY-LOGIC.md` s.3 |
 | Warning | Sounder on at least 10 s before HV enables; heard at the operator position and the door | `safety.md` s.5; `sw/SAFETY-LOGIC.md` s.3 |
 | E-stops | Two, in series, one on each side of the cage | `safety.md` s.5 |
 | Commands | Only the wired USB link can arm, start or raise HV | `safety.md` s.4, s.10 rule 1 |
@@ -223,8 +254,8 @@ The bottle valve is not opened to the chamber until step 7.
 2. Ramp from the wired USB station to 10 kV at 5 mA or less. The operator wears the dosimeter, and the survey meter reads at the operator position from the first second.
 3. Watch the glow on the camera only (`safety.md` s.10 rule 3).
 4. Test the pressure trip: open the vent a little until P2 rises past 40 mTorr. The `pressure` trip must drop HV (`sw/SAFETY-LOGIC.md` s.6).
-5. HV off. Wait for the dump, open the cage, and touch the stick to the stalk terminal, the HV cable end and the tank bushing before any hand goes in (`safety.md` s.5, s.10 rule 4).
-6. Read the viewport flange with the IR thermometer straight after HV off (`safety.md` s.3.5 item 6).
+5. HV off and key out, which closes the dump. Wait 60 seconds by the clock and see the beacon go out, open the cage, and touch the stick to the stalk terminal, the HV cable end and the tank bushing before any hand goes in (step 2, "Every time the cage is opened"; `safety.md` s.5, s.10 rule 4). Leave it hooked on.
+6. Read the viewport flange with the IR thermometer as soon as the stick is on, and log the minutes since HV off: the peak may already have passed (`safety.md` s.3.5 item 6).
 
 **Pass marks:**
 
@@ -304,12 +335,13 @@ The hardware trip stays at 44 kV. It moves to 48 kV only after the cross and arm
 The wall page is `safety.md` s.10. Before HV each time:
 
 - earth bond checked with the meter;
+- after every power-up of the controller, open the interlock loop once and close it: no `en_readback` fault (step 3 item 9);
 - key in, cage shut;
 - everyone behind the 3 m line and nobody upstairs;
 - warning sounded and beacon on;
 - HV from the wired USB station only.
 
-After HV each time: dump, stick, touch.
+After HV each time: key out (dump), 60 seconds by the clock, beacon out, stick, touch. A dark beacon or a 0 kV display never replaces the stick.
 
 **Resurvey (step 6, and step 7 with D2) after any change to:**
 

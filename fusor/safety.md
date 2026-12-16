@@ -199,7 +199,8 @@ The supply (electronics track) can deliver 50 kV at 20 mA, and about 60 kV with 
 - **Automatic discharge.** Discharge to **50 V or less within 1 minute** (s.13.5.1.2.1). Above **10 J**, an automatic mechanical discharging device must operate when normal access ports are opened (s.13.5.1.2.1 item 4). Discharge equipment storing more than 5 J with the current limited (s.13.5.1.2.4).
 - **Design** (the supply is specified in `pcb/HV-DESIGN.md` s.7). The cage door switch opens INTERLOCK_LOOP. That drops HV_ENABLE in hardware, drops the mains contactor feeding the supply, and releases a spring-closed dump contact in the oil that earths the cathode side of the ballast. The multiplier then empties through the 98.7 kΩ ballast in about 90 µs, and the HV cable is earthed with it. A 1 GΩ bleeder across each multiplier capacitor (τ = 2.7 s) takes a stage from 20 kV to **below 50 V in about 16 s** even if the dump fails (**DERIVED**: 2.7 s × ln(400)), well inside the 1-minute rule. None of these needs the microcontroller.
 - **Warnings, as built** (`pcb/README.md`, controller outputs; `INTERFACES.md` GPIO map):
-  - **HV-ON beacon**: a 24 V beacon at the cage door, switched in hardware with no microcontroller in the path. It is on while HV is asked for and while HV_MON still reads above about 2 kV, so it stays on while the output is charged.
+  - **HV-ON beacon**: a 24 V beacon at the cage door, switched in hardware with no microcontroller in the path. It is on while HV is asked for and while HV_MON still reads above about 2 kV, so it stays on while the output is charged. It then **holds for at least 30 s**, also in hardware. The hold is needed because opening the loop cuts the inverter's supply, and HV_MON goes dead with it while the output may still be charged. 30 s is longer than the about 16 s the bleeders need if the dump fails. **A dark beacon is not proof that the output is dead**: a blown lamp or a lost 24 V supply looks the same.
+  - **"Reading invalid"**: HV_MON and I_MON mean something only while the inverter's 12 V is up. With the loop open that supply dies, HV_MON reads 0 and FAULT reads low, whatever the output is doing. The display must then say "reading invalid", never 0 kV. No kV reading is ever used to decide that it is safe to touch; only the grounding stick does that.
   - **Pre-ramp warning**: `HV_WARN` on GPIO12 drives a 24 V sounder. The firmware holds it on for at least 10 s after `start` before it enables HV (`sw/SAFETY-LOGIC.md` s.3). This one depends on the firmware; the beacon does not.
   - **Two E-stops** in series in INTERLOCK_LOOP: one on the controller lid at the cage door, one on the wired operator station at the 3 m line. Either opens the loop from its own side of the cage, as s.15(9) of [24] asks.
 - **Grounding stick.** A commercial HV grounding stick (insulated handle, hook, flexible earth lead) hangs at the cage door. Before a hand goes in, the stick touches the stalk terminal, the HV cable end and the tank bushing. It is earthed to the single earth point by a flexible copper lead.
@@ -208,7 +209,8 @@ The supply (electronics track) can deliver 50 kV at 20 mA, and about 60 kV with 
 
 - It is a 24 V series loop through the cage door switch, key switch, E-stops, oil temperature and vacuum-OK.
 - It drops HV_ENABLE in hardware, and **firmware can drop HV but can never hold it on**.
-- A hung controller drops HV through the watchdog monostable.
+- A hung controller drops HV through the watchdog monostable. Only the safety task's own code may kick it, never a timer peripheral that would keep running after a hang.
+- Two switches in series, one on the loop side and one on the logic side, drive HV_ENABLE. A readback (EN_READBACK) shows if either has failed short, and a mismatch blocks arming, so one hidden fault cannot wait for a second.
 
 **Earthing.**
 
@@ -231,7 +233,7 @@ The supply (electronics track) can deliver 50 kV at 20 mA, and about 60 kV with 
 - Every HV item in the tank stands **at least 60 mm up on G10 or PTFE standoffs** (1 mm/kV of creepage).
 - The dump push rod runs at least 60 mm in oil.
 - The HV cable end and the cut end of its shield sit **at least 50 mm below the oil surface**.
-- The LV primary feedthrough (two studs, 30 A or more) and the 4-pin sense feedthrough (MON_HV, MON_I, EARTH, SHIELD, to the inverter's J_OUT) pass the tank wall at the T1 end (`cad/boards.md` s.5).
+- The LV primary feedthrough (two studs, 30 A or more) and the 4-pin sense feedthrough (MON_HV, MON_I, EARTH, SHIELD, from J_OUT on the metering board to J_MON on the inverter) pass the tank wall at the T1 end (`cad/boards.md` s.5).
 - The tank sits in a steel spill tray that holds more than the oil. Fill it outdoors, and let it stand a day before HV so air bubbles leave.
 - **Leak test the welded tank dry, not with water** (water spoils transformer oil): chalk wash on the outside of the seams, kerosene on the inside, and look for dark spots after a few hours; or use dye penetrant. Clean the kerosene out before filling. That is ordinary shop practice; a judgement.
 - The HV cable passes the bushing bore sealed with a degassed silicone potting compound (Sylgard 184 class), not a bead of building silicone, which traps air.
@@ -430,7 +432,7 @@ The person sends this; it is not sent by any agent.
 1. Key in, cage shut, everyone behind the 3 m line, nobody upstairs, warning sounded, beacon on: only then ramp HV, from the wired USB station.
 2. The hardware trip stays at 44 kV until the lead wrap is on and the survey is redone. Never set it above 48 kV.
 3. Nobody looks through the viewport; use the camera.
-4. HV off: wait for the dump, open the cage, ground everything with the stick, then touch.
+4. HV off: key out (this closes the dump), wait 60 seconds by the clock and see the beacon go out, open the cage, ground everything with the stick, then touch. A dark beacon, 0 kV or "reading invalid" does not mean it is dead; only the stick makes it safe.
 5. Bottle closed between runs. Exhaust and relief go outdoors. Never pressurise the chamber. Leak-check new gas joints with the hydrogen detector.
 6. Log every run's hours, kV, n/s and operator-line reading. Stop for the year at 800 µSv.
 7. No lead-glass shield on the viewport, no HV.
