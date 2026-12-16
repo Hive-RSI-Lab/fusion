@@ -17,11 +17,16 @@ CUDA_ARCH=12.0                     # RTX 5060 Ti = Blackwell sm_120
 JOBS=${JOBS:-1}                    # one ptxas process for sm_120 was seen at 5 GB, so allow 5-6 GB per job
 
 step_env() {
-  [ -x "$ENV/bin/python" ] && { echo "env exists: $ENV"; return; }
+  if [ -x "$ENV/bin/python" ]; then
+    echo "env exists: $ENV"
+    # added after the first build: cupy lets PICMI callbacks write fields on the GPU
+    "$ENV/bin/python" -c "import cupy" 2>/dev/null || { mm_boot; "$MM" install -y -p "$ENV" -c conda-forge 'cupy-core=14.2' cuda-nvrtc 'cuda-version=12.9'; }
+    return
+  fi
   mm_boot
   "$MM" create -y -p "$ENV" -c conda-forge python=3.12 'cuda-nvcc=12.9' 'cuda-version=12.9' \
     cuda-cudart-dev cuda-profiler-api libcurand-dev libcufft-dev libcusparse-dev libcublas-dev cuda-nvtx-dev 'gxx_linux-64=14' 'gcc_linux-64=14' \
-    cmake ninja numpy scipy matplotlib h5py 'openpmd-api=*=nompi*' pip packaging pybind11
+    cmake ninja numpy scipy matplotlib h5py 'openpmd-api=*=nompi*' pip packaging pybind11 'cupy-core=14.2' cuda-nvrtc
 }
 
 envsetup() {

@@ -55,7 +55,9 @@ transforms, not the cross-section data.
 **Bennett pinch** (`bennett.py`): D column, n0 1e23 m^-3, background 0.1 n0, T 1 keV, a 3 mm,
 I_B 135 kA, nr 48 x nz 32 (a/dr = 16), 256 ppc, 10 Alfven times (1622 steps, 450 s CPU each).
 a/rho_i = a/d_i = 2.95. The column holds; B_theta at r = a creeps up 3 % by 10 t_A, which fails the 2 %
-tolerance. Read the hold as good to about 8 t_A at this resolution. The box is short against the m=0
+tolerance. Read the hold as good to about 8 t_A at this resolution. The same deck on the GPU build
+(25 s against 450 s): a_eff 0.71 %, core n 1.7 %, profile 2.0 % (all pass), B_theta(a) 4.5 % (fails, as
+on the CPU), control 30.9 % (pass). Whether the larger B_theta creep on the GPU is seed noise is not checked yet. The box is short against the m=0
 mode (Lz = 2a), so this tests the equilibrium, not m=0 stability.
 
 **Linear waves** (`linwave.py`; Stone et al. 2008, ApJS 178, 137, sect. 8.2): amplitude 1e-6, HLLD,

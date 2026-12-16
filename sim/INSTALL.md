@@ -18,7 +18,7 @@ default is one compile job at a time, and three at once got the build killed for
 | NVIDIA driver | 595.99.02 | system |
 | micromamba | 2.10.0 | `micro.mamba.pm`, fetched by `install.sh` if missing |
 | **CPU WarpX** (`.envs/warpx`) | WarpX 26.12 (conda-forge `warpx-26.12`, AMReX / pyAMReX 26.12, double precision, no MPI), Python 3.11.18, numpy 2.4.6, scipy 1.17.1, openPMD-api 0.17.1, pytest 9.2.0, numba 0.68.1 (pip, for the test-particle codes) | `install.sh cpu` |
-| GPU toolchain (`.envs/simgpu`) | CUDA 12.9 (nvcc 12.9.86), gcc/g++ 14.4.0, Python 3.12.16, libcusparse-dev 12.5.10.65, libcublas-dev 12.9.2.10 | `install.sh env` |
+| GPU toolchain (`.envs/simgpu`) | CUDA 12.9 (nvcc 12.9.86), gcc/g++ 14.4.0, Python 3.12.16, libcusparse-dev 12.5.10.65, libcublas-dev 12.9.2.10, cupy-core 14.2.0 (scipy 1.17.1 after it) | `install.sh env` |
 | **GPU WarpX** (`.envs/simsrc/warpx`) | tag 26.12, commit a95aa20 (2026-12-03); dims RZ and 3 (set `WARPX_DIMS` for more; 1-D and 2-D decks run on the CPU env); CUDA, double precision, no MPI, no FFT, no QED, openPMD on | `install.sh warpx` (source build, pip-installs `pywarpx` into `simgpu`) |
 | **AthenaK** (`.envs/simsrc/athenak`) | commit c5a0d7f9 (2026-09-11), Kokkos 4.7.02 submodule, CUDA, `Kokkos_ARCH_BLACKWELL120` | `install.sh athenak` |
 
@@ -40,11 +40,17 @@ measured with. The GPU build is the same WarpX release built from source for sm_
   B_x/B_y initial fields (see `validation/bennett.py`).
 - At run time, `sim/run.py` sets `LD_LIBRARY_PATH` to `.envs/simgpu/lib` so that `pywarpx` and AthenaK
   find the conda CUDA runtime.
+- On the GPU build those Python field writes go through cupy. Without it the first GPU Bennett run stopped at
+  start-up with `ModuleNotFoundError: No module named 'cupy'`. The env step now installs `cupy-core` 14.2 and
+  `cuda-nvrtc` (an older env gets them on `install.sh env`). cupy finds the CUDA headers through
+  `CONDA_PREFIX`, which `sim/run.py` sets to `.envs/simgpu` for GPU jobs; run by hand, set it yourself.
 
 ## Checking an install
 
     .envs/warpx/bin/python -c "import pywarpx; from pywarpx import picmi"
     .envs/simgpu/bin/python -c "import pywarpx"            # GPU build
+    CONDA_PREFIX=$PWD/.envs/simgpu LD_LIBRARY_PATH=.envs/simgpu/lib \
+        .envs/simgpu/bin/python -c "import cupy; print(float((cupy.arange(10.)**2).sum()))"   # 285.0
     python3 sim/run.py submit sim/validation/athenak/orszag_tang.athinput \
         mesh/nx1=128 mesh/nx2=128 meshblock/nx1=128 meshblock/nx2=128 --quick
 

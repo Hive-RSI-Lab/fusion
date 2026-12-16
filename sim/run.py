@@ -43,6 +43,8 @@ def build_cmd(a, deck, extra, outdir):
             sys.exit(f"python not found: {py} (bash sim/install.sh {'env' if not a.cpu else ''})")
         if not a.cpu:
             env["LD_LIBRARY_PATH"] = os.path.join(ENVS, "simgpu", "lib")
+            # cupy (field writes from Python callbacks on the GPU) finds the CUDA headers through CONDA_PREFIX
+            env["CONDA_PREFIX"] = os.path.join(ENVS, "simgpu")
         return [py, deck, *extra], env, not a.cpu
     sys.exit("DECK must be a WarpX PICMI script (.py) or an AthenaK input (.athinput)")
 

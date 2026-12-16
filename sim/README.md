@@ -5,7 +5,7 @@ The lab's own particle-in-cell (PIC) and MHD codes, checked against published be
 
 | Code | What it does here | Build |
 |---|---|---|
-| **WarpX 26.12** (PICMI Python decks) | electrostatic and electromagnetic PIC; hybrid-PIC (kinetic ions, fluid electrons); binary collisions; nuclear fusion (D-T, D-D, D-He3, p-B11) | CPU build in `.envs/warpx` (working). CUDA build in `.envs/simgpu`: not finished yet, see `INSTALL.md` |
+| **WarpX 26.12** (PICMI Python decks) | electrostatic and electromagnetic PIC; hybrid-PIC (kinetic ions, fluid electrons); binary collisions; nuclear fusion (D-T, D-D, D-He3, p-B11) | CPU build in `.envs/warpx`; CUDA build (RZ and 3-D, sm_120) in `.envs/simgpu`, see `INSTALL.md` |
 | **AthenaK** (Kokkos, CUDA) | compressible ideal and resistive MHD, GPU | built, RTX 5060 Ti (sm_120) |
 | `runs/fusor_yield/fusor_yield.py` | Monte Carlo of fusor beam-target yield with atomic and molecular charge exchange (not PIC) | numpy, CPU |
 
@@ -28,7 +28,6 @@ Run these from the repo root.
   They also go through `heavy`, the host memory queue. The default GPU memory arena is 1.5 GB
   (`--arena-mb`). Before a run over an hour, post a lease note in your thread: what, how long.
 - **`--cpu`** runs a WarpX deck on the CPU build, with no lock. This is right for small 1-D and 2-D decks.
-  Until the CUDA build is done, it is the only way to run WarpX.
 - **`--quick`** uses heavy's quick lane: under 5 minutes and 1.5 GB host memory.
   **`--notify THREAD`** posts the finish in a board thread. **`--bg`** detaches the run; check on it
   with `status`.
@@ -60,11 +59,12 @@ Run these from the repo root.
 | AthenaK Orszag-Tang to t = 0.5, 128^2 / 256^2 / 512^2 / 1024^2 | RTX 5060 Ti | 0.7 s / 1.7 s / 10.3 s / 76.5 s |
 | `templates/warpx_deck.py` as shipped (64^2, 32 ppc total, 600 steps) | CPU build, 4 threads | 25 s |
 | Bennett pinch hold, hybrid-PIC RZ, 10 t_A | CPU build, 4 threads | 450 s |
+| Bennett pinch hold, same deck | GPU build, RTX 5060 Ti | 25 s |
 | Sheared-flow pinch smoke test, 32 x 32 RZ, 160 steps | CPU build, 4 threads | 7 s |
 | Fusor yield model, one operating point, N = 20000 | CPU, 2 threads | about 5-20 s |
 
-There are no WarpX GPU times yet: the CUDA build (RZ and 3-D) is not finished. Expect the RZ hybrid-PIC decks
-to gain the most from it. Queue waits for `heavy` slots come on top of these times. On a busy evening
+The GPU build runs the Bennett hold about 18 times faster than the CPU build and gives the same verdicts
+(see `VALIDATION.md`). Decks that write fields from Python callbacks need cupy, which the GPU env has. Queue waits for `heavy` slots come on top of these times. On a busy evening
 the wait has been tens of minutes.
 
 ## Rules for results
