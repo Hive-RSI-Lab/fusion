@@ -1,0 +1,218 @@
+{
+  "board": {
+    "design_settings": {
+      "rule_severities": {
+        "lib_footprint_issues": "ignore",
+        "lib_footprint_mismatch": "ignore",
+        "track_width": "error",
+        "clearance": "error",
+        "hole_to_hole": "error",
+        "hole_clearance": "error",
+        "copper_edge_clearance": "error",
+        "annular_width": "error",
+        "drill_out_of_range": "error"
+      },
+      "rules": {
+        "min_clearance": 0.1016,
+        "min_track_width": 0.1016,
+        "min_via_diameter": 0.45,
+        "min_through_hole_diameter": 0.2,
+        "min_via_annular_width": 0.1,
+        "min_hole_to_hole": 0.5,
+        "min_copper_edge_clearance": 0.3
+      }
+    }
+  },
+  "erc": {
+    "rule_severities": {
+      "lib_symbol_issues": "ignore",
+      "lib_symbol_mismatch": "ignore",
+      "footprint_link_issues": "ignore"
+    },
+    "erc_exclusions": [],
+    "meta": {
+      "version": 0
+    }
+  },
+  "meta": {
+    "filename": "probe-drv.kicad_pro",
+    "version": 3
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.125,
+        "track_width": 0.2,
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "line_style": 0,
+        "bus_width": 12,
+        "wire_width": 6,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "Pwr_0p25mm",
+        "clearance": 0.125,
+        "track_width": 0.25,
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "line_style": 0,
+        "bus_width": 12,
+        "wire_width": 6,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "Pwr_0p3mm",
+        "clearance": 0.125,
+        "track_width": 0.3,
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "line_style": 0,
+        "bus_width": 12,
+        "wire_width": 6,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "Pwr_0p5mm",
+        "clearance": 0.125,
+        "track_width": 0.5,
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "line_style": 0,
+        "bus_width": 12,
+        "wire_width": 6,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "Diff90",
+        "clearance": 0.125,
+        "track_width": 0.3888,
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "diff_pair_width": 0.3888,
+        "diff_pair_gap": 0.2444,
+        "diff_pair_via_gap": 0.2444,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "line_style": 0,
+        "bus_width": 12,
+        "wire_width": 6,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "HV_0p6mm",
+        "clearance": 0.6,
+        "track_width": 0.2,
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "line_style": 0,
+        "bus_width": 12,
+        "wire_width": 6,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      }
+    ],
+    "meta": {
+      "version": 3
+    },
+    "net_colors": null,
+    "netclass_assignments": null,
+    "netclass_patterns": [
+      {
+        "netclass": "HV_0p6mm",
+        "pattern": "/VNEG"
+      },
+      {
+        "netclass": "Pwr_0p25mm",
+        "pattern": "+5V"
+      },
+      {
+        "netclass": "Pwr_0p3mm",
+        "pattern": "+3V3"
+      },
+      {
+        "netclass": "Pwr_0p5mm",
+        "pattern": "/VIN_RAW"
+      },
+      {
+        "netclass": "Pwr_0p5mm",
+        "pattern": "/VIN_F"
+      },
+      {
+        "netclass": "Pwr_0p5mm",
+        "pattern": "+24V"
+      },
+      {
+        "netclass": "Diff90",
+        "pattern": "/USB_DP"
+      },
+      {
+        "netclass": "Diff90",
+        "pattern": "/USB_DM"
+      },
+      {
+        "netclass": "Diff90",
+        "pattern": "/MCU_DP"
+      },
+      {
+        "netclass": "Diff90",
+        "pattern": "/MCU_DM"
+      },
+      {
+        "netclass": "HV_0p6mm",
+        "pattern": "/NSW"
+      },
+      {
+        "netclass": "HV_0p6mm",
+        "pattern": "/VDRV"
+      },
+      {
+        "netclass": "HV_0p6mm",
+        "pattern": "/VNEG_RAW"
+      },
+      {
+        "netclass": "HV_0p6mm",
+        "pattern": "/VSH"
+      },
+      {
+        "netclass": "HV_0p6mm",
+        "pattern": "/VSHB"
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+seq:+24V seq
+.param vin=25.2
+.param vin_ramp=0.001
+.param rsrc=0.05
+.param cin=1e-05
+.param vo__5v=4.97
+.param tss__5v=0.001
+.param drop__5v=0.1
+.param co__5v=5.61e-05
+.param eff__5v=0.9
+.param pgth__5v=4.473
+.param enth__5v=17.64
+.param rl__5v=9.94
+.param vo__3v3=3.3
+.param tss__3v3=0.001
+.param drop__3v3=0.1
+.param co__3v3=2.29e-05
+.param eff__3v3=0.9
+.param pgth__3v3=2.97
+.param enth__3v3=3.479
+.param rl__3v3=5.5
+.param t_amb=25
+.temp 25
+Vsrc vsrc 0 PWL(0 0 {vin_ramp} {vin})
+Vim vsrc vsrc_m 0
+Rsrc vsrc_m n__24v {rsrc}
+Cin n__24v 0 {cin}
+* +5V: U1 from +24V, enable +24V
+Bss__5v 0 ss__5v I={(0.5*(1+tanh((v(n__24v)-enth__5v)/max(enth__5v*0.01,1e-3))))/tss__5v*min(1,max(0,(1.0-v(ss__5v))*50))}
+Css__5v ss__5v 0 1
+Rss__5v ss__5v 0 1e12
+Bo_5v o__5v_s 0 V={min(vo__5v*v(ss__5v),max(v(n__24v)-drop__5v,0))}
+Vo_5v o__5v_s o__5v_m 0
+Ro_5v o__5v_m n__5v 0.01
+Co_5v n__5v 0 {co__5v}
+Bp_5v n__24v 0 I={max(i(vo_5v),0)*v(o__5v_s)/max(v(n__24v),0.2)/eff__5v}
+Rl_5v n__5v 0 {rl__5v}
+Bpg_5v pg__5v 0 V={0.5*(1+tanh((v(n__5v)-pgth__5v)/max(pgth__5v*0.01,1e-3)))}
+* +3V3: U2 from +5V, enable +5V
+Bss__3v3 0 ss__3v3 I={(0.5*(1+tanh((v(n__5v)-enth__3v3)/max(enth__3v3*0.01,1e-3))))/tss__3v3*min(1,max(0,(1.0-v(ss__3v3))*50))}
+Css__3v3 ss__3v3 0 1
+Rss__3v3 ss__3v3 0 1e12
+Bo_3v3 o__3v3_s 0 V={min(vo__3v3*v(ss__3v3),max(v(n__5v)-drop__3v3,0))}
+Vo_3v3 o__3v3_s o__3v3_m 0
+Ro_3v3 o__3v3_m n__3v3 0.01
+Co_3v3 n__3v3 0 {co__3v3}
+Bp_3v3 n__5v 0 I={max(i(vo_3v3),0)*v(o__3v3_s)/max(v(n__5v),0.2)/eff__3v3}
+Rl_3v3 n__3v3 0 {rl__3v3}
+Bpg_3v3 pg__3v3 0 V={0.5*(1+tanh((v(n__3v3)-pgth__3v3)/max(pgth__3v3*0.01,1e-3)))}
+.tran 9e-07 0.0036 0 9e-07
+.meas tran iin_pk MAX i(vim)
+.meas tran _5v_t10 WHEN v(n__5v)={0.1*vo__5v} RISE=1
+.meas tran _5v_t90 WHEN v(n__5v)={pgth__5v} RISE=1
+.meas tran _5v_tpg WHEN v(pg__5v)=0.5 RISE=1
+.meas tran _3v3_t10 WHEN v(n__3v3)={0.1*vo__3v3} RISE=1
+.meas tran _3v3_t90 WHEN v(n__3v3)={pgth__3v3} RISE=1
+.meas tran _3v3_tpg WHEN v(pg__3v3)=0.5 RISE=1
+.end

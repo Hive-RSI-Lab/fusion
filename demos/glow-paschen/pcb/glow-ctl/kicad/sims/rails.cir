@@ -1,0 +1,24 @@
+* glow-ctl: rail set points.
+* covers: U1 U2 U12
+* U1 LMR16030: VFB 0.75 V, FB 60.4k (top) / 10k -> 5.28 V; SS 10 nF at
+* 3 uA -> 2.5 ms soft start. Behavioural: the loop holds FB at a soft-start
+* ramp of the reference. U2 LDL1117S33R 3.3 V fixed from 5.28 V (dropout
+* 0.35 V at 0.5 A). U12 REF3020 2.048 V from 5.28 V (needs VIN >= 2.25 V).
+* The DAC80501 VDD is 5.28 V: it needs VDD >= VOUT + 0.3 V for 5.000 V.
+V24 n24 0 PWL(0 0 1m 24)
+* SS current starts when VIN passes UVLO (4.3 V); CSS starts empty.
+BISS 0 nss I=3u*(V(n24)>4.3 ? 1 : 0)
+CSS nss 0 10n IC=0
+BREF nvr 0 V=min(0.75, V(nss))*(V(n24)>4.3 ? 1 : 0)
+BOUT n5 0 V=V(nvr)*(1+60.4/10)
+RL5 n5 0 50
+B33 n33 0 V=min(3.3, max(0, V(n5)-0.35))
+RL3 n33 0 33
+BR2 nr2 0 V=(V(n5)>2.25 ? 2.048 : 0)
+.tran 10u 10m UIC
+.measure tran v5 FIND v(n5) AT=9m
+.measure tran v33 FIND v(n33) AT=9m
+.measure tran vref FIND v(nr2) AT=9m
+.measure tran t_ss WHEN v(n5)=5.0 RISE=1
+.measure tran dac_headroom PARAM='v5-5.0'
+.end

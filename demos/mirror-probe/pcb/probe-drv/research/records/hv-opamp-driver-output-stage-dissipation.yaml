@@ -1,0 +1,70 @@
+id: hv-opamp-driver-output-stage-dissipation
+classes: [thermal]
+applies:
+  topologies: [hv-opamp-driver]
+  packages: []
+  interfaces: []
+  parts: []
+rule:
+  enforced_by: null
+  p_output: "I_OUT x (V_rail_supplying_the_current - V_OUT), the voltage across the conducting output transistor"
+  p_quiescent: "I_Q x (V+ - V-)"
+  worst_case_dc: "output far from the rail that supplies the current; a short to ground puts one full rail across the transistor, a short to the opposite supply puts the total supply across it"
+  worst_case_resistive_load: "load to ground: V_OUT = half the rail that supplies the current, P = V_rail^2/(4 R_L)"
+  junction: "T_J = T_A + P_D x R_thetaJA"
+  bound_by_current_limit: "if the load can short, use the amplifier's current limit, not the nominal load current"
+prose: >
+  An op amp's output stage dissipates the load current times the voltage
+  across the conducting transistor: sourcing, V_CE = (V+) - V_O
+  (sboa022 p1 fig 1); the OPA455 datasheet states the same for DC,
+  P_D = I_L x (V_S - V_O) (opa455 p29 10.1.5). Neither source writes the
+  quiescent term, but the bias current also flows rail to rail, so add
+  I_Q x (V+ - V-) with I_Q 3.2 typ / 3.7 max mA (opa455 p6). The stress is lowest at full swing, not highest:
+  at maximum output the transistor voltage is smallest, and into a resistor
+  the peak is at half the supply, (V+)^2/(4 R_L) (sboa022 p2). A short to
+  ground forces a full rail across the conducting transistor and the part
+  sits in current limit; surviving a short to the OTHER supply puts the sum
+  of both supplies across it (sboa022 p2). So at high supply voltage a few
+  tens of mA is watts: TI notes that relative to the package size, high
+  supply voltage makes internal dissipation high and unbalanced supplies
+  make it worse (opa455 p29). Junction temperature is T_A + P_D x R_thetaJA
+  (opa455 p29 eq 4), to be held below 125 C (p29 10.1.6); TI's own
+  demonstration, 1 W in a socketed unsoldered part at 128 C/W, reaches the
+  150 C shutdown (p29 fig 10-2). Design rule: find the worst output point
+  for the real load and fault set (if an external lead can short, use the
+  current limit and the total supply), then size copper for that power.
+sources:
+  - file: research/sources/sboa022.pdf
+    page: 1
+    section: "Figure 1. Simplified Power Op Amp Circuit"
+    note: >
+      Fig 1: Q1 sources I_OUT with V_CE = (V+) - V_O; text says the stress on
+      Q1 is the product I_OUT x V_CE, its power dissipation, and that for
+      positive output current Q2 is off.
+  - file: research/sources/sboa022.pdf
+    page: 2
+    section: "Short-Circuits; Resistive Loads - DC Operation"
+    note: >
+      A short to ground forces the full supply (V+ or V-) across the conducting
+      transistor; surviving a short to one of the supplies makes V_CE the total
+      of both supplies. At maximum output V_CE is minimum and dissipation low;
+      peak dissipation into a resistor is at (V+)/2, P = (V+)^2/(4 R_L).
+  - file: research/sources/opa455.pdf
+    page: 29
+    section: "10.1.4 Thermal Protection; 10.1.5 Power Dissipation; 10.1.6 Heat Dissipation"
+    note: >
+      Fig 10-2: socketed unsoldered OPA455 dissipating 1 W at R_thetaJA
+      ~128 C/W reaches 150 C shutdown and recovers at 130 C. 10.1.5: DC
+      P_D = I_L (V_S - V_O); up to 45 mA; high supply voltage and unbalanced
+      supplies make dissipation high. 10.1.6: keep T_J below 125 C;
+      T_J = T_A + P_D R_thetaJA (eq 4).
+  - file: research/sources/opa455.pdf
+    page: 6
+    section: "6.5 Electrical Characteristics - Power Supply"
+    note: "Quiescent current IQ 3.2 typ / 3.7 max mA at IO = 0, VS = +/-75 V."
+status: active
+origin: "research:block-hv-opamp-driver-1"
+level: principle
+maturity: verified
+generalizes: []
+verification: {by: "second-reader", date: "2026-12-14", note: "Checked sboa022 p1-p2 and opa455 p29: PD = IL(VS-VO), half-rail worst case, short-to-supply stress match. Fixed: half-rail rule names the sourcing rail; quiescent term now cited to opa455 p6 IQ 3.2/3.7 mA."}

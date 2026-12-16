@@ -1,0 +1,125 @@
+* isense_noise: probe current sense, LOW-range noise floor at ADC CH1 and
+*   HIGH-range noise at CH0, referred to probe current.
+* covers: U10 U11 R23 R24 C31 R33 R36 R37 R38 R39 R40 R41 R47 R48 C48 C49 R58 R59 R60 R61 C60 C61 C62 C63 R79 C44
+* Source netlist: kicad/probe-drv.net (sim_run --fragment, nets /INA_OUT /HP
+*   /HN /HIGH /LN /LOW /CH0P /CH0N /CH1P /CH1N /VMID /VMID_DIV /V12 /CLA_S
+*   /CLB_S /CLP_A /CLP_B).
+* Rename map: /INA_OUT->inaout /HP->hp /HN->hn /HIGH->high /LN->ln /LOW->low
+*   /CHxP->chxp /CHxN->chxn /VSHB->vsh /VDRV->vdrv /V12->v12 /VMID->vmid
+*   /VMID_DIV->vmdiv /CLA_S->cla /CLB_S->clb /CLP_A->clpa /CLP_B->clpb
+*   +24V->p24 +3V3->p3v3. Probe common mode 0 V (one instance), probe
+*   current 0 (VI = 0).
+* Models: same behavioural INA149 / OPA4388 as isense_dc.cir (SBOS579B,
+*   SBOS777D data-sheet values: INA149 500 kHz, 5 V/us; OPA4388 10 MHz,
+*   5 V/us). The OPA4388 output clamp sits on its integrator node, so the
+*   model recovers from saturation at once (not used here).
+*   U12 (OPA2388 clamp integrators, out of scope) loads HIGH through R47/C48
+*   and R48/C49 (1 nF each, root.py); inside the clamp window its outputs sit at their rails
+*   (CLP_A high, CLP_B low), modelled as the 3.3 V rail and ground.
+*   ADS131M04 (SBAS890D): 300 kOhm differential input at gain 1.
+*   Noise: INA149 output noise 550 nV/rtHz (SBOS579B, 10 kHz, flat
+*   assumed; its 0.1-10 Hz 1/f part, 20 uVpp, is under 1 % of the total)
+*   injected in series with U10's output as an AC source; the OPA4388
+*   (7 nV/rtHz; noise gain 1.1 in U11B against 55 nV/rtHz of INA149 noise
+*   at HIGH, 101 in U11C) adds under 2 % RSS and is left out. ngspice has no
+*   integrated-noise measure: total rms = RMS(vm) * sqrt(f2 - f1).
+* Design intent (DESIGN.md 3: currents from about 0.1 uA; architecture/
+*   blocks.md: HIGH 0.100 V/mA = R33 909R shunt x 11k/100k 0.1 % diff amp
+*   (0.909 x 0.11 = 0.09999 V/mA), LOW x101 = 10.1
+*   mV/uA, +-0.61 V at +-60 uA). Bounds: DESIGN.md 3 and 5 (50 nA self-test).
+*   History: rewritten for the renumbered netlist (R35-R40 -> R36-R41,
+*   R22/R23 -> R23/R24, R57-R60 -> R58-R61, R46/R47 -> R47/R48), the 10k/100k
+*   HIGH network (was 11.5k/100k; then 10k/100k on a 1k shunt, now 11k on 909R) and the x101 LOW gain (was 158k/1k).
+*   The bench is AC only: the engine runs one analysis per deck, so
+*   noise cannot share isense_tran.cir. Probe current held at 0, CM 0 V.
+.param v12=12 vp24=24 v3=3.3
+.model DCLMP D(IS=1e-12 N=0.05)
+.model DESD D(IS=1e-15 N=1)
+.subckt OPA4388 p n o vcc vee params: vos=0
+VOS p pi {vos}
+DP1 p vcc DESD
+DP2 vee p DESD
+DN1 n vcc DESD
+DN2 vee n DESD
+BGM 0 ni I=max(-5m,min(5m,0.0628*(V(pi)-V(n))))
+CI ni 0 1n
+RI ni 0 15.9Meg
+BHI nhi 0 V=V(vcc)-0.04
+BLO nlo 0 V=V(vee)+0.04
+DH ni nhi DCLMP
+DL nlo ni DCLMP
+EO o 0 ni 0 1
+.ends
+.subckt INA149 inp inn refa refb out vcc vee nint params: vos=0 cme=0
+R1 inn nn 380k
+R2 out nn 380k
+R3 refb nn 20k
+R4 inp nint 380k
+R5 refa nint 19k
+BE npi 0 V=V(nint)+(vos+cme*(V(inp)+V(inn))/2)/21
+BGM 0 ni I=max(-5m,min(5m,0.066*(V(npi)-V(nn))))
+CI ni 0 1n
+RI ni 0 152Meg
+BHI nhi 0 V=V(vcc)-1.528
+BLO nlo 0 V=V(vee)+1.528
+DH ni nhi DCLMP
+DL nlo ni DCLMP
+EO out 0 ni 0 1
+.ends
+.subckt ISENSE vsh vdrv v12 vmid p24 p3v3 inaout hp hn high ln low ch0p ch0n ch1p ch1n nint
+XU10 vdrv vsh v12 v12 inaraw p24 0 nint INA149
+VNA inaraw inaout DC 0 AC 550n
+R36 inaout hp 100k
+R37 hp vmid 11k
+R38 v12 hn 100k
+R39 hn high 11k
+XU11B hp hn high p3v3 0 OPA4388
+R40 ln vmid 1k
+R41 ln low 100k
+XU11C high ln low p3v3 0 OPA4388
+R58 high ch0p 1.5k
+C60 ch0p 0 100n
+R59 vmid ch0n 1.5k
+C61 ch0n 0 100n
+RZ0 ch0p ch0n 300k
+R60 low ch1p 1.5k
+C62 ch1p 0 100n
+R61 vmid ch1n 1.5k
+C63 ch1n 0 100n
+RZ1 ch1p ch1n 300k
+R47 high cla 10k
+C48 cla p3v3 1n
+R48 high clb 10k
+C49 clb 0 1n
+.ends
+V12 v12 0 {v12}
+* U10 supply V24_INA (kicad/gen/root.py): +24V -> R79 470R, C44 100n, INA149
+*   Iq 0.9 mA (parts.json); D17 BZT52C33 does not conduct at 24 V (isense_dc
+*   checks it).
+VP24R p24r 0 {vp24}
+R79 p24r p24 470
+C44 p24 0 100n
+IQ10 p24 0 0.9m
+VP3 p3v3 0 {v3}
+VREF vref 0 2.5
+R23 vref vmdiv 10k
+R24 vmdiv 0 10k
+C31 vmdiv 0 100n
+XU11A vmdiv vmid vmid p3v3 0 OPA4388
+VI vi 0 0
+VCM0 vsh 0 0
+* VI = probe current in mA; R33 909R 0.1 % (kicad/gen/root.py) shunt: VI x 0.909 V
+ED0 vdrv vsh vi 0 0.909
+X0 vsh vdrv v12 vmid p24 p3v3 inaout hp hn high ln low ch0p ch0n ch1p ch1n nint ISENSE
+BA0 adc0 0 V=V(ch0p)-V(ch0n)
+BA1 adc1 0 V=V(ch1p)-V(ch1n)
+.ac dec 100 0.5 200k
+* LOW noise at CH1 from U10's output noise, 1 Hz..100 kHz
+.measure ac n1_rms RMS vm(adc1) FROM=1 TO=100k
+.measure ac n1_tot param='n1_rms*sqrt(100k-1)'
+.measure ac n1_ua param='n1_tot/0.01005'
+* HIGH noise at CH0, 1 Hz..100 kHz (0.0995 V/mA at CH0: 0.100 V/mA less the 3k/303k ADC divider)
+.measure ac n0_rms RMS vm(adc0) FROM=1 TO=100k
+.measure ac n0_tot param='n0_rms*sqrt(100k-1)'
+.measure ac n0_ua param='n0_tot/0.0995*1000'
+.end

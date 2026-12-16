@@ -1,0 +1,92 @@
+id: hv-opamp-driver-enable-flag-logic-reference
+classes: [sequencing]
+applies:
+  topologies: [hv-opamp-driver]
+  packages: []
+  interfaces: []
+  parts: [OPA455]
+rule:
+  enforced_by: null
+  logic_reference_pin: "E/D Com (pin 1); E/D (pin 8) and the Status Flag (pin 5) are referenced to it, not to V- or GND"
+  ed_com_range_vs_below_106v: "(V-) to (V+) - 6 V"
+  ed_com_range_vs_106v_and_up: "(V-) to (V-) + 100 V"
+  ed_high_v: "E/D Com + 2.5 V to + 5 V (text p20); table p6 gives + 0.8 V min to + 5.5 V max - drive at least 2.5 V; abs max 7 V above E/D Com"
+  ed_low_v: "E/D Com to + 0.35 V (table p6; text p20 gives 0.65 V - use 0.35)"
+  ed_floating: "enabled (1 uA pull-up to ~2 V above E/D Com) but upset by fast negative coupled edges; drive it or add ~30 pF to a low-impedance node"
+  flag_type: "open drain, referenced to E/D Com, pull-up required"
+  flag_low_when: "current limit active; device disabled"
+  flag_in_thermal_shutdown: "datasheet disagrees: table p6 and fig 10-2 show flag HIGH (released); pin table p3 says active low"
+prose: >
+  The OPA455's logic pins float with E/D Com (pin 1): E/D is active-high
+  versus E/D Com and the Status Flag is an open-drain output
+  referenced to E/D Com (opa455 p3). E/D Com may sit anywhere from V- to
+  (V+)-6 V when VS < 106 V, or V- to (V-)+100 V at higher supply (p6), so
+  on a split supply it can be GND and plain logic drives E/D. Levels
+  (p6): high = E/D Com +0.8 to +5.5 V, low = E/D Com to +0.35 V; abs max
+  7 V (p4). Section 7.3.4 (p20) gives 0-0.65 V off and 2.5-5 V on, and the
+  table's own shutdown-IQ row is tested at V_E/D = 0.65 V. The two
+  disagree on both thresholds; take the tighter of each - low at most
+  0.35 V, high 2.5 to 5 V. A floating E/D Com is pulled
+  to V- by 10 uA; a floating E/D sits ~2 V above E/D Com on 1 uA, so the
+  part is ON - but a fast negative-going signal coupled onto E/D can beat
+  the 1 uA and cause shutdown or oscillation, worst cold; fix: ~30 pF
+  from E/D to a low-impedance node, or a current source from V+ (p20).
+  Disabled: output ~160 kohm || 36 pF, inputs active, IQ ~1.5 mA (p6). The flag goes low in current limit (p12 fig 6-23) and while
+  disabled (fig 6-22). Thermal shutdown polarity disagrees inside the
+  datasheet: pin table (p3) and 7.3.2 (p19) call the flag active low
+  for over-temperature, but the thermal-shutdown rows (p6: alarm = flag
+  high at 150 C, normal = flag low at 130 C) and the scope shot fig 10-2
+  (p29: flag ~50 V while the output is off) show it HIGH. Do not
+  read flag-high as healthy; confirm thermal shutdown from the output.
+sources:
+  - file: research/sources/opa455.pdf
+    page: 3
+    section: "Table 5-1. Pin Functions"
+    note: "E/D Com pin 1; E/D pin 8 active high relative to E/D Com; Status Flag pin 5 open-drain active-low output referenced to E/D Com, active on overcurrent or overtemperature."
+  - file: research/sources/opa455.pdf
+    page: 4
+    section: "6.1 Absolute Maximum Ratings"
+    note: "E/D to E/D Com 7 V max; note 2: inputs, flag, E/D, E/D Com and output diode-clamped to the rails."
+  - file: research/sources/opa455.pdf
+    page: 6
+    section: "6.5 Electrical Characteristics - Enable/Disable, Status Flag, Thermal Shutdown"
+    note: >
+      VSD high E/D Com+0.8 to +5.5 V (pin open or forced high); low E/D Com
+      to +0.35 V; disable 4 us, enable 2.5 us; E/D Com range (V-) to (V+)-6
+      (VS < 106 V), (V-) to (V-)+100 (VS >= 106 V); disabled Zo 160 kohm ||
+      36 pF; shutdown IQ 1.5 typ / 2 max mA (tested at V_E/D = 0.65 V); thermal shutdown alarm (Status
+      Flag high) 150 C, return to normal (Status Flag low) 130 C.
+  - file: research/sources/opa455.pdf
+    page: 12
+    section: "Figure 6-22, Figure 6-23"
+    note: "Fig 6-22: flag follows enable, low while disabled. Fig 6-23: flag ~5 V normally, ~0.1-0.2 V while the output is in current limit."
+  - file: research/sources/opa455.pdf
+    page: 19
+    section: "7.3.1 Status Flag; 7.3.2 Thermal Shutdown"
+    note: "Flag indicates overtemperature or overcurrent; above 150 C thermal shutdown enables the Status Flag pin."
+  - file: research/sources/opa455.pdf
+    page: 20
+    section: "7.3.4 Enable/Disable"
+    note: >
+      Floating E/D Com pulled toward V- by 10 uA; floating E/D ~2 V above
+      E/D Com via 1 uA (enabled); fast negative coupled signals can cause
+      shutdown or oscillation, worse at cold; add ~30 pF E/D to a low
+      impedance node or a current source from V+. Off 0-0.65 V, on 2.5-5 V
+      above E/D Com.
+  - file: research/sources/opa455.pdf
+    page: 29
+    section: "Figure 10-2 Thermal Protection"
+    note: "Flag pulled to 75 V via 1 Mohm, E/D Com at GND: flag ~0 V while the output drives in current limit, ~50 V while the output is off in thermal shutdown."
+status: active
+origin: "research:block-hv-opamp-driver-1"
+level: family
+envelope:
+  vsupply_v: {min: 12, max: 150}
+maturity: verified
+generalizes: []
+envelope_note: >
+  The E/D Com window is stated in two supply bands and the rule carries
+  both: (V-) to (V+)-6 V below 106 V total supply, (V-) to (V-)+100 V from
+  106 V up, so the record spans the 12-150 V operating range. Logic
+  thresholds are referenced to E/D Com and do not scale with supply.
+verification: {by: "second-reader", date: "2026-12-14", note: "Checked opa455 p3, p4, p6, p12, p19, p20, p29: E/D Com ranges, pull currents and flag behaviour match; thermal flag polarity conflict stated honestly. Fixed: E/D high now 2.5-5 V (p20) not table 0.8 V, envelope max 150 V to match both E/D Com bands."}

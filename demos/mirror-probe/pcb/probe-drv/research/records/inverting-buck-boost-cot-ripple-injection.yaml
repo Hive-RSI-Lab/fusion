@@ -1,0 +1,52 @@
+id: inverting-buck-boost-cot-ripple-injection
+classes: [feedback]
+applies:
+  topologies: [inverting-buck-boost]
+  packages: []
+  interfaces: []
+  parts: []
+rule:
+  ripple_injection_design: "as for the buck; the inductor sees only VIN during the on-time"
+  lm5164_type3_ca_min: "10 / (FSW x (RFB1 || RFB2))"
+  lm5164_type3_ra_ca_max: "tON x V_L(on) / 20 mV, with V_L(on) = VIN of the IBB"
+  lm5164_fsw_khz: "|VOUT| x 2500 / RRON(kohm)"
+  lm5164_min_fb_ripple_mv: 20
+  type3_dc_shift: "VOUT moves by about (divider gain) x (FB ripple / 2)"
+prose: >
+  Constant-on-time parts need ripple at FB. In an IBB the ripple-injection
+  network is designed as in the buck datasheet, because during the
+  on-time the inductor sees only VIN (SNVAA61 Sec 3, p6). The LM5164 sets
+  the on-time inversely proportional to the VIN-pin voltage (RRON from
+  the RON pin to GND, p10), and the VIN pin sees VIN + |VOUT|, so FSW(kHz) = VOUT x 2500 / RRON(kohm) (Eq 1,
+  p10) applies with |VOUT| as VOUT. That is consistent with TI's LM5168
+  IBB designs, which raise RT from 60.4 k at -12 V to 243 k at -48 V for
+  the same 500 kHz (SNVAA61 p9, p15). For LM5164 Type-3 injection (p11,
+  p19): FB ripple at least 20 mV recommended (12 mV min at min VIN), CA
+  >= 10/(FSW (RFB1||RFB2)), RA CA <= tON (VIN - VOUT)/20 mV, where
+  (VIN - VOUT) is the voltage across the inductor during the on-time, i.e.
+  the IBB's VIN; CB >= tTR/(3 RFB1), C0G. Type-3 leaves a DC error of
+  about half the FB ripple, multiplied by the divider gain at the output
+  (p19). Below half the peak-to-peak ripple current the LM5164 enters
+  diode-emulation and skips pulses (p11). Light-load output ripple then
+  becomes a slow sawtooth (SNVAA61 p17).
+sources:
+  - {file: research/sources/snvaa61.pdf, page: 6, note: "Sec 3: COT ripple injection designed per buck datasheet, inductor sees only VIN"}
+  - {file: research/sources/snvaa61.pdf, page: 9, note: "-12 V design RT 60.4 k, 500 kHz, RA 182 k, CA 3300 pF, CB 56 pF"}
+  - {file: research/sources/snvaa61.pdf, page: 15, note: "-48 V design RT 243 k, 500 kHz, same RA/CA/CB"}
+  - {file: research/sources/snvaa61.pdf, page: 17, note: "no-load output ripple sawtooth in pulse skipping; full-load ripple"}
+  - {file: research/sources/lm5164.pdf, page: 10, note: "on-time inversely proportional to VIN-pin voltage, RRON from RON to GND; Eq 1 FSW = VOUT x 2500 / RRON; min FB ripple 20 mV"}
+  - {file: research/sources/lm5164.pdf, page: 11, note: "Table 6-1 ripple types, Type-3 Eq 7-9; DEM below half p-p ripple current"}
+  - {file: research/sources/lm5164.pdf, page: 19, note: "Type-3 component equations; DC error ~ half the ripple; CB C0G"}
+status: active
+origin: research:block-inverting-buck-boost-1
+level: family
+envelope:
+  control_kind: {in: [cot]}
+envelope_note: >
+  Ripple injection and the VIN-dependent on-time relation are properties of
+  constant-on-time control only; fixed-frequency current-mode or
+  voltage-mode IBBs compensate differently. Within COT the rule holds at
+  any negative output.
+maturity: verified
+generalizes: [inverting-buck-boost-feedback-rhp-zero]
+verification: {by: "second-reader", date: "2026-12-14", note: "Checked LM5164 p10,p11,p19 and SNVAA61 p6,p9,p15,p17: Eq 1, Type-3 Eq, 20/12mV ripple, DEM, RT 60.4k/243k match. Fixed: RRON goes RON pin to GND (not to VIN); on-time scales with VIN-pin voltage."}

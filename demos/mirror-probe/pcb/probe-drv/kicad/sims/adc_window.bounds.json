@@ -1,0 +1,30 @@
+{
+ "bounds": [
+  {"measure": "vmid_v", "min": 1.246, "max": 1.254, "severity": "error", "msg": "VMID = REF5025 2.5 V / 2 (R23/R24 10k 0.1 %) through the U11A follower"},
+  {"measure": "th_hi_v", "min": 1.528, "max": 1.56, "severity": "error", "msg": "TH_HI = 2.5 V x 60.4k/97.8k = 1.544 V (blocks.md HW off-switch row; R52/R53/R54 1 %, VREF 0.1 %: WCA 1.531..1.557 V)"},
+  {"measure": "th_lo_v", "min": 0.554, "max": 0.576, "severity": "error", "msg": "TH_LO = 2.5 V x 22.1k/97.8k = 0.565 V (blocks.md HW off-switch row; R52/R53/R54 1 %, VREF 0.1 %: WCA 0.556..0.574 V)"},
+  {"measure": "vp_lo_near", "max": -53.5, "severity": "error", "msg": "negative trip, earliest edge (TLV7022 VIO +8 mV, VHYS 2 mV): must not false-trip at the -52.47 V DAC full-scale drive (R27 26.7k, DAC 0 V)"},
+  {"measure": "vp_lo_far", "min": -63.5, "severity": "error", "msg": "negative trip, latest edge (VIO -8 mV, VHYS 15 mV): must trip before the D10 SMBJ58A + D9 forward clamp (VBR min 64.4 V + ~0.6 V) holds PROBE"},
+  {"measure": "vp_hi_near", "min": 21.5, "severity": "error", "msg": "positive trip, earliest edge: must not false-trip at the +21.23 V DAC full-scale drive (R27 26.7k, DAC 2.5 V)"},
+  {"measure": "vp_hi_far", "max": 29.5, "severity": "warning", "msg": "positive trip, latest edge: should trip before the D9 SMBJ26A + D10 forward clamp (VBR min 28.9 V + ~0.6 V) holds PROBE"},
+  {"measure": "vpdc_m2k", "min": -0.75, "severity": "error", "msg": "-2 kV with no TVS: BAV99 D11 holds VPD_C within one diode drop below GND (TLV7022/OPA4388 inputs, current < 10 mA)"},
+  {"measure": "vpdc_p2k", "max": 4.0, "severity": "error", "msg": "+2 kV with no TVS: BAV99 D11 holds VPD_C within one diode drop above +3V3 (TLV7022 abs max 7 V; OPA4388 input current < 10 mA)"},
+  {"measure": "i_bav_lo_m2k", "max": 0.001, "severity": "error", "msg": "BAV99 lower diode current at -2 kV stays < 1 mA (R42 10M limits it to ~0.2 mA)"},
+  {"measure": "i_bav_hi_p2k", "max": 0.001, "severity": "error", "msg": "BAV99 upper diode current into +3V3 at +2 kV stays < 1 mA"},
+  {"measure": "p_r42_2k", "max": 0.5, "severity": "error", "msg": "R42 10M HV (HV121WF1005T4E, 1 W 2512) dissipates < 50 % of rating at 2 kV"},
+  {"measure": "rd_0", "min": -0.02, "max": -0.008, "severity": "error", "msg": "CH2 at 0 V PROBE reads -VMID x R44-side offset R43/(R42+R43) plus leakage = ~ -13 mV (~1.1 V of VPROBE, zeroed in firmware)"},
+  {"measure": "rd_m57", "min": -1.2, "severity": "error", "msg": "CH2 at the ~-57 V trip stays inside the ADC +-1.2 V linear range (gain 1)"},
+  {"measure": "rd_p26", "max": 1.2, "severity": "error", "msg": "CH2 at the ~+26 V trip stays inside the ADC +-1.2 V linear range (gain 1)"},
+  {"measure": "codes_per_v", "min": 80000, "max": 84000, "severity": "error", "msg": "CH2 scale ~82k codes per volt of VPROBE (0.01186 x ~0.99 for the 300 kOhm ADC input behind 2 x 1.5 kOhm)"},
+  {"measure": "ch2p_min", "min": -0.1, "severity": "error", "msg": "AIN2P stays inside AGND-1.3 V (ADS131M04 absolute input) at any PROBE voltage"},
+  {"measure": "ch2p_max", "max": 3.3, "severity": "error", "msg": "AIN2P stays at or below AVDD at any PROBE voltage"}
+ ],
+ "tolerance": {
+  "analysis": "wca",
+  "seed": 1,
+  "vary": ["R42", "R43", "R44", "R23", "R24", "R52", "R53", "R54", "vref", "ilk"],
+  "tolerances": {"R42": "1%", "R43": "0.1%", "R44": "1%", "R23": "0.1%", "R24": "0.1%",
+                 "R52": "1%", "R53": "1%", "R54": "1%", "vref": 0.001,
+                 "ilk": {"lo": 1.0, "hi": 1.0}}
+ }
+}

@@ -1,0 +1,117 @@
+{
+  "bounds": [
+    {
+      "measure": "v5",
+      "min": 4.75,
+      "max": 5.25,
+      "severity": "warning",
+      "msg": "+5V within 5 V +-5 % for DAC VDD, REF5025 and the spectrometer header (architecture/blocks.md 5 V row; +-5 % is an agent tolerance, no part limit cited)"
+    },
+    {
+      "measure": "hd2",
+      "min": 0.6,
+      "severity": "error",
+      "msg": "U2 LDL1117 headroom +5V - +3V3 above its 600 mV max dropout at 1.2 A (LDL1117 datasheet 6 Electrical characteristics)"
+    },
+    {
+      "measure": "hd2",
+      "min": 1.0,
+      "severity": "warning",
+      "msg": "U2 headroom at least 1 V, the condition its line regulation is specified at (LDL1117 datasheet, VIN >= VOUT + 1 V)"
+    },
+    {
+      "measure": "hd5",
+      "min": 0.2,
+      "severity": "error",
+      "msg": "U5 REF5025 headroom +5V - VREF at least 0.2 V: supply min 2.7 V for the 2.5 V part (parts.json REF5025AIDGKR)"
+    },
+    {
+      "measure": "hd4",
+      "min": 1.7,
+      "severity": "error",
+      "msg": "U4 CJ78L12 headroom V12_IN - V12 above its 1.7 V dropout at 40 mA (parts.json CJ78L12), after the 470 ohm drop at 10 mA"
+    },
+    {
+      "measure": "vneg",
+      "min": -59.0,
+      "max": -53.0,
+      "severity": "error",
+      "msg": "VNEG at 30 mA inside the firmware window -53..-59 V (DESIGN.md s5; sw/firmware pc_config.h PC_RAIL_LO/HI; architecture/power_tree.md still says -50..-58, stale)"
+    },
+    {
+      "measure": "vraw",
+      "min": -64.0,
+      "severity": "error",
+      "msg": "VNEG_RAW stays above -64 V: under SMBJ58A (D7) VBR min 64.4 V so the clamp does not conduct in regulation (smbj.pdf)"
+    },
+    {
+      "measure": "vin_ic",
+      "max": 100.0,
+      "severity": "error",
+      "msg": "LM5164 VIN-GND = +24V - VNEG_RAW at or below 100 V abs max and max operating VIN (SNVSAU4D 6.1, 6.3)"
+    },
+    {
+      "measure": "vin_ic",
+      "max": 90.0,
+      "severity": "warning",
+      "msg": "LM5164 VIN-GND keeps 10 % below the 100 V rating over the 23.3-25.2 V input window (agent derating; window from blocks.md)"
+    },
+    {
+      "measure": "vin_ic_surge",
+      "max": 100.0,
+      "severity": "error",
+      "msg": "LM5164 VIN-GND with +24V clamped by SMBJ24A at its 38.9 V VC max (smbj.pdf) stays under the 100 V abs max (SNVSAU4D 6.1)"
+    },
+    {
+      "measure": "vin_ic_surge",
+      "max": 95.0,
+      "severity": "warning",
+      "msg": "LM5164 VIN-GND under a clamped +24V surge keeps 5 V margin to 100 V for ringing on the input loop (agent derating)"
+    },
+    {
+      "measure": "p24_lo1_cable",
+      "min": 23.3,
+      "severity": "error",
+      "msg": "+24V at or above the 23.3 V window min (architecture/blocks.md 24 V in row: below it the +20 V sweep runs out of headroom; U9 OPA455 linear input range (V+)-3 V, opa455.pdf 6.5) with the LRS-75-24 at -1 %, 0.2 ohm cable, F1 tripped-R and heavy load"
+    },
+    {
+      "measure": "vneg_light",
+      "min": -59.0,
+      "max": -53.0,
+      "severity": "warning",
+      "msg": "VNEG at 5 mA (drivers in shutdown) inside the firmware window -53..-59 V (DESIGN.md s5; sw/firmware pc_config.h PC_RAIL_LO/HI; architecture/power_tree.md still says -50..-58, stale); warning because the verdict rests on the modelled 14 mV FB offset"
+    },
+    {
+      "measure": "v12in_surge",
+      "max": 35.0,
+      "severity": "error",
+      "msg": "U4 input under its 35 V max (parts.json CJ78L12) with +24V clamped by SMBJ24A at its 38.9 V VC max (smbj.pdf)"
+    },
+    {
+      "measure": "iz7_light",
+      "max": 10.0,
+      "severity": "warning",
+      "msg": "D7 BZG03C62 current at the 5 mA light-load corner, mA; bound 10 mA = IZT (assumed, not in parts.json); costs power only (0.58 W of 3 W)"
+    }
+  ],
+  "tolerance": {
+    "analysis": "wca",
+    "vary": [
+      "R5",
+      "R6",
+      "R9",
+      "R10",
+      "R13",
+      "R20",
+      "R21",
+      "vin24",
+      "vfb1",
+      "vref3",
+      "v33",
+      "vref5",
+      "v12",
+      "vz27",
+      "bz7"
+    ]
+  }
+}

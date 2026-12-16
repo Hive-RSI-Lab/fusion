@@ -1,0 +1,63 @@
+id: hv-opamp-driver-output-swing-and-cm-headroom
+classes: [selection]
+applies:
+  topologies: [hv-opamp-driver]
+  packages: []
+  interfaces: []
+  parts: [OPA455]
+rule:
+  enforced_by: null
+  input_cm_linear: "(V-) + 1 V to (V+) - 3 V"
+  output_swing_10k: "(V-) + 3 V / (V+) - 1.5 V"
+  output_swing_5k: "(V-) + 5 V / (V+) - 3 V"
+  headroom_at_10ma_v: "about 0.9-1.7 V sourcing, 0.9-2.0 V sinking, across -40..85 C (curves at +/-75 V)"
+  aol_test_range: "(V-) + 3 V < VO < (V+) - 3 V"
+  follower_check: "a unity-gain follower must keep its INPUT inside (V+) - 3 V, which is tighter than the output swing"
+prose: >
+  Two different limits bound an OPA455 stage. Output swing: specified at
+  VS = +/-75 V as (V-)+3 V / (V+)-1.5 V into 10 kohm and (V-)+5 V /
+  (V+)-3 V into 5 kohm (opa455 p6); the open-loop-gain test holds the
+  output within 3 V of each rail (p5). Swing-vs-current curves (p13 fig
+  6-30, p14 fig 6-31) show roughly 0.9-1.7 V (sourcing) and 0.9-2.0 V
+  (sinking) of headroom at 10 mA from -40 to 85 C, more when hot; the part current-limits near 40-49 mA (fig
+  6-32). Input common mode: linear only from (V-)+1 V to (V+)-3 V (p5).
+  For a non-inverting gain stage the input sits near ground and the swing
+  limit governs. For a unity-gain follower the INPUT equals the output, so
+  the (V+)-3 V common-mode limit binds first: a follower on a +24 V rail
+  is linear only to about +21 V even though its output could go higher.
+  Design rule: check both - output within the swing limit at the real load
+  current and temperature, with margin, and every follower input within
+  the common-mode range. Using the 3 V AOL range on both sides is the
+  conservative choice for a closed-loop DC drive that must stay accurate.
+sources:
+  - file: research/sources/opa455.pdf
+    page: 5
+    section: "6.5 Electrical Characteristics - Input Voltage Range; Open-Loop Gain"
+    note: "Common-mode voltage range (V-)+1 to (V+)-3 V (linear operation); AOL tested over (V-)+3 V < VO < (V+)-3 V."
+  - file: research/sources/opa455.pdf
+    page: 6
+    section: "6.5 Electrical Characteristics - Output"
+    note: "Voltage output swing from rail: RL 10 kohm (V-)+3 / (V+)-1.5 V; RL 5 kohm (V-)+5 / (V+)-3 V; ISC +/-45 mA."
+  - file: research/sources/opa455.pdf
+    page: 13
+    section: "Figure 6-30 Output Voltage Swing vs Output Current (Sourcing)"
+    note: "At 10 mA, VS +/-75 V: output ~74.1 / 73.7 / 73.3 V at -40 / 25 / 85 C (headroom ~0.9-1.7 V); limit ~39-42 mA."
+  - file: research/sources/opa455.pdf
+    page: 14
+    section: "Figure 6-31 Output Voltage Swing vs Output Current (Sinking); Figure 6-32"
+    note: "At 10 mA sinking, output ~-74.1 / -73.6 / -73.0 V at -40 / 25 / 85 C (headroom ~0.9-2.0 V); sink limit ~47-49 mA; fig 6-32 Isc sink ~49 mA, source ~42.5 mA at 25 C."
+status: active
+origin: "research:block-hv-opamp-driver-1"
+level: family
+envelope:
+  vsupply_v: {min: 12, max: 150}
+  iout_a: {min: 0, max: 0.045}
+maturity: verified
+generalizes: []
+envelope_note: >
+  Limits are given relative to each rail, so they hold across the 12-150 V
+  operating range, but the curves were taken at +/-75 V only. Headroom
+  grows with output current; the curve data and the 45 mA typical current
+  limit (p6) set the upper current bound. Above ~10 mA read fig 6-30/6-31
+  for the value at the real load.
+verification: {by: "second-reader", date: "2026-12-14", note: "Checked opa455 p5, p6, p13, p14: CM range and swing rows match. Fixed: 10 mA headroom read from figs 6-30/6-31 is ~0.9-1.7 V sourcing and ~0.9-2.0 V sinking, not 0.8-1.8 V."}

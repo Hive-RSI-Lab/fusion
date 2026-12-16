@@ -1,0 +1,102 @@
+id: hv-opamp-driver-powerpad-v-minus-copper
+classes: [thermal-via, thermal]
+applies:
+  topologies: [hv-opamp-driver]
+  packages: []
+  interfaces: []
+  parts: [OPA455]
+rule:
+  enforced_by: null
+  pad_net: "V- (the most negative supply), always soldered, even at low dissipation"
+  thermal_vias_min: 5
+  thermal_via_drill_mm: 0.33
+  via_connection: "solid to the V- plane, no web/spoke relief"
+  copper_area_in2_knee: 0.5
+  r_theta_ja_c_per_w_jedec: 36.7
+  r_theta_jc_bot_c_per_w: 2.1
+  tj_max_operating_c: 125
+  thermal_shutdown_c: 150
+prose: >
+  The OPA455 PowerPAD is internally connected to V- and must be soldered to
+  copper at V-, even at low dissipation (opa455 p3 table 5-1, p27 note). So
+  the heat-spreading copper is a pour at the NEGATIVE SUPPLY - on a split
+  supply it is a high-voltage net, not ground. Layout steps (p28 10.1.2):
+  pad to V-; at least five 13 mil (0.33 mm) holes in the pad; more, larger
+  vias may sit outside the pad; every hole to the V- plane with a full
+  circumferential connection, not a web/spoke; bottom mask over the pad
+  holes. The DDA land pattern draws 0.2 mm vias at 1.3 mm pitch in a
+  2.6 x 3.1 mm pad opening (p40). Thermal numbers (p4 6.4): R_thetaJA
+  36.7 C/W, R_thetaJC(bot) 2.1, R_thetaJB 11.3; unsoldered in a socket
+  ~128 C/W (p29). Fig 10-3 (p30, 2 oz): R_thetaJA ~52 C/W near zero copper,
+  ~25 C/W by ~0.5 in2, ~23 C/W at 3 in2 - little gain past 0.5 in2. The
+  layout example fig 10-4 (p30) labels the pad "must connect to V- or GND",
+  which disagrees with p3/p27/p28; keep V-, the pin-table and layout-text
+  value. At ~1.1 W (10 mA x 79.6 V plus 3.7 mA max I_Q x 79.6 V, by
+  calculation) the rise is ~40 C at 36.7 C/W; at the ~45-49 mA current
+  limit (p6, p14 fig 6-32) a short across 79.6 V is ~3.9 W - thermal
+  shutdown territory (150 C, p6).
+sources:
+  - file: research/sources/opa455.pdf
+    page: 3
+    section: "Table 5-1. Pin Functions"
+    note: >
+      PowerPAD row: internally connected to V-; must be soldered to a PCB
+      connected to V-, even with applications that have low power dissipation.
+  - file: research/sources/opa455.pdf
+    page: 4
+    section: "6.4 Thermal Information (DDA HSOIC 8)"
+    note: >
+      R_thetaJA 36.7, R_thetaJC(top) 45.4, R_thetaJB 11.3, psi_JT 1.8,
+      psi_JB 11.3, R_thetaJC(bot) 2.1 C/W.
+  - file: research/sources/opa455.pdf
+    page: 27
+    section: "10.1.1 Thermally-Enhanced PowerPAD Package"
+    note: >
+      Fig 10-1 cross section: die on a downset leadframe exposed as the pad;
+      vias give a low-resistance path to the back of the PCB. Note: always
+      solder the PowerPAD to the PCB V- plane, even at low dissipation.
+  - file: research/sources/opa455.pdf
+    page: 28
+    section: "10.1.2 PowerPAD Integrated Circuit Package Layout Guidelines"
+    note: >
+      Steps 1-10: pad to V-; 13 mil (0.33 mm) holes, minimum five; extra vias
+      outside the pad may be larger; holes to the V- plane with a complete
+      connection around the circumference, not web/spoke; bottom mask covers
+      the pad holes; paste on pad and pins.
+  - file: research/sources/opa455.pdf
+    page: 30
+    section: "Figure 10-3; Figure 10-4"
+    note: >
+      Fig 10-3 R_thetaJA vs copper area (2 oz): ~52 C/W at ~0 in2, falls to
+      ~25 C/W by ~0.4-0.5 in2, ~23 C/W at 3 in2; text: minimal improvement
+      beyond 0.5 in2. Fig 10-4 layout example labels the PowerPAD "must
+      connect to V- or GND" and E/D COM "typically V- or GND".
+  - file: research/sources/opa455.pdf
+    page: 40
+    section: "Example Board Layout DDA0008J"
+    note: >
+      Land pattern: pad mask opening 2.6 x 3.1 mm, 0.2 mm vias at 1.3 mm
+      pitch inside and beside the pad, metal outside covered by mask; note 8
+      points to SLMA002/SLMA004 for the thermal pad.
+  - file: research/sources/opa455.pdf
+    page: 29
+    section: "10.1.4 Thermal Protection"
+    note: >
+      Socketed, unsoldered DDA R_thetaJA typically 128 C/W; 1 W reaches the
+      150 C shutdown, recovers at 130 C (fig 10-2).
+status: active
+origin: "research:block-hv-opamp-driver-1"
+level: family
+envelope:
+  vsupply_v: {min: 12, max: 150}
+  iout_a: {min: 0, max: 0.049}
+maturity: verified
+generalizes: []
+envelope_note: >
+  The pad-at-V- rule is package construction and holds at any supply; what
+  scales is the copper needed, with P = I_OUT x (rail - V_OUT) + I_Q x V_S,
+  rising with both supply and current. Bounds are where the part's numbers
+  stop: 12-150 V total supply (p27, p4 6.3 +/-75 V) and output current up
+  to the sink current limit ~49 mA at 25 C (p14 fig 6-32). Fig 10-3 was
+  taken on 2 oz copper; thinner copper needs more area.
+verification: {by: "second-reader", date: "2026-12-14", note: "Checked opa455 p3, p4, p27-p30, p40: pad is V-, via steps, theta values and fig 10-3 copper curve match; fig 10-4 V- or GND conflict stated honestly; dissipation arithmetic correct; no change."}

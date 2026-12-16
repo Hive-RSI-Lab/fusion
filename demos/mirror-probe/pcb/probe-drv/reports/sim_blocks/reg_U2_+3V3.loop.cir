@@ -1,0 +1,52 @@
+reg:U2:+3V3 loop
+.param vin=4.97
+.param vout=3.3
+.param iout=0.6
+.param i_lo=0.06
+.param vref=0.8
+.param rtop=312500
+.param rbot=100000
+.param cout=2.29e-05
+.param esr=0.005
+.param ilim=0.96
+.param rsrc=0.01
+.param cin=1e-05
+.param uvlo=3.479
+.param vin_ramp=0.001
+.param en_delay=0
+.param tss=0.0002
+.param tr=5.4e-07
+.param gea=0.000178057617624
+.param rea=1000000
+.param cea=1.76838825658e-13
+.param rdo=0.5
+.param thold=0.000133333333333
+.param tstep=0.00113333333333
+.param tstep2=0.00126666666667
+.param tstop=0.0014
+.param tmax=3.33333333333e-07
+.param fmin=300
+.param fmax=9000000
+.param t_amb=25
+.temp 25
+Rsrc vs vin {rsrc}
+Cin vin 0 {cin}
+Rtop fbt fb {rtop}
+Rbot fb 0 {rbot}
+Gea 0 g ref fb {gea}
+Rea g 0 {rea}
+Cea g 0 {cea}
+Bpass vin pm I=min({ilim}, min(max(0, V(g)), max(0, V(vin)-V(out))/{rdo}))
+VL pm out DC 0
+Bil ilm 0 V=I(VL)
+Biin iin 0 V=-I(Vsrc)
+Cout out ce {cout}
+Resr ce 0 {esr}
+
+Vsrc vs 0 DC {vin}
+Vref ref 0 DC {vref}
+Vinj out fbt DC 0 AC 1
+Vild ild 0 DC {iout}
+Bload out 0 I=V(ild)*max(0, min(1, V(out)/{0.5*vout}))
+.ac dec 40 {fmin} {fmax}
+.end

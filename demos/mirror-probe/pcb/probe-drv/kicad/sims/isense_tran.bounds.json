@@ -1,0 +1,75 @@
+[
+ {
+  "measure": "lp_err_avg",
+  "min": -0.05,
+  "max": 0.05,
+  "severity": "error",
+  "msg": "LOW must settle to within 50 nA of final, averaged over the 1 ms window after a 1 ms settle, coming out of +1 mA saturation (DESIGN.md 5 sweep dwell 2 ms = 1 ms settle + 1 ms average; self-test limit 50 nA on LOW)"
+ },
+ {
+  "measure": "ln_err_avg",
+  "min": -0.05,
+  "max": 0.05,
+  "severity": "error",
+  "msg": "LOW must settle to within 50 nA of final, averaged over the 1 ms window after a 1 ms settle, coming out of -1 mA saturation (DESIGN.md 5 sweep dwell; self-test limit 50 nA on LOW)"
+ },
+ {
+  "measure": "lp_err_1ms",
+  "min": -0.2,
+  "max": 0.2,
+  "severity": "warning",
+  "msg": "LOW sample at the end of the 1 ms settle within 0.2 uA (2x the 0.1 uA floor in DESIGN.md 3) after +1 mA saturation"
+ },
+ {
+  "measure": "ln_err_1ms",
+  "min": -0.2,
+  "max": 0.2,
+  "severity": "warning",
+  "msg": "LOW sample at the end of the 1 ms settle within 0.2 uA (2x the 0.1 uA floor in DESIGN.md 3) after -1 mA saturation"
+ },
+ {
+  "measure": "h_err_avg_ua",
+  "min": -5,
+  "max": 5,
+  "severity": "error",
+  "msg": "HIGH 0->5 mA step: averaged reading after 1 ms settle within 0.1 % of step (5 uA), so the ADC filter does not bias the sweep (DESIGN.md 5 dwell 1 ms settle + 1 ms average)"
+ },
+ {
+  "measure": "h_err_1ms_ua",
+  "min": -10,
+  "max": 10,
+  "severity": "error",
+  "msg": "HIGH 0->5 mA step: sample at end of the 1 ms settle within 0.2 % of step (10 uA) (DESIGN.md 5 sweep dwell)"
+ },
+ {
+  "measure": "l_sat_hi",
+  "max": 3.3,
+  "severity": "error",
+  "msg": "LOW in saturation stays inside the 3.3 V rail (OPA4388 SBOS777D output swing; architecture/blocks.md LOW row)"
+ },
+ {
+  "measure": "l_sat_lo",
+  "min": 0,
+  "severity": "error",
+  "msg": "LOW in saturation stays at or above ground (OPA4388 SBOS777D output swing)"
+ },
+ {
+  "measure": "ch1p_max",
+  "max": 3.6,
+  "severity": "error",
+  "msg": "ADC CH1P never above AVDD+0.3 V in saturation (ADS131M04 SBAS890D absolute maximum)"
+ },
+ {
+  "measure": "ch1p_min",
+  "min": -0.3,
+  "severity": "error",
+  "msg": "ADC CH1P never below AGND-0.3 V in saturation (ADS131M04 SBAS890D absolute maximum)"
+ },
+ {
+  "measure": "a1_slope",
+  "min": 0.00985,
+  "max": 0.01015,
+  "severity": "error",
+  "msg": "LOW slope at CH1 near 10.0 mV/uA: 0.100 V/mA x 101 (architecture/blocks.md LOW row) less 1 % for the 3k/303k ADC divider (ADS131M04 SBAS890D 300 kOhm); keeps +-60 uA inside the +-1.2 V FSR"
+ }
+]

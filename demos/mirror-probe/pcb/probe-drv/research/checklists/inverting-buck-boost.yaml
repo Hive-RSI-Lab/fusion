@@ -1,0 +1,40 @@
+id: inverting-buck-boost
+kind: coverage-checklist
+applies:
+  topologies: [inverting-buck-boost]
+requires:
+  - {class: selection, min_level: principle, note: "the IC GND pin becomes -VOUT, so every pin and part across it sees VIN + |VOUT| - a principle, it holds at any operating point"}
+  - {class: selection, min_level: topology, note: "VIN abs max vs VIN + |VOUT| incl. the upstream surge clamp; buck current rating derated by (1 - D); peak/valley inductor current against the limits"}
+  - {class: decoupling, min_level: topology, note: "C_IO (VIN to -VOUT, the old buck CIN) rated well above VIN + |VOUT|; new CIN to system GND; C_O sees boost-like chopped current and DC-bias derating"}
+  - {class: power-loop, min_level: topology, note: "the hot loop is C_IO to the IC VIN/GND pins, i.e. it closes on the -VOUT net, not on system ground"}
+  - {class: emi, min_level: topology, note: "input AND output currents are chopped: output spikes, post-filter with feedback taken before it, SW ringing against the reduced VIN + |VOUT| margin"}
+  - {class: return-path, min_level: topology, note: "IC ground, exposed pad and the FB/RON/EN returns all sit on the -VOUT net; Bode probes float"}
+  - {class: thermal-via, min_level: topology, note: "the exposed pad and its heat-spreading copper are the -VOUT net, not system ground"}
+  - {class: feedback, min_level: topology, note: "FB divider referenced to -VOUT and designed as for the buck; RHP zero bounds crossover"}
+  - {class: feedback, min_level: family, note: "constant-on-time parts: ripple injection designed as for the buck because the inductor sees only VIN during the on-time"}
+  - {class: sequencing, min_level: topology, note: "EN/SYNC/PGOOD level shifters and their pin ratings; brief positive output excursion at turn-on and positive-rail-first pull-up need an output clamp diode"}
+  - {class: thermal, min_level: topology, note: "losses roughly 3-4x those of the same buck; theta_JA must come down"}
+maturity: draft
+sources:
+  - {file: research/sources/snva856b.pdf, page: 6, note: "Sec 4.1 Fig 4-1: VMAX = VIN + |VOUT| across the IC, catch diode; Sec 4.2 Eq 3-4 input and inductor current"}
+  - {file: research/sources/snva856b.pdf, page: 10, note: "Fig 5-1 CIN / C_IO / C_O placement; Sec 5.2 C_IO rating and RMS current (buck-like C_IO, boost-like C_O)"}
+  - {file: research/sources/snva856b.pdf, page: 17, note: "Sec 9 summary design steps: VIN + |VOUT|, inductor current, follow the buck PCB layout with attention to input/output caps and FB routing"}
+  - {file: research/sources/snvaa61.pdf, page: 6, note: "Sec 3: COT ripple injection designed per the buck datasheet because the inductor sees only VIN"}
+  - {file: research/sources/lm5164.pdf, page: 23, note: "Sec 7.4.1 layout guidelines (input cap at VIN/GND, GND to power pad, single-point ground for FB/RON/EN)"}
+prose: >
+  What a designer must know before building an inverting buck-boost (IBB)
+  from a buck IC. The buck output node becomes system ground and the IC GND
+  pin becomes -VOUT, so the IC, the old input cap (now C_IO, VIN to -VOUT),
+  the low-side switch and any SYNC/EN pin see VIN + |VOUT|. The buck's
+  current rating is shared with the input: average inductor current is
+  IOUT x (1 + |VOUT|/(VIN x eta)), and a 1 A buck delivers IOUT_buck x
+  (1 - D). Both input and output currents are chopped, so output spikes and
+  boost-like output-cap RMS current appear, and an RHP zero limits loop
+  bandwidth. Control pins reference -VOUT and need level shifting; at
+  turn-on C_IO can pull the output briefly positive. Every row is at topology
+  level except the voltage-stress principle (true at any operating point)
+  and the COT ripple-injection row (family: constant-on-time parts only).
+  Not listed because no source was read for them here: creepage/clearance
+  for the VIN-to-(-VOUT) net pair and the constraints.json emission for the
+  block - add rows once a source is in hand.
+origin: research:block-inverting-buck-boost-1

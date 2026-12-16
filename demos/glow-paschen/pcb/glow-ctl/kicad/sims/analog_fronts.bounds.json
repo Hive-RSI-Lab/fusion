@@ -1,0 +1,8 @@
+[
+ {"measure": "gauge_10v", "min": 0.999, "max": 1.001, "severity": "error", "msg": "10 V gauge must read 1.000 V at CH2/CH4 (9:1 divider, DESIGN §4.1)"},
+ {"measure": "gauge_105v", "max": 1.2, "severity": "error", "msg": "a 10.5 V over-range must stay inside the ADC's +-1.2 V"},
+ {"measure": "ig_10v", "min": -0.000105, "max": -0.000095, "severity": "error", "msg": "gauge input loads the gauge with 100 kOhm (>= 10 kOhm per DESIGN)"},
+ {"measure": "tia_0", "max": 0.01, "severity": "error", "msg": "dark: TIA output near 0 V"},
+ {"measure": "tia_1u", "min": 0.98, "max": 1.02, "severity": "error", "msg": "1 uA photocurrent reads 1.0 V (1 MOhm TIA)"},
+ {"measure": "tia_t63", "min": 0.00105, "max": 0.0014, "severity": "error", "msg": "TIA + anti-alias settle with a ~0.25 ms time constant (bandwidth ~600 Hz), well inside 4 kSPS"}
+]

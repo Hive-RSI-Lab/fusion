@@ -1,0 +1,209 @@
+# Datasheet and project facts the probe-drv doubt checks read.
+# Every row cites its document, revision and page. Paths are relative to
+# the board workspace (boards/probe-drv).
+
+firmware: ../../sw/firmware
+
+project:
+  sweep_v: [-50.0, 20.0]
+  i_max_a: 6.0e-3
+  i_min_a: 1.0e-7
+  cathode_fault_a: 10.0e-3
+  i_at_top_a: 0.2e-3
+  i_at_top_source: >-
+    Board thread post 121521425a1e from the firmware owner: "+20 V at 6 mA:
+    spec dropped ... +20 V is needed only at 0.2 mA or less" (electron
+    saturation is read below the plasma potential, a few volts above ground).
+  source: >-
+    DESIGN.md section 1 (line "measures from about 0.1 uA to 6 mA ... sweeps
+    from -50 V to +20 V"); safety.md M6 ("the 200 kOhm ballast already
+    limits what the cathode can push to 10 mA"); cathode supply
+    AHV24VN2KV10MAW, 0 to -2 kV at up to 10 mA (safety.md Power).
+
+supply_24v:
+  part: LRS-75-24
+  v_min: 21.6
+  v_max: 28.8
+  ovp_min: 28.8
+  ovp_max: 33.6
+  source: >-
+    Mean Well LRS-75-SPEC 2025-04-07 p.2: voltage adj. range 21.6-28.8 V,
+    over-voltage protection 28.8-33.6 V (shut down). It is the supply
+    ../../../glow-paschen/BOM.csv line 31 buys; DESIGN.md line 100 powers
+    this board from the same one.
+  window: [23.3, 25.2]
+  window_source: >-
+    log/decided.jsonl P4 "Input window 23.3-25.2 V, marked on the
+    silkscreen": the LRS-75-24 is trimmed into this window; 23.3 V is the
+    least input that gives +20 V at the probe, 25.2 V keeps D2 (SMBJ24A,
+    VBR 26.7 V min) off and the clamp under the INA149's 40 V.
+
+parts:
+  - match: ^LM5164
+    vin_gnd_abs_max: 100.0
+    en_rec_max: 100.0
+    en_rising_max: 1.55
+    en_falling_min: 1.35
+    vref: 1.2
+    ipeak_min: 1.25
+    ipeak_typ: 1.5
+    ipeak_max: 1.75
+    fsw_khz_per_v_kohm: 2500.0
+    source: >-
+      TI LM5164 SNVSAU4D (Sep 2018, rev. Feb 2026): p.4 abs max VIN to GND
+      100 V; p.5 VREF 1.181/1.2/1.218 V; p.6 IPEAK1/IPEAK2 peak current
+      limit 1.25/1.5/1.75 A; section 5 recommended EN/UVLO up to 100 V,
+      enable threshold rising 1.55 V max, falling 1.35 V min; p.10 Eq. 1 FSW(kHz) = VOUT x 2500 / RRON(kOhm).
+  - match: ^LMR16030
+    vin_abs_max: 65.0
+    en_abs_max: 65.0
+    vfb: 0.75
+    ilim_min: 3.80
+    ilim_max: 5.70
+    source: >-
+      TI LMR16030 SNVSAH9A: p.4 abs max VIN and EN 65 V; p.5 VFB
+      0.746/0.750/0.754 V; p.6 ILIMT high-side current limit 3.80/4.75/5.70 A.
+  - match: ^OPA455
+    vs_abs_max: 160.0
+    swing_v_minus_10k: 3.0
+    swing_v_plus_10k: 1.5
+    swing_v_minus_5k: 5.0
+    swing_v_plus_5k: 3.0
+    isc_a: 45.0e-3
+    clamp_a_max: 10.0e-3
+    iq_typ: 3.2e-3
+    iq_shdn_typ: 1.5e-3
+    vos_max: 3.4e-3
+    source: >-
+      TI OPA455 SBOSA16 (Oct 2020): p.4 abs max supply 160 V, input/output
+      clamp diodes to the rails, limit current to 10 mA; p.6 output swing
+      RL 10 kOhm (V-)+3 / (V+)-1.5 V, RL 5 kOhm (V-)+5 / (V+)-3 V, ISC 45 mA; p.5 VOS
+      +/-3.4 mV max; p.6 IQ 3.2 mA typ (3.7 max), 1.5 mA typ in shutdown.
+  - match: ^INA149
+    vs_abs_max: 40.0
+    offset_v_max: 1.1e-3
+    cmrr_db_min: 90.0
+    in_headroom_v: 1.5
+    ref_gain_a: 20.0
+    ref_gain_b: -19.0
+    vs_op_max: 36.0
+    iq_max_a: 0.9e-3
+    source: >-
+      TI INA149 SBOS579B: p.2 abs max supply 40 V; p.3 supply range +-2 to
+      +-18 V (36 V operating), quiescent 900 uA max; p.3 offset 1100 uV max,
+      CMRR 90 dB min; p.13 Eq. 2 VOUT = VDIFF + 20 REFA - 19 REFB, and
+      both internal amplifier inputs must stay 1.5 V inside the supplies.
+  - match: ^CJ78L12
+    vin_abs_max: 35.0
+    source: >-
+      JCET CJ78L12 datasheet rev. C (Apr 2012) p.1: input voltage 35 V max.
+  - match: ^BZT52C27
+    vz_min: 25.65
+    vz_max: 28.35
+    zzt_ohm: 70.0
+    pd_w: 0.5
+    source: >-
+      parts.json row C173421 (MDD BZT52C27, SOD-123), distributor attributes:
+      Zener voltage 25.65-28.35 V, Zzt 70 ohm, Pd 500 mW, Ir 100 nA at 21 V.
+      The maker's PDF did not download (the link serves a web page).
+  - match: ^BZT52C33
+    vz_min: 31.0
+    vz_max: 35.0
+    zzt_ohm: 80.0
+    pd_w: 0.5
+    source: >-
+      parts.json row C2110 (BZT52C33, SOD-123), distributor attributes:
+      Zener voltage 31-35 V, Zzt 80 ohm, Zzk 325 ohm, Pd 500 mW,
+      Ir 100 nA at 23.1 V.
+  - match: ^BZG03C62
+    vz_min: 58.0
+    vz_max: 66.0
+    izt_a: 0.010
+    zzt_ohm: 80.0
+    pd_w: 3.0
+    ir_max_a: 1.0e-6
+    ir_vr: 47.0
+    source: >-
+      LGE BZG03 series datasheet (parts.json row C3010103) p.2 table:
+      BZG03C62 VZ 58/62/66 V min/typ/max at IZT 10 mA, rzj 25 ohm typ
+      80 ohm max, IR 1.0 uA max at 47 V; p.1 Ptot 3.0 W at Ttp 100 C.
+  - match: ^BAT46W
+    vrrm: 100.0
+    if_max_a: 0.150
+    ifrm_a: 0.350
+    ifsm_a: 0.750
+    vf_10ma: 0.45
+    vf_250ma: 1.0
+    ir_75v_a: 2.0e-6
+    ir_75v_60c_a: 20.0e-6
+    pd_w: 0.2
+    source: >-
+      Diodes Inc BAT46W datasheet DS30044 Rev. 20-2 (Nov 2023) p.2:
+      VRRM 100 V, IF 150 mA, IFRM 350 mA (tp < 1 s, duty < 50%),
+      IFSM 750 mA (10 ms), PD 200 mW; VF 0.45 V max at 10 mA, 1.00 V at
+      250 mA; IR 2.0 uA max at 75 V (20 uA at TJ 60 C).
+  - match: ^1812L110
+    vin_abs_max: 33.0
+    source: >-
+      parts.json row 1812L110/33GR, attribute "Voltage - Max" 33 V
+      (Littelfuse 1812L PTC, the 110/33 rating code).
+  - match: ^SMBJ24A$
+    vrwm: 24.0
+    vbr_min: 26.70
+    vbr_max: 29.50
+    vc: 38.9
+    ipp: 15.5
+    ir_a: 1.0e-6
+    source: >-
+      MDD SMBJ series Rev:2025A7 p.2: SMBJ24A VRWM 24 V, VBR 26.70-29.50 V,
+      VC 38.9 V at IPP 15.5 A, IR 1 uA at VRWM.
+  - match: ^SMBJ26A$
+    vrwm: 26.0
+    vbr_min: 28.90
+    vbr_max: 31.90
+    vc: 42.1
+    ipp: 14.3
+    ir_a: 1.0e-6
+    rth_ja: 100.0
+    source: >-
+      MDD SMBJ series Rev:2025A7 p.2: SMBJ26A VRWM 26 V, VBR 28.90-31.90 V,
+      VC 42.1 V at IPP 14.3 A, IR 1 uA; p.1 RthJA 100 C/W.
+  - match: ^SMBJ58A$
+    vrwm: 58.0
+    vbr_min: 64.4
+    vbr_max: 74.10
+    vc: 93.6
+    ipp: 6.4
+    ir_a: 5.0e-6
+    rth_ja: 95.0
+    tj_max: 150.0
+    source: >-
+      GOODWORK SMBJ series REV 2.0 (2025 JAN) p.2-4: SMBJ58A VRWM 58 V, VBR
+      64.4-74.10 V, VC 93.6 V at IPP 6.4 A, IR 5 uA at VRWM, RthJA 95 C/W,
+      TJ max 150 C.
+  - match: ^DAC80501
+    vref_int: 2.5
+    refdiv0_vref_max_of_vdd: 0.5
+    gain_reg: 4
+    source: >-
+      TI DAC80501 ZHCSJ19D: p.4 rec ops, 3.3 V <= VDD <= 5.5 V, VREFIO
+      max 0.5 x VDD with REF-DIV = 0 and max VDD with REF-DIV = 1; p.21
+      Eq. 1 VOUT = DAC_DATA / 2^16 x VREFIO / DIV x GAIN, internal VREFIO
+      2.5 V; p.33 GAIN register 4h, bit 8 REF-DIV, bit 0 BUFF-GAIN (x2),
+      reset 0001h; an improper REF-DIV sets a reference alarm and drives
+      all outputs to 0 V.
+  - match: ^TLV7022
+    open_drain: true
+    source: >-
+      TI TLV7011/TLV7021/TLV7012/TLV7022 ZHCSGK4E p.16: the TLV702x have
+      open-drain outputs.
+  - match: ^74LVC1G74
+    pin_q: "5"
+    pin_qn: "3"
+    pin_sdn: "7"
+    pin_rdn: "6"
+    pin_d: "2"
+    pin_cp: "1"
+    source: >-
+      Nexperia 74LVC1G74 Rev. 16 (2023) p.3 Table 3: 1 CP, 2 D, 3 Q-bar,
+      5 Q, 6 RD-bar, 7 SD-bar.

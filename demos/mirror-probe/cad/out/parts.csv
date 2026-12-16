@@ -1,0 +1,164 @@
+item,group,bought_or_custom,bbox_mm,material,notes
+base_plate,base,custom,960x571x3,"Aluminium 5052 or 6061, 3 mm",Earthed: the earth stud beside the probe board. Eight rubber feet (10 high) underneath. The low-x 405 mm is an open deck for the probe rail and the probe board. Hole positions from custom.base_holes(); drill to the 1:1 print of the top view.
+foot_1,base,bought,25x25x10,,
+foot_2,base,bought,25x25x10,,
+foot_3,base,bought,25x25x10,,
+foot_4,base,bought,25x25x10,,
+foot_5,base,bought,25x25x10,,
+foot_6,base,bought,25x25x10,,
+foot_7,base,bought,25x25x10,,
+foot_8,base,bought,25x25x10,,
+earth_stud,base,bought,12x10x25,,
+rim_1_rim_long_glands,enclosure,custom,185x20x48,PETG,Front-left bar: two PG9 glands (the loop cable and the 24 V lead) and two M3 pilots for the bellows shutter. Teardrop holes print without support.
+rim_2_rim_long,enclosure,custom,185x20x48,PETG,Front and back edges of the cover. The lip on top locates the cover's walls (1 mm clear). Two M4 x 10 through the tabs into the base.
+rim_3_rim_long,enclosure,custom,185x20x48,PETG,Front and back edges of the cover. The lip on top locates the cover's walls (1 mm clear). Two M4 x 10 through the tabs into the base.
+rim_4_rim_long,enclosure,custom,185x20x48,PETG,Front and back edges of the cover. The lip on top locates the cover's walls (1 mm clear). Two M4 x 10 through the tabs into the base.
+rim_5_rim_long,enclosure,custom,185x20x48,PETG,Front and back edges of the cover. The lip on top locates the cover's walls (1 mm clear). Two M4 x 10 through the tabs into the base.
+rim_6_rim_long,enclosure,custom,185x20x48,PETG,Front and back edges of the cover. The lip on top locates the cover's walls (1 mm clear). Two M4 x 10 through the tabs into the base.
+rim_7_rim_short_probe,enclosure,custom,20x185x48,PETG,"Front low-x bar, under the probe slot: two M3 pilots for the probe shutter."
+rim_8_rim_short,enclosure,custom,20x185x48,PETG,Low-x and high-x edges between the long bars.
+rim_9_rim_short,enclosure,custom,20x185x48,PETG,Low-x and high-x edges between the long bars.
+rim_10_rim_short,enclosure,custom,20x185x48,PETG,Low-x and high-x edges between the long bars.
+rim_11_rim_short,enclosure,custom,20x185x48,PETG,Low-x and high-x edges between the long bars.
+rim_12_rim_short,enclosure,custom,20x185x48,PETG,Low-x and high-x edges between the long bars.
+gland_pg9_1,enclosure,bought,22x33x22,,
+gland_pg9_2,enclosure,bought,22x33x22,,
+cover,cover,custom,555x571x250,"Polycarbonate, 3 mm","Open-bottom box, five panels solvent-bonded or angle-joined. Lifts straight up off the rim. Low-x wall: a 10 mm slot for the alumina; front wall: a 30 mm slot for the bellows; both open at the bottom and closed below the part by a printed shutter. Four M3 holes in the back wall: the two D4NS key brackets."
+probe_shutter,cover,custom,3x30x142,PETG,Outside the low-x wall over the probe slot; drops over the alumina (notch open at the top) and takes two M3 x 12 into the rim bar.
+bellows_shutter,cover,custom,50x3x137,PETG,Outside the front wall over the bellows slot; drops over the bellows and takes two M3 x 12 into the rim bar.
+key_bracket_1,cover,custom,30x42x30,PETG,"On the inside of the cover's back wall (2 x M3), turned so the arm points to the front. The key, screwed under the arm, drops into the switch on the base as the cover goes on. One over each switch. Prints arm down."
+key_bracket_2,cover,custom,30x42x30,PETG,"On the inside of the cover's back wall (2 x M3), turned so the arm points to the front. The key, screwed under the arm, drops into the switch on the base as the cover goes on. One over each switch. Prints arm down."
+ground_plate,chamber,custom,25x100x100,"Aluminium 6061, 25 mm","The anode, earthed. The gas port enters the front edge at mid-thickness and turns into the tube 14 mm off the axis, inside the gasket bore (44 ID). The probe guide tube is epoxied in the centre hole, flush with the inner face. Holder taps blind, 8 deep, at y +-12, z +-38 in the outer face."
+cathode_plate,chamber,custom,12x100x100,"Aluminium 6061, 12 mm","glow-paschen's HV plate reworked: four M4 taps, blind 8 deep, at y +-12, z +-38 in the outer face, and the lug tap moved to the back edge. At -2 kV in use. The centre hole is closed by an M6 A2 grub screw, flush inside, sealed with vacuum epoxy."
+gasket_ground,chamber,custom,3x60x60,"Silicone sheet, 3 mm",ID 44 so the gas port at 14 off axis opens into the tube.
+gasket_cathode,chamber,custom,3x60x60,"Silicone sheet, 3 mm",ID 44 so the gas port at 14 off axis opens into the tube.
+glass,chamber,bought,300x51x51,,
+cradle_1,chamber,custom,20x90x120,PETG,Prints upright as used. A 3 mm silicone pad lines the seat; glass touches nothing else.
+cradle_2,chamber,custom,20x90x120,PETG,Prints upright as used. A 3 mm silicone pad lines the seat; glass touches nothing else.
+pad_1,chamber,custom,20x57x28,"Silicone sheet, 3 mm",A 20 x 85 strip of the gasket sheet bent into the seat.
+pad_2,chamber,custom,20x57x28,"Silicone sheet, 3 mm",A 20 x 85 strip of the gasket sheet bent into the seat.
+cup_foot_ground,chamber,custom,40x90x75,PETG,"Under each holder's lower ear, M4 x 12 up through the base, nut on the flange. The cathode foot is the insulator between the -2 kV holder screws and the base: 100 % infill, over 30 mm of plastic."
+cup_foot_cathode,chamber,custom,40x90x75,PETG,"Under each holder's lower ear, M4 x 12 up through the base, nut on the flange. The cathode foot is the insulator between the -2 kV holder screws and the base: 100 % infill, over 30 mm of plastic."
+cathode_set_screw,chamber,bought,10x6x6,,
+ground_lug,chamber,bought,9x6x9,,
+cathode_lug,chamber,bought,9x6x9,,
+tie_rod_1,chamber,bought,400x6x6,,
+tie_washer_g1,chamber,bought,2x12x12,,
+tie_nut_g1,chamber,bought,5x10x12,,
+tie_washer_h1,chamber,bought,2x12x12,,
+tie_nut_h1,chamber,bought,5x10x12,,
+tie_rod_2,chamber,bought,400x6x6,,
+tie_washer_g2,chamber,bought,2x12x12,,
+tie_nut_g2,chamber,bought,5x10x12,,
+tie_washer_h2,chamber,bought,2x12x12,,
+tie_nut_h2,chamber,bought,5x10x12,,
+tie_rod_3,chamber,bought,400x6x6,,
+tie_washer_g3,chamber,bought,2x12x12,,
+tie_nut_g3,chamber,bought,5x10x12,,
+tie_washer_h3,chamber,bought,2x12x12,,
+tie_nut_h3,chamber,bought,5x10x12,,
+tie_rod_4,chamber,bought,400x6x6,,
+tie_washer_g4,chamber,bought,2x12x12,,
+tie_nut_g4,chamber,bought,5x10x12,,
+tie_washer_h4,chamber,bought,2x12x12,,
+tie_nut_h4,chamber,bought,5x10x12,,
+ring_ground,magnet,bought,51x51x51,,
+ring_cathode,magnet,bought,51x51x51,,
+magnet_cup_ground,magnet,custom,54x58x90,PETG,"Holds the ring against the grounded plate, over the guide tube. Four brass M4 x 12 countersunk screws in the ears, driven with a non-magnetic driver. Prints cap down, no support."
+magnet_cup_cathode,magnet,custom,54x58x90,PETG,"100 % infill, at least 3 walls. As the grounded one with a closed cap: the ring behind it is at -2 kV, with 3 mm of plastic over it; the screw heads sit 47 mm down their bores under printed caps."
+screw_cap_1,magnet,custom,10x8x8,PETG,100 % infill. Pressed (or glued) into the counterbore over each cathode-holder screw head.
+screw_cap_2,magnet,custom,10x8x8,PETG,100 % infill. Pressed (or glued) into the counterbore over each cathode-holder screw head.
+screw_cap_3,magnet,custom,10x8x8,PETG,100 % infill. Pressed (or glued) into the counterbore over each cathode-holder screw head.
+screw_cap_4,magnet,custom,10x8x8,PETG,100 % infill. Pressed (or glued) into the counterbore over each cathode-holder screw head.
+ground_screw_1,magnet,bought,12x8x8,,
+ground_screw_2,magnet,bought,12x8x8,,
+ground_screw_3,magnet,bought,12x8x8,,
+ground_screw_4,magnet,bought,12x8x8,,
+cathode_screw_1,magnet,bought,12x8x8,,
+cathode_screw_2,magnet,bought,12x8x8,,
+cathode_screw_3,magnet,bought,12x8x8,,
+cathode_screw_4,magnet,bought,12x8x8,,
+guide,probe,bought,110x5x5,,
+liner,probe,bought,50x6x6,,
+union,probe,bought,45x11x13,,
+probe_rail_out,probe,custom,192x70x115,PETG,"On the open deck. The block at the low-x end stops the handle at z = 0 (parked). A groove every 10 mm of z, longer every 50, read at the handle's back face. Prints foot down."
+probe_rail_in,probe,custom,192x70x125,PETG,"Also on the deck, outside the cover. A solid block in the channel, printed with the rail, stops the handle's front face at z = 270 (tip 33 mm from the cathode plate). The post at the high-x end has a 6 mm clearance bore and only keeps the alumina from bowing."
+probe_tip,probe,bought,4x0x0,,
+probe_alumina,probe,bought,500x3x3,,
+probe_pin,probe,bought,12x2x2,,
+probe_handle,probe,custom,45x30x30,PETG,"Slides in the rail, always outside the cover. The alumina is epoxied 15 mm in (the 2.5 mm side hole is the epoxy fill hole), so it cannot slip; the coax drops into the pocket from the top and its crimped ferrule-pin joint is potted there, 10 mm in from every face."
+coax,probe,bought,70x258x160,,
+npt_kf_plate,gas,bought,30x40x30,,
+bellows,gas,bought,30x237x127,,
+cross_1,gas,bought,80x80x30,,
+pirani,gas,bought,117x40x40,,
+npt_kf_vent,gas,bought,40x30x30,,
+vent_valve,gas,bought,40x20x48,,
+vent_filter,gas,bought,30x15x15,,
+cross_2,gas,bought,80x80x30,,
+kf_blank,gas,bought,4x30x30,,
+npt_kf_gas,gas,bought,40x30x30,,
+solenoid,gas,bought,32x32x62,,
+needle,gas,bought,22x44x20,,
+gas_tube,gas,bought,124x6x6,,
+valve,gas,bought,100x60x40,,
+npt_kf_valve,gas,bought,40x30x30,,
+flare,gas,bought,30x18x20,,
+hose,gas,bought,142x12x12,,
+clamp_1,gas,bought,40x10x40,,
+clamp_2,gas,bought,40x10x40,,
+clamp_3,gas,bought,40x10x40,,
+clamp_4,gas,bought,40x10x40,,
+clamp_5,gas,bought,10x40x40,,
+clamp_6,gas,bought,10x40x40,,
+clamp_7,gas,bought,10x40x40,,
+clamp_8,gas,bought,10x40x40,,
+clamp_9,gas,bought,10x40x40,,
+cross_stand_1,gas,custom,100x70x26,PETG,"On the bench in front of the base, under each cross; the cross's tube sits on the pad. Strap or screw through the four holes."
+cross_stand_2,gas,custom,100x70x26,PETG,"On the bench in front of the base, under each cross; the cross's tube sits on the pad. Strap or screw through the four holes."
+valve_stand,gas,custom,100x70x18,PETG,On the bench under the right-angle valve.
+standoff_m3_1,hv,custom,8x8x10,PETG,"Under the glow-ctl and probe boards, the dump/bleeder perfboard and the HV module. M3 x 16 through."
+standoff_m3_2,hv,custom,8x8x10,PETG,"Under the glow-ctl and probe boards, the dump/bleeder perfboard and the HV module. M3 x 16 through."
+standoff_m3_3,hv,custom,8x8x10,PETG,"Under the glow-ctl and probe boards, the dump/bleeder perfboard and the HV module. M3 x 16 through."
+standoff_m3_4,hv,custom,8x8x10,PETG,"Under the glow-ctl and probe boards, the dump/bleeder perfboard and the HV module. M3 x 16 through."
+standoff_m3_5,hv,custom,8x8x10,PETG,"Under the glow-ctl and probe boards, the dump/bleeder perfboard and the HV module. M3 x 16 through."
+standoff_m3_6,hv,custom,8x8x10,PETG,"Under the glow-ctl and probe boards, the dump/bleeder perfboard and the HV module. M3 x 16 through."
+standoff_m3_7,hv,custom,8x8x10,PETG,"Under the glow-ctl and probe boards, the dump/bleeder perfboard and the HV module. M3 x 16 through."
+standoff_m3_8,hv,custom,8x8x10,PETG,"Under the glow-ctl and probe boards, the dump/bleeder perfboard and the HV module. M3 x 16 through."
+standoff_m3_9,hv,custom,8x8x10,PETG,"Under the glow-ctl and probe boards, the dump/bleeder perfboard and the HV module. M3 x 16 through."
+standoff_m3_10,hv,custom,8x8x10,PETG,"Under the glow-ctl and probe boards, the dump/bleeder perfboard and the HV module. M3 x 16 through."
+standoff_m3_11,hv,custom,8x8x10,PETG,"Under the glow-ctl and probe boards, the dump/bleeder perfboard and the HV module. M3 x 16 through."
+standoff_m3_12,hv,custom,8x8x10,PETG,"Under the glow-ctl and probe boards, the dump/bleeder perfboard and the HV module. M3 x 16 through."
+standoff_m3_13,hv,custom,8x8x10,PETG,"Under the glow-ctl and probe boards, the dump/bleeder perfboard and the HV module. M3 x 16 through."
+standoff_m3_14,hv,custom,8x8x10,PETG,"Under the glow-ctl and probe boards, the dump/bleeder perfboard and the HV module. M3 x 16 through."
+standoff_m3_15,hv,custom,8x8x10,PETG,"Under the glow-ctl and probe boards, the dump/bleeder perfboard and the HV module. M3 x 16 through."
+standoff_m3_16,hv,custom,8x8x10,PETG,"Under the glow-ctl and probe boards, the dump/bleeder perfboard and the HV module. M3 x 16 through."
+board,hv,bought,120x90x22,,
+probe_board,probe,bought,130x80x22,,
+module,hv,bought,55x82x28,,
+perfboard,hv,bought,100x80x12,,
+ballast_standoff_1,hv,bought,9x8x50,,
+ballast_standoff_2,hv,bought,9x8x50,,
+ballast_standoff_3,hv,bought,9x8x50,,
+ballast_standoff_4,hv,bought,9x8x50,,
+ballast_plate,hv,custom,150x100x6,"Aluminium 6061, 6 mm","Four 51 k 10 W resistors in series. Counts as live (as in glow-paschen): on 50 mm nylon standoffs, over 50 mm from earthed metal and from the cover."
+ballast_r_1,hv,bought,46x28x15,,
+ballast_r_2,hv,bought,46x28x15,,
+ballast_r_3,hv,bought,46x28x15,,
+ballast_r_4,hv,bought,46x28x15,,
+hv_module_out,hv,bought,212x28x87,,
+hv_sense_out,hv,bought,254x24x102,,
+hv_to_ballast,hv,bought,166x46x62,,
+hv_to_cathode,hv,bought,230x335x84,,
+hv_sense_cathode,hv,bought,102x32x115,,
+d4ns,interlock,bought,30x30x78,,
+d4ns_key,interlock,bought,10x4x30,,
+d4ns_2,interlock,bought,30x30x78,,
+d4ns_key_2,interlock,bought,10x4x30,,
+ctrl_box,control,custom,120x80x57,PETG,"Outside the cover, on the bench. One PG7 gland for the loop cable."
+ctrl_lid,control,custom,120x80x3,PETG,"Key switch, E-stop and ARMED lamp, 22 mm panel devices. 4 x M3 x 10 into the bosses."
+keyswitch,control,bought,30x30x56,,
+estop,control,bought,40x40x78,,
+lamp,control,bought,30x30x53,,
+gland_pg7,control,bought,18x22x18,,
+loop_cable,control,bought,18x515x33,,

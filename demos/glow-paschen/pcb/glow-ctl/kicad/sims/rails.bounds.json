@@ -1,0 +1,7 @@
+[
+ {"measure": "v5", "min": 5.20, "max": 5.36, "severity": "error", "msg": "5 V rail must be 5.28 V +-1.5 % (FB 60.4k/10k, VFB 0.75 V)"},
+ {"measure": "v33", "min": 3.25, "max": 3.35, "severity": "error", "msg": "3.3 V LDO must be in regulation from 5.28 V"},
+ {"measure": "vref", "min": 2.045, "max": 2.051, "severity": "error", "msg": "REF3020 2.048 V must be in regulation from the 5 V rail"},
+ {"measure": "t_ss", "min": 0.0015, "max": 0.0045, "severity": "error", "msg": "soft start ~2.5 ms (10 nF at 3 uA)"},
+ {"measure": "dac_headroom", "min": 0.2, "severity": "error", "msg": "DAC VDD must sit at least 0.2 V above the 5.000 V full scale (0.1 V typ, 0.3 V max at 10 mA; CTRL draws 50 uA)"}
+]

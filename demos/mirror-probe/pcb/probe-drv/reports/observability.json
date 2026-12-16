@@ -1,0 +1,309 @@
+{
+ "script": "check_observability",
+ "status": "violations",
+ "board": "probe-drv.net",
+ "counts": {
+  "total": 6,
+  "by_severity": {
+   "warning": 6
+  },
+  "by_source": {
+   "observability": 6
+  }
+ },
+ "violations": [
+  {
+   "check": "rail_blind",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/LOOP_IN",
+   "refs": [],
+   "msg": "/LOOP_IN (30 V): nothing on the board can read it and no test point reaches it - a divider into a spare ADC pin, or a TP",
+   "source": "observability",
+   "items": [
+    {
+     "msg": "/LOOP_IN (30 V): nothing on the board can read it and no test point reaches it - a divider into a spare ADC pin, or a TP",
+     "pos": null
+    }
+   ]
+  },
+  {
+   "check": "rail_blind",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/LOOP_LED",
+   "refs": [],
+   "msg": "/LOOP_LED (30 V): nothing on the board can read it and no test point reaches it - a divider into a spare ADC pin, or a TP",
+   "source": "observability",
+   "items": [
+    {
+     "msg": "/LOOP_LED (30 V): nothing on the board can read it and no test point reaches it - a divider into a spare ADC pin, or a TP",
+     "pos": null
+    }
+   ]
+  },
+  {
+   "check": "rail_blind",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/VIN_F",
+   "refs": [],
+   "msg": "/VIN_F (25.2 V): nothing on the board can read it and no test point reaches it - a divider into a spare ADC pin, or a TP",
+   "source": "observability",
+   "items": [
+    {
+     "msg": "/VIN_F (25.2 V): nothing on the board can read it and no test point reaches it - a divider into a spare ADC pin, or a TP",
+     "pos": null
+    }
+   ]
+  },
+  {
+   "check": "status_unwatched",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U3"
+   ],
+   "msg": "U3 PGOOD (pin 6) reaches no GPIO (pin not connected): the board cannot report this fault",
+   "source": "observability",
+   "items": [
+    {
+     "msg": "U3 PGOOD (pin 6) reaches no GPIO (pin not connected): the board cannot report this fault",
+     "pos": null
+    }
+   ]
+  },
+  {
+   "check": "status_unwatched",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U9"
+   ],
+   "msg": "U9 STATUSFLAG (pin 5) reaches no GPIO (pin not connected): the board cannot report this fault",
+   "source": "observability",
+   "items": [
+    {
+     "msg": "U9 STATUSFLAG (pin 5) reaches no GPIO (pin not connected): the board cannot report this fault",
+     "pos": null
+    }
+   ]
+  },
+  {
+   "check": "no_console",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U17"
+   ],
+   "msg": "an MCU with no USB-UART bridge and no USB D+/D- on its pins: first flash and Wi-Fi provisioning need a header and an adapter",
+   "source": "observability",
+   "items": [
+    {
+     "msg": "an MCU with no USB-UART bridge and no USB D+/D- on its pins: first flash and Wi-Fi provisioning need a header and an adapter",
+     "pos": null
+    }
+   ]
+  }
+ ],
+ "input": "kicad/probe-drv.net",
+ "summary": {
+  "rails": {
+   "blind": 3,
+   "test_point": 6,
+   "self": 3
+  },
+  "status_pins": {
+   "watched": 1,
+   "unwatched": 2
+  },
+  "has_mcu": true
+ },
+ "rails": [
+  {
+   "net": "/LOOP_IN",
+   "volts": 30.0,
+   "status": "blind",
+   "paths": [],
+   "test_points": []
+  },
+  {
+   "net": "/LOOP_LED",
+   "volts": 30.0,
+   "status": "blind",
+   "paths": [],
+   "test_points": []
+  },
+  {
+   "net": "/VIN_RAW",
+   "volts": 30.0,
+   "status": "test_point",
+   "paths": [],
+   "test_points": [
+    "TP18"
+   ]
+  },
+  {
+   "net": "/V12_IN",
+   "volts": 29.0,
+   "status": "test_point",
+   "paths": [],
+   "test_points": [
+    "TP4"
+   ]
+  },
+  {
+   "net": "+24V",
+   "volts": 25.2,
+   "status": "self",
+   "paths": [
+    {
+     "via": [
+      "R2"
+     ],
+     "node": "/V24_MON",
+     "pin": "U17.39(IO1)",
+     "divider": true
+    }
+   ],
+   "test_points": [
+    "TP17"
+   ]
+  },
+  {
+   "net": "/VIN_F",
+   "volts": 25.2,
+   "status": "blind",
+   "paths": [],
+   "test_points": []
+  },
+  {
+   "net": "/V12",
+   "volts": 12.0,
+   "status": "test_point",
+   "paths": [],
+   "test_points": [
+    "TP3"
+   ]
+  },
+  {
+   "net": "/VBUS",
+   "volts": 5.0,
+   "status": "test_point",
+   "paths": [],
+   "test_points": [
+    "TP19"
+   ]
+  },
+  {
+   "net": "+5V",
+   "volts": 4.97,
+   "status": "test_point",
+   "paths": [],
+   "test_points": [
+    "TP15"
+   ]
+  },
+  {
+   "net": "+3V3",
+   "volts": 3.3,
+   "status": "test_point",
+   "paths": [],
+   "test_points": [
+    "TP16"
+   ]
+  },
+  {
+   "net": "/VREF",
+   "volts": 2.5,
+   "status": "self",
+   "paths": [
+    {
+     "via": [
+      "R28",
+      "R26"
+     ],
+     "node": "/VDRV",
+     "pin": "U10.3(IN+)",
+     "divider": true
+    }
+   ],
+   "test_points": [
+    "TP5"
+   ]
+  },
+  {
+   "net": "/VMID",
+   "volts": 1.25,
+   "status": "self",
+   "paths": [
+    {
+     "via": [
+      "R46",
+      "R45"
+     ],
+     "node": "/VDRV",
+     "pin": "U10.3(IN+)",
+     "divider": true
+    }
+   ],
+   "test_points": [
+    "TP6"
+   ]
+  }
+ ],
+ "status_pins": [
+  {
+   "ref": "U7",
+   "pin": "5",
+   "fn": "STATUSFLAG",
+   "net": "/DRV_FLAG",
+   "status": "watched",
+   "watchers": [
+    "U17.7(IO7)"
+   ],
+   "test_points": []
+  },
+  {
+   "ref": "U3",
+   "pin": "6",
+   "fn": "PGOOD",
+   "net": null,
+   "status": "unwatched",
+   "watchers": [],
+   "test_points": [],
+   "why": "pin not connected"
+  },
+  {
+   "ref": "U9",
+   "pin": "5",
+   "fn": "STATUSFLAG",
+   "net": null,
+   "status": "unwatched",
+   "watchers": [],
+   "test_points": [],
+   "why": "pin not connected"
+  }
+ ],
+ "mcus": [
+  "U17"
+ ],
+ "expanders": [],
+ "console": {
+  "usb_uart": [],
+  "native_usb": []
+ },
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T04:12:40+00:00",
+ "input_digest": "netlist_canonical:82b88f0a53614429da7394d0dc4053ff3a84e8333856dd9886400498f8fa1818"
+}

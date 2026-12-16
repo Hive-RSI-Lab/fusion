@@ -1,0 +1,187 @@
+* probe-drv: hardware trip on a probe contact with the -2 kV cathode sheath.
+* The PROBE protection (R34 1k 2 W, SMBJ26A D9 / SMBJ58A D10 anti-series
+* pair; no GDT), the VPROBE monitor divider and BAV99 clamp, the TLV7022
+* window (U13), the open-drain TRIP_SD node into the 74LVC1G74 latch (U14)
+* and the AND gate (U8) that pulls the OPA455 driver (U7) E/D low.
+* covers: U13 U14 U8 U7 D9 D10 D11 R29 R33 R34 R42 R43 R44 C46 R52 R53 R54 R55 C53 U20 C73 D18
+* Source: kicad/probe-drv.net. Nets (suffix a = driver at -50 V, b = driver
+* at 0 V, two independent copies): /PROBE=np /TVS_M=ntv /VSH=nsh
+* /VDRV=nvd /VPDIV=ndv /VPD_C=vpc /TH_HI=th_hi /TH_LO=th_lo /TRIP_SD=tsd
+* /TRIP_SDB=nsb
+* /HWTRIP=hwt /DRV_ED=ned0 (ned = E/D after the 4 us disable delay)
+* /VMID=nvmid /VREF=nref +3V3=n33.
+* History: rewritten for the renumbered schematic. The GDT (old E1) is gone
+* (architecture/blocks.md Protection row); the window is now R52 37.4k /
+* R53 38.3k / R54 22.1k (0.565 / 1.544 V, trips about -56.5 / +26.0 V,
+* blocks.md HW off-switch row); the drive current clamp is +-9 mA (was
+* +-10.03 mA), so case b (driver at 0 V) no longer sits inside the window:
+* the 9.9 mA the ballast wants exceeds the clamp, the driver output gives
+* way and the TVS pair takes PROBE to about -68 V, which trips the window.
+* Bounds: trip_a 150 us is the original bench's regression margin (no time
+* in DESIGN.md s4); trip_b 1 ms is DESIGN.md s5 (hardware trips before the
+* firmware's first 1 ms VPROBE average); case b is slower (~240 us) since
+* only ~0.9 mA net charges the TVS + cable capacitance.
+* Design intent (DESIGN.md s4, safety.md M6, architecture/blocks.md): the
+* cathode reaches the probe only through the 200 kOhm ballast (10 mA max);
+* R34 1 kOhm 2 W + shunt R33 909R to the driver (root.py); the TVS pair clamps
+* PROBE at about +30 / -68 V (safety.md M6: +28..30 V, -65..-72 V); a VPROBE
+* outside about -56.5..+26 V makes U13 pull TRIP_SD low (R55 100k pull-up,
+* C53 100 nF), U14 sets HWTRIP low, U8 drops DRV_ED and the driver goes to
+* its disabled 160 kOhm output (R29 100k bleed to GND).
+* Stimulus: the cathode (-2000 V behind the 200 kOhm ballast) touches PROBE
+* at t = 20 us through a 10 Ohm contact (switch).
+* Models (generic, data-sheet values, stated; no vendor models used):
+*   Driver (U7 + U12 clamp loop, behavioural): holds its set point while
+*     |I| < ilim = 8.98 mA (U12 thresholds 2.148 / 0.352 V at 0.100 V/mA,
+*     drive_clamp.cir checks the real loop and its 10 us settling); above
+*     that the output gives way so the current stays at ilim; output swing
+*     limited to VNEG + 3 V = -52.6 V .. +21 V (VNEG -55.6 V, blocks.md).
+*     E/D low -> output off (160 kOhm to GND) after 4 us (data sheet
+*     disable time) via RC delay; enabled RON 0.1 Ohm.
+*   SMBJ26A: BV 30.4 V at 1 mA (VBR 28.9..31.9), RS 0.8 Ohm from VC 42.1 V
+*     at 14.3 A; SMBJ58A: BV param bv58 = 67.8 V (VBR 64.4..71.2, varied
+*     +-5 % in the sidecar), RS 4 Ohm from VC 93.6 V at 6.4 A (Vishay).
+*   Probe cable + tip 200 pF (assumed, ~1.5 m coax).
+*   BAV99 card fitted to VF max (0.715 V at 1 mA, 1.25 V at 150 mA).
+*   TLV7022 (TI SLVSDM5F): ideal compare at nominal TH_LO/TH_HI (offset and
+*     hysteresis are covered in adc_window), tPHL 310 ns as an RC delay,
+*     open-drain 117 Ohm (VOL 0.35 V at 3 mA).
+*   U20 74LVC1G17 Schmitt buffer TRIP_SD -> TRIP_SDB -> U14 S#D (kicad/gen/
+*     root.py, review W7; C73 100n decoupling): output falls when TRIP_SD
+*     drops below VT-; vtn20 = 0.9 V varied 0.6..1.2 V in the sidecar
+*     (assumed LVC Schmitt range at 3.3 V, no data sheet in research/sources;
+*     0.6 V is the slowest case). Propagation delay (ns) ignored.
+*   74LVC1G74: S#D driven by TRIP_SDB (a fast edge), seen low at 0.8 V;
+*     latch hold is not modelled (the contact persists for the whole run). U8 ideal AND
+*     with DRV_EN high.
+*   D18 BAT46W VNEG -> VDRV (root.py, review W1): generic Schottky fitted to
+*     0.45 V at 10 mA, 100 V (parts.json). VNEG ideal at -55.6 V: over 600 us
+*     the fault current (< 10 mA) moves the ~52 uF VNEG bank by < 0.1 V.
+*     Once the driver is off the touch pulls VDRV below VNEG; D18 must take
+*     that current instead of U7's output clamp (10 mA, root.py): vd_*_min
+*     >= VNEG - 0.6 V (agent bound: a silicon clamp stays off) and D18 under
+*     its 150 mA IF rating. ivd_* is U7's own output current (VDO*, the
+*     U12 clamp bound); ish_* is the shunt current, which after the trip is
+*     D18's (reported, no bound).
+*   VMID and VREF ideal (REF5025, R23/R24 checked in adc_window).
+.options rshunt=1e15
+.param bv58=67.8
+.param vtn20=0.9
+.param ilim=8.98m
+V33 n33 0 DC 3.3
+VNEGS nvneg 0 DC -55.6
+VREF nref 0 DC 2.5
+BVM nvmid 0 V=1.25
+R52 nref th_hi 37.4k
+R53 th_hi th_lo 38.3k
+R54 th_lo 0 22.1k
+VHV nhv 0 DC -2000
+VCTL nctl 0 PWL(0 0 20u 0 20.1u 1)
+.model DBAV99 D(IS=7.7n N=2.35 RS=1.5 BV=100 IBV=1u)
+.model DSMBJ26 D(IS=1e-12 N=1.5 RS=0.8 BV=30.4 IBV=1m CJO=2n)
+.model DSMBJ58 D(IS=1e-12 N=1.5 RS=4 BV={bv58} IBV=1m CJO=1n)
+.model DBAT46 D(IS=6e-10 N=1.05 RS=1 CJO=10p BV=100 IBV=2u)
+.model SWCON SW(VT=0.5 VH=0.1 RON=10 ROFF=1e13)
+.model SWOD SW(VT=0.5 VH=0.01 RON=117 ROFF=1e13)
+.model SWDRV SW(VT=1.65 VH=0.05 RON=0.1 ROFF=1e13)
+* ---- case a: driver set to -50 V ----
+RBALA nhv nka 200k
+SCONA nka npa nctl 0 SWCON
+CCABA npa 0 200p
+D9A ntva npa DSMBJ26
+D10A ntva nt10a DSMBJ58
+VT10A nt10a 0 0
+VDSA ndsa 0 DC -50
+BLIMA ndra 0 V=max(-52.6,min(21,V(npa)+1909*max(-ilim,min(ilim,(V(ndsa)-V(npa))/1909))))
+SDRVA ndra ndoa neda 0 SWDRV
+VDOA ndoa nvda 0
+RDISA nvda 0 160k
+R29A nvda 0 100k
+VD18A nvneg nd18a 0
+D18A nd18a nvda DBAT46
+VISA nvda nvia 0
+R33A nvia nsha 909
+R34A nsha npa 1k
+R42A npa ndva 10Meg
+R43A ndva nvmid 120k
+R44A ndva vpca 1k
+C46A vpca 0 1n
+DHA vpca n33 DBAV99
+DLA 0 vpca DBAV99
+BCMPA ncmpa 0 V=min(1,(0.5+0.5*tanh((V(th_lo)-V(vpca))*2000))+(0.5+0.5*tanh((V(vpca)-V(th_hi))*2000)))
+RCDA ncmpa ncda 1k
+CCDA ncda 0 447p
+SODA tsda 0 ncda 0 SWOD
+R55A n33 tsda 100k
+C53A tsda 0 100n
+BU20A nsba 0 V=3.3*(0.5+0.5*tanh((V(tsda)-{vtn20})*50))
+BHWA hwta 0 V=3.3*(0.5+0.5*tanh((V(nsba)-0.8)*50))
+BEDA ned0a 0 V=V(hwta)
+REDA ned0a neda 5.77k
+CEDA neda 0 1n
+* ---- case b: driver set to 0 V ----
+RBALB nhv nkb 200k
+SCONB nkb npb nctl 0 SWCON
+CCABB npb 0 200p
+D9B ntvb npb DSMBJ26
+D10B ntvb nt10b DSMBJ58
+VT10B nt10b 0 0
+VDSB ndsb 0 DC 0
+BLIMB ndrb 0 V=max(-52.6,min(21,V(npb)+1909*max(-ilim,min(ilim,(V(ndsb)-V(npb))/1909))))
+SDRVB ndrb ndob nedb 0 SWDRV
+VDOB ndob nvdb 0
+RDISB nvdb 0 160k
+R29B nvdb 0 100k
+VD18B nvneg nd18b 0
+D18B nd18b nvdb DBAT46
+VISB nvdb nvib 0
+R33B nvib nshb 909
+R34B nshb npb 1k
+R42B npb ndvb 10Meg
+R43B ndvb nvmid 120k
+R44B ndvb vpcb 1k
+C46B vpcb 0 1n
+DHB vpcb n33 DBAV99
+DLB 0 vpcb DBAV99
+BCMPB ncmpb 0 V=min(1,(0.5+0.5*tanh((V(th_lo)-V(vpcb))*2000))+(0.5+0.5*tanh((V(vpcb)-V(th_hi))*2000)))
+RCDB ncmpb ncdb 1k
+CCDB ncdb 0 447p
+SODB tsdb 0 ncdb 0 SWOD
+R55B n33 tsdb 100k
+C53B tsdb 0 100n
+BU20B nsbb 0 V=3.3*(0.5+0.5*tanh((V(tsdb)-{vtn20})*50))
+BHWB hwtb 0 V=3.3*(0.5+0.5*tanh((V(nsbb)-0.8)*50))
+BEDB ned0b 0 V=V(hwtb)
+REDB ned0b nedb 5.77k
+CEDB nedb 0 1n
+.tran 20n 600u
+.measure tran vpc_a_0 FIND v(vpca) AT=19u
+.measure tran tsd_a_0 FIND v(tsda) AT=19u
+.measure tran t_cmp_a WHEN v(ncda)=0.5 RISE=1
+.measure tran t_sd_a WHEN v(nsba)=1.65 FALL=1
+.measure tran t_off_a WHEN v(neda)=1.65 FALL=1
+.measure tran trip_a PARAM='t_off_a-20u'
+.measure tran sd_a PARAM='t_sd_a-t_cmp_a'
+.measure tran vp_a_min MIN v(npa) FROM=20u TO=600u
+.measure tran vp_a_end FIND v(npa) AT=595u
+.measure tran itv_a_min MIN i(vt10a) FROM=20u TO=600u
+.measure tran ivd_a_max MAX i(vdoa) FROM=20u TO=600u
+.measure tran ivd_a_min MIN i(vdoa) FROM=20u TO=600u
+.measure tran vpc_a_min MIN v(vpca) FROM=20u TO=600u
+.measure tran vpc_a_max MAX v(vpca) FROM=20u TO=600u
+.measure tran tsd_b_0 FIND v(tsdb) AT=19u
+.measure tran t_off_b WHEN v(nedb)=1.65 FALL=1
+.measure tran trip_b PARAM='t_off_b-20u'
+.measure tran vp_b_min MIN v(npb) FROM=20u TO=600u
+.measure tran vp_b_end FIND v(npb) AT=595u
+.measure tran ivd_b_max MAX i(vdob) FROM=20u TO=600u
+.measure tran itv_b_min MIN i(vt10b) FROM=20u TO=600u
+.measure tran vpc_b_min MIN v(vpcb) FROM=20u TO=600u
+.measure tran vpc_b_max MAX v(vpcb) FROM=20u TO=600u
+.measure tran ish_a_max MAX i(visa) FROM=20u TO=600u
+.measure tran ish_b_max MAX i(visb) FROM=20u TO=600u
+.measure tran id18_a_max MAX i(VD18A) FROM=20u TO=600u
+.measure tran id18_b_max MAX i(VD18B) FROM=20u TO=600u
+.measure tran vd_a_min MIN v(nvda) FROM=20u TO=600u
+.measure tran vd_b_min MIN v(nvdb) FROM=20u TO=600u
+.end

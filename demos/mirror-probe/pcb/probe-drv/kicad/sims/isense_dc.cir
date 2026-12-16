@@ -1,0 +1,212 @@
+* isense_dc: probe current sense, DC transfer of the HIGH and LOW ranges.
+* covers: U10 U11 R23 R24 C31 R33 R36 R37 R38 R39 R40 R41 R58 R59 R60 R61 C60 C61 C62 C63 R79 D17 C44
+* Source netlist: kicad/probe-drv.net (sim_run --fragment, nets /INA_OUT /HP
+*   /HN /HIGH /LN /LOW /CH0P /CH0N /CH1P /CH1N /VMID /VMID_DIV /V12).
+* Rename map: /INA_OUT->inaout /HP->hp /HN->hn /HIGH->high /LN->ln /LOW->low
+*   /CHxP->chxp /CHxN->chxn /VSHB->vsh /VDRV->vdrv /V12->v12 /VMID->vmid
+*   /VMID_DIV->vmdiv +24V->p24 +3V3->p3v3. Inside subckt ISENSE the board
+*   names are kept; each instance's ports carry a suffix: _m CM -52.5 V,
+*   _0 CM 0 V, _p CM +21.2 V, _w/_wp INA149 data-sheet worst case at
+*   CM -52.5 / +21.2 V. CM span = VDRV span: -52.47 V (DAC 0) to +21.2 V
+*   (DAC 2.5 V, R27 26.7k in kicad/gen/root.py: VDRV = 29.48 VDAC - 52.47).
+* Models (generic behavioural, data-sheet values, no vendor model):
+*   INA149 (SBOS579B): built from its published network, -IN 380k / OUT 380k /
+*     REFB 20k to the inverting node, +IN 380k / REFA 19k to the
+*     non-inverting node (VOUT = IN+ - IN- + 20 REFA - 19 REFB); internal amp
+*     10.5 MHz GBW (500 kHz at noise gain 21), AOL 140 dB so the data-sheet Vos
+*     carries the whole input offset, output range 1.5 V
+*     inside each rail (+-13.5 V on +-15 V, RL 2k). Nominal Vos 0, CMRR
+*     ideal; the _w instances add Vos 1.1 mV and CMRR 90 dB (data-sheet max /
+*     min) as an output error of vos + cme * Vcm.
+*   OPA4388 (SBOS777D): AOL 120 dB, GBW 10 MHz, SR 5 V/us, output to 12 mV
+*     of each rail, ESD diodes on the inputs; the input range limit
+*     (V-)-0.1..(V+)+0.1 V is checked by measures, not modelled.
+*   U9 (OPA455 VSH buffer, out of scope) is ideal: vsh drives IN- directly.
+*   ADS131M04 (SBAS890D): 300 kOhm differential input at gain 1.
+*   78L12 (V12) +-4 %, +24 V +-3 %, LDL1117 +3V3 +-2 % as tolerance params
+*   (assumed supply classes, listed in the sidecar).
+* Design intent (architecture/blocks.md HIGH / LOW / Current limit rows):
+*   R33 909R 0.1 % shunt VDRV->VSH read by U10 with REF = V12, INA_OUT =
+*   V12 + 0.909 V/mA; U11B difference amp 11k/100k 0.1 % (R36 100k
+*   INA_OUT->HP, R37 11k HP->VMID, R38 100k V12->HN, R39 11k HN->HIGH):
+*   HIGH = VMID + 0.11 x 0.909 = 0.09999 V/mA, 0.65..1.85 V at +-6 mA,
+*   +-12.0 mA at +-1.2 V; U11C x101 (R41 100k / R40 1k) about VMID: LOW =
+*   VMID +-0.61 V at +-60 uA, +-118.8 uA at +-1.2 V; U12 clamp at HIGH =
+*   2.148 / 0.352 V (+-9 mA). (kicad/gen/root.py, coordinator change after
+*   the clamp-headroom finding: R33 1k -> 909R, R37/R39 10k -> 11k.)
+*   Sweep variable VI = probe current in mA; the E sources put VI x r33k
+*   (R33 in kOhm, varied 0.1 % in the sidecar) across the shunt.
+* Bound sources: h_gain, adc0_*, high_* from the blocks.md HIGH row; l_gain,
+*   low_*, adc1_* from the LOW row; high_p10/m10 from the Current limit row
+*   (2.148/0.352 V); low_z_ua / low_z_w*_ua: |zero| < 118.8 - 60 = 58.8 uA
+*   so the +-60 uA span still fits the +-118.8 uA full scale (LOW row);
+*   firmware calibrates the LOW zero per sweep (task brief), so the zero
+*   spread is a range-fit check, not an accuracy check.
+.param v12=12 vp24=24 v3=3.3 vz17=33 r33k=0.909
+.model DCLMP D(IS=1e-12 N=0.05)
+.model DESD D(IS=1e-15 N=1)
+.subckt OPA4388 p n o vcc vee params: vos=0
+VOS p pi {vos}
+DP1 p vcc DESD
+DP2 vee p DESD
+DN1 n vcc DESD
+DN2 vee n DESD
+BGM 0 ni I=max(-5m,min(5m,0.0628*(V(pi)-V(n))))
+CI ni 0 1n
+RI ni 0 15.9Meg
+BHI nhi 0 V=V(vcc)-0.04
+BLO nlo 0 V=V(vee)+0.04
+DH ni nhi DCLMP
+DL nlo ni DCLMP
+EO o 0 ni 0 1
+.ends
+.subckt INA149 inp inn refa refb out vcc vee nint params: vos=0 cme=0
+R1 inn nn 380k
+R2 out nn 380k
+R3 refb nn 20k
+R4 inp nint 380k
+R5 refa nint 19k
+BE npi 0 V=V(nint)+(vos+cme*(V(inp)+V(inn))/2)/21
+BGM 0 ni I=max(-5m,min(5m,0.066*(V(npi)-V(nn))))
+CI ni 0 1n
+RI ni 0 152Meg
+BHI nhi 0 V=V(vcc)-1.528
+BLO nlo 0 V=V(vee)+1.528
+DH ni nhi DCLMP
+DL nlo ni DCLMP
+EO out 0 ni 0 1
+.ends
+.subckt ISENSE vsh vdrv v12 vmid p24 p3v3 inaout hp hn high ln low ch0p ch0n ch1p ch1n nint params: vos10=0 cme10=0
+XU10 vdrv vsh v12 v12 inaout p24 0 nint INA149 vos={vos10} cme={cme10}
+R36 inaout hp 100k
+R37 hp vmid 11k
+R38 v12 hn 100k
+R39 hn high 11k
+XU11B hp hn high p3v3 0 OPA4388
+R40 ln vmid 1k
+R41 ln low 100k
+XU11C high ln low p3v3 0 OPA4388
+R58 high ch0p 1.5k
+C60 ch0p 0 100n
+R59 vmid ch0n 1.5k
+C61 ch0n 0 100n
+RZ0 ch0p ch0n 300k
+R60 low ch1p 1.5k
+C62 ch1p 0 100n
+R61 vmid ch1n 1.5k
+C63 ch1n 0 100n
+RZ1 ch1p ch1n 300k
+.ends
+* U10 supply V24_INA (kicad/gen/root.py, review W6): +24V -> R79 470R ->
+*   V24_INA with D17 BZT52C33 (31-35 V at 5 mA, Zzt 80 ohm, parts.json) and
+*   C44 100n; INA149 Iq 0.9 mA (parts.json) as one current source (the
+*   behavioural INA149 draws none). D17: knee at vz17 - 0.4 V plus 80 ohm,
+*   so it sits at vz17 at 5 mA. Copies at fixed +24V: v24ina_lo at the
+*   23.3 V window minimum (blocks.md 24 V in row) must give the >= 19.5 V
+*   the output needs (root.py comment); v24ina_surge at 38.9 V (SMBJ24A VC,
+*   rails_setpoints) must stay under the INA149 36 V operating limit.
+V12 v12 0 {v12}
+VP24R p24r 0 {vp24}
+R79 p24r p24 470
+C44 p24 0 100n
+IQ10 p24 0 0.9m
+BD17 p24 0 I=max(0,(V(p24)-{vz17}+0.4)/80)
+VP24L p24l_s 0 23.3
+R79L p24l_s p24l 470
+IQ10L p24l 0 0.9m
+BD17L p24l 0 I=max(0,(V(p24l)-{vz17}+0.4)/80)
+VP24S p24s_s 0 38.9
+R79S p24s_s p24s 470
+IQ10S p24s 0 0.9m
+BD17S p24s 0 I=max(0,(V(p24s)-{vz17}+0.4)/80)
+VP3 p3v3 0 {v3}
+VREF vref 0 2.5
+R23 vref vmdiv 10k
+R24 vmdiv 0 10k
+C31 vmdiv 0 100n
+XU11A vmdiv vmid vmid p3v3 0 OPA4388
+VI vi 0 0
+VCMM vsh_m 0 -52.5
+EDM vdrv_m vsh_m vi 0 {r33k}
+XM vsh_m vdrv_m v12 vmid p24 p3v3 inaout_m hp_m hn_m high_m ln_m low_m ch0p_m ch0n_m ch1p_m ch1n_m nint_m ISENSE
+VCM0 vsh_0 0 0
+ED0 vdrv_0 vsh_0 vi 0 {r33k}
+X0 vsh_0 vdrv_0 v12 vmid p24 p3v3 inaout_0 hp_0 hn_0 high_0 ln_0 low_0 ch0p_0 ch0n_0 ch1p_0 ch1n_0 nint_0 ISENSE
+VCMP vsh_p 0 21.2
+EDP vdrv_p vsh_p vi 0 {r33k}
+XP vsh_p vdrv_p v12 vmid p24 p3v3 inaout_p hp_p hn_p high_p ln_p low_p ch0p_p ch0n_p ch1p_p ch1n_p nint_p ISENSE
+EDW vdrv_w vsh_m vi 0 {r33k}
+XW vsh_m vdrv_w v12 vmid p24 p3v3 inaout_w hp_w hn_w high_w ln_w low_w ch0p_w ch0n_w ch1p_w ch1n_w nint_w ISENSE vos10=1.1m cme10=31.6u
+EDWP vdrv_wp vsh_p vi 0 {r33k}
+XWP vsh_p vdrv_wp v12 vmid p24 p3v3 inaout_wp hp_wp hn_wp high_wp ln_wp low_wp ch0p_wp ch0n_wp ch1p_wp ch1n_wp nint_wp ISENSE vos10=1.1m cme10=31.6u
+* ADC differential inputs as single nodes for .measure
+BA0 adc0 0 V=V(ch0p_0)-V(ch0n_0)
+BA1 adc1 0 V=V(ch1p_0)-V(ch1n_0)
+.dc VI -13.5 13.5 1m
+* HIGH range, CM 0 V
+.measure dc high_p6 FIND v(high_0) AT=6
+.measure dc v24ina_lo FIND v(p24l) AT=0
+.measure dc v24ina_surge FIND v(p24s) AT=0
+.measure dc inaout_p9 FIND v(inaout_0) AT=9
+* U10 output headroom at the 9 mA clamp with +24V at 23.3 V (model swing vcc-1.528)
+.measure dc ina_hd_p9 param='v24ina_lo-1.528-inaout_p9'
+.measure dc high_m6 FIND v(high_0) AT=-6
+.measure dc h_gain param='(high_p6-high_m6)/12'
+.measure dc high_z_0 FIND v(high_0) AT=0
+.measure dc vmid_0 FIND v(vmid) AT=0
+.measure dc h_zero_ua param='(high_z_0-vmid_0)/0.1*1000'
+.measure dc adc0_p6 FIND v(adc0) AT=6
+* HIGH must stay linear to the firmware overcurrent trip (8 mA, DESIGN 5)
+* and to the 9 mA hardware clamp
+.measure dc adc0_p8 FIND v(adc0) AT=8
+.measure dc adc0_m8 FIND v(adc0) AT=-8
+.measure dc adc0_p9 FIND v(adc0) AT=9
+.measure dc adc0_m9 FIND v(adc0) AT=-9
+* HIGH zero across the probe CM span (nominal INA149)
+.measure dc high_z_m FIND v(high_m) AT=0
+.measure dc high_z_p FIND v(high_p) AT=0
+.measure dc h_cm_ua param='(high_z_m-high_z_p)/0.1*1000'
+* U10 internal amp input across the CM span (must stay 1.5 V inside rails)
+.measure dc nint_m FIND v(nint_m) AT=0
+.measure dc nint_p FIND v(nint_p) AT=0
+* U11B input pins (section B): at the clamp threshold and the INA149 limit
+.measure dc hp_0 FIND v(hp_0) AT=0
+.measure dc hn_0 FIND v(hn_0) AT=0
+.measure dc hp_clamp FIND v(hp_0) AT=9
+.measure dc v3_0 FIND v(p3v3) AT=0
+.measure dc hp_cm_margin param='v3_0+0.1-hp_clamp'
+.measure dc hp_max MAX v(hp_0)
+.measure dc hp_abs_margin param='v3_0+0.5-hp_max'
+.measure dc hn_max MAX v(hn_0)
+.measure dc hn_min MIN v(hn_0)
+* HIGH must reach both U12 clamp thresholds (2.148 / 0.352 V) by +-10 mA
+.measure dc high_p10 FIND v(high_0) AT=10
+.measure dc high_m10 FIND v(high_0) AT=-10
+.measure dc ina_p10 FIND v(inaout_0) AT=10
+.measure dc high_max MAX v(high_0)
+.measure dc high_min MIN v(high_0)
+* LOW range, CM 0 V
+.measure dc low_p50 FIND v(low_0) AT=50m
+.measure dc low_m50 FIND v(low_0) AT=-50m
+.measure dc l_gain param='(low_p50-low_m50)/100'
+.measure dc low_z_0 FIND v(low_0) AT=0
+.measure dc low_z_ua param='(low_z_0-vmid_0)/0.0101'
+.measure dc low_p01 FIND v(low_0) AT=0.1m
+.measure dc l_res_01 param='low_p01-low_z_0'
+.measure dc adc1_p60 FIND v(adc1) AT=60m
+.measure dc adc1_m60 FIND v(adc1) AT=-60m
+.measure dc low_p60 FIND v(low_0) AT=60m
+.measure dc low_m60 FIND v(low_0) AT=-60m
+.measure dc ch1p_max MAX v(ch1p_0)
+* LOW zero across the CM span: nominal INA149 and data-sheet worst case
+.measure dc low_z_m FIND v(low_m) AT=0
+.measure dc low_z_p FIND v(low_p) AT=0
+.measure dc l_cm_ua param='(low_z_m-low_z_p)/0.0101'
+.measure dc low_z_w FIND v(low_w) AT=0
+.measure dc low_z_wp FIND v(low_wp) AT=0
+.measure dc l_zero_w_ua param='(low_z_w-low_z_0)/0.0101'
+.measure dc l_cm_w_ua param='(low_z_w-low_z_wp)/0.0101'
+* absolute LOW zero (uA) with the INA149 worst case at both CM ends
+.measure dc low_z_w_ua param='(low_z_w-vmid_0)/0.0101'
+.measure dc low_z_wp_ua param='(low_z_wp-vmid_0)/0.0101'
+.end

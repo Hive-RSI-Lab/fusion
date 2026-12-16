@@ -1,0 +1,33 @@
+prot:D2:+24V esd_n
+.param p_c1=4.7e-05
+.param p_c2=1e-05
+.param p_c4=1e-05
+.param p_c5=1e-05
+.param vbr_d2=28.02
+.param rd_d2=0.18025270003
+.param lpk_d2=1e-09
+.param esd_kv=8
+.param surge_kv=0.5
+.param surge_z=2
+.param vrwm_d2=24
+.param vwork_d2=25.2
+.param t_amb=25
+.temp 25
+.param pol=-1
+.param ron_ic=1
+Bstim 0 n__24v I={pol*esd_kv/4*(48.044831*pwr(time/1.1e-09,1.8)/(1+pwr(time/1.1e-09,1.8))*exp(-time/2e-09)+21.550397*pwr(time/1.2e-08,1.8)/(1+pwr(time/1.2e-08,1.8))*exp(-time/3.7e-08))}
+Rgen n__24v 0 330
+Cc1 n__24v 0 {p_c1}
+Cc2 n__24v 0 {p_c2}
+Cc4 n__24v 0 {p_c4}
+Cc5 n__24v 0 {p_c5}
+* D2: clamp, unidirectional
+.model dc_d2 D(IS=1e-12 N=1 BV={vbr_d2} IBV=0.001 RS={rd_d2} CJO=0 TT=0)
+Lpd2 n__24v d2_l {lpk_d2}
+Vsd2 d2_l d2_s 0
+Dd2 0 d2_s dc_d2
+Cpin n__24v 0 5e-12
+.tran 20p 400n 0 20p
+.meas tran esd_vpin_n MIN v(n__24v)
+.meas tran esd_d2_in MIN i(vsd2)
+.end

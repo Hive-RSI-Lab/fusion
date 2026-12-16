@@ -1,0 +1,195 @@
+{
+ "id": "block-inverting-buck-boost-1",
+ "slot": "block:inv_neg",
+ "kind": "block",
+ "token": "inverting-buck-boost",
+ "phase": "P2",
+ "status": "closed",
+ "outcome": "verified",
+ "opened": "2026-12-14T22:38:54",
+ "closed": "2026-12-14T22:54:43",
+ "coverage_report": "log/coverage-P2.json",
+ "gap": {
+  "slot": "block:inv_neg",
+  "kind": "block",
+  "topology": "inverting-buck-boost",
+  "operating_point": {
+   "vin_v": 24,
+   "vout_v": -55.6,
+   "iout_a": 0.05,
+   "fsw_khz": 300,
+   "switching_kind": "hard"
+  },
+  "missing": [
+   {
+    "class": "coverage-checklist",
+    "min_level": null
+   }
+  ],
+  "reasons": [
+   "no coverage checklist for block 'inverting-buck-boost' - the first research pass on a new topology/interface produces one (reference/knowledge/checklists/)"
+  ],
+  "related_records": [],
+  "principle_parents": [],
+  "task": "research block 'inverting-buck-boost': produce its coverage checklist, then populate it"
+ },
+ "checklist_needed": true,
+ "caps": {
+  "depth_per_gap": 4,
+  "attempt_factor": 3
+ },
+ "sources": [
+  {
+   "n": 1,
+   "url": "https://www.ti.com/lit/ds/symlink/lm5164.pdf",
+   "final_url": "https://www.ti.com/lit/ds/symlink/lm5164.pdf",
+   "host": "www.ti.com",
+   "domain": "ti.com",
+   "domain_kind": "vendor",
+   "tier": "vendor-layout",
+   "declared_tier": "vendor-layout",
+   "about": "LM5164",
+   "file": "research/sources/lm5164.pdf",
+   "sha256": "cce03619fbe13951eea47458cd45e140361637d8fef32ae143b82b16d597e32d",
+   "bytes": 2153326,
+   "content_type": "application/pdf",
+   "pages": 38,
+   "fetched": "2026-12-14T22:39:46",
+   "via": "http",
+   "note": null,
+   "deduplicated": false,
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "url": "https://www.ti.com/lit/an/snva856/snva856.pdf",
+   "final_url": "https://www.ti.com/lit/an/snva856b/snva856b.pdf?ts=1797304254377",
+   "host": "www.ti.com",
+   "domain": "ti.com",
+   "domain_kind": "vendor",
+   "tier": "vendor-appnote",
+   "declared_tier": "vendor-appnote",
+   "about": null,
+   "file": "research/sources/snva856b.pdf",
+   "sha256": "806345f00ea5d4bd5148149e96a73941d791c04746f12b0316d5f983c47c3478",
+   "bytes": 702528,
+   "content_type": "application/pdf",
+   "pages": 20,
+   "fetched": "2026-12-14T22:39:47",
+   "via": "http",
+   "note": null,
+   "deduplicated": false,
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "url": "https://www.ti.com/lit/an/snvaa61/snvaa61.pdf",
+   "final_url": "https://www.ti.com/lit/an/snvaa61/snvaa61.pdf",
+   "host": "www.ti.com",
+   "domain": "ti.com",
+   "domain_kind": "vendor",
+   "tier": "vendor-appnote",
+   "declared_tier": "vendor-appnote",
+   "about": null,
+   "file": "research/sources/snvaa61.pdf",
+   "sha256": "d22dcc768a642b86050a6b3d4bfe95b48eb225b24d515aa9632bedf44a6d6fcd",
+   "bytes": 2201721,
+   "content_type": "application/pdf",
+   "pages": 20,
+   "fetched": "2026-12-14T22:39:47",
+   "via": "http",
+   "note": null,
+   "deduplicated": false,
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "url": "https://www.vishay.com/docs/88392/smbj.pdf",
+   "final_url": "https://www.vishay.com/docs/88392/smbj.pdf",
+   "host": "www.vishay.com",
+   "domain": "vishay.com",
+   "domain_kind": "vendor",
+   "tier": "cross-vendor",
+   "declared_tier": "cross-vendor",
+   "about": "SMBJ30A",
+   "file": "research/sources/smbj.pdf",
+   "sha256": "1b65b57a4311128068c1dec747bbb99f6846ae932d77fcfd39904cb2d7a5cd50",
+   "bytes": 129599,
+   "content_type": "application/pdf",
+   "pages": 6,
+   "fetched": "2026-12-14T22:42:37",
+   "via": "http",
+   "note": "input TVS clamp voltage vs the IBB VIN+|VOUT| limit",
+   "deduplicated": false,
+   "fallback": null
+  }
+ ],
+ "attempts": [],
+ "verdicts": {
+  "inverting-buck-boost-ic-ground-is-negative-rail": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Checked SNVA856B p3,p5,p6,p11,p18 and SNVAA61 p4,p18: IC GND at -VOUT, VMAX=VIN+|VOUT| (24V to -15V needs >=39V), 60V/-80V=140V>115V example all match; envelope vout<=0 fits.",
+   "ts": "2026-12-14T22:54:02"
+  },
+  "inverting-buck-boost-vin-plus-vout-budget": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Checked LM5164 p4,p23,p25, SNVA856B p6,p17, SMBJ p2: 100V abs max, SW -1.5V/-3V, PGOOD 14V, transient/snubber guidance and SMBJ24A/26A/30A VBR/VC values all match; 100-55.6=44.4V budget correct.",
+   "ts": "2026-12-14T22:54:02"
+  },
+  "inverting-buck-boost-current-derating": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Checked SNVA856B p4,p6,p7, SNVAA61 p3,p4,p15,p18, LM5164 p4-6: equations, 89mA example, limits, theta_JA, TSD match. Fixed: D cited to SNVA856B Eq 2 p4 (added source), dropped unsourced JEDEC wording.",
+   "ts": "2026-12-14T22:54:02"
+  },
+  "inverting-buck-boost-feedback-rhp-zero": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Checked SNVA856B p3,p8,p10,p13 and SNVAA61 p3: Eq 7 RHP zero, crossover /4, FF cap, post-filter, divider all match. Fixed: per Fig 4-2 RINJ sits at the top of the divider, probe common at bottom of RFBB.",
+   "ts": "2026-12-14T22:54:03"
+  },
+  "inverting-buck-boost-hot-loop-on-negative-rail": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Checked LM5164 p23-25 (layout items 1-10, Fig 7-18, FB routing, snubber Fig 7-19) and SNVA856B p4,p11,p13,p17: hot loop VIN to -VOUT, chopped currents, SPICE caveat all supported.",
+   "ts": "2026-12-14T22:54:03"
+  },
+  "inverting-buck-boost-level-shift-startup-clamp": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Checked SNVA856B p11-13, SNVAA61 p5,p7,p8, LM5164 p4: EN/SYNC ratings, clamp diode Fig 7-4 match. Fixed: VLOGIC+|VOUT| or |VOUT| is the PGOOD pin rating, not the pull-up device; MOSFET VGS>=|VOUT| kept.",
+   "ts": "2026-12-14T22:54:03"
+  },
+  "inverting-buck-boost-cio-cout-capacitors": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Checked SNVA856B p10, SNVAA61 p5,p6,p9,p15,p16, LM5164 p19: cap groups, ratings, BOM values, 400mV step match. Fixed: ref designs are 12/24V in (-12V) and 48/60V in (-48V), step at 48V, not both at 24V in.",
+   "ts": "2026-12-14T22:54:03"
+  },
+  "inverting-buck-boost-cot-ripple-injection": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Checked LM5164 p10,p11,p19 and SNVAA61 p6,p9,p15,p17: Eq 1, Type-3 Eq, 20/12mV ripple, DEM, RT 60.4k/243k match. Fixed: RRON goes RON pin to GND (not to VIN); on-time scales with VIN-pin voltage.",
+   "ts": "2026-12-14T22:54:03"
+  }
+ },
+ "queue_entry": "2026-12-14-research-task-block-inverting-buck-boost-1",
+ "updated": "2026-12-14T22:54:43",
+ "accepted_drafts": null,
+ "summary": {
+  "verified": 8,
+  "refuted": 0,
+  "checklists": 1,
+  "sources": 4
+ }
+}

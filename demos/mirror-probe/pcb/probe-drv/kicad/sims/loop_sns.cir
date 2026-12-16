@@ -1,0 +1,104 @@
+* loop_sns: J4 arm-loop sense through the U18 EL357N(C) optocoupler into
+*   the R78/C71 filter and the U19 74LVC1G17 Schmitt buffer (LOOP_OK).
+* covers: J4 R77 D16 U18 R78 C71 U19
+* Source: kicad/probe-drv.net. Nets: /LOOP_IN=loop_in /LOOP_RTN=loop_rtn
+*   /LOOP_LED=loop_led /LOOP_SNS=loop_sns +3V3=n33 GND=0.
+*   R77 6.8k 1206 LOOP_IN-LOOP_LED; D16 BAS416 K=LOOP_LED A=LOOP_RTN
+*   (reverse diode across the LED); U18 1 A=LOOP_LED 2 K=LOOP_RTN
+*   3 E=LOOP_SNS 4 C=+3V3 (emitter follower); R78 10k and C71 100 nF
+*   LOOP_SNS-GND; U19 pin 2 = LOOP_SNS, pin 4 = LOOP_OK.
+* Design intent (architecture/blocks.md Loop sense row, DESIGN.md s4
+*   Connectors, pin 4 LOOP_OK): glow-ctl's LOOP_RET is 24 V with the loop
+*   closed; 3.4 mA lights the LED, the transistor saturates into 10k and
+*   LOOP_OK is high; an open, unplugged or reversed loop reads low (lid
+*   open, DESIGN.md s5 `lid` trip). The loop side shares no ground with
+*   the board: LOOP_RTN is tied to 0 here only through 1 GOhm.
+* Stimulus (VLOOP, LOOP_IN to LOOP_RTN): 0 V (open) to 2 ms; 23.3 V
+*   (bottom of the 24 V input window, DESIGN/blocks) to 6 ms; ramp to
+*   25.2 V (top) by 7 ms; 100 us dropout at 9 ms; open at 12 ms; reversed
+*   -25.2 V 18..22 ms; slow ramp 0 -> 12 V 23..35 ms to find the lowest loop
+*   voltage that still reads closed.
+* Models (generic, data-sheet values, stated):
+*  - U18 EL357N(C) (Everlight data sheet, LCSC C42379244): CTR 200..400 %
+*    at IF 5 mA, VCE 5 V; param ctr nominal 3.0, WCA 0.8..4.0, where 0.8 =
+*    200 % min x 0.8 (IF 3.4 mA vs 5 mA) x 0.5 (ageing and temperature,
+*    agent derating). LED VF 1.2 V typ / 1.4 V max at 20 mA: diode N=1.6
+*    with IS set from param vf (1.2, WCA 1.08..1.4); VR max 6 V (BV=6).
+*    Phototransistor: I = ctr x IF (20 us lag) x a saturation knee at
+*    VCE 0.15 V, plus dark current ICEO (100 nA max: param iceo 50n +-100 %).
+*  - D16 BAS416: generic small-signal card (0.58 V at 1 mA, ~1.05 V at
+*    150 mA; LCSC lists 1.25 V max at 150 mA), BV 85 V.
+*  - U19 74LVC1G17 input: no load. Thresholds (TI SN74LVC1G17 data sheet,
+*    VCC 3.0 V and 4.5 V rows, linear in VCC; recalled, not re-read: every
+*    margin below is > 1 V, so a 0.2 V error does not change a verdict):
+*    VT+ max = 1.87 + 0.58 (VCC-3), VT- min = 0.84 + 0.38 (VCC-3),
+*    VT- max = 1.19 + 0.473 (VCC-3). At 3.3 V: 2.04 / 0.95 / 1.33 V.
+*  - +3V3 (U2 LDL1117): param v33 3.3 V +-2 %.
+* Bounds (sidecar): sns_open, sns_rev (open/reversed loop reads low:
+*   blocks.md), m_on (closed loop at 23.3 V clears VT+ max: agent margin
+*   0.5 V), vce_on (saturated: blocks.md; EL357N VCE(sat) 0.2 V max),
+*   if_233 / if_252 (blocks.md 3.4 mA at 24 V, +-10 %), p_r77 (1206 0.25 W
+*   at 50 %), vr_led (BAS416 keeps the LED far under its 6 V VR), i_bas
+*   (BAS416 200 mA), m_glitch (a 100 us dropout does not drop LOOP_OK:
+*   the 10k / 100 nF filter, blocks.md), t_off / t_on (agent bounds: the
+*   lid state reaches the firmware within 3 ms / 0.5 ms), vmin_on (a live
+*   loop reads closed far below 23.3 V; agent bound 12 V).
+.options rshunt=1e15
+.param ctr=3.0
+.param vf=1.2
+.param iceo=50n
+.param v33=3.3
+.model DLED D(IS={20m/exp(vf/(1.6*0.025865))} N=1.6 BV=6 IBV=10u)
+.model DBAS D(IS=2.5n N=1.75 RS=1.5 BV=85 IBV=100n)
+
+VLOOP loop_in loop_rtn PWL(0 0 2m 0 2.001m 23.3 6m 23.3 7m 25.2 9m 25.2
++ 9.001m 0 9.1m 0 9.101m 25.2 12m 25.2 12.001m 0 18m 0 18.001m -25.2
++ 22m -25.2 22.001m 0 23m 0 35m 12)
+RISO loop_rtn 0 1G
+R77 loop_in loop_led 6.8k
+* U18 LED (A = LOOP_LED, K = LOOP_RTN); VIF reads IF
+DU18 loop_led ledk DLED
+VIF ledk loop_rtn 0
+* D16 BAS416, A = LOOP_RTN, K = LOOP_LED; VIB reads its current
+D16 loop_rtn basa DBAS
+VIB basa loop_led 0
+* U18 phototransistor: C = +3V3, E = LOOP_SNS
+BCT nct 0 V={ctr*max(I(VIF),0)*1k}
+RLAG nct nctl 1k
+CLAG nctl 0 20n
+BQ n33 loop_sns I={V(nctl)/1k*(1-exp(-max(V(n33,loop_sns)-0.15,0)/0.05))+iceo}
+R78 loop_sns 0 10k
+C71 loop_sns 0 100n
+V33 n33 0 {v33}
+* U19 thresholds
+BVTP nvtp 0 V={1.87+0.58*(v33-3.0)}
+BVTN nvtn 0 V={0.84+0.38*(v33-3.0)}
+BVTX nvtx 0 V={1.19+0.473*(v33-3.0)}
+* R77 dissipation (nominal 6.8k)
+* differential nodes for the measures (FIND on v(a,b) fails in this ngspice)
+BVCE nvce 0 V={V(n33,loop_sns)}
+BVRL nvrl 0 V={V(loop_rtn,loop_led)}
+BVLP nvlp 0 V={V(loop_in,loop_rtn)}
+BPW npw 0 V={(V(loop_in)-V(loop_led))^2/6800}
+
+.tran 2u 35m 0 5u
+.measure tran sns_open FIND v(loop_sns) AT=1.9m
+.measure tran sns_233 FIND v(loop_sns) AT=5.9m
+.measure tran vtp_v FIND v(nvtp) AT=1m
+.measure tran vtx_v FIND v(nvtx) AT=1m
+.measure tran m_on PARAM='sns_233-vtp_v'
+.measure tran vce_on FIND v(nvce) AT=5.9m
+.measure tran if_233 FIND i(vif) AT=5.9m
+.measure tran if_252 FIND i(vif) AT=8.9m
+.measure tran p_r77 FIND v(npw) AT=8.9m
+.measure tran t_on_abs WHEN v(loop_sns)=v(nvtp) RISE=1
+.measure tran t_on PARAM='t_on_abs-2.001m'
+.measure tran sns_glitch MIN v(loop_sns) FROM=9m TO=9.6m
+.measure tran m_glitch PARAM='sns_glitch-vtx_v'
+.measure tran t_off_abs WHEN v(loop_sns)=v(nvtn) FALL=1 TD=12m
+.measure tran t_off PARAM='t_off_abs-12.001m'
+.measure tran vr_led FIND v(nvrl) AT=21.9m
+.measure tran i_bas FIND i(vib) AT=21.9m
+.measure tran sns_rev MAX v(loop_sns) FROM=18.5m TO=22m
+.measure tran vmin_on FIND v(nvlp) WHEN v(loop_sns)=v(nvtp) RISE=1 TD=23m
+.end

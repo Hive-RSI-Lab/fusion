@@ -1,0 +1,9 @@
+menu "Mirror-probe controller"
+
+    config PROBE_SIM
+        bool "Run against the plant model instead of the hardware"
+        default n
+        help
+            For QEMU and a bare dev board. No pin is driven and no sensor read.
+
+endmenu

@@ -1,0 +1,61 @@
+id: hv-opamp-driver-supply-bypass-rating
+classes: [decoupling]
+applies:
+  topologies: [hv-opamp-driver]
+  packages: []
+  interfaces: []
+  parts: [OPA455]
+rule:
+  enforced_by: null
+  bypass_min_uf: 0.1
+  bypass_placement: "each supply pin (V+ and V-) to ground, at the pins"
+  bypass_voltage_rating: "suitable for the high supply across the full temperature range"
+  supply_total_range_v: "12 to 150 operating (+/-6 to +/-75 V), 160 V abs max"
+  unequal_supplies: "allowed"
+  transient_note: "inductive spikes beyond 150 V are not prevented by the part; keep supply and output within rating"
+prose: >
+  The OPA455 needs at least 0.1 uF of bypass on each supply, with a
+  voltage rating suitable for the high supply across the full temperature
+  range (opa455 p27, section 9 Power Supply Recommendations). The layout example places the bypass
+  capacitors from V+ to GND and from V- to GND right at the pins (p30 fig
+  10-4). Supplies need not be equal; the part works from 12 V to about
+  150 V total (p27; recommended +/-6 to +/-75 V, p4 6.3), with 160 V
+  absolute maximum (p4 6.1). Section 10.1.4 warns that the thermal
+  protection does not prevent breakdown and that 150 V must not be
+  exceeded, including inductive spikes (p29); that section calls 150 V
+  the absolute maximum, which contradicts the 160 V table on p4, so
+  treat 150 V as the hard ceiling. Design rule: rate each
+  bypass capacitor for its own rail with margin, place it at the pin, and
+  because every pin clamps to the rails (p4 note 2), a rail that comes up
+  late or floats lets signals pull current through those clamps - power
+  both rails before driving inputs or E/D, or limit that current.
+sources:
+  - file: research/sources/opa455.pdf
+    page: 27
+    section: "9 Power Supply Recommendations"
+    note: "At least 0.1 uF bypass required; voltage rating suitable for the high supply over the full temperature range; supplies need not be equal; 12 V to 155 V between supplies."
+  - file: research/sources/opa455.pdf
+    page: 30
+    section: "Figure 10-4 Layout Example"
+    note: "Bypass capacitors V+ to GND and V- to GND drawn at the supply pins."
+  - file: research/sources/opa455.pdf
+    page: 4
+    section: "6.1 Absolute Maximum Ratings; 6.3 Recommended Operating Conditions"
+    note: "VS 160 V abs max; recommended +/-6 to +/-75 V; note 2 all signal pins diode-clamped to the rails, current limited to 10 mA beyond 0.3 V."
+  - file: research/sources/opa455.pdf
+    page: 29
+    section: "10.1.4 Thermal Protection"
+    note: "Calls 150 V the absolute maximum (table p4 says 160 V); 150 V must not be exceeded; breakdown from inductive voltage spikes is not prevented by the protection."
+status: active
+origin: "research:block-hv-opamp-driver-1"
+level: family
+envelope:
+  vsupply_v: {min: 12, max: 150}
+maturity: verified
+generalizes: []
+envelope_note: >
+  0.1 uF is a floor stated without a supply qualifier; the voltage rating
+  scales with each rail. Bounds are the operating total supply range.
+  Note p27 says 155 V between supplies while the recommended table stops
+  at +/-75 V (150 V); the envelope keeps the table value.
+verification: {by: "second-reader", date: "2026-12-14", note: "Checked opa455 p4, p27, p29, p30: 0.1 uF, rating, unequal supplies and ranges match. Fixed: p27 section label is 9 Power Supply Recommendations; added that 10.1.4 calls 150 V the abs max vs 160 V on p4."}

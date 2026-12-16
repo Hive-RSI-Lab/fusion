@@ -1,0 +1,49 @@
+id: inverting-buck-boost-vin-plus-vout-budget
+classes: [selection]
+applies:
+  topologies: [inverting-buck-boost]
+  packages: []
+  interfaces: []
+  parts: []
+rule:
+  enforced_by: null
+  check: "VIN_max_transient + |VOUT|_max < IC VIN-to-GND abs max, with margin for SW ringing"
+  upstream_clamp_budget: "VC(TVS at surge) <= VIN_absmax - |VOUT|_max"
+  example_lm5164_at_minus_55p6v: "100 V - 55.6 V = 44.4 V clamp budget"
+prose: >
+  Select the buck so its VIN-to-GND absolute maximum exceeds the HIGHEST
+  VIN + |VOUT| the board can produce, not the nominal sum; SNVA856B Sec 9
+  (p17) makes this the first design step. Transients count. The LM5164
+  absolute maximum is 100 V for VIN, EN and SW to GND, with no transient
+  allowance on VIN (SW gets only -3 V for 20 ns) (Sec 5.1 table, p4). Its
+  Sec 7.3 (p23) warns that supply-line inductance with low-ESR ceramics
+  makes overvoltage transients at VIN when the input is cycled, and that a
+  10 uF electrolytic of about 0.5 ohm ESR damps them. In an IBB any input
+  overshoot or surge adds to |VOUT| at the IC, so the upstream clamp
+  budget is VIN_absmax - |VOUT|max. Vishay SMBJ table (p2): SMBJ30A VBR
+  33.3-36.8 V, VC 48.4 V at 12.4 A; SMBJ26A VC 42.1 V; SMBJ24A VBR
+  26.7-29.5 V, VC 38.9 V. Leave margin for switch-node ringing: the LM5164
+  example layout (Fig 7-19, p25) carries an optional RC snubber across SW
+  to reduce SW ringing. C_IO needs the same budget (see the capacitor
+  record). The same check covers the catch diode of an asynchronous part
+  (SNVA856B Sec 4.1, p6).
+sources:
+  - {file: research/sources/lm5164.pdf, page: 4, note: "Sec 5.1 abs max table: VIN, EN, SW to GND 100 V; SW -3 V for 20 ns; Sec 5.3 VIN 6-100 V"}
+  - {file: research/sources/lm5164.pdf, page: 23, note: "Sec 7.3: input cable inductance + ceramics -> overvoltage transients at VIN on power cycling; 10 uF / 0.5 ohm electrolytic damps"}
+  - {file: research/sources/lm5164.pdf, page: 25, note: "Fig 7-19 layout example: optional RC snubber to reduce SW node ringing"}
+  - {file: research/sources/snva856b.pdf, page: 6, note: "Sec 4.1: VMAX = VIN + |VOUT| vs input absolute maximum, same for the catch diode"}
+  - {file: research/sources/snva856b.pdf, page: 17, note: "Sec 9 step 1: calculate VIN + |VOUT| against the buck rating"}
+  - {file: research/sources/smbj.pdf, page: 2, note: "Electrical characteristics table: SMBJ24A/26A/30A VBR and VC at IPPM"}
+status: active
+origin: research:block-inverting-buck-boost-1
+level: topology
+envelope:
+  vout_v: {max: 0}
+envelope_note: >
+  The stress adds |VOUT| to the input only when the output sits below the
+  IC ground reference; at vout >= 0 the part is an ordinary buck and the
+  budget collapses to VIN alone. No lower bound: the margin shrinks as
+  |VOUT| grows, which is exactly the regime the rule targets.
+maturity: verified
+generalizes: [inverting-buck-boost-ic-ground-is-negative-rail]
+verification: {by: "second-reader", date: "2026-12-14", note: "Checked LM5164 p4,p23,p25, SNVA856B p6,p17, SMBJ p2: 100V abs max, SW -1.5V/-3V, PGOOD 14V, transient/snubber guidance and SMBJ24A/26A/30A VBR/VC values all match; 100-55.6=44.4V budget correct."}

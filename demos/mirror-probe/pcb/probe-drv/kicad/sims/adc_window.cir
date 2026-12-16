@@ -1,0 +1,99 @@
+* probe-drv: PROBE monitor divider -> BAV99 clamp -> TLV7022 window (HW trip
+* thresholds) and the VPD_BUF -> ADS131M04 CH2 reading.
+* covers: U13 U15 U11 U5 D11 R42 R43 R44 C46 R52 R53 R54 R23 R24 C31 R62 R63 C64 C65
+* Source: kicad/probe-drv.net. Nets: /PROBE=np /VPDIV=nvpdiv /VPD_C=vpd_c
+* /VMID=nvmid /VMID_DIV=nvd /VREF=nref /TH_HI=th_hi /TH_LO=th_lo
+* /VPD_BUF=nbuf /CH2P=ch2p /CH2N=ch2n +3V3=n33.
+* Design intent (architecture/blocks.md VPROBE and HW off-switch rows):
+* R42 10M HV / R43 120k 0.1 % to VMID scales VPROBE by 0.011858 around
+* VMID; TH_HI = 2.5 V x 60.4k/97.8k = 1.544 V, TH_LO = 2.5 V x 22.1k/97.8k
+* = 0.565 V (R52 37.4k / R53 38.3k / R54 22.1k); trips at about +26.0 V and
+* -56.5 V of PROBE. U13A trips (TRIP_SD low) when VPD_C > TH_HI, U13B when
+* VPD_C < TH_LO (TLV7022 dual pinout: pin 2 IN1- = VPD_C, 3 IN1+ = TH_HI,
+* 5 IN2+ = VPD_C, 6 IN2- = TH_LO). The blocks.md VPROBE row gives two
+* points of the VPDIV conversion (-58 V -> 0.547 V, +28 V -> 1.567 V), not
+* trip levels; the trip bounds use the HW off-switch row.
+* PROBE is an ideal swept source here, so the SMBJ26A/SMBJ58A pair (D9/D10)
+* cannot limit it: the +-2 kV points are the BAV99-only worst case (TVS
+* open or the edge before it conducts). No GDT on the board.
+* Models (generic, data-sheet values, stated):
+*  - U5 REF5025: 2.5 V source, +-0.1 % (param vref, varied in the sidecar).
+*  - U11 (OPA4388) sections: followers clipped to the 0..3.3 V rails.
+*  - U13 TLV7022: ideal threshold compare; offset and hysteresis are applied
+*    in the measures: VIO +-8 mV max, VHYS 2..15 mV (TI SLVSDM5F dual tables)
+*    -> falling trip at TH_LO -15.5..+7 mV, rising trip at TH_HI -7..+15.5 mV.
+*    Input bias 2 pA: ignored.
+*  - D11 BAV99: two diodes, card fitted to VF max (0.715 V at 1 mA, 1.25 V at
+*    150 mA); reverse leakage as current source ilk from +3V3 into VPD_C,
+*    0..30 nA (25 V, 25 C class value; param ilk varied 15 nA +-100 %).
+*    0 V sources VDH/VDL read the diode currents.
+*  - U15 ADS131M04: 300 kOhm differential input at gain 1 (TI data sheet);
+*    0.6 uA input bias ignored (common to P and N, < 1 mV through 1.5 k).
+* rshunt 1e15: the engine's default 1e9 shunt would load the 10M string.
+.options rshunt=1e15
+.param vref=2.5
+.param ilk=15n
+VP np 0 DC 0
+V33 n33 0 DC 3.3
+VREF nref 0 DC {vref}
+* VMID: R23/R24 10k 0.1 % then U11A follower
+R23 nref nvd 10k
+R24 nvd 0 10k
+BVM nvmid 0 V=max(0,min(3.3,V(nvd)))
+* PROBE divider
+R42 np nvpdiv 10Meg
+R43 nvpdiv nvmid 120k
+R44 nvpdiv vpd_c 1k
+C46 vpd_c 0 1n
+* BAV99 (pin3 = VPD_C, pin2 = +3V3, pin1 = GND)
+VDH vpd_c nda 0
+DH nda n33 DBAV99
+VDL nkl vpd_c 0
+DL 0 nkl DBAV99
+.model DBAV99 D(IS=7.7n N=2.35 RS=1.5 BV=100 IBV=1u)
+IBAV n33 vpd_c DC {ilk}
+* TLV7022 window thresholds from VREF
+R52 nref th_hi 37.4k
+R53 th_hi th_lo 38.3k
+R54 th_lo 0 22.1k
+* comparator overdrives (nominal / near / far edge of the offset+hys band)
+BLO dlo 0 V=V(vpd_c)-V(th_lo)
+BLOF dlof 0 V=V(vpd_c)-V(th_lo)+0.0155
+BLON dlon 0 V=V(vpd_c)-V(th_lo)-0.007
+BHI dhi 0 V=V(vpd_c)-V(th_hi)
+BHIN dhin 0 V=V(vpd_c)-V(th_hi)+0.007
+BHIF dhif 0 V=V(vpd_c)-V(th_hi)-0.0155
+* U11D follower -> R62 -> CH2P ; VMID -> R63 -> CH2N
+BBUF nbuf 0 V=max(0,min(3.3,V(vpd_c)))
+R62 nbuf ch2p 1.5k
+C64 ch2p 0 100n
+R63 nvmid ch2n 1.5k
+C65 ch2n 0 100n
+RADC ch2p ch2n 300k
+BRD nrd 0 V=V(ch2p)-V(ch2n)
+* R42 dissipation
+BPW npw 0 V=(V(np)-V(nvpdiv))*(V(np)-V(nvpdiv))/10e6
+.dc VP -2100 2100 0.5
+.measure dc vmid_v FIND v(nvmid) AT=0
+.measure dc th_hi_v FIND v(th_hi) AT=0
+.measure dc th_lo_v FIND v(th_lo) AT=0
+.measure dc vpdc_0 FIND v(vpd_c) AT=0
+.measure dc vp_lo_nom WHEN v(dlo)=0
+.measure dc vp_lo_far WHEN v(dlof)=0
+.measure dc vp_lo_near WHEN v(dlon)=0
+.measure dc vp_hi_nom WHEN v(dhi)=0
+.measure dc vp_hi_near WHEN v(dhin)=0
+.measure dc vp_hi_far WHEN v(dhif)=0
+.measure dc vpdc_m2k FIND v(vpd_c) AT=-2000
+.measure dc vpdc_p2k FIND v(vpd_c) AT=2000
+.measure dc i_bav_lo_m2k FIND i(vdl) AT=-2000
+.measure dc i_bav_hi_p2k FIND i(vdh) AT=2000
+.measure dc p_r42_2k FIND v(npw) AT=-2000
+.measure dc rd_0 FIND v(nrd) AT=0
+.measure dc rd_m57 FIND v(nrd) AT=-57
+.measure dc rd_p26 FIND v(nrd) AT=26
+.measure dc rd_gain PARAM='(rd_p26-rd_m57)/83'
+.measure dc codes_per_v PARAM='rd_gain*6990506.67'
+.measure dc ch2p_min MIN v(ch2p)
+.measure dc ch2p_max MAX v(ch2p)
+.end

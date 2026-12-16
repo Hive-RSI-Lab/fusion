@@ -1,0 +1,110 @@
+{
+  "script": "gate",
+  "gate": "place",
+  "phase": "P6",
+  "tool": "place",
+  "input": "kicad/probe-drv.kicad_pcb",
+  "input_digest": "sexpr_no_uuid:35117477b8aa690b673d90d16a41daeca5bcb6ef23a8ac6009c6d30adf3e4cb6",
+  "status": "pass",
+  "criteria": {
+    "fail_severities": [
+      "error"
+    ],
+    "max_count": 0
+  },
+  "counts": {
+    "total": 1,
+    "by_severity": {
+      "warning": 1
+    },
+    "by_source": {
+      "check_decoupling": 1
+    }
+  },
+  "failing_count": 0,
+  "failing": [],
+  "warnings_count": 1,
+  "warnings": [
+    {
+      "check": "check_decoupling",
+      "severity": "warning",
+      "pos": [
+        163.558,
+        107.817
+      ],
+      "layer": "F.Cu",
+      "net": "+24V",
+      "refs": [
+        "C16",
+        "U3"
+      ],
+      "msg": "C16 (100nF 250V) rail pad is 10.4 mm Manhattan (8.1 mm direct) from U3 pin 2 (mid class limit 10.0 mm)",
+      "source": "check_decoupling",
+      "items": [
+        {
+          "msg": "C16 (100nF 250V) rail pad is 10.4 mm Manhattan (8.1 mm direct) from U3 pin 2 (mid class limit 10.0 mm)",
+          "pos": [
+            163.558,
+            107.817
+          ]
+        }
+      ],
+      "kind": "decoupler_distance",
+      "cap_class": "mid",
+      "manhattan_mm": 10.371,
+      "euclid_mm": 8.0645,
+      "loop_nh": 10.2597,
+      "vias_in_loop": 3,
+      "pin": "U3.2",
+      "limit_mm": 10.0
+    }
+  ],
+  "coverage": {
+    "strict": false,
+    "required": [
+      "courtyard",
+      "outline",
+      "edges",
+      "keepouts",
+      "decoupler_distance",
+      "mating",
+      "ball_via_sites"
+    ],
+    "ran": [
+      "courtyard",
+      "outline",
+      "edges",
+      "keepouts",
+      "decoupler_distance",
+      "mating",
+      "ball_via_sites"
+    ],
+    "passed": [
+      "courtyard",
+      "outline",
+      "edges",
+      "keepouts",
+      "decoupler_distance",
+      "mating",
+      "ball_via_sites"
+    ],
+    "failed": [],
+    "waived": [],
+    "not_applicable": {},
+    "skipped_error": {}
+  },
+  "record_result": {
+    "ok": true,
+    "recorded": true,
+    "workspace": ".",
+    "gate": "place",
+    "status": "pass",
+    "attempts": 5,
+    "inputs": {
+      "pcb": "sexpr_no_uuid:35117477b8aa690b673d90d16a41daeca5bcb6ef23a8ac6009c6d30adf3e4cb6",
+      "constraints": "json_canonical:2928ae44ff903b4a9b1cda67dfa14d490fec1cceff3d459e5b5bb105da3cd828",
+      "decoupling": "json_canonical:660481514cc2656b62a8e4ef374772f6b145bc5a714790e03e7c2f2dc8ceff83",
+      "place_waivers": null
+    }
+  }
+}

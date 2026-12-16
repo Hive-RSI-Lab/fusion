@@ -1,0 +1,183 @@
+* probe-drv: sweep driver DC transfer, swing headroom, VSH buffer, clamp idle levels.
+* covers: U7 U9 U12 R25 R26 R27 R28 R29 R33 R34 R35 R36 R37 R38 R39 R42 R43 R45 R46 R47 R48 R49 R50 R51 R58 C48 C49 C50 C51 C60 D12 D13 D18
+* Source netlist: kicad/probe-drv.net. Element names are the board refs
+* (R25..R51, C48..C51, D12, D13); nodes are the KiCad nets lower-cased
+* without the slash: /VDRV -> vdrv, /DRV_IN -> drv_in, /DRV_FB -> drv_fb,
+* /DAC_OUT -> dac, /VSH -> vsh, /VSH_IN -> vsh_in, /VSHB -> vshb,
+* /INA_OUT -> ina_out, /HIGH -> high, /CLA_S -> cla_s, /CLB_S -> clb_s,
+* /CLP_A -> clp_a, /CLP_B -> clp_b, /TH_P -> th_p, /TH_N -> th_n,
+* /VPDIV -> vpdiv, +24V -> p24, /VNEG -> vneg, +3V3 -> p3v3.
+* R27 is 26.7k 0.1 % as in kicad/gen/root.py and the exported netlist.
+* Design intent (architecture/blocks.md, DESIGN.md s4/s5): VDRV =
+* (1 + 200k/(26.7k||9.53k))*VDAC - (200k/9.53k)*VREF = 29.477*VDAC - 52.47 V,
+* firmware span -50..+20 V, DAC full scale +21.23 V; probe current +-6 mA
+* normal; HIGH = 1.25 V + 0.09999 V/mA (R33 909R shunt x U11B 11k/100k,
+* all 0.1 %, kicad/gen/root.py; blocks.md HIGH row 0.100 V/mA:
+* 0.65-1.85 V at +-6 mA); clamp at +-9 mA (1k/5.1k/1k 0.1 % from VREF:
+* TH_P 2.148 V, TH_N 0.352 V, blocks.md Current limit row).
+* Probe divider R42 10M HV + R43 120k to VMID (VPROBE monitor load).
+* Supply window 23.3-25.2 V (24 V adapter, blocks.md Input row).
+* Models (no vendor models; generic, datasheet numbers):
+*  OPA455 (U7 driver, U9 VSH follower): gm-C one-pole, GBW 6.5 MHz,
+*   SR 32 V/us, AOL 1e6 (datasheet 126 dB min), second pole 11 MHz,
+*   Zo 75 ohm (datasheet open-loop Zo, fig. 6-27). Swing: integrator node
+*   clamped (anti-windup) at (V+)-0.94 V and (V-)+2.44 V, then 75 ohm:
+*   a line through the datasheet minimum swing at RL 10k (7.5 mA):
+*   (V+)-1.5 V, (V-)+3 V. Optimistic above ~10 mA. Input CM limit
+*   (V+)-3 V is not modelled: the deck measures the margin to it.
+*  OPA2388 (U12) / OPA4388 (U11): gm-C, GBW 10 MHz, SR 5 V/us, AOL 1e6,
+*   rail-to-rail 20 mV (assumed), Ro 50 ohm.
+*  INA149 (U10, out of scope): ideal difference VDRV - VSHB about V12,
+*   500 kHz pole, 380k input resistors to V12.
+*   Output 1.528 V inside each rail (SBOS579B, as in isense_dc) on V24_INA
+*   = +24V - R79 470R x 0.9 mA Iq (root.py): 22.05 V at 24 V, 21.35 V at
+*   23.3 V (the clip follows the +24V source).
+*  U11B (out of scope) built from its 4 resistors (R36..R39, 100k/11k).
+*  BAS416: D(IS=4.7p N=2), fitted to Vf 1.25 V at 150 mA (parts.json).
+*  VREF 2.5 V, VMID 1.25 V, V12 12 V, +24 V, +3V3 ideal sources.
+*  VNEG -55.6 V nominal (LM5164 1.2 V x 46.3); -54.5 V low-magnitude
+*  corner (assumed ~2 % for FB ref + 1 % divider).
+* Load: ideal current source at PROBE (+ = sourced into the plasma).
+* Schedule (each step 2 ms, measures at x.9 ms):
+*  0-3 ms   DAC 0.08365 (-50 V), open     | 3-5 ms  -50 V, -6 mA
+*  5-7 ms   DAC 0 (-52.47 V), -6 mA       | 7-9 ms  -52.47 V, open
+*  9-11 ms  DAC 1.25 (-15.62 V), open     | 11-13 ms DAC 2.45839 (+20 V), +6 mA
+*  13-15 ms DAC 2.5 (+21.23 V), +6 mA     | 15-17 ms -50 V, -6 mA, VNEG -54.5
+*  17-19 ms -52.47 V, -6 mA, VNEG -54.5   | 19-21 ms +21.23 V, open
+*  21-23 ms +20 V, open                  | 23-25 ms +20 V, open, +24V at 23.3 V
+*  (23.3 V = the supply window minimum, blocks.md Input row)
+VDAC dac 0 PWL(0 0.08365 5m 0.08365 5.001m 0 9m 0 9.001m 1.25 11m 1.25 11.001m 2.45839 13m 2.45839 13.001m 2.5 15m 2.5 15.001m 0.08365 17m 0.08365 17.001m 0 19m 0 19.001m 2.5 21m 2.5 21.001m 2.45839 25m 2.45839)
+ILOAD probe 0 PWL(0 0 3m 0 3.001m -6m 7m -6m 7.001m 0 11m 0 11.001m 6m 15m 6m 15.001m -6m 19m -6m 19.001m 0)
+VNEGS vneg 0 PWL(0 -55.6 15m -55.6 15.001m -54.5 19m -54.5 19.001m -55.6)
+VP24 p24 0 PWL(0 24 23m 24 23.001m 23.3)
+VP33 p3v3 0 3.3
+VREFS vref 0 2.5
+VMIDS vmid 0 1.25
+VV12 v12 0 12
+* --- U7 sweep driver ---
+R25 dac drv_in 10k ; 1%
+R26 vdrv drv_fb 200k ; 0.1%
+R27 drv_fb 0 26.7k ; 0.1%
+R28 drv_fb vref 9.53k ; 0.1%
+R29 vdrv 0 100k ; 1%
+R45 vdrv vdsns 1Meg ; 1%
+R46 vdsns vmid 12k ; 0.1%
+XU7 drv_in drv_fb vdrv p24 vneg OPA455G
+* D18 BAT46W VNEG -> VDRV (anode VNEG, cathode VDRV, kicad/gen/root.py): keeps
+*   VDRV from going below VNEG on a sheath touch. Generic Schottky fitted to
+*   0.45 V at 10 mA, 100 V, 2 uA at 75 V (parts.json); its leakage is fed by
+*   U7, not through the R33 shunt.
+VD18 vneg nd18 0
+D18 nd18 vdrv DBAT46
+* --- shunt, protection resistor, probe ---
+R33 vdrv vsh 909 ; 0.1%
+R34 vsh probe 1k ; 1%
+R42 probe vpdiv 10Meg ; 1%
+R43 vpdiv vmid 120k ; 0.1%
+CCAB probe 0 300p
+* --- U9 VSH follower, INA149 (U10), HIGH (U11B) ---
+R35 vsh vsh_in 10k ; 1%
+XU9 vsh_in vshb vshb p24 vneg OPA455G
+RU10P vdrv v12 380k
+RU10N vshb v12 380k
+BU10 nina 0 V=V(v12)+V(vdrv)-V(vshb)
+RU10F nina nina2 1k
+CU10F nina2 0 318p
+BU10O ina_out 0 V=max(1.528,min(V(p24)-0.423-1.528,V(nina2)))
+R36 ina_out hp 100k ; 0.1%
+R37 hp vmid 11k ; 0.1%
+R38 v12 hn 100k ; 0.1%
+R39 hn high 11k ; 0.1%
+XU11B hp hn high p3v3 0 OPA388G
+R58 high ch0p 1.5k ; 1%
+C60 ch0p 0 100n
+* --- U12 clamp integrators ---
+R49 vref th_p 1k ; 0.1%
+R50 th_p th_n 5.1k ; 0.1%
+R51 th_n 0 1k ; 0.1%
+C50 th_p 0 100n
+C51 th_n 0 100n
+R47 high cla_s 10k ; 1%
+C48 cla_s clp_a 1n
+XU12A th_p cla_s clp_a p3v3 0 OPA388G
+R48 high clb_s 10k ; 1%
+C49 clb_s clp_b 1n
+XU12B th_n clb_s clp_b p3v3 0 OPA388G
+D12 drv_in clp_a BAS416
+D13 clp_b drv_in BAS416
+* --- monitors (imon in mA: shunt volts / 0.909 kOhm; CM margin of U9) ---
+BIMON imon 0 V=(V(vdrv)-V(vsh))/0.909
+BCM cm_mrg 0 V=V(p24)-3-V(vsh_in)
+BSW sw_mrg 0 V=V(vshb)-V(vneg)
+BERR9 u9_err 0 V=1000*(V(vshb)-V(vsh))
+BHR hr7 0 V=V(xu7.n1)-V(vneg)-2.44
+* U7 positive swing room: integrator node to its (V+)-0.94 V clamp
+BHRP hrp7 0 V=V(p24)-0.94-V(xu7.n1)
+.model BAS416 D(IS=4.7p N=2 CJO=2p BV=85)
+.model DBAT46 D(IS=6e-10 N=1.05 RS=1 CJO=10p BV=100 IBV=2u)
+.subckt OPA455G inp inn out vp vn
+B1 0 n1 I=max(-0.032,min(0.032,0.040841*(V(inp)-V(inn))))
+C1 n1 0 1n
+R1 n1 0 24.48Meg
+D1 n1 nh DCLMP
+D2 nl n1 DCLMP
+B2 nh 0 V=V(vp)-0.94-0.037
+B3 nl 0 V=V(vn)+2.44+0.037
+E1 n2 0 n1 0 1
+R2 n2 n3 1k
+C2 n3 0 14.47p
+E2 n4 0 n3 0 1
+R3 n4 out 75
+.model DCLMP D(IS=1e-14 N=0.05)
+.ends
+.subckt OPA388G inp inn out vp vn
+B1 0 n1 I=max(-0.005,min(0.005,0.062832*(V(inp)-V(inn))))
+C1 n1 0 1n
+R1 n1 0 15.92Meg
+D1 n1 nh DCLMP
+D2 nl n1 DCLMP
+B2 nh 0 V=V(vp)-0.02-0.035
+B3 nl 0 V=V(vn)+0.02+0.035
+E1 n2 0 n1 0 1
+R3 n2 out 50
+.model DCLMP D(IS=1e-14 N=0.05)
+.ends
+.options rshunt=1e12
+.tran 1u 25m 0 2u
+.measure tran vdrv_m50 FIND v(vdrv) AT=2.9m
+* D18 forward voltage VNEG - VDRV (current would mostly be its 10 pF
+* passing C dV/dt on the slews, not conduction)
+BVF18 nvf18 0 V=V(vneg)-V(vdrv)
+.measure tran vf18_max MAX v(nvf18) FROM=1m TO=25m
+.measure tran high_0 FIND v(high) AT=2.9m
+.measure tran cla_s_0 FIND v(cla_s) AT=2.9m
+.measure tran clb_s_0 FIND v(clb_s) AT=2.9m
+.measure tran clp_a_0 FIND v(clp_a) AT=2.9m
+.measure tran clp_b_0 FIND v(clp_b) AT=2.9m
+.measure tran vdrv_m50_6m FIND v(vdrv) AT=4.9m
+.measure tran high_m6 FIND v(high) AT=4.9m
+.measure tran clb_s_m6 FIND v(clb_s) AT=4.9m
+.measure tran vdrv_m525_6m FIND v(vdrv) AT=6.9m
+.measure tran hr_m525_6m FIND v(hr7) AT=6.9m
+.measure tran vdrv_m525 FIND v(vdrv) AT=8.9m
+.measure tran u9_m525 FIND v(u9_err) AT=8.9m
+.measure tran vshb_sw_m525 FIND v(sw_mrg) AT=8.9m
+.measure tran vdrv_mid FIND v(vdrv) AT=10.9m
+.measure tran vdrv_p20_6m FIND v(vdrv) AT=12.9m
+.measure tran imon_p6 FIND v(imon) AT=12.9m
+.measure tran high_p6 FIND v(high) AT=12.9m
+.measure tran cla_s_p6 FIND v(cla_s) AT=12.9m
+.measure tran clp_a_p6 FIND v(clp_a) AT=12.9m
+.measure tran vdrv_p212_6m FIND v(vdrv) AT=14.9m
+.measure tran vdrv_m50_lo FIND v(vdrv) AT=16.9m
+.measure tran hr_m50_lo FIND v(hr7) AT=16.9m
+.measure tran vdrv_m525_lo FIND v(vdrv) AT=18.9m
+.measure tran vdrv_p212 FIND v(vdrv) AT=20.9m
+.measure tran cm_p212 FIND v(cm_mrg) AT=20.9m
+.measure tran u9_p212 FIND v(u9_err) AT=20.9m
+.measure tran cm_p20 FIND v(cm_mrg) AT=22.9m
+.measure tran cm_p20_lo FIND v(cm_mrg) AT=24.9m
+.measure tran hrp_p20_6m FIND v(hrp7) AT=12.9m
+.measure tran hrp_p20_lo FIND v(hrp7) AT=24.9m
+.measure tran vdrv_p20_lo FIND v(vdrv) AT=24.9m
+.end

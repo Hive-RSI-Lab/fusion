@@ -1,0 +1,60 @@
+id: hv-opamp-driver-hv-pin-spacing-guard
+classes: [creepage]
+applies:
+  topologies: [hv-opamp-driver]
+  packages: []
+  interfaces: []
+  parts: []
+rule:
+  enforced_by: null
+  principle: "on a split high-voltage supply, adjacent pins and the exposed pad can carry most of the total supply between them; check spacing pin to pin and pin to pad, not only to the board edge"
+  pad_net: "exposed pad of an HV op amp is often a supply (OPA455: V-), so it is a high-voltage conductor next to signal pins"
+  land_pattern: "vendor notes the pad metal size may change for creepage"
+  leakage_guard: "guard high-impedance inputs with a ring driven at the input voltage when supply is high"
+  spacing_values: "OPEN - IPC-2221B / IEC 60664 tables not fetched"
+prose: >
+  In an HV op-amp driver the package sets tight spacings between nets far
+  apart in voltage. The OPA455 SO-8 PowerPAD has V- on
+  pin 4 next to +IN (pin 3) in the same row, V+ on pin 7 between OUT and
+  E/D, and an exposed pad tied to V- under the whole body, beside every
+  pin (opa455 p3). From the DDA land pattern (p40), pins sit at 1.27 mm
+  pitch with 0.6 mm wide pads - about 0.67 mm copper gap between
+  neighbours. Row span 5.4 mm and pad length 1.55 mm put the inner pin
+  edge 1.93 mm from centre; the pad metal is 2.95 mm wide (4.9 mm long,
+  the copper beyond the 2.6 x 3.1 mm mask opening is covered by mask), so
+  the copper gap pin to pad is only about 0.45 mm (about 0.6 mm to the
+  mask opening) - computed from the drawing. TI's land-pattern note 9 says
+  the pad metal size may vary due to creepage requirements (p40), i.e.
+  the pad copper may need to shrink to keep clearance. The layout example
+  (p30 fig 10-4) shows E/D Com typically at V- or GND. At high supply,
+  leakage between inputs and supplies becomes noticeable - most at +IN
+  when the common mode is far from V- - and TI recommends a guard trace
+  driven at the input voltage around the input (p28 10.1.3). Design rule:
+  for each adjacent pin pair and pin-to-pad gap, compute the working
+  voltage from the actual rails and swing, compare with the board's
+  creepage/clearance standard, enlarge solder-mask dams or shrink the pad
+  where short, and guard high-impedance inputs. Numeric spacings are not
+  given by these sources.
+sources:
+  - file: research/sources/opa455.pdf
+    page: 3
+    section: "Figure 5-1 Pin Configuration; Table 5-1"
+    note: "Pin order 1 E/D Com, 2 -IN, 3 +IN, 4 V-, 5 Status Flag, 6 OUT, 7 V+, 8 E/D; PowerPAD internally connected to V-."
+  - file: research/sources/opa455.pdf
+    page: 28
+    section: "10.1.3 Pin Leakage"
+    note: "At high supply voltage, leakage between input pins and supplies is most noticeable at +IN when VCM is high relative to V-; use a guard trace driven at the input voltage."
+  - file: research/sources/opa455.pdf
+    page: 30
+    section: "Figure 10-4 Layout Example"
+    note: "E/D COM labelled typically V- or GND; bypass at the supply pins."
+  - file: research/sources/opa455.pdf
+    page: 40
+    section: "Example Board Layout DDA0008J, note 9"
+    note: "Pin pads 1.55 x 0.6 mm at 1.27 mm pitch, row span 5.4 mm; thermal pad solder mask opening 2.6 x 3.1 mm, pad metal 2.95 x 4.9 mm (note 9), metal outside the opening covered by solder mask; note 9: size of metal pad may vary due to creepage requirement."
+status: active
+origin: "research:block-hv-opamp-driver-1"
+level: principle
+maturity: verified
+generalizes: []
+verification: {by: "second-reader", date: "2026-12-14", note: "Checked opa455 p3, p28, p30, p40: pinout, guard trace, note 9 match. Fixed: V- (pin 4) adjoins only +IN in its row, and pin-to-pad copper gap is ~0.45 mm to the 2.95 mm pad metal, not ~0.6 mm."}

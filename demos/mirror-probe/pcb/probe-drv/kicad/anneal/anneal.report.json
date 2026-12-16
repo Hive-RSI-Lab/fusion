@@ -1,0 +1,112 @@
+{
+ "script": "place_anneal",
+ "status": "pass",
+ "board": "probe-drv.kicad_pcb",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "candidates": [
+  {
+   "rank": 1,
+   "cost": 19186.107,
+   "score": 19186.107,
+   "hpwl_mm": 6286.8466,
+   "terms": {
+    "hpwl_raw_mm": 6286.8466,
+    "hpwl_weighted": 5701.1364,
+    "overlap_mm2": 0.9308,
+    "cong_overflow": 5191.1903,
+    "crossings_weighted": 1178.0,
+    "rule": 523.2038,
+    "corridor_mm2": 0.0,
+    "assembly_mm": 0.0,
+    "back_parts": 0
+   },
+   "legal": true,
+   "repaired": false,
+   "completion": null,
+   "sides": {
+    "front": 213,
+    "back": 0
+   },
+   "ops_file": "kicad/anneal/cand1.ops.json",
+   "n_violations": 0
+  },
+  {
+   "rank": 2,
+   "cost": 19186.107,
+   "score": 19186.107,
+   "hpwl_mm": 6286.8466,
+   "terms": {
+    "hpwl_raw_mm": 6286.8466,
+    "hpwl_weighted": 5701.1364,
+    "overlap_mm2": 0.9308,
+    "cong_overflow": 5191.1903,
+    "crossings_weighted": 1178.0,
+    "rule": 523.2038,
+    "corridor_mm2": 0.0,
+    "assembly_mm": 0.0,
+    "back_parts": 0
+   },
+   "legal": true,
+   "repaired": false,
+   "completion": null,
+   "sides": {
+    "front": 213,
+    "back": 0
+   },
+   "ops_file": "kicad/anneal/cand2.ops.json",
+   "n_violations": 0
+  }
+ ],
+ "seed": 1,
+ "separation_unknown_refs": [],
+ "corridor_unknown_refs": [],
+ "side_unknown_refs": [],
+ "side_conflicts": [],
+ "clusters": 179,
+ "movable_clusters": 173,
+ "flippable_clusters": 0,
+ "back_parts_fixed": 0,
+ "sides_input": {
+  "front": 213,
+  "back": 0
+ },
+ "sides_best": {
+  "front": 213,
+  "back": 0
+ },
+ "satellites_reslotted": [],
+ "hpwl_input_mm": 5779.5852,
+ "hpwl_start_mm": 5779.5852,
+ "hpwl_best_mm": 6286.8466,
+ "improvement_pct": -8.78,
+ "start_terms": {
+  "hpwl_raw_mm": 5779.5852,
+  "hpwl_weighted": 5279.5756,
+  "overlap_mm2": 171.2876,
+  "cong_overflow": 5808.4304,
+  "crossings_weighted": 1588.5,
+  "rule": 1505.3238,
+  "corridor_mm2": 0.0,
+  "assembly_mm": 0.0,
+  "back_parts": 0
+ },
+ "epochs": 60,
+ "moves": 209330,
+ "accepted": 100723,
+ "t0": 9243.844,
+ "t_end": 45.170441,
+ "feedback_used": false,
+ "last_completion": null,
+ "runtime_s": 952.08,
+ "warnings": [],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T07:33:27+00:00",
+ "input": "kicad/probe-drv.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:aca6dd56dca6574b1f3729c15256b3178ec9853f1679e0bea3ff21b5199cb9e2"
+}

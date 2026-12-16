@@ -1,0 +1,198 @@
+* rails_u3_tran: U3 LM5164 inverting buck-boost, +24V -> VNEG_RAW -55.6 V -> VNEG.
+*   Switching (cycle-by-cycle) behavioural model of the COT controller with
+*   the real ripple-injection network (RA/CA/CB), FB divider, 100 uH, output
+*   caps, 10 Ohm + 2.2 uF post filter, 30 mA load, and the NEG_EN level shift.
+*   Start-up: +24V ramps 0 -> 24 V in 0.5 ms with NEG_EN low, NEG_EN steps to
+*   3.3 V at 2 ms, run to 14 ms (steady state measured 13-14 ms).
+* source netlist: kicad/probe-drv.net (sim_run --fragment --nets, element lines
+*   kept as emitted except where noted)
+*   U3 LM5164DDAR: GND(1,9)=/VNEG_RAW, VIN=+24V, EN/UVLO=/NEG_ENX, RON=/NRON,
+*     FB=/NFB, BST=/NBST, SW=/NSW, PGOOD unconnected
+* rename map (sim_run --fragment): +24V -> P24V, /VNEG_RAW -> N_VNEG_RAW,
+*   /VNEG -> N_VNEG, /NSW -> N_NSW, /NFB -> N_NFB, /NRA -> N_NRA,
+*   /NEG_EN -> N_NEG_EN, /NEG_B -> N_NEG_B, /NEG_C1 -> N_NEG_C1,
+*   /NSNB -> N_NSNB, /NEG_PB -> N_NEG_PB, /NEG_PC -> N_NEG_PC, /NEG_ENX -> N_NEG_ENX,
+*   /VNEG_MON -> N_VNEG_MON, /VREF -> N_VREF, GND -> 0
+* covers: U3 R8 R9 R10 R11 R12 C18 C19 C23 L2 C14 C15 C16 C20 C21 C22 R13 C24 C37 C38 C42 C43 D5 D6 D7 R79 Q2 Q3 R14 R15 R16 R17 R18 R19 R20 R21
+* model provenance: all generic, agent-authored, no vendor model.
+*   LM5164 (TI SNVSAU4D, research/sources/lm5164.pdf, 5.5 Electrical Char.):
+*     VREF 1.2 V; tON(us) = RON(kOhm)/(VIN x 2.5) (eq 11), VIN = IC VIN-GND
+*     = V(+24V) - V(VNEG_RAW); min off 250 ns; soft start: reference ramps
+*     0 -> 1.2 V in 3 ms (tSS typ); enable when EN-GND > 1.5 V and VIN-GND
+*     > 5.5 V (VIN UVLO not in the text extract: assumed below the 6 V min
+*     operating VIN); HS RDSON 0.725 Ohm, LS 0.33 Ohm; peak current limit
+*     1.5 A ends the on-time and arms the 1.2 A foldback valley limit (6.3.6);
+*     diode emulation: LS off at zero inductor current (6.3.1). Bootstrap
+*     (C17), VCC regulator, PGOOD and the 15 us sleep mode are not modelled.
+*     Controller state lives on 5 pF / 1k RC nodes (5 ns) driven by B sources.
+*   Effective capacitance from reports/sim_board.json capacitors_dc (generic
+*     X7R DC-bias curve): C20/C21/C24 2.2u -> 1.26u at 60 V, C38/C43 1u ->
+*     0.55u, C37/C42 100n -> 60n, C14/C15 1u -> 0.81u, C16 100n -> 96n,
+*     C2/C4/C5 10u -> 5.43u, C13 2.2u -> 1.95u. C22 47u 100 V electrolytic
+*     (RV100V47M8X10): ESR 0.7 Ohm assumed (no ESR in parts record).
+*     C1 47u 50 V electrolytic: ESR 0.3 Ohm assumed.
+*   L2 SMDRI127-101MT 100 uH, DCR 0.22 Ohm, Isat 3.5 A (architecture/blocks.md).
+*     No saturation modelled.
+*   SS110 (D5, D6): Schottky fit 0.85 V at 1 A, 100 V. BZG03C62 (D7):
+*     62 V zener, 58-66 V, Zzt 25 Ohm (parts.json); modelled at the 58 V
+*     minimum so any start-up overshoot meets the softest clamp; generic.
+*   MMBT3904 / MMBTA92: generic NPN BF 150 / PNP BF 80 (parts.json DC gain
+*     100 / 60 min class), not vendor fits.
+*   Input: 24 V source with 0.3 Ohm (PTC F1 + Q1 reverse FET, assumed).
+* design intent (architecture/power_tree.md, kicad/gen/root.py):
+*   VNEG_RAW = -1.2 x (1 + 453k/10k) = -55.56 V; VNEG = VNEG_RAW + 30 mA x 10 R
+*   = -55.26 V (load about 30 mA, power_tree.md); firmware VNEG window
+*   -53..-59 V (DESIGN.md s5, pc_config.h). IC VIN-GND = 79.6 V (abs max 100 V). fsw (CCM)
+*   = 55.6 x 2500 / 499 = 278 kHz, tON 2.5 us. Type-3 ripple: RA x CA =
+*   2.7 ms <= tON x (VIN - VOUT)/20 mV = 3.0 ms (datasheet rule), so the
+*   FB ripple is about 22 mV (min 20 mV for COT, lm5164.pdf 6.3.1).
+*   At 30 mA the converter runs in light-load bursts (about 35 pulses, then
+*   about 0.8 ms idle): a fixed 13.9-14 ms window can fall in the idle gap
+*   (1.3 mV seen in the 2026-12-16 run), so fb_pp is the PP of a 20 kHz
+*   high-passed FB over 12-14 ms (about 60 mV inside a burst with C19 1 nF).
+* history: with C19 (CB) at 100 nF it charged through R11 with a ~30 ms
+*   pole and VNEG was only -26.9 V at 12 ms (vneg_12 failed). kicad/gen/root.py
+*   now has C19 = 1 nF C0G 100 V, which this bench uses as built.
+* L2: SMDRI127-101MT 100 uH, Isat 3.5 A (architecture/blocks.md rails row);
+*   the model peak limit ipk is the 1.5 A typ; the SNVSAU4D max is 1.75 A,
+*   so the worst-case start-up peak is 1.75 A, half of Isat.
+* the model regulates in bursts, so do not read average input current or DC
+*   offset from the 13-14 ms window (i24_avg is unbounded for that reason).
+.param ron_k=499
+.param ipk=1.5
+.param ival=1.2
+
+* ---- input +24V ----
+VIN24 nsrc 0 PWL(0 0 0.5m 24 14m 24)
+Rsrc nsrc P24V 0.3
+C1 P24V nc1 47uF
+Rc1 nc1 0 0.3
+C2 P24V 0 5.43uF
+C4 P24V 0 5.43uF
+C5 P24V 0 5.43uF
+C13 P24V 0 1.95uF
+* +24V local decoupling at U7/U10 (C35/C40 100n, C36/C41 1u 100 V). C44 100n
+* sits on V24_INA behind R79 470R (U10 supply with D17 BZT52C33, root.py).
+C35 P24V 0 100nF
+C36 P24V 0 0.81uF
+C40 P24V 0 100nF
+C41 P24V 0 0.81uF
+R79 P24V N_V24INA 470
+C44 N_V24INA 0 100nF
+
+* ---- LM5164 power stage (IC frame: GND = N_VNEG_RAW) ----
+C14 P24V N_VNEG_RAW 0.81uF
+C15 P24V N_VNEG_RAW 0.81uF
+C16 P24V N_VNEG_RAW 96nF
+SHS P24V N_NSW nhs 0 SWHS
+SLS N_NSW N_VNEG_RAW nls 0 SWLS
+DHS N_NSW P24V DBODY
+DLS N_VNEG_RAW N_NSW DBODY
+CSW N_NSW N_VNEG_RAW 100p
+* SW snubber (fragment lines)
+R12 N_NSW N_NSNB 10
+C23 N_NSNB N_VNEG_RAW 100pF
+RSWD N_NSW 0 20k
+L2 N_NSW nl1 100uH
+RL2 nl1 nl2 0.22
+VIL nl2 0 0
+* ripple injection and feedback (fragment lines)
+R11 N_NSW N_NRA 270k
+C18 N_NRA 0 10nF
+C19 N_NRA N_NFB 1nF
+R9 0 N_NFB 453k
+R10 N_NFB N_VNEG_RAW 10k
+* output
+C20 0 N_VNEG_RAW 1.26uF
+C21 0 N_VNEG_RAW 1.26uF
+C22 0 nc22 47uF
+Rc22 nc22 N_VNEG_RAW 0.7
+D5 N_VNEG_RAW 0 DSS110
+R13 N_VNEG_RAW N_VNEG 10
+C24 N_VNEG 0 1.26uF
+C37 N_VNEG 0 60nF
+C38 N_VNEG 0 0.55uF
+C42 N_VNEG 0 60nF
+C43 N_VNEG 0 0.55uF
+D6 N_VNEG 0 DSS110
+* VD7 reads the D7 current (negative = breakdown current from GND into VNEG)
+VD7 N_VNEG nd7 0
+D7 nd7 0 DZ62
+* load: 30 mA at -55.3 V (power_tree.md), plus VNEG_MON divider R21/R20 to VREF
+RLOAD N_VNEG 0 1.84k
+R21 N_VNEG_MON N_VNEG 270k
+R20 N_VREF N_VNEG_MON 10k
+VVREF N_VREF 0 2.5
+
+* ---- NEG_EN level shift (fragment lines) ----
+VNEGEN N_NEG_EN 0 PWL(0 0 2m 0 2.001m 3.3 14m 3.3)
+R14 N_NEG_EN 0 100k
+R15 N_NEG_EN N_NEG_B 10k
+Q2 N_NEG_C1 N_NEG_B 0 QN3904
+R16 N_NEG_C1 N_NEG_PB 47k
+R17 N_NEG_PB P24V 47k
+Q3 N_NEG_PC N_NEG_PB P24V QPA92
+R18 N_NEG_PC N_NEG_ENX 100k
+R19 N_NEG_ENX N_VNEG_RAW 20k
+
+* ---- LM5164 controller (behavioural) ----
+BVIN nvin 0 V=V(P24V)-V(N_VNEG_RAW)
+BFBI nfbi 0 V=V(N_NFB)-V(N_VNEG_RAW)
+* measurement only: FB high-passed at 20 kHz (1 nF / 8 k) so fb_pp sees the
+* per-cycle injected ripple, not the slow light-load burst droop
+CFBH nfbi nfbh 1n
+RFBH nfbh 0 8k
+BENI neni 0 V=V(N_NEG_ENX)-V(N_VNEG_RAW)
+BEN nen 0 V=((V(neni)>1.5) && (V(nvin)>5.5)) ? 1 : 0
+* soft start: 1.2 V over 3 ms on 1 nF = 0.4 uA; discharged while disabled
+CSS nss 0 1n
+BSS 0 nss I=(V(nen)>0.5) ? ((V(nss)<1.3) ? 0.4u : 0) : -V(nss)*1m
+BREF nref 0 V=min(1.2, V(nss))
+* on timer: 1 V at tON
+CTON nton 0 1p
+BTON 0 nton I=(V(nq)>0.5) ? 1p*V(nvin)*2.5e6/ron_k : -V(nton)*1e-4
+* min off timer: 1 V at 250 ns
+CTOF ntof 0 1p
+BTOF 0 ntof I=(V(nq)<0.5) ? ((V(ntof)<2) ? 4u : 0) : -V(ntof)*1e-4
+* foldback valley latch: set at peak limit, held until IL < valley limit
+BFR nfr 0 V=((i(VIL)>ipk) || ((V(nfold)>0.5) && (i(VIL)>ival))) ? 1 : 0
+RFR nfr nfold 1k
+CFR nfold 0 5p
+* on latch: set on FB < ref after min off (not while folded back), reset on tON, peak limit, disable
+BQR nqr 0 V=((V(nen)<0.5) || (V(nton)>1) || (i(VIL)>ipk)) ? 0 : ((((V(nen)>0.5) && (V(nfbi)<V(nref)) && (V(ntof)>1) && (V(nfold)<0.5)) || (V(nq)>0.5)) ? 1 : 0)
+RQ nqr nq 1k
+CQ nq 0 5p
+BHS nhs 0 V=V(nq)
+BLS nls 0 V=((V(nq)<0.5) && (V(nen)>0.5) && (i(VIL)>0.005)) ? 1 : 0
+
+.model SWHS SW(VT=0.5 VH=0 RON=0.725 ROFF=1e8)
+.model SWLS SW(VT=0.5 VH=0 RON=0.33 ROFF=1e8)
+.model DBODY D(IS=1e-12 N=1.5 RS=0.05 CJO=50p BV=120)
+.model DSS110 D(IS=2e-6 N=1.4 RS=0.08 CJO=80p BV=100 IBV=1e-6)
+.param bz7=58
+.model DZ62 D(IS=1e-12 N=1.5 RS=25 BV={bz7} IBV=1m)
+.model QN3904 NPN(IS=1e-14 BF=150 VAF=100 CJE=4p CJC=3p TF=0.3n)
+.model QPA92 PNP(IS=1e-14 BF=80 VAF=100 CJE=20p CJC=6p TF=2n)
+
+.tran 100n 14m 0 50n
+
+.meas tran vraw_pos MAX V(N_VNEG_RAW) FROM=0 TO=2m
+.meas tran en_off FIND V(neni) AT=1.9m
+.meas tran en_on FIND V(neni) AT=13.5m
+.meas tran vin_ic_max MAX V(nvin) FROM=2m TO=14m
+.meas tran vraw_7 FIND V(N_VNEG_RAW) AT=7m
+.meas tran vneg_12 FIND V(N_VNEG) AT=12m
+.meas tran vraw_min MIN V(N_VNEG_RAW) FROM=2m TO=14m
+.meas tran vraw AVG V(N_VNEG_RAW) FROM=13m TO=14m
+.meas tran vneg AVG V(N_VNEG) FROM=13m TO=14m
+.meas tran vneg_pp PP V(N_VNEG) FROM=13.9m TO=14m
+.meas tran fb_pp PP V(nfbh) FROM=12m TO=14m
+.meas tran fb_avg AVG V(nfbi) FROM=13m TO=14m
+.meas tran il_max MAX i(VIL) FROM=2m TO=14m
+.meas tran id7_min MIN i(VD7) FROM=2m TO=14m
+.meas tran il_ss MAX i(VIL) FROM=13m TO=14m
+.meas tran i24_peak MIN i(VIN24) FROM=2m TO=14m
+.meas tran p24_pp PP V(P24V) FROM=13.9m TO=14m
+.meas tran p24_dip MIN V(P24V) FROM=2m TO=14m
+.meas tran i24_avg AVG i(VIN24) FROM=13m TO=14m
+.end

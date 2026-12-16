@@ -1,0 +1,31 @@
+{
+ "bounds": [
+  {"measure": "sns_open", "max": 0.3, "severity": "error", "msg": "loop open: LOOP_SNS held low by R78 (EL357N ICEO only) so U19 reads LOOP_OK low (blocks.md Loop sense row; DESIGN.md s5 lid trip)"},
+  {"measure": "sns_rev", "max": 0.3, "severity": "error", "msg": "loop wired reversed: LOOP_SNS stays low (D16 BAS416 carries the current, LED reverse-biased)"},
+  {"measure": "m_on", "min": 0.5, "severity": "error", "msg": "loop closed at the 23.3 V supply minimum: LOOP_SNS at least 0.5 V above the 74LVC1G17 VT+ max (TI data sheet, linear in VCC)"},
+  {"measure": "vce_on", "max": 0.3, "severity": "warning", "msg": "phototransistor saturated with the loop closed (blocks.md 'saturated'; EL357N VCE(sat) 0.2 V)"},
+  {"measure": "if_233", "min": 0.003, "severity": "error", "msg": "LED current at 23.3 V supply minimum within blocks.md 3.4 mA -10 %"},
+  {"measure": "if_252", "max": 0.0038, "severity": "error", "msg": "LED current at 25.2 V supply maximum within blocks.md 3.4 mA +10 %"},
+  {"measure": "p_r77", "max": 0.125, "severity": "error", "msg": "R77 1206 dissipation at 25.2 V below 50 % of its 0.25 W rating (agent derating bound)"},
+  {"measure": "vr_led", "max": 1.5, "severity": "error", "msg": "loop reversed: LED reverse voltage held by D16 well below the EL357N 6 V VR"},
+  {"measure": "i_bas", "min": -0.2, "max": 0.2, "severity": "error", "msg": "loop reversed: D16 current below the BAS416 200 mA IF rating"},
+  {"measure": "m_glitch", "min": 0.2, "severity": "warning", "msg": "a 100 us loop drop-out does not reach U19 VT- max (R78/C71 filter; agent bound)"},
+  {"measure": "t_off", "max": 0.003, "severity": "warning", "msg": "loop opened: LOOP_OK falls within 3 ms (agent bound; DESIGN.md s5 gives no lid-trip time)"},
+  {"measure": "t_on", "max": 0.0005, "severity": "warning", "msg": "loop closed: LOOP_OK rises within 0.5 ms (agent bound)"},
+  {"measure": "vmin_on", "min": 1.0, "max": 12.0, "severity": "error", "msg": "loop supply ramp: LOOP_OK asserts below 12 V (half the 24 V loop supply, margin on a sagging adapter) and not from leakage below 1 V"}
+ ],
+ "tolerance": {
+  "analysis": "wca",
+  "seed": 1,
+  "vary": ["R77", "R78", "C71", "ctr", "vf", "iceo", "v33"],
+  "tolerances": {
+   "R77": "1%",
+   "R78": "1%",
+   "C71": "10%",
+   "ctr": {"lo": 0.7333, "hi": 0.3333},
+   "vf": {"lo": 0.1, "hi": 0.1667},
+   "iceo": {"lo": 1.0, "hi": 1.0},
+   "v33": 0.02
+  }
+ }
+}

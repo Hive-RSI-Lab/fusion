@@ -1,0 +1,284 @@
+{
+  "idf": "v5.5.6",
+  "target": "esp32s3",
+  "host_tests": "test/host",
+  "qemu": {
+    "expect": "probe: ready",
+    "timeout": 120,
+    "settle": 3,
+    "sdkconfig": [
+      "CONFIG_PROBE_SIM=y",
+      "# CONFIG_ESPTOOLPY_FLASHMODE_QIO is not set",
+      "CONFIG_ESPTOOLPY_FLASHMODE_DIO=y",
+      "# CONFIG_SPIRAM is not set"
+    ],
+    "scenarios": {
+      "selftest": {
+        "about": "ready, self-test passes",
+        "steps": [
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ready\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"ready\",\"ok\":true"
+          },
+          {
+            "wait": 1
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "log": "\"state\":\"READY\"",
+            "timeout": 10
+          },
+          {
+            "send": "{\"cmd\":\"selftest\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"selftest\",\"ok\":true"
+          },
+          {
+            "log": "\"event\":\"selftest\".*\"pass\":1",
+            "timeout": 15
+          }
+        ]
+      },
+      "sweep": {
+        "about": "ready, self-test, one short sweep returns a record",
+        "steps": [
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ready\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"ready\",\"ok\":true"
+          },
+          {
+            "wait": 1
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "log": "\"state\":\"READY\"",
+            "timeout": 10
+          },
+          {
+            "send": "{\"cmd\":\"selftest\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"selftest\",\"ok\":true"
+          },
+          {
+            "log": "\"event\":\"selftest\"",
+            "timeout": 15
+          },
+          {
+            "send": "{\"cmd\":\"set\",\"n\":1,\"steps\":40,\"dwell\":2}",
+            "timeout": 10,
+            "expect": "\"reply\":\"set\",\"ok\":true"
+          },
+          {
+            "send": "{\"cmd\":\"sweep\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"sweep\",\"ok\":true"
+          },
+          {
+            "log": "\"rec\":\"sweep\"",
+            "timeout": 15
+          },
+          {
+            "send": "{\"cmd\":\"stop\"}",
+            "timeout": 10
+          }
+        ]
+      },
+      "lid": {
+        "about": "lid opened with the rail on trips",
+        "steps": [
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ready\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"ready\",\"ok\":true"
+          },
+          {
+            "wait": 1
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "log": "\"state\":\"READY\"",
+            "timeout": 10
+          },
+          {
+            "set": "plant.loop_open = 1"
+          },
+          {
+            "log": "\"fault\":\"lid\"",
+            "timeout": 10
+          }
+        ]
+      },
+      "driver": {
+        "about": "driver fault flag trips",
+        "steps": [
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ready\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"ready\",\"ok\":true"
+          },
+          {
+            "wait": 1
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "log": "\"state\":\"READY\"",
+            "timeout": 10
+          },
+          {
+            "set": "plant.drv_flag_low = 1"
+          },
+          {
+            "log": "\"fault\":\"driver\"",
+            "timeout": 10
+          }
+        ]
+      },
+      "hv": {
+        "about": "hardware probe-HV trip latches",
+        "steps": [
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ready\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"ready\",\"ok\":true"
+          },
+          {
+            "wait": 1
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "log": "\"state\":\"READY\"",
+            "timeout": 10
+          },
+          {
+            "set": "plant.fault_hv = 1"
+          },
+          {
+            "log": "\"state\":\"TRIP\"",
+            "timeout": 10
+          }
+        ]
+      },
+      "host_lost": {
+        "about": "no host command during a sweep trips",
+        "steps": [
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ready\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"ready\",\"ok\":true"
+          },
+          {
+            "wait": 1
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "log": "\"state\":\"READY\"",
+            "timeout": 10
+          },
+          {
+            "send": "{\"cmd\":\"selftest\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"selftest\",\"ok\":true"
+          },
+          {
+            "log": "\"event\":\"selftest\"",
+            "timeout": 15
+          },
+          {
+            "send": "{\"cmd\":\"set\",\"n\":16,\"steps\":100,\"dwell\":20}",
+            "timeout": 10,
+            "expect": "\"reply\":\"set\",\"ok\":true"
+          },
+          {
+            "send": "{\"cmd\":\"sweep\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"sweep\",\"ok\":true"
+          },
+          {
+            "log": "\"fault\":\"host_lost\"",
+            "timeout": 15
+          }
+        ]
+      },
+      "reset": {
+        "about": "trip, reset, ready again",
+        "steps": [
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ready\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"ready\",\"ok\":true"
+          },
+          {
+            "wait": 1
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "log": "\"state\":\"READY\"",
+            "timeout": 10
+          },
+          {
+            "send": "{\"cmd\":\"trip\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"trip\",\"ok\":true"
+          },
+          {
+            "log": "\"state\":\"TRIP\"",
+            "timeout": 10
+          },
+          {
+            "send": "{\"cmd\":\"reset\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"reset\",\"ok\":true"
+          },
+          {
+            "log": "\"state\":\"SAFE\"",
+            "timeout": 10
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,453 @@
+{
+ "board": {
+  "name": "glow-ctl",
+  "outline_mm": [
+   150,
+   100
+  ],
+  "origin": [
+   100.0,
+   100.0
+  ],
+  "layers": 4
+ },
+ "notes": "Glow-Paschen controller. HV area: the left 40 mm (x 100-140) holds the two 200 MOhm dividers (J12 HV_OUT, J13 HV_AN eyelets, R44/R45 and R50/R51 CRHV2512) and nothing else. HV nets keep 10 mm to LV copper (5 mm for the 1 kV mid nodes); kicad/gen/hv_rules.py writes those rules, kicad/gen/slots.py cuts a slot under each 100 MOhm part. Conformal coat the whole board.",
+ "voltages": [
+  {
+   "net": "/VIN_RAW",
+   "voltage": 30
+  },
+  {
+   "net": "/VIN_F",
+   "voltage": 30
+  },
+  {
+   "net": "+24V",
+   "voltage": 30
+  },
+  {
+   "net": "/VPS",
+   "voltage": 30
+  },
+  {
+   "net": "/LOOP_OUT",
+   "voltage": 30
+  },
+  {
+   "net": "/LOOP_RET",
+   "voltage": 30
+  },
+  {
+   "net": "/LIDB_OUT",
+   "voltage": 30
+  },
+  {
+   "net": "/K1_LS",
+   "voltage": 30
+  },
+  {
+   "net": "/DUMP_LS",
+   "voltage": 30
+  },
+  {
+   "net": "/SOL1_P",
+   "voltage": 30
+  },
+  {
+   "net": "/SOL2_P",
+   "voltage": 30
+  },
+  {
+   "net": "/SOL1_LS",
+   "voltage": 30
+  },
+  {
+   "net": "/SOL2_LS",
+   "voltage": 30
+  },
+  {
+   "net": "/G1_PWR",
+   "voltage": 30
+  },
+  {
+   "net": "/G2_PWR",
+   "voltage": 30
+  }
+ ],
+ "power": [
+  {
+   "net": "/VIN_RAW",
+   "current_a": 1.5,
+   "dt_c": 10,
+   "pdn": false
+  },
+  {
+   "net": "/VIN_F",
+   "current_a": 1.5,
+   "dt_c": 10,
+   "pdn": false
+  },
+  {
+   "net": "+24V",
+   "current_a": 1.5,
+   "dt_c": 10
+  },
+  {
+   "net": "/VPS",
+   "current_a": 1.0,
+   "dt_c": 10,
+   "pdn": false
+  },
+  {
+   "net": "/SOL1_P",
+   "current_a": 0.5,
+   "dt_c": 10,
+   "pdn": false
+  },
+  {
+   "net": "/SOL2_P",
+   "current_a": 0.5,
+   "dt_c": 10,
+   "pdn": false
+  },
+  {
+   "net": "/SOL1_LS",
+   "current_a": 0.5,
+   "dt_c": 10,
+   "pdn": false
+  },
+  {
+   "net": "/SOL2_LS",
+   "current_a": 0.5,
+   "dt_c": 10,
+   "pdn": false
+  },
+  {
+   "net": "+5V",
+   "current_a": 0.8,
+   "dt_c": 10
+  },
+  {
+   "net": "+3V3",
+   "current_a": 0.6,
+   "dt_c": 10
+  }
+ ],
+ "planes": [
+  {
+   "layer": "In1.Cu",
+   "net": "GND",
+   "region": [
+    140,
+    100,
+    250,
+    200
+   ]
+  },
+  {
+   "layer": "In2.Cu",
+   "net": "+3V3",
+   "region": [
+    140,
+    100,
+    250,
+    200
+   ]
+  }
+ ],
+ "placement": {
+  "edges": [
+   {
+    "ref": "J1",
+    "edge": "top",
+    "pos": 0.33,
+    "rot": 180
+   },
+   {
+    "ref": "J2",
+    "edge": "top",
+    "pos": 0.52
+   },
+   {
+    "ref": "J3",
+    "edge": "top",
+    "pos": 0.72,
+    "rot": 180
+   },
+   {
+    "ref": "J4",
+    "edge": "right",
+    "pos": 0.4,
+    "rot": 90
+   },
+   {
+    "ref": "J5",
+    "edge": "right",
+    "pos": 0.55,
+    "rot": 90
+   },
+   {
+    "ref": "J6",
+    "edge": "right",
+    "pos": 0.7,
+    "rot": 90
+   },
+   {
+    "ref": "J7",
+    "edge": "right",
+    "pos": 0.85,
+    "rot": 90
+   },
+   {
+    "ref": "J8",
+    "edge": "bottom",
+    "pos": 0.4167,
+    "rot": 0
+   },
+   {
+    "ref": "J9",
+    "edge": "bottom",
+    "pos": 0.5933,
+    "rot": 0
+   },
+   {
+    "ref": "J10",
+    "edge": "bottom",
+    "pos": 0.7733,
+    "rot": 0
+   },
+   {
+    "ref": "J11",
+    "edge": "bottom",
+    "pos": 0.9,
+    "rot": 0
+   },
+   {
+    "ref": "J14",
+    "edge": "bottom",
+    "pos": 0.3
+   }
+  ],
+  "fixed": [
+   "J12",
+   "J13",
+   "R44",
+   "R45",
+   "R50",
+   "R51",
+   "U4"
+  ],
+  "keepouts": [
+   {
+    "name": "hvo_inner",
+    "rect": [
+     100,
+     113,
+     138,
+     143
+    ],
+    "copper": {
+     "tracks": true,
+     "vias": true,
+     "pours": true
+    },
+    "reason": "LV copper out of the HVO divider's 10 mm creepage zone; HV track band left open on F.Cu",
+    "layers": [
+     "In1.Cu",
+     "In2.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "name": "hvo_top_a",
+    "rect": [
+     100,
+     113,
+     138,
+     124
+    ],
+    "copper": {
+     "tracks": true,
+     "vias": true,
+     "pours": true
+    },
+    "reason": "LV copper out of the HVO divider's 10 mm creepage zone; HV track band left open on F.Cu",
+    "layers": [
+     "F.Cu"
+    ]
+   },
+   {
+    "name": "hvo_top_b",
+    "rect": [
+     100,
+     132,
+     138,
+     143
+    ],
+    "copper": {
+     "tracks": true,
+     "vias": true,
+     "pours": true
+    },
+    "reason": "LV copper out of the HVO divider's 10 mm creepage zone; HV track band left open on F.Cu",
+    "layers": [
+     "F.Cu"
+    ]
+   },
+   {
+    "name": "hvo_top_c",
+    "rect": [
+     100,
+     124,
+     104,
+     132
+    ],
+    "copper": {
+     "tracks": true,
+     "vias": true,
+     "pours": true
+    },
+    "reason": "LV copper out of the HVO divider's 10 mm creepage zone; HV track band left open on F.Cu",
+    "layers": [
+     "F.Cu"
+    ]
+   },
+   {
+    "name": "hva_inner",
+    "rect": [
+     100,
+     157,
+     138,
+     187
+    ],
+    "copper": {
+     "tracks": true,
+     "vias": true,
+     "pours": true
+    },
+    "reason": "LV copper out of the HVA divider's 10 mm creepage zone; HV track band left open on F.Cu",
+    "layers": [
+     "In1.Cu",
+     "In2.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "name": "hva_top_a",
+    "rect": [
+     100,
+     157,
+     138,
+     168
+    ],
+    "copper": {
+     "tracks": true,
+     "vias": true,
+     "pours": true
+    },
+    "reason": "LV copper out of the HVA divider's 10 mm creepage zone; HV track band left open on F.Cu",
+    "layers": [
+     "F.Cu"
+    ]
+   },
+   {
+    "name": "hva_top_b",
+    "rect": [
+     100,
+     176,
+     138,
+     187
+    ],
+    "copper": {
+     "tracks": true,
+     "vias": true,
+     "pours": true
+    },
+    "reason": "LV copper out of the HVA divider's 10 mm creepage zone; HV track band left open on F.Cu",
+    "layers": [
+     "F.Cu"
+    ]
+   },
+   {
+    "name": "hva_top_c",
+    "rect": [
+     100,
+     168,
+     104,
+     176
+    ],
+    "copper": {
+     "tracks": true,
+     "vias": true,
+     "pours": true
+    },
+    "reason": "LV copper out of the HVA divider's 10 mm creepage zone; HV track band left open on F.Cu",
+    "layers": [
+     "F.Cu"
+    ]
+   },
+   {
+    "name": "esp_antenna",
+    "rect": [
+     221,
+     99,
+     243,
+     107.5
+    ],
+    "copper": {
+     "tracks": true,
+     "vias": true,
+     "pours": true
+    },
+    "reason": "ESP32-S3-WROOM-1 PCB antenna: no copper under it"
+   }
+  ],
+  "sides": [
+   {
+    "ref": "K1",
+    "side": "front",
+    "reason": "TH relay"
+   },
+   {
+    "ref": "U4",
+    "side": "front",
+    "reason": "module"
+   },
+   {
+    "ref": "R44",
+    "side": "front",
+    "reason": "HV divider over its slot"
+   },
+   {
+    "ref": "R45",
+    "side": "front",
+    "reason": "HV divider over its slot"
+   },
+   {
+    "ref": "R50",
+    "side": "front",
+    "reason": "HV divider over its slot"
+   },
+   {
+    "ref": "R51",
+    "side": "front",
+    "reason": "HV divider over its slot"
+   }
+  ],
+  "seed_keepouts": [
+   {
+    "rect": [
+     100,
+     100,
+     140,
+     200
+    ],
+    "side": "both",
+    "reason": "HV area: 10 mm from HV_OUT/HV_AN and 5 mm from the 1 kV mid nodes, LV parts out"
+   }
+  ]
+ },
+ "antennas": {
+  "U4": "pcb"
+ }
+}

@@ -1,0 +1,71 @@
+[
+ {
+  "measure": "vneg_12",
+  "min": -59.0,
+  "max": -53.0,
+  "severity": "error",
+  "msg": "VNEG inside the firmware window -53..-59 V (DESIGN.md s5; sw/firmware pc_config.h PC_RAIL_LO/HI; architecture/power_tree.md still says -50..-58, stale) 10 ms after NEG_EN: LM5164 soft start is 4.75 ms max (SNVSAU4D 5.5 tSS) plus about 2 ms current-limited charge of about 50 uF"
+ },
+ {
+  "measure": "vneg",
+  "min": -59.0,
+  "max": -53.0,
+  "severity": "error",
+  "msg": "VNEG steady state at 30 mA (13-14 ms) inside the firmware window -53..-59 V (DESIGN.md s5; sw/firmware pc_config.h PC_RAIL_LO/HI; architecture/power_tree.md still says -50..-58, stale)"
+ },
+ {
+  "measure": "vraw_min",
+  "min": -64.0,
+  "severity": "error",
+  "msg": "VNEG_RAW start-up overshoot stays above -64 V: below SMBJ58A VBR min 64.4 V (D7 on VNEG) and the 58 V standoff the rail is built for (smbj.pdf)"
+ },
+ {
+  "measure": "vin_ic_max",
+  "max": 100.0,
+  "severity": "error",
+  "msg": "LM5164 VIN-GND = +24V - VNEG_RAW under 100 V abs max (SNVSAU4D 6.1) during start-up and regulation"
+ },
+ {
+  "measure": "en_on",
+  "min": 1.55,
+  "max": 100.0,
+  "severity": "error",
+  "msg": "EN/UVLO-GND with NEG_EN high: above the 1.55 V max enable threshold and under the 100 V abs max (SNVSAU4D 5.5, 6.1)"
+ },
+ {
+  "measure": "en_off",
+  "max": 1.1,
+  "severity": "error",
+  "msg": "EN/UVLO-GND with NEG_EN low below the 1.1 V shutdown threshold so VNEG is off at reset (SNVSAU4D 5.5; power_tree.md 'off at reset')"
+ },
+ {
+  "measure": "il_max",
+  "max": 3.5,
+  "severity": "error",
+  "msg": "L2 peak current at or below its 3.5 A Isat (SMDRI127-101MT): SNVSAU4D 7.2.2.3 wants Isat well above the 1.25-1.75 A peak current limit, which start-up reaches"
+ },
+ {
+  "measure": "fb_pp",
+  "min": 0.02,
+  "severity": "error",
+  "msg": "Per-cycle FB ripple (20 kHz high-passed FB, 12-14 ms, so it is read inside a light-load burst) from the RA/CA/CB network at least the 20 mV the COT comparator needs (SNVSAU4D 6.3.1, 7.2.2.6)"
+ },
+ {
+  "measure": "vraw_pos",
+  "max": 0.7,
+  "severity": "warning",
+  "msg": "VNEG_RAW swings positive by no more than a Schottky drop while +24V ramps with the converter off (D5; TI SNVAA61 output Schottky)"
+ },
+ {
+  "measure": "vneg_pp",
+  "max": 0.1,
+  "severity": "warning",
+  "msg": "VNEG switching ripple (13.9-14 ms) after the 10 R / C24 filter under 100 mV pp (agent target for the OPA455 supply; OPA455 PSRR not checked here)"
+ },
+ {
+  "measure": "id7_min",
+  "min": -0.01,
+  "severity": "warning",
+  "msg": "D7 BZG03C62 (modelled at its 58 V minimum) carries under 10 mA in start-up and steady state, A; bound 10 mA = IZT (assumed, as in rails_setpoints iz7_light); a larger current is the clamp fighting the regulator"
+ }
+]

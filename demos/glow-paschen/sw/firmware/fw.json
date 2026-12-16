@@ -1,0 +1,300 @@
+{
+  "idf": "v5.5.6",
+  "target": "esp32s3",
+  "host_tests": "test/host",
+  "qemu": {
+    "expect": "glow: ready",
+    "timeout": 120,
+    "settle": 3,
+    "sdkconfig": [
+      "CONFIG_GLOW_SIM=y",
+      "# CONFIG_ESPTOOLPY_FLASHMODE_QIO is not set",
+      "CONFIG_ESPTOOLPY_FLASHMODE_DIO=y",
+      "# CONFIG_SPIRAM is not set"
+    ],
+    "scenarios": {
+      "arm": {
+        "about": "arm, wait for the arming sequence, disarm",
+        "steps": [
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"arm\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"arm\",\"ok\":true"
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "log": "\"state\":\"ARMED\"",
+            "timeout": 10
+          },
+          {
+            "send": "{\"cmd\":\"disarm\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"disarm\",\"ok\":true"
+          },
+          {
+            "log": "\"state\":\"SAFE\"",
+            "timeout": 10
+          }
+        ]
+      },
+      "shot": {
+        "about": "arm, raise the pressure to 100 Pa, one shot finds breakdown",
+        "steps": [
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"arm\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"arm\",\"ok\":true"
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "set": "plant.p_pa = 100"
+          },
+          {
+            "send": "{\"cmd\":\"shot\",\"vstart\":150,\"rate\":100,\"vmax\":600}",
+            "timeout": 10,
+            "expect": "\"reply\":\"shot\",\"ok\":true"
+          },
+          {
+            "log": "\"end\":\"breakdown\"",
+            "timeout": 30
+          }
+        ]
+      },
+      "trip-reset": {
+        "about": "operator trip, then reset",
+        "steps": [
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"arm\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"arm\",\"ok\":true"
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "log": "\"state\":\"ARMED\"",
+            "timeout": 10
+          },
+          {
+            "send": "{\"cmd\":\"trip\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"trip\",\"ok\":true"
+          },
+          {
+            "log": "\"state\":\"TRIP\",\"fault\":\"operator\"",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "send": "{\"cmd\":\"reset\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"reset\",\"ok\":true"
+          },
+          {
+            "log": "\"state\":\"SAFE\"",
+            "timeout": 10
+          }
+        ]
+      },
+      "loop-open": {
+        "about": "the safety loop opens while armed",
+        "steps": [
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"arm\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"arm\",\"ok\":true"
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "log": "\"state\":\"ARMED\"",
+            "timeout": 10
+          },
+          {
+            "set": "plant.loop_open = 1"
+          },
+          {
+            "log": "\"state\":\"TRIP\",\"fault\":\"loop_open\"",
+            "timeout": 10
+          }
+        ]
+      },
+      "host-lost": {
+        "about": "the host goes quiet while the module is running",
+        "steps": [
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"arm\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"arm\",\"ok\":true"
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "log": "\"state\":\"ARMED\"",
+            "timeout": 10
+          },
+          {
+            "send": "{\"cmd\":\"shot\",\"vstart\":200,\"rate\":1,\"vmax\":400}",
+            "timeout": 10,
+            "expect": "\"reply\":\"shot\",\"ok\":true"
+          },
+          {
+            "log": "\"fault\":\"host_lost\"",
+            "timeout": 30
+          }
+        ]
+      },
+      "fill-refused": {
+        "about": "a fill refuses above 3 kPa",
+        "steps": [
+          {
+            "wait": 2
+          },
+          {
+            "set": "plant.p_pa = 3500"
+          },
+          {
+            "wait": 1
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "send": "{\"cmd\":\"arm\"}",
+            "timeout": 10,
+            "expect": "\"reply\":\"arm\",\"ok\":true"
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "wait": 2
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          },
+          {
+            "log": "\"state\":\"ARMED\"",
+            "timeout": 10
+          },
+          {
+            "send": "{\"cmd\":\"fill\",\"pa\":4000}",
+            "timeout": 10,
+            "expect": "\"reply\":\"fill\",\"ok\":false"
+          },
+          {
+            "send": "{\"cmd\":\"fill\",\"pa\":3000}",
+            "timeout": 10,
+            "expect": "\"reply\":\"fill\",\"ok\":false"
+          },
+          {
+            "send": "{\"cmd\":\"ping\"}",
+            "timeout": 10
+          }
+        ]
+      }
+    }
+  }
+}

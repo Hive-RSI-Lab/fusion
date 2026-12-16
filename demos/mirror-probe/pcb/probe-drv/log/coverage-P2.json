@@ -1,0 +1,5039 @@
+{
+ "script": "knowledge",
+ "status": "gaps",
+ "schema_version": 2,
+ "workspace": ".",
+ "board": "probe-drv",
+ "phase": "P2",
+ "maturity_floor": "approved",
+ "keys": {
+  "topologies": [
+   "buck",
+   "hv-opamp-driver",
+   "inamp",
+   "inverting-buck-boost",
+   "led-indicator",
+   "linear-regulator",
+   "mcu",
+   "precision-buffer",
+   "resistive-attenuator",
+   "sar-adc",
+   "series-voltage-reference"
+  ],
+  "packages": [],
+  "interfaces": [
+   "usb"
+  ],
+  "parts": [],
+  "sources": {
+   "constraints": "kicad/constraints.json"
+  }
+ },
+ "sources": {
+  "constraints": "kicad/constraints.json",
+  "parts": null
+ },
+ "summary": {
+  "slots": 13,
+  "covered": 0,
+  "provisional": 11,
+  "gap": 2,
+  "research_blocked": 0,
+  "draft_unverified": 0
+ },
+ "slots": [
+  {
+   "id": "block:buck_5v",
+   "kind": "block",
+   "topology": "buck",
+   "label": "buck_5v",
+   "operating_point": {
+    "vin_v": 24,
+    "vout_v": 4.97,
+    "iout_a": 0.5,
+    "fsw_khz": 500,
+    "switching_kind": "hard"
+   },
+   "classes": [
+    {
+     "class": "selection",
+     "min_level": "topology",
+     "verdict": "covered",
+     "records": [
+      {
+       "id": "buck-cmode-inductor-window",
+       "level": "family",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "control_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "buck-inductor-selection",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": true,
+       "blocker": null
+      },
+      {
+       "id": "buck-selection-ladder",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": true,
+       "blocker": null
+      },
+      {
+       "id": "buck-upstream-inrush-limit",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "source_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "power-loop",
+     "min_level": "topology",
+     "verdict": "covered",
+     "records": [
+      {
+       "id": "buck-cin-co-ground-separation",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": true,
+       "blocker": null
+      },
+      {
+       "id": "buck-freewheel-diode-snubber-placement",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "rectifier_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "buck-input-hot-loop",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "level-below-min"
+      },
+      {
+       "id": "buck-power-ground-isolation",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "board_layers"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "buck-sync-hot-loop-cin-placement",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "rectifier_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "emi",
+     "min_level": "topology",
+     "verdict": "covered",
+     "records": [
+      {
+       "id": "buck-cin-co-ground-separation",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": true,
+       "blocker": null
+      },
+      {
+       "id": "buck-freewheel-diode-snubber-placement",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "rectifier_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "buck-inductor-copper-and-gnd-void",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": true,
+       "blocker": null
+      },
+      {
+       "id": "buck-input-hot-loop",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "level-below-min"
+      },
+      {
+       "id": "buck-switch-node-containment",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": true,
+       "blocker": null
+      },
+      {
+       "id": "buck-sync-hot-loop-cin-placement",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "rectifier_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "buck-two-layer-ground-shield-continuity",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "board_layers"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "feedback",
+     "min_level": "topology",
+     "verdict": "covered",
+     "records": [
+      {
+       "id": "buck-bst-fb-output-caps",
+       "level": "family",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "integration_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "buck-cmode-internal-comp-cout-window",
+       "level": "family",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "control_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "buck-fb-route-rules",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": true,
+       "blocker": null
+      },
+      {
+       "id": "cot-ripple-injection-raises-vout",
+       "level": "family",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "control_kind",
+        "injection_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "decoupling",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "buck-bst-fb-output-caps",
+       "level": "family",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "integration_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "buck-integrated-fet-bypass-trio",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "integration_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "return-path",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "buck-ep-agnd-thermal-via-array",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "integration_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "buck-power-ground-isolation",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "board_layers"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "buck-two-layer-ground-shield-continuity",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "board_layers"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "thermal-via",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "buck-ep-agnd-thermal-via-array",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "integration_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "buck-thermal-via-and-via-current",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "pdiss_w"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "inrush",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "buck-dc-input-hot-plug-overshoot",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "source_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "buck-upstream-inrush-limit",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "source_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "sequencing",
+     "min_level": "principle",
+     "verdict": "covered",
+     "records": [
+      {
+       "id": "buck-en-softstart-sequencing",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": true,
+       "blocker": null
+      }
+     ]
+    },
+    {
+     "class": "constraints-emission",
+     "min_level": "principle",
+     "verdict": "covered",
+     "records": [
+      {
+       "id": "buck-constraints-emission",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": true,
+       "blocker": null
+      },
+      {
+       "id": "buck-constraints-emission-layout-groups",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": true,
+       "blocker": null
+      }
+     ]
+    }
+   ],
+   "gap_reasons": [],
+   "checklist": {
+    "id": "buck",
+    "maturity": "approved",
+    "floor_met": true
+   },
+   "verdict": "provisional"
+  },
+  {
+   "id": "block:inv_neg",
+   "kind": "block",
+   "topology": "inverting-buck-boost",
+   "label": "inv_neg",
+   "operating_point": {
+    "vin_v": 24,
+    "vout_v": -55.6,
+    "iout_a": 0.05,
+    "fsw_khz": 300,
+    "switching_kind": "hard"
+   },
+   "classes": [
+    {
+     "class": "selection",
+     "min_level": "principle",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "inverting-buck-boost-current-derating",
+       "level": "topology",
+       "maturity": "verified",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "maturity-below-floor"
+      },
+      {
+       "id": "inverting-buck-boost-ic-ground-is-negative-rail",
+       "level": "principle",
+       "maturity": "verified",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "maturity-below-floor"
+      },
+      {
+       "id": "inverting-buck-boost-vin-plus-vout-budget",
+       "level": "topology",
+       "maturity": "verified",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "maturity-below-floor"
+      }
+     ]
+    },
+    {
+     "class": "selection",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "inverting-buck-boost-current-derating",
+       "level": "topology",
+       "maturity": "verified",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "maturity-below-floor"
+      },
+      {
+       "id": "inverting-buck-boost-ic-ground-is-negative-rail",
+       "level": "principle",
+       "maturity": "verified",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "level-below-min"
+      },
+      {
+       "id": "inverting-buck-boost-vin-plus-vout-budget",
+       "level": "topology",
+       "maturity": "verified",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "maturity-below-floor"
+      }
+     ]
+    },
+    {
+     "class": "decoupling",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "inverting-buck-boost-cio-cout-capacitors",
+       "level": "topology",
+       "maturity": "verified",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "maturity-below-floor"
+      }
+     ]
+    },
+    {
+     "class": "power-loop",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "inverting-buck-boost-hot-loop-on-negative-rail",
+       "level": "topology",
+       "maturity": "verified",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "maturity-below-floor"
+      }
+     ]
+    },
+    {
+     "class": "emi",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "inverting-buck-boost-hot-loop-on-negative-rail",
+       "level": "topology",
+       "maturity": "verified",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "maturity-below-floor"
+      }
+     ]
+    },
+    {
+     "class": "return-path",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "inverting-buck-boost-hot-loop-on-negative-rail",
+       "level": "topology",
+       "maturity": "verified",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "maturity-below-floor"
+      },
+      {
+       "id": "inverting-buck-boost-ic-ground-is-negative-rail",
+       "level": "principle",
+       "maturity": "verified",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "level-below-min"
+      }
+     ]
+    },
+    {
+     "class": "thermal-via",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "inverting-buck-boost-hot-loop-on-negative-rail",
+       "level": "topology",
+       "maturity": "verified",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "maturity-below-floor"
+      }
+     ]
+    },
+    {
+     "class": "feedback",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "inverting-buck-boost-cot-ripple-injection",
+       "level": "family",
+       "maturity": "verified",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "control_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "inverting-buck-boost-feedback-rhp-zero",
+       "level": "topology",
+       "maturity": "verified",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "maturity-below-floor"
+      }
+     ]
+    },
+    {
+     "class": "feedback",
+     "min_level": "family",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "inverting-buck-boost-cot-ripple-injection",
+       "level": "family",
+       "maturity": "verified",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "control_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "inverting-buck-boost-feedback-rhp-zero",
+       "level": "topology",
+       "maturity": "verified",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "level-below-min"
+      }
+     ]
+    },
+    {
+     "class": "sequencing",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "inverting-buck-boost-level-shift-startup-clamp",
+       "level": "topology",
+       "maturity": "verified",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "maturity-below-floor"
+      }
+     ]
+    },
+    {
+     "class": "thermal",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "inverting-buck-boost-current-derating",
+       "level": "topology",
+       "maturity": "verified",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "maturity-below-floor"
+      }
+     ]
+    }
+   ],
+   "gap_reasons": [],
+   "checklist": {
+    "id": "inverting-buck-boost",
+    "maturity": "draft",
+    "floor_met": false
+   },
+   "verdict": "provisional"
+  },
+  {
+   "id": "block:ldo_3v3",
+   "kind": "block",
+   "topology": "linear-regulator",
+   "label": "ldo_3v3",
+   "operating_point": {
+    "vin_v": 4.97,
+    "vout_v": 3.3,
+    "iout_a": 0.5
+   },
+   "classes": [
+    {
+     "class": "selection",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "linear-regulator-fixed-variant-min-load",
+       "level": "family",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "variant_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "thermal",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "linear-regulator-copper-is-the-heatsink",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "level-below-min"
+      },
+      {
+       "id": "linear-regulator-tab-copper-area-theta-ja",
+       "level": "family",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "pdiss_w",
+        "cooling_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "thermal-via",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "linear-regulator-live-tab-thermal-vias",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "tab_net_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "feedback",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "linear-regulator-1117-output-cap-esr-window",
+       "level": "family",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "cout_stability_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "linear-regulator-esr-zero-compensation",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "level-below-min"
+      }
+     ]
+    },
+    {
+     "class": "decoupling",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "linear-regulator-1117-output-cap-esr-window",
+       "level": "family",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "cout_stability_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    }
+   ],
+   "gap_reasons": [],
+   "checklist": {
+    "id": "linear-regulator",
+    "maturity": "approved",
+    "floor_met": true
+   },
+   "verdict": "provisional"
+  },
+  {
+   "id": "block:ldo_12v",
+   "kind": "block",
+   "topology": "linear-regulator",
+   "label": "ldo_12v",
+   "operating_point": {
+    "vin_v": 24,
+    "vout_v": 12,
+    "iout_a": 0.004
+   },
+   "classes": [
+    {
+     "class": "selection",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "linear-regulator-fixed-variant-min-load",
+       "level": "family",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "variant_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "thermal",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "linear-regulator-copper-is-the-heatsink",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "level-below-min"
+      },
+      {
+       "id": "linear-regulator-tab-copper-area-theta-ja",
+       "level": "family",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "pdiss_w",
+        "cooling_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "thermal-via",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "linear-regulator-live-tab-thermal-vias",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "tab_net_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "feedback",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "linear-regulator-1117-output-cap-esr-window",
+       "level": "family",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "cout_stability_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "linear-regulator-esr-zero-compensation",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "level-below-min"
+      }
+     ]
+    },
+    {
+     "class": "decoupling",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "linear-regulator-1117-output-cap-esr-window",
+       "level": "family",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "cout_stability_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    }
+   ],
+   "gap_reasons": [],
+   "checklist": {
+    "id": "linear-regulator",
+    "maturity": "approved",
+    "floor_met": true
+   },
+   "verdict": "provisional"
+  },
+  {
+   "id": "block:vref",
+   "kind": "block",
+   "topology": "series-voltage-reference",
+   "label": "vref",
+   "operating_point": {
+    "vout_v": 2.5,
+    "iout_a": 0.003
+   },
+   "classes": [
+    {
+     "class": "selection",
+     "min_level": "topology",
+     "verdict": "covered",
+     "records": [
+      {
+       "id": "series-voltage-reference-error-stack",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "level-below-min"
+      },
+      {
+       "id": "series-voltage-reference-input-headroom-gate",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": true,
+       "blocker": null
+      }
+     ]
+    },
+    {
+     "class": "decoupling",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "series-voltage-reference-output-cap-window",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "output_cap_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "series-voltage-reference-switched-cap-load",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "load_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "thermal",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "series-voltage-reference-tempco-box-and-hysteresis",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "ambient_max_c"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "return-path",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "series-voltage-reference-kelvin-and-ir-drop",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "iout_ua"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "sourcing",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "series-voltage-reference-solder-shift-and-grade",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "initial_accuracy_max_pct"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    }
+   ],
+   "gap_reasons": [],
+   "checklist": {
+    "id": "series-voltage-reference",
+    "maturity": "approved",
+    "floor_met": true
+   },
+   "verdict": "provisional"
+  },
+  {
+   "id": "block:vmid",
+   "kind": "block",
+   "topology": "precision-buffer",
+   "label": "vmid",
+   "operating_point": {
+    "vout_v": 1.25,
+    "vsupply_v": 3.3
+   },
+   "classes": [
+    {
+     "class": "selection",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "precision-buffer-chopper-artifacts-into-sampler",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "amp_kind",
+        "load_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "precision-buffer-rail-to-rail-output-floor",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "vout_min_v"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "precision-buffer-riso-settling-stability-collision",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "load_kind",
+        "topology_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "precision-buffer-sar-charge-bucket-interface",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "load_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "precision-buffer-settles-not-bandwidth",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "level-below-min"
+      },
+      {
+       "id": "precision-buffer-zero-drift-source-impedance-ceiling",
+       "level": "family",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "amp_kind",
+        "rsource_ohm"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "precision-buffer-zero-drift-speed-vs-impedance-trade",
+       "level": "family",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "amp_kind",
+        "settle_window_us"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "feedback",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "precision-buffer-capacitive-load-isolation",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "topology_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "precision-buffer-riso-settling-stability-collision",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "load_kind",
+        "topology_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "precision-buffer-sar-charge-bucket-interface",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "load_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "emi",
+     "min_level": "principle",
+     "verdict": "covered",
+     "records": [
+      {
+       "id": "precision-buffer-chopper-artifacts-into-sampler",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "amp_kind",
+        "load_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "precision-buffer-pin-decoupling-and-input-routing",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": true,
+       "blocker": null
+      }
+     ]
+    },
+    {
+     "class": "decoupling",
+     "min_level": "principle",
+     "verdict": "covered",
+     "records": [
+      {
+       "id": "precision-buffer-pin-decoupling-and-input-routing",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": true,
+       "blocker": null
+      }
+     ]
+    },
+    {
+     "class": "return-path",
+     "min_level": "principle",
+     "verdict": "covered",
+     "records": [
+      {
+       "id": "precision-buffer-pin-decoupling-and-input-routing",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": true,
+       "blocker": null
+      }
+     ]
+    }
+   ],
+   "gap_reasons": [],
+   "checklist": {
+    "id": "precision-buffer",
+    "maturity": "approved",
+    "floor_met": true
+   },
+   "verdict": "provisional"
+  },
+  {
+   "id": "block:sweep_drv",
+   "kind": "block",
+   "topology": "hv-opamp-driver",
+   "label": "sweep_drv",
+   "operating_point": {
+    "vsupply_v": 79.6,
+    "vout_v": -52.5,
+    "iout_a": 0.01
+   },
+   "classes": [
+    {
+     "class": "thermal",
+     "min_level": "principle",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "hv-opamp-driver-output-stage-dissipation",
+       "level": "principle",
+       "maturity": "verified",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "maturity-below-floor"
+      },
+      {
+       "id": "hv-opamp-driver-powerpad-v-minus-copper",
+       "level": "family",
+       "maturity": "verified",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "maturity-below-floor"
+      }
+     ]
+    },
+    {
+     "class": "thermal-via",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "hv-opamp-driver-powerpad-v-minus-copper",
+       "level": "family",
+       "maturity": "verified",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "maturity-below-floor"
+      }
+     ]
+    },
+    {
+     "class": "feedback",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "hv-opamp-driver-capacitive-load-isolation",
+       "level": "family",
+       "maturity": "verified",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "maturity-below-floor"
+      }
+     ]
+    },
+    {
+     "class": "selection",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "hv-opamp-driver-output-swing-and-cm-headroom",
+       "level": "family",
+       "maturity": "verified",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "maturity-below-floor"
+      }
+     ]
+    },
+    {
+     "class": "sequencing",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "hv-opamp-driver-enable-flag-logic-reference",
+       "level": "family",
+       "maturity": "verified",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "maturity-below-floor"
+      }
+     ]
+    },
+    {
+     "class": "decoupling",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "hv-opamp-driver-supply-bypass-rating",
+       "level": "family",
+       "maturity": "verified",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "maturity-below-floor"
+      }
+     ]
+    },
+    {
+     "class": "esd",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "hv-opamp-driver-pin-clamp-current-limit",
+       "level": "family",
+       "maturity": "verified",
+       "envelope": "inside",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "maturity-below-floor"
+      }
+     ]
+    },
+    {
+     "class": "creepage",
+     "min_level": "principle",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "hv-opamp-driver-hv-pin-spacing-guard",
+       "level": "principle",
+       "maturity": "verified",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "maturity-below-floor"
+      }
+     ]
+    }
+   ],
+   "gap_reasons": [],
+   "checklist": {
+    "id": "hv-opamp-driver",
+    "maturity": "draft",
+    "floor_met": false
+   },
+   "verdict": "provisional"
+  },
+  {
+   "id": "block:shunt_amp",
+   "kind": "block",
+   "topology": "inamp",
+   "label": "shunt_amp",
+   "operating_point": {
+    "vcm_v": -55,
+    "vsupply_v": 24
+   },
+   "classes": [
+    {
+     "class": "selection",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "inamp-gain-partition-first-stage",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "gain_split_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "inamp-headroom-escape-gain-in-difference-amp",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "inamp_arch_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "inamp-internal-node-headroom-inequalities",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "inamp_arch_kind",
+        "vs_v"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "inamp-internal-node-saturation",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "level-below-min"
+      }
+     ]
+    },
+    {
+     "class": "feedback",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "inamp-ref-pin-drive-impedance",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "inamp_arch_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "diff-pair",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "inamp-cmrr-over-frequency-and-source-imbalance",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "f_signal_hz"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "inamp-gain-pin-and-input-node-parasitics",
+       "level": "topology",
+       "maturity": "verified",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "f_signal_hz"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "inamp-input-network-differential-cap-dominance",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "level-below-min"
+      }
+     ]
+    },
+    {
+     "class": "decoupling",
+     "min_level": "principle",
+     "verdict": "covered",
+     "records": [
+      {
+       "id": "inamp-supply-decoupling-and-local-ground",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": true,
+       "blocker": null
+      }
+     ]
+    },
+    {
+     "class": "return-path",
+     "min_level": "principle",
+     "verdict": "covered",
+     "records": [
+      {
+       "id": "in-bias-current-return-path",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": true,
+       "blocker": null
+      },
+      {
+       "id": "inamp-supply-decoupling-and-local-ground",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": true,
+       "blocker": null
+      }
+     ]
+    }
+   ],
+   "gap_reasons": [],
+   "checklist": {
+    "id": "inamp",
+    "maturity": "approved",
+    "floor_met": true
+   },
+   "verdict": "provisional"
+  },
+  {
+   "id": "block:probe_div",
+   "kind": "block",
+   "topology": "resistive-attenuator",
+   "label": "probe_div",
+   "operating_point": {
+    "vin_v": -58,
+    "vout_v": 0.56
+   },
+   "classes": [
+    {
+     "class": "selection",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "resistive-attenuator-ratio-from-relative-specs",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "level-below-min"
+      },
+      {
+       "id": "resistive-attenuator-tcr-tracking-not-absolute-tcr",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "ambient_max_c"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "thermal",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "resistive-attenuator-self-heating-and-gradient",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "pdiss_w"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "resistive-attenuator-tcr-tracking-not-absolute-tcr",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "ambient_max_c"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "creepage",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "resistive-attenuator-high-z-tap-guard-and-leakage",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "rthev_ohm"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "feedback",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "resistive-attenuator-loading-source-and-load",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "rtot_ohm"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "return-path",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "resistive-attenuator-bottom-node-is-a-reference",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "coupling_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "constraints-emission",
+     "min_level": "principle",
+     "verdict": "gap",
+     "records": []
+    }
+   ],
+   "gap_reasons": [],
+   "checklist": {
+    "id": "resistive-attenuator",
+    "maturity": "approved",
+    "floor_met": true
+   },
+   "verdict": "gap"
+  },
+  {
+   "id": "block:adc",
+   "kind": "block",
+   "topology": "sar-adc",
+   "label": "adc",
+   "operating_point": {
+    "vsupply_v": 3.3,
+    "fs_khz": 4
+   },
+   "classes": [
+    {
+     "class": "selection",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "sar-adc-acquisition-charge-transfer",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "level-below-min"
+      },
+      {
+       "id": "sar-adc-input-settling-and-source-impedance",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "source_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "sar-adc-reference-sets-the-gain",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "calibration_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "decoupling",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "sar-adc-reference-bypass-and-recharge",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "reference_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "sar-adc-supply-bypass-and-rail-isolation",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "pdiss_w"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "power-loop",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "sar-adc-reference-charge-loop",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "reference_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "return-path",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "sar-adc-analog-ground-and-remote-sense",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "board_layers"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "emi",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "sar-adc-high-z-node-vs-digital-aggressors",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "error_budget_mv"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "sequencing",
+     "min_level": "principle",
+     "verdict": "covered",
+     "records": [
+      {
+       "id": "sar-adc-conversion-window-noise-timing",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": true,
+       "blocker": null
+      }
+     ]
+    },
+    {
+     "class": "constraints-emission",
+     "min_level": "principle",
+     "verdict": "covered",
+     "records": [
+      {
+       "id": "sar-adc-constraints-emission",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": true,
+       "blocker": null
+      }
+     ]
+    }
+   ],
+   "gap_reasons": [],
+   "checklist": {
+    "id": "sar-adc",
+    "maturity": "approved",
+    "floor_met": true
+   },
+   "verdict": "provisional"
+  },
+  {
+   "id": "block:mcu",
+   "kind": "block",
+   "topology": "mcu",
+   "label": "mcu",
+   "operating_point": {
+    "vsupply_v": 3.3
+   },
+   "classes": [
+    {
+     "class": "decoupling",
+     "min_level": "principle",
+     "verdict": "covered",
+     "records": [
+      {
+       "id": "mcu-decoupler-is-the-local-source",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": true,
+       "blocker": null
+      },
+      {
+       "id": "mcu-supply-pin-pair-decoupling",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": true,
+       "blocker": null
+      }
+     ]
+    },
+    {
+     "class": "selection",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "mcu-boot-select-strap-stm32f0",
+       "level": "family",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "boot_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      },
+      {
+       "id": "mcu-reset-sampled-pin-audit",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "level-below-min"
+      },
+      {
+       "id": "mcu-swd-port-live-at-reset-stm32f0",
+       "level": "family",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "debug_kind",
+        "reset_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "sequencing",
+     "min_level": "principle",
+     "verdict": "covered",
+     "records": [
+      {
+       "id": "mcu-analog-rail-tracks-digital-rail",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": true,
+       "blocker": null
+      }
+     ]
+    },
+    {
+     "class": "return-path",
+     "min_level": "principle",
+     "verdict": "covered",
+     "records": [
+      {
+       "id": "mcu-decoupler-is-the-local-source",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": true,
+       "blocker": null
+      },
+      {
+       "id": "mcu-supply-return-continuity",
+       "level": "principle",
+       "maturity": "approved",
+       "envelope": "n/a",
+       "unknown_dims": [],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": true,
+       "blocker": null
+      }
+     ]
+    },
+    {
+     "class": "thermal",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "mcu-package-power-budget",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "ambient_max_c"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    }
+   ],
+   "gap_reasons": [],
+   "checklist": {
+    "id": "mcu",
+    "maturity": "approved",
+    "floor_met": true
+   },
+   "verdict": "provisional"
+  },
+  {
+   "id": "block:leds",
+   "kind": "block",
+   "topology": "led-indicator",
+   "label": "leds",
+   "operating_point": {
+    "vsupply_v": 3.3
+   },
+   "classes": [
+    {
+     "class": "selection",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "led-indicator-series-resistor-sizing",
+       "level": "topology",
+       "maturity": "verified",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "iout_a"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    }
+   ],
+   "gap_reasons": [],
+   "checklist": {
+    "id": "led-indicator",
+    "maturity": "verified",
+    "floor_met": true
+   },
+   "verdict": "provisional"
+  },
+  {
+   "id": "interface:usb",
+   "kind": "interface",
+   "interface": "usb",
+   "operating_point": {
+    "impedance_ohm": 90,
+    "vsupply_v": 5
+   },
+   "classes": [
+    {
+     "class": "diff-pair",
+     "min_level": "topology",
+     "verdict": "gap",
+     "records": []
+    },
+    {
+     "class": "return-path",
+     "min_level": "topology",
+     "verdict": "gap",
+     "records": []
+    },
+    {
+     "class": "emi",
+     "min_level": "topology",
+     "verdict": "gap",
+     "records": []
+    },
+    {
+     "class": "esd",
+     "min_level": "topology",
+     "verdict": "gap",
+     "records": []
+    },
+    {
+     "class": "decoupling",
+     "min_level": "topology",
+     "verdict": "gap",
+     "records": []
+    },
+    {
+     "class": "inrush",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "buck-upstream-inrush-limit",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "source_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "selection",
+     "min_level": "topology",
+     "verdict": "provisional",
+     "records": [
+      {
+       "id": "buck-upstream-inrush-limit",
+       "level": "topology",
+       "maturity": "approved",
+       "envelope": "unknown",
+       "unknown_dims": [
+        "source_kind"
+       ],
+       "outside_dims": [],
+       "via": "keys",
+       "satisfies": false,
+       "blocker": "envelope-unknown"
+      }
+     ]
+    },
+    {
+     "class": "constraints-emission",
+     "min_level": "principle",
+     "verdict": "gap",
+     "records": []
+    }
+   ],
+   "gap_reasons": [],
+   "checklist": {
+    "id": "usb-fs",
+    "maturity": "approved",
+    "floor_met": true
+   },
+   "verdict": "gap"
+  }
+ ],
+ "gaps": [
+  {
+   "slot": "block:probe_div",
+   "kind": "block",
+   "topology": "resistive-attenuator",
+   "operating_point": {
+    "vin_v": -58,
+    "vout_v": 0.56
+   },
+   "missing": [
+    {
+     "class": "constraints-emission",
+     "min_level": "principle"
+    }
+   ],
+   "reasons": [
+    "no record satisfies the class at this operating point and maturity floor"
+   ],
+   "related_records": [
+    "resistive-attenuator-bottom-node-is-a-reference",
+    "resistive-attenuator-high-z-tap-guard-and-leakage",
+    "resistive-attenuator-loading-source-and-load",
+    "resistive-attenuator-ratio-from-relative-specs",
+    "resistive-attenuator-self-heating-and-gradient",
+    "resistive-attenuator-tcr-tracking-not-absolute-tcr"
+   ],
+   "principle_parents": [
+    "buck-constraints-emission",
+    "buck-constraints-emission-layout-groups",
+    "in-constraints-emission",
+    "sar-adc-constraints-emission"
+   ],
+   "task": "research block 'resistive-attenuator': populate constraints-emission (application delta only - principle parents exist)"
+  },
+  {
+   "slot": "interface:usb",
+   "kind": "interface",
+   "interface": "usb",
+   "operating_point": {
+    "impedance_ohm": 90,
+    "vsupply_v": 5
+   },
+   "missing": [
+    {
+     "class": "diff-pair",
+     "min_level": "topology"
+    },
+    {
+     "class": "return-path",
+     "min_level": "topology"
+    },
+    {
+     "class": "emi",
+     "min_level": "topology"
+    },
+    {
+     "class": "esd",
+     "min_level": "topology"
+    },
+    {
+     "class": "decoupling",
+     "min_level": "topology"
+    },
+    {
+     "class": "constraints-emission",
+     "min_level": "principle"
+    }
+   ],
+   "reasons": [
+    "no record satisfies the class at this operating point and maturity floor"
+   ],
+   "related_records": [
+    "buck-upstream-inrush-limit"
+   ],
+   "principle_parents": [
+    "buck-constraints-emission",
+    "buck-constraints-emission-layout-groups",
+    "buck-input-hot-loop",
+    "in-aggressor-separation",
+    "in-bias-current-return-path",
+    "in-constraints-emission",
+    "inamp-input-network-differential-cap-dominance",
+    "inamp-supply-decoupling-and-local-ground",
+    "inverting-buck-boost-ic-ground-is-negative-rail",
+    "mcu-decoupler-is-the-local-source",
+    "mcu-supply-pin-pair-decoupling",
+    "mcu-supply-return-continuity",
+    "precision-buffer-pin-decoupling-and-input-routing",
+    "sar-adc-constraints-emission",
+    "swd-debug-port-unkeyed-header-pin-order"
+   ],
+   "task": "research interface 'usb': populate diff-pair, return-path, emi, esd, decoupling, constraints-emission (application delta only - principle parents exist)"
+  }
+ ],
+ "warnings": [],
+ "workspace_records": [
+  "hv-opamp-driver-capacitive-load-isolation",
+  "hv-opamp-driver-enable-flag-logic-reference",
+  "hv-opamp-driver-hv-pin-spacing-guard",
+  "hv-opamp-driver-output-stage-dissipation",
+  "hv-opamp-driver-output-swing-and-cm-headroom",
+  "hv-opamp-driver-pin-clamp-current-limit",
+  "hv-opamp-driver-powerpad-v-minus-copper",
+  "hv-opamp-driver-supply-bypass-rating",
+  "inverting-buck-boost-cio-cout-capacitors",
+  "inverting-buck-boost-cot-ripple-injection",
+  "inverting-buck-boost-current-derating",
+  "inverting-buck-boost-feedback-rhp-zero",
+  "inverting-buck-boost-hot-loop-on-negative-rail",
+  "inverting-buck-boost-ic-ground-is-negative-rail",
+  "inverting-buck-boost-level-shift-startup-clamp",
+  "inverting-buck-boost-vin-plus-vout-budget"
+ ],
+ "workspace_checklists": [
+  "hv-opamp-driver",
+  "inverting-buck-boost"
+ ],
+ "draft_unverified": [],
+ "mapping_applied": null,
+ "mapping_request": {
+  "schema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "hwde coverage mapping (agent output)",
+   "type": "object",
+   "required": [
+    "mappings"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "mappings": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "record",
+       "slot",
+       "class",
+       "why"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "record": {
+        "type": "string",
+        "minLength": 1
+       },
+       "slot": {
+        "type": "string",
+        "minLength": 1
+       },
+       "class": {
+        "type": "string",
+        "minLength": 1
+       },
+       "why": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+       }
+      }
+     }
+    },
+    "note": {
+     "type": "string",
+     "maxLength": 600
+    }
+   }
+  },
+  "instructions": "Map records to slots for ONE class each - only edges you can justify from the record's prose. You classify; you do NOT decide sufficiency, coverage or maturity. Output the JSON shape in `schema`; the coverage run validates it and refuses unknown records/slots or classes the record does not carry.",
+  "slots": [
+   {
+    "id": "block:buck_5v",
+    "kind": "block",
+    "topology": "buck",
+    "operating_point": {
+     "vin_v": 24,
+     "vout_v": 4.97,
+     "iout_a": 0.5,
+     "fsw_khz": 500,
+     "switching_kind": "hard"
+    },
+    "required_classes": [
+     "selection",
+     "power-loop",
+     "emi",
+     "feedback",
+     "decoupling",
+     "return-path",
+     "thermal-via",
+     "inrush",
+     "sequencing",
+     "constraints-emission"
+    ],
+    "unmet_classes": [
+     "decoupling",
+     "return-path",
+     "thermal-via",
+     "inrush"
+    ]
+   },
+   {
+    "id": "block:inv_neg",
+    "kind": "block",
+    "topology": "inverting-buck-boost",
+    "operating_point": {
+     "vin_v": 24,
+     "vout_v": -55.6,
+     "iout_a": 0.05,
+     "fsw_khz": 300,
+     "switching_kind": "hard"
+    },
+    "required_classes": [
+     "selection",
+     "selection",
+     "decoupling",
+     "power-loop",
+     "emi",
+     "return-path",
+     "thermal-via",
+     "feedback",
+     "feedback",
+     "sequencing",
+     "thermal"
+    ],
+    "unmet_classes": [
+     "selection",
+     "selection",
+     "decoupling",
+     "power-loop",
+     "emi",
+     "return-path",
+     "thermal-via",
+     "feedback",
+     "feedback",
+     "sequencing",
+     "thermal"
+    ]
+   },
+   {
+    "id": "block:ldo_3v3",
+    "kind": "block",
+    "topology": "linear-regulator",
+    "operating_point": {
+     "vin_v": 4.97,
+     "vout_v": 3.3,
+     "iout_a": 0.5
+    },
+    "required_classes": [
+     "selection",
+     "thermal",
+     "thermal-via",
+     "feedback",
+     "decoupling"
+    ],
+    "unmet_classes": [
+     "selection",
+     "thermal",
+     "thermal-via",
+     "feedback",
+     "decoupling"
+    ]
+   },
+   {
+    "id": "block:ldo_12v",
+    "kind": "block",
+    "topology": "linear-regulator",
+    "operating_point": {
+     "vin_v": 24,
+     "vout_v": 12,
+     "iout_a": 0.004
+    },
+    "required_classes": [
+     "selection",
+     "thermal",
+     "thermal-via",
+     "feedback",
+     "decoupling"
+    ],
+    "unmet_classes": [
+     "selection",
+     "thermal",
+     "thermal-via",
+     "feedback",
+     "decoupling"
+    ]
+   },
+   {
+    "id": "block:vref",
+    "kind": "block",
+    "topology": "series-voltage-reference",
+    "operating_point": {
+     "vout_v": 2.5,
+     "iout_a": 0.003
+    },
+    "required_classes": [
+     "selection",
+     "decoupling",
+     "thermal",
+     "return-path",
+     "sourcing"
+    ],
+    "unmet_classes": [
+     "decoupling",
+     "thermal",
+     "return-path",
+     "sourcing"
+    ]
+   },
+   {
+    "id": "block:vmid",
+    "kind": "block",
+    "topology": "precision-buffer",
+    "operating_point": {
+     "vout_v": 1.25,
+     "vsupply_v": 3.3
+    },
+    "required_classes": [
+     "selection",
+     "feedback",
+     "emi",
+     "decoupling",
+     "return-path"
+    ],
+    "unmet_classes": [
+     "selection",
+     "feedback"
+    ]
+   },
+   {
+    "id": "block:sweep_drv",
+    "kind": "block",
+    "topology": "hv-opamp-driver",
+    "operating_point": {
+     "vsupply_v": 79.6,
+     "vout_v": -52.5,
+     "iout_a": 0.01
+    },
+    "required_classes": [
+     "thermal",
+     "thermal-via",
+     "feedback",
+     "selection",
+     "sequencing",
+     "decoupling",
+     "esd",
+     "creepage"
+    ],
+    "unmet_classes": [
+     "thermal",
+     "thermal-via",
+     "feedback",
+     "selection",
+     "sequencing",
+     "decoupling",
+     "esd",
+     "creepage"
+    ]
+   },
+   {
+    "id": "block:shunt_amp",
+    "kind": "block",
+    "topology": "inamp",
+    "operating_point": {
+     "vcm_v": -55,
+     "vsupply_v": 24
+    },
+    "required_classes": [
+     "selection",
+     "feedback",
+     "diff-pair",
+     "decoupling",
+     "return-path"
+    ],
+    "unmet_classes": [
+     "selection",
+     "feedback",
+     "diff-pair"
+    ]
+   },
+   {
+    "id": "block:probe_div",
+    "kind": "block",
+    "topology": "resistive-attenuator",
+    "operating_point": {
+     "vin_v": -58,
+     "vout_v": 0.56
+    },
+    "required_classes": [
+     "selection",
+     "thermal",
+     "creepage",
+     "feedback",
+     "return-path",
+     "constraints-emission"
+    ],
+    "unmet_classes": [
+     "selection",
+     "thermal",
+     "creepage",
+     "feedback",
+     "return-path",
+     "constraints-emission"
+    ]
+   },
+   {
+    "id": "block:adc",
+    "kind": "block",
+    "topology": "sar-adc",
+    "operating_point": {
+     "vsupply_v": 3.3,
+     "fs_khz": 4
+    },
+    "required_classes": [
+     "selection",
+     "decoupling",
+     "power-loop",
+     "return-path",
+     "emi",
+     "sequencing",
+     "constraints-emission"
+    ],
+    "unmet_classes": [
+     "selection",
+     "decoupling",
+     "power-loop",
+     "return-path",
+     "emi"
+    ]
+   },
+   {
+    "id": "block:mcu",
+    "kind": "block",
+    "topology": "mcu",
+    "operating_point": {
+     "vsupply_v": 3.3
+    },
+    "required_classes": [
+     "decoupling",
+     "selection",
+     "sequencing",
+     "return-path",
+     "thermal"
+    ],
+    "unmet_classes": [
+     "selection",
+     "thermal"
+    ]
+   },
+   {
+    "id": "block:leds",
+    "kind": "block",
+    "topology": "led-indicator",
+    "operating_point": {
+     "vsupply_v": 3.3
+    },
+    "required_classes": [
+     "selection"
+    ],
+    "unmet_classes": [
+     "selection"
+    ]
+   },
+   {
+    "id": "interface:usb",
+    "kind": "interface",
+    "interface": "usb",
+    "operating_point": {
+     "impedance_ohm": 90,
+     "vsupply_v": 5
+    },
+    "required_classes": [
+     "diff-pair",
+     "return-path",
+     "emi",
+     "esd",
+     "decoupling",
+     "inrush",
+     "selection",
+     "constraints-emission"
+    ],
+    "unmet_classes": [
+     "diff-pair",
+     "return-path",
+     "emi",
+     "esd",
+     "decoupling",
+     "inrush",
+     "selection",
+     "constraints-emission"
+    ]
+   }
+  ],
+  "candidates": [
+   {
+    "id": "buck-bst-fb-output-caps",
+    "level": "family",
+    "maturity": "approved",
+    "classes": [
+     "feedback",
+     "decoupling"
+    ],
+    "applies": {
+     "topologies": [
+      "buck"
+     ],
+     "packages": [],
+     "interfaces": []
+    },
+    "prose_head": "BST: integrated-FET parts need the 100 nF BST-SW cap - it is required, not optional (DS41326 s13); confirm value/rating in the family datasheet. FB TRAP (cost a near-miss once): FIXED-output family members tie FB straight to the output sens"
+   },
+   {
+    "id": "buck-cin-co-ground-separation",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "power-loop",
+     "emi"
+    ],
+    "applies": {
+     "topologies": [
+      "buck"
+     ],
+     "packages": [],
+     "interfaces": []
+    },
+    "prose_head": "Two ROHM measurements the generic hot-loop rule does not carry: (1) shortening the CBYPASS wiring EVEN BY 1 mm is worth it - the HF bypass supplies the steepest edge of the switch current, and its loop inductance sets the VIN-pin voltage no"
+   },
+   {
+    "id": "buck-cmode-inductor-window",
+    "level": "family",
+    "maturity": "approved",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "buck"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "\"Take the next standard value up\" is only half true on a current-mode part: the inductor is bounded on BOTH sides by the modulator. Floor: the datasheet prints L >= 0.28 * Vout / fsw - 3.5 uH at 5 V and 400 kHz - and below it the loop is no"
+   },
+   {
+    "id": "buck-cmode-internal-comp-cout-window",
+    "level": "family",
+    "maturity": "approved",
+    "classes": [
+     "feedback"
+    ],
+    "applies": {
+     "topologies": [
+      "buck"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "A peak-current-mode part with FIXED internal compensation does not just have a minimum output capacitance - it has a WINDOW, and the ceiling is the half designers forget. Floor: the load-transient equation yields both a minimum C_OUT and a "
+   },
+   {
+    "id": "buck-constraints-emission",
+    "level": "principle",
+    "maturity": "approved",
+    "classes": [
+     "constraints-emission"
+    ],
+    "applies": {
+     "topologies": [
+      "buck"
+     ],
+     "packages": [],
+     "interfaces": []
+    },
+    "prose_head": "What a buck block must emit into constraints.json for the pipeline: (1) power entries with current_a from the RAIL BUDGET (consumer sum + ~30% headroom, rounded to a design ceiling) and dt_c from ambient; (2) a thermal entry when regulator "
+   },
+   {
+    "id": "buck-constraints-emission-layout-groups",
+    "level": "principle",
+    "maturity": "approved",
+    "classes": [
+     "constraints-emission"
+    ],
+    "applies": {
+     "topologies": [
+      "buck"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "What a buck block must hand downstream beyond the generic power, thermal and blocks entries, because nothing later can infer it. (1) The thermal entry needs a COPPER-AREA target next to the watts: effective RthetaJA is set by copper area, l"
+   },
+   {
+    "id": "buck-dc-input-hot-plug-overshoot",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "inrush"
+    ],
+    "applies": {
+     "topologies": [
+      "buck"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "A bench supply or DC adapter imposes no bulk-capacitance budget the way USB, PD or PoE do - that is buck-upstream-inrush-limit's case. What bounds a dc-input board is the hot-plug transient: lead resistance and inductance in series with a l"
+   },
+   {
+    "id": "buck-en-softstart-sequencing",
+    "level": "principle",
+    "maturity": "approved",
+    "classes": [
+     "sequencing"
+    ],
+    "applies": {
+     "topologies": [
+      "buck"
+     ],
+     "packages": [],
+     "interfaces": []
+    },
+    "prose_head": "Check the EN pin's OWN behavior before adding parts: many parts auto-start (AP63203: internal 1.5 uA pull-up - tie to VIN or float; adding a divider is wasted parts). When EN is used as a UVLO divider, mind the two traps the sbuck run hit: "
+   },
+   {
+    "id": "buck-ep-agnd-thermal-via-array",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "thermal-via",
+     "return-path"
+    ],
+    "applies": {
+     "topologies": [
+      "buck"
+     ],
+     "packages": [
+      "SO-8-EP",
+      "HSOIC-8",
+      "DDA"
+     ],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "On the 8-pin HSOIC the exposed pad is not just a heatsink. The pin table names it AGND - the ground reference for the internal references and logic - and states that ALL electrical parameters are measured with respect to it, so the via arra"
+   },
+   {
+    "id": "buck-fb-route-rules",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "feedback"
+    ],
+    "applies": {
+     "topologies": [
+      "buck"
+     ],
+     "packages": [],
+     "interfaces": []
+    },
+    "prose_head": "The feedback route needs the most attention of any signal wire - noise here becomes output-voltage error and instability. ROHM's four rules (fig 7-a): (a) the FB pin is high impedance - connect the divider network with a SHORT wire at the p"
+   },
+   {
+    "id": "buck-freewheel-diode-snubber-placement",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "power-loop",
+     "emi"
+    ],
+    "applies": {
+     "topologies": [
+      "buck"
+     ],
+     "packages": [],
+     "interfaces": []
+    },
+    "prose_head": "Async buck (free-wheel diode) placement rules: the diode must sit CLOSE and on the SAME surface as the IC terminals, wired short and wide, connected directly to the IC's GND and SW terminals - distance adds wiring inductance whose spike noi"
+   },
+   {
+    "id": "buck-inductor-copper-and-gnd-void",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "emi"
+    ],
+    "applies": {
+     "topologies": [
+      "buck"
+     ],
+     "packages": [],
+     "interfaces": []
+    },
+    "prose_head": "Inductor region rules (ROHM s5): place L close to the IC but NOT as close as the input cap; do NOT expand the SW/inductor copper beyond what current needs - enlarged copper works as an antenna (EMI), even though instinct says more copper = "
+   },
+   {
+    "id": "buck-inductor-selection",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "buck"
+     ],
+     "packages": [],
+     "interfaces": []
+    },
+    "prose_head": "The three inductor rules every run re-derived from scratch. L VALUE: start from the vendor's recommended-components table row for your Vout; the next STANDARD value up is usually right - light-load efficiency improves with larger L (DS41326"
+   },
+   {
+    "id": "buck-input-hot-loop",
+    "level": "principle",
+    "maturity": "approved",
+    "classes": [
+     "power-loop",
+     "emi"
+    ],
+    "applies": {
+     "topologies": [
+      "buck"
+     ],
+     "packages": [],
+     "interfaces": []
+    },
+    "prose_head": "Layout rule #1 for every buck: the input cap carries the DISCONTINUOUS switch current. C_IN plus a 100 nF HF bypass AT the VIN pin, on the SAME layer as the IC; the C_IN -> VIN -> GND -> C_IN loop must be the shortest loop on the board; SW-"
+   },
+   {
+    "id": "buck-integrated-fet-bypass-trio",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "decoupling"
+    ],
+    "applies": {
+     "topologies": [
+      "buck"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "An integrated-FET regulator hides the power switches but exposes THREE high-di/dt bypass loops, and all three are short-loop items at their own pins. (1) Input: a minimum of 10 uF of ceramic, rated for at least the maximum input voltage and"
+   },
+   {
+    "id": "buck-power-ground-isolation",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "return-path",
+     "power-loop"
+    ],
+    "applies": {
+     "topologies": [
+      "buck"
+     ],
+     "packages": [],
+     "interfaces": []
+    },
+    "prose_head": "Ground strategy (ROHM s8): analog small-signal ground and power ground must be ISOLATED, and power ground laid on the TOP layer without splitting is the ideal - dropping an isolated power ground to the bottom layer through vias adds via R a"
+   },
+   {
+    "id": "buck-selection-ladder",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "buck"
+     ],
+     "packages": [],
+     "interfaces": []
+    },
+    "prose_head": "Regulator-type ladder, one line of tradeoff each; if the brief names a part the named part stands (record the alternative as an override option). (1) Integrated synchronous buck is the DEFAULT at <= ~60 V input and <= ~3 A: no catch diode, "
+   },
+   {
+    "id": "buck-switch-node-containment",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "emi"
+    ],
+    "applies": {
+     "topologies": [
+      "buck"
+     ],
+     "packages": [],
+     "interfaces": []
+    },
+    "prose_head": "Keep SW copper as small as electrically possible and treat SW + L as an AGGRESSOR: lumina-par's 2.4 GHz antenna 11 mm from a switch node drove a 4-layer stackup + containment plan; usb-buck keeps the USB pair away from SW/L per ST AN4879 3."
+   },
+   {
+    "id": "buck-sync-hot-loop-cin-placement",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "power-loop",
+     "emi"
+    ],
+    "applies": {
+     "topologies": [
+      "buck"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "In a synchronous buck the commutating loop is C_IN -> high-side FET -> low-side FET -> back to C_IN, and in an integrated-FET part BOTH switches sit inside the package: SNVA721A fig 3 shades exactly that as the \"loop area with discontinuous"
+   },
+   {
+    "id": "buck-thermal-via-and-via-current",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "thermal-via"
+    ],
+    "applies": {
+     "topologies": [
+      "buck"
+     ],
+     "packages": [
+      "HTSOP-J8",
+      "SO-8-EP",
+      "SO-8EP"
+     ],
+     "interfaces": []
+    },
+    "prose_head": "Thermal vias under an exposed-pad regulator (ROHM s4, HTSOP-J8 numbers generalize to EP packages): small drill - 0.3 mm inner diameter - so the via can FILL with solder; larger drills suck solder away from the joint at reflow (solder-wickin"
+   },
+   {
+    "id": "buck-two-layer-ground-shield-continuity",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "emi",
+     "return-path"
+    ],
+    "applies": {
+     "topologies": [
+      "buck"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "Three boards with identical top and bottom layouts, materials and operating conditions were scanned for radiated EMI: a 2-layer board with no ground-plane shielding peaked at 34 dBuV/m; a 4-layer board with two unbroken mid-layer ground pla"
+   },
+   {
+    "id": "buck-upstream-inrush-limit",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "inrush",
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "buck"
+     ],
+     "interfaces": [
+      "usb",
+      "usb-fs",
+      "usb-pd",
+      "poe"
+     ],
+     "packages": []
+    },
+    "prose_head": "Upstream bulk limit trap: a buck's input capacitance is bounded by the SOURCE, not by the buck. USB 2.0 allows 10 uF || 44 ohm at attach (spec s7.2.4.1); a USB-PD sink is allowed 100 uF under contract (cSnkBulkPd); PoE has its own inrush en"
+   },
+   {
+    "id": "cot-ripple-injection-raises-vout",
+    "level": "family",
+    "maturity": "approved",
+    "classes": [
+     "feedback"
+    ],
+    "applies": {
+     "topologies": [
+      "buck"
+     ],
+     "packages": [],
+     "interfaces": []
+    },
+    "prose_head": "A constant-on-time regulator ends its off-time when FB falls back through VREF, so it regulates the VALLEY of FB, not its average. With Type 3 injection the ramp is AC-coupled into FB and its mean is genuinely zero, so FB_dc = VREF + Vramp/"
+   },
+   {
+    "id": "hv-opamp-driver-capacitive-load-isolation",
+    "level": "family",
+    "maturity": "verified",
+    "classes": [
+     "feedback"
+    ],
+    "applies": {
+     "topologies": [
+      "hv-opamp-driver"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": [
+      "OPA455"
+     ]
+    },
+    "prose_head": "The OPA455 is unity-gain stable (opa455 p19 7.3) and specified to drive 200 pF (p6 CLOAD). Its open-loop output impedance is about 75-90 ohm (p6: 90 ohm at 1 MHz; p13 fig 6-27 ~75 ohm flat above a few hundred Hz), which with load capacitanc"
+   },
+   {
+    "id": "hv-opamp-driver-enable-flag-logic-reference",
+    "level": "family",
+    "maturity": "verified",
+    "classes": [
+     "sequencing"
+    ],
+    "applies": {
+     "topologies": [
+      "hv-opamp-driver"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": [
+      "OPA455"
+     ]
+    },
+    "prose_head": "The OPA455's logic pins float with E/D Com (pin 1): E/D is active-high versus E/D Com and the Status Flag is an open-drain output referenced to E/D Com (opa455 p3). E/D Com may sit anywhere from V- to (V+)-6 V when VS < 106 V, or V- to (V-)"
+   },
+   {
+    "id": "hv-opamp-driver-hv-pin-spacing-guard",
+    "level": "principle",
+    "maturity": "verified",
+    "classes": [
+     "creepage"
+    ],
+    "applies": {
+     "topologies": [
+      "hv-opamp-driver"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "In an HV op-amp driver the package sets tight spacings between nets far apart in voltage. The OPA455 SO-8 PowerPAD has V- on pin 4 next to +IN (pin 3) in the same row, V+ on pin 7 between OUT and E/D, and an exposed pad tied to V- under the"
+   },
+   {
+    "id": "hv-opamp-driver-output-stage-dissipation",
+    "level": "principle",
+    "maturity": "verified",
+    "classes": [
+     "thermal"
+    ],
+    "applies": {
+     "topologies": [
+      "hv-opamp-driver"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "An op amp's output stage dissipates the load current times the voltage across the conducting transistor: sourcing, V_CE = (V+) - V_O (sboa022 p1 fig 1); the OPA455 datasheet states the same for DC, P_D = I_L x (V_S - V_O) (opa455 p29 10.1.5"
+   },
+   {
+    "id": "hv-opamp-driver-output-swing-and-cm-headroom",
+    "level": "family",
+    "maturity": "verified",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "hv-opamp-driver"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": [
+      "OPA455"
+     ]
+    },
+    "prose_head": "Two different limits bound an OPA455 stage. Output swing: specified at VS = +/-75 V as (V-)+3 V / (V+)-1.5 V into 10 kohm and (V-)+5 V / (V+)-3 V into 5 kohm (opa455 p6); the open-loop-gain test holds the output within 3 V of each rail (p5)"
+   },
+   {
+    "id": "hv-opamp-driver-pin-clamp-current-limit",
+    "level": "family",
+    "maturity": "verified",
+    "classes": [
+     "esd"
+    ],
+    "applies": {
+     "topologies": [
+      "hv-opamp-driver"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": [
+      "OPA455"
+     ]
+    },
+    "prose_head": "Every signal pin of the OPA455 - both inputs, the Status Flag, E/D, E/D Com and the output - is diode-clamped to the supply rails; a signal more than 0.3 V beyond a rail must be current-limited to 10 mA (opa455 p4 6.1 and note 2; input curr"
+   },
+   {
+    "id": "hv-opamp-driver-powerpad-v-minus-copper",
+    "level": "family",
+    "maturity": "verified",
+    "classes": [
+     "thermal-via",
+     "thermal"
+    ],
+    "applies": {
+     "topologies": [
+      "hv-opamp-driver"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": [
+      "OPA455"
+     ]
+    },
+    "prose_head": "The OPA455 PowerPAD is internally connected to V- and must be soldered to copper at V-, even at low dissipation (opa455 p3 table 5-1, p27 note). So the heat-spreading copper is a pour at the NEGATIVE SUPPLY - on a split supply it is a high-"
+   },
+   {
+    "id": "hv-opamp-driver-supply-bypass-rating",
+    "level": "family",
+    "maturity": "verified",
+    "classes": [
+     "decoupling"
+    ],
+    "applies": {
+     "topologies": [
+      "hv-opamp-driver"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": [
+      "OPA455"
+     ]
+    },
+    "prose_head": "The OPA455 needs at least 0.1 uF of bypass on each supply, with a voltage rating suitable for the high supply across the full temperature range (opa455 p27, section 9 Power Supply Recommendations). The layout example places the bypass capac"
+   },
+   {
+    "id": "in-aggressor-separation",
+    "level": "principle",
+    "maturity": "verified",
+    "classes": [
+     "emi"
+    ],
+    "applies": {
+     "topologies": [],
+     "packages": [],
+     "interfaces": [
+      "in"
+     ],
+     "parts": []
+    },
+    "prose_head": "Vendor practice, read from a precision sensor board (01258b p17): \"Sensor traces are separated from power (top layer) and digital (bottom layer) traces to reduce crosstalk\"; the amplifier is placed \"as close to the sensor as possible\" and o"
+   },
+   {
+    "id": "in-bias-current-return-path",
+    "level": "principle",
+    "maturity": "approved",
+    "classes": [
+     "return-path"
+    ],
+    "applies": {
+     "topologies": [
+      "inamp"
+     ],
+     "packages": [],
+     "interfaces": [
+      "in"
+     ],
+     "parts": []
+    },
+    "prose_head": "MERGED (U22 prep, 2026-08-31) from bb-amp research tasks interface-in-1 (INA333) and interface-in-2 (AD8226 + AN1298): one rule witnessed by three vendors. An in-amp presents a near-infinite input impedance and still draws bias current; if "
+   },
+   {
+    "id": "in-bias-return-failure-signature",
+    "level": "part",
+    "maturity": "approved",
+    "classes": [
+     "return-path"
+    ],
+    "applies": {
+     "topologies": [],
+     "packages": [],
+     "interfaces": [
+      "in"
+     ],
+     "parts": [
+      "AD8226"
+     ]
+    },
+    "prose_head": "The correction that matters for bring-up: the two symptoms in the literature contradict each other, so neither is a test. AN1298 p.14 gives the mechanism and one ending - \"Without a DC return path, the input bias current will accumulate on "
+   },
+   {
+    "id": "in-bias-return-resistor-sizing-ad8226",
+    "level": "part",
+    "maturity": "approved",
+    "classes": [
+     "return-path"
+    ],
+    "applies": {
+     "topologies": [],
+     "packages": [],
+     "interfaces": [
+      "in"
+     ],
+     "parts": [
+      "AD8226"
+     ]
+    },
+    "prose_head": "Sizing a created bias-return network for THIS part, from its own Table 3. The vendor prints only two example values (10 Mohm for a thermocouple, an unlabelled R pair behind ac-coupling caps), so the numbers below are arithmetic on the datas"
+   },
+   {
+    "id": "in-bias-return-sizing",
+    "level": "topology",
+    "maturity": "verified",
+    "classes": [
+     "return-path"
+    ],
+    "applies": {
+     "topologies": [],
+     "packages": [],
+     "interfaces": [
+      "in"
+     ],
+     "parts": []
+    },
+    "prose_head": "Which form of bias return to use, and how big it is, follows from the source. The vendor states the fork directly: \"If the differential source resistance is low, the bias current return path can be connected to one input (see the thermocoup"
+   },
+   {
+    "id": "in-cable-shield-termination",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "emi"
+    ],
+    "applies": {
+     "topologies": [],
+     "packages": [],
+     "interfaces": [
+      "in"
+     ],
+     "parts": []
+    },
+    "prose_head": "What the ledger actually witnesses about the screen. A vendor sensor front-end paper, drawn around a 350 ohm foil strain gauge bridge feeding a single-supply in-amp - this slot's operating point - says: \"Shielded cables offer excellent reje"
+   },
+   {
+    "id": "in-constraints-emission",
+    "level": "principle",
+    "maturity": "approved",
+    "classes": [
+     "constraints-emission"
+    ],
+    "applies": {
+     "topologies": [],
+     "packages": [],
+     "interfaces": [
+      "in"
+     ],
+     "parts": []
+    },
+    "prose_head": "What this interface has to hand the rest of the pipeline. Two of the emissions are direct vendor consequences. The AD8226's layout page puts additional input-path series resistance \"close to the in-amp inputs, which minimizes their interact"
+   },
+   {
+    "id": "in-input-path-equivalence",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "diff-pair"
+    ],
+    "applies": {
+     "topologies": [],
+     "packages": [],
+     "interfaces": [
+      "in"
+     ],
+     "parts": [
+      "AD8226"
+     ]
+    },
+    "prose_head": "The vendor's own frame for the connector-to-pin run: what converts common mode into differential BEFORE the amplifier is a difference in FREQUENCY RESPONSE between the two paths, and the fix is equality of source impedance and capacitance p"
+   },
+   {
+    "id": "in-leakage-symmetry-and-guarding",
+    "level": "topology",
+    "maturity": "verified",
+    "classes": [
+     "diff-pair"
+    ],
+    "applies": {
+     "topologies": [],
+     "packages": [],
+     "interfaces": [
+      "in"
+     ],
+     "parts": []
+    },
+    "prose_head": "Surface contamination and humidity turn the board into a resistor network: the vendor's typical numbers for close, short traces are a parasitic of about 1000 Gohm clean and dry and about 1 Gohm humid and contaminated, and the model is a res"
+   },
+   {
+    "id": "in-path-symmetry-sets-cmrr",
+    "level": "topology",
+    "maturity": "verified",
+    "classes": [
+     "diff-pair"
+    ],
+    "applies": {
+     "topologies": [],
+     "packages": [],
+     "interfaces": [
+      "in"
+     ],
+     "parts": []
+    },
+    "prose_head": "CMRR at this interface is set by the fractional MISMATCH of the two input paths, not by the amplifier's CMRR spec. The vendor states the mechanism generally: \"the difference between the two resistor ratios causes a portion of the common-mod"
+   },
+   {
+    "id": "in-terminal-selection",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [],
+     "packages": [],
+     "interfaces": [
+      "in"
+     ],
+     "parts": []
+    },
+    "prose_head": "The terminal is where the two input conductors become PCB metal, so what matters in the datasheet is the material table, not the current rating. Read off the 3.50 mm WR-TBL order code: insulator PA66 (UL94 V-0), Contact Material Phosphor Br"
+   },
+   {
+    "id": "in-terminal-thermal-emf",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "thermal"
+    ],
+    "applies": {
+     "topologies": [],
+     "packages": [],
+     "interfaces": [
+      "in"
+     ],
+     "parts": []
+    },
+    "prose_head": "At a microvolt-class error budget the connector is a thermocouple. Every junction in the input path - wire to screw clamp, clamp to pad, solder to copper, via, resistor end cap - generates a Seebeck voltage, and PCB junctions are \"typically"
+   },
+   {
+    "id": "inamp-cmrr-over-frequency-and-source-imbalance",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "diff-pair"
+    ],
+    "applies": {
+     "topologies": [
+      "inamp"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "CMRR is not the DC number in the specification table; it is a curve, and the copper's job is to not spend it. Two AD8226 curves make the point, both plotted 0.1 Hz to 100 kHz, both at Vs = +/-15 V, 25 C, RL = 10 kohm. Figure 27, balanced so"
+   },
+   {
+    "id": "inamp-gain-partition-first-stage",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "inamp"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "How much gain belongs in the first stage, and why. Both vendor error laws are printed as conditions in the AD8226 spec table: total offset Vos = Vosi + (Voso/G) and total noise eN = sqrt(eNi^2 + (eNo/G)^2). Everything the in-amp contributes"
+   },
+   {
+    "id": "inamp-gain-pin-and-input-node-parasitics",
+    "level": "topology",
+    "maturity": "verified",
+    "classes": [
+     "diff-pair"
+    ],
+    "applies": {
+     "topologies": [
+      "inamp"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "The in-amp's own two high-impedance neighbourhoods - its input pins and its gain-setting pins - carry a CMRR-over-frequency rule that no downstream stage can undo. ADI states both in one place. Inputs: \"conversions occur when one input path"
+   },
+   {
+    "id": "inamp-headroom-escape-gain-in-difference-amp",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "inamp"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": [
+      "AD8226",
+      "AD8227"
+     ]
+    },
+    "prose_head": "When the internal-node ceiling caps the in-amp's own gain below what the chain needs, the gain has to go somewhere else. Three escapes, all vendor-stated. (1) Move it downstream. ADI: \"apply less gain with the AD8226, and then apply additio"
+   },
+   {
+    "id": "inamp-input-network-differential-cap-dominance",
+    "level": "principle",
+    "maturity": "approved",
+    "classes": [
+     "diff-pair"
+    ],
+    "applies": {
+     "topologies": [
+      "inamp"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "An in-amp input network is deliberately ASYMMETRIC in its capacitors, and that asymmetry is the whole trick. ADI's Figure 63 (RFI Suppression) puts R = 4.02 kohm in each input leg, CC = 1 nF from each leg to ground, and CD = 10 nF bridging "
+   },
+   {
+    "id": "inamp-internal-node-headroom-inequalities",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "inamp"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": [
+      "AD8226"
+     ]
+    },
+    "prose_head": "The closed-form test for the internal-node limit. ADI publishes it as three inequalities with tabulated constants (AD8226 Rev. C p.20, Equation 1 to 3 and Table 8; the constants are in `rule`). Cold is the worst case against the positive ra"
+   },
+   {
+    "id": "inamp-internal-node-saturation",
+    "level": "principle",
+    "maturity": "approved",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "inamp"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "A classic in-amp amplifies BEFORE it subtracts: the first stage applies the differential gain, the second stage removes the common mode. So the nodes between the two stages carry a gained differential signal riding on the full, ungained com"
+   },
+   {
+    "id": "inamp-ref-pin-drive-impedance",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "feedback"
+    ],
+    "applies": {
+     "topologies": [
+      "inamp"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": [
+      "AD8226"
+     ]
+    },
+    "prose_head": "An in-amp's REF pin is not a high-impedance reference input. On a classic 3-op-amp part it is one leg of the difference amplifier's own resistor bridge, so any impedance in series with it unbalances that bridge. ADI: \"For the best performan"
+   },
+   {
+    "id": "inamp-supply-decoupling-and-local-ground",
+    "level": "principle",
+    "maturity": "approved",
+    "classes": [
+     "decoupling",
+     "return-path"
+    ],
+    "applies": {
+     "topologies": [
+      "inamp"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "The in-amp's own local power and ground environment, as its vendor specifies it. Three parts, all from the AD8226 LAYOUT section and its Figure 61. (a) Supply quality is a measurement parameter, not a housekeeping detail: \"A stable dc volta"
+   },
+   {
+    "id": "inverting-buck-boost-cio-cout-capacitors",
+    "level": "topology",
+    "maturity": "verified",
+    "classes": [
+     "decoupling"
+    ],
+    "applies": {
+     "topologies": [
+      "inverting-buck-boost"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "An IBB needs three capacitor groups (SNVA856B Fig 5-1, p10): the new CIN from VIN to system ground, C_IO from VIN to -VOUT (the buck's old input cap, at the IC VIN/GND pins) and C_O from ground to -VOUT. C_IO must be rated for more than VIN"
+   },
+   {
+    "id": "inverting-buck-boost-cot-ripple-injection",
+    "level": "family",
+    "maturity": "verified",
+    "classes": [
+     "feedback"
+    ],
+    "applies": {
+     "topologies": [
+      "inverting-buck-boost"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "Constant-on-time parts need ripple at FB. In an IBB the ripple-injection network is designed as in the buck datasheet, because during the on-time the inductor sees only VIN (SNVAA61 Sec 3, p6). The LM5164 sets the on-time inversely proporti"
+   },
+   {
+    "id": "inverting-buck-boost-current-derating",
+    "level": "topology",
+    "maturity": "verified",
+    "classes": [
+     "selection",
+     "thermal"
+    ],
+    "applies": {
+     "topologies": [
+      "inverting-buck-boost"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "The buck's current rating covers the inductor, which carries input plus output current. SNVA856B gives D = |VOUT|/(|VOUT| + eta VIN) (Eq 2, p4) and (Sec 4.2, p6-7) I_IN = IOUT|VOUT|/(VIN eta) and I_L = IOUT(1 + |VOUT|/(VIN eta)), with peak "
+   },
+   {
+    "id": "inverting-buck-boost-feedback-rhp-zero",
+    "level": "topology",
+    "maturity": "verified",
+    "classes": [
+     "feedback"
+    ],
+    "applies": {
+     "topologies": [
+      "inverting-buck-boost"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "The feedback divider sits between system ground (the buck's old output) and the IC GND at -VOUT, so it is designed exactly as for the buck with VOUT replaced by |VOUT| (SNVA856B Sec 5.3, p10; Fig 2-2, p3). Unlike the buck, the IBB has a rig"
+   },
+   {
+    "id": "inverting-buck-boost-hot-loop-on-negative-rail",
+    "level": "topology",
+    "maturity": "verified",
+    "classes": [
+     "power-loop",
+     "emi",
+     "return-path",
+     "thermal-via"
+    ],
+    "applies": {
+     "topologies": [
+      "inverting-buck-boost"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "Lay the IBB out as the buck it came from (SNVA856B Sec 6, p11; Sec 9, p17) but rename the nets: the buck's GND is now -VOUT. The LM5164 hot loop is CIN-Q1-Q2 (Fig 7-18, p24), which in an IBB is C_IO and the IC between VIN and -VOUT; keep it"
+   },
+   {
+    "id": "inverting-buck-boost-ic-ground-is-negative-rail",
+    "level": "principle",
+    "maturity": "verified",
+    "classes": [
+     "selection",
+     "return-path"
+    ],
+    "applies": {
+     "topologies": [
+      "inverting-buck-boost"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "Turning a buck IC into an inverting buck-boost (IBB) changes only the connections: the buck's +OUT node becomes system ground and the buck's GND becomes -VOUT (SNVA856B Fig 2-2, p3; SNVAA61 Sec 6, p18). Everything the IC references to its G"
+   },
+   {
+    "id": "inverting-buck-boost-level-shift-startup-clamp",
+    "level": "topology",
+    "maturity": "verified",
+    "classes": [
+     "sequencing"
+    ],
+    "applies": {
+     "topologies": [
+      "inverting-buck-boost"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "Every control pin references -VOUT. EN needs a level shifter from system-ground logic and must withstand the full voltage it can see, or be limited by a Zener, and must never float (SNVA856B Sec 7.1, p11; SNVAA61 Sec 4.1, p7, a shifter with"
+   },
+   {
+    "id": "inverting-buck-boost-vin-plus-vout-budget",
+    "level": "topology",
+    "maturity": "verified",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "inverting-buck-boost"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "Select the buck so its VIN-to-GND absolute maximum exceeds the HIGHEST VIN + |VOUT| the board can produce, not the nominal sum; SNVA856B Sec 9 (p17) makes this the first design step. Transients count. The LM5164 absolute maximum is 100 V fo"
+   },
+   {
+    "id": "led-indicator-series-resistor-sizing",
+    "level": "topology",
+    "maturity": "verified",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "led-indicator",
+      "led",
+      "status-led",
+      "indicator-led"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "A resistor-fed indicator LED fails three ways: too little current (dark at low line, high VF), too much (past its rating at high line, low VF), or the wrong pins. Size R from the worst corners, never typ. Low corner: VIN(min) - VF(max), whe"
+   },
+   {
+    "id": "linear-regulator-1117-output-cap-esr-window",
+    "level": "family",
+    "maturity": "approved",
+    "classes": [
+     "feedback",
+     "decoupling"
+    ],
+    "applies": {
+     "topologies": [
+      "linear-regulator"
+     ],
+     "packages": [
+      "SOT-223",
+      "TO-252"
+     ],
+     "interfaces": [],
+     "parts": [
+      "AMS1117",
+      "AMS1117-3.3",
+      "LM1117"
+     ]
+    },
+    "prose_head": "The 1117 output cap is a compensation element. LM1117 p15: minimum 10 uF if a tantalum is used, \"the ESR of the output capacitor should range between 0.3 ohm to 22 ohm\", 22 uF for the adjustable part with CADJ. AMS1117 p4 gives no ESR bound"
+   },
+   {
+    "id": "linear-regulator-copper-is-the-heatsink",
+    "level": "principle",
+    "maturity": "approved",
+    "classes": [
+     "thermal"
+    ],
+    "applies": {
+     "topologies": [
+      "linear-regulator"
+     ],
+     "packages": [
+      "SOT-223",
+      "TO-252"
+     ],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "A linear regulator turns the whole input-output difference into heat: PD = (VIN-VOUT)*IL + VIN*IG, continuous, at full load (LM1117 p18 eq 2-3). No layout choice reduces it - the only freedom is where the heat goes. In a still-air SMD desig"
+   },
+   {
+    "id": "linear-regulator-esr-zero-compensation",
+    "level": "principle",
+    "maturity": "approved",
+    "classes": [
+     "feedback"
+    ],
+    "applies": {
+     "topologies": [
+      "linear-regulator"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "Why an older linear regulator names an ESR RANGE instead of just a capacitance. Its loop has three poles (SLVA115A Fig 1, p2): the dominant pole in the error amplifier, a LOAD pole set by COUT x RLOAD that moves with load current, and the p"
+   },
+   {
+    "id": "linear-regulator-fixed-variant-min-load",
+    "level": "family",
+    "maturity": "approved",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "linear-regulator"
+     ],
+     "packages": [
+      "SOT-223",
+      "TO-252"
+     ],
+     "interfaces": [],
+     "parts": [
+      "AMS1117",
+      "AMS1117-3.3",
+      "LM1117"
+     ]
+    },
+    "prose_head": "The 1117 minimum-load spec belongs to the ADJUSTABLE part. AMS1117 p3: the Minimum Load Current row (5 mA typ, 10 mA max, Note 5) carries Device = \"AMS1117\", the adjustable base, while every fixed suffix (-1.5 ... -5.0) is named on the Curr"
+   },
+   {
+    "id": "linear-regulator-live-tab-thermal-vias",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "thermal-via"
+    ],
+    "applies": {
+     "topologies": [
+      "linear-regulator"
+     ],
+     "packages": [
+      "SOT-223",
+      "TO-252"
+     ],
+     "interfaces": [],
+     "parts": [
+      "AMS1117",
+      "AMS1117-3.3",
+      "LM1117"
+     ]
+    },
+    "prose_head": "On 1117-class parts the tab is the OUTPUT, not ground - AMS1117 p1 pin connections (1 GND/ADJ, 2 VOUT, 3 VIN) with the TO-252 view labelled TAB IS OUTPUT, and LM1117 p3 Fig 6-1 (DCY 4-pin SOT top view) labelled \"Tab is VOUT\" with Table 6-1 "
+   },
+   {
+    "id": "linear-regulator-tab-copper-area-theta-ja",
+    "level": "family",
+    "maturity": "approved",
+    "classes": [
+     "thermal"
+    ],
+    "applies": {
+     "topologies": [
+      "linear-regulator"
+     ],
+     "packages": [
+      "SOT-223",
+      "TO-252"
+     ],
+     "interfaces": [],
+     "parts": [
+      "AMS1117",
+      "AMS1117-3.3",
+      "LM1117"
+     ]
+    },
+    "prose_head": "AMS1117 Table 1 (p5): theta_JA vs copper area, 1/16 in FR-4, 1 oz foil - min pad 90 C/W (p2); 1000 sq mm top + 0 back = 65; 1000 + 1000 back = 60; 1000 + 2500 back = 55; 100 + 2500 = 80 C/W. Footnote: tab attached to TOPSIDE copper. What is"
+   },
+   {
+    "id": "mcu-analog-rail-tracks-digital-rail",
+    "level": "principle",
+    "maturity": "approved",
+    "classes": [
+     "sequencing"
+    ],
+    "applies": {
+     "topologies": [
+      "mcu"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "An MCU's analog supply pin is a constrained rail, not an optional filter node. Three datasheet facts set it on the STM32F030: Table 21 says VDDA \"must have a potential equal to or higher than VDD\"; Table 18 allows VDD to exceed VDDA by at m"
+   },
+   {
+    "id": "mcu-boot-select-strap-stm32f0",
+    "level": "family",
+    "maturity": "approved",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "mcu"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": [
+      "STM32F030F4P6TR",
+      "STM32F030F4P6"
+     ]
+    },
+    "prose_head": "On the STM32F030x4/x6/x8/xC family the boot-memory select pin is a dedicated, input-only pin - Table 11 gives it pin type I, I/O structure B, TSSOP-20 pin 1, function \"Boot memory selection\" - and its Notes cell is EMPTY. Table 10's blanket"
+   },
+   {
+    "id": "mcu-decoupler-is-the-local-source",
+    "level": "principle",
+    "maturity": "approved",
+    "classes": [
+     "decoupling",
+     "return-path"
+    ],
+    "applies": {
+     "topologies": [
+      "mcu"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "An MCU's supply current is an average; the die draws it as nanosecond spikes on every clock and I/O edge. AN2519 s2.1: if all eight I/O of a port switch together the pulse can be several hundred mA, and unloaded it lasts only a few ns. \"Suc"
+   },
+   {
+    "id": "mcu-package-power-budget",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "thermal"
+    ],
+    "applies": {
+     "topologies": [
+      "mcu"
+     ],
+     "packages": [
+      "TSSOP-20"
+     ],
+     "interfaces": [],
+     "parts": [
+      "STM32F030F4P6TR",
+      "STM32F030F4P6"
+     ]
+    },
+    "prose_head": "The single power-dissipation number in an MCU datasheet is quoted at ONE ambient and is not the board's budget. STM32F030 Table 21 lists PD for TSSOP20 as 263 mW - at TA = 85 C, with its own note \"if TA is lower, higher PD values are allowe"
+   },
+   {
+    "id": "mcu-reset-sampled-pin-audit",
+    "level": "principle",
+    "maturity": "approved",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "mcu"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "Before drawing an MCU schematic, audit every pin the silicon SAMPLES at or immediately after reset - boot/mode select, reset, debug - and ask one question per pin: does the die define its level, or must the board? The datasheet's own pin ta"
+   },
+   {
+    "id": "mcu-supply-pin-pair-decoupling",
+    "level": "principle",
+    "maturity": "approved",
+    "classes": [
+     "decoupling"
+    ],
+    "applies": {
+     "topologies": [
+      "mcu"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "Count the decoupling bank by SUPPLY PIN and by RAIL, never by device. Three documents show it independently: AN2519 s2.1 - \"for devices with multiple pairs of power and ground pins it is essential that there is a decoupling capacitor for ev"
+   },
+   {
+    "id": "mcu-supply-return-continuity",
+    "level": "principle",
+    "maturity": "approved",
+    "classes": [
+     "return-path",
+     "emi"
+    ],
+    "applies": {
+     "topologies": [
+      "mcu"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "Every supply pin's return is half the connection, and the MCU datasheet puts a NUMBER on how good it has to be: Table 18 allows at most 50 mV between different VDD power pins and at most 50 mV between all the different ground pins. That is "
+   },
+   {
+    "id": "mcu-swd-port-live-at-reset-stm32f0",
+    "level": "family",
+    "maturity": "approved",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "mcu"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": [
+      "STM32F030F4P6TR",
+      "STM32F030F4P6"
+     ]
+    },
+    "prose_head": "On STM32F030x4/x6/x8/xC the two SWD pins are already the debug port when the part leaves reset. Table 11 note 7, attached to PA13 (SWDIO, TSSOP-20 pin 19) and PA14 (SWCLK, pin 20): \"After reset, these pins are configured as SWDIO and SWCLK "
+   },
+   {
+    "id": "precision-buffer-capacitive-load-isolation",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "feedback"
+    ],
+    "applies": {
+     "topologies": [
+      "precision-buffer"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "A unity-gain follower driving a capacitor is not automatically stable. The load capacitance works against the amplifier's OPEN-loop output impedance R_O - a datasheet spec, flat at 120 ohm for OPA392 (sboa418 p2 fig 1-1), 2 kohm at 350 kHz "
+   },
+   {
+    "id": "precision-buffer-chopper-artifacts-into-sampler",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "emi",
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "precision-buffer"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "A sampled load does not average. A chopper puts periodic artifacts on its own terminals: measured on OPA188, 2 uA input current spikes at the 650 kHz chopping clock plus a smaller synchronous-notch transient between them (sboa586a p11 fig 3"
+   },
+   {
+    "id": "precision-buffer-pin-decoupling-and-input-routing",
+    "level": "principle",
+    "maturity": "approved",
+    "classes": [
+     "decoupling",
+     "emi",
+     "return-path"
+    ],
+    "applies": {
+     "topologies": [
+      "precision-buffer"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "A precision follower's layout errors show up as DC offset, not as visible noise: the datasheet states RFI can generally be identified as a variation in offset voltage or DC signal levels with changes in the interfering RF field (p23). Four "
+   },
+   {
+    "id": "precision-buffer-rail-to-rail-output-floor",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "precision-buffer"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "Rail-to-rail output is a swing specified FROM the rail at a stated load, not a guarantee of the rail. OPA333's table (p7) gives voltage output swing from rail 30 mV typ / 50 mV max at R_L = 10 kohm and 25 C, and 70 mV max over -40 to 125 C;"
+   },
+   {
+    "id": "precision-buffer-riso-settling-stability-collision",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "selection",
+     "feedback"
+    ],
+    "applies": {
+     "topologies": [
+      "precision-buffer"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "Two vendor rules size the SAME series resistor between a buffer and an unbuffered SAR, and they can conflict. Settling sets a CEILING: the charge bucket must settle in ~12 time constants inside the window, R_FLT <= t_ACQ/(12*C_FLT) (sprpeo2"
+   },
+   {
+    "id": "precision-buffer-sar-charge-bucket-interface",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "selection",
+     "feedback"
+    ],
+    "applies": {
+     "topologies": [
+      "precision-buffer"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "An unbuffered SAR wires its capacitor array straight to the pin: input impedance is time-varying and every switch closure kicks a charge transient back at the driver (p22 comparison table; p23 lists the consequences - low output impedance r"
+   },
+   {
+    "id": "precision-buffer-settles-not-bandwidth",
+    "level": "principle",
+    "maturity": "approved",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "precision-buffer"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "A buffer feeding a sampling ADC is specified by SETTLING, not by bandwidth alone. During acquisition the converter closes its sampling switch and the sample-and-hold capacitor C_SH charges through the internal R_SH as one exponential, V_CSH"
+   },
+   {
+    "id": "precision-buffer-zero-drift-source-impedance-ceiling",
+    "level": "family",
+    "maturity": "approved",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "precision-buffer"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "The 10 uV offset on a zero-drift datasheet is a promise about the amplifier, not about the circuit. A chopper's input MOS switches inject charge and feed the clock through on every transition: measured on OPA188 (p11 fig 3-5), 2 uA current "
+   },
+   {
+    "id": "precision-buffer-zero-drift-speed-vs-impedance-trade",
+    "level": "family",
+    "maturity": "approved",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "precision-buffer"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "Zero-drift amplifiers buy DC accuracy with speed, and the vendor table that ranks them by source-impedance ceiling ranks them the opposite way by bandwidth. In TI's zero-drift selection table (sboa586a p26) the part with the widest source-i"
+   },
+   {
+    "id": "resistive-attenuator-bottom-node-is-a-reference",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "return-path"
+    ],
+    "applies": {
+     "topologies": [
+      "resistive-attenuator"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "The divider's output is the voltage between its tap and its OWN bottom node, so wherever that bottom node sits electrically becomes part of the measurement. p4: \"The ground of the resistor ladder is best shorted to the clean analog ground ("
+   },
+   {
+    "id": "resistive-attenuator-high-z-tap-guard-and-leakage",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "creepage"
+    ],
+    "applies": {
+     "topologies": [
+      "resistive-attenuator"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "The tap of a high-value divider is a high-impedance node: any stray current I reaching it develops I x Rthev of error, so board leakage is a DC offset. GUARDING (p4): surround the sensitive node with a conductive trace driven from a LOW-IMP"
+   },
+   {
+    "id": "resistive-attenuator-loading-source-and-load",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "feedback"
+    ],
+    "applies": {
+     "topologies": [
+      "resistive-attenuator"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "A divider is loaded at both ends and both loads are gain errors. SOURCE (p4, fig 3-1): \"If the source has any output impedance, that can be simply budgeted as part of the R1\" - source resistance adds directly to the TOP leg, so a source Z t"
+   },
+   {
+    "id": "resistive-attenuator-ratio-from-relative-specs",
+    "level": "principle",
+    "maturity": "approved",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "resistive-attenuator"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "A divider's ratio error is set by the RELATIVE specs of its elements - tolerance matching and TCR tracking - not by their absolute tolerance or absolute TCR. Vishay builds the same V = 10 network twice. Discretes (p1, fig 1): TCR +/-25 ppm/"
+   },
+   {
+    "id": "resistive-attenuator-self-heating-and-gradient",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "thermal"
+    ],
+    "applies": {
+     "topologies": [
+      "resistive-attenuator"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "Two things set an element's film temperature (p3): ambient - INCLUDING the influence of neighbouring heat-producing components - and self-heating dT_SH = P x Rth (eq 1). For SMD parts Rth depends on the PCB material and on the SIZE OF THE M"
+   },
+   {
+    "id": "resistive-attenuator-tcr-tracking-not-absolute-tcr",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "selection",
+     "thermal"
+    ],
+    "applies": {
+     "topologies": [
+      "resistive-attenuator"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "Ratio drift is set by the DIFFERENCE between the legs' LOCAL TCRs at the working temperature, not by the catalogue TCR number. A published TCR is a CHORD slope between measured points while dR/R = f(T) is a parabola: fig 3 (p3) puts three a"
+   },
+   {
+    "id": "sar-adc-acquisition-charge-transfer",
+    "level": "principle",
+    "maturity": "approved",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "sar-adc"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "A SAR samples by CHARGE TRANSFER: closing a switch connects the source to an internal capacitor array through the switch on-resistance, and the SOURCE, not the converter, has to move that charge. ADS8326 p.7's Equivalent Analog Input Circui"
+   },
+   {
+    "id": "sar-adc-analog-ground-and-remote-sense",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "return-path"
+    ],
+    "applies": {
+     "topologies": [
+      "sar-adc"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "Ground geometry decides what a 16-bit converter actually resolves. AN688 p.2: for a SAR \"the entire device should be connected to the analog power and ground planes\" - straddling the analog and digital planes is the common error (delta-sigm"
+   },
+   {
+    "id": "sar-adc-constraints-emission",
+    "level": "principle",
+    "maturity": "approved",
+    "classes": [
+     "constraints-emission"
+    ],
+    "applies": {
+     "topologies": [
+      "sar-adc"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "What a sar-adc block must hand the pipeline, and where each item comes from. (1) A blocks entry {topology: sar-adc} so knowledge retrieval keys on the slot. (2) A power entry for the analog rail carrying BOTH the average supply current and "
+   },
+   {
+    "id": "sar-adc-conversion-window-noise-timing",
+    "level": "principle",
+    "maturity": "approved",
+    "classes": [
+     "sequencing"
+    ],
+    "applies": {
+     "topologies": [
+      "sar-adc"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "For a SAR, WHEN a disturbance arrives decides whether it becomes a wrong code. ADS8326 p.26: \"during any single conversion for an n-bit SAR converter, there are n windows in which large external transient voltages can easily affect the conv"
+   },
+   {
+    "id": "sar-adc-high-z-node-vs-digital-aggressors",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "emi"
+    ],
+    "applies": {
+     "topologies": [
+      "sar-adc"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "The converter's most sensitive nodes are its highest-impedance ones, and they are most sensitive exactly while it converts. AN688 p.4: \"the voltage reference input pin to the analog to digital converter is most sensitive while a conversion "
+   },
+   {
+    "id": "sar-adc-input-settling-and-source-impedance",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "sar-adc"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "The driver demand, quantified. SBAA256B p.2: tACQ >= k * tau, tau = Rsource * Cflt, k the single-pole time-constant multiplier for an N-bit converter. TI states k = 11 at 14 bits; settling to 1/2 LSB gives k = (N+1)*ln2 = 10.4 at 14 bits, s"
+   },
+   {
+    "id": "sar-adc-reference-bypass-and-recharge",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "decoupling"
+    ],
+    "applies": {
+     "topologies": [
+      "sar-adc"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "An external-reference SAR draws its conversion charge from YOUR capacitor. ADS8326 p.22 fig 42 draws the reference input as a 50 ohm switch onto a 24 pF capacitor that is \"switched on\" during the conversion process, and the text requires \"a"
+   },
+   {
+    "id": "sar-adc-reference-charge-loop",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "power-loop"
+    ],
+    "applies": {
+     "topologies": [
+      "sar-adc"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "The reference bypass is a LOOP, not a component. Every bit decision pulls a fast current pulse out of the bypass capacitor and returns it to the converter's ground / VREFLO pin; that loop's inductance, not the capacitor's value, decides how"
+   },
+   {
+    "id": "sar-adc-reference-sets-the-gain",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "sar-adc"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "The reference is the scale factor, so its DC error IS gain error, one for one. SPRABY5 p.2 eq 2 for a 16-bit single-ended converter: RESULT = 65535 * (ADCIN - VREFLO) / (VREFHI - VREFLO). p.3 works the consequence: with VREFHI at 2.5 V each"
+   },
+   {
+    "id": "sar-adc-supply-bypass-and-rail-isolation",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "decoupling"
+    ],
+    "applies": {
+     "topologies": [
+      "sar-adc"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "A SAR has no supply rejection at the instant that matters, so its supply pin must be locally stiff AND isolated from the digital rail it usually shares. ADS8326 p.26: \"a 0.1uF ceramic bypass capacitor should be placed as close as possible t"
+   },
+   {
+    "id": "series-voltage-reference-error-stack",
+    "level": "principle",
+    "maturity": "approved",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "series-voltage-reference"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "A series reference contributes NO offset and all gain: its error multiplies every reading, so it must be budgeted at the measurement, not at the reference. TI SNAA320B p5 Fig 4-2 draws it - the error bowtie opens linearly from mid-scale to "
+   },
+   {
+    "id": "series-voltage-reference-input-headroom-gate",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "series-voltage-reference"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "Minimum input voltage is the first gate a series reference must pass, it is a per-MEMBER number, and in this family it runs INVERSE to output voltage. ADI ADR4520 (2.048 V): Table 3 (p3) conditions the spec on VIN = 3 V to 15 V and gives DR"
+   },
+   {
+    "id": "series-voltage-reference-kelvin-and-ir-drop",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "return-path"
+    ],
+    "applies": {
+     "topologies": [
+      "series-voltage-reference"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "Everything between the reference output pin and the load's reference pin is uncalibratable gain error. ADI p31 \"Location of Reference in System\": place the reference as close to the load as possible, because current through a PCB trace prod"
+   },
+   {
+    "id": "series-voltage-reference-output-cap-window",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "decoupling"
+    ],
+    "applies": {
+     "topologies": [
+      "series-voltage-reference"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "The output capacitor of a series reference is not decoupling, it is part of the compensation, and the datasheets state a WINDOW rather than a minimum. ADI ADR4520 Table 3 (p3) has a LOAD CAPACITANCE row reading min 1 uF, max 100 uF; p31 rep"
+   },
+   {
+    "id": "series-voltage-reference-solder-shift-and-grade",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "sourcing"
+    ],
+    "applies": {
+     "topologies": [
+      "series-voltage-reference"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "Two of this block's error terms are bought, not designed. GRADE: the ADR4520 B grade is +/-0.02 pct and 2 ppm/C, the A grade +/-0.04 pct and 4 ppm/C, in the same 8-lead SOIC (p3) - the suffix, not the base part number, is what the budget de"
+   },
+   {
+    "id": "series-voltage-reference-switched-cap-load",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "decoupling"
+    ],
+    "applies": {
+     "topologies": [
+      "series-voltage-reference"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "A SAR converter is a switched-capacitor load on the reference. TI SNAA320B p10 Fig 7-1 shows the mechanism: a binary-weighted array (C, C/2, C/4, C/8, C/16, C/16') whose switches connect each element to VIN or VREF, so every bit decision re"
+   },
+   {
+    "id": "series-voltage-reference-tempco-box-and-hysteresis",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "thermal"
+    ],
+    "applies": {
+     "topologies": [
+      "series-voltage-reference"
+     ],
+     "packages": [],
+     "interfaces": [],
+     "parts": []
+    },
+    "prose_head": "A reference's ppm/C is a BOX, not a slope. ADI p29 gives the equation (see rule.box_equation) for T1 = -40, T2 = +25, T3 = +125 C and says the part is fully tested at exactly those three temperatures. TI REF70 p24 states the same method and"
+   },
+   {
+    "id": "spiral-inductor-plane-and-heatsink-keepout",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "emi",
+     "thermal"
+    ],
+    "applies": {
+     "topologies": [
+      "class-e"
+     ],
+     "packages": [],
+     "interfaces": []
+    },
+    "prose_head": "An etched PCB spiral (air-core inductor, coupled pair, antenna) is destroyed by solid metal parallel to it: a ground plane under the winding is a shorted turn and collapses Q, and so is a bottom-side metal heatsink. Two independently-correc"
+   },
+   {
+    "id": "swd-debug-port-edge-rate-sets-layout-demand",
+    "level": "topology",
+    "maturity": "approved",
+    "classes": [
+     "emi"
+    ],
+    "applies": {
+     "topologies": [
+      "swd-debug-port"
+     ],
+     "packages": [],
+     "interfaces": [
+      "swd"
+     ],
+     "parts": []
+    },
+    "prose_head": "What a debug port asks of layout is set by the EDGE, not the bit rate. TI AN-806 (SNLA026A) gives the test: a line loads its driver as a lumped capacitance, C dv/dt = i, \"only when the rise time is greater than the time delay of the line (t"
+   },
+   {
+    "id": "swd-debug-port-nrst-on-the-header",
+    "level": "family",
+    "maturity": "approved",
+    "classes": [
+     "sequencing"
+    ],
+    "applies": {
+     "topologies": [
+      "swd-debug-port"
+     ],
+     "packages": [],
+     "interfaces": [
+      "swd"
+     ],
+     "parts": [
+      "STM32F030F4P6TR",
+      "STM32F030F4P6",
+      "C89040"
+     ]
+    },
+    "prose_head": "Bring reset out on the debug header, and drive nothing onto it from the board. STM32F030x4/x6/x8/xC s6.3.15: \"The NRST pin input driver uses the CMOS technology. It is connected to a permanent pull-up resistor, RPU\" - Table 49 specifies RPU"
+   },
+   {
+    "id": "swd-debug-port-stm32-stdc14-default",
+    "level": "family",
+    "maturity": "approved",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "swd-debug-port"
+     ],
+     "packages": [],
+     "interfaces": [
+      "swd"
+     ],
+     "parts": [
+      "FTSH-107-01-L-DV-K",
+      "C5307809"
+     ]
+    },
+    "prose_head": "An STM32 board's debug port defaults to ST's STDC14: one 2x7 1.27 mm header that carries SWD, SWO, NRST and the STLINK-V3 virtual COM port UART on a single cable. The owner programs with an STLINK-V3MINIE, whose target connector is STDC14, "
+   },
+   {
+    "id": "swd-debug-port-stm32f0-internal-pulls",
+    "level": "family",
+    "maturity": "approved",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "swd-debug-port"
+     ],
+     "packages": [],
+     "interfaces": [
+      "swd"
+     ],
+     "parts": [
+      "STM32F030F4P6TR",
+      "STM32F030F4P6",
+      "C89040"
+     ]
+    },
+    "prose_head": "On an STM32F0 target an SWD header needs no external pull-up and no external pull-down: the silicon holds all three lines itself from reset. STM32F030x4/x6/x8/xC Table 11 note 7: \"After reset, these pins are configured as SWDIO and SWCLK al"
+   },
+   {
+    "id": "swd-debug-port-termination-follows-silicon",
+    "level": "principle",
+    "maturity": "approved",
+    "classes": [
+     "selection"
+    ],
+    "applies": {
+     "topologies": [
+      "swd-debug-port"
+     ],
+     "packages": [],
+     "interfaces": [
+      "swd"
+     ],
+     "parts": []
+    },
+    "prose_head": "A debug port's line terminations are decided by the SILICON, not by the board. An MCU that owns its debug interface implements the pulls internally, so the board's default is NO external part, and any external part that is added must pull t"
+   },
+   {
+    "id": "swd-debug-port-unkeyed-header-pin-order",
+    "level": "principle",
+    "maturity": "approved",
+    "classes": [
+     "selection",
+     "return-path"
+    ],
+    "applies": {
+     "topologies": [
+      "swd-debug-port"
+     ],
+     "packages": [],
+     "interfaces": [
+      "swd"
+     ],
+     "parts": []
+    },
+    "prose_head": "A standard debug connector solves plug orientation MECHANICALLY, and it spends pins on the return. Infineon AN220270 Figure 20 draws the 10-pin Cortex connector - 1 VTref, 2 SWDIO/TMS, 3 GND, 4 SWCLK/TCK, 5 GND, 6 (SWO)/TDO, 7 (KEY) GND, 8 "
+   }
+  ]
+ }
+}

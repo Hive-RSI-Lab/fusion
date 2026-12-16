@@ -1,0 +1,79 @@
+id: hv-opamp-driver-capacitive-load-isolation
+classes: [feedback]
+applies:
+  topologies: [hv-opamp-driver]
+  packages: []
+  interfaces: []
+  parts: [OPA455]
+rule:
+  enforced_by: null
+  cload_drive_spec_pf: 200
+  open_loop_zo_ohm_1mhz: 90
+  unity_gain_stable: true
+  worst_case_gain: "+1 (follower): highest loop gain, least phase margin into a given C"
+  fix: "series isolation resistor R_ISO between the output pin and the capacitive load, feedback taken at the pin; or keep the follower's output trace short"
+  feedback_point: "feedback from the op-amp pin, not from beyond a series sense/protection resistor, keeps that resistor outside the loop as isolation"
+prose: >
+  The OPA455 is unity-gain stable (opa455 p19 7.3) and specified to drive
+  200 pF (p6 CLOAD). Its open-loop output impedance is about 75-90 ohm
+  (p6: 90 ohm at 1 MHz; p13 fig 6-27 ~75 ohm flat above a few hundred Hz),
+  which with load capacitance adds a pole inside the loop. Fig 6-36 (p14)
+  shows phase margin falling from ~54 deg at 10 pF to ~40 deg at 100 pF,
+  ~28 deg at 250 pF and ~15 deg at 1 nF; the figure does not state the
+  gain. Step response confirms the gain dependence (p15): at G = -1 the
+  overshoot stays near 3% to ~600 pF and ~14% at 1 nF (fig 6-37), but at
+  G = +1 it is ~26% at 10 pF, ~42% at 100 pF and ~78% at 1 nF; adding
+  R_ISO of 25 or 50 ohm cuts the 1 nF case to ~46% or ~32% (fig 6-38).
+  Design rule: the unity-gain follower is the stage to protect - keep its
+  load (trace, cable, downstream input capacitance) well under 100 pF or
+  add tens of ohms R_ISO at the pin. A high-gain stage (noise gain ~30)
+  crosses over near GBW/30 (6.5 MHz GBW, p5) and tolerates more C; when its
+  output reaches the load through a series shunt or protection resistor and
+  the feedback is taken at the pin, that resistor already isolates the load
+  capacitance - moving the feedback tap past it would bring the load back
+  inside the loop.
+sources:
+  - file: research/sources/opa455.pdf
+    page: 5
+    section: "6.5 Electrical Characteristics - Frequency Response"
+    note: "GBW 6.5 MHz, slew rate 32 V/us, at VS = +/-75 V, 25 C."
+  - file: research/sources/opa455.pdf
+    page: 6
+    section: "6.5 Electrical Characteristics - Output"
+    note: "Capacitive load drive CLOAD 200 pF; open-loop output impedance ZO 90 ohm at f = 1 MHz, IO = 0."
+  - file: research/sources/opa455.pdf
+    page: 13
+    section: "Figure 6-27 Open-Loop Output Impedance vs Frequency"
+    note: "Zo about 75 ohm, flat above roughly 300 Hz."
+  - file: research/sources/opa455.pdf
+    page: 14
+    section: "Figure 6-36 Phase Margin vs Capacitive Load"
+    note: >
+      Read from the curve: ~54 deg at 10 pF, ~48 at 50 pF, ~40 at 100 pF,
+      ~34 at 150 pF, ~28 at 250 pF, ~22 at 400 pF, ~15 at 1000 pF. Gain of
+      the test circuit not printed on the figure.
+  - file: research/sources/opa455.pdf
+    page: 15
+    section: "Figure 6-37, Figure 6-38 Small-Signal Overshoot vs Capacitive Load"
+    note: >
+      G = -1: ~3% to ~600 pF, ~14% at 1 nF (R_ISO 0). G = +1: ~26% at
+      10 pF, ~42% at 100 pF; at 1 nF ~78% (R_ISO 0), ~46% (25 ohm),
+      ~32% (50 ohm).
+  - file: research/sources/opa455.pdf
+    page: 19
+    section: "7.3 Feature Description"
+    note: "The OPA455 is unity-gain stable."
+status: active
+origin: "research:block-hv-opamp-driver-1"
+level: family
+envelope:
+  vsupply_v: {min: 12, max: 150}
+maturity: verified
+generalizes: []
+envelope_note: >
+  Curves are at VS = +/-75 V (150 V) and 25 C; Zo and so the load pole
+  shift little with supply, so the trend is taken across the 12-150 V
+  operating range. Margin falls as load C rises and as noise gain falls,
+  so G = +1 is the bounding case; values for a specific gain between the
+  plotted G = -1 and G = +1 are not given.
+verification: {by: "second-reader", date: "2026-12-14", note: "Checked opa455 p5, p6, p13-p15, p19: 200 pF CLOAD, ~90 ohm Zo, phase margin and overshoot curves vs RISO and unity-gain stability all match; no change."}

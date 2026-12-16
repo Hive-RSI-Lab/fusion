@@ -1,0 +1,158 @@
+* rails_setpoints: DC setpoints and headroom of every rail regulator, worst case.
+*   U1 LMR16030 +5V, U2 LDL1117 +3V3 headroom, U3 LM5164 VNEG_RAW / VNEG and
+*   its VIN-GND stress, U4 CJ78L12 headroom from V12_IN, U5 REF5025 headroom
+*   from +5V, VNEG_MON divider. Regulators are ideal error amplifiers around
+*   the real board dividers; the sidecar runs WCA over divider resistors and
+*   the reference / input parameters below.
+* source netlist: kicad/probe-drv.net (sim_run --fragment --refs R5,R6,R9,R10,
+*   R13,R20,R21; element lines kept as emitted)
+* rename map (sim_run --fragment): +24V -> P24V, +5V -> P5V, +3V3 -> P3V3,
+*   /FB5 -> N_FB5, /NFB -> N_NFB, /VNEG_RAW -> N_VNEG_RAW, /VNEG -> N_VNEG,
+*   /VNEG_MON -> N_VNEG_MON, /VREF -> N_VREF, /V12 -> N_V12, GND -> 0
+* covers: U1 U2 U3 U4 U5 R5 R6 R9 R10 R13 R20 R21 R22 D8 D7
+* model provenance: all generic, agent-authored, no vendor model.
+*   U1 LMR16030 (TI SNVSAH9B 7.5): VFB 0.735-0.765 V over -40..125 C ->
+*     vfb1 = 0.75 V, tol 2 %. Error amp: E source, gain 1e6.
+*   U3 LM5164 (TI SNVSAU4D 5.5, research/sources/lm5164.pdf): VREF
+*     1.181-1.218 V -> vref3 = 1.2 V, tol 1.5 %. COT valley regulation adds
+*     a DC error (SNVSAU4D 7.2.2.6): vrip3 = 14 mV, the mean FB offset over
+*     20-40 ms in a 40 ms run of rails_u3_tran with C19 at 1 nF, 30 mA load.
+*     IC frame: FB is measured from GND pin = /VNEG_RAW; R9 (453k) is the
+*     upper resistor to system GND (= buck VOUT), R10 (10k) the lower.
+*   U2 LDL1117S33R (ST datasheet, ldl1117 extract): VOUT +-3 % over
+*     temperature, dropout 600 mV max at 1.2 A -> v33 = 3.3 V, tol 3 %.
+*   U5 REF5025AIDGKR (parts.json): 2.5 V +-0.1 %, supply 2.7-18 V (2.7 V =
+*     VOUT + 0.2 V) -> vref5 = 2.5 V, tol 0.1 %.
+*   U4 CJ78L12 (parts.json): 12 V, dropout 1.7 V at 40 mA, input 35 V max;
+*     output tolerance not in the parts record: +-5 % assumed (78Lxx class)
+*     -> v12 = 12 V, tol 5 %.
+*     Input path from kicad/gen/root.py: +24V -> R22 470 -> V12_IN, with D8
+*     BZT52C27 and C26 1 uF to GND. Load 10 mA = 4 mA on V12 plus 6 mA
+*     quiescent (4.3 mA typ in parts.json, 6 mA assumed max). D8: 27 V
+*     +-7 % (BZT52 C-grade 25.1-28.9 V) plus 80 ohm, generic, no vendor
+*     model. V12_IN surge copy: +24V at 38.9 V, U4 drawing nothing.
+*   +24V input: the supply input window 23.3-25.2 V (architecture/blocks.md
+*     24 V in row) -> vin24 = 24.25 V, tol 3.918 %; surge case P24V = 38.9 V, SMBJ24A (D2)
+*     VC max at IPPM (research/sources/smbj.pdf table).
+* +24V low corner (there is no +24V_F net: F1 -> /VIN_F -> Q1 -> +24V, and
+*   U9 V+ is on +24V). The window min 23.3 V applies at +24V (blocks.md:
+*   below it the +20 V sweep runs out of headroom), so the check is whether
+*   the adapter reaches it through the input path:
+*     nlo1c LRS-75-24 at its -1 % tolerance (23.76 V, Mean Well LRS-75
+*           datasheet, includes line and load regulation) plus a 0.2 ohm
+*           cable (6 m of 20 AWG at 33 mohm/m, agent assumption)
+*     nlo1  the same adapter with no cable (p24_lo1, informational)
+*   The old 22.8 V (24 V -5 %) copies are gone: that corner is outside the
+*   23.3-25.2 V window by definition.
+*   F1 1812L110 250 mohm (R1 max after a trip, parts.json); Q1 AO3401A 47
+*   mohm at VGS 10 V (parts.json) x 1.5 hot = 70 mohm.
+*   Load, deliberately heavy: VNEG 30 mA x 56.8 V at 80 % = 2.13 W; +5V
+*   0.55 A (power_tree 50 + 100 mA plus the 0.4 A +3V3 peak) x 4.965 V at
+*   85 % = 3.21 W (both efficiencies assumed); 28 mA direct (two OPA455 IQ
+*   3.7 mA max, 10 mA probe current, INA149, U4). DC only, no ripple.
+* loads (architecture/power_tree.md): +5V 150 mA (50 mA + header budget),
+*   VNEG 30 mA (current source into VNEG), VNEG_MON divider to VREF.
+* design intent (architecture/blocks.md, power_tree.md): +5V = 0.75 x 6.62
+*   = 4.97 V; VNEG_RAW = -1.2 x (1 + 453/10) = -55.56 V; VNEG -55.3 V at
+*   30 mA; VNEG inside the firmware window -53..-59 V (DESIGN.md s5, pc_config.h;
+*   power_tree.md -50..-58 V is stale); VNEG_MON =
+*   (VREF x 270k + VNEG x 10k) / 280k = 0.44 V.
+* vneg_light: VNEG at 5 mA (both OPA455 in shutdown, 2 mA max each), where
+*   R13 drops almost nothing. Its verdict depends on the modelled vrip3 (at
+*   vrip3 = 0 it passes), so it is a warning.
+* result as built: VNEG -55.9 V nominal at 30 mA; worst case inside the
+*   window by under 0.2 V, and just outside it at 5 mA (run with vin24 24 V
+*   +-5 %; vin24 only moves vin_ic and hd4, not VNEG). R9 453k -> 442k moves
+*   VNEG to -54.5 V and gives about 1.5 V of margin.
+* D7 BZG03C62 on VNEG (kicad/gen/root.py, review W1): 62 V, 58-66 V
+*   (parts.json), Zzt 25 ohm, modelled as a sharp knee at bz7 plus 25 ohm
+*   (conservative: a real knee draws less below IZT). The LM5164 sources
+*   any D7 current as extra load, so D7 does not move VNEG here; iz7_light
+*   is the current D7 takes at the 5 mA light-load corner. Bound: 10 mA
+*   (IZT, assumed) as a warning; it costs only power (0.58 W of 3 W).
+* calibration: R9 453k -> 499k trips the vneg error; removing D8 from the
+*   surge copy puts V12_IN at 38.9 V and trips v12in_surge.
+.param vin24=24.25 tol_vin24=0.03918
+.param vfb1=0.75 tol_vfb1=0.02
+.param vref3=1.2 tol_vref3=0.015
+.param vrip3=0.014
+.param v33=3.3 tol_v33=0.03
+.param vref5=2.5 tol_vref5=0.001
+.param v12=12 tol_v12=0.05
+.param vz27=27 tol_vz27=0.07
+.param vsurge=38.9
+.param bz7=62 tol_bz7=0.0645
+
+* padded sweep: operating point read at VDUM = 1
+VDUM ndum 0 0
+RDUM ndum 0 1k
+
+VIN24 P24V 0 DC {vin24}
+
+* U1 LMR16030 + FB divider (fragment lines)
+VR1 nr1 0 DC {vfb1}
+EU1 P5V 0 nr1 N_FB5 1e6
+R5 P5V N_FB5 56.2k ; 1%
+R6 N_FB5 0 10k ; 1%
+RL5 P5V 0 33.1
+
+* U2 LDL1117 3.3 V and U5 REF5025 2.5 V (ideal outputs, headroom measured)
+VU2 P3V3 0 DC {v33}
+VU5 N_VREF 0 DC {vref5}
+
+* U4 CJ78L12
+VU4 N_V12 0 DC {v12}
+R22 P24V N_V12_IN 470 ; 1%
+IU4 N_V12_IN 0 DC 10m
+BD8 N_V12_IN 0 I=max(0,(V(N_V12_IN)-{vz27})/80)
+VSRG nsrg 0 DC {vsurge}
+RSRG nsrg nv12s 470
+BD8S nv12s 0 I=max(0,(V(nv12s)-{vz27})/80)
+
+* U3 LM5164 in the IC frame (GND pin = N_VNEG_RAW)
+VR3 nr3 0 DC {vref3+vrip3}
+BFB3 nfb3 0 V=V(N_NFB)-V(N_VNEG_RAW)
+EU3 0 N_VNEG_RAW nr3 nfb3 1e6
+R9 0 N_NFB 453k ; 1%
+R10 N_NFB N_VNEG_RAW 10k ; 1%
+R13 N_VNEG_RAW N_VNEG 10 ; 1%
+ILOAD 0 N_VNEG DC 30m
+R21 N_VNEG_MON N_VNEG 270k ; 1%
+R20 N_VREF N_VNEG_MON 10k ; 1%
+
+* +24V low corner, constant-power loads
+.subckt INPATH src out
+RF1 src vinf 0.25
+RQ1 vinf out 0.07
+BLD out 0 I=0.028+5.34/max(V(out),10)
+.ends
+VLO1 nlo1s 0 DC 23.76
+XLO1 nlo1s nlo1 INPATH
+RCB1 nlo1s nlo1cj 0.2
+XLO1C nlo1cj nlo1c INPATH
+
+* helper nodes
+BHD2 nhd2 0 V=V(P5V)-V(P3V3)
+BHD5 nhd5 0 V=V(P5V)-V(N_VREF)
+BHD4 nhd4 0 V=V(N_V12_IN)-V(N_V12)
+BVNL nvnl 0 V=V(N_VNEG_RAW)+0.005*10
+BVIC nvic 0 V=V(P24V)-V(N_VNEG_RAW)
+BVICS nvics 0 V={vsurge}-V(N_VNEG_RAW)
+BIZ7 niz7 0 V=1000*max(0,(-V(nvnl)-{bz7})/25)
+
+.dc VDUM 0 2 1
+.meas dc v5 FIND V(P5V) AT=1
+.meas dc hd2 FIND V(nhd2) AT=1
+.meas dc hd5 FIND V(nhd5) AT=1
+.meas dc hd4 FIND V(nhd4) AT=1
+.meas dc v12in_surge FIND V(nv12s) AT=1
+.meas dc vraw FIND V(N_VNEG_RAW) AT=1
+.meas dc vneg FIND V(N_VNEG) AT=1
+.meas dc vneg_light FIND V(nvnl) AT=1
+.meas dc vneg_mon FIND V(N_VNEG_MON) AT=1
+.meas dc p24_lo1 FIND V(nlo1) AT=1
+.meas dc p24_lo1_cable FIND V(nlo1c) AT=1
+.meas dc vin_ic FIND V(nvic) AT=1
+.meas dc vin_ic_surge FIND V(nvics) AT=1
+.meas dc iz7_light FIND V(niz7) AT=1
+.end

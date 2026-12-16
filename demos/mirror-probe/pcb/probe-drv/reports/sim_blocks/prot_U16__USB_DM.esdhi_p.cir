@@ -1,0 +1,38 @@
+prot:U16:/USB_DM esdhi_p
+.param p_r69=22
+.param vbr_u16_usbdm=6.1
+.param rd_u16_usbdm=1.52974497724
+.param lpk_u16_usbdm=1e-09
+.param vrail=3.3
+.param esd_kv=8
+.param t_amb=25
+.temp 25
+.param pol=1
+.param ron_ic=11.3
+Bstim 0 n__usb_dm I={pol*esd_kv/4*(48.044831*pwr(time/1.1e-09,1.8)/(1+pwr(time/1.1e-09,1.8))*exp(-time/2e-09)+21.550397*pwr(time/1.2e-08,1.8)/(1+pwr(time/1.2e-08,1.8))*exp(-time/3.7e-08))}
+Rgen n__usb_dm 0 330
+Rr69 n__mcu_dm n__usb_dm {p_r69}
+* U16_USBDM: ESD array I/O line, steering diodes to its own rail pin (open)
+.model dc_u16_usbdm D(IS=1e-12 N=1 BV={vbr_u16_usbdm} IBV=0.001 RS={rd_u16_usbdm} CJO=0 TT=0)
+.model ds_u16_usbdm D(IS=1e-12 N=1 RS=0.5 CJO=4e-13 TT=0)
+Lpu16_usbdm n__usb_dm u16_usbdm_l {lpk_u16_usbdm}
+Vsu16_usbdm u16_usbdm_l u16_usbdm_s 0
+Du16_usbdmu u16_usbdm_s u16_usbdm_vb ds_u16_usbdm
+Du16_usbdmd 0 u16_usbdm_s ds_u16_usbdm
+Vzu16_usbdm u16_usbdm_vb u16_usbdm_z 0
+Du16_usbdmz 0 u16_usbdm_z dc_u16_usbdm
+Rvbu16_usbdm u16_usbdm_vb 0 1e9
+Cvbu16_usbdm u16_usbdm_vb 0 1.6e-11
+Cpin n__mcu_dm 0 5e-12
+.model dic D(IS=1e-14 N=1 RS={ron_ic})
+Vic n__mcu_dm pin_s 0
+Diclo 0 pin_s dic
+Dichi pin_s pin_r dic
+Vrail pin_r 0 DC {vrail}
+.tran 20p 400n 0 20p
+.meas tran esdhi_vpin_p MAX v(n__mcu_dm)
+.meas tran esdhi_iic_p MAX i(vic) FROM=0 TO=1e-08
+.meas tran esdhi_iic_tlp_p MAX i(vic) FROM=1e-08 TO=4e-07
+.meas tran esdhi_iic_i2t_p INTEG par('i(vic)*i(vic)') FROM=1e-08 TO=4e-07
+.meas tran esdhi_iic_end_p FIND i(vic) AT=4e-07
+.end

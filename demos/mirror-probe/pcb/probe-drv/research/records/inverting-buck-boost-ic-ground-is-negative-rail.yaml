@@ -1,0 +1,42 @@
+id: inverting-buck-boost-ic-ground-is-negative-rail
+classes: [selection, return-path]
+applies:
+  topologies: [inverting-buck-boost]
+  packages: []
+  interfaces: []
+  parts: []
+rule:
+  enforced_by: null
+  ic_gnd_pin_net: "-VOUT"
+  stress_across_ic_cio_lowside_sync: "VIN + |VOUT|"
+  control_and_fb_reference: "-VOUT (level shift from system ground)"
+prose: >
+  Turning a buck IC into an inverting buck-boost (IBB) changes only the
+  connections: the buck's +OUT node becomes system ground and the buck's GND
+  becomes -VOUT (SNVA856B Fig 2-2, p3; SNVAA61 Sec 6, p18). Everything the
+  IC references to its GND pin is therefore referenced to -VOUT, and two
+  consequences hold at any operating point. (1) Voltage: the IC VIN-to-GND,
+  the catch diode or low-side switch, the old input capacitor (now C_IO,
+  VIN to -VOUT) and SYNC see VIN + |VOUT| (SNVA856B Sec 4.1 Fig 4-1, p6,
+  which also checks the input absolute maximum and the diode: 24 V to -15 V
+  needs at least 39 V; SNVAA61 Sec 1.3, p4: 60 V in and -80 V out puts
+  140 V on a 115 V part). The usable input range of the IC shrinks by
+  |VOUT|. (2) Reference: the switch node swings from VIN down to -VOUT and
+  the feedback divider is measured from -VOUT (SNVA856B Fig 3-1, p5), and
+  EN, SYNC and PGOOD are referenced to -VOUT, so system-ground logic needs
+  level shifters (SNVA856B Sec 7, p11-12). Topology-level records carry the
+  numbers: the voltage budget, current derating, capacitors, hot loop,
+  feedback and sequencing.
+sources:
+  - {file: research/sources/snva856b.pdf, page: 3, note: "Fig 2-2: buck converted to IBB, buck +OUT tied to system GND, buck GND becomes -OUT"}
+  - {file: research/sources/snva856b.pdf, page: 5, note: "Fig 3-1 waveforms: SW swings VIN to -VOUT, FB divider referenced to -VOUT, chopped input current"}
+  - {file: research/sources/snva856b.pdf, page: 6, note: "Sec 4.1 Fig 4-1: VMAX = VIN + |VOUT| across the IC and the catch diode; 24 V to -15 V example needs >= 39 V"}
+  - {file: research/sources/snva856b.pdf, page: 11, note: "Sec 7 / 7.1: control pins referenced to -VOUT need level shifters"}
+  - {file: research/sources/snvaa61.pdf, page: 4, note: "Sec 1.3: GND pin no longer at 0 V; max over the IC is VIN - VOUT; 60 V and -80 V = 140 V exceeds 115 V"}
+  - {file: research/sources/snvaa61.pdf, page: 18, note: "Sec 6 conclusion: IBB referenced to -VOUT, input range limited by |VOUT|, output current limited because inductor current exceeds output current"}
+status: active
+origin: research:block-inverting-buck-boost-1
+level: principle
+maturity: verified
+generalizes: []
+verification: {by: "second-reader", date: "2026-12-14", note: "Checked SNVA856B p3,p5,p6,p11,p18 and SNVAA61 p4,p18: IC GND at -VOUT, VMAX=VIN+|VOUT| (24V to -15V needs >=39V), 60V/-80V=140V>115V example all match; envelope vout<=0 fits."}

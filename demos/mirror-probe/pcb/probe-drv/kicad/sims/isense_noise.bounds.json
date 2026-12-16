@@ -1,0 +1,5 @@
+[
+ {"measure":"n1_ua","max":0.05,"severity":"error","msg":"LOW noise at CH1 (1 Hz-100 kHz, single sample) must stay under 50 nA rms so 0.1 uA is resolved and the 50 nA open-probe self-test is not tripped by noise (DESIGN.md 3 from 0.1 uA; DESIGN.md self-test 50 nA; INA149 550 nV/rtHz SBOS579B)"},
+ {"measure":"n1_tot","min":1e-5,"max":2e-3,"severity":"warning","msg":"LOW noise volts at CH1 sanity: well above 0 (source wired) and under 2 mV rms, 0.17 % of the +-1.2 V FSR (ADS131M04 SBAS890D)"},
+ {"measure":"n0_ua","max":1,"severity":"error","msg":"HIGH noise at CH0 (1 Hz-100 kHz) under 1 uA rms, under 0.02 % of the 6 mA HIGH range (DESIGN.md 4)"}
+]

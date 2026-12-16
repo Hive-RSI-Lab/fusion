@@ -1,0 +1,48 @@
+id: inverting-buck-boost-level-shift-startup-clamp
+classes: [sequencing]
+applies:
+  topologies: [inverting-buck-boost]
+  packages: []
+  interfaces: []
+  parts: []
+rule:
+  en_drive: "level shift from system ground to -VOUT; EN pin and shifter rated for VIN + |VOUT| or Zener-limited; never left floating"
+  sync_pin_rating: "VIN + |VOUT|"
+  pgood_readout: "level shift; PGOOD pin must withstand VLOGIC + |VOUT| (simple shifter) or |VOUT| (two-MOSFET shifter); shifter MOSFET VGS rated >= |VOUT|"
+  output_clamp_diode: "Schottky, cathode at system GND, anode at -VOUT"
+prose: >
+  Every control pin references -VOUT. EN needs a level shifter from
+  system-ground logic and must withstand the full voltage it can see, or be
+  limited by a Zener, and must never float (SNVA856B Sec 7.1, p11;
+  SNVAA61 Sec 4.1, p7, a shifter without hysteresis). SYNC must withstand
+  VIN + |VOUT| (Sec 7.2, p12). PGOOD needs a level shifter, and the PGOOD
+  pin itself must withstand VLOGIC + |VOUT| (simple shifter) or |VOUT|
+  (two-MOSFET shifter) (SNVA856B Sec 7.3, p12; SNVAA61 Sec 4.2, p8, PG pin
+  rated |VOUT| and MOSFET VGS rated at least |VOUT|). For the LM5164: EN to GND 100 V,
+  PGOOD 14 V absolute maximum (p4). At turn-on C_IO charges through the
+  output, so the output can swing briefly positive (SNVAA61 Sec 2.1, p5).
+  If the load also connects to a positive rail that comes up first, it can
+  pull -VOUT positive. A diode across the output (cathode to GND, anode
+  to -VOUT) clamps both cases (SNVA856B Sec 7.4 Fig 7-4, p13). A
+  bidirectional or high-voltage TVS there does not do this job unless its
+  forward or reverse knee is low enough for the load.
+sources:
+  - {file: research/sources/snva856b.pdf, page: 11, note: "Sec 7.1 EN level shifter, EN rating or Zener, EN terminated"}
+  - {file: research/sources/snva856b.pdf, page: 12, note: "Sec 7.2 SYNC rated VIN + |VOUT|; Sec 7.3 PGOOD pin rated VLOGIC + |VOUT| or |VOUT|"}
+  - {file: research/sources/snva856b.pdf, page: 13, note: "Sec 7.4 Fig 7-4 output clamp diode for positive excursion / positive-rail-first"}
+  - {file: research/sources/snvaa61.pdf, page: 5, note: "Sec 2.1 brief positive output swing at turn-on through C_IO, optional Schottky"}
+  - {file: research/sources/snvaa61.pdf, page: 7, note: "Sec 4.1 EN level shifter circuit, no hysteresis"}
+  - {file: research/sources/snvaa61.pdf, page: 8, note: "Sec 4.2 PG level shifter, PG pin rated |VOUT|, MOSFET VGS >= |VOUT|"}
+  - {file: research/sources/lm5164.pdf, page: 4, note: "abs max EN 100 V, PGOOD 14 V"}
+status: active
+origin: research:block-inverting-buck-boost-1
+level: topology
+envelope:
+  vout_v: {max: 0}
+envelope_note: >
+  Level shifting and the positive-excursion clamp are needed only because
+  the IC ground sits below system ground; the shifter voltage ratings grow
+  with |VOUT|, so no lower vout bound is set.
+maturity: verified
+generalizes: [inverting-buck-boost-ic-ground-is-negative-rail]
+verification: {by: "second-reader", date: "2026-12-14", note: "Checked SNVA856B p11-13, SNVAA61 p5,p7,p8, LM5164 p4: EN/SYNC ratings, clamp diode Fig 7-4 match. Fixed: VLOGIC+|VOUT| or |VOUT| is the PGOOD pin rating, not the pull-up device; MOSFET VGS>=|VOUT| kept."}

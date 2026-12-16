@@ -1,0 +1,43 @@
+* glow-ctl: OUT divider (ANODE identical) into ADS131M06 CH0 against VMID.
+* covers: U13 U14 U16 U12
+* HV -> 2 x 100M (CRHV2512) -> node B; 100k 0.1 % B -> VMID.
+* B -> 1k -> C (BAV99 clamp to GND and +3V3) -> OPA2333 follower (U13)
+* -> 1.5k + 100 nF -> CH0P. VMID (REF3020 U12 2.048 V / 2 -> U14 follower)
+* -> 1.5k + 100 nF -> CH0N (Kelvin). ADC (U16) reads CH0P - CH0N, +-1.2 V.
+* Op-amps are behavioural followers clipped to the 0-3.3 V rails, with a
+* 200 pA bias current (OPA2333 max) out of the + input.
+* rshunt 1e15: the engine's default 1e9 shunt would load the 100M string 5 %.
+.options rshunt=1e15
+VHV nhv 0 DC 0
+V33 n33 0 DC 3.3
+VREF nref 0 DC 2.048
+RT1 nhv nm 100Meg
+RT2 nm nb 100Meg
+RB nb nvmid 100k
+* VMID: 10k/10k 0.1 % then follower; the follower drives both bottoms
+RV1 nref nvd 10k
+RV2 nvd 0 10k
+BVM nvmid 0 V=max(0,min(3.3,V(nvd)))
+* second divider (ANODE) at the same HV loads VMID too: 10 uA each
+RT3 nhv nb2 200Meg
+RB2 nb2 nvmid 100k
+RC nb nc 1k
+DCL1 nc n33 DCLAMP
+DCL2 0 nc DCLAMP
+.model DCLAMP D(IS=1e-12 N=1.0 RS=2)
+IB nc 0 DC 200p
+BBUF nbuf 0 V=max(0,min(3.3,V(nc)))
+RF1 nbuf ch0p 1.5k
+CF1 ch0p 0 100n
+RF2 nvmid ch0n 1.5k
+CF2 ch0n 0 100n
+BADC nread 0 V=V(ch0p)-V(ch0n)
+.dc VHV -2100 10000 10
+.measure dc vmid_v FIND v(nvmid) AT=0
+.measure dc read_0 FIND v(nread) AT=0
+.measure dc read_p2k FIND v(nread) AT=2000
+.measure dc read_n2k FIND v(nread) AT=-2000
+.measure dc read_p1k FIND v(nread) AT=1000
+.measure dc clamp_10k FIND v(nc) AT=10000
+.measure dc adcp_10k FIND v(ch0p) AT=10000
+.end

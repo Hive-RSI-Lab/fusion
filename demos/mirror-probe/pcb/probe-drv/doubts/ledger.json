@@ -1,0 +1,852 @@
+{
+  "board": "probe-drv",
+  "facts": {
+    "rails": {
+      "/VNEG_RAW": {
+        "volts": -55.6,
+        "source": "architecture/blocks.md: LM5164 FB 453k/10k, 1.2 V x 46.3",
+        "at": "2026-12-15T04:46:22Z"
+      },
+      "+24V": {
+        "volts": 24.0,
+        "source": "README/DESIGN.md: 24 V input; the supply is the LRS-75-24 of ../../../glow-paschen/BOM.csv line 31",
+        "at": "2026-12-16T02:27:36Z"
+      },
+      "+5V": {
+        "volts": 4.965,
+        "source": "LMR16030 SNVSAH9A p.5 VFB 0.750 V x (1+R5 56.2k/R6 10k)",
+        "at": "2026-12-15T05:06:16Z"
+      },
+      "+3V3": {
+        "volts": 3.3,
+        "source": "LDL1117S33R fixed 3.3 V output",
+        "at": "2026-12-15T05:06:16Z"
+      },
+      "/VREF": {
+        "volts": 2.5,
+        "source": "REF5025 2.5 V output on /VREF",
+        "at": "2026-12-15T05:06:16Z"
+      },
+      "/VMID": {
+        "volts": 1.25,
+        "source": "U11A follower of R22/R23 10k:10k from /VREF",
+        "at": "2026-12-15T05:06:16Z"
+      },
+      "/V12": {
+        "volts": 12.0,
+        "source": "CJ78L12 fixed 12 V output",
+        "at": "2026-12-15T05:06:16Z"
+      },
+      "/VNEG": {
+        "volts": -55.6,
+        "source": "via R13 10R from /VNEG_RAW; LM5164 SNVSAU4D p.5 VREF 1.2 V x (1+453k/10k)",
+        "at": "2026-12-15T05:06:16Z"
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "lib.floating_controls",
+      "question": "Is any IC control pin (enable, reset, shutdown, mute, select, address, mode) left unconnected?",
+      "why": "an open enable or reset reads its leakage: the part starts by chance",
+      "domain": "digital",
+      "check": "lib:floating_controls",
+      "origin": "library",
+      "added": "2026-12-15T04:46:15Z",
+      "answer": {
+        "verdict": "pass",
+        "evidence": [
+          "4 control pin(s) on 20 IC(s); 4 connected"
+        ],
+        "margin": null,
+        "findings": [],
+        "unknowns": [],
+        "id": "17f93d4c4bbe",
+        "at": "2026-12-16T06:29:20Z",
+        "board": {
+          "net": "807d5d7acc44cf64",
+          "pcb": "c801a7e0527a0d6c"
+        },
+        "check": "0a91fc1967ef3bbd"
+      }
+    },
+    {
+      "id": "lib.ground_ties",
+      "question": "Is every ground net tied to the board's main ground?",
+      "why": "a ground nothing ties floats, and the block on it has no return",
+      "domain": "power",
+      "check": "lib:ground_ties",
+      "origin": "library",
+      "added": "2026-12-15T04:46:15Z",
+      "answer": {
+        "verdict": "fail",
+        "evidence": [
+          "main ground: /NSW, GND (146 pins)",
+          "ground ties: L2"
+        ],
+        "margin": "2 ground group(s)",
+        "findings": [
+          {
+            "nets": [
+              "/LOOP_RTN"
+            ],
+            "msg": "/LOOP_RTN (3 pins) is not joined to GND by any 0 R, net tie, ferrite or jumper"
+          }
+        ],
+        "unknowns": [],
+        "id": "860045fbe304",
+        "at": "2026-12-16T06:29:20Z",
+        "board": {
+          "net": "807d5d7acc44cf64",
+          "pcb": "c801a7e0527a0d6c"
+        },
+        "check": "eefe7e2b951abbde"
+      },
+      "disposition": {
+        "kind": "justified",
+        "how": "LOOP_RTN is the interlock loop's return on the far side of the J4 optocoupler; it must not join GND (a3fae post 121521425a1e, item 1). The isolation is the design, kept at 4 mm or more at layout.",
+        "verdict": "fail",
+        "answer": "860045fbe304",
+        "at": "2026-12-16T06:29:38Z"
+      }
+    },
+    {
+      "id": "lib.polarized_caps",
+      "question": "Does every polarised capacitor sit with its + pad on the higher rail?",
+      "why": "a reversed electrolytic or tantalum cap vents or shorts at power-on",
+      "domain": "power",
+      "check": "lib:polarized_caps",
+      "origin": "library",
+      "added": "2026-12-15T04:46:15Z",
+      "answer": {
+        "verdict": "pass",
+        "evidence": [
+          "C1: + +24V 24.0 V, - GND 0.0 V",
+          "C22: + GND 0.0 V, - /VNEG_RAW -55.6 V"
+        ],
+        "margin": "2 polarised cap(s)",
+        "findings": [],
+        "unknowns": [],
+        "id": "741ec490c781",
+        "at": "2026-12-16T06:29:20Z",
+        "board": {
+          "net": "807d5d7acc44cf64",
+          "pcb": "c801a7e0527a0d6c"
+        },
+        "check": "3a4e205422e0d2a4"
+      }
+    },
+    {
+      "id": "dac_span_vs_firmware",
+      "question": "Does the DAC span the firmware sets map the -50..+20 V setpoints onto the probe through the driver's gain network?",
+      "why": "a wrong DAC span sweeps the probe to the wrong voltages: every bias above some point pins at the op-amp rail",
+      "domain": "fw",
+      "check": "checks/dac_span_vs_firmware.py",
+      "origin": "board",
+      "added": "2026-12-15T05:09:18Z",
+      "answer": {
+        "verdict": "pass",
+        "evidence": [
+          "board: VDRV = 29.477 x VDAC -52.466 V (driver Rf/Rg/Ro, VREF 2.5 V)",
+          "firmware: VDRV = 29.48 x VDAC -52.47 V (components/probe_core/include/pc_config.h:11), code = VDAC/2.5 x 65535",
+          "firmware writes GAIN = 0x0101 (main/hal_esp.c:213): DAC spans 0..2.5 V",
+          "lowest code is the -50 V code, VDAC 0.0838 V; full scale gives +21.23 V",
+          "setpoint -> probe: -50 -> -50.00 V, -25 -> -25.00 V, 0 -> -0.00 V, 20 -> 20.00 V",
+          "U7 output limits -52.6..22.5 V",
+          "U6 DAC80501ZDGSR: TI DAC80501 ZHCSJ19D: p.4 rec ops, 3.3 V <= VDD <= 5.5 V, VREFIO max 0.5 x VDD with REF-DIV = 0 and max VDD with REF-DIV = 1; p.21 Eq. 1 VOUT = DAC_DATA / 2^16 x VREFIO / DIV x GAIN, internal VREFIO 2.5 V; p.33 GAIN register 4h, bit 8 REF-DIV, bit 0 BUFF-GAIN (x2), reset 0001h; an improper REF-DIV sets a reference alarm and drives all outputs to 0 V.",
+          "U7 OPA455IDDAR: TI OPA455 SBOSA16 (Oct 2020): p.4 abs max supply 160 V, input/output clamp diodes to the rails, limit current to 10 mA; p.6 output swing RL 10 kOhm (V-)+3 / (V+)-1.5 V, RL 5 kOhm (V-)+5 / (V+)-3 V, ISC 45 mA; p.5 VOS +/-3.4 mV max; p.6 IQ 3.2 mA typ (3.7 max), 1.5 mA typ in shutdown."
+        ],
+        "margin": "worst setpoint error 0.004 V",
+        "findings": [],
+        "unknowns": [],
+        "id": "35b2e80aeffc",
+        "at": "2026-12-16T06:29:20Z",
+        "board": {
+          "net": "807d5d7acc44cf64",
+          "pcb": "c801a7e0527a0d6c"
+        },
+        "check": "e94cc90e24a74fc5"
+      },
+      "disposition": {
+        "kind": "firmware",
+        "how": "Firmware carries the DAC span. With R27 26.7k: VDRV = 29.48 x VDAC - 52.47 V, full scale +21.2 V, -50 V at VDAC 0.0838 V; DAC80501 gain register 0x0101. New number posted to a3fae in thread 12142149223b.",
+        "verdict": "unknown",
+        "answer": "04770b1badd1",
+        "at": "2026-12-16T04:22:38Z"
+      }
+    },
+    {
+      "id": "dac_ref_headroom",
+      "question": "Does the DAC's 2.5 V reference fit the headroom its +5V supply allows with the REF-DIV setting the firmware writes?",
+      "why": "out of the rec-ops headroom the DAC raises a reference alarm and drives 0 V, which here is the -52 V end of the sweep",
+      "domain": "analog",
+      "check": "checks/dac_ref_headroom.py",
+      "origin": "board",
+      "added": "2026-12-15T05:09:19Z",
+      "answer": {
+        "verdict": "pass",
+        "evidence": [
+          "firmware writes GAIN = 0x0101 (main/hal_esp.c:213): REF-DIV = 1",
+          "VDD = 4.965 V, so VREFIO may be at most 4.965 V",
+          "VREFIO (/DAC_REF) carries only C34: the internal 2.5 V reference runs it",
+          "U6 DAC80501ZDGSR: TI DAC80501 ZHCSJ19D: p.4 rec ops, 3.3 V <= VDD <= 5.5 V, VREFIO max 0.5 x VDD with REF-DIV = 0 and max VDD with REF-DIV = 1; p.21 Eq. 1 VOUT = DAC_DATA / 2^16 x VREFIO / DIV x GAIN, internal VREFIO 2.5 V; p.33 GAIN register 4h, bit 8 REF-DIV, bit 0 BUFF-GAIN (x2), reset 0001h; an improper REF-DIV sets a reference alarm and drives all outputs to 0 V."
+        ],
+        "margin": "2.465 V of reference headroom",
+        "findings": [],
+        "unknowns": [],
+        "id": "02cbec52bc98",
+        "at": "2026-12-16T06:29:20Z",
+        "board": {
+          "net": "807d5d7acc44cf64",
+          "pcb": "c801a7e0527a0d6c"
+        },
+        "check": "a7e9a85f8dad56a0"
+      }
+    },
+    {
+      "id": "i_high_scale_vs_firmware",
+      "question": "Does the firmware's HIGH-range full scale match the board's shunt, INA149 and U11B gain, so its 8 mA overcurrent trip can fire?",
+      "why": "a wrong scale misreads every current; an overcurrent trip above the 10 mA hardware clamp never fires",
+      "domain": "fw",
+      "check": "checks/i_high_scale_vs_firmware.py",
+      "origin": "board",
+      "added": "2026-12-15T05:09:19Z",
+      "answer": {
+        "verdict": "pass",
+        "evidence": [
+          "shunt 909 ohm x INA149 gain 1 x R37/R36 0.1100 = 0.1000 V/mA",
+          "ADC full scale 1.2 V is 12.00 mA; firmware says 12 mA (components/probe_core/include/pc_config.h:61)",
+          "U12 clamps the current at +/-8.98 mA (R48/R49/R50)",
+          "the 8 mA firmware trip (components/probe_core/include/pc_config.h:46) is 8.0 mA of real current at ihi_gain 1.0",
+          "U10 INA149AIDR: TI INA149 SBOS579B: p.2 abs max supply 40 V; p.3 supply range +-2 to +-18 V (36 V operating), quiescent 900 uA max; p.3 offset 1100 uV max, CMRR 90 dB min; p.13 Eq. 2 VOUT = VDIFF + 20 REFA - 19 REFB, and both internal amplifier inputs must stay 1.5 V inside the supplies."
+        ],
+        "margin": "scale within 0.01%",
+        "findings": [],
+        "unknowns": [],
+        "id": "ada3f223a698",
+        "at": "2026-12-16T06:29:20Z",
+        "board": {
+          "net": "807d5d7acc44cf64",
+          "pcb": "c801a7e0527a0d6c"
+        },
+        "check": "f6808c00dd70f447"
+      }
+    },
+    {
+      "id": "i_low_scale_vs_firmware",
+      "question": "Does the firmware's LOW-range full scale match the board's x159 stage on HIGH?",
+      "why": "a wrong scale reads every small current off by the ratio, and the range-switch point moves",
+      "domain": "fw",
+      "check": "checks/i_low_scale_vs_firmware.py",
+      "origin": "board",
+      "added": "2026-12-15T05:09:19Z",
+      "answer": {
+        "verdict": "pass",
+        "evidence": [
+          "LOW = HIGH x (1 + R41/R40) = x101: 0.0101 V/uA",
+          "ADC full scale 1.2 V is 118.82 uA; firmware says 118.8 uA (components/probe_core/include/pc_config.h:62)",
+          "ilo_gain defaults to 1.0; a bench calibration within 0.5..2 could absorb the error"
+        ],
+        "margin": "scale within 0.02%",
+        "findings": [],
+        "unknowns": [],
+        "id": "816b17051edc",
+        "at": "2026-12-16T06:29:20Z",
+        "board": {
+          "net": "807d5d7acc44cf64",
+          "pcb": "c801a7e0527a0d6c"
+        },
+        "check": "1371a66e37e03bdb"
+      }
+    },
+    {
+      "id": "vprobe_scale_vs_firmware",
+      "question": "Does the firmware turn the VPROBE and VDRV channels into volts with the board's divider ratio and its VMID offset?",
+      "why": "a missed offset reads every probe voltage off by a constant, which shifts Vf and Vp in each I-V fit",
+      "domain": "fw",
+      "check": "checks/vprobe_scale_vs_firmware.py",
+      "origin": "board",
+      "added": "2026-12-15T05:09:19Z",
+      "answer": {
+        "verdict": "pass",
+        "evidence": [
+          "VPROBE: (Rtop + Rbot)/Rbot = 84.333 against the firmware's 84.333; the bottom and the ADC's N input sit on /VMID, so V = reading x 84.333 + 1.25. Firmware: `in->v_probe = PC_VMID_V + vp / n * VPROBE_RATIO;`",
+          "VDRV: (Rtop + Rbot)/Rbot = 84.333 against the firmware's 84.333; the bottom and the ADC's N input sit on /VMID, so V = reading x 84.333 + 1.25. Firmware: `in->v_drv = PC_VMID_V + drv / n * VPROBE_RATIO;`"
+        ],
+        "margin": "ratio within 0.2 %, offset applied",
+        "findings": [],
+        "unknowns": [],
+        "id": "c761ff356403",
+        "at": "2026-12-16T06:29:20Z",
+        "board": {
+          "net": "807d5d7acc44cf64",
+          "pcb": "c801a7e0527a0d6c"
+        },
+        "check": "4ad944aaef9e9c2f"
+      },
+      "disposition": {
+        "kind": "firmware",
+        "how": "The VPROBE and VDRV dividers return to VMID by design; firmware adds the 1.25 V VMID offset and the board's scales (a3fae post 121521425a1e: 'HIGH, LOW, VPROBE, VDRV and VNEG scales, with the 1.25 V VMID offset, written to your values').",
+        "verdict": "fail",
+        "answer": "1cfdd1faad98",
+        "at": "2026-12-16T04:22:38Z"
+      }
+    },
+    {
+      "id": "vneg_mon_scale_vs_firmware",
+      "question": "Does the firmware's VNEG monitor ratio and offset match R20/R21 off VREF, so its -58/-50 V rail limits mean what they say?",
+      "why": "a wrong ratio nuisance-trips on a healthy rail or lets a sagging -55 V rail run",
+      "domain": "fw",
+      "check": "checks/vneg_mon_scale_vs_firmware.py",
+      "origin": "board",
+      "added": "2026-12-15T05:09:19Z",
+      "answer": {
+        "verdict": "pass",
+        "evidence": [
+          "board: VNEG = 28 x Vmon -67.5 V (R20/R21 off VREF)",
+          "firmware: VNEG = 2.5 + (Vmon - 2.5) x 28 (main/hal_esp.c:256)",
+          "at -55.6 V the pin is 0.425 V and the firmware reads -55.6 V",
+          "its -59/-53 V window is really -59.0/-53.0 V",
+          "V24 divider ratio 11 against the firmware's 11"
+        ],
+        "margin": "-0.00 V at the nominal rail",
+        "findings": [],
+        "unknowns": [],
+        "id": "119351e8f081",
+        "at": "2026-12-16T06:29:20Z",
+        "board": {
+          "net": "807d5d7acc44cf64",
+          "pcb": "c801a7e0527a0d6c"
+        },
+        "check": "a3c420efc301b5ce"
+      },
+      "disposition": {
+        "kind": "firmware",
+        "how": "VNEG_MON scale (R20 10k from VREF, R21 270k to VNEG) unchanged; a3fae keeps it in firmware (post 121521425a1e).",
+        "verdict": "unknown",
+        "answer": "29490b79b95a",
+        "at": "2026-12-16T04:22:39Z"
+      }
+    },
+    {
+      "id": "neg_snubber_power",
+      "question": "Does the LM5164 switch-node RC snubber resistor dissipate within its power rating at the set switching frequency?",
+      "why": "an RC snubber burns C V^2 f every cycle; an undersized resistor overheats and opens, and the -55 V rail rings",
+      "domain": "thermal",
+      "check": "checks/neg_snubber_power.py",
+      "origin": "board",
+      "added": "2026-12-15T05:09:20Z",
+      "answer": {
+        "verdict": "fail",
+        "evidence": [
+          "R12 10 ohm + C23 100 pF from /NSW to /VNEG_RAW, swing 79.6 V, P = C V^2 f",
+          "fsw = 279 kHz in continuous conduction (R8 499k): 0.18 W; reached from 91 mA of load up",
+          "idle, two OPA455 at 6.4 mA typ: pulse skipping at 20 kHz, 12 mW",
+          "the rating is reached at 129 mA of /VNEG load; power_tree.md estimates about 30 mA",
+          "R12 1206W4F100JT5E: 250 mW at 70 C (parts.json)",
+          "U3 LM5164DDAR: TI LM5164 SNVSAU4D (Sep 2018, rev. Feb 2026): p.4 abs max VIN to GND 100 V; p.5 VREF 1.181/1.2/1.218 V; p.6 IPEAK1/IPEAK2 peak current limit 1.25/1.5/1.75 A; section 5 recommended EN/UVLO up to 100 V, enable threshold rising 1.55 V max, falling 1.35 V min; p.10 Eq. 1 FSW(kHz) = VOUT x 2500 / RRON(kOhm).",
+          "LM5164 SNVSAU4D p.13, p.15: diode emulation and pulse skipping at light load"
+        ],
+        "margin": "0.7x the rating",
+        "findings": [
+          {
+            "refs": [
+              "R12",
+              "C23"
+            ],
+            "nets": [
+              "/NSW",
+              "/VNEG_RAW"
+            ],
+            "msg": "R12 burns 0.18 W against 0.25 W whenever the converter runs continuous (start-up, overload), and passes its rating from 129 mA of load; at idle it is 12 mW"
+          }
+        ],
+        "unknowns": [],
+        "id": "d1e1de7b6a53",
+        "at": "2026-12-16T06:29:20Z",
+        "board": {
+          "net": "807d5d7acc44cf64",
+          "pcb": "c801a7e0527a0d6c"
+        },
+        "check": "a1a4575fcead8ae7"
+      },
+      "disposition": {
+        "kind": "accepted",
+        "how": "R12/C23 are DNP: fitted only if the switch node rings at bring-up. At this board's load (a few mA on VNEG) R12 burns 12 mW; continuous mode happens only at start-up or overload, briefly, and R12 at 0.18 W is still under its 0.25 W rating.",
+        "verdict": "fail",
+        "answer": "d1e1de7b6a53",
+        "at": "2026-12-16T06:29:38Z"
+      }
+    },
+    {
+      "id": "l2_isat_vs_ilim",
+      "question": "Does the -55 V converter's inductor saturate below the LM5164 peak current limit?",
+      "why": "at start-up or overload the switch runs to its current limit; a saturated inductor lets the current spike past it",
+      "domain": "power",
+      "check": "checks/l2_isat_vs_ilim.py",
+      "origin": "board",
+      "added": "2026-12-15T05:09:20Z",
+      "answer": {
+        "verdict": "pass",
+        "evidence": [
+          "L2 SMDRI127-101MT Isat 3.5 A (parts.json)",
+          "U3 peak current limit 1.25..1.75 A",
+          "U3 LM5164DDAR: TI LM5164 SNVSAU4D (Sep 2018, rev. Feb 2026): p.4 abs max VIN to GND 100 V; p.5 VREF 1.181/1.2/1.218 V; p.6 IPEAK1/IPEAK2 peak current limit 1.25/1.5/1.75 A; section 5 recommended EN/UVLO up to 100 V, enable threshold rising 1.55 V max, falling 1.35 V min; p.10 Eq. 1 FSW(kHz) = VOUT x 2500 / RRON(kOhm).",
+          "in normal running the peak is about 0.6 A (24 V x 2.5 us / 100 uH), inside Isat: this bites at start-up and overload only"
+        ],
+        "margin": "Isat +100% over the limit",
+        "findings": [],
+        "unknowns": [],
+        "id": "cd44376c9f23",
+        "at": "2026-12-16T06:29:20Z",
+        "board": {
+          "net": "807d5d7acc44cf64",
+          "pcb": "c801a7e0527a0d6c"
+        },
+        "check": "7e8e59bf31d59fc0"
+      }
+    },
+    {
+      "id": "l1_isat_vs_ilim",
+      "question": "Does the +5 V buck's inductor saturate below the LMR16030 current limit?",
+      "why": "at start-up into the bulk caps or a short the switch runs to its limit; a saturated inductor spikes past it",
+      "domain": "power",
+      "check": "checks/l1_isat_vs_ilim.py",
+      "origin": "board",
+      "added": "2026-12-15T05:09:20Z",
+      "answer": {
+        "verdict": "pass",
+        "evidence": [
+          "L1 SMDRI127-220MT Isat 7 A (parts.json)",
+          "U1 peak current limit 3.8..5.7 A",
+          "U1 LMR16030SDDAR: TI LMR16030 SNVSAH9A: p.4 abs max VIN and EN 65 V; p.5 VFB 0.746/0.750/0.754 V; p.6 ILIMT high-side current limit 3.80/4.75/5.70 A.",
+          "the +5 V load is about 0.5 A (power_tree.md: 0.4 A peak through the LDO plus 50 mA), inside Isat: this bites at start-up and on a short only",
+          "SNVSAH9A p.20 sizes its own example inductor at 6 A saturation"
+        ],
+        "margin": "Isat +23% over the limit",
+        "findings": [],
+        "unknowns": [],
+        "id": "f8bee7157e77",
+        "at": "2026-12-16T06:29:20Z",
+        "board": {
+          "net": "807d5d7acc44cf64",
+          "pcb": "c801a7e0527a0d6c"
+        },
+        "check": "0eed8088a5943916"
+      }
+    },
+    {
+      "id": "gdt_tvs_coordination",
+      "question": "Does the probe's GDT spark over below what the TVS chain beside it clamps to, so a cathode arc goes to the GDT and not the TVS?",
+      "why": "if the TVS chain clamps below the GDT's minimum sparkover the GDT never fires and every arc lands on a 600 W TVS",
+      "domain": "safety",
+      "check": "checks/gdt_tvs_coordination.py",
+      "origin": "board",
+      "added": "2026-12-15T05:09:20Z",
+      "answer": {
+        "verdict": "pass",
+        "evidence": [
+          "no E1 on the board: no GDT to coordinate; the D8/D9 pair is the only surge part on /PROBE"
+        ],
+        "margin": null,
+        "findings": [],
+        "unknowns": [],
+        "id": "b24779b8c3de",
+        "at": "2026-12-16T06:29:20Z",
+        "board": {
+          "net": "807d5d7acc44cf64",
+          "pcb": "c801a7e0527a0d6c"
+        },
+        "check": "26e1491b1929db74"
+      }
+    },
+    {
+      "id": "drv_compliance",
+      "question": "Can the driver hold the probe at +20 V while it sources the 6 mA full-scale electron current through the 2 kOhm shunt and ballast?",
+      "why": "short of compliance the top of the sweep sags exactly where electron saturation is measured",
+      "domain": "analog",
+      "check": "checks/drv_compliance.py",
+      "origin": "board",
+      "added": "2026-12-15T05:09:20Z",
+      "answer": {
+        "verdict": "pass",
+        "evidence": [
+          "at the bottom of the input window (23.3 V) U7 reaches 21.8 V: its load at +20 V and 0.2 mA is 62 k, so (V+) - 1.5 V; the DAC's 2.5 V full scale asks for 21.23 V",
+          "R33 + R34 = 1909 ohm drop 0.38 V at 0.2 mA",
+          "the probe reaches +20.8 V at 0.2 mA; at +20 V it can source 0.64 mA",
+          "at the full 6 mA (nominal 24 V, 5 k swing) it stops at +9.5 V, which the spec no longer asks for",
+          "Board thread post 121521425a1e from the firmware owner: \"+20 V at 6 mA: spec dropped ... +20 V is needed only at 0.2 mA or less\" (electron saturation is read below the plasma potential, a few volts above ground).",
+          "the recorded probe voltage is sensed at /PROBE, so the curve stays true: the top of it is missing, not wrong",
+          "U7 OPA455IDDAR: TI OPA455 SBOSA16 (Oct 2020): p.4 abs max supply 160 V, input/output clamp diodes to the rails, limit current to 10 mA; p.6 output swing RL 10 kOhm (V-)+3 / (V+)-1.5 V, RL 5 kOhm (V-)+5 / (V+)-3 V, ISC 45 mA; p.5 VOS +/-3.4 mV max; p.6 IQ 3.2 mA typ (3.7 max), 1.5 mA typ in shutdown."
+        ],
+        "margin": "0.8 V to spare",
+        "findings": [],
+        "unknowns": [],
+        "id": "add2c36aca63",
+        "at": "2026-12-16T06:29:21Z",
+        "board": {
+          "net": "807d5d7acc44cf64",
+          "pcb": "c801a7e0527a0d6c"
+        },
+        "check": "ae12d9774189bb3e"
+      }
+    },
+    {
+      "id": "probe_fault_thermal",
+      "question": "With the cathode's 10 mA pushed into the probe, do D9, R32 and R33 stay inside their ratings with no time limit?",
+      "why": "the cathode supply can hold 10 mA into the probe until someone turns it off; a part that cooks opens the protection",
+      "domain": "thermal",
+      "check": "checks/probe_fault_thermal.py",
+      "origin": "board",
+      "added": "2026-12-15T05:09:20Z",
+      "answer": {
+        "verdict": "pass",
+        "evidence": [
+          "fault 10 mA held for ever; ambient 50 C assumed",
+          "D10 takes all of it: 0.74 W x 95 C/W -> Tj 120 C of 150 C (RthJA is for the datasheet's pads: give D10 copper at layout)",
+          "R33: if all 10 mA went this way, 0.09 W of 0.25 W (36%)",
+          "R34: if all 10 mA went this way, 0.10 W of 2 W (5%)",
+          "DESIGN.md section 1 (line \"measures from about 0.1 uA to 6 mA ... sweeps from -50 V to +20 V\"); safety.md M6 (\"the 200 kOhm ballast already limits what the cathode can push to 10 mA\"); cathode supply AHV24VN2KV10MAW, 0 to -2 kV at up to 10 mA (safety.md Power).",
+          "D10 SMBJ58A: GOODWORK SMBJ series REV 2.0 (2025 JAN) p.2-4: SMBJ58A VRWM 58 V, VBR 64.4-74.10 V, VC 93.6 V at IPP 6.4 A, IR 5 uA at VRWM, RthJA 95 C/W, TJ max 150 C."
+        ],
+        "margin": "D10 30 C under its limit; resistors at 36% or less",
+        "findings": [],
+        "unknowns": [],
+        "id": "2002e28f61a2",
+        "at": "2026-12-16T06:29:21Z",
+        "board": {
+          "net": "807d5d7acc44cf64",
+          "pcb": "c801a7e0527a0d6c"
+        },
+        "check": "4ac2701bf27a005e"
+      }
+    },
+    {
+      "id": "vneg_fault_pulldown",
+      "question": "When the cathode pushes the probe below -55 V, does the current through R33/R32 and U7's clamp drag /VNEG past what the LM5164 and OPA455 survive?",
+      "why": "fault current into a rail that cannot sink pumps it more negative until something breaks down",
+      "domain": "safety",
+      "check": "checks/vneg_fault_pulldown.py",
+      "origin": "board",
+      "added": "2026-12-15T05:09:21Z",
+      "answer": {
+        "verdict": "pass",
+        "evidence": [
+          "probe held at -74.8 V by D10 SMBJ58A at its top breakdown 74.1 V + D9 forward",
+          "the fault path is /PROBE - 1000 ohm - /VSH - 909 ohm - /VDRV - D18 BAT46W-7-F (forward, 0.45 V max at 10 mA) - /VNEG; the current leaves /VNEG and pushes it more negative",
+          "no load is credited with pulling /VNEG back up (the LM5164 cannot sink): D7 BZG03C62 stops it at -66 V (its highest zener voltage)",
+          "rail on: 9.8 mA through D18 at first; rail off (before NEG_EN): 10.0 mA steady (the cathode supply's 10 mA limit), up to 39 mA on a cable-discharge edge",
+          "D18's 0.45 V at 10 mA is under a silicon clamp's ~0.6 V, so it takes the current that would otherwise run in U7's output clamp (rated 10 mA)",
+          "D7 at -66 V with the whole 10.0 mA: 660 mW of 3 W",
+          "+24V at 24 V, /VNEG at -66.0 V: LM5164 VIN - GND 90.0 V of 100 V, OPA455 supply 90.0 V of 160 V",
+          "  D18 reverse with /VDRV at U7's top swing: 88.5 V of 100 V",
+          "+24V at 28.8 V, /VNEG at -66.0 V: LM5164 VIN - GND 94.8 V of 100 V, OPA455 supply 94.8 V of 160 V",
+          "  D18 reverse with /VDRV at U7's top swing: 93.3 V of 100 V",
+          "double fault, not judged: a +24V surge held at D2's 38.9 V clamp at the same time as the probe fault would put 104.9 V across the LM5164",
+          "U3 LM5164DDAR: TI LM5164 SNVSAU4D (Sep 2018, rev. Feb 2026): p.4 abs max VIN to GND 100 V; p.5 VREF 1.181/1.2/1.218 V; p.6 IPEAK1/IPEAK2 peak current limit 1.25/1.5/1.75 A; section 5 recommended EN/UVLO up to 100 V, enable threshold rising 1.55 V max, falling 1.35 V min; p.10 Eq. 1 FSW(kHz) = VOUT x 2500 / RRON(kOhm).",
+          "U7 OPA455IDDAR: TI OPA455 SBOSA16 (Oct 2020): p.4 abs max supply 160 V, input/output clamp diodes to the rails, limit current to 10 mA; p.6 output swing RL 10 kOhm (V-)+3 / (V+)-1.5 V, RL 5 kOhm (V-)+5 / (V+)-3 V, ISC 45 mA; p.5 VOS +/-3.4 mV max; p.6 IQ 3.2 mA typ (3.7 max), 1.5 mA typ in shutdown.",
+          "D10 SMBJ58A: GOODWORK SMBJ series REV 2.0 (2025 JAN) p.2-4: SMBJ58A VRWM 58 V, VBR 64.4-74.10 V, VC 93.6 V at IPP 6.4 A, IR 5 uA at VRWM, RthJA 95 C/W, TJ max 150 C.",
+          "D9 SMBJ26A: MDD SMBJ series Rev:2025A7 p.2: SMBJ26A VRWM 26 V, VBR 28.90-31.90 V, VC 42.1 V at IPP 14.3 A, IR 1 uA; p.1 RthJA 100 C/W.",
+          "D18 BAT46W-7-F: Diodes Inc BAT46W datasheet DS30044 Rev. 20-2 (Nov 2023) p.2: VRRM 100 V, IF 150 mA, IFRM 350 mA (tp < 1 s, duty < 50%), IFSM 750 mA (10 ms), PD 200 mW; VF 0.45 V max at 10 mA, 1.00 V at 250 mA; IR 2.0 uA max at 75 V (20 uA at TJ 60 C).",
+          "D7 BZG03C62: LGE BZG03 series datasheet (parts.json row C3010103) p.2 table: BZG03C62 VZ 58/62/66 V min/typ/max at IZT 10 mA, rzj 25 ohm typ 80 ohm max, IR 1.0 uA max at 47 V; p.1 Ptot 3.0 W at Ttp 100 C.",
+          "Mean Well LRS-75-SPEC 2025-04-07 p.2: voltage adj. range 21.6-28.8 V, over-voltage protection 28.8-33.6 V (shut down). It is the supply ../../../glow-paschen/BOM.csv line 31 buys; DESIGN.md line 100 powers this board from the same one."
+        ],
+        "margin": "5% at the tightest",
+        "findings": [],
+        "unknowns": [],
+        "id": "c37bde534dbe",
+        "at": "2026-12-16T06:29:21Z",
+        "board": {
+          "net": "807d5d7acc44cf64",
+          "pcb": "c801a7e0527a0d6c"
+        },
+        "check": "b2dcf0bab19c657b"
+      }
+    },
+    {
+      "id": "v24_clamp_vs_ratings",
+      "question": "Does every part on +24V survive the input TVS D2's clamp voltage?",
+      "why": "a surge clamped at 38.9 V still kills a part rated 35 V",
+      "domain": "power",
+      "check": "checks/v24_clamp_vs_ratings.py",
+      "origin": "board",
+      "added": "2026-12-15T05:09:21Z",
+      "answer": {
+        "verdict": "pass",
+        "evidence": [
+          "D2 clamps +24V at 38.9 V at 15.5 A",
+          "F1 is not judged here: it sits before Q1 and D2 (/VIN_RAW - /VIN_F) and sees the surge only if it trips",
+          "the capacitors' voltage ratings are check_ratings.py's job",
+          "U4 CJ78L12 sits behind R22 470 ohm and D8 BZT52C27: at D2's 38.9 V clamp the zener takes 19.5 mA and holds U4 at 29.7 V of 35 V (+15%)",
+          "held at D2's top breakdown 29.5 V, D8 takes 8.2 mA (232 mW of 500 mW) and R22 burns 32 mW of 100 mW",
+          "held at the supply's top 28.8 V, D8 takes 6.7 mA (190 mW of 500 mW) and R22 burns 21 mW of 100 mW",
+          "U4 CJ78L12: JCET CJ78L12 datasheet rev. C (Apr 2012) p.1: input voltage 35 V max.",
+          "D8 BZT52C27: parts.json row C173421 (MDD BZT52C27, SOD-123), distributor attributes: Zener voltage 25.65-28.35 V, Zzt 70 ohm, Pd 500 mW, Ir 100 nA at 21 V. The maker's PDF did not download (the link serves a web page).",
+          "U10 INA149AIDR sits behind R79 470 ohm and D17 BZT52C33: at D2's 38.9 V clamp the zener takes 7.1 mA and holds U10 at 35.6 V of 40 V (+11%)",
+          "U10's operating supply limit is 36 V: the surge peak 35.6 V is inside it",
+          "held at D2's top breakdown 29.5 V, D17 stays off (its 31 V minimum is above it)",
+          "held at the supply's top 28.8 V, D17 stays off (its 31 V minimum is above it)",
+          "U10 INA149AIDR: TI INA149 SBOS579B: p.2 abs max supply 40 V; p.3 supply range +-2 to +-18 V (36 V operating), quiescent 900 uA max; p.3 offset 1100 uV max, CMRR 90 dB min; p.13 Eq. 2 VOUT = VDIFF + 20 REFA - 19 REFB, and both internal amplifier inputs must stay 1.5 V inside the supplies.",
+          "D17 BZT52C33: parts.json row C2110 (BZT52C33, SOD-123), distributor attributes: Zener voltage 31-35 V, Zzt 80 ohm, Zzk 325 ohm, Pd 500 mW, Ir 100 nA at 23.1 V.",
+          "U1 LMR16030SDDAR: 38.9 V of 65 V (+40%)",
+          "U3 LM5164DDAR: 94.5 V of 100 V (+6%)",
+          "U7 OPA455IDDAR: 94.5 V of 160 V (+41%)",
+          "U9 OPA455IDDAR: 94.5 V of 160 V (+41%)",
+          "D2 SMBJ24A: MDD SMBJ series Rev:2025A7 p.2: SMBJ24A VRWM 24 V, VBR 26.70-29.50 V, VC 38.9 V at IPP 15.5 A, IR 1 uA at VRWM.",
+          "U1 LMR16030SDDAR: TI LMR16030 SNVSAH9A: p.4 abs max VIN and EN 65 V; p.5 VFB 0.746/0.750/0.754 V; p.6 ILIMT high-side current limit 3.80/4.75/5.70 A.",
+          "U3 LM5164DDAR: TI LM5164 SNVSAU4D (Sep 2018, rev. Feb 2026): p.4 abs max VIN to GND 100 V; p.5 VREF 1.181/1.2/1.218 V; p.6 IPEAK1/IPEAK2 peak current limit 1.25/1.5/1.75 A; section 5 recommended EN/UVLO up to 100 V, enable threshold rising 1.55 V max, falling 1.35 V min; p.10 Eq. 1 FSW(kHz) = VOUT x 2500 / RRON(kOhm).",
+          "U7 OPA455IDDAR: TI OPA455 SBOSA16 (Oct 2020): p.4 abs max supply 160 V, input/output clamp diodes to the rails, limit current to 10 mA; p.6 output swing RL 10 kOhm (V-)+3 / (V+)-1.5 V, RL 5 kOhm (V-)+5 / (V+)-3 V, ISC 45 mA; p.5 VOS +/-3.4 mV max; p.6 IQ 3.2 mA typ (3.7 max), 1.5 mA typ in shutdown.",
+          "U9 OPA455IDDAR: TI OPA455 SBOSA16 (Oct 2020): p.4 abs max supply 160 V, input/output clamp diodes to the rails, limit current to 10 mA; p.6 output swing RL 10 kOhm (V-)+3 / (V+)-1.5 V, RL 5 kOhm (V-)+5 / (V+)-3 V, ISC 45 mA; p.5 VOS +/-3.4 mV max; p.6 IQ 3.2 mA typ (3.7 max), 1.5 mA typ in shutdown."
+        ],
+        "margin": "+6% at the tightest",
+        "findings": [],
+        "unknowns": [],
+        "id": "1657f400f09d",
+        "at": "2026-12-16T06:29:21Z",
+        "board": {
+          "net": "807d5d7acc44cf64",
+          "pcb": "c801a7e0527a0d6c"
+        },
+        "check": "ca916362a45a940c"
+      }
+    },
+    {
+      "id": "tvs_standoff",
+      "question": "Does each TVS stand off the highest steady voltage its node sees, so it neither conducts nor leaks into the measurement?",
+      "why": "a TVS below its node's working voltage conducts or leaks; on the probe node that leak is measured as probe current",
+      "domain": "power",
+      "check": "checks/tvs_standoff.py",
+      "origin": "board",
+      "added": "2026-12-15T05:09:21Z",
+      "answer": {
+        "verdict": "pass",
+        "evidence": [
+          "D2 SMBJ24A: stands off 24 V, breaks down from 26.7 V, sees 25.2 V (+24V at the top of the marked input window)",
+          "D7 BZG03C62 (zener): conducts from 58 V (leaks 1 uA max at 47 V), sees 55.6 V (/VNEG)",
+          "D9 SMBJ26A: stands off 26 V, breaks down from 28.9 V, sees 22.5 V (the driver's positive limit on /PROBE)",
+          "D10 SMBJ58A: stands off 58 V, breaks down from 64.4 V, sees 52.6 V (the driver's negative limit on /PROBE)",
+          "D2 is judged against breakdown, not stand-off: above 24 V it leaks microamps from +24V, which only the supply sees. Trimmed past the marked window toward 28.8 V, D2 conducts; it heats and fails short, and F1 opens: the board fails safe, it does not run",
+          "log/decided.jsonl P4 \"Input window 23.3-25.2 V, marked on the silkscreen\": the LRS-75-24 is trimmed into this window; 23.3 V is the least input that gives +20 V at the probe, 25.2 V keeps D2 (SMBJ24A, VBR 26.7 V min) off and the clamp under the INA149's 40 V.",
+          "Mean Well LRS-75-SPEC 2025-04-07 p.2: voltage adj. range 21.6-28.8 V, over-voltage protection 28.8-33.6 V (shut down). It is the supply ../../../glow-paschen/BOM.csv line 31 buys; DESIGN.md line 100 powers this board from the same one.",
+          "D2 SMBJ24A: MDD SMBJ series Rev:2025A7 p.2: SMBJ24A VRWM 24 V, VBR 26.70-29.50 V, VC 38.9 V at IPP 15.5 A, IR 1 uA at VRWM.",
+          "D7 BZG03C62: LGE BZG03 series datasheet (parts.json row C3010103) p.2 table: BZG03C62 VZ 58/62/66 V min/typ/max at IZT 10 mA, rzj 25 ohm typ 80 ohm max, IR 1.0 uA max at 47 V; p.1 Ptot 3.0 W at Ttp 100 C.",
+          "D9 SMBJ26A: MDD SMBJ series Rev:2025A7 p.2: SMBJ26A VRWM 26 V, VBR 28.90-31.90 V, VC 42.1 V at IPP 14.3 A, IR 1 uA; p.1 RthJA 100 C/W.",
+          "D10 SMBJ58A: GOODWORK SMBJ series REV 2.0 (2025 JAN) p.2-4: SMBJ58A VRWM 58 V, VBR 64.4-74.10 V, VC 93.6 V at IPP 6.4 A, IR 5 uA at VRWM, RthJA 95 C/W, TJ max 150 C."
+        ],
+        "margin": "+4% at the tightest",
+        "findings": [],
+        "unknowns": [],
+        "id": "0ffa8aac8400",
+        "at": "2026-12-16T06:29:21Z",
+        "board": {
+          "net": "807d5d7acc44cf64",
+          "pcb": "c801a7e0527a0d6c"
+        },
+        "check": "c3c54e8fc637de6f"
+      }
+    },
+    {
+      "id": "trip_latch_polarity",
+      "question": "Does the hardware trip latch drive the driver enable from the right Q pin, set on a window fault and clear on FAULT_CLR?",
+      "why": "the wrong Q pin holds the driver off forever or never disables it on a fault",
+      "domain": "safety",
+      "check": "checks/trip_latch_polarity.py",
+      "origin": "board",
+      "added": "2026-12-15T05:09:21Z",
+      "answer": {
+        "verdict": "pass",
+        "evidence": [
+          "U14 Q-bar (pin 3) drives /HWTRIP",
+          "U14 Q (pin 5) is left open",
+          "U14 D is GND, so a FAULT_CLR edge sets Q-bar high (armed)",
+          "U14 CP is /FAULT_CLR, pulled down",
+          "U14 SD-bar is /TRIP_SDB: low forces Q-bar low (tripped)",
+          "a non-inverting Schmitt buffer (74LVC1G17) on +3V3 drives /TRIP_SDB from /TRIP_SD, so the slow RC edge reaches SD-bar clean, same polarity",
+          "U14 RD-bar is tied high",
+          "/TRIP_SD is pulled up and C53 holds it low at power-up (starts tripped)",
+          "both U13 outputs share /TRIP_SD and are open-drain",
+          "U8 ANDs /DRV_EN and /HWTRIP into /DRV_ED",
+          "/DRV_ED is U7's E/D (active high), pulled down",
+          "U7 E/D COM is GND",
+          "U14 74LVC1G74DP,125: Nexperia 74LVC1G74 Rev. 16 (2023) p.3 Table 3: 1 CP, 2 D, 3 Q-bar, 5 Q, 6 RD-bar, 7 SD-bar.",
+          "U13 TLV7022DDFR: TI TLV7011/TLV7021/TLV7012/TLV7022 ZHCSGK4E p.16: the TLV702x have open-drain outputs."
+        ],
+        "margin": "all 12 links of the trip path read right",
+        "findings": [],
+        "unknowns": [],
+        "id": "b549d9704144",
+        "at": "2026-12-16T06:29:21Z",
+        "board": {
+          "net": "807d5d7acc44cf64",
+          "pcb": "c801a7e0527a0d6c"
+        },
+        "check": "16ba87dab9979ace"
+      }
+    },
+    {
+      "id": "hw_trip_window",
+      "question": "Do the TLV7022 window thresholds sit outside the driver's swing and inside the TVS clamps, so a cathode fault trips and a sweep never does?",
+      "why": "a window inside the sweep trips on every sweep; one beyond the clamps never trips",
+      "domain": "analog",
+      "check": "checks/hw_trip_window.py",
+      "origin": "board",
+      "added": "2026-12-15T05:09:21Z",
+      "answer": {
+        "verdict": "pass",
+        "evidence": [
+          "trips at +26.0 V (24.8..27.3) and -56.5 V (-57.8..-55.2), 1 % resistors stacked",
+          "the driver can only reach -52.6..+22.5 V",
+          "the TVS pair starts to clamp beyond -64.4 V and +28.9 V",
+          "U13's inputs are the right way round for open-drain outputs pulling /TRIP_SD low outside the window",
+          "D9 SMBJ26A: MDD SMBJ series Rev:2025A7 p.2: SMBJ26A VRWM 26 V, VBR 28.90-31.90 V, VC 42.1 V at IPP 14.3 A, IR 1 uA; p.1 RthJA 100 C/W.",
+          "D10 SMBJ58A: GOODWORK SMBJ series REV 2.0 (2025 JAN) p.2-4: SMBJ58A VRWM 58 V, VBR 64.4-74.10 V, VC 93.6 V at IPP 6.4 A, IR 5 uA at VRWM, RthJA 95 C/W, TJ max 150 C.",
+          "U7 OPA455IDDAR: TI OPA455 SBOSA16 (Oct 2020): p.4 abs max supply 160 V, input/output clamp diodes to the rails, limit current to 10 mA; p.6 output swing RL 10 kOhm (V-)+3 / (V+)-1.5 V, RL 5 kOhm (V-)+5 / (V+)-3 V, ISC 45 mA; p.5 VOS +/-3.4 mV max; p.6 IQ 3.2 mA typ (3.7 max), 1.5 mA typ in shutdown."
+        ],
+        "margin": "tightest: high trip to the clamp, 1.6 V",
+        "findings": [],
+        "unknowns": [],
+        "id": "f1403c4de61f",
+        "at": "2026-12-16T06:29:21Z",
+        "board": {
+          "net": "807d5d7acc44cf64",
+          "pcb": "c801a7e0527a0d6c"
+        },
+        "check": "0d401c256b9c9ad8"
+      }
+    },
+    {
+      "id": "low_range_floor",
+      "question": "Do the leakage and offset terms on the shunt's probe side stay below the 0.1 uA the LOW range must read?",
+      "why": "the VPROBE divider, TVS leakage and INA149 offset all flow through the shunt; above 0.1 uA the low end of the I-V curve is noise",
+      "domain": "analog",
+      "check": "checks/low_range_floor.py",
+      "origin": "board",
+      "added": "2026-12-15T05:09:21Z",
+      "answer": {
+        "verdict": "pass",
+        "evidence": [
+          "VPROBE divider R42 + R43 (10.12 Mohm to VMID), -5.06 uA at -50 V, -0.12 uA at 0 V, +1.85 uA at 20 V: up to 5.06 uA",
+          "INA149 offset: up to 1.21 uA",
+          "U9 follower offset: up to 3.74 uA",
+          "INA149 CMRR over the 70 V sweep: up to 2.44 uA",
+          "D10 leakage at 58 V, datasheet maximum (typical is far lower): up to 5.00 uA",
+          "HIGH-stage resistor mismatch, 4 x 0.1% on R36-R39 against the 10.75 V between V12 and VMID, through 1 + G = 1.110: up to 42.62 uA",
+          "the LOW range must read 0.1 uA (DESIGN.md)",
+          "the firmware's self-test fits LOW against VPROBE with the probe open: residual under 500 nA (components/probe_core/include/pc_config.h:79), slope near PC_DIV_S = 1/10.12 Mohm, offset under 60 uA (components/probe_core/include/pc_config.h:85)",
+          "every LOW sample subtracts the fitted slope x VPROBE and the offset (components/probe_core/src/pc_core.c:415)",
+          "U10 INA149AIDR: TI INA149 SBOS579B: p.2 abs max supply 40 V; p.3 supply range +-2 to +-18 V (36 V operating), quiescent 900 uA max; p.3 offset 1100 uV max, CMRR 90 dB min; p.13 Eq. 2 VOUT = VDIFF + 20 REFA - 19 REFB, and both internal amplifier inputs must stay 1.5 V inside the supplies.",
+          "U9 OPA455IDDAR: TI OPA455 SBOSA16 (Oct 2020): p.4 abs max supply 160 V, input/output clamp diodes to the rails, limit current to 10 mA; p.6 output swing RL 10 kOhm (V-)+3 / (V+)-1.5 V, RL 5 kOhm (V-)+5 / (V+)-3 V, ISC 45 mA; p.5 VOS +/-3.4 mV max; p.6 IQ 3.2 mA typ (3.7 max), 1.5 mA typ in shutdown.",
+          "D10 SMBJ58A: GOODWORK SMBJ series REV 2.0 (2025 JAN) p.2-4: SMBJ58A VRWM 58 V, VBR 64.4-74.10 V, VC 93.6 V at IPP 6.4 A, IR 5 uA at VRWM, RthJA 95 C/W, TJ max 150 C."
+        ],
+        "margin": "divider and offsets subtracted in firmware",
+        "findings": [],
+        "unknowns": [],
+        "id": "34afe05631ef",
+        "at": "2026-12-16T06:29:21Z",
+        "board": {
+          "net": "807d5d7acc44cf64",
+          "pcb": "c801a7e0527a0d6c"
+        },
+        "check": "546aa5a50089ce17"
+      },
+      "disposition": {
+        "kind": "firmware",
+        "how": "The fixed offset (about 47.6 uA worst case, mostly the 0.1% HIGH-stage mismatch against the 10.75 V V12-VMID common mode) is fitted by the firmware self-test on every run and subtracted from every sample (pc_core.c g_lo - leak - off). Request to widen PC_ST_OFF_MAX_A and PC_ST_OFF_HI_MAX_A to 60 uA posted to a3fae (post 12160122bed0). The 0.1 uA floor holds after the fit.",
+        "verdict": "fail",
+        "answer": "39d76fe45dbe",
+        "at": "2026-12-16T06:22:43Z"
+      }
+    },
+    {
+      "id": "ina149_input_range",
+      "question": "Does the INA149 stay inside its input common-mode range over the driver's whole swing on its single 24 V supply?",
+      "why": "outside the range the amplifier saturates and the current reading is wrong with no sign of it",
+      "domain": "analog",
+      "check": "checks/ina149_input_range.py",
+      "origin": "board",
+      "added": "2026-12-16T02:35:09Z",
+      "answer": {
+        "verdict": "pass",
+        "evidence": [
+          "V+ is /V24_INA, fed from +24V through 470 ohm: 0.42 V drop at 0.9 mA max quiescent",
+          "VDRV -52.6 V, supply 21.177 V: internal inputs at 8.92 V, allowed 1.5 to 19.677 V",
+          "VDRV +22.5 V, supply 21.177 V: internal inputs at 12.50 V, allowed 1.5 to 19.677 V",
+          "VDRV -52.6 V, supply 23.577 V: internal inputs at 8.92 V, allowed 1.5 to 22.077 V",
+          "VDRV +22.5 V, supply 23.577 V: internal inputs at 12.50 V, allowed 1.5 to 22.077 V",
+          "U10 INA149AIDR: TI INA149 SBOS579B: p.2 abs max supply 40 V; p.3 supply range +-2 to +-18 V (36 V operating), quiescent 900 uA max; p.3 offset 1100 uV max, CMRR 90 dB min; p.13 Eq. 2 VOUT = VDIFF + 20 REFA - 19 REFB, and both internal amplifier inputs must stay 1.5 V inside the supplies."
+        ],
+        "margin": "7.2 V at the tightest",
+        "findings": [],
+        "unknowns": [],
+        "id": "377066e18373",
+        "at": "2026-12-16T06:29:21Z",
+        "board": {
+          "net": "807d5d7acc44cf64",
+          "pcb": "c801a7e0527a0d6c"
+        },
+        "check": "c7ac22c973586cbe"
+      }
+    },
+    {
+      "id": "current_clamp_polarity",
+      "question": "Do U12 and D11/D12 pull the driver input the right way: down on too much sourced current, up on too much sunk current?",
+      "why": "a swapped clamp input or diode turns the 10 mA limit into positive feedback that rails the driver",
+      "domain": "safety",
+      "check": "checks/current_clamp_polarity.py",
+      "origin": "board",
+      "added": "2026-12-16T02:35:09Z",
+      "answer": {
+        "verdict": "pass",
+        "evidence": [
+          "U10 IN+ is /VDRV, IN- the shunt's far side through U9: sourced current raises /INA_OUT",
+          "/INA_OUT feeds U11B's + input, so /HIGH rises with it",
+          "U12 - inputs sense /HIGH through R46 and R47",
+          "U12A compares with /TH_P, U12B with /TH_N, and /TH_P is the upper tap",
+          "D12 conducts from /DRV_IN into U12A: over-source pulls /DRV_IN down",
+          "D13 conducts from U12B into /DRV_IN: over-sink pulls /DRV_IN up",
+          "/DRV_IN is U7's + input: /VDRV follows it",
+          "the clamps act at 9.0 mA",
+          "D12's drop (0.7 V assumed) stops the source clamp at VDRV -32 V; with the probe held far below that, the trip comparator is the protection, not this clamp"
+        ],
+        "margin": "all 7 links read right",
+        "findings": [],
+        "unknowns": [],
+        "id": "715b45faa640",
+        "at": "2026-12-16T06:29:21Z",
+        "board": {
+          "net": "807d5d7acc44cf64",
+          "pcb": "c801a7e0527a0d6c"
+        },
+        "check": "b182901e0458b2f8"
+      }
+    },
+    {
+      "id": "vneg_enable_levels",
+      "question": "Does the LM5164's EN pin, which floats with /VNEG, get a valid on and off level at start-up and at -55.6 V?",
+      "why": "the enable is referenced to the moving negative rail, so a level that works at start-up can be wrong or over-rated once the rail is up",
+      "domain": "power",
+      "check": "checks/vneg_enable_levels.py",
+      "origin": "board",
+      "added": "2026-12-16T02:35:10Z",
+      "answer": {
+        "verdict": "pass",
+        "evidence": [
+          "start-up (rail 0 V, 21.6 V in): EN 3.52 V above the LM5164's GND, needs 1.55 V",
+          "running (28.8 V in, rail -55.6 V): EN 14.1 V of 100 V",
+          "Q3 off: 20 k ties EN to the LM5164's own GND (0 V), under 1.35 V, so it stops",
+          "U3 LM5164DDAR: TI LM5164 SNVSAU4D (Sep 2018, rev. Feb 2026): p.4 abs max VIN to GND 100 V; p.5 VREF 1.181/1.2/1.218 V; p.6 IPEAK1/IPEAK2 peak current limit 1.25/1.5/1.75 A; section 5 recommended EN/UVLO up to 100 V, enable threshold rising 1.55 V max, falling 1.35 V min; p.10 Eq. 1 FSW(kHz) = VOUT x 2500 / RRON(kOhm)."
+        ],
+        "margin": "2.3x the threshold at start-up, 86% at the top",
+        "findings": [],
+        "unknowns": [],
+        "id": "c0567727f9e2",
+        "at": "2026-12-16T06:29:21Z",
+        "board": {
+          "net": "807d5d7acc44cf64",
+          "pcb": "c801a7e0527a0d6c"
+        },
+        "check": "e20169b77164207b"
+      }
+    }
+  ]
+}

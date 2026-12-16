@@ -1,0 +1,56 @@
+{
+  "script": "gate",
+  "gate": "erc",
+  "phase": "P4",
+  "tool": "erc",
+  "input": "kicad/probe-drv.kicad_sch",
+  "input_digest": "sexpr_no_uuid:32b06437798c70e85b9841574417be721430496ae506c254caa4957cd33c43c5",
+  "status": "pass",
+  "criteria": {
+    "fail_severities": [
+      "error",
+      "warning"
+    ],
+    "max_count": 0
+  },
+  "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+  },
+  "failing_count": 0,
+  "failing": [],
+  "warnings_count": 0,
+  "warnings": [],
+  "pin_types": {
+    "symbols": 27,
+    "pins": 232,
+    "passive": 202,
+    "typed": 30,
+    "untyped": [
+      "aiee:AO3401A",
+      "aiee:BAV99,215",
+      "aiee:BNC-KWE-6",
+      "aiee:EL357N",
+      "aiee:MMBT3904-C20526",
+      "aiee:MMBTA922D",
+      "aiee:PZ254V-11-06P",
+      "aiee:PZ254V-12-10P",
+      "aiee:TS-1187A-B-A-B",
+      "aiee:TYPE-C-31-M-12",
+      "aiee:USBLC6-2SC6_C2827654"
+    ]
+  },
+  "record_result": {
+    "ok": true,
+    "recorded": true,
+    "workspace": ".",
+    "gate": "erc",
+    "status": "pass",
+    "attempts": 19,
+    "inputs": {
+      "sch": "sexpr_no_uuid:32b06437798c70e85b9841574417be721430496ae506c254caa4957cd33c43c5",
+      "pro": "json_canonical:3e0ef9a21417404070a9776d822978d16e0eded5a3dd5529a998f198c0a70edf"
+    }
+  }
+}

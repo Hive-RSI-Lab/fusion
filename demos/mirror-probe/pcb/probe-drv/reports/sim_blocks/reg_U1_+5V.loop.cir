@@ -1,0 +1,78 @@
+reg:U1:+5V loop
+.param vin=25.2
+.param vout=4.97
+.param iout=0.5
+.param i_lo=0.05
+.param vref=0.8
+.param rtop=521250
+.param rbot=100000
+.param cout=5.61e-05
+.param esr=0.005
+.param ilim=0.8
+.param rsrc=0.01
+.param cin=1e-05
+.param uvlo=17.64
+.param vin_ramp=0.001
+.param en_delay=0
+.param tss=0.001
+.param tr=4.5e-07
+.param fsw=500000
+.param l=2.2e-05
+.param dcr=0.043
+.param gm=0.0002
+.param ro_ea=10000000
+.param rc=684319.874137
+.param cc=3.7211824261e-11
+.param chf=9.30295606525e-13
+.param ri=1.25
+.param dmax=0.95
+.param kp=10.9706410125
+.param rf=636.619772368
+.param lf=0.000405284734569
+.param cf=1e-09
+.param thold=0.0008
+.param tstep=0.003
+.param tstep2=0.0038
+.param tstop=0.0046
+.param tmax=2e-06
+.param fmin=50
+.param fmax=250000
+.param t_amb=25
+.temp 25
+Rsrc vs vin {rsrc}
+Cin vin 0 {cin}
+Rtop fbt fb {rtop}
+Rbot fb 0 {rbot}
+Gea 0 comp ref fb {gm}
+Roea comp 0 {ro_ea}
+Rc comp cz {rc}
+Cc cz 0 {cc}
+Chf comp 0 {chf}
+Dhi comp chi dclamp
+Vchi chi 0 {1.2*ri*ilim}
+Dlo clo comp dclamp
+Vclo clo 0 0
+.model dclamp D(IS=1e-12 N=0.05)
+Bicr icr 0 V=min({ilim}, max(0, V(comp)/{ri}))
+Rf icr icn {rf}
+Lf icn icf {lf}
+Cf icf 0 {cf}
+Bd d 0 V=max(0, min({dmax}, {kp}*(V(icf)-I(VL))))
+Bil ilm 0 V=I(VL)
+Biin iin 0 V=-I(Vsrc)
+Cout out ce {cout}
+Resr ce 0 {esr}
+
+Bsw sw 0 V=V(d)*V(vin)
+Bdraw vin 0 I=V(d)*I(VL)
+L1 sw lx {l}
+Rl lx lm {dcr}
+VL lm out DC 0
+
+Vsrc vs 0 DC {vin}
+Vref ref 0 DC {vref}
+Vinj out fbt DC 0 AC 1
+Vild ild 0 DC {iout}
+Bload out 0 I=V(ild)*max(0, min(1, V(out)/{0.5*vout}))
+.ac dec 40 {fmin} {fmax}
+.end

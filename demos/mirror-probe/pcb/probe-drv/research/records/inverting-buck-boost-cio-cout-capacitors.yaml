@@ -1,0 +1,52 @@
+id: inverting-buck-boost-cio-cout-capacitors
+classes: [decoupling]
+applies:
+  topologies: [inverting-buck-boost]
+  packages: []
+  interfaces: []
+  parts: []
+rule:
+  c_io_location: "IC VIN pin to IC GND pin (-VOUT), tight"
+  c_io_voltage_rating: "above VIN + |VOUT|; buck datasheet rule of ~2x the voltage across it"
+  c_io_rms_current: "as a buck input cap"
+  c_out_rms_current: "as a boost output cap (chopped)"
+  c_in_to_system_gnd: true
+  c_out_check_dc_bias_derating: true
+prose: >
+  An IBB needs three capacitor groups (SNVA856B Fig 5-1, p10): the new CIN
+  from VIN to system ground, C_IO from VIN to -VOUT (the buck's old input
+  cap, at the IC VIN/GND pins) and C_O from ground to -VOUT. C_IO must be
+  rated for more than VIN + |VOUT| and its capacitance checked under
+  DC-bias derating; its RMS current is computed as for a buck input cap,
+  while C_O carries chopped, boost-like RMS current, so the output caps
+  usually grow over the buck design (SNVA856B Sec 5.2, p10; SNVAA61 Sec
+  2.1 p5, 3.1 p6). The LM5164 datasheet asks for at least 2.2 uF X7S/X7R
+  ceramic at VIN/GND rated about twice the maximum input voltage, which in
+  an IBB is VIN + |VOUT| (p19), plus bulk if the source is far away. TI's
+  LM5168 IBB reference designs (-12 V from 12/24 V in, p9; -48 V from
+  48/60 V in, p15) use C_IO and CIN of 4 uF 250 V and COUT of 60 uF
+  100 V, both at 500 kHz. The -48 V design shows load-step spikes of
+  about 400 mV for a 0 to 138 mA step at 48 V in (p16). For a 100 V class output cap at a 50-60 V bias the
+  effective capacitance is well below nameplate; size C_O from the derated
+  value (curve not sourced here).
+sources:
+  - {file: research/sources/snva856b.pdf, page: 10, note: "Fig 5-1 CIN / C_IO / C_O; Sec 5.2: C_IO rated above VIN + |VOUT|, DC-bias derating, buck-like C_IO RMS, boost-like C_O RMS, output caps probably increase"}
+  - {file: research/sources/snvaa61.pdf, page: 5, note: "Sec 2.1: C_IO chosen like buck CIN but rated VIN + |VOUT|"}
+  - {file: research/sources/snvaa61.pdf, page: 6, note: "Sec 3.1: output capacitance may need increasing vs the buck"}
+  - {file: research/sources/snvaa61.pdf, page: 9, note: "Sec 5.1 -12 V BOM: CIN 4 uF 250 V, C_IO 4 uF 250 V, COUT 60 uF 100 V"}
+  - {file: research/sources/snvaa61.pdf, page: 15, note: "Sec 5.3 -48 V BOM: same CIN / C_IO / COUT values"}
+  - {file: research/sources/snvaa61.pdf, page: 16, note: "-48 V design load transient 0 to 138 mA at VIN 48 V: ~400 mV output spikes"}
+  - {file: research/sources/lm5164.pdf, page: 19, note: "input capacitor guidance: >= 2.2 uF X7S/X7R, rating twice the maximum input voltage, bulk if source far"}
+status: active
+origin: research:block-inverting-buck-boost-1
+level: topology
+envelope:
+  vout_v: {max: 0}
+envelope_note: >
+  C_IO exists and sees VIN + |VOUT| only when the output is below the IC
+  ground; the required rating grows with |VOUT| so there is no lower bound
+  on vout. The boost-like C_O ripple current also grows with duty, i.e.
+  with |VOUT|/VIN.
+maturity: verified
+generalizes: [inverting-buck-boost-ic-ground-is-negative-rail]
+verification: {by: "second-reader", date: "2026-12-14", note: "Checked SNVA856B p10, SNVAA61 p5,p6,p9,p15,p16, LM5164 p19: cap groups, ratings, BOM values, 400mV step match. Fixed: ref designs are 12/24V in (-12V) and 48/60V in (-48V), step at 48V, not both at 24V in."}

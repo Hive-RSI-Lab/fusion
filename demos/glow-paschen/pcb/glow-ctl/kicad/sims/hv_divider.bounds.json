@@ -1,0 +1,49 @@
+[
+ {
+  "measure": "vmid_v",
+  "min": 1.02,
+  "max": 1.028,
+  "severity": "error",
+  "msg": "VMID must be 2.048 V / 2 = 1.024 V"
+ },
+ {
+  "measure": "read_0",
+  "min": -0.0006,
+  "max": -0.00045,
+  "severity": "error",
+  "msg": "0 V HV reads -VMID/2001 = -0.512 mV (bottoms on VMID; ~1 V of HV, zeroed at arm) plus <0.03 mV bias error"
+ },
+ {
+  "measure": "read_p2k",
+  "min": 0.997,
+  "max": 1.002,
+  "severity": "error",
+  "msg": "+2000 V must read 2000/2001 V = 0.9995 V, inside the +-1.2 V range"
+ },
+ {
+  "measure": "read_n2k",
+  "min": -1.002,
+  "max": -0.997,
+  "severity": "error",
+  "msg": "-2000 V (mirror-probe module) must read -0.9995 V"
+ },
+ {
+  "measure": "read_p1k",
+  "min": 0.498,
+  "max": 0.501,
+  "severity": "error",
+  "msg": "linear: 1000 V reads 0.4998 V"
+ },
+ {
+  "measure": "clamp_10k",
+  "max": 3.9,
+  "severity": "error",
+  "msg": "a 10 kV fault on the top must be clamped below +3V3 + one diode at the buffer input"
+ },
+ {
+  "measure": "adcp_10k",
+  "max": 3.31,
+  "severity": "error",
+  "msg": "the ADC input must stay inside AVDD on an over-range"
+ }
+]

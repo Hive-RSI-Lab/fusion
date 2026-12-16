@@ -1,0 +1,54 @@
+id: inverting-buck-boost-current-derating
+classes: [selection, thermal]
+applies:
+  topologies: [inverting-buck-boost]
+  packages: []
+  interfaces: []
+  parts: []
+rule:
+  duty: "D = |VOUT| / (|VOUT| + eta x VIN)"
+  inductor_avg_current: "IOUT x (1 + |VOUT| / (VIN x eta))"
+  max_output_current: "IOUT_buck_rating x (1 - D)"
+  peak_current: "I_L + VIN x D / (2 x FSW x L) below the IC peak current limit"
+  worst_case: "minimum VIN"
+  loss_vs_buck: "about 3 to 4 x"
+prose: >
+  The buck's current rating covers the inductor, which carries input plus
+  output current. SNVA856B gives D = |VOUT|/(|VOUT| + eta VIN) (Eq 2,
+  p4) and (Sec 4.2, p6-7) I_IN = IOUT|VOUT|/(VIN eta) and I_L = IOUT(1 + |VOUT|/(VIN eta)),
+  with peak and valley I_L +/- VIN D/(2 FSW L), worst at minimum VIN.
+  SNVAA61 Eq 1 (p3) derates the output to IOUT_buck x (1 - D): a 300 mA
+  buck gives about 89 mA at 24 V to -48 V (Table 1-1, p4), and the
+  conclusion (p18) notes the peak inductor current always exceeds the
+  output current. Check the peak against the IC's cycle limit (LM5164: peak
+  limit 1.25 A min, valley 0.95 A min, rated load 1 A, p4 and p6). Losses
+  run about 3-4 x those of the same buck at the same output current
+  because the switches carry I_L and see VIN + |VOUT|, so give the IC more
+  copper or exposed-pad area (SNVA856B Sec 4.3, p7). LM5164 theta_JA is
+  43.4 C/W (p5), thermal shutdown 175 C (p6). TI's
+  LM5168 -48 V design measured 63-85 % efficiency over 30-160 mA (SNVAA61
+  p15), so at light load the loss fraction is large.
+sources:
+  - {file: research/sources/snva856b.pdf, page: 4, note: "Eq 2 duty cycle D = |VOUT| / (|VOUT| + eta VIN)"}
+  - {file: research/sources/snva856b.pdf, page: 6, note: "Sec 4.2 Eq 3-4: input current, inductor current"}
+  - {file: research/sources/snva856b.pdf, page: 7, note: "Eq 5-6 peak and valley inductor current, worst case at min VIN; Sec 4.3 losses 3-4 x buck, more copper / DAP"}
+  - {file: research/sources/snvaa61.pdf, page: 3, note: "Eq 1 IOUT(IBB) = IOUT(buck) x (1 - D); 300 mA -> 89 mA example"}
+  - {file: research/sources/snvaa61.pdf, page: 4, note: "Table 1-1 IOUT vs VOUT at 24 V in"}
+  - {file: research/sources/snvaa61.pdf, page: 15, note: "-48 V design efficiency ~63-85 % over 30-160 mA"}
+  - {file: research/sources/snvaa61.pdf, page: 18, note: "conclusion: max inductor current always greater than max output current"}
+  - {file: research/sources/lm5164.pdf, page: 4, note: "recommended ILOAD 1 A nominal"}
+  - {file: research/sources/lm5164.pdf, page: 5, note: "thermal table theta_JA 43.4 C/W, RDSON HS 0.725 / LS 0.33 ohm"}
+  - {file: research/sources/lm5164.pdf, page: 6, note: "IPEAK 1.25/1.5/1.75 A, IVALLEY 0.95/1.2/1.4 A, TSD 175 C"}
+status: active
+origin: research:block-inverting-buck-boost-1
+level: topology
+envelope:
+  vout_v: {max: 0}
+envelope_note: >
+  The derating (1 - D) and the extra inductor current both come from the
+  output sitting below ground; D and the loss multiplier rise with
+  |VOUT|/VIN, so the rule bites harder as vout goes more negative and
+  needs no lower bound.
+maturity: verified
+generalizes: [inverting-buck-boost-ic-ground-is-negative-rail]
+verification: {by: "second-reader", date: "2026-12-14", note: "Checked SNVA856B p4,p6,p7, SNVAA61 p3,p4,p15,p18, LM5164 p4-6: equations, 89mA example, limits, theta_JA, TSD match. Fixed: D cited to SNVA856B Eq 2 p4 (added source), dropped unsourced JEDEC wording."}

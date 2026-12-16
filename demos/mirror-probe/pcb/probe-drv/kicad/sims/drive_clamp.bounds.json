@@ -1,0 +1,181 @@
+[
+ {
+  "measure": "i50_pre",
+  "severity": "error",
+  "msg": "open probe at -50 V: shunt current near 0 mA",
+  "min": -0.05,
+  "max": 0.05
+ },
+ {
+  "measure": "i50_ss",
+  "severity": "error",
+  "msg": "short at -50 V: clamp holds about -9 mA (8-10.9 ms average) (blocks.md Current limit row: +-9 mA, TH_P 2.148 / TH_N 0.352 V; +-0.5 mA for model and 0.1 % network spread)",
+  "min": -9.5,
+  "max": -8.5
+ },
+ {
+  "measure": "i50_pp",
+  "severity": "error",
+  "msg": "short at -50 V: no oscillation in the clamped current (mA p-p)",
+  "max": 0.05
+ },
+ {
+  "measure": "i50_tcl",
+  "severity": "error",
+  "msg": "short at -50 V: current under 10 mA (1 mA past the 9 mA clamp) well before the 5 ms firmware trip window (ms after the short; DESIGN s5)",
+  "max": 5
+ },
+ {
+  "measure": "i50_pk",
+  "severity": "error",
+  "msg": "short at -50 V: peak shunt current at the instant of the short is limited by R33 909R + R34 1k (1.909 kOhm, root.py) to 26.2 mA, +4 % for the 1 ohm switch and tolerances; R34 1k 2 W carries it",
+  "min": -27.3
+ },
+ {
+  "measure": "v50_rec",
+  "severity": "error",
+  "msg": "short released at 11 ms: VDRV back at -50 V within 2 ms",
+  "min": -50.15,
+  "max": -49.85
+ },
+ {
+  "measure": "cb50_rec",
+  "severity": "error",
+  "msg": "short released: U12B output back at its low rail (clamp let go)",
+  "max": 0.1
+ },
+ {
+  "measure": "i20_ss",
+  "severity": "error",
+  "msg": "short at +20 V: current about +9 mA (blocks.md Current limit row: +-9 mA, TH_P 2.148 / TH_N 0.352 V; +-0.5 mA for model and 0.1 % network spread)",
+  "min": 8.5,
+  "max": 9.5
+ },
+ {
+  "measure": "i20_pp",
+  "severity": "error",
+  "msg": "short at +20 V: no oscillation (mA p-p)",
+  "max": 0.05
+ },
+ {
+  "measure": "v20_rec",
+  "severity": "error",
+  "msg": "short released: VDRV back at +20 V",
+  "min": 19.85,
+  "max": 20.15
+ },
+ {
+  "measure": "ifs_pk",
+  "severity": "error",
+  "msg": "short at DAC full scale +21.23 V (R27 26.7k, root.py): peak current at the instant of the short is 21.23 V / 1.909 kOhm (R33 909R + R34 1k) = 11.12 mA; must not exceed it by more than 0.4 mA",
+  "max": 11.5
+ },
+ {
+  "measure": "ifs_end",
+  "severity": "error",
+  "msg": "short at +21.23 V: current at 10.9 ms about +9 mA (blocks.md Current limit row: +-9 mA, TH_P 2.148 / TH_N 0.352 V; +-0.5 mA for model and 0.1 % network spread)",
+  "min": 8.5,
+  "max": 9.5
+ },
+ {
+  "measure": "ifs_pp",
+  "severity": "warning",
+  "msg": "short at +21.23 V: clamped current steady to 0.2 mA p-p over 8-10.9 ms (no oscillation)",
+  "max": 0.2
+ },
+ {
+  "measure": "ilc_end",
+  "severity": "error",
+  "msg": "short at +21.23 V with +24V at 23.3 V (blocks.md Input row) and V12 +4.2 %: the clamp still engages, current at 10.9 ms about +9 mA (blocks.md Current limit row: +-9 mA; +-0.5 mA as for ifs_end). Fails if U10 saturates below the 2.148 V threshold",
+  "min": 8.5,
+  "max": 9.5
+ },
+ {
+  "measure": "ilc_pp",
+  "severity": "warning",
+  "msg": "low corner short: clamped current steady to 0.2 mA p-p (no oscillation)",
+  "max": 0.2
+ },
+ {
+  "measure": "s3_ov",
+  "severity": "error",
+  "msg": "0.25 V sweep step, 300 pF cable: VDRV overshoot fraction",
+  "max": 0.2
+ },
+ {
+  "measure": "s3_set",
+  "severity": "error",
+  "msg": "0.25 V step, 300 pF: PROBE within 2 mV of final 1 ms after the step (firmware settle)",
+  "min": -2,
+  "max": 2
+ },
+ {
+  "measure": "s3_pp",
+  "severity": "error",
+  "msg": "300 pF: no ringing on VDRV 2-4.9 ms after the step (V p-p)",
+  "max": 0.005
+ },
+ {
+  "measure": "s1_ov",
+  "severity": "error",
+  "msg": "0.25 V step, 100 pF cable: VDRV overshoot fraction",
+  "max": 0.2
+ },
+ {
+  "measure": "s1_pp",
+  "severity": "error",
+  "msg": "100 pF: no ringing on VDRV (V p-p)",
+  "max": 0.005
+ },
+ {
+  "measure": "s3_big",
+  "severity": "error",
+  "msg": "-15.37 -> -50 V sweep return, 300 pF: PROBE settled 1 ms later (DESIGN s5 settle)",
+  "min": -50.15,
+  "max": -49.85
+ },
+ {
+  "measure": "s3_bigmin",
+  "severity": "error",
+  "msg": "-15.37 -> -50 V jump, 300 pF: VDRV undershoot under 0.3 V",
+  "min": -50.3
+ },
+ {
+  "measure": "s3_cpk",
+  "severity": "error",
+  "msg": "-50 V jump, 300 pF: cable charge current does not fire clamp B (U12B out stays low)",
+  "max": 0.3
+ },
+ {
+  "measure": "s2n_ov",
+  "severity": "warning",
+  "msg": "0.25 V step with 2 nF (long cable or TVS C): overshoot fraction",
+  "max": 0.2
+ },
+ {
+  "measure": "s2n_pp",
+  "severity": "warning",
+  "msg": "2 nF: no ringing on VDRV (V p-p)",
+  "max": 0.005
+ },
+ {
+  "measure": "s2n_set",
+  "severity": "warning",
+  "msg": "2 nF: PROBE within 2 mV 1 ms after the step",
+  "min": -2,
+  "max": 2
+ },
+ {
+  "measure": "s2n_big",
+  "severity": "warning",
+  "msg": "2 nF: PROBE settled 1 ms after the -50 V jump",
+  "min": -50.15,
+  "max": -49.85
+ },
+ {
+  "measure": "s2n_cpk",
+  "severity": "warning",
+  "msg": "2 nF: -50 V jump does not fire clamp B",
+  "max": 0.3
+ }
+]

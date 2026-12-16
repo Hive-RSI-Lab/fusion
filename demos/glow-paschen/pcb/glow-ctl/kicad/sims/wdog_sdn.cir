@@ -1,0 +1,30 @@
+* glow-ctl: watchdog (U5 74LVC1G123, 100k / 1 uF, K = 1 for Cext > 10 nF:
+* tW = 100 ms) -> WDOG_OK; Q2 inverts it to WDOG_N, which turns Q4 on and
+* holds SDN low after a timeout; U6 ANDs ARM_EN with WDOG_OK for K1.
+* covers: U5 U6 Q2 Q4
+* Kicks every 2 ms until 200 ms (MCU hang), ARM_EN and SDN_HOLD-low held.
+V33 n33 0 DC 3.3
+VARM narm 0 DC 3.3
+VEDGE nedge0 0 PULSE(0 1 1m 10n 10n 2u 2m)
+BEDGE nedge 0 V=V(nedge0)*(time<0.2 ? 1 : 0)
+RX n33 nrc 100k
+CX nrc 0 1u IC=3.3
+SDIS nrc 0 nedge 0 SWD
+.model SWD SW(VT=0.5 VH=0.1 RON=5 ROFF=1e12)
+BQ nq 0 V=(time<0.0011 ? 0 : 3.3*(0.5-0.5*tanh((V(nrc)-0.632*3.3)*200)))
+* Q2 inverter: WDOG_N = 3.3 V when WDOG_OK is low
+BWN nwn 0 V=3.3*(0.5-0.5*tanh((V(nq)-1.65)*20))
+* SDN: module pull-up 10k to 5 V inside; Q4 (and Q3, off here) pull it low
+RSDN n5 nsdn 10k
+V5 n5 0 DC 5
+SQ4 nsdn 0 nwn 0 SWQ
+.model SWQ SW(VT=1.8 VH=0.1 RON=3 ROFF=1e10)
+BARM ngate 0 V=V(nq)*V(narm)/3.3
+.tran 10u 0.4 UIC
+.measure tran gate_min_kicked MIN v(ngate) FROM=0.01 TO=0.199
+.measure tran sdn_max_kicked MAX v(nsdn) FROM=0.01 TO=0.199
+.measure tran sdn_at_start FIND v(nsdn) AT=0.0005
+.measure tran t_fall WHEN v(ngate)=1.65 FALL=LAST
+.measure tran t_hold PARAM='t_fall-0.199'
+.measure tran sdn_after FIND v(nsdn) AT=0.35
+.end

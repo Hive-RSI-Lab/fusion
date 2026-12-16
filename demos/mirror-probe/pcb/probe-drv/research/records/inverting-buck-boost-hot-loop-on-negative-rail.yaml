@@ -1,0 +1,50 @@
+id: inverting-buck-boost-hot-loop-on-negative-rail
+classes: [power-loop, emi, return-path, thermal-via]
+applies:
+  topologies: [inverting-buck-boost]
+  packages: []
+  interfaces: []
+  parts: []
+rule:
+  hot_loop: "C_IO -> IC VIN -> high-side / low-side switch -> IC GND (-VOUT net); minimise its area"
+  ic_ground_pour_net: "-VOUT (exposed pad and thermal vias go to a -VOUT plane, not system ground)"
+  small_signal_returns: "FB, RON, EN return single-point to the IC GND (-VOUT)"
+  output_post_filter: "allowed; take FB before it"
+  sw_snubber_footprint: "recommended when SW margin to abs max is small"
+prose: >
+  Lay the IBB out as the buck it came from (SNVA856B Sec 6, p11; Sec 9,
+  p17) but rename the nets: the buck's GND is now -VOUT. The LM5164 hot
+  loop is CIN-Q1-Q2 (Fig 7-18, p24), which in an IBB is C_IO and the IC
+  between VIN and -VOUT; keep it small with C_IO at the VIN/GND pins, the
+  GND pin tied to the exposed pad, and a single-point quiet ground for FB,
+  RON and EN (Sec 7.4.1 items 1-8, p23). Thermal vias under the pad run to
+  the GND plane (item 10, p24), which here is a -VOUT copper area, so the
+  heat-spreading pour is isolated from system ground. Keep RON parasitics
+  under 20 pF (item 9) and route FB away from SW, which matters when the
+  top resistor exceeds 100 k (p25). The example layout (Fig 7-19, p25)
+  keeps an optional RC snubber to reduce SW ringing. Since input AND
+  output currents are chopped, the output sees spikes (SNVA856B p4).
+  A post-filter (Sec 7.5, p13) must be damped and the feedback taken
+  before it. SPICE models with a global ground may not simulate an IBB
+  correctly (p11).
+sources:
+  - {file: research/sources/lm5164.pdf, page: 23, note: "Sec 7.4.1 items 1-8: input cap close to VIN/GND, minimise loop, GND to power pad, single-point ground for FB/RON/EN"}
+  - {file: research/sources/lm5164.pdf, page: 24, note: "item 9 RON parasitics < 20 pF; item 10 thermal vias to GND plane; Fig 7-18 hot loop"}
+  - {file: research/sources/lm5164.pdf, page: 25, note: "FB routing (> 100 k), Fig 7-19 layout incl. optional RC snubber on SW"}
+  - {file: research/sources/snva856b.pdf, page: 4, note: "chopped input and output currents, output spikes"}
+  - {file: research/sources/snva856b.pdf, page: 11, note: "Sec 6: follow the buck layout; SPICE global-ground caveat"}
+  - {file: research/sources/snva856b.pdf, page: 13, note: "Sec 7.5 post-filter, feedback before the filter, damping"}
+  - {file: research/sources/snva856b.pdf, page: 17, note: "Sec 9: follow buck PCB layout, attention to caps and FB routing"}
+status: active
+origin: research:block-inverting-buck-boost-1
+level: topology
+envelope:
+  switching_kind: {in: [hard]}
+envelope_note: >
+  The hot-loop area, SW ringing and the snubber guidance scale with the
+  di/dt and dv/dt of hard switching; a soft-switched or resonant variant
+  would change the loop and snubber needs. The net renaming itself holds
+  at any negative output.
+maturity: verified
+generalizes: [inverting-buck-boost-ic-ground-is-negative-rail]
+verification: {by: "second-reader", date: "2026-12-14", note: "Checked LM5164 p23-25 (layout items 1-10, Fig 7-18, FB routing, snubber Fig 7-19) and SNVA856B p4,p11,p13,p17: hot loop VIN to -VOUT, chopped currents, SPICE caveat all supported."}

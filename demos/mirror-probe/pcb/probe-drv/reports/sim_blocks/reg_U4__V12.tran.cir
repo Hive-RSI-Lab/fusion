@@ -1,0 +1,61 @@
+reg:U4:/V12 tran
+.param vin=29
+.param vout=12
+.param iout=0.1
+.param i_lo=0.01
+.param vref=0.8
+.param rtop=1400000
+.param rbot=100000
+.param cout=1e-06
+.param esr=0.005
+.param ilim=0.16
+.param rsrc=0.01
+.param cin=1e-05
+.param uvlo=20.3
+.param vin_ramp=0.001
+.param en_delay=0
+.param tss=0.0002
+.param tr=1e-07
+.param gea=2.82743338823e-05
+.param rea=1000000
+.param cea=1.76838825658e-13
+.param rdo=3
+.param thold=0.000133333333333
+.param tstep=0.00113333333333
+.param tstep2=0.00126666666667
+.param tstop=0.0014
+.param tmax=3.33333333333e-07
+.param fmin=300
+.param fmax=9000000
+.param t_amb=25
+.temp 25
+Rsrc vs vin {rsrc}
+Cin vin 0 {cin}
+Rtop fbt fb {rtop}
+Rbot fb 0 {rbot}
+Gea 0 g ref fb {gea}
+Rea g 0 {rea}
+Cea g 0 {cea}
+Bpass vin pm I=min({ilim}, min(max(0, V(g)), max(0, V(vin)-V(out))/{rdo}))
+VL pm out DC 0
+Bil ilm 0 V=I(VL)
+Biin iin 0 V=-I(Vsrc)
+Cout out ce {cout}
+Resr ce 0 {esr}
+
+Vsrc vs 0 PWL(0 0 {vin_ramp} {vin})
+Bref ref 0 V={vref}*min(1, max(0, (time-{ten})/{tss}))
+Vinj out fbt DC 0
+Vild ild 0 PWL(0 {i_lo} {tstep} {i_lo} {tstep+tr} {iout} {tstep2} {iout} {tstep2+tr} {i_lo})
+Bload out 0 I=V(ild)*max(0, min(1, V(out)/{0.5*vout}))
+.param ten={vin_ramp*min(1, uvlo/vin)+en_delay}
+.tran {tmax} {tstop} 0 {tmax}
+.meas tran vout_ss AVG v(out) FROM={tstep-0.25*thold} TO={tstep}
+.meas tran vout_su_max MAX v(out) FROM=0 TO={tstep}
+.meas tran t_90 WHEN v(out)={0.9*vout} RISE=1
+.meas tran il_pk MAX v(ilm) FROM=0 TO={tstop}
+.meas tran iin_pk MAX v(iin) FROM=0 TO={tstep}
+.meas tran vout_dip MIN v(out) FROM={tstep} TO={tstep2}
+.meas tran vout_hi AVG v(out) FROM={tstep2-0.25*thold} TO={tstep2}
+.meas tran vout_ovs MAX v(out) FROM={tstep2} TO={tstop}
+.end

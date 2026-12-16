@@ -1,0 +1,90 @@
+{
+ "_comment": "probe-drv HV area (DESIGN.md 4, safety.md M6). The probe can touch the -2 kV cathode sheath, so /PROBE is held to 2 kV: 5 mm/kV (IPC-2221B table 6-1 B2, external uncoated, the coat is not counted), 10 mm, as safety.md asks. Everything else is SELV (LV, 0 here; the 60 V rails get their IPC rows from constraints.json voltages). pair_overrides are the gaps across the rated protection parts, which hold the probe in a fault: R_PROT (1 kOhm 2 W pulse 2512) and the HV121 10 MOhm 3 kV 2512 divider top, 4.5 mm (the 2512 pad gap is about 4.9 mm; glow-ctl's value); PROBE to GND and to the TVS mid node across the anti-series TVS pair, which holds the probe below about 100 V; 2.5 mm is the B2 row for 301-500 V. isolation: the J4 arm loop comes from the glow controller's 24 V supply and must share no ground with this board; 4 mm to every other net (the optocoupler's pad gap is 4.9 mm). Overrides come after the group rules in the .kicad_dru so they win. Each override's clearance holds only where one side is a pad of the listed footprints (KiCad memberOfFootprint), so the full 10 mm clearance holds for tracks and pours elsewhere; the creepage half is net-only, because KiCad's creepage check does not match memberOfFootprint, and the scoped clearance already keeps the surface path long. pad_waivers: the gap between one part's own pads.",
+ "clearance_mm_per_kv": 5.0,
+ "creepage_mm_per_kv": 5.0,
+ "base_clearance_mm": 0.0,
+ "base_creepage_mm": 0.0,
+ "groups": [
+  {
+   "name": "HV2K_PROBE",
+   "nets": [
+    "/PROBE"
+   ],
+   "vmin": 0.0,
+   "vmax": 2.0
+  },
+  {
+   "name": "LV",
+   "nets": [
+    "*"
+   ],
+   "vmin": 0.0,
+   "vmax": 0.0
+  }
+ ],
+ "pair_overrides": [
+  {
+   "a": "/PROBE",
+   "b": "/VSH",
+   "mm": 4.5,
+   "why": "across R_PROT (1 kOhm 2 W 2512)",
+   "footprints": [
+    "R34"
+   ]
+  },
+  {
+   "a": "/PROBE",
+   "b": "/VPDIV",
+   "mm": 4.5,
+   "why": "across the HV121 10 MOhm 3 kV 2512",
+   "footprints": [
+    "R42"
+   ]
+  },
+  {
+   "a": "/PROBE",
+   "b": "GND",
+   "mm": 2.5,
+   "why": "across the SMBJ26A+SMBJ58A anti-series TVS pair (26 V standoff one way, 58 V the other), which clamps below about 100 V",
+   "footprints": [
+    "J3",
+    "D9",
+    "D10"
+   ]
+  },
+  {
+   "a": "/PROBE",
+   "b": "/TVS_M",
+   "mm": 2.5,
+   "why": "across the SMBJ26A, same clamp",
+   "footprints": [
+    "D9",
+    "D10"
+   ]
+  }
+ ],
+ "isolation": [
+  {
+   "name": "arm_loop",
+   "nets": [
+    "/LOOP_IN",
+    "/LOOP_LED",
+    "/LOOP_RTN"
+   ],
+   "mm": 4.0,
+   "why": "J4 loop sense, isolated by the optocoupler"
+  }
+ ],
+ "pad_waivers": [
+  {
+   "ref": "J2",
+   "mm": 0.09,
+   "why": "USB-C receptacle's own 0.5 mm-pitch signal pads (vendor footprint, 0.10 mm gap; glow-ctl's waiver); 5 V only"
+  },
+  {
+   "ref": "C23",
+   "mm": 0.5,
+   "why": "0805 snubber cap 100 pF 250 V across NSNB-VNEG_RAW; the switch node swings +24 V to -55.6 V, so under 100 V with the surge: its own pad gap is 0.59 mm, the part rating (250 V) covers it"
+  }
+ ]
+}

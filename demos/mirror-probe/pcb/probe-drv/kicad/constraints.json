@@ -1,0 +1,578 @@
+{
+ "board": {
+  "name": "probe-drv",
+  "outline_mm": [
+   120,
+   80
+  ],
+  "origin": [
+   100.0,
+   100.0
+  ],
+  "layers": 4
+ },
+ "notes": "Langmuir probe driver (mirror-probe DESIGN.md 4, safety.md M6). HV area: the left 32 mm (x 100-132) holds only the probe jack J3 (BNC, left edge), the SMBJ26A+SMBJ58A anti-series TVS pair, R_PROT (1 kOhm 2 W 2512) and the 10 MOhm HV121 divider top. The PROBE net can see the -2 kV cathode sheath, so it keeps 10 mm to all other copper except across those rated parts (kicad/hv_nets.json pair_overrides); kicad/gen/hv_rules.py writes those rules, kicad/gen/slots.py cuts a slot under R_PROT and the divider top. No inner-plane copper in the HV area. Silkscreen outline and HV mark round the area. Conformal coat the whole board. The -55.6 V rail and the sweep nets stay SELV (each net within 60 V of ground). The arm loop side of J4 (LOOP_IN, LOOP_LED, LOOP_RTN; the glow controller's 24 V and its return) is galvanically isolated by the optocoupler U18: 4 mm to everything else on every layer, no plane copper under it, M3 holes and GND copper kept clear.",
+ "voltages": [
+  {
+   "net": "/VIN_RAW",
+   "voltage": 30
+  },
+  {
+   "net": "/VIN_F",
+   "voltage": 25.2
+  },
+  {
+   "net": "+24V",
+   "voltage": 25.2
+  },
+  {
+   "net": "/V12_IN",
+   "voltage": 29
+  },
+  {
+   "net": "/LOOP_IN",
+   "voltage": 30
+  },
+  {
+   "net": "/LOOP_LED",
+   "voltage": 30
+  },
+  {
+   "net": "/NSW",
+   "voltage": -67
+  },
+  {
+   "net": "/VNEG_RAW",
+   "voltage": -67
+  },
+  {
+   "net": "/VNEG",
+   "voltage": -67
+  },
+  {
+   "net": "/VDRV",
+   "voltage": -67
+  },
+  {
+   "net": "/VSH",
+   "voltage": -67
+  },
+  {
+   "net": "/VSHB",
+   "voltage": -67
+  },
+  {
+   "net": "/V24_INA",
+   "voltage": 35
+  }
+ ],
+ "power": [
+  {
+   "net": "/VIN_RAW",
+   "current_a": 1.0,
+   "dt_c": 10,
+   "pdn": false
+  },
+  {
+   "net": "/VIN_F",
+   "current_a": 1.0,
+   "dt_c": 10,
+   "pdn": false
+  },
+  {
+   "net": "+24V",
+   "current_a": 1.0,
+   "dt_c": 10
+  },
+  {
+   "net": "/VNEG",
+   "current_a": 0.1,
+   "dt_c": 10,
+   "pdn": false
+  },
+  {
+   "net": "+5V",
+   "current_a": 0.5,
+   "dt_c": 10
+  },
+  {
+   "net": "+3V3",
+   "current_a": 0.6,
+   "dt_c": 10
+  }
+ ],
+ "planes": [
+  {
+   "layer": "In1.Cu",
+   "net": "GND",
+   "region": [
+    132,
+    100,
+    220,
+    180
+   ]
+  },
+  {
+   "layer": "In2.Cu",
+   "net": "+3V3",
+   "region": [
+    132,
+    100,
+    220,
+    180
+   ]
+  }
+ ],
+ "antennas": {
+  "U_MCU": "pcb"
+ },
+ "blocks": [
+  {
+   "block": "buck_5v",
+   "topology": "buck",
+   "name": "LMR16030 24 V to 4.97 V",
+   "operating_point": {
+    "vin_v": 24,
+    "vout_v": 4.97,
+    "iout_a": 0.5,
+    "fsw_khz": 500,
+    "switching_kind": "hard"
+   }
+  },
+  {
+   "block": "inv_neg",
+   "topology": "inverting-buck-boost",
+   "name": "LM5164 inverting, 24 V to -55.6 V",
+   "operating_point": {
+    "vin_v": 24,
+    "vout_v": -55.6,
+    "iout_a": 0.05,
+    "fsw_khz": 278,
+    "switching_kind": "hard"
+   }
+  },
+  {
+   "block": "ldo_3v3",
+   "topology": "linear-regulator",
+   "name": "LDL1117 5 V to 3.3 V",
+   "operating_point": {
+    "vin_v": 4.97,
+    "vout_v": 3.3,
+    "iout_a": 0.5
+   }
+  },
+  {
+   "block": "ldo_12v",
+   "topology": "linear-regulator",
+   "name": "78L12 INA149 REF",
+   "operating_point": {
+    "vin_v": 20,
+    "vout_v": 12,
+    "iout_a": 0.004
+   }
+  },
+  {
+   "block": "vref",
+   "topology": "series-voltage-reference",
+   "name": "REF5025 2.5 V",
+   "operating_point": {
+    "vout_v": 2.5,
+    "iout_a": 0.003
+   }
+  },
+  {
+   "block": "vmid",
+   "topology": "precision-buffer",
+   "name": "OPA4388 VMID 1.25 V follower",
+   "operating_point": {
+    "vout_v": 1.25,
+    "vsupply_v": 3.3
+   }
+  },
+  {
+   "block": "sweep_drv",
+   "topology": "hv-opamp-driver",
+   "name": "DAC80501 + OPA455 sweep -52.5..+20.4 V",
+   "operating_point": {
+    "vsupply_v": 79.6,
+    "vout_v": -52.5,
+    "iout_a": 0.01
+   }
+  },
+  {
+   "block": "shunt_amp",
+   "topology": "inamp",
+   "name": "INA149 across the 1 kΩ shunt",
+   "operating_point": {
+    "vcm_v": -55,
+    "vsupply_v": 24
+   }
+  },
+  {
+   "block": "probe_div",
+   "topology": "resistive-attenuator",
+   "name": "10M/120k VPROBE divider",
+   "operating_point": {
+    "vin_v": -58,
+    "vout_v": 0.56
+   }
+  },
+  {
+   "block": "adc",
+   "topology": "sar-adc",
+   "name": "ADS131M04 four-channel delta-sigma ADC",
+   "operating_point": {
+    "vsupply_v": 3.3,
+    "fs_khz": 4
+   }
+  },
+  {
+   "block": "mcu",
+   "topology": "mcu",
+   "name": "ESP32-S3-WROOM-1",
+   "operating_point": {
+    "vsupply_v": 3.3
+   }
+  },
+  {
+   "block": "leds",
+   "topology": "led-indicator",
+   "name": "status and fault LEDs",
+   "operating_point": {
+    "vsupply_v": 3.3
+   }
+  }
+ ],
+ "diff_pairs": [
+  {
+   "p": "/USB_DP",
+   "n": "/USB_DM",
+   "base": "USB",
+   "impedance_ohm": 90,
+   "operating_point": {
+    "vsupply_v": 5
+   }
+  },
+  {
+   "p": "/MCU_DP",
+   "n": "/MCU_DM",
+   "base": "MCU_USB",
+   "impedance_ohm": 90,
+   "operating_point": {
+    "vsupply_v": 5
+   }
+  }
+ ],
+ "placement": {
+  "edges": [
+   {
+    "ref": "J3",
+    "edge": "left",
+    "pos": 0.5,
+    "rot": 270
+   },
+   {
+    "ref": "J1",
+    "edge": "top",
+    "pos": 0.875,
+    "rot": 180
+   },
+   {
+    "ref": "J2",
+    "edge": "right",
+    "pos": 0.325,
+    "rot": 90
+   },
+   {
+    "ref": "J4",
+    "edge": "bottom",
+    "pos": 0.375,
+    "rot": 0
+   },
+   {
+    "ref": "J6",
+    "edge": "bottom",
+    "pos": 0.5833,
+    "rot": 0
+   },
+   {
+    "ref": "J5",
+    "edge": "bottom",
+    "pos": 0.7167,
+    "rot": 0
+   },
+   {
+    "ref": "SW1",
+    "edge": "bottom",
+    "pos": 0.825,
+    "rot": 0
+   },
+   {
+    "ref": "SW2",
+    "edge": "bottom",
+    "pos": 0.8958,
+    "rot": 0
+   }
+  ],
+  "fixed": [
+   "J3",
+   "D9",
+   "D10",
+   "R34",
+   "R42",
+   "H1",
+   "H2",
+   "H3",
+   "H4",
+   "U17",
+   "J4",
+   "R77",
+   "D16",
+   "U18"
+  ],
+  "keepouts": [
+   {
+    "name": "hv_inner",
+    "rect": [
+     100,
+     123,
+     140,
+     157
+    ],
+    "copper": {
+     "tracks": true,
+     "vias": true,
+     "pours": true
+    },
+    "layers": [
+     "In1.Cu",
+     "In2.Cu",
+     "B.Cu"
+    ],
+    "reason": "No other-net copper within 10 mm of /PROBE (DRU probe_hv); cluster pads and the GND/VSH/VPDIV exits left open on F.Cu"
+   },
+   {
+    "name": "hv_top_a",
+    "rect": [
+     100,
+     123,
+     140,
+     131
+    ],
+    "copper": {
+     "tracks": true,
+     "vias": true,
+     "pours": true
+    },
+    "layers": [
+     "F.Cu"
+    ],
+    "reason": "No other-net copper within 10 mm of /PROBE (DRU probe_hv); cluster pads and the GND/VSH/VPDIV exits left open on F.Cu"
+   },
+   {
+    "name": "hv_top_b",
+    "rect": [
+     124,
+     148,
+     140,
+     157
+    ],
+    "copper": {
+     "tracks": true,
+     "vias": true,
+     "pours": true
+    },
+    "layers": [
+     "F.Cu"
+    ],
+    "reason": "No other-net copper within 10 mm of /PROBE (DRU probe_hv); cluster pads and the GND/VSH/VPDIV exits left open on F.Cu"
+   },
+   {
+    "name": "hv_area",
+    "rect": [
+     100,
+     100,
+     132,
+     180
+    ],
+    "reason": "HV area (constraints notes): only J3, D9, D10, R34, R42; no LV parts"
+   },
+   {
+    "name": "esp_antenna",
+    "rect": [
+     212.5,
+     139,
+     221,
+     161
+    ],
+    "copper": {
+     "tracks": true,
+     "vias": true,
+     "pours": true
+    },
+    "reason": "ESP32-S3-WROOM-1 PCB antenna: no copper under it"
+   },
+   {
+    "name": "loop_iso",
+    "rect": [
+     139,
+     165,
+     162,
+     181
+    ],
+    "copper": {
+     "tracks": true,
+     "vias": true,
+     "pours": true
+    },
+    "layers": [
+     "In1.Cu",
+     "In2.Cu",
+     "B.Cu"
+    ],
+    "reason": "Arm loop island (/LOOP_IN, /LOOP_LED, /LOOP_RTN): no planes under it, 4 mm isolation (DRU probe_iso_arm_loop)"
+   }
+  ],
+  "separation": [
+   {
+    "a": [
+     "U1",
+     "L1",
+     "D3",
+     "U3",
+     "L2",
+     "D5"
+    ],
+    "b": [
+     "U9",
+     "U10",
+     "U15",
+     "U11",
+     "R33",
+     "U7"
+    ],
+    "min_mm": 25,
+    "reason": "buck-switch-node-containment, sar-adc-high-z-node-vs-digital-aggressors: switchers away from the high-Z AFE and /PROBE side"
+   }
+  ],
+  "sides": [
+   {
+    "ref": "J3",
+    "side": "front",
+    "reason": "BNC, TH, mates from the left edge"
+   },
+   {
+    "ref": "R34",
+    "side": "front",
+    "reason": "HV resistor over its slot"
+   },
+   {
+    "ref": "R42",
+    "side": "front",
+    "reason": "HV divider over its slot"
+   },
+   {
+    "ref": "U17",
+    "side": "front",
+    "reason": "module, antenna at the edge"
+   },
+   {
+    "ref": "J1",
+    "side": "front",
+    "reason": "TH terminal"
+   },
+   {
+    "ref": "J2",
+    "side": "front",
+    "reason": "USB-C at the edge"
+   },
+   {
+    "ref": "J4",
+    "side": "front",
+    "reason": "TH loop connector"
+   },
+   {
+    "ref": "J5",
+    "side": "front",
+    "reason": "TH header"
+   },
+   {
+    "ref": "J6",
+    "side": "front",
+    "reason": "TH header"
+   },
+   {
+    "ref": "SW1",
+    "side": "front",
+    "reason": "must be reachable"
+   },
+   {
+    "ref": "SW2",
+    "side": "front",
+    "reason": "must be reachable"
+   }
+  ],
+  "groups": [
+   {
+    "name": "vin_protect",
+    "anchor": "Q1",
+    "members": [
+     "F1",
+     "D1",
+     "R1",
+     "D2",
+     "C1",
+     "C2"
+    ],
+    "reason": "reverse-polarity FET, fuse, TVS and bulk cap as one input block beside J1"
+   },
+   {
+    "name": "buck_5v",
+    "anchor": "U1",
+    "members": [
+     "L1",
+     "D3",
+     "C7",
+     "C8",
+     "R4",
+     "R5",
+     "R6",
+     "C9",
+     "C10"
+    ],
+    "reason": "buck-input-hot-loop, buck-switch-node-containment: switch node, catch diode and inductor kept tight to U1"
+   },
+   {
+    "name": "inv_neg",
+    "anchor": "U3",
+    "members": [
+     "L2",
+     "D5",
+     "C17",
+     "C20",
+     "C21",
+     "C22",
+     "R8",
+     "R9",
+     "R10",
+     "R11",
+     "R12",
+     "C18",
+     "C19",
+     "C23"
+    ],
+    "reason": "inverting-buck-boost-hot-loop-on-negative-rail: switch node, inductor, output caps and snubber tight to U3"
+   },
+   {
+    "name": "usb",
+    "anchor": "J2",
+    "members": [
+     "U16",
+     "R66",
+     "R67"
+    ],
+    "reason": "ESD array and CC resistors at the USB-C connector"
+   }
+  ]
+ }
+}

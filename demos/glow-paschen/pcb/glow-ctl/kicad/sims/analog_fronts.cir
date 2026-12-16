@@ -1,0 +1,31 @@
+* glow-ctl: gauge inputs (CH2, CH4) and photodiode TIA (CH3).
+* covers: U14 U15 U16
+* Gauge: SIG -> 90k / 10k 0.1 % -> OPA2333 follower -> 1.5k + 100 nF -> CHxP.
+* TIA (U15 B): PD cathode at IN-, IN+ at GND, Rf 1M || 100 pF. The PD's
+* photocurrent is drawn out of the IN- node, so the output goes positive.
+* Op-amp: gain 1e5, one pole (GBW 350 kHz, OPA2333), clipped 0-3.3 V.
+* Transient: 0 -> 1 uA photocurrent step at 1 ms (a breakdown flash).
+VG ng 0 PWL(0 0 2m 0 2.001m 10 6m 10 6.001m 10.5)
+R1 ng ngd 90k
+R2 ngd 0 10k
+BG ngb 0 V=max(0,min(3.3,V(ngd)))
+R3 ngb ch2 1.5k
+C3 ch2 0 100n
+IPD npdk 0 PWL(0 0 1m 0 1.001m 1u)
+RFB npdk ntia 1Meg
+CFB npdk ntia 100p
+CPD npdk 0 70p
+BOL nol 0 V=-1e5*V(npdk)
+ROL nol nolp 1k
+COL nolp 0 45.5u
+BT ntia 0 V=max(0,min(3.3,V(nolp)))
+R4 ntia ch3 1.5k
+C4 ch3 0 100n
+.tran 2u 8m
+.measure tran gauge_10v FIND v(ch2) AT=5.9m
+.measure tran gauge_105v FIND v(ch2) AT=7.9m
+.measure tran ig_10v FIND i(VG) AT=5.9m
+.measure tran tia_0 FIND v(ch3) AT=0.9m
+.measure tran tia_1u FIND v(ch3) AT=1.9m
+.measure tran tia_t63 WHEN v(ch3)=0.632 RISE=1
+.end

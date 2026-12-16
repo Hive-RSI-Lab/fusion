@@ -1,0 +1,20 @@
+{
+ "_comment": "glow-ctl HV dividers (DESIGN.md 3.4, safety.md). Bipolar board, one polarity per build, so every node is given by its magnitude: HV_OUT and HV_AN up to 2 kV, the mid nodes HVO_M/HVA_M up to 1 kV, everything else (LV, which includes the divider bottoms HVO_B/HVA_B at about 1 V) at 0. Spacing per IPC-2221B table 6-1 B2 (external, uncoated, any elevation is not assumed): 5 mm/kV above 500 V, so 10 mm at 2 kV, as safety.md asks. pair_overrides are the pads of one rated 3 kV CRHV2512 (1 kV across it at most): B4 (coated) needs 2.33 mm at 1 kV; the 2512 pad gap is 4.86 mm, the rule asks 4.5 mm. Overrides come after the group rules in the .kicad_dru so they win.",
+ "clearance_mm_per_kv": 5.0,
+ "creepage_mm_per_kv": 5.0,
+ "base_clearance_mm": 0.0,
+ "base_creepage_mm": 0.0,
+ "groups": [
+  {"name": "HV2K_OUT", "nets": ["/HV_OUT"], "vmin": 0.0, "vmax": 2.0},
+  {"name": "HV2K_AN", "nets": ["/HV_AN"], "vmin": 0.0, "vmax": 2.0},
+  {"name": "MID_OUT", "nets": ["/HVO_M"], "vmin": 0.0, "vmax": 1.0},
+  {"name": "MID_AN", "nets": ["/HVA_M"], "vmin": 0.0, "vmax": 1.0},
+  {"name": "LV", "nets": ["*"], "vmin": 0.0, "vmax": 0.0}
+ ],
+ "pair_overrides": [
+  {"a": "/HV_OUT", "b": "/HVO_M", "mm": 4.5, "why": "across R44"},
+  {"a": "/HVO_M", "b": "/HVO_B", "mm": 4.5, "why": "across R45"},
+  {"a": "/HV_AN", "b": "/HVA_M", "mm": 4.5, "why": "across R50"},
+  {"a": "/HVA_M", "b": "/HVA_B", "mm": 4.5, "why": "across R51"}
+ ]
+}

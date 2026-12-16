@@ -1,0 +1,47 @@
+id: inverting-buck-boost-feedback-rhp-zero
+classes: [feedback]
+applies:
+  topologies: [inverting-buck-boost]
+  packages: []
+  interfaces: []
+  parts: []
+rule:
+  fb_divider_reference: "-VOUT (IC GND); design as for the buck with |VOUT|"
+  rhp_zero_hz: "VIN^2 / ((VIN + |VOUT|) x 2 x pi x L x IOUT)"
+  crossover_max: "about RHP zero / 4"
+  fb_tap: "before any output post-filter"
+  loop_measurement: "floating (isolated) probes, common at the bottom of RFBB (-VOUT); injection resistor 10-50 ohm in series at the top of the divider"
+prose: >
+  The feedback divider sits between system ground (the buck's old output)
+  and the IC GND at -VOUT, so it is designed exactly as for the buck with
+  VOUT replaced by |VOUT| (SNVA856B Sec 5.3, p10; Fig 2-2, p3). Unlike the
+  buck, the IBB has a right-half-plane zero, F_RHP = VIN^2 /
+  ((VIN + |VOUT|) 2 pi L IOUT) (Eq 7), lowest at minimum VIN and maximum
+  load; keep crossover about 4 x below it, and a feed-forward cap across
+  the top resistor can help (SNVA856B Sec 4.4, p8). Measure the loop with
+  floating probes referenced to -VOUT at the bottom of RFBB and an
+  injection resistor of 10-50 ohm between system ground and the top of
+  RFBT (Fig 4-2, p8). If a post-filter is added for output spikes, keep FB ahead of
+  it and damp the filter so it does not sit inside the loop (Sec 7.5, p13).
+  SNVAA61 Fig 1-1 (p3) shows the same divider placement for an LM5168 IBB.
+  The FB node is high impedance and sits on the -VOUT net, so a
+  system-ground-referenced trace near it couples in.
+sources:
+  - {file: research/sources/snva856b.pdf, page: 3, note: "Fig 2-2: divider between system GND and the IC GND (-VOUT)"}
+  - {file: research/sources/snva856b.pdf, page: 8, note: "Sec 4.4 Eq 7 RHP zero, crossover ~4 x below, feed-forward cap; Bode setup with floating probes, RINJ 10-50 ohm"}
+  - {file: research/sources/snva856b.pdf, page: 10, note: "Sec 5.3 feedback designed as for the buck"}
+  - {file: research/sources/snva856b.pdf, page: 13, note: "Sec 7.5 post-filter: FB before the filter, damping"}
+  - {file: research/sources/snvaa61.pdf, page: 3, note: "Fig 1-1 IBB schematic with divider placement"}
+status: active
+origin: research:block-inverting-buck-boost-1
+level: topology
+envelope:
+  vout_v: {max: 0}
+envelope_note: >
+  The divider reference shift and the RHP zero exist only for an output
+  below the IC ground; F_RHP falls as |VOUT| (and duty) grows, so more
+  negative outputs tighten the crossover limit and no lower vout bound
+  is set.
+maturity: verified
+generalizes: [inverting-buck-boost-ic-ground-is-negative-rail]
+verification: {by: "second-reader", date: "2026-12-14", note: "Checked SNVA856B p3,p8,p10,p13 and SNVAA61 p3: Eq 7 RHP zero, crossover /4, FF cap, post-filter, divider all match. Fixed: per Fig 4-2 RINJ sits at the top of the divider, probe common at bottom of RFBB."}

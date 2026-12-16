@@ -1,0 +1,164 @@
+{
+ "bounds": [
+  {
+   "measure": "tsd_a_0",
+   "min": 3.0,
+   "severity": "error",
+   "msg": "TRIP_SD released (R55 pull-up) with the driver at -50 V before the contact: no false trip at the sweep end"
+  },
+  {
+   "measure": "trip_a",
+   "max": 0.00015,
+   "severity": "error",
+   "msg": "contact to driver disabled (DRV_ED low + OPA455 4 us disable) within 150 us: regression margin kept from the original bench (nominal ~83 us then, ~73 us now), set by R44/C46 + 200 pF cable / 200 kOhm ballast; DESIGN.md s4 gives no time"
+  },
+  {
+   "measure": "sd_a",
+   "max": 3e-05,
+   "severity": "error",
+   "msg": "TLV7022 open drain discharges C53 100 nF to the 74LVC1G74 VIL 0.8 V within 30 us (nominal ~17 us)"
+  },
+  {
+   "measure": "vp_a_min",
+   "min": -100,
+   "max": -57,
+   "severity": "error",
+   "msg": "PROBE held by the SMBJ58A/SMBJ26A pair (VC 93.6 V max; safety.md M6 -65..-72 V) and beyond the ~-56.5 V window trip (blocks.md HW off-switch row)"
+  },
+  {
+   "measure": "itv_a_min",
+   "min": -0.0105,
+   "severity": "error",
+   "msg": "TVS current limited to the 10 mA the 200 kOhm ballast allows (DESIGN.md s4)"
+  },
+  {
+   "measure": "ivd_a_max",
+   "max": 0.0095,
+   "severity": "error",
+   "msg": "driver current held at the +-9 mA U12 clamp (blocks.md; 8.98 mA nominal + 0.1 % parts) until it is disabled"
+  },
+  {
+   "measure": "vpc_a_min",
+   "min": 0.0,
+   "severity": "error",
+   "msg": "VPD_C stays inside 0..3.3 V (OPA4388 U11D and TLV7022 inputs) with the TVS clamping PROBE"
+  },
+  {
+   "measure": "vpc_a_max",
+   "max": 3.3,
+   "severity": "error",
+   "msg": "VPD_C stays inside 0..3.3 V with the TVS clamping PROBE"
+  },
+  {
+   "measure": "tsd_b_0",
+   "min": 3.0,
+   "severity": "error",
+   "msg": "TRIP_SD released with the driver at 0 V before the contact"
+  },
+  {
+   "measure": "trip_b",
+   "max": 0.001,
+   "severity": "error",
+   "msg": "driver at 0 V: the ballast wants 9.9 mA, above the +-9 mA clamp, so the TVS takes PROBE past the ~-56.5 V window trip; driver disabled within 1 ms, before the firmware's first 1 ms VPROBE average (DESIGN.md s5: dwell 1 ms settle + 1 ms averaged; 'the hardware comparator has already disabled the driver'). Slower than case a (~240 us) because only ~0.9 mA (9.9 - 8.98) charges the TVS and cable capacitance"
+  },
+  {
+   "measure": "vp_b_min",
+   "min": -100,
+   "max": -57,
+   "severity": "error",
+   "msg": "driver at 0 V: PROBE clamped by the TVS pair beyond the ~-56.5 V window trip (safety.md M6 -65..-72 V)"
+  },
+  {
+   "measure": "vp_b_end",
+   "min": -100,
+   "max": -57,
+   "severity": "error",
+   "msg": "driver at 0 V, after the trip: PROBE stays on the TVS clamp, outside the window, so the latch input stays asserted"
+  },
+  {
+   "measure": "ivd_b_max",
+   "max": 0.0095,
+   "severity": "error",
+   "msg": "driver at 0 V: current held at the +-9 mA U12 clamp"
+  },
+  {
+   "measure": "itv_b_min",
+   "min": -0.0105,
+   "severity": "error",
+   "msg": "TVS current stays within the 10 mA ballast limit (DESIGN.md s4)"
+  },
+  {
+   "measure": "vpc_b_min",
+   "min": 0.0,
+   "severity": "error",
+   "msg": "VPD_C >= 0 V with the driver at 0 V and the TVS clamping"
+  },
+  {
+   "measure": "vpc_b_max",
+   "max": 3.3,
+   "severity": "error",
+   "msg": "VPD_C <= 3.3 V with the driver at 0 V"
+  },
+  {
+   "measure": "id18_a_max",
+   "max": 0.15,
+   "severity": "error",
+   "msg": "case a: D18 BAT46W current, A, under its 150 mA IF rating (parts.json)"
+  },
+  {
+   "measure": "vd_a_min",
+   "min": -56.2,
+   "severity": "warning",
+   "msg": "case a: VDRV no more than 0.6 V below VNEG (-55.6 V) so D18, not U7's output clamp (10 mA, root.py), takes the touch current; agent bound"
+  },
+  {
+   "measure": "id18_b_max",
+   "max": 0.15,
+   "severity": "error",
+   "msg": "case b: D18 BAT46W current, A, under its 150 mA IF rating (parts.json)"
+  },
+  {
+   "measure": "vd_b_min",
+   "min": -56.2,
+   "severity": "warning",
+   "msg": "case b: VDRV no more than 0.6 V below VNEG (-55.6 V) so D18, not U7's output clamp (10 mA, root.py), takes the touch current; agent bound"
+  }
+ ],
+ "tolerance": {
+  "analysis": "wca",
+  "seed": 1,
+  "vary": [
+   "bv58",
+   "ilim",
+   "R42A",
+   "R43A",
+   "R42B",
+   "R43B",
+   "R52",
+   "R53",
+   "R54",
+   "vtn20"
+  ],
+  "tolerances": {
+   "bv58": {
+    "lo": 0.05,
+    "hi": 0.05
+   },
+   "ilim": {
+    "lo": 0.02,
+    "hi": 0.02
+   },
+   "R42A": "1%",
+   "R43A": "0.1%",
+   "R42B": "1%",
+   "R43B": "0.1%",
+   "R52": "1%",
+   "R53": "1%",
+   "R54": "1%",
+   "vtn20": {
+    "lo": 0.3333,
+    "hi": 0.3333
+   }
+  }
+ }
+}

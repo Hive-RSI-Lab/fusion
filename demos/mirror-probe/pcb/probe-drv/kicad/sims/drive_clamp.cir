@@ -1,0 +1,202 @@
+* probe-drv: +-9 mA clamp on a probe short, and driver stability into the cable.
+* covers: U7 U9 U12 R25 R26 R27 R28 R29 R33 R34 R35 R36 R37 R38 R39 R42 R43 R45 R46 R47 R48 R49 R50 R51 R58 C48 C49 C50 C51 C60 D9 D10 D12 D13 D18
+* Source netlist: kicad/probe-drv.net. Inside the DRV subcircuit the
+* element names are the board refs; nodes are the KiCad nets lower-cased
+* without the slash (/VDRV -> vdrv, /DRV_IN -> drv_in, /CLA_S -> cla_s, ...,
+* +24V -> p24, /VNEG -> vneg, +3V3 -> p3v3); ports: dac (/DAC_OUT),
+* sw (short command), vdrv, imon ((VDRV - VSH) / 0.909 kOhm: in mA), clpa (/CLP_A),
+* clpb (/CLP_B), high (/HIGH), probe (/PROBE).
+* R27 is 26.7k 0.1 % as in kicad/gen/root.py
+* and the exported netlist: VDRV = 29.477*VDAC - 52.47 V.
+* Design intent (architecture/blocks.md Current limit row: 1k / 5.1k / 1k
+* 0.1 % from VREF gives TH_P 2.148 V and TH_N 0.352 V, +-9 mA with HIGH =
+* 1.25 V + 0.100 V/mA, HIGH row; root.py: R33 909R x U11B 11k/100k
+* = 0.09999 V/mA; DESIGN s5: firmware trips at |I| > 8 mA
+* for 5 ms, sweeps 0.25 V steps with 1 ms settle): U12A integrates
+* HIGH - 2.148 V, U12B 0.352 V - HIGH (R47/R48 10k, C48/C49 1 nF: 10 us),
+* and pulls the driver's +IN through D12/D13 when the shunt current
+* passes +-8.98 mA (HIGH saturates at 0 V below -12.5 mA).
+* Probe protection (root.py): R34 1k 2 W, then the anti-series TVS pair
+* D9 SMBJ26A (cathode PROBE) / D10 SMBJ58A (cathode GND). No GDT.
+* Probe divider R42 10M + R43 120k to VMID (VPROBE monitor).
+* Models (no vendor models; generic, datasheet numbers):
+*  OPA455 (U7, U9): gm-C, GBW 6.5 MHz, SR 32 V/us, AOL 1e6, 2nd pole
+*   11 MHz, Zo 75 ohm, integrator node clamped at (V+)-0.94 V and
+*   (V-)+2.44 V (minimum-spec swing line at 7.5 mA through 75 ohm).
+*   Output current limit (45 mA) not modelled: the worst short is 26 mA.
+*  OPA2388 (U12) / OPA4388 (U11B): gm-C, GBW 10 MHz, SR 5 V/us, AOL 1e6,
+*   rails 20 mV (assumed), Ro 50 ohm, integrator node clamped.
+*  INA149 (U10, out of scope): ideal difference about V12, 500 kHz pole,
+*   380k inputs to V12. U11B built from R36..R39 (100k/11k 0.1 %).
+*   Output 1.528 V inside each rail (SBOS579B, as in isense_dc) on
+*   V24_INA = +24V - R79 470R x 0.9 mA Iq (root.py): 22.05 V at 24 V,
+*   21.35 V at 23.3 V.
+*  BAS416: D(IS=4.7p N=2) fitted to 1.25 V at 150 mA (parts.json).
+*  TVS D9 SMBJ26A / D10 SMBJ58A as breakdown diodes (BV 28.9 / 64.4 V
+*   min), junction C lumped into the cable C. Short: switch, 1 ohm.
+* Instances: X1 short at -50 V, X2 at +20 V, X3 at DAC full scale
+* +21.23 V (all 300 pF, short from 1 to 11 ms); X4/X5/X6 open probe with
+* 300 pF / 100 pF / 2 nF: 0.25 V step at 1 ms (-15.62 -> -15.37 V), then
+* a -15.37 -> -50 V jump at 6 ms (sweep return). X7 = X3 at the low
+* corner: +24V at the 23.3 V window minimum (blocks.md Input row) and V12
+* at +4.2 % (12.504 V, the 78L12 tolerance used in isense_dc), where U10
+* has the least room to reach the 2.148 V clamp threshold.
+.subckt DRV dac sw vdrv imon clpa clpb high probe params: ccab=300p vp24=24 v12=12
+VNEGS vneg 0 -55.6
+VP24 p24 0 {vp24}
+VP33 p3v3 0 3.3
+VREFS vref 0 2.5
+VMIDS vmid 0 1.25
+VV12 v12 0 {v12}
+R25 dac drv_in 10k
+R26 vdrv drv_fb 200k
+R27 drv_fb 0 26.7k
+R28 drv_fb vref 9.53k
+R29 vdrv 0 100k
+R45 vdrv vdsns 1Meg
+R46 vdsns vmid 12k
+XU7 drv_in drv_fb vdrv p24 vneg OPA455G
+* D18 BAT46W VNEG -> VDRV (anode VNEG, cathode VDRV, kicad/gen/root.py): keeps
+*   VDRV from going below VNEG on a sheath touch. Generic Schottky fitted to
+*   0.45 V at 10 mA, 100 V, 2 uA at 75 V (parts.json); its leakage is fed by
+*   U7, not through the R33 shunt.
+D18 vneg vdrv DBAT46
+R33 vdrv vsh 909
+R34 vsh probe 1k
+R42 probe vpdiv 10Meg
+R43 vpdiv vmid 120k
+CCAB probe 0 {ccab}
+D9 tvs_m probe DTVS26
+D10 tvs_m 0 DTVS58
+S1 probe 0 sw 0 SWS
+R35 vsh vsh_in 10k
+XU9 vsh_in vshb vshb p24 vneg OPA455G
+RU10P vdrv v12 380k
+RU10N vshb v12 380k
+BU10 nina 0 V=V(v12)+V(vdrv)-V(vshb)
+RU10F nina nina2 1k
+CU10F nina2 0 318p
+BU10O ina_out 0 V=max(1.528,min(V(p24)-0.423-1.528,V(nina2)))
+R36 ina_out hp 100k
+R37 hp vmid 11k
+R38 v12 hn 100k
+R39 hn high 11k
+XU11B hp hn high p3v3 0 OPA388G
+R58 high ch0p 1.5k
+C60 ch0p 0 100n
+R49 vref th_p 1k
+R50 th_p th_n 5.1k
+R51 th_n 0 1k
+C50 th_p 0 100n
+C51 th_n 0 100n
+R47 high cla_s 10k
+C48 cla_s clpa 1n
+XU12A th_p cla_s clpa p3v3 0 OPA388G
+R48 high clb_s 10k
+C49 clb_s clpb 1n
+XU12B th_n clb_s clpb p3v3 0 OPA388G
+D12 drv_in clpa BAS416
+D13 clpb drv_in BAS416
+BIMON imon 0 V=(V(vdrv)-V(vsh))/0.909
+.ends
+.subckt OPA455G inp inn out vp vn
+B1 0 n1 I=max(-0.032,min(0.032,0.040841*(V(inp)-V(inn))))
+C1 n1 0 1n
+R1 n1 0 24.48Meg
+D1 n1 nh DCLMP
+D2 nl n1 DCLMP
+B2 nh 0 V=V(vp)-0.94-0.037
+B3 nl 0 V=V(vn)+2.44+0.037
+E1 n2 0 n1 0 1
+R2 n2 n3 1k
+C2 n3 0 14.47p
+E2 n4 0 n3 0 1
+R3 n4 out 75
+.model DCLMP D(IS=1e-14 N=0.05)
+.ends
+.subckt OPA388G inp inn out vp vn
+B1 0 n1 I=max(-0.005,min(0.005,0.062832*(V(inp)-V(inn))))
+C1 n1 0 1n
+R1 n1 0 15.92Meg
+D1 n1 nh DCLMP
+D2 nl n1 DCLMP
+B2 nh 0 V=V(vp)-0.02-0.035
+B3 nl 0 V=V(vn)+0.02+0.035
+E1 n2 0 n1 0 1
+R3 n2 out 50
+.model DCLMP D(IS=1e-14 N=0.05)
+.ends
+.model BAS416 D(IS=4.7p N=2 CJO=2p BV=85)
+.model DBAT46 D(IS=6e-10 N=1.05 RS=1 CJO=10p BV=100 IBV=2u)
+.model DTVS26 D(IS=1e-12 N=1.5 BV=28.9 IBV=1m)
+.model DTVS58 D(IS=1e-12 N=1.5 BV=64.4 IBV=1m)
+.model SWS SW(VT=0.5 VH=0.1 RON=1 ROFF=1e10)
+VSHRT sw 0 PWL(0 0 1m 0 1.001m 1 11m 1 11.001m 0)
+VOPEN swo 0 0
+VD50 d50 0 0.08365
+VD20 d20 0 2.45839
+VDFS dfs 0 2.5
+VDST dst 0 PWL(0 1.25 1m 1.25 1.0001m 1.25848 6m 1.25848 6.0001m 0.08365)
+X1 d50 sw vd1 im1 ca1 cb1 hi1 pr1 DRV params: ccab=300p
+X2 d20 sw vd2 im2 ca2 cb2 hi2 pr2 DRV params: ccab=300p
+X3 dfs sw vd3 im3 ca3 cb3 hi3 pr3 DRV params: ccab=300p
+X4 dst swo vd4 im4 ca4 cb4 hi4 pr4 DRV params: ccab=300p
+X5 dst swo vd5 im5 ca5 cb5 hi5 pr5 DRV params: ccab=100p
+X6 dst swo vd6 im6 ca6 cb6 hi6 pr6 DRV params: ccab=2n
+X7 dfs sw vd7 im7 ca7 cb7 hi7 pr7 DRV params: ccab=300p vp24=23.3 v12=12.504
+.options rshunt=1e12
+.tran 0.2u 13m 0 0.5u
+* imon in mA; i50_tcl in ms after the short; s*_set in mV.
+* X1: short at -50 V
+.measure tran i50_pre FIND v(im1) AT=0.95m
+.measure tran i50_pk MIN v(im1) FROM=1m TO=11m
+.measure tran i50_t10 WHEN v(im1)=-10 RISE=1
+.measure tran i50_tcl PARAM='(i50_t10-1m)*1000'
+.measure tran i50_ss AVG v(im1) FROM=8m TO=10.9m
+.measure tran i50_pp PP v(im1) FROM=8m TO=10.9m
+.measure tran cb50_ss FIND v(cb1) AT=10.9m
+.measure tran v50_rec FIND v(vd1) AT=12.9m
+.measure tran cb50_rec FIND v(cb1) AT=12.9m
+* X2: short at +20 V
+.measure tran i20_pk MAX v(im2) FROM=1m TO=11m
+.measure tran i20_ss AVG v(im2) FROM=8m TO=10.9m
+.measure tran i20_pp PP v(im2) FROM=8m TO=10.9m
+.measure tran v20_rec FIND v(vd2) AT=12.9m
+* X3: short at +21.23 V (DAC full scale)
+.measure tran ifs_pk MAX v(im3) FROM=1m TO=11m
+.measure tran ifs_ss AVG v(im3) FROM=8m TO=10.9m
+.measure tran ifs_pp PP v(im3) FROM=8m TO=10.9m
+.measure tran ifs_end FIND v(im3) AT=10.9m
+.measure tran cafs_ss FIND v(ca3) AT=10.9m
+* X7: X3 at +24V 23.3 V, V12 12.504 V
+.measure tran ilc_end FIND v(im7) AT=10.9m
+.measure tran ilc_pp PP v(im7) FROM=8m TO=10.9m
+.measure tran calc_ss FIND v(ca7) AT=10.9m
+* X4..X6: 0.25 V step at 1 ms, -50 V jump at 6 ms, open probe
+.measure tran s3_pre FIND v(vd4) AT=0.99m
+.measure tran s3_max MAX v(vd4) FROM=1m TO=1.5m
+.measure tran s3_fin FIND v(vd4) AT=5.9m
+.measure tran s3_ov PARAM='(s3_max-s3_fin)/(s3_fin-s3_pre)'
+.measure tran s3_err1 FIND v(pr4) AT=2m
+.measure tran s3_pfin FIND v(pr4) AT=5.9m
+.measure tran s3_set PARAM='1000*(s3_err1-s3_pfin)'
+.measure tran s3_pp PP v(vd4) FROM=3m TO=5.9m
+.measure tran s3_big FIND v(pr4) AT=7m
+.measure tran s3_bigmin MIN v(vd4) FROM=6m TO=7m
+.measure tran s3_cpk MAX v(cb4) FROM=6m TO=8m
+.measure tran s1_pre FIND v(vd5) AT=0.99m
+.measure tran s1_max MAX v(vd5) FROM=1m TO=1.5m
+.measure tran s1_fin FIND v(vd5) AT=5.9m
+.measure tran s1_ov PARAM='(s1_max-s1_fin)/(s1_fin-s1_pre)'
+.measure tran s1_pp PP v(vd5) FROM=3m TO=5.9m
+.measure tran s2n_pre FIND v(vd6) AT=0.99m
+.measure tran s2n_max MAX v(vd6) FROM=1m TO=1.5m
+.measure tran s2n_fin FIND v(vd6) AT=5.9m
+.measure tran s2n_ov PARAM='(s2n_max-s2n_fin)/(s2n_fin-s2n_pre)'
+.measure tran s2n_pp PP v(vd6) FROM=3m TO=5.9m
+.measure tran s2n_err1 FIND v(pr6) AT=2m
+.measure tran s2n_pfin FIND v(pr6) AT=5.9m
+.measure tran s2n_set PARAM='1000*(s2n_err1-s2n_pfin)'
+.measure tran s2n_big FIND v(pr6) AT=7m
+.measure tran s2n_cpk MAX v(cb6) FROM=6m TO=8m
+.end

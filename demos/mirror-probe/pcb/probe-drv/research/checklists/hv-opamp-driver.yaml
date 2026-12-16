@@ -1,0 +1,130 @@
+# Coverage checklist for the `hv-opamp-driver` block - a high-voltage op amp
+# (tens of volts to 150 V total supply, tens of mA) driving a resistive or
+# capacitive load near its rails, with an enable pin and a fault flag.
+# Seeded by research task block-hv-opamp-driver-1 from the TI OPA455
+# datasheet (SBOSA16) and TI/Burr-Brown AB-039 (SBOA022).
+# DRAFT: the second reader refutes it, the owner approves it.
+id: hv-opamp-driver
+kind: coverage-checklist
+applies:
+  topologies: [hv-opamp-driver]
+requires:
+  - class: thermal
+    min_level: principle
+    note: >
+      Output-stage dissipation is load current times the voltage across the
+      conducting transistor, plus quiescent current times the total supply. At
+      high supply voltage a few tens of mA is already watts in a small package,
+      and the worst case is not full swing but the output far from the rail
+      that is supplying the current (a short puts the whole supply across one
+      transistor). Hold the worst-case point and the junction rise first.
+  - class: thermal-via
+    min_level: topology
+    note: >
+      A thermal-pad package needs the pad soldered and spread into copper -
+      and for the OPA455 the pad is the NEGATIVE SUPPLY, so the heat-spreading
+      copper is a V- pour at high voltage, not a ground pour. Via count, size,
+      solid (unspoked) connection and copper area set the junction rise.
+  - class: feedback
+    min_level: topology
+    note: >
+      Phase margin falls with load capacitance through the open-loop output
+      impedance; a follower is the most sensitive case. Decide where feedback
+      is taken (at the pin, with any series resistor outside the loop as
+      isolation, or after it with the cable inside the loop) before laying
+      out the output network.
+  - class: selection
+    min_level: topology
+    note: >
+      Output swing headroom to each rail grows with load current and
+      temperature, and the input common-mode range is narrower than the
+      supply (several volts below V+ on this part). Check both the driver
+      output and every follower input against the rails at the real current.
+  - class: sequencing
+    min_level: topology
+    note: >
+      Enable and flag pins are referenced to a separate E/D Com pin, not to
+      V- or ground by default; logic levels, the legal E/D Com window (which
+      depends on total supply), the state with a floating pin and what the
+      flag reads while disabled or in thermal shutdown decide the power-up
+      and fault-handling logic.
+  - class: decoupling
+    min_level: topology
+    note: >
+      Each rail needs a local bypass capacitor of at least the vendor minimum,
+      rated for the rail voltage across temperature, at the pin, returned to
+      ground.
+  - class: esd
+    min_level: topology
+    note: >
+      Inputs, output, E/D, E/D Com and flag are diode-clamped to the rails;
+      any node that a fault or a long external lead can drive past a rail
+      needs series resistance that holds the clamp current under the absolute
+      maximum.
+  - class: creepage
+    min_level: principle
+    note: >
+      Adjacent pins and the supply-potential thermal pad sit tens of volts
+      apart on a 1.27 mm pitch package; pad size, pin-to-pad gap and guard
+      traces at the high-impedance input are layout decisions made before
+      routing.
+maturity: draft
+sources:
+  - file: research/sources/opa455.pdf
+    page: 3
+    section: "5 Pin Configuration and Functions"
+    note: >
+      Fig 5-1 / Table 5-1: E/D (pin 8) enables with respect to E/D Com (pin 1);
+      Status Flag (pin 5) is open-drain, referenced to E/D Com, active for
+      overcurrent or overtemperature; the PowerPAD is internally connected to
+      V- and must be soldered to copper at V- - the sequencing and thermal-via
+      rows.
+  - file: research/sources/opa455.pdf
+    page: 4
+    section: "6.1 Absolute Maximum Ratings, note 2"
+    note: >
+      Input terminals, Status Flag, E/D, E/D Com and Output are diode-clamped
+      to the supply rails; signals more than 0.3 V beyond the rails must be
+      current-limited to 10 mA or less - the esd row.
+  - file: research/sources/opa455.pdf
+    page: 27
+    section: "9 Power Supply Recommendations"
+    note: >
+      A bypass capacitor of at least 0.1 uF is required, with a voltage rating
+      suitable for the high voltage across the full temperature range - the
+      decoupling row.
+  - file: research/sources/opa455.pdf
+    page: 29
+    section: "10.1.4 Thermal Protection / 10.1.5 Power Dissipation"
+    note: >
+      P_D = I_L x (V_S - V_O) for DC; high supply voltage makes internal
+      dissipation high relative to the package; Fig 10-2 shows a socketed
+      part at 1 W reaching the 150 C shutdown - the thermal row.
+  - file: research/sources/opa455.pdf
+    page: 40
+    section: "Example Board Layout, DDA0008J"
+    note: >
+      Land pattern: thermal pad mask opening 2.6 x 3.1 mm with 0.2 mm vias at
+      1.3 mm pitch; note 9 says the size of the metal pad may vary due to
+      creepage requirement - the creepage row.
+  - file: research/sources/sboa022.pdf
+    page: 2
+    section: "Short-Circuits / Resistive Loads - DC Operation"
+    note: >
+      A short to ground puts the full supply across the conducting output
+      transistor; surviving a short to one supply puts the total of both
+      supplies across it - why the thermal row is a worst-case-point row.
+prose: >
+  Before committing a high-voltage op amp to a driver, a designer must hold
+  the dissipation at the worst-case output point (not at full swing) and the
+  copper that carries it away - which for this package family is a pour at
+  the negative supply; the phase margin into the real load capacitance and
+  where the loop is closed; the output and input headroom to each rail at the
+  real current and temperature; the enable/flag logic referenced to E/D Com,
+  including what the flag reads when the part is disabled or thermally shut
+  down; a bypass capacitor rated for the rail; clamp-current limits on every
+  node an external fault can drive past a rail; and the pin-to-pin and
+  pin-to-pad spacing at tens of volts on a 1.27 mm pitch. Failure modes here
+  are thermal shutdown, oscillation into a cable, and arcing or leakage - so
+  most rows are robustness rows.
+origin: research:block-hv-opamp-driver-1

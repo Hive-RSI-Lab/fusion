@@ -1,0 +1,237 @@
+{
+ "bounds": [
+  {
+   "measure": "vdrv_m50",
+   "min": -50.15,
+   "max": -49.85,
+   "severity": "error",
+   "msg": "DAC 0.08365 V sets VDRV = -50.0 V (29.477*VDAC - 52.47 with R27 26.7k, root.py; firmware low limit DESIGN s5), open probe"
+  },
+  {
+   "measure": "vdrv_m50_6m",
+   "min": -50.15,
+   "max": -49.85,
+   "severity": "error",
+   "msg": "-50 V holds with the probe sinking 6 mA (DESIGN s4 +-6 mA; driver sinks ~7 mA with bleed and INA149 inputs)"
+  },
+  {
+   "measure": "vdrv_mid",
+   "min": -15.77,
+   "max": -15.47,
+   "severity": "error",
+   "msg": "DAC 1.25 V sets VDRV = -15.62 V (gain 29.477 of the 0.1 % network, root.py R26-R28)"
+  },
+  {
+   "measure": "vdrv_p20_6m",
+   "min": 19.85,
+   "max": 20.15,
+   "severity": "error",
+   "msg": "DAC 2.45839 V sets VDRV = +20.0 V sourcing 6 mA (firmware high limit, DESIGN s5)"
+  },
+  {
+   "measure": "imon_p6",
+   "min": 5.99,
+   "max": 6.01,
+   "severity": "error",
+   "msg": "6 mA probe current reads 6.00 mA: shunt volts across R33 909R 0.1 % (root.py) divided by 0.909 kOhm"
+  },
+  {
+   "measure": "vdrv_m50_lo",
+   "min": -50.15,
+   "max": -49.85,
+   "severity": "error",
+   "msg": "-50 V is still reached with VNEG at its -54.5 V low-magnitude corner and a 6 mA sink (DESIGN s5 span)"
+  },
+  {
+   "measure": "hr_m50_lo",
+   "min": 0.5,
+   "severity": "error",
+   "msg": "at -50 V, VNEG -54.5 V, 6 mA sink: >= 0.5 V left to the OPA455 minimum-spec swing line ((V-)+3 V at 7.5 mA, OPA455 datasheet)"
+  },
+  {
+   "measure": "vdrv_p20_lo",
+   "min": 19.85,
+   "max": 20.15,
+   "severity": "error",
+   "msg": "+20 V is reached with the 24 V input at the 23.3 V window minimum (blocks.md Input row)"
+  },
+  {
+   "measure": "vdrv_m525_6m",
+   "min": -52.62,
+   "max": -52.32,
+   "severity": "warning",
+   "msg": "DAC 0 end point -52.47 V reached at nominal VNEG with a 6 mA sink (beyond the firmware span)"
+  },
+  {
+   "measure": "hr_m525_6m",
+   "min": 0.0,
+   "severity": "warning",
+   "msg": "at -52.47 V, VNEG -55.6 V, 6 mA sink the driver stays inside the OPA455 minimum-spec swing line"
+  },
+  {
+   "measure": "vdrv_p212_6m",
+   "min": 21.05,
+   "max": 21.4,
+   "severity": "warning",
+   "msg": "DAC full scale gives +21.23 V sourcing 6 mA (R27 26.7k, root.py; beyond the firmware span)"
+  },
+  {
+   "measure": "vdrv_p212",
+   "min": 21.05,
+   "max": 21.4,
+   "severity": "warning",
+   "msg": "DAC full scale gives +21.23 V, open probe (R27 26.7k, root.py)"
+  },
+  {
+   "measure": "u9_m525",
+   "min": -1.0,
+   "max": 1.0,
+   "severity": "error",
+   "msg": "U9 follower tracks VSH within 1 mV at -52.47 V (output swing room to VNEG)"
+  },
+  {
+   "measure": "u9_p212",
+   "min": -1.0,
+   "max": 1.0,
+   "severity": "error",
+   "msg": "U9 follower tracks VSH within 1 mV at the +21.23 V DAC full scale"
+  },
+  {
+   "measure": "vshb_sw_m525",
+   "min": 2.44,
+   "severity": "warning",
+   "msg": "U9 output at -52.47 V stays above (V-)+2.44 V (light 380k load; datasheet min (V-)+3 V is at 7.5 mA)"
+  },
+  {
+   "measure": "cm_p20",
+   "min": 0.5,
+   "severity": "error",
+   "msg": "U9 +IN at +20 V (open probe) stays >= 0.5 V below the OPA455 linear input limit (V+)-3 V with +24 V at 24.0 V"
+  },
+  {
+   "measure": "cm_p212",
+   "min": 0.0,
+   "severity": "warning",
+   "msg": "U9 +IN at the DAC full scale (+21.23 V, open probe) vs the OPA455 (V+)-3 V limit at 24.0 V: beyond the firmware +20 V limit (DESIGN s5)"
+  },
+  {
+   "measure": "cm_p20_lo",
+   "min": 0.0,
+   "severity": "error",
+   "msg": "U9 +IN at +20 V vs the OPA455 (V+)-3 V limit with the 24 V input at the 23.3 V window minimum (blocks.md Input row)"
+  },
+  {
+   "measure": "high_0",
+   "min": 1.24,
+   "max": 1.26,
+   "severity": "warning",
+   "msg": "HIGH = 1.25 V at 0 mA (blocks.md HIGH row)"
+  },
+  {
+   "measure": "high_m6",
+   "min": 0.63,
+   "max": 0.67,
+   "severity": "warning",
+   "msg": "HIGH = 0.65 V at -6 mA (blocks.md HIGH row, 0.100 V/mA; 0.11 x R33 909R = 0.09999 V/mA, root.py)"
+  },
+  {
+   "measure": "high_p6",
+   "min": 1.83,
+   "max": 1.87,
+   "severity": "warning",
+   "msg": "HIGH = 1.85 V at +6 mA (blocks.md HIGH row, 0.100 V/mA; 0.11 x R33 909R = 0.09999 V/mA, root.py)"
+  },
+  {
+   "measure": "cla_s_0",
+   "min": 0.0,
+   "max": 3.3,
+   "severity": "error",
+   "msg": "U12 -INA (CLA_S) settles at HIGH, inside the 0-3.3 V supply (sim_board's 12 V is the open-U11 artifact)"
+  },
+  {
+   "measure": "clb_s_0",
+   "min": 0.0,
+   "max": 3.3,
+   "severity": "error",
+   "msg": "U12 -INB (CLB_S) settles at HIGH, inside the 0-3.3 V supply"
+  },
+  {
+   "measure": "cla_s_p6",
+   "min": 0.0,
+   "max": 3.3,
+   "severity": "error",
+   "msg": "CLA_S inside 0-3.3 V at +6 mA"
+  },
+  {
+   "measure": "clb_s_m6",
+   "min": 0.0,
+   "max": 3.3,
+   "severity": "error",
+   "msg": "CLB_S inside 0-3.3 V at -6 mA"
+  },
+  {
+   "measure": "clp_a_0",
+   "min": 3.2,
+   "severity": "error",
+   "msg": "clamp A idle at the +3.3 V rail (D12 off) at 0 mA"
+  },
+  {
+   "measure": "clp_a_p6",
+   "min": 3.2,
+   "severity": "error",
+   "msg": "clamp A idle at +6 mA: the +-6 mA range is not limited (9 mA limit, blocks.md Current limit row)"
+  },
+  {
+   "measure": "clp_b_0",
+   "max": 0.1,
+   "severity": "error",
+   "msg": "clamp B idle at the 0 V rail (D13 off) at 0 mA"
+  },
+  {
+   "measure": "vf18_max",
+   "max": 0.1,
+   "severity": "warning",
+   "msg": "D18 BAT46W forward voltage VNEG - VDRV over the drive sweep: stays under 0.1 V (it conducts from about 0.25 V), so D18 is off in normal operation (kicad/gen/root.py)"
+  },
+  {
+   "measure": "hrp_p20_6m",
+   "min": 0.5,
+   "severity": "error",
+   "msg": "at +20 V sourcing 6 mA: >= 0.5 V left between U7's integrator node and its (V+)-0.94 V swing clamp (OPA455 minimum-spec swing line, (V+)-1.5 V at 7.5 mA; same 0.5 V margin as hr_m50_lo)"
+  },
+  {
+   "measure": "hrp_p20_lo",
+   "min": 0.5,
+   "severity": "error",
+   "msg": "at +20 V with +24V at the 23.3 V window minimum (blocks.md Input row): >= 0.5 V U7 positive swing room (OPA455 minimum-spec swing line)"
+  }
+ ],
+ "tolerance": {
+  "analysis": "wca",
+  "n": 200,
+  "seed": 1,
+  "vary": [
+   "R25",
+   "R26",
+   "R27",
+   "R28",
+   "R29",
+   "R45",
+   "R46",
+   "R33",
+   "R34",
+   "R35",
+   "R36",
+   "R37",
+   "R38",
+   "R39",
+   "R42",
+   "R43",
+   "R47",
+   "R48",
+   "R49",
+   "R50",
+   "R51"
+  ]
+ }
+}

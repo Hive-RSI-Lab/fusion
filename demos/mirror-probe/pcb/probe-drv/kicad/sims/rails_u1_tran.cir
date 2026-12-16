@@ -1,0 +1,67 @@
+* rails_u1_tran: U1 LMR16030 start-up from a 24 V input ramp, with U2
+*   LDL1117 +3V3 and U5 REF5025 VREF following the +5V rail.
+* source netlist: kicad/probe-drv.net (sim_run --fragment --refs C8,R4,R5,R6,
+*   C9,C10,C11,C32,C33,C28; element lines kept as emitted, C32 value set to
+*   its DC-bias effective value)
+* rename map (sim_run --fragment): +5V -> P5V, /FB5 -> N_FB5, /SS5 -> N_SS5,
+*   /RT5 -> N_RT5, GND -> 0; P24V = +24V, P3V3 = +3V3, N_VREF = /VREF
+* covers: U1 U2 U5 L1 C8 R4 R5 R6 C9 C10 C11 C28 C32 C33
+* model provenance: behavioural, agent-authored (same style as the glow-ctl
+*   rails bench). LMR16030 (TI SNVSAH9B): UVLO rising 4.0 V typ, EN tied to
+*   VIN (EN 1.2 V, abs max 65 V), soft-start current ISS 3 uA typ (no min/max
+*   given) into C8 -> tSS = C8 x VREF / ISS = 2.5 ms; VREF 0.75 V; the
+*   regulated output follows min(VREF, V(SS)) x (1 + R5/R6), fed through
+*   0.1 ohm so the output capacitors draw their real charge current. Switching
+*   ripple and the control loop are not modelled. LDL1117 3.3 V output
+*   tracks VIN - 0.6 V (600 mV max dropout, ST datasheet). REF5025 drives
+*   2.5 V once VIN >= 2.7 V (parts.json), else follows VIN - 0.2 V.
+*   C32 10 uF X5R at 4.97 V: 4.12 uF effective (reports/sim_board.json);
+*   C9/C10 22 uF nominal (no derating entry in sim_board.json).
+* design intent (architecture/power_tree.md): +5V = 0.75 x (1 + 56.2/10) =
+*   4.97 V at 150 mA, soft start about 2.5 ms, +3V3 and VREF in regulation
+*   once +5V is up.
+* L1 SMDRI127-220MT 22 uH, Isat 7 A (architecture/blocks.md 5 V row): the
+*   averaged model carries the inductor's mean current in VIU1; the peak is
+*   il1_pk = i5_peak + dIL/2 with dIL = V5 (1 - V5/VIN) / (L1 fsw) at the
+*   25.2 V window max (blocks.md 24 V in row), fsw from R4 49.9k by the
+*   SNVSAH9B RT equation RT(k) = 42904 fsw(kHz)^-1.088 -> 498 kHz:
+*   dIL = 0.36 A. In a hard short the LMR16030 peak limit (ILIMT 5.70 A max,
+*   SNVSAH9A p.6, doubts l1_isat_vs_ilim) bounds L1 at 5.70 A < 7 A.
+* calibration: C8 10 nF -> 2.2 nF moves t_ss to about 0.5 ms and trips the
+*   t_ss warning; R6 10k -> 9.09k moves v5 to 5.38 V and trips the v5 error.
+.param iss=3u
+.param l1=22u fsw5=498k vinmax=25.2 v5n=4.97
+VIN24 P24V 0 PWL(0 0 1m 24 10m 24)
+BISS 0 N_SS5 I={iss}*(V(P24V)>4.0 ? 1 : 0)
+C8 N_SS5 0 10nF
+RSSD N_SS5 0 1G
+BREF nvr 0 V=min(0.75, V(N_SS5))*(V(P24V)>4.0 ? 1 : 0)
+EU1 nu1 0 VALUE={min(V(P24V)*0.97, max(0, 1e5*(V(nvr)-V(N_FB5))))}
+RU1 nu1 nu1b 0.1
+VIU1 nu1b P5V 0
+R5 P5V N_FB5 56.2k
+R6 N_FB5 0 10k
+R4 N_RT5 0 49.9k
+C9 P5V 0 22uF
+C10 P5V 0 22uF
+C11 P5V 0 1uF
+C28 P5V 0 1uF
+C32 P5V 0 4.12uF
+C33 P5V 0 100nF
+RL5 P5V 0 33.1
+B33 P3V3 0 V=min(3.3, max(0, V(P5V)-0.6))
+RL3 P3V3 0 33
+BR5 N_VREF 0 V=(V(P5V)>2.7 ? 2.5 : max(0, V(P5V)-0.2))
+RLR N_VREF 0 4.2k
+.tran 10u 10m 0 10u
+.measure tran v5 FIND V(P5V) AT=9m
+.measure tran v5_max MAX V(P5V) FROM=0 TO=10m
+.measure tran v33 FIND V(P3V3) AT=9m
+.measure tran vref FIND V(N_VREF) AT=9m
+.measure tran t_on WHEN V(P24V)=4.0 RISE=1
+.measure tran t_90 WHEN V(P5V)=4.47 RISE=1
+.measure tran t_ss PARAM='t_90-t_on'
+.measure tran i5_peak MAX i(VIU1) FROM=0 TO=10m
+.measure tran dil1 PARAM='v5n*(1-v5n/vinmax)/(l1*fsw5)'
+.measure tran il1_pk PARAM='i5_peak+dil1/2'
+.end

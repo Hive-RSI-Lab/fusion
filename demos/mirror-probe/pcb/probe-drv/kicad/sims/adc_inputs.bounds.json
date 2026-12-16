@@ -1,0 +1,164 @@
+{
+ "bounds": [
+  {
+   "measure": "ch0p_0",
+   "min": 1.2,
+   "max": 1.3,
+   "severity": "error",
+   "msg": "AIN0P sits at VMID (1.25 V) at 0 mA with U11B driving HIGH; the 12 V in sim_board is U11 left open (R38/R39 pull HIGH to V12)"
+  },
+  {
+   "measure": "ch0_p6",
+   "min": 0.57,
+   "max": 0.62,
+   "severity": "error",
+   "msg": "CH0 at +6 mA: 0.100 V/mA (blocks.md shunt row; 0.11 x R33 909R = 0.09999 V/mA, root.py; 0.65..1.85 V at +-6 mA) less 1 % for the 300 kOhm ADC input behind 2 x 1.5 kOhm = 0.594 V, inside the +-1.2 V FSR"
+  },
+  {
+   "measure": "ch0_m6",
+   "min": -0.62,
+   "max": -0.57,
+   "severity": "error",
+   "msg": "CH0 at -6 mA: -0.594 V, inside the -1.2 V FSR"
+  },
+  {
+   "measure": "ch0_fs_pos",
+   "min": 9.5,
+   "severity": "error",
+   "msg": "CH0 reaches +1.2 V FSR (full scale +12.0 mA, blocks.md) only past the +9 mA U12 clamp plus its tolerance: the whole clamped range is readable"
+  },
+  {
+   "measure": "ch0_fs_neg",
+   "max": -9.5,
+   "severity": "error",
+   "msg": "CH0 reaches -1.2 V FSR only past the -9 mA U12 clamp plus its tolerance"
+  },
+  {
+   "measure": "ch0_codes_ma",
+   "min": 670000,
+   "max": 710000,
+   "severity": "error",
+   "msg": "CH0 scale ~692k codes/mA (0.0990 V/mA at the ADC; 1 LSB = 1.44 nA)"
+  },
+  {
+   "measure": "ch1_p60",
+   "max": 1.2,
+   "severity": "warning",
+   "msg": "CH1 (LOW, x101) at +60 uA stays inside the +1.2 V FSR: 0.600 V nominal plus the R33/R36-R39 0.1 % mismatch offset (LOW zero bound +-58.8 uA = +-0.59 V)"
+  },
+  {
+   "measure": "ch1_m60",
+   "min": -1.2,
+   "severity": "warning",
+   "msg": "CH1 at -60 uA stays inside the -1.2 V FSR (same R36-R39 mismatch offset)"
+  },
+  {
+   "measure": "ch1_codes_01ua",
+   "min": 6700,
+   "max": 7300,
+   "severity": "error",
+   "msg": "0.1 uA moves CH1 by ~6.99k codes (1.0 mV; LOW x101 = 0.0101 V/uA less 1 % ADC loading): the bottom of the 0.1 uA..6 mA span resolves"
+  },
+  {
+   "measure": "ch1_0",
+   "min": -0.594,
+   "max": 0.594,
+   "severity": "warning",
+   "msg": "CH1 zero within +-0.594 V (+-58.8 uA = 118.8 - 60 uA, so +-60 uA stays inside the +-118.8 uA full scale; firmware calibrates the zero per sweep)"
+  },
+  {
+   "measure": "ch3_m52",
+   "min": -0.66,
+   "max": -0.56,
+   "severity": "error",
+   "msg": "CH3 (VDSNS) at VDRV -52.47 V: -0.607 V; the 11.9 kOhm divider source + 3 kOhm series into 300 kOhm cuts the 12k/1.012M scale by 4.7 %"
+  },
+  {
+   "measure": "ch3_p21",
+   "min": 0.2,
+   "max": 0.25,
+   "severity": "error",
+   "msg": "CH3 at VDRV +21.23 V (DAC full scale with R27 26.7k): 0.226 V"
+  },
+  {
+   "measure": "ch0p_min",
+   "min": -1.3,
+   "severity": "error",
+   "msg": "AIN0P >= AGND-1.3 V over -13.5..+13.5 mA (ADS131M04 input range, gain 1)"
+  },
+  {
+   "measure": "ch0p_max",
+   "max": 3.3,
+   "severity": "error",
+   "msg": "AIN0P <= AVDD"
+  },
+  {
+   "measure": "ch1p_min",
+   "min": -1.3,
+   "severity": "error",
+   "msg": "AIN1P >= AGND-1.3 V when LOW saturates"
+  },
+  {
+   "measure": "ch1p_max",
+   "max": 3.3,
+   "severity": "error",
+   "msg": "AIN1P <= AVDD when LOW saturates"
+  },
+  {
+   "measure": "ch3p_min",
+   "min": -1.3,
+   "severity": "error",
+   "msg": "AIN3P >= AGND-1.3 V at VDRV -72.9 V"
+  },
+  {
+   "measure": "ch3p_max",
+   "max": 3.3,
+   "severity": "error",
+   "msg": "AIN3P <= AVDD at VDRV +72.9 V"
+  }
+ ],
+ "tolerance": {
+  "analysis": "wca",
+  "seed": 1,
+  "vary": [
+   "R23",
+   "R24",
+   "R36",
+   "R37",
+   "R38",
+   "R39",
+   "R40",
+   "R41",
+   "R45",
+   "R46",
+   "R58",
+   "R59",
+   "R60",
+   "R61",
+   "R64",
+   "R65",
+   "vref",
+   "r33k"
+  ],
+  "tolerances": {
+   "R23": "0.1%",
+   "R24": "0.1%",
+   "R36": "0.1%",
+   "R37": "0.1%",
+   "R38": "0.1%",
+   "R39": "0.1%",
+   "R40": "0.1%",
+   "R41": "0.1%",
+   "R45": "1%",
+   "R46": "0.1%",
+   "R58": "1%",
+   "R59": "1%",
+   "R60": "1%",
+   "R61": "1%",
+   "R64": "1%",
+   "R65": "1%",
+   "vref": 0.001,
+   "r33k": 0.001
+  }
+ }
+}

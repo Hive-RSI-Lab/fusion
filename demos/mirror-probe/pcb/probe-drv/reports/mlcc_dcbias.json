@@ -1,0 +1,1615 @@
+{
+ "script": "mlcc_dcbias",
+ "status": "violations",
+ "board": "probe-drv.net",
+ "counts": {
+  "total": 1,
+  "by_severity": {
+   "info": 1
+  },
+  "by_source": {
+   "mlcc_dcbias": 1
+  }
+ },
+ "violations": [
+  {
+   "check": "mlcc_dcbias",
+   "severity": "info",
+   "pos": null,
+   "layer": null,
+   "net": "+5V",
+   "refs": [
+    "C32"
+   ],
+   "msg": "C32 (10uF 10V, 0603 X5R) at 4.97 V keeps about 41%: 4.12 uF typical, 2.93 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+   "source": "mlcc_dcbias",
+   "items": [
+    {
+     "msg": "C32 (10uF 10V, 0603 X5R) at 4.97 V keeps about 41%: 4.12 uF typical, 2.93 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+     "pos": null
+    }
+   ],
+   "kind": "cap_dc_bias_low",
+   "c_nom": 9.999999999999999e-06,
+   "c_eff": 4.1197433730494085e-06,
+   "c_eff_low": 2.9306629193867358e-06,
+   "vdc": 4.97
+  }
+ ],
+ "temp_c": 25.0,
+ "rails": {
+  "+24V": {
+   "volts": 25.2,
+   "source": "constraints"
+  },
+  "+3V3": {
+   "volts": 3.3,
+   "source": "power_tree"
+  },
+  "+5V": {
+   "volts": 4.97,
+   "source": "power_tree"
+  },
+  "/LOOP_IN": {
+   "volts": 30.0,
+   "source": "constraints"
+  },
+  "/LOOP_LED": {
+   "volts": 30.0,
+   "source": "constraints"
+  },
+  "/LOOP_RTN": {
+   "volts": 0.0,
+   "source": "net name"
+  },
+  "/NSW": {
+   "volts": -60.0,
+   "source": "constraints"
+  },
+  "/V12": {
+   "volts": 12.0,
+   "source": "regulator U4"
+  },
+  "/V12_IN": {
+   "volts": 29.0,
+   "source": "constraints"
+  },
+  "/VBUS": {
+   "volts": 5.0,
+   "source": "net name"
+  },
+  "/VDRV": {
+   "volts": -60.0,
+   "source": "constraints"
+  },
+  "/VIN_F": {
+   "volts": 25.2,
+   "source": "constraints"
+  },
+  "/VIN_RAW": {
+   "volts": 30.0,
+   "source": "constraints"
+  },
+  "/VMID": {
+   "volts": 1.25,
+   "source": "power_tree"
+  },
+  "/VNEG": {
+   "volts": -60.0,
+   "source": "constraints"
+  },
+  "/VNEG_RAW": {
+   "volts": -60.0,
+   "source": "constraints"
+  },
+  "/VREF": {
+   "volts": 2.5,
+   "source": "power_tree"
+  },
+  "/VSH": {
+   "volts": -60.0,
+   "source": "constraints"
+  },
+  "/VSHB": {
+   "volts": -60.0,
+   "source": "constraints"
+  },
+  "GND": {
+   "volts": 0.0,
+   "source": "net name"
+  }
+ },
+ "rail_totals": {
+  "+24V": {
+   "c_nom": 8.16e-05,
+   "c_eff": 6.7346e-05,
+   "c_eff_low": 6.3129e-05,
+   "refs": [
+    "C1",
+    "C2",
+    "C4",
+    "C5",
+    "C6",
+    "C13",
+    "C35",
+    "C36",
+    "C40",
+    "C41",
+    "C44"
+   ]
+  },
+  "+3V3": {
+   "c_nom": 2.29e-05,
+   "c_eff": 1.5118e-05,
+   "c_eff_low": 1.2497e-05,
+   "refs": [
+    "C12",
+    "C39",
+    "C45",
+    "C47",
+    "C52",
+    "C54",
+    "C55",
+    "C56",
+    "C57",
+    "C58",
+    "C68",
+    "C69",
+    "C72"
+   ]
+  },
+  "+5V": {
+   "c_nom": 5.61e-05,
+   "c_eff": 3.2753e-05,
+   "c_eff_low": 2.5789e-05,
+   "refs": [
+    "C9",
+    "C10",
+    "C11",
+    "C28",
+    "C32",
+    "C33"
+   ]
+  },
+  "/V12": {
+   "c_nom": 1e-06,
+   "c_eff": 8.91e-07,
+   "c_eff_low": 8.29e-07,
+   "refs": [
+    "C27"
+   ]
+  },
+  "/V12_IN": {
+   "c_nom": 1e-06,
+   "c_eff": 5.84e-07,
+   "c_eff_low": 4.54e-07,
+   "refs": [
+    "C26"
+   ]
+  },
+  "/VNEG": {
+   "c_nom": 4.4e-06,
+   "c_eff": 2.482e-06,
+   "c_eff_low": 1.908e-06,
+   "refs": [
+    "C24",
+    "C37",
+    "C38",
+    "C42",
+    "C43"
+   ]
+  },
+  "/VNEG_RAW": {
+   "c_nom": 5.14e-05,
+   "c_eff": 4.9527e-05,
+   "c_eff_low": 4.8954e-05,
+   "refs": [
+    "C20",
+    "C21",
+    "C22"
+   ]
+  },
+  "/VREF": {
+   "c_nom": 1e-05,
+   "c_eff": 7.347e-06,
+   "c_eff_low": 6.21e-06,
+   "refs": [
+    "C29"
+   ]
+  }
+ },
+ "floors": {},
+ "ceilings": {},
+ "not_judged": [
+  "+3V3: fed by U2, no effective-capacitance floor stated (constraints power[].min_cout or the regulator's pin_requirements row)",
+  "+5V: fed by U1, no effective-capacitance floor stated (constraints power[].min_cout or the regulator's pin_requirements row)",
+  "/V12: fed by U4, no effective-capacitance floor stated (constraints power[].min_cout or the regulator's pin_requirements row)",
+  "/VREF: fed by U5, no effective-capacitance floor stated (constraints power[].min_cout or the regulator's pin_requirements row)"
+ ],
+ "capacitors": [
+  {
+   "ref": "C1",
+   "nets": [
+    "+24V",
+    "GND"
+   ],
+   "value": "47uF 50V",
+   "footprint": "aiee:CAP-SMD_BD6.3-L6.6-W6.6-LS7.6-FD",
+   "rated_v": 50.0,
+   "c_nom": 4.7e-05,
+   "vdc": 25.2,
+   "temp_c": 25.0,
+   "kind": "electrolytic",
+   "dielectric": null,
+   "package": null,
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 4.7e-05,
+   "c_eff_low": 4.7e-05,
+   "fraction": 1.0,
+   "curve": "none",
+   "rail": "+24V"
+  },
+  {
+   "ref": "C2",
+   "nets": [
+    "+24V",
+    "GND"
+   ],
+   "value": "10uF 50V",
+   "footprint": "aiee:C1210",
+   "rated_v": 50.0,
+   "c_nom": 9.999999999999999e-06,
+   "vdc": 25.2,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "1210",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 5.434096516558463e-06,
+   "c_eff_low": 4.1322440263491405e-06,
+   "fraction": 0.5434096516558463,
+   "curve": "generic",
+   "rail": "+24V"
+  },
+  {
+   "ref": "C3",
+   "nets": [
+    "/V24_MON",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C4",
+   "nets": [
+    "+24V",
+    "GND"
+   ],
+   "value": "10uF 50V",
+   "footprint": "aiee:C1210",
+   "rated_v": 50.0,
+   "c_nom": 9.999999999999999e-06,
+   "vdc": 25.2,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "1210",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 5.434096516558463e-06,
+   "c_eff_low": 4.1322440263491405e-06,
+   "fraction": 0.5434096516558463,
+   "curve": "generic",
+   "rail": "+24V"
+  },
+  {
+   "ref": "C5",
+   "nets": [
+    "+24V",
+    "GND"
+   ],
+   "value": "10uF 50V",
+   "footprint": "aiee:C1210",
+   "rated_v": 50.0,
+   "c_nom": 9.999999999999999e-06,
+   "vdc": 25.2,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "1210",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 5.434096516558463e-06,
+   "c_eff_low": 4.1322440263491405e-06,
+   "fraction": 0.5434096516558463,
+   "curve": "generic",
+   "rail": "+24V"
+  },
+  {
+   "ref": "C6",
+   "nets": [
+    "+24V",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 25.2,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 8.590269189854204e-08,
+   "c_eff_low": 7.828755025501424e-08,
+   "fraction": 0.8590269189854204,
+   "curve": "generic",
+   "rail": "+24V"
+  },
+  {
+   "ref": "C7",
+   "nets": [
+    "/BOOT5",
+    "/SW5"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C8",
+   "nets": [
+    "/SS5",
+    "GND"
+   ],
+   "value": "10nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "vdc": null,
+   "c_nom": 1e-08
+  },
+  {
+   "ref": "C9",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "value": "22uF 25V",
+   "footprint": "aiee:C0805",
+   "rated_v": 25.0,
+   "c_nom": 2.2e-05,
+   "vdc": 4.97,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "0805",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 1.3327099453282701e-05,
+   "c_eff_low": 1.0477166609230872e-05,
+   "fraction": 0.6057772478764865,
+   "curve": "generic",
+   "rail": "+5V"
+  },
+  {
+   "ref": "C10",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "value": "22uF 25V",
+   "footprint": "aiee:C0805",
+   "rated_v": 25.0,
+   "c_nom": 2.2e-05,
+   "vdc": 4.97,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "0805",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 1.3327099453282701e-05,
+   "c_eff_low": 1.0477166609230872e-05,
+   "fraction": 0.6057772478764865,
+   "curve": "generic",
+   "rail": "+5V"
+  },
+  {
+   "ref": "C11",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "value": "1uF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "c_nom": 1e-06,
+   "vdc": 4.97,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.399976990924096e-07,
+   "c_eff_low": 9.026274880519753e-07,
+   "fraction": 0.9399976990924097,
+   "curve": "generic",
+   "rail": "+5V"
+  },
+  {
+   "ref": "C12",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "value": "10uF 10V",
+   "footprint": "aiee:C0603",
+   "rated_v": 10.0,
+   "c_nom": 9.999999999999999e-06,
+   "vdc": 3.3,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 6.137695243229439e-06,
+   "c_eff_low": 4.846190250828207e-06,
+   "fraction": 0.613769524322944,
+   "curve": "generic",
+   "rail": "+3V3"
+  },
+  {
+   "ref": "C13",
+   "nets": [
+    "+24V",
+    "GND"
+   ],
+   "value": "2.2uF 100V",
+   "footprint": "aiee:C1210",
+   "rated_v": 100.0,
+   "c_nom": 2.2e-06,
+   "vdc": 25.2,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "1210",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 1.9456810555122837e-06,
+   "c_eff_low": 1.8019508448538448e-06,
+   "fraction": 0.8844004797783107,
+   "curve": "generic",
+   "rail": "+24V"
+  },
+  {
+   "ref": "C14",
+   "nets": [
+    "+24V",
+    "/VNEG_RAW"
+   ],
+   "value": "1uF 250V",
+   "footprint": "aiee:C1812",
+   "rated_v": 250.0,
+   "c_nom": 1e-06,
+   "vdc": 85.2,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "1812",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 8.07345410074142e-07,
+   "c_eff_low": 7.126161564334987e-07,
+   "fraction": 0.8073454100741421,
+   "curve": "generic",
+   "rail": null
+  },
+  {
+   "ref": "C15",
+   "nets": [
+    "+24V",
+    "/VNEG_RAW"
+   ],
+   "value": "1uF 250V",
+   "footprint": "aiee:C1812",
+   "rated_v": 250.0,
+   "c_nom": 1e-06,
+   "vdc": 85.2,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "1812",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 8.07345410074142e-07,
+   "c_eff_low": 7.126161564334987e-07,
+   "fraction": 0.8073454100741421,
+   "curve": "generic",
+   "rail": null
+  },
+  {
+   "ref": "C16",
+   "nets": [
+    "+24V",
+    "/VNEG_RAW"
+   ],
+   "value": "100nF 250V",
+   "footprint": "aiee:C1210",
+   "rated_v": 250.0,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 85.2,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "1210",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.588160698027178e-08,
+   "c_eff_low": 9.323223478412636e-08,
+   "fraction": 0.9588160698027177,
+   "curve": "generic",
+   "rail": null
+  },
+  {
+   "ref": "C17",
+   "nets": [
+    "/NBST",
+    "/NSW"
+   ],
+   "value": "2.2nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "vdc": null,
+   "c_nom": 2.2000000000000003e-09
+  },
+  {
+   "ref": "C18",
+   "nets": [
+    "/NRA",
+    "GND"
+   ],
+   "value": "10nF 100V",
+   "footprint": "aiee:C0603",
+   "rated_v": 100.0,
+   "vdc": null,
+   "c_nom": 1e-08
+  },
+  {
+   "ref": "C19",
+   "nets": [
+    "/NFB",
+    "/NRA"
+   ],
+   "value": "1nF 100V C0G",
+   "footprint": "aiee:C0603",
+   "rated_v": 100.0,
+   "vdc": null,
+   "c_nom": 1e-09
+  },
+  {
+   "ref": "C20",
+   "nets": [
+    "/VNEG_RAW",
+    "GND"
+   ],
+   "value": "2.2uF 100V",
+   "footprint": "aiee:C1210",
+   "rated_v": 100.0,
+   "c_nom": 2.2e-06,
+   "vdc": 60.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "1210",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 1.263653630727837e-06,
+   "c_eff_low": 9.767957926265351e-07,
+   "fraction": 0.5743880139671986,
+   "curve": "generic",
+   "rail": "/VNEG_RAW"
+  },
+  {
+   "ref": "C21",
+   "nets": [
+    "/VNEG_RAW",
+    "GND"
+   ],
+   "value": "2.2uF 100V",
+   "footprint": "aiee:C1210",
+   "rated_v": 100.0,
+   "c_nom": 2.2e-06,
+   "vdc": 60.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "1210",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 1.263653630727837e-06,
+   "c_eff_low": 9.767957926265351e-07,
+   "fraction": 0.5743880139671986,
+   "curve": "generic",
+   "rail": "/VNEG_RAW"
+  },
+  {
+   "ref": "C22",
+   "nets": [
+    "/VNEG_RAW",
+    "GND"
+   ],
+   "value": "47uF 100V",
+   "footprint": "aiee:CAP-SMD_BD8.0-L8.3-W8.3-FD-LS10.0",
+   "rated_v": 100.0,
+   "c_nom": 4.7e-05,
+   "vdc": 60.0,
+   "temp_c": 25.0,
+   "kind": "electrolytic",
+   "dielectric": null,
+   "package": null,
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 4.7e-05,
+   "c_eff_low": 4.7e-05,
+   "fraction": 1.0,
+   "curve": "none",
+   "rail": "/VNEG_RAW"
+  },
+  {
+   "ref": "C23",
+   "nets": [
+    "/NSNB",
+    "/VNEG_RAW"
+   ],
+   "value": "100pF 250V",
+   "footprint": "aiee:C0805",
+   "rated_v": 250.0,
+   "vdc": null,
+   "c_nom": 1e-10
+  },
+  {
+   "ref": "C24",
+   "nets": [
+    "/VNEG",
+    "GND"
+   ],
+   "value": "2.2uF 100V",
+   "footprint": "aiee:C1210",
+   "rated_v": 100.0,
+   "c_nom": 2.2e-06,
+   "vdc": 60.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "1210",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 1.263653630727837e-06,
+   "c_eff_low": 9.767957926265351e-07,
+   "fraction": 0.5743880139671986,
+   "curve": "generic",
+   "rail": "/VNEG"
+  },
+  {
+   "ref": "C25",
+   "nets": [
+    "/VNEG_MON",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C26",
+   "nets": [
+    "/V12_IN",
+    "GND"
+   ],
+   "value": "1uF 50V",
+   "footprint": "aiee:C0805",
+   "rated_v": 50.0,
+   "c_nom": 1e-06,
+   "vdc": 29.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0805",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 5.840594160276631e-07,
+   "c_eff_low": 4.5381497164569125e-07,
+   "fraction": 0.5840594160276632,
+   "curve": "generic",
+   "rail": "/V12_IN"
+  },
+  {
+   "ref": "C27",
+   "nets": [
+    "/V12",
+    "GND"
+   ],
+   "value": "1uF 50V",
+   "footprint": "aiee:C0805",
+   "rated_v": 50.0,
+   "c_nom": 1e-06,
+   "vdc": 12.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0805",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 8.913144715136493e-07,
+   "c_eff_low": 8.291351286586901e-07,
+   "fraction": 0.8913144715136493,
+   "curve": "generic",
+   "rail": "/V12"
+  },
+  {
+   "ref": "C28",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "value": "1uF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "c_nom": 1e-06,
+   "vdc": 4.97,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.399976990924096e-07,
+   "c_eff_low": 9.026274880519753e-07,
+   "fraction": 0.9399976990924097,
+   "curve": "generic",
+   "rail": "+5V"
+  },
+  {
+   "ref": "C29",
+   "nets": [
+    "/VREF",
+    "GND"
+   ],
+   "value": "10uF 10V",
+   "footprint": "aiee:C0603",
+   "rated_v": 10.0,
+   "c_nom": 9.999999999999999e-06,
+   "vdc": 2.5,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 7.346703119428076e-06,
+   "c_eff_low": 6.209824135839903e-06,
+   "fraction": 0.7346703119428077,
+   "curve": "generic",
+   "rail": "/VREF"
+  },
+  {
+   "ref": "C30",
+   "nets": [
+    "/REF_NR",
+    "GND"
+   ],
+   "value": "1uF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "vdc": null,
+   "c_nom": 1e-06
+  },
+  {
+   "ref": "C31",
+   "nets": [
+    "/VMID_DIV",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C32",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "value": "10uF 10V",
+   "footprint": "aiee:C0603",
+   "rated_v": 10.0,
+   "c_nom": 9.999999999999999e-06,
+   "vdc": 4.97,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 4.1197433730494085e-06,
+   "c_eff_low": 2.9306629193867358e-06,
+   "fraction": 0.41197433730494093,
+   "curve": "generic",
+   "rail": "+5V"
+  },
+  {
+   "ref": "C33",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 4.97,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.936572481760716e-08,
+   "c_eff_low": 9.893274577853137e-08,
+   "fraction": 0.9936572481760716,
+   "curve": "generic",
+   "rail": "+5V"
+  },
+  {
+   "ref": "C34",
+   "nets": [
+    "/DAC_REF",
+    "GND"
+   ],
+   "value": "220nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 25.0,
+   "vdc": null,
+   "c_nom": 2.2e-07
+  },
+  {
+   "ref": "C35",
+   "nets": [
+    "+24V",
+    "GND"
+   ],
+   "value": "100nF 100V",
+   "footprint": "aiee:C0603",
+   "rated_v": 100.0,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 25.2,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 8.96023794752268e-08,
+   "c_eff_low": 8.360430704862222e-08,
+   "fraction": 0.8960237947522679,
+   "curve": "generic",
+   "rail": "+24V"
+  },
+  {
+   "ref": "C36",
+   "nets": [
+    "+24V",
+    "GND"
+   ],
+   "value": "1uF 100V",
+   "footprint": "aiee:C1206",
+   "rated_v": 100.0,
+   "c_nom": 1e-06,
+   "vdc": 25.2,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "1206",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 8.733226022183334e-07,
+   "c_eff_low": 8.03123648624143e-07,
+   "fraction": 0.8733226022183335,
+   "curve": "generic",
+   "rail": "+24V"
+  },
+  {
+   "ref": "C37",
+   "nets": [
+    "/VNEG",
+    "GND"
+   ],
+   "value": "100nF 100V",
+   "footprint": "aiee:C0603",
+   "rated_v": 100.0,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 60.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 6.03196963917137e-08,
+   "c_eff_low": 4.735435392058626e-08,
+   "fraction": 0.603196963917137,
+   "curve": "generic",
+   "rail": "/VNEG"
+  },
+  {
+   "ref": "C38",
+   "nets": [
+    "/VNEG",
+    "GND"
+   ],
+   "value": "1uF 100V",
+   "footprint": "aiee:C1206",
+   "rated_v": 100.0,
+   "c_nom": 1e-06,
+   "vdc": 60.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "1206",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 5.48759595521503e-07,
+   "c_eff_low": 4.184673316157624e-07,
+   "fraction": 0.548759595521503,
+   "curve": "generic",
+   "rail": "/VNEG"
+  },
+  {
+   "ref": "C39",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 3.3,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.971936893927984e-08,
+   "c_eff_low": 9.952665008054386e-08,
+   "fraction": 0.9971936893927984,
+   "curve": "generic",
+   "rail": "+3V3"
+  },
+  {
+   "ref": "C40",
+   "nets": [
+    "+24V",
+    "GND"
+   ],
+   "value": "100nF 100V",
+   "footprint": "aiee:C0603",
+   "rated_v": 100.0,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 25.2,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 8.96023794752268e-08,
+   "c_eff_low": 8.360430704862222e-08,
+   "fraction": 0.8960237947522679,
+   "curve": "generic",
+   "rail": "+24V"
+  },
+  {
+   "ref": "C41",
+   "nets": [
+    "+24V",
+    "GND"
+   ],
+   "value": "1uF 100V",
+   "footprint": "aiee:C1206",
+   "rated_v": 100.0,
+   "c_nom": 1e-06,
+   "vdc": 25.2,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "1206",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 8.733226022183334e-07,
+   "c_eff_low": 8.03123648624143e-07,
+   "fraction": 0.8733226022183335,
+   "curve": "generic",
+   "rail": "+24V"
+  },
+  {
+   "ref": "C42",
+   "nets": [
+    "/VNEG",
+    "GND"
+   ],
+   "value": "100nF 100V",
+   "footprint": "aiee:C0603",
+   "rated_v": 100.0,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 60.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 6.03196963917137e-08,
+   "c_eff_low": 4.735435392058626e-08,
+   "fraction": 0.603196963917137,
+   "curve": "generic",
+   "rail": "/VNEG"
+  },
+  {
+   "ref": "C43",
+   "nets": [
+    "/VNEG",
+    "GND"
+   ],
+   "value": "1uF 100V",
+   "footprint": "aiee:C1206",
+   "rated_v": 100.0,
+   "c_nom": 1e-06,
+   "vdc": 60.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "1206",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 5.48759595521503e-07,
+   "c_eff_low": 4.184673316157624e-07,
+   "fraction": 0.548759595521503,
+   "curve": "generic",
+   "rail": "/VNEG"
+  },
+  {
+   "ref": "C44",
+   "nets": [
+    "+24V",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 25.2,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 8.590269189854204e-08,
+   "c_eff_low": 7.828755025501424e-08,
+   "fraction": 0.8590269189854204,
+   "curve": "generic",
+   "rail": "+24V"
+  },
+  {
+   "ref": "C45",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 3.3,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.971936893927984e-08,
+   "c_eff_low": 9.952665008054386e-08,
+   "fraction": 0.9971936893927984,
+   "curve": "generic",
+   "rail": "+3V3"
+  },
+  {
+   "ref": "C46",
+   "nets": [
+    "/VPD_C",
+    "GND"
+   ],
+   "value": "1nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "vdc": null,
+   "c_nom": 1e-09
+  },
+  {
+   "ref": "C47",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 3.3,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.971936893927984e-08,
+   "c_eff_low": 9.952665008054386e-08,
+   "fraction": 0.9971936893927984,
+   "curve": "generic",
+   "rail": "+3V3"
+  },
+  {
+   "ref": "C48",
+   "nets": [
+    "/CLA_S",
+    "/CLP_A"
+   ],
+   "value": "1nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "vdc": null,
+   "c_nom": 1e-09
+  },
+  {
+   "ref": "C49",
+   "nets": [
+    "/CLB_S",
+    "/CLP_B"
+   ],
+   "value": "1nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "vdc": null,
+   "c_nom": 1e-09
+  },
+  {
+   "ref": "C50",
+   "nets": [
+    "/TH_P",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C51",
+   "nets": [
+    "/TH_N",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C52",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 3.3,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.971936893927984e-08,
+   "c_eff_low": 9.952665008054386e-08,
+   "fraction": 0.9971936893927984,
+   "curve": "generic",
+   "rail": "+3V3"
+  },
+  {
+   "ref": "C53",
+   "nets": [
+    "/TRIP_SD",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C54",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 3.3,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.971936893927984e-08,
+   "c_eff_low": 9.952665008054386e-08,
+   "fraction": 0.9971936893927984,
+   "curve": "generic",
+   "rail": "+3V3"
+  },
+  {
+   "ref": "C55",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "value": "1uF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "c_nom": 1e-06,
+   "vdc": 3.3,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.726282174415701e-07,
+   "c_eff_low": 9.545991519533378e-07,
+   "fraction": 0.9726282174415702,
+   "curve": "generic",
+   "rail": "+3V3"
+  },
+  {
+   "ref": "C56",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 3.3,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.971936893927984e-08,
+   "c_eff_low": 9.952665008054386e-08,
+   "fraction": 0.9971936893927984,
+   "curve": "generic",
+   "rail": "+3V3"
+  },
+  {
+   "ref": "C57",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "value": "1uF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "c_nom": 1e-06,
+   "vdc": 3.3,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.726282174415701e-07,
+   "c_eff_low": 9.545991519533378e-07,
+   "fraction": 0.9726282174415702,
+   "curve": "generic",
+   "rail": "+3V3"
+  },
+  {
+   "ref": "C58",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 3.3,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.971936893927984e-08,
+   "c_eff_low": 9.952665008054386e-08,
+   "fraction": 0.9971936893927984,
+   "curve": "generic",
+   "rail": "+3V3"
+  },
+  {
+   "ref": "C59",
+   "nets": [
+    "/ADC_CAP",
+    "GND"
+   ],
+   "value": "220nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 25.0,
+   "vdc": null,
+   "c_nom": 2.2e-07
+  },
+  {
+   "ref": "C60",
+   "nets": [
+    "/CH0P",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C61",
+   "nets": [
+    "/CH0N",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C62",
+   "nets": [
+    "/CH1P",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C63",
+   "nets": [
+    "/CH1N",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C64",
+   "nets": [
+    "/CH2P",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C65",
+   "nets": [
+    "/CH2N",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C66",
+   "nets": [
+    "/CH3P",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C67",
+   "nets": [
+    "/CH3N",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C68",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "value": "10uF 10V",
+   "footprint": "aiee:C0603",
+   "rated_v": 10.0,
+   "c_nom": 9.999999999999999e-06,
+   "vdc": 3.3,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 6.137695243229439e-06,
+   "c_eff_low": 4.846190250828207e-06,
+   "fraction": 0.613769524322944,
+   "curve": "generic",
+   "rail": "+3V3"
+  },
+  {
+   "ref": "C69",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 3.3,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.971936893927984e-08,
+   "c_eff_low": 9.952665008054386e-08,
+   "fraction": 0.9971936893927984,
+   "curve": "generic",
+   "rail": "+3V3"
+  },
+  {
+   "ref": "C70",
+   "nets": [
+    "/ESP_EN",
+    "GND"
+   ],
+   "value": "1uF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "vdc": null,
+   "c_nom": 1e-06
+  },
+  {
+   "ref": "C71",
+   "nets": [
+    "/LOOP_SNS",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C72",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "value": "100nF",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 3.3,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.971936893927984e-08,
+   "c_eff_low": 9.952665008054386e-08,
+   "fraction": 0.9971936893927984,
+   "curve": "generic",
+   "rail": "+3V3"
+  }
+ ],
+ "dc_unknown": [
+  "C3",
+  "C7",
+  "C8",
+  "C17",
+  "C18",
+  "C19",
+  "C23",
+  "C25",
+  "C30",
+  "C31",
+  "C34",
+  "C46",
+  "C48",
+  "C49",
+  "C50",
+  "C51",
+  "C53",
+  "C59",
+  "C60",
+  "C61",
+  "C62",
+  "C63",
+  "C64",
+  "C65",
+  "C66",
+  "C67",
+  "C70",
+  "C71"
+ ],
+ "known_unknowns": [],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T04:12:40+00:00",
+ "input": "kicad/probe-drv.net",
+ "input_digest": "netlist_canonical:82b88f0a53614429da7394d0dc4053ff3a84e8333856dd9886400498f8fa1818"
+}

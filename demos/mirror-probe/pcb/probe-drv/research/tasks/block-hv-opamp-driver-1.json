@@ -1,0 +1,151 @@
+{
+ "id": "block-hv-opamp-driver-1",
+ "slot": "block:sweep_drv",
+ "kind": "block",
+ "token": "hv-opamp-driver",
+ "phase": "P2",
+ "status": "closed",
+ "outcome": "verified",
+ "opened": "2026-12-14T22:38:55",
+ "closed": "2026-12-14T22:59:49",
+ "coverage_report": "log/coverage-P2.json",
+ "gap": {
+  "slot": "block:sweep_drv",
+  "kind": "block",
+  "topology": "hv-opamp-driver",
+  "operating_point": {
+   "vsupply_v": 79.6,
+   "vout_v": -52.5,
+   "iout_a": 0.01
+  },
+  "missing": [
+   {
+    "class": "coverage-checklist",
+    "min_level": null
+   }
+  ],
+  "reasons": [
+   "no coverage checklist for block 'hv-opamp-driver' - the first research pass on a new topology/interface produces one (reference/knowledge/checklists/)"
+  ],
+  "related_records": [],
+  "principle_parents": [],
+  "task": "research block 'hv-opamp-driver': produce its coverage checklist, then populate it"
+ },
+ "checklist_needed": true,
+ "caps": {
+  "depth_per_gap": 4,
+  "attempt_factor": 3
+ },
+ "sources": [
+  {
+   "n": 1,
+   "url": "https://www.ti.com/lit/ds/symlink/opa455.pdf",
+   "final_url": "https://www.ti.com/lit/ds/symlink/opa455.pdf",
+   "host": "www.ti.com",
+   "domain": "ti.com",
+   "domain_kind": "vendor",
+   "tier": "vendor-layout",
+   "declared_tier": "vendor-layout",
+   "about": "OPA455",
+   "file": "research/sources/opa455.pdf",
+   "sha256": "5c0ae11b895043240d05ac2b54cd6dc42a4897a49bbd099c549a7cef2fa558cc",
+   "bytes": 3557132,
+   "content_type": "application/pdf",
+   "pages": 42,
+   "fetched": "2026-12-14T22:40:06",
+   "via": "http",
+   "note": null,
+   "deduplicated": false,
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "url": "https://www.ti.com/lit/an/sboa022/sboa022.pdf",
+   "final_url": "https://www.ti.com/lit/an/sboa022/sboa022.pdf",
+   "host": "www.ti.com",
+   "domain": "ti.com",
+   "domain_kind": "vendor",
+   "tier": "vendor-appnote",
+   "declared_tier": "vendor-appnote",
+   "about": null,
+   "file": "research/sources/sboa022.pdf",
+   "sha256": "d592e7099336db8cee2b60b12366d0463d3c9cdb998881c5dff2a5426e87a405",
+   "bytes": 57138,
+   "content_type": "application/pdf",
+   "pages": 7,
+   "fetched": "2026-12-14T22:43:05",
+   "via": "http",
+   "note": null,
+   "deduplicated": false,
+   "fallback": null
+  }
+ ],
+ "attempts": [],
+ "verdicts": {
+  "hv-opamp-driver-capacitive-load-isolation": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Checked opa455 p5, p6, p13-p15, p19: 200 pF CLOAD, ~90 ohm Zo, phase margin and overshoot curves vs RISO and unity-gain stability all match; no change.",
+   "ts": "2026-12-14T22:57:30"
+  },
+  "hv-opamp-driver-enable-flag-logic-reference": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Checked opa455 p3, p4, p6, p12, p19, p20, p29: E/D Com ranges, pull currents and flag behaviour match; thermal flag polarity conflict stated honestly. Fixed: E/D high now 2.5-5 V (p20) not table 0.8 V, envelope max 150 V to match both E/D Com bands.",
+   "ts": "2026-12-14T22:57:30"
+  },
+  "hv-opamp-driver-hv-pin-spacing-guard": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Checked opa455 p3, p28, p30, p40: pinout, guard trace, note 9 match. Fixed: V- (pin 4) adjoins only +IN in its row, and pin-to-pad copper gap is ~0.45 mm to the 2.95 mm pad metal, not ~0.6 mm.",
+   "ts": "2026-12-14T22:57:30"
+  },
+  "hv-opamp-driver-output-stage-dissipation": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Checked sboa022 p1-p2 and opa455 p29: PD = IL(VS-VO), half-rail worst case, short-to-supply stress match. Fixed: half-rail rule names the sourcing rail; quiescent term now cited to opa455 p6 IQ 3.2/3.7 mA.",
+   "ts": "2026-12-14T22:57:30"
+  },
+  "hv-opamp-driver-output-swing-and-cm-headroom": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Checked opa455 p5, p6, p13, p14: CM range and swing rows match. Fixed: 10 mA headroom read from figs 6-30/6-31 is ~0.9-1.7 V sourcing and ~0.9-2.0 V sinking, not 0.8-1.8 V.",
+   "ts": "2026-12-14T22:57:30"
+  },
+  "hv-opamp-driver-pin-clamp-current-limit": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Checked opa455 p4 note 2, p20 and p29: all signal pins diode-clamped to rails, 10 mA limit beyond 0.3 V, inputs active when disabled, breakdown not prevented; claims and envelope match; no change.",
+   "ts": "2026-12-14T22:57:30"
+  },
+  "hv-opamp-driver-powerpad-v-minus-copper": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Checked opa455 p3, p4, p27-p30, p40: pad is V-, via steps, theta values and fig 10-3 copper curve match; fig 10-4 V- or GND conflict stated honestly; dissipation arithmetic correct; no change.",
+   "ts": "2026-12-14T22:57:30"
+  },
+  "hv-opamp-driver-supply-bypass-rating": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Checked opa455 p4, p27, p29, p30: 0.1 uF, rating, unequal supplies and ranges match. Fixed: p27 section label is 9 Power Supply Recommendations; added that 10.1.4 calls 150 V the abs max vs 160 V on p4.",
+   "ts": "2026-12-14T22:57:30"
+  }
+ },
+ "queue_entry": "2026-12-14-research-task-block-hv-opamp-driver-1",
+ "updated": "2026-12-14T22:59:49",
+ "accepted_drafts": null,
+ "summary": {
+  "verified": 8,
+  "refuted": 0,
+  "checklists": 1,
+  "sources": 2
+ }
+}

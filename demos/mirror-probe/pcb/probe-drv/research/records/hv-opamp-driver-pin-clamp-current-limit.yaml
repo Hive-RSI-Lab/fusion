@@ -1,0 +1,58 @@
+id: hv-opamp-driver-pin-clamp-current-limit
+classes: [esd]
+applies:
+  topologies: [hv-opamp-driver]
+  packages: []
+  interfaces: []
+  parts: [OPA455]
+rule:
+  enforced_by: null
+  pins_clamped: "inputs, Status Flag, E/D, E/D Com and OUT are diode-clamped to the supply rails"
+  clamp_current_max_ma: 10
+  input_voltage_abs: "(V-) - 0.3 V to (V+) + 0.3 V"
+  series_r_min: "R >= (V_fault - V_rail) / 10 mA for any node that an external fault or transient can push past a rail"
+  output_pin_too: "the output clamp also counts: a load driven past a rail through the series output resistance must be limited the same way"
+prose: >
+  Every signal pin of the OPA455 - both inputs, the Status Flag, E/D, E/D
+  Com and the output - is diode-clamped to the supply rails; a signal more
+  than 0.3 V beyond a rail must be current-limited to 10 mA (opa455 p4
+  6.1 and note 2; input current abs max +/-10 mA). In a driver whose
+  output reaches an external electrode, two paths matter. A buffer whose
+  input watches the external node: its series input resistor must hold
+  (V_fault - V_rail)/R under 10 mA for the largest voltage the external
+  protection lets through. The driver output: if the external node is
+  forced past a rail, current flows back through the series resistance
+  into the output clamp, and the same 10 mA limit applies to that
+  resistance. The supply rails also absorb that clamp current, so a fault
+  can pump a rail (bypass and the rail regulator must take it); and the
+  part's own protection does not stop breakdown from spikes over 150 V
+  (p29 10.1.4). The E/D pin is also exposed: coupled fast negative edges
+  can disable it when floating (p20), so drive it from a defined source.
+  Design rule: list each pin reachable from an off-board node, find the
+  clamped fault voltage, and size the series resistance for 10 mA.
+sources:
+  - file: research/sources/opa455.pdf
+    page: 4
+    section: "6.1 Absolute Maximum Ratings, note 2"
+    note: "Input pins, Status Flag, E/D, E/D Com and Output are diode-clamped to the power-supply rails; signals that can swing more than 0.3 V beyond the rails must be current limited to 10 mA or less. Input voltage (V-)-0.3 to (V+)+0.3 V; input current +/-10 mA."
+  - file: research/sources/opa455.pdf
+    page: 20
+    section: "7.3.4 Enable/Disable"
+    note: "Floating E/D held on by only 1 uA; fast negative coupled signals can overpower it and cause shutdown or oscillation."
+  - file: research/sources/opa455.pdf
+    page: 29
+    section: "10.1.4 Thermal Protection"
+    note: "150 V must not be exceeded; breakdown from inductive spikes is not prevented."
+status: active
+origin: "research:block-hv-opamp-driver-1"
+level: family
+envelope:
+  vsupply_v: {min: 12, max: 150}
+maturity: verified
+generalizes: []
+envelope_note: >
+  The 10 mA clamp limit and the 0.3 V threshold are stated relative to the
+  rails with no supply qualifier, so they hold across the 12-150 V
+  operating range; the fault voltage and hence the resistor needed scale
+  with how far the external node can go past the rail.
+verification: {by: "second-reader", date: "2026-12-14", note: "Checked opa455 p4 note 2, p20 and p29: all signal pins diode-clamped to rails, 10 mA limit beyond 0.3 V, inputs active when disabled, breakdown not prevented; claims and envelope match; no change."}
