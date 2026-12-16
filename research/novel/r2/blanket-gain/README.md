@@ -5,7 +5,8 @@ Rerun everything with one command from the repo root: `bash research/novel/r2/bl
 **Bottom line.**
 - Non-fissile blankets can reach $M_{bb}\approx1.6$ while keeping TBR ≥ 1.15 (1-D/2-D, no ports). That takes FLiBe behind a **15-20 cm beryllium** multiplier in a closed geometry (sphere or torus). The usual 5 cm of Be gives 1.25-1.31.
 - Against round 1's M = 1.1, that lowers the plasma gain needed for $Q_{eng}=1$ by **19 % (electrode pinch), 27 % (torus, IFE chambers)** and only **5-11 % (open centrifugal mirror)**.
-- No round-1 survivor changes class. Every one that already cleared $Q_{eng}\ge1$ clears it with more margin. The two that missed (SFS at a 1 µs burn, mirror without direct conversion) still miss.
+- No round-1 survivor changes class. Every one that already cleared $Q_{eng}\ge1$ clears it with more margin. The two that missed (SFS at a 1 µs burn, mirror without direct conversion) still miss, unless the electrode and shield heat is recovered at blanket grade. Counting that heat ($M_{all}$) puts them just over the line, at $Q_{eng}$ = 1.019 and 1.022.
+- An independent review (`REVIEW.md`) found no verdict that changes. Its open points are answered under "Response to review" below. The points: a thick-Be benchmark, the torus inboard fit, ports, seeds and a B1 geometry bug.
 - A subcritical DU/Th hybrid (side section) is the only large-M route. It is a fission product and is fenced off from the verdicts.
 
 ## Verdicts
@@ -45,7 +46,7 @@ Notes on the table:
 
 | Option | Best $M_{bb}$ under a TBR floor [N] | Verdict | Q_eng effect | Weakest input |
 |---|---|---|---|---|
-| **FLiBe + thick Be (15-20 cm), Li-6 7.5-90 %** | sphere 1.593-1.601 (TBR 1.19-1.24); torus 1.596 (1.177); electrode pinch 1.408 (1.172); open mirror 1.295 (Be15, 1.132) | **promoted** | Required gain −19 to −27 % vs M = 1.1 in closed or near-closed geometry | ~40 m³ / 70 t of Be in an ARC-size machine; FW heat 1.24 → 2.87 MeV/n and armour 0.50 → 1.34 MeV/n, Be5 → Be20; not benchmarked beyond 5 cm Be |
+| **FLiBe + thick Be (15-20 cm), Li-6 7.5-90 %** | sphere 1.593-1.601 (TBR 1.19-1.24); torus 1.596 (1.177); electrode pinch 1.408 (1.172); open mirror 1.295 (Be15, 1.132) | **promoted** | Required gain −19 to −27 % vs M = 1.1 in closed or near-closed geometry | ~40 m³ / 70 t of Be in an ARC-size machine; FW heat 1.24 → 2.87 MeV/n and armour 0.50 → 1.34 MeV/n, Be5 → Be20; Be multiplication benchmarked on Be spheres up to 19.8 cm (C/E 0.97-1.04, rising with thickness); a 4 % void port costs about 6.5 % of M (an upper bound) |
 | FLiBe + 5-10 cm Be (ARC-like) | torus 1.277 (5 cm) / 1.434 (10 cm, Li-6 7.5 %) | survives | −11 % / −20 % | same as above, smaller |
 | HCPB: Li4SiO4 + Be pebbles (Be:ceramic 3:1, Li-6 60 %, 80 cm) | sphere 1.347 (TBR 1.567); torus 1.309 (1.490); mirror_rod 1.173 (1.346) | survives | −13 % (torus); the best option for the open mirror under TBR ≥ 1.15 | pebble-bed Be content and packing; B2 benchmark shows the 1-D TBR is 8.7 % high |
 | PbLi (Li-6 30-90 %), no Be | sphere 1.16-1.19; torus 1.116; electrode pinch 1.022 | survives as a breeder; **killed as an M lever** | −6 % (sphere, best PbLi) to +6 % (electrode pinch; worse than r1's 1.1) | Pb captures and the heat in the shield (M_all − M_bb 0.18 for PbLi90 in the electrode pinch; up to 0.31 for thin low-enrichment PbLi in the sphere) |
@@ -58,7 +59,7 @@ Notes on the table:
 
 ## Results
 
-All values in this section are [N], from OpenMC 0.16.0 with ENDF/B-VIII.0 (method and benchmark below). One standard deviation is ≤ 0.005 on TBR and ≤ 0.003 on M unless the table says otherwise. TBR is the no-ports value; multiply by about 0.92 for a 3-D estimate (B2 benchmark, 1.37/1.489).
+All values in this section are [N], from OpenMC 0.16.0 with ENDF/B-VIII.0 (method and benchmark below). One standard deviation is ≤ 0.005 on TBR and ≤ 0.003 on M unless the table says otherwise. TBR is the no-ports value; multiply by about 0.92 for a 3-D estimate (B2 benchmark, 1.37/1.489). The per-stack port check (Response to review, C4) puts that 0.92 at a void port of about 4.5 % of the solid angle for HCPB and about 6.5 % for FLiBe+Be20. The same 4 % port multiplies $M_{bb}$ by 0.93-0.94, which is a pessimistic bound because a real port is not empty.
 
 ### 1. Best M per blanket family (spherical shell, 1-D)
 
@@ -390,26 +391,30 @@ Breeding-zone mixes:
 
 - Scans: 20 000 particles × 5 batches; the benchmarks use more.
 - The standard deviation on $M$ is 0.001-0.004 and on TBR 0.001-0.007. Both are listed in every CSV.
-- Differences in $M$ below about 0.01 are noise.
+- Seed-to-seed check (`results/review_seeds.csv`, four new seeds at 100 000-240 000 particles per batch): the sample SD is 0.002-0.005 on TBR and 0.001-0.003 on $M_{bb}$. That is 0.6-1.5 times the tally SD, so the tally SD is the right size.
+- Differences in $M$ or TBR below about 0.01 are noise.
+
 ## Benchmark (done before any scan was trusted)
 
 `src/bench.py` → `results/bench.csv`
 
-**B1: ARC FLiBe blanket, Bae et al. 2022**[^bae][^ornl] (a published multi-code OpenMC/MCNP/Serpent result) [X]
+**B1: ARC FLiBe blanket, Bae et al. 2022**[^bae][^ornl] (a published multi-code result: Attila4MC-MCNP, OpenMC-DAGMC and Shift-DAGMC, which agree on TBR to 0.05 %[^baeosti]) [X]
 - The case is rebuilt from the repo's existing case file reactor/neutronics/cases/bae2022.json through `run_case.design_from_case`. Both are imported, not edited.
 - Coupled heating is compared for the six regions Bae tabulates.
+- The table below is the mean ± sample SD of 4 seeds at 240 000 particles per batch (`results/review_b1_seeds.csv`, from `src/review_runs.py seeds`). `src/bench.py` runs the same case at lower statistics; its B1 rows in `results/bench.csv` are from before the geometry fix until that run is repeated.
+- The first version of this table read TBR 1.026 (2.6 % low). That came from a bug in the torus builder: OpenMC 0.16 `Polygon` made duplicate facets, which the geometry now merges (`merge_surfaces=True` in reactor/neutronics/tokamak.py). On the fixed geometry TBR is 0.4 % low.
 
 | Quantity | This work | Bae 2022 | Ratio |
 |---|---|---|---|
-| FW heating (MW) | 7.68 | 7.96 | 0.964 |
-| VV inner (MW) | 35.01 | 35.59 | 0.984 |
-| Cooling channel (MW) | 69.41 | 72.39 | 0.959 |
-| Be multiplier (MW) | 20.74 | 21.51 | 0.964 |
-| VV outer (MW) | 75.74 | 75.22 | 1.007 |
-| FLiBe tank (MW) | 256.8 | 252.84 | 1.016 |
-| **Sum, six regions (MW)** | **465.4** | **465.5** | **0.9997** |
-| M (six regions / neutron power) | 1.109 | 1.109 | 0.9997 |
-| **TBR** | **1.026** | **1.054** | **0.974** |
+| FW heating (MW) | 7.56 ± 0.02 | 7.96 | 0.950 |
+| VV inner (MW) | 34.52 ± 0.18 | 35.59 | 0.970 |
+| Cooling channel (MW) | 69.39 ± 0.27 | 72.39 | 0.959 |
+| Be multiplier (MW) | 20.84 ± 0.07 | 21.51 | 0.969 |
+| VV outer (MW) | 75.04 ± 0.11 | 75.22 | 0.998 |
+| FLiBe tank (MW) | 258.9 ± 0.2 | 252.84 | 1.024 |
+| **Sum, six regions (MW)** | **466.3 ± 0.4** | **465.5** | **1.002** |
+| M (six regions / neutron power) | 1.111 ± 0.001 | 1.109 | 1.002 |
+| **TBR** | **1.050 ± 0.003** | **1.054** | **0.996** |
 
 **B2: EU DEMO HCPB, Pereslavtsev et al. 2016**[^peres] [X]. The published 3-D MCNP results are M = 1.35 and TBR = 1.37.
 - Our model is a 1-D full-coverage sphere with the published HCPB radial build and mixes: area-weighted inboard 45 cm and outboard 82 cm, Li-6 at 60 %, Be/Li4SiO4 pebbles.
@@ -420,11 +425,13 @@ Breeding-zone mixes:
 | TBR | 1.489 | 1.37 | 1.087 |
 
 **Reading:**
-- M is reproduced to within 0.5 % in both benchmarks.
-- TBR is 2.6 % low in B1 (same geometry).
+- M is reproduced to within 0.2 % in B1 and 0.3 % in B2. The single regions in B1 scatter by -5 % to +2.4 %: heat lands slightly deeper in the tank than in Bae's model, and the total holds.
+- TBR is 0.4 % low in B1 (same geometry).
 - In B2, TBR is 8.7 % high because a 1-D full-coverage model has no ports or gaps. That gap is the expected 1-D → 3-D loss, so 1-D TBRs below are multiplied by 0.92 when a 3-D estimate is quoted (`TBR_3D_est`).
 - M is far less sensitive to coverage than TBR, because neutrons lost through openings still deposit some energy in the structure.
-- **Conclusion: this tool chain gives M to about ±3 % and TBR to about ±5 % (same geometry) or about ±10 % (1-D vs 3-D).**
+- Thick Be is checked separately against the Kurchatov Be-sphere leakage experiment, up to 19.8 cm (Response to review, C1). C/E is 0.97-1.04 and rises with thickness.
+- **Conclusion: this tool chain gives M to about ±3 % and TBR to about ±1 % (same geometry) or about ±10 % (1-D vs 3-D).**
+
 ## SIDE SECTION: subcritical fission-fusion hybrid on the SFS pinch (not a pure-fusion result)
 
 This section is fenced off from the verdicts above on purpose. A hybrid blanket turns the fusion core into a neutron source for a subcritical fission assembly. It is a different product, with a different licence, fuel cycle and proliferation profile. The task asked for it as a side study, so it is reported here and is not counted in any pure-fusion verdict.
@@ -495,6 +502,7 @@ Can a garage D-D source test the blanket multiplier? **No.** [N] (`src/dd_xs.py`
    - The 15-20 cm Be layers that give M ≈ 1.5-1.6 call for about 40 m³ (about 70 t) of beryllium behind the roughly 210 m² first wall of an ARC-size torus. This is a hand check: area times 0.2 m times 0.9 × 1.85 t/m³.
    - They also bring Be swelling, tritium retention, and the supply and toxicity of Be.
    - If a design study caps Be near 5 cm (as in HCPB/ARC practice), the best M falls back to 1.21 (electrode pinch) to 1.31 (torus), which is the HCPB60_x3_t80 stack, and the cut in required gain falls to 7-13 %.
+   - Space is not the limit in the torus. Fitted into ARC's 82.97 cm inboard space (breeding zone cut to 25.8 cm), the Be20 stack keeps TBR 1.173 and $M_{bb}$ 1.594, against 1.177 and 1.596 unfitted. A torus with Be20 outboard and Be10 inboard gives TBR 1.269 and $M_{bb}$ 1.532 (`results/review_torus_fit.csv`).
 2. **Where the extra heat lands.**
    - In thick Be, a neutron captured in the W armour or the EUROFER first wall releases about 6-7.6 MeV, against 4.78 MeV for Li-6(n,t). That is why $M$ rises while TBR falls.
    - The extra heat therefore lands in the first wall and the armour (armour heat goes from 0.5 to 1.3 MeV per source neutron between Be 5 and Be 20 cm).
@@ -502,15 +510,39 @@ Can a garage D-D source test the blanket multiplier? **No.** [N] (`src/dd_xs.py`
 3. **3-D ports and openings.**
    - The geometry runs have no ports. B2 shows a 1-D → 3-D TBR loss of 8 %.
    - A real port fraction of 10-20 % could push the thick-Be stacks below TBR 1.05. The TBR ≥ 1.15 (no ports) column is the guard against this.
+   - The port check (`results/review_ports.csv`) cuts an empty port of solid-angle fraction f into each sphere stack. A 4 % port multiplies TBR by 0.93-0.955 and $M_{bb}$ by 0.93-0.94; 8 % multiplies them by 0.86-0.90 and 0.87-0.88.
+   - In the sphere, Be20 holds TBR ≥ 1.15 up to f ≈ 0.06 and ≥ 1.05 up to f ≈ 0.115; Be15 holds ≥ 1.05 up to f ≈ 0.14; HCPB60 holds ≥ 1.15 to f = 0.16.
+   - Applied to the fitted torus, Be20 falls to TBR 1.12 at a 4 % port and 1.055 at 8 %, and its required-gain cut falls from 27 % to 22 % at 4 %. The Be20-out / Be10-in torus stays near 1.20 at 4 % (estimated with the Be15 factors). An empty port is a pessimistic bound: a real port carries plugs and structure.
    - Open-ended machines (mirror, electrode pinch) already lose 7-8 % of neutrons through the ends in this model.
 4. **Nuclear data.**
    - Be-9 (n,2n) and the capture cross sections of W and Fe drive the thick-Be result.
-   - The two benchmarks test Be only up to 5 cm and pebble-bed mixes. A thick-Be benchmark (for example a Be-sphere integral experiment) would tighten it.
+   - The two blanket benchmarks test Be only up to 5 cm and pebble-bed mixes. Thick Be is now checked against the Kurchatov Be-sphere experiment[^kurchatov], spheres of 3.2-19.8 cm around a 14 MeV source (`results/review_be_bench.csv`).
+   - ENDF/B-VIII.0 gives C/E 0.97-1.04 for the total neutron leakage multiplication. 12 of the 14 points (VIII.0 and VII.1) fall within the 1σ experimental error of 2.6-3.3 %, and all fall within 1.2σ.
+   - C/E rises with thickness, so thick-Be multiplication may be over-predicted by up to about 3 %. The experiment measures leakage multiplication, not heat. If the Be20 $M$ is 3 % high, its required-gain cut is 25 % instead of 27 %.
+   - Swapping Be-9 to ENDF/B-VII.1 multiplies $M_{bb}$ by 0.990-0.996 and TBR by 0.992-0.995 (`results/review_be_lib.csv`).
 5. **Ledger structure.**
    - If any round-1 ledger turns out to have large M-independent terms (recirculating power not scaled by thermal power), the $F(1.1)/F(M)$ rule overstates the gain cut.
    - The mirror already shows this: its $(1+0.2Q)$ direct-conversion term cuts the M benefit roughly in half.
 6. **A fissile blanket.**
    - A hybrid (side section) changes everything, but it is a different product. It is not considered here.
+
+## Response to review
+
+An independent reviewer reran this track and checked its sources (`REVIEW.md`). No verdict changed. Each open point and what was done about it (new runs: `src/review_runs.py`, tables: `src/review_post.py`, both called from `run.sh`):
+
+| Review point | What was done | Result [N] |
+|---|---|---|
+| C1. Thick Be is unbenchmarked | Kurchatov Be-sphere benchmark, 3.2-19.8 cm[^kurchatov]; Be-9 swapped to ENDF/B-VII.1 | C/E 0.97-1.04, rising with thickness. If Be20 $M$ is 3 % high, its cut is 25 % instead of 27 %. VII.1 moves $M_{bb}$ by ×0.99 |
+| C3. Torus inboard fit unchecked | Inboard stack fitted into ARC's 82.97 cm | Be20: TBR 1.173, $M_{bb}$ 1.594 (1.177 and 1.596 unfitted) |
+| C4. 0.92 factor, no ports | Empty ports of 0-16 % of the solid angle in four stacks | 0.92 matches a port of about 4.5 % (HCPB) to 6.5 % (Be20). Be20 torus: TBR 1.12 at 4 %, 1.055 at 8 % |
+| Statistics note | 4 new seeds for B1, the Be20 sphere and the Be20 pinch | Sample SD 0.002-0.005 on TBR, 0.001-0.003 on $M_{bb}$ |
+| B1 TBR 2.6 % low | Traced to duplicate facets in the torus builder, now merged | TBR 1.050 ± 0.003 against 1.054 (0.4 % low); $M$ 1.111 against 1.109 |
+| C8. "Still miss" rests on $M_{bb}$ | Headline line now says so | SFS 1 µs and the mirror at η_dc = 0 reach $Q_{eng}$ 1.019 and 1.022 only if electrode and shield heat is recovered at blanket grade |
+| B1 code names | Corrected | Attila4MC-MCNP, OpenMC-DAGMC, Shift-DAGMC |
+| C2, C5, C6, C7 | Already disclosed (Be inventory, FW heat, F(M) form, mirror rod) | Unchanged |
+
+Details are in the Benchmark section and in items 1, 3 and 4 of "What would change this verdict".
+
 ## Sources
 
 Tags used in this report:
@@ -522,7 +554,7 @@ Tags used in this report:
 Every number marked [N] is in `results/`.
 
 [^tools]: OpenMC 0.16.0 with the ENDF/B-VIII.0 HDF5 library, as installed in the repo environment (.envs/openmc).
-    - The torus builder reactor/neutronics/tokamak.py, the case loader reactor/neutronics/run_case.py and the ARC case reactor/neutronics/cases/bae2022.json are imported unchanged.
+    - The torus builder reactor/neutronics/tokamak.py (with its `merge_surfaces=True` fix), the case loader reactor/neutronics/run_case.py and the ARC case reactor/neutronics/cases/bae2022.json are imported unchanged.
     - The QI-stellarator ledger is imported from the round-1 file research/novel/r1 (c2_stell.py).
 [^bae]: J. W. Bae, E. Peterson, J. Shimwell, "ARC reactor neutronics multi-code validation", Nucl. Fusion 62 (2022) 066016.
     - Abstract opened at https://www.ornl.gov/publication/arc-reactor-neutronics-multi-code-validation.
@@ -536,3 +568,5 @@ Every number marked [N] is in `results/`.
 [^kammash]: T. Kammash, M. Orians, "Power production and environmental aspects of a fusion-hybrid reactor" (gasdynamic-mirror Th hybrid) [X]: https://zenodo.org/records/1280320/files/article.pdf
 [^sq]: CNS, "The IAEA's significant quantity: what it is and what it isn't" (1 SQ = 8 kg Pu or U-233): https://nonproliferation.org/the-iaeas-significant-quantity-what-it-is-and-what-it-isnt/
 [^r1]: Round-1 ledgers and design points come from the repo's research/novel/r1 (SUMMARY.md and the per-concept critic folders). `results/plant_check.csv` shows they are reproduced.
+[^baeosti]: Accepted manuscript of the Bae et al. reference, Table 6: TBR 1.05367 (OpenMC), 1.05382 (MCNP), 1.05334 (Shift) [X]: https://www.osti.gov/servlets/purl/1866704
+[^kurchatov]: D.Yu. Chuvilin, D.V. Markovskij, V.A. Zagryadskij, S.P. Simakov, "Total neutron leakage multiplication experiments and analysis on a combined beryllium sphere with a 14-MeV source", INDC(CCP)-401, IAEA (1996). Measured leakage multiplication for Be spheres of 3.2-19.8 cm, accuracy 3-4 % [M]: https://www.osti.gov/etdeweb/servlets/purl/476012

@@ -38,6 +38,7 @@ SCRATCH = Path(os.environ.get("BG_SCRATCH",
                                            "a8917-r2-blanket-gain")))
 THREADS = int(os.environ.get("BG_THREADS", "4"))
 HB_ROLES = ("fw", "mult", "bz", "back", "fission")
+LAST_TORUS_INFO = None
 
 # --------------------------------------------------------------------------
 # Materials. Densities: cited in README (footnotes) or marked [A] with range.
@@ -428,6 +429,8 @@ def build_torus(stk_in, stk_out, particles=20000, batches=5, photons=True,
     d.layers = layers
     model, info = tk.build_model(d, particles=particles, batches=batches,
                                  photons=photons, n_poly=48)
+    global LAST_TORUS_INFO
+    LAST_TORUS_INFO = info   # volumes / first-wall area (review C2, C5)
     roles = {}
     allc = model.geometry.get_all_cells()
     byname = {c.name: c for c in allc.values()}
@@ -460,6 +463,11 @@ def add_tallies(model, fission=False):
     if fission:
         sc += ["fission", "fission-q-recoverable", "nu-fission"]
     t.scores = sc
+    tl.append(t)
+    # review C6: one unfiltered tally so TBR / M_all get a std that includes the
+    # cell-to-cell correlation (the quadrature sum of per-cell stds ignores it)
+    t = openmc.Tally(name="total")
+    t.scores = ["H3-production", "heating"]
     tl.append(t)
     present = set()
     for m in model.geometry.get_all_materials().values():
@@ -521,6 +529,16 @@ def parse(sp_path, roles, model):
         except LookupError:
             out["nuclide"] = {}
         try:
+            tt = sp.get_tally(name="total").get_pandas_dataframe()
+            tot = {}
+            for _, row in tt.iterrows():
+                sc = {"(n,Xt)": "H3-production"}.get(row["score"], row["score"])
+                scale = 1e-6 if sc == "heating" else 1.0
+                tot[sc] = [float(row["mean"]) * scale, float(row["std. dev."]) * scale]
+            out["total_tally"] = tot
+        except LookupError:
+            pass
+        try:
             th = sp.get_tally(name="hl").get_pandas_dataframe()
             out["heating_local_n"] = {id2name[int(r["cell"])]: float(r["mean"]) * 1e-6
                                       for _, r in th.iterrows()}
@@ -549,6 +567,10 @@ def parse(sp_path, roles, model):
     h = ssum("heating")
     hb = ssum("heating", HB_ROLES)
     out["TBR"] = list(tbr)
+    if "total_tally" in out:
+        tt = out.pop("total_tally")
+        out["TBR_total"] = tt["H3-production"]
+        out["M_all_total"] = [tt["heating"][0] / E_N, tt["heating"][1] / E_N]
     out["M_all"] = [h[0] / E_N, h[1] / E_N]
     out["M_bb"] = [hb[0] / E_N, hb[1] / E_N]
     out["heat_MeV_by_cell"] = {n: d.get("heating", [0, 0])[0] for n, d in cells.items()}

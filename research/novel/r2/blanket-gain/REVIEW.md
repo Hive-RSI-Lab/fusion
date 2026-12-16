@@ -11,11 +11,40 @@ Reviewer: independent verifier, workflow step. No track file was edited. My own 
   - Bae 2022 Table 5 and Table 6, OpenMC column.
   - Pereslavtsev 2016: M = 1.35, TBR = 1.37.
 - Every ledger I checked reproduces round 1 at M = 1.1 and gives the stated required-gain changes.
+- A `QUICK=1` rerun of `run.sh` completed end to end and agrees within QUICK noise. The full-statistics run was not completed (scheduler queue), and the decisive number was recomputed independently at full statistics instead.
 - All post-processing steps rerun byte-identically from the transport CSVs.
 - Seven of the eight citations I opened say what the README claims. One cannot be opened, and the README already says that claim is unchecked. There is one minor wording error (B1 is called "OpenMC/MCNP/Serpent"; it was Attila-MCNP, OpenMC and Shift).
-- The caveats below are real, and most are already disclosed. None changes a verdict.
+- The caveats below are real, and most are already disclosed. None changes a verdict. The one the README states least plainly is C8: the two "still miss" verdicts would just cross 1 if electrode and shield heat ($M_{all}$) were counted at full value.
 
-RERUN_SECTION
+## 1. Rerun
+
+**Full-statistics `run.sh`: not completed.** I started it through the lab's `heavy` scheduler. Each transport step queues separately, and the queue (shared machine, load and memory gates) held steps for 7-53 min each. I cancelled my own full run and ran `QUICK=1 bash run.sh` instead, in a scratch copy of the repo.
+- The full-statistics decisive number was recomputed independently instead (section 5).
+
+**`QUICK=1 run.sh`: completed end to end** ("done: results/ written"). It ran bench, sphere scan, geometry scan, hybrid, pareto, plant, dd_xs and hybrid_post. Agreement with the track's committed `results/`, all within QUICK noise:
+
+| Output | Track (full) | Rerun (QUICK) | Note |
+|---|---|---|---|
+| B1 six-region heat sum (MW) | 465.4 | 466.7 | published 465.5 |
+| B1 TBR | 1.0263 ± 0.0024 | 1.0622 ± 0.0085 | published 1.054. Both within 3 %; the gap is about 4σ on the quoted std (see note) |
+| B2 M / TBR | 1.3456 / 1.489 | 1.3487 / 1.4895 | match |
+| `sphere_scan.csv` (82 cases) | — | max abs dM 0.0155, mean dM −0.0027, max abs dTBR 0.026 | |
+| Sphere FLiBe90+Be20 M_bb / TBR | 1.5926 / 1.236 | 1.5873 / 1.230 | |
+| `geom_scan.csv` (65 rows) | — | max abs dM 0.0134, max abs dTBR 0.026 | |
+| Torus Be20 | 1.5964 / 1.177 | 1.5916 / 1.168 | |
+| Electrode pinch Be20 | 1.4076 / 1.172 | 1.4042 / 1.153 | still above the 1.15 floor, but only just |
+| Mirror rod HCPB60 | 1.173 / 1.346 | 1.166 / 1.332 | |
+| `plant.csv` (109 rows), SFS 3 µs required $Q_d$ | 1.341 (−18.6 %) | 1.343 (−18.4 %) | |
+| SFS 1 µs $Q_{eng}$ | 0.966 | 0.965 | still < 1 |
+| Mirror η_dc = 0, TBR ≥ 1.15 | 0.918 | 0.915 | still < 1 |
+| ARC required Q | 4.431 (−26.9 %) | 4.443 (−26.7 %) | |
+| QI / LiquidLine / UV-FI / SteadyMag / MagFuse required gain | 2.906 / 1.675 / 21.54 / 17.34 / 15.95 | 2.914 / 1.680 / 21.60 / 17.39 / 15.99 | |
+| Hybrid (side study) Th keff at 0 / 5 / 10 % fissile | 0.0310 / 0.3452 / 0.5880 | 0.0309 / 0.3455 / 0.5884 | DU k at 0 %: 0.2097 vs 0.2084 |
+
+- Every verdict row in `plant.csv` comes out the same in the QUICK rerun. The only row whose stack changed is a downside row: "lowest M_bb, TBR ≥ 1.15" for the 1-D concepts flips from FLiBe7.5_t100 to FLiBe90+Pb10_t100. Both sit near the TBR threshold, and this is not a verdict row.
+- The near-critical hybrid rows (k = 0.95) move by up to 10 % (M 219 → 233 for DU, 199 → 178 for Th). That is expected, because 1/(1 − k) amplifies noise. It is a side study only.
+- Post-processing (pareto, plant, dd_xs, hybrid_post) rerun separately on the track's committed transport CSVs: `pareto.csv`, `plant.csv`, `plant_check.csv`, `m_by_geometry.csv`, `dd_xs.json` and `hybrid_meaning.csv` are **byte-identical** to the committed files.
+- Statistics note (minor): QUICK runs use 3-5 batches, so the quoted per-case std is unreliable; per-case TBR z-scores of 6-8 occur while the absolute differences stay ≤ 0.026. The full-run B1 TBR (1.026) sits 2.6 % under the published 1.054, and the QUICK value 0.8 % over. That spread is larger than the track's quoted ±0.0024 suggests, but it is small next to the 0.92 1-D → 3-D factor and changes no verdict.
 
 ## 2. Code review: physics and units
 
@@ -110,14 +139,15 @@ The physics is that Be adds about 1.1 neutrons per source neutron at a cost of 1
 - **C5. FW heat load.** FW heat rises from 1.24 to 2.87 MeV per neutron (Be5 → Be20), and armour heat from 0.50 to 1.34. Disclosed. This is an engineering cost of the thick-Be option that the M figure does not charge for.
 - **C6. UV-FI r1 form.** The track uses F(M) where r1 used M (1.36 vs 1.38 at r1's point). Disclosed. This is the more correct form.
 - **C7. Mirror.** The −4.5 % (−11.1 %) mirror gain uses the open-ended rod geometry. The verdict "survives only with direct conversion" is unchanged either way.
+- **C8. The two "still miss" verdicts rest on $M_{bb}$.** If the heat in the electrodes, rod, ends and shield were recovered at full value ($M_{all}$), SFS 1 µs would reach $Q_{eng}$ = 1.019 and the mirror at η_dc = 0 (TBR ≥ 1.05, Be15) 1.022. Both are just above 1. The README shows these rows in its full plant table and says to treat $M_{all}$ as an upper bound, because that heat is low-grade or sits in non-blanket parts (Cu electrodes). The verdicts hold on the stated basis. But headline line 8 ("still miss") would read more honestly as "still miss unless electrode/shield heat is recovered at blanket grade".
 
 ## 7. Per-verdict check
 
 | Verdict | Holds? | Basis |
 |---|---|---|
 | SFS pinch 3 µs survives; required $Q_d$ 1.646 → 1.341 | Yes | Arithmetic reproduced; M from the electrode-pinch geometry (4 m column per r1) |
-| SFS 1 µs still < 1 (0.966) | Yes | Even M = 1.6 would not lift it above 1 in this ledger |
-| Mirror survives only with direct conversion | Yes | η_dc = 0 gives 0.918 (0.968) < 1 |
+| SFS 1 µs still < 1 (0.966) | Yes, on the stated $M_{bb}$ basis (see C8) | 0.966 full, 0.965 QUICK. Counting electrode/shield heat ($M_{all}$ = 1.551) gives 1.019 |
+| Mirror survives only with direct conversion | Yes, on the stated $M_{bb}$ basis (see C8) | η_dc = 0 gives 0.918 (TBR ≥ 1.15) or 0.968 (TBR ≥ 1.05), both < 1. With $M_{all}$ and Be15 it gives 1.022 |
 | ARC, QI, LiquidLine, UV-FI, SteadyMag, MagFuse survive with more margin | Yes | Ledgers reproduce r1; M from the sphere/torus is confirmed independently |
 | D-He3 is insensitive | Yes | 5 % neutron share |
 | FLiBe + thick Be "promoted" as the M lever | Yes, with C1-C5 | Independent M 1.5925 vs 1.5926 |
