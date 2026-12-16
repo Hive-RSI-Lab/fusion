@@ -1,0 +1,312 @@
+{
+ "samulyak2015": {
+  "published": {
+   "ratio_no_target": 50.0,
+   "ratio_with_target": 84.0
+  },
+  "P_uniform1d_Mbar": 10.799,
+  "cases": {
+   "jets90_cell_nt10": {
+    "Ppk_rs_Mbar": 6.781,
+    "ratio_uniform_over_jets": 1.5925379737501844,
+    "error": null
+   },
+   "jets90_cone": {
+    "Ppk_rs_Mbar": 7.301,
+    "ratio_uniform_over_jets": 1.4791124503492672,
+    "error": null
+   },
+   "jets90_cell_nt20": {
+    "Ppk_rs_Mbar": null,
+    "ratio_uniform_over_jets": null,
+    "error": "timeout"
+   }
+  },
+  "model_ratio_range": [
+   1.4791124503492672,
+   1.5925379737501844
+  ],
+  "reading": "jet3d degrades the stagnation pressure of a jet-formed liner far less than FronTier (ratio well below 50): the own code is optimistic about jet merging, so asymmetries it reports are lower bounds"
+ },
+ "yates2020": {
+  "published": {
+   "Ar": {
+    "mean": 4.2,
+    "sd": 1.1,
+    "max": 6.4
+   },
+   "Xe": {
+    "mean": 6.6,
+    "sd": 3.1,
+    "max": 13.6
+   },
+   "N": {
+    "mean": 2.9,
+    "sd": 0.8,
+    "max": 4.6
+   },
+   "Kr": {
+    "mean": 6.1,
+    "sd": 1.4,
+    "max": 8.9
+   }
+  },
+  "cases": {
+   "Ar_g1.2_r35": {
+    "jump_mass": 4.474504973953596,
+    "error": null
+   },
+   "Ar_g1.4_r35": {
+    "jump_mass": 2.590271429667309,
+    "error": null
+   },
+   "Ar_g1.667_r35": {
+    "jump_mass": 1.9006182523266424,
+    "error": null
+   },
+   "Xe_iso_r35": {
+    "jump_mass": 8.94558448633329,
+    "error": null
+   },
+   "Ar_g1.4_r20": {
+    "jump_mass": 1.826766887324754,
+    "error": null
+   },
+   "Ar_g1.4_r50": {
+    "jump_mass": 3.3181944686654257,
+    "error": null
+   },
+   "Xe_iso_r20": {
+    "jump_mass": 21.977851012372366,
+    "error": null
+   },
+   "Xe_iso_r50": {
+    "jump_mass": 20.725182080049233,
+    "error": null
+   },
+   "Ar_g1.2_r20": {
+    "jump_mass": 2.871859775301035,
+    "error": null
+   },
+   "Ar_g1.2_r50": {
+    "jump_mass": 6.127233267366241,
+    "error": null
+   },
+   "Ar_g1.667_r20": {
+    "jump_mass": 1.4503653438892197,
+    "error": null
+   },
+   "Ar_g1.667_r50": {
+    "jump_mass": 3.720627324333233,
+    "error": null
+   }
+  },
+  "Ar_model_range": [
+   1.4503653438892197,
+   6.127233267366241
+  ],
+  "Xe_model_range": [
+   8.94558448633329,
+   21.977851012372366
+  ],
+  "Ar_within_2sd": [
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   true,
+   false,
+   true
+  ]
+ },
+ "lh17": {
+  "fend=0.005": {
+   "rms_ln_gain": 1.1812097342714716,
+   "rows": [
+    {
+     "case": "2a",
+     "CR_pub": 12.5,
+     "CR": 14.185,
+     "Ti_pub": 20.8,
+     "Ti": 6.19,
+     "P_pub": 1330,
+     "P": 769.9,
+     "gain_pub": 22.0,
+     "gain": 4.015
+    },
+    {
+     "case": "2b no alphas",
+     "CR_pub": 28.0,
+     "CR": 37.054,
+     "Ti_pub": 3.99,
+     "Ti": 3.571,
+     "P_pub": 676,
+     "P": 1361.7,
+     "gain_pub": 0.577,
+     "gain": 0.3593
+    },
+    {
+     "case": "2c Bohm-like",
+     "CR_pub": 23.7,
+     "CR": 36.201,
+     "Ti_pub": 3.94,
+     "Ti": 3.366,
+     "P_pub": 622,
+     "P": 1242.2,
+     "gain_pub": 0.84,
+     "gain": 0.3539
+    },
+    {
+     "case": "2d end loss x2",
+     "CR_pub": 14.5,
+     "CR": 34.817,
+     "Ti_pub": 4.98,
+     "Ti": 3.519,
+     "P_pub": 725,
+     "P": 1056.1,
+     "gain_pub": 2.41,
+     "gain": 0.4488
+    },
+    {
+     "case": "2e liner 2x thick",
+     "CR_pub": 17.9,
+     "CR": 21.813,
+     "Ti_pub": 2.88,
+     "Ti": 2.536,
+     "P_pub": 107,
+     "P": 147.8,
+     "gain_pub": 0.1,
+     "gain": 0.05613
+    },
+    {
+     "case": "2f 2x thick, half fuel",
+     "CR_pub": 20.7,
+     "CR": 27.656,
+     "Ti_pub": 4.55,
+     "Ti": 3.372,
+     "P_pub": 158,
+     "P": 173.9,
+     "gain_pub": 0.276,
+     "gain": 0.1001
+    },
+    {
+     "case": "2g liner 4x hotter",
+     "CR_pub": 12.0,
+     "CR": 22.957,
+     "Ti_pub": 4.31,
+     "Ti": 3.539,
+     "P_pub": 330,
+     "P": 310.3,
+     "gain_pub": 0.867,
+     "gain": 0.3738
+    },
+    {
+     "case": "2h argon liner",
+     "CR_pub": 12.3,
+     "CR": 23.57,
+     "Ti_pub": 6.32,
+     "Ti": 3.927,
+     "P_pub": 542,
+     "P": 442.5,
+     "gain_pub": 3.33,
+     "gain": 0.7069
+    }
+   ]
+  },
+  "fend=0.0025": {
+   "rms_ln_gain": 0.38006217208376003,
+   "rows": [
+    {
+     "case": "2a",
+     "CR_pub": 12.5,
+     "CR": 12.92,
+     "Ti_pub": 20.8,
+     "Ti": 15.704,
+     "P_pub": 1330,
+     "P": 1141.1,
+     "gain_pub": 22.0,
+     "gain": 17.15
+    },
+    {
+     "case": "2b no alphas",
+     "CR_pub": 28.0,
+     "CR": 35.277,
+     "Ti_pub": 3.99,
+     "Ti": 3.883,
+     "P_pub": 676,
+     "P": 1107.3,
+     "gain_pub": 0.577,
+     "gain": 0.5114
+    },
+    {
+     "case": "2c Bohm-like",
+     "CR_pub": 23.7,
+     "CR": 32.709,
+     "Ti_pub": 3.94,
+     "Ti": 3.717,
+     "P_pub": 622,
+     "P": 812.8,
+     "gain_pub": 0.84,
+     "gain": 0.5981
+    },
+    {
+     "case": "2d end loss x2",
+     "CR_pub": 14.5,
+     "CR": 14.185,
+     "Ti_pub": 4.98,
+     "Ti": 6.19,
+     "P_pub": 725,
+     "P": 769.9,
+     "gain_pub": 2.41,
+     "gain": 4.015
+    },
+    {
+     "case": "2e liner 2x thick",
+     "CR_pub": 17.9,
+     "CR": 21.017,
+     "Ti_pub": 2.88,
+     "Ti": 2.699,
+     "P_pub": 107,
+     "P": 126.5,
+     "gain_pub": 0.1,
+     "gain": 0.07493
+    },
+    {
+     "case": "2f 2x thick, half fuel",
+     "CR_pub": 20.7,
+     "CR": 25.078,
+     "Ti_pub": 4.55,
+     "Ti": 3.842,
+     "P_pub": 158,
+     "P": 166.5,
+     "gain_pub": 0.276,
+     "gain": 0.1677
+    },
+    {
+     "case": "2g liner 4x hotter",
+     "CR_pub": 12.0,
+     "CR": 16.386,
+     "Ti_pub": 4.31,
+     "Ti": 3.998,
+     "P_pub": 330,
+     "P": 320.3,
+     "gain_pub": 0.867,
+     "gain": 0.6457
+    },
+    {
+     "case": "2h argon liner",
+     "CR_pub": 12.3,
+     "CR": 12.782,
+     "Ti_pub": 6.32,
+     "Ti": 5.073,
+     "P_pub": 542,
+     "P": 499.7,
+     "gain_pub": 3.33,
+     "gain": 1.953
+    }
+   ]
+  }
+ }
+}

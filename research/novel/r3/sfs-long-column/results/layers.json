@@ -1,0 +1,1598 @@
+{
+ "fuze|best_r0.8": {
+  "point": {
+   "I_MA": 2.0,
+   "ell_m": 10.0,
+   "tau_us": 10.0,
+   "T_pk_keV": 48.0,
+   "t_sw_us": 10.0,
+   "Vpk_MV": 2.844,
+   "a_min_um": 237.8,
+   "fdep_eff": 0.201,
+   "X_max": 0.1,
+   "burnup": 0.068,
+   "E_fus_MJ": 64.131,
+   "E_src_MJ": 29.028,
+   "E_conv_MJ": 24.652,
+   "E_make_MJ": 11.582,
+   "E_end_MJ": 10.395,
+   "charge_C": 38.88,
+   "run": 60292,
+   "QC_r0.5": 0.984,
+   "QC_r0.6": 1.035,
+   "QC_r0.7": 1.087,
+   "QC_r0.8": 1.138,
+   "QC_r0.9": 1.189,
+   "QF_r0.8": 1.552
+  },
+  "variants": {
+   "nominal": {
+    "QC_r0.8": 1.138,
+    "QC_r0.5": 0.984,
+    "QF_r0.8": 1.552,
+    "valid": true,
+    "fdep_eff": 0.201
+   },
+   "f_end 0.2 (r2)": {
+    "QC_r0.8": 1.32,
+    "QC_r0.5": 1.12,
+    "QF_r0.8": 1.573,
+    "valid": true,
+    "fdep_eff": 0.201
+   },
+   "v_z 220 km/s (absolute measured)": {
+    "QC_r0.8": 1.39,
+    "QC_r0.5": 1.169,
+    "QF_r0.8": 1.556,
+    "valid": true,
+    "fdep_eff": 0.201
+   },
+   "y 0.3": {
+    "QC_r0.8": 0.747,
+    "QC_r0.5": 0.597,
+    "QF_r0.8": 1.067,
+    "valid": true,
+    "fdep_eff": 0.201
+   },
+   "y 0.15": {
+    "QC_r0.8": 0.65,
+    "QC_r0.5": 0.5,
+    "QF_r0.8": 0.939,
+    "valid": true,
+    "fdep_eff": 0.201
+   },
+   "c 0.003": {
+    "QC_r0.8": 1.126,
+    "QC_r0.5": 0.973,
+    "QF_r0.8": 1.54,
+    "valid": true,
+    "fdep_eff": 0.201
+   },
+   "c 0.01": {
+    "QC_r0.8": 1.101,
+    "QC_r0.5": 0.949,
+    "QF_r0.8": 1.512,
+    "valid": true,
+    "fdep_eff": 0.201
+   },
+   "c 0.03": {
+    "QC_r0.8": 1.037,
+    "QC_r0.5": 0.886,
+    "QF_r0.8": 1.44,
+    "valid": true,
+    "fdep_eff": 0.201
+   },
+   "c 0.1": {
+    "QC_r0.8": 0.877,
+    "QC_r0.5": 0.732,
+    "QF_r0.8": 1.261,
+    "valid": true,
+    "fdep_eff": 0.201
+   },
+   "c 0.3": {
+    "QC_r0.8": 0.68,
+    "QC_r0.5": 0.542,
+    "QF_r0.8": 1.034,
+    "valid": true,
+    "fdep_eff": 0.201
+   },
+   "adverse physics (y 0.3, c 0.01)": {
+    "QC_r0.8": 0.733,
+    "QC_r0.5": 0.583,
+    "QF_r0.8": 1.051,
+    "valid": true,
+    "fdep_eff": 0.201
+   },
+   "f_dep extrapolated beyond table": {
+    "QC_r0.8": 1.138,
+    "fdep_eff": 0.201,
+    "X_max": 0.1
+   }
+  },
+  "erosion": {
+   "charge_C_per_pulse": 38.88,
+   "fuel_ions_in_column": 1.3e+20,
+   "carbon_per_fuel_ion": {
+    "0.01 mg/C, entrained 0.01": 0.0015,
+    "0.01 mg/C, entrained 0.1": 0.015,
+    "0.01 mg/C, entrained 1.0": 0.1499,
+    "0.1 mg/C, entrained 0.01": 0.015,
+    "0.1 mg/C, entrained 0.1": 0.1499,
+    "0.1 mg/C, entrained 1.0": 1.4992
+   },
+   "eroded_mg_per_pulse": [
+    0.389,
+    3.888
+   ]
+  },
+  "plant": {
+   "eta_wp 0.9": {
+    "nominal": {
+     "f_Hz": 10.0,
+     "P_fus": 641.3,
+     "P_th": 878.1,
+     "P_gross": 354.4,
+     "P_drive": 116.7,
+     "P_heater": 231.6,
+     "P_house": 65.94,
+     "P_recirc": 414.3,
+     "P_net": -59.87,
+     "Q_plant": 0.8555,
+     "house": {
+      "pump": 8.781,
+      "fuel": 4.874,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 11.08,
+      "site_var": 38.2
+     }
+    },
+    "adverse r0.5 y0.3 c0.01 eta_wp0.5": {
+     "f_Hz": 10.0,
+     "P_fus": 208.4,
+     "P_th": 412.5,
+     "P_gross": 168.2,
+     "P_drive": 359.1,
+     "P_heater": 268.8,
+     "P_house": 65.94,
+     "P_recirc": 693.9,
+     "P_net": -525.8,
+     "Q_plant": 0.2423,
+     "house": {
+      "pump": 8.781,
+      "fuel": 4.874,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 11.08,
+      "site_var": 38.2
+     }
+    },
+    "adverse r0.5 only, eta_wp0.5": {
+     "f_Hz": 10.0,
+     "P_fus": 641.3,
+     "P_th": 878.1,
+     "P_gross": 354.4,
+     "P_drive": 358.0,
+     "P_heater": 231.6,
+     "P_house": 65.94,
+     "P_recirc": 655.6,
+     "P_net": -301.2,
+     "Q_plant": 0.5406,
+     "house": {
+      "pump": 8.781,
+      "fuel": 4.874,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 11.08,
+      "site_var": 38.2
+     }
+    }
+   },
+   "eta_wp 0.5": {
+    "nominal": {
+     "f_Hz": 10.0,
+     "P_fus": 641.3,
+     "P_th": 878.1,
+     "P_gross": 354.4,
+     "P_drive": 210.1,
+     "P_heater": 231.6,
+     "P_house": 65.94,
+     "P_recirc": 507.7,
+     "P_net": -153.2,
+     "Q_plant": 0.6981,
+     "house": {
+      "pump": 8.781,
+      "fuel": 4.874,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 11.08,
+      "site_var": 38.2
+     }
+    },
+    "adverse r0.5 y0.3 c0.01 eta_wp0.5": {
+     "f_Hz": 10.0,
+     "P_fus": 208.4,
+     "P_th": 412.5,
+     "P_gross": 168.2,
+     "P_drive": 359.1,
+     "P_heater": 268.8,
+     "P_house": 65.94,
+     "P_recirc": 693.9,
+     "P_net": -525.8,
+     "Q_plant": 0.2423,
+     "house": {
+      "pump": 8.781,
+      "fuel": 4.874,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 11.08,
+      "site_var": 38.2
+     }
+    },
+    "adverse r0.5 only, eta_wp0.5": {
+     "f_Hz": 10.0,
+     "P_fus": 641.3,
+     "P_th": 878.1,
+     "P_gross": 354.4,
+     "P_drive": 358.0,
+     "P_heater": 231.6,
+     "P_house": 65.94,
+     "P_recirc": 655.6,
+     "P_net": -301.2,
+     "Q_plant": 0.5406,
+     "house": {
+      "pump": 8.781,
+      "fuel": 4.874,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 11.08,
+      "site_var": 38.2
+     }
+    }
+   },
+   "cryo_scan_eta_wp0.5_Q_plant": {
+    "0.0": 0.7,
+    "1.0": 0.698,
+    "3.0": 0.695
+   },
+   "per_pulse_MJ": {
+    "E_heat": 87.81,
+    "E_fus": 64.13,
+    "E_drv": 30.23,
+    "E_conv": 24.65,
+    "E_make": 11.58,
+    "r": 0.8
+   }
+  }
+ },
+ "fuze|best_r0.8_tau3": {
+  "point": {
+   "I_MA": 2.0,
+   "ell_m": 10.0,
+   "tau_us": 3.0,
+   "T_pk_keV": 48.0,
+   "t_sw_us": 10.0,
+   "Vpk_MV": 2.844,
+   "a_min_um": 237.8,
+   "fdep_eff": 0.191,
+   "X_max": 0.1,
+   "burnup": 0.0445,
+   "E_fus_MJ": 34.124,
+   "E_src_MJ": 26.992,
+   "E_conv_MJ": 24.652,
+   "E_make_MJ": 5.876,
+   "E_end_MJ": 5.553,
+   "charge_C": 24.88,
+   "run": 59932,
+   "QC_r0.5": 0.809,
+   "QC_r0.6": 0.873,
+   "QC_r0.7": 0.938,
+   "QC_r0.8": 1.002,
+   "QC_r0.9": 1.067,
+   "QF_r0.8": 1.209
+  },
+  "variants": {
+   "nominal": {
+    "QC_r0.8": 1.002,
+    "QC_r0.5": 0.809,
+    "QF_r0.8": 1.209,
+    "valid": true,
+    "fdep_eff": 0.191
+   },
+   "f_end 0.2 (r2)": {
+    "QC_r0.8": 1.109,
+    "QC_r0.5": 0.88,
+    "QF_r0.8": 1.214,
+    "valid": true,
+    "fdep_eff": 0.191
+   },
+   "v_z 220 km/s (absolute measured)": {
+    "QC_r0.8": 1.146,
+    "QC_r0.5": 0.902,
+    "QF_r0.8": 1.207,
+    "valid": true,
+    "fdep_eff": 0.191
+   },
+   "y 0.3": {
+    "QC_r0.8": 0.735,
+    "QC_r0.5": 0.543,
+    "QF_r0.8": 0.911,
+    "valid": true,
+    "fdep_eff": 0.191
+   },
+   "y 0.15": {
+    "QC_r0.8": 0.671,
+    "QC_r0.5": 0.48,
+    "QF_r0.8": 0.838,
+    "valid": true,
+    "fdep_eff": 0.191
+   },
+   "c 0.003": {
+    "QC_r0.8": 0.995,
+    "QC_r0.5": 0.801,
+    "QF_r0.8": 1.201,
+    "valid": true,
+    "fdep_eff": 0.191
+   },
+   "c 0.01": {
+    "QC_r0.8": 0.977,
+    "QC_r0.5": 0.784,
+    "QF_r0.8": 1.183,
+    "valid": true,
+    "fdep_eff": 0.191
+   },
+   "c 0.03": {
+    "QC_r0.8": 0.933,
+    "QC_r0.5": 0.742,
+    "QF_r0.8": 1.138,
+    "valid": true,
+    "fdep_eff": 0.191
+   },
+   "c 0.1": {
+    "QC_r0.8": 0.824,
+    "QC_r0.5": 0.637,
+    "QF_r0.8": 1.027,
+    "valid": true,
+    "fdep_eff": 0.191
+   },
+   "c 0.3": {
+    "QC_r0.8": 0.69,
+    "QC_r0.5": 0.51,
+    "QF_r0.8": 0.892,
+    "valid": true,
+    "fdep_eff": 0.191
+   },
+   "adverse physics (y 0.3, c 0.01)": {
+    "QC_r0.8": 0.725,
+    "QC_r0.5": 0.535,
+    "QF_r0.8": 0.902,
+    "valid": true,
+    "fdep_eff": 0.191
+   },
+   "f_dep extrapolated beyond table": {
+    "QC_r0.8": 1.002,
+    "fdep_eff": 0.191,
+    "X_max": 0.1
+   }
+  },
+  "erosion": {
+   "charge_C_per_pulse": 24.88,
+   "fuel_ions_in_column": 1.3e+20,
+   "carbon_per_fuel_ion": {
+    "0.01 mg/C, entrained 0.01": 0.001,
+    "0.01 mg/C, entrained 0.1": 0.0096,
+    "0.01 mg/C, entrained 1.0": 0.0959,
+    "0.1 mg/C, entrained 0.01": 0.0096,
+    "0.1 mg/C, entrained 0.1": 0.0959,
+    "0.1 mg/C, entrained 1.0": 0.9593
+   },
+   "eroded_mg_per_pulse": [
+    0.249,
+    2.488
+   ]
+  },
+  "plant": {
+   "eta_wp 0.9": {
+    "nominal": {
+     "f_Hz": 10.0,
+     "P_fus": 341.2,
+     "P_th": 464.7,
+     "P_gross": 187.6,
+     "P_drive": 88.5,
+     "P_heater": 117.5,
+     "P_house": 37.71,
+     "P_recirc": 243.7,
+     "P_net": -56.16,
+     "Q_plant": 0.7696,
+     "house": {
+      "pump": 4.647,
+      "fuel": 2.593,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 7.251,
+      "site_var": 20.21
+     }
+    },
+    "adverse r0.5 y0.3 c0.01 eta_wp0.5": {
+     "f_Hz": 10.0,
+     "P_fus": 105.6,
+     "P_th": 210.7,
+     "P_gross": 85.96,
+     "P_drive": 307.8,
+     "P_heater": 136.7,
+     "P_house": 37.71,
+     "P_recirc": 482.2,
+     "P_net": -396.2,
+     "Q_plant": 0.1783,
+     "house": {
+      "pump": 4.647,
+      "fuel": 2.593,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 7.251,
+      "site_var": 20.21
+     }
+    },
+    "adverse r0.5 only, eta_wp0.5": {
+     "f_Hz": 10.0,
+     "P_fus": 341.2,
+     "P_th": 464.7,
+     "P_gross": 187.6,
+     "P_drive": 307.2,
+     "P_heater": 117.5,
+     "P_house": 37.71,
+     "P_recirc": 462.4,
+     "P_net": -274.9,
+     "Q_plant": 0.4056,
+     "house": {
+      "pump": 4.647,
+      "fuel": 2.593,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 7.251,
+      "site_var": 20.21
+     }
+    }
+   },
+   "eta_wp 0.5": {
+    "nominal": {
+     "f_Hz": 10.0,
+     "P_fus": 341.2,
+     "P_th": 464.7,
+     "P_gross": 187.6,
+     "P_drive": 159.3,
+     "P_heater": 117.5,
+     "P_house": 37.71,
+     "P_recirc": 314.5,
+     "P_net": -127.0,
+     "Q_plant": 0.5963,
+     "house": {
+      "pump": 4.647,
+      "fuel": 2.593,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 7.251,
+      "site_var": 20.21
+     }
+    },
+    "adverse r0.5 y0.3 c0.01 eta_wp0.5": {
+     "f_Hz": 10.0,
+     "P_fus": 105.6,
+     "P_th": 210.7,
+     "P_gross": 85.96,
+     "P_drive": 307.8,
+     "P_heater": 136.7,
+     "P_house": 37.71,
+     "P_recirc": 482.2,
+     "P_net": -396.2,
+     "Q_plant": 0.1783,
+     "house": {
+      "pump": 4.647,
+      "fuel": 2.593,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 7.251,
+      "site_var": 20.21
+     }
+    },
+    "adverse r0.5 only, eta_wp0.5": {
+     "f_Hz": 10.0,
+     "P_fus": 341.2,
+     "P_th": 464.7,
+     "P_gross": 187.6,
+     "P_drive": 307.2,
+     "P_heater": 117.5,
+     "P_house": 37.71,
+     "P_recirc": 462.4,
+     "P_net": -274.9,
+     "Q_plant": 0.4056,
+     "house": {
+      "pump": 4.647,
+      "fuel": 2.593,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 7.251,
+      "site_var": 20.21
+     }
+    }
+   },
+   "cryo_scan_eta_wp0.5_Q_plant": {
+    "0.0": 0.598,
+    "1.0": 0.596,
+    "3.0": 0.593
+   },
+   "per_pulse_MJ": {
+    "E_heat": 46.47,
+    "E_fus": 34.12,
+    "E_drv": 27.69,
+    "E_conv": 24.65,
+    "E_make": 5.876,
+    "r": 0.8
+   }
+  }
+ },
+ "anchor|best_r0.8": {
+  "point": {
+   "I_MA": 6.0,
+   "ell_m": 2.0,
+   "tau_us": 10.0,
+   "T_pk_keV": 48.0,
+   "t_sw_us": 10.0,
+   "Vpk_MV": 1.702,
+   "a_min_um": 234.6,
+   "fdep_eff": 0.72,
+   "X_max": 0.19,
+   "burnup": 0.1121,
+   "E_fus_MJ": 804.19,
+   "E_src_MJ": 77.557,
+   "E_conv_MJ": 39.86,
+   "E_make_MJ": 2.939,
+   "E_end_MJ": 92.49,
+   "charge_C": 116.79,
+   "run": 18895,
+   "QC_r0.5": 3.326,
+   "QC_r0.6": 3.359,
+   "QC_r0.7": 3.393,
+   "QC_r0.8": 3.426,
+   "QC_r0.9": 3.46,
+   "QF_r0.8": 3.523
+  },
+  "variants": {
+   "nominal": {
+    "QC_r0.8": 3.426,
+    "QC_r0.5": 3.326,
+    "QF_r0.8": 3.523,
+    "valid": true,
+    "fdep_eff": 0.72
+   },
+   "f_end 0.2 (r2)": {
+    "QC_r0.8": 3.189,
+    "QC_r0.5": 3.021,
+    "QF_r0.8": 3.208,
+    "valid": true,
+    "fdep_eff": 0.582
+   },
+   "v_z 220 km/s (absolute measured)": {
+    "QC_r0.8": 2.721,
+    "QC_r0.5": 2.515,
+    "QF_r0.8": 2.737,
+    "valid": true,
+    "fdep_eff": 0.48
+   },
+   "y 0.3": {
+    "QC_r0.8": 1.319,
+    "QC_r0.5": 1.253,
+    "QF_r0.8": 2.236,
+    "valid": true,
+    "fdep_eff": 0.768
+   },
+   "y 0.15": {
+    "QC_r0.8": 0.848,
+    "QC_r0.5": 0.79,
+    "QF_r0.8": 1.687,
+    "valid": true,
+    "fdep_eff": 0.769
+   },
+   "c 0.003": {
+    "QC_r0.8": 3.425,
+    "QC_r0.5": 3.325,
+    "QF_r0.8": 3.526,
+    "valid": true,
+    "fdep_eff": 0.727
+   },
+   "c 0.01": {
+    "QC_r0.8": 3.424,
+    "QC_r0.5": 3.324,
+    "QF_r0.8": 3.537,
+    "valid": true,
+    "fdep_eff": 0.744
+   },
+   "c 0.03": {
+    "QC_r0.8": 3.004,
+    "QC_r0.5": 2.914,
+    "QF_r0.8": 3.457,
+    "valid": true,
+    "fdep_eff": 0.763
+   },
+   "c 0.1": {
+    "QC_r0.8": 1.836,
+    "QC_r0.5": 1.771,
+    "QF_r0.8": 2.99,
+    "valid": true,
+    "fdep_eff": 0.767
+   },
+   "c 0.3": {
+    "QC_r0.8": 0.894,
+    "QC_r0.5": 0.85,
+    "QF_r0.8": 2.235,
+    "valid": true,
+    "fdep_eff": 0.769
+   },
+   "adverse physics (y 0.3, c 0.01)": {
+    "QC_r0.8": 1.235,
+    "QC_r0.5": 1.172,
+    "QF_r0.8": 2.18,
+    "valid": true,
+    "fdep_eff": 0.768
+   },
+   "f_dep extrapolated beyond table": {
+    "QC_r0.8": 3.426,
+    "fdep_eff": 0.72,
+    "X_max": 0.19
+   }
+  },
+  "erosion": {
+   "charge_C_per_pulse": 116.79,
+   "fuel_ions_in_column": 2.34e+20,
+   "carbon_per_fuel_ion": {
+    "0.01 mg/C, entrained 0.01": 0.0025,
+    "0.01 mg/C, entrained 0.1": 0.025,
+    "0.01 mg/C, entrained 1.0": 0.2502,
+    "0.1 mg/C, entrained 0.01": 0.025,
+    "0.1 mg/C, entrained 0.1": 0.2502,
+    "0.1 mg/C, entrained 1.0": 2.5019
+   },
+   "eroded_mg_per_pulse": [
+    1.168,
+    11.679
+   ]
+  },
+  "plant": {
+   "eta_wp 0.9": {
+    "nominal": {
+     "f_Hz": 0.4283,
+     "P_fus": 344.5,
+     "P_th": 403.2,
+     "P_gross": 162.7,
+     "P_drive": 26.42,
+     "P_heater": 2.518,
+     "P_house": 33.78,
+     "P_recirc": 62.72,
+     "P_net": 100.0,
+     "Q_plant": 2.594,
+     "house": {
+      "pump": 4.032,
+      "fuel": 2.618,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 6.595,
+      "site_var": 17.54
+     }
+    },
+    "adverse r0.5 y0.3 c0.01 eta_wp0.5": {
+     "f_Hz": 0.4283,
+     "P_fus": 155.0,
+     "P_th": 222.8,
+     "P_gross": 90.57,
+     "P_drive": 59.56,
+     "P_heater": 65.18,
+     "P_house": 33.78,
+     "P_recirc": 158.5,
+     "P_net": -67.96,
+     "Q_plant": 0.5713,
+     "house": {
+      "pump": 4.032,
+      "fuel": 2.618,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 6.595,
+      "site_var": 17.54
+     }
+    },
+    "adverse r0.5 only, eta_wp0.5": {
+     "f_Hz": 0.4283,
+     "P_fus": 344.5,
+     "P_th": 403.2,
+     "P_gross": 162.7,
+     "P_drive": 57.8,
+     "P_heater": 2.518,
+     "P_house": 33.78,
+     "P_recirc": 94.1,
+     "P_net": 68.62,
+     "Q_plant": 1.729,
+     "house": {
+      "pump": 4.032,
+      "fuel": 2.618,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 6.595,
+      "site_var": 17.54
+     }
+    }
+   },
+   "eta_wp 0.5": {
+    "nominal": {
+     "f_Hz": 0.5358,
+     "P_fus": 430.9,
+     "P_th": 504.3,
+     "P_gross": 203.5,
+     "P_drive": 59.48,
+     "P_heater": 3.149,
+     "P_house": 40.91,
+     "P_recirc": 103.5,
+     "P_net": 100.0,
+     "Q_plant": 1.966,
+     "house": {
+      "pump": 5.043,
+      "fuel": 3.275,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 7.657,
+      "site_var": 21.94
+     }
+    },
+    "adverse r0.5 y0.3 c0.01 eta_wp0.5": {
+     "f_Hz": 0.5358,
+     "P_fus": 193.9,
+     "P_th": 278.7,
+     "P_gross": 113.3,
+     "P_drive": 74.5,
+     "P_heater": 81.54,
+     "P_house": 40.91,
+     "P_recirc": 197.0,
+     "P_net": -83.67,
+     "Q_plant": 0.5752,
+     "house": {
+      "pump": 5.043,
+      "fuel": 3.275,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 7.657,
+      "site_var": 21.94
+     }
+    },
+    "adverse r0.5 only, eta_wp0.5": {
+     "f_Hz": 0.5358,
+     "P_fus": 430.9,
+     "P_th": 504.3,
+     "P_gross": 203.5,
+     "P_drive": 72.3,
+     "P_heater": 3.149,
+     "P_house": 40.91,
+     "P_recirc": 116.4,
+     "P_net": 87.19,
+     "Q_plant": 1.749,
+     "house": {
+      "pump": 5.043,
+      "fuel": 3.275,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 7.657,
+      "site_var": 21.94
+     }
+    }
+   },
+   "cryo_scan_eta_wp0.5_Q_plant": {
+    "0.0": 1.984,
+    "1.0": 1.966,
+    "3.0": 1.931
+   },
+   "per_pulse_MJ": {
+    "E_heat": 941.3,
+    "E_fus": 804.2,
+    "E_drv": 87.4,
+    "E_conv": 39.86,
+    "E_make": 2.939,
+    "r": 0.8
+   }
+  }
+ },
+ "anchor|best_r0.8_tau3": {
+  "point": {
+   "I_MA": 6.0,
+   "ell_m": 2.0,
+   "tau_us": 3.0,
+   "T_pk_keV": 48.0,
+   "t_sw_us": 10.0,
+   "Vpk_MV": 1.703,
+   "a_min_um": 236.5,
+   "fdep_eff": 0.698,
+   "X_max": 0.19,
+   "burnup": 0.0757,
+   "E_fus_MJ": 421.94,
+   "E_src_MJ": 60.398,
+   "E_conv_MJ": 39.872,
+   "E_make_MJ": 2.927,
+   "E_end_MJ": 50.124,
+   "charge_C": 75.18,
+   "run": 18535,
+   "QC_r0.5": 2.53,
+   "QC_r0.6": 2.576,
+   "QC_r0.7": 2.622,
+   "QC_r0.8": 2.668,
+   "QC_r0.9": 2.714,
+   "QF_r0.8": 2.773
+  },
+  "variants": {
+   "nominal": {
+    "QC_r0.8": 2.668,
+    "QC_r0.5": 2.53,
+    "QF_r0.8": 2.773,
+    "valid": true,
+    "fdep_eff": 0.698
+   },
+   "f_end 0.2 (r2)": {
+    "QC_r0.8": 2.313,
+    "QC_r0.5": 2.109,
+    "QF_r0.8": 2.328,
+    "valid": true,
+    "fdep_eff": 0.55
+   },
+   "v_z 220 km/s (absolute measured)": {
+    "QC_r0.8": 2.012,
+    "QC_r0.5": 1.777,
+    "QF_r0.8": 2.024,
+    "valid": true,
+    "fdep_eff": 0.459
+   },
+   "y 0.3": {
+    "QC_r0.8": 1.191,
+    "QC_r0.5": 1.089,
+    "QF_r0.8": 1.79,
+    "valid": true,
+    "fdep_eff": 0.755
+   },
+   "y 0.15": {
+    "QC_r0.8": 0.814,
+    "QC_r0.5": 0.722,
+    "QF_r0.8": 1.388,
+    "valid": true,
+    "fdep_eff": 0.756
+   },
+   "c 0.003": {
+    "QC_r0.8": 2.663,
+    "QC_r0.5": 2.525,
+    "QF_r0.8": 2.772,
+    "valid": true,
+    "fdep_eff": 0.704
+   },
+   "c 0.01": {
+    "QC_r0.8": 2.653,
+    "QC_r0.5": 2.515,
+    "QF_r0.8": 2.774,
+    "valid": true,
+    "fdep_eff": 0.719
+   },
+   "c 0.03": {
+    "QC_r0.8": 2.471,
+    "QC_r0.5": 2.341,
+    "QF_r0.8": 2.739,
+    "valid": true,
+    "fdep_eff": 0.746
+   },
+   "c 0.1": {
+    "QC_r0.8": 1.633,
+    "QC_r0.5": 1.532,
+    "QF_r0.8": 2.37,
+    "valid": true,
+    "fdep_eff": 0.754
+   },
+   "c 0.3": {
+    "QC_r0.8": 0.864,
+    "QC_r0.5": 0.791,
+    "QF_r0.8": 1.786,
+    "valid": true,
+    "fdep_eff": 0.756
+   },
+   "adverse physics (y 0.3, c 0.01)": {
+    "QC_r0.8": 1.127,
+    "QC_r0.5": 1.028,
+    "QF_r0.8": 1.749,
+    "valid": true,
+    "fdep_eff": 0.755
+   },
+   "f_dep extrapolated beyond table": {
+    "QC_r0.8": 2.668,
+    "fdep_eff": 0.698,
+    "X_max": 0.19
+   }
+  },
+  "erosion": {
+   "charge_C_per_pulse": 75.18,
+   "fuel_ions_in_column": 2.34e+20,
+   "carbon_per_fuel_ion": {
+    "0.01 mg/C, entrained 0.01": 0.0016,
+    "0.01 mg/C, entrained 0.1": 0.0161,
+    "0.01 mg/C, entrained 1.0": 0.1611,
+    "0.1 mg/C, entrained 0.01": 0.0161,
+    "0.1 mg/C, entrained 0.1": 0.1611,
+    "0.1 mg/C, entrained 1.0": 1.6105
+   },
+   "eroded_mg_per_pulse": [
+    0.752,
+    7.518
+   ]
+  },
+  "plant": {
+   "eta_wp 0.9": {
+    "nominal": {
+     "f_Hz": 0.8659,
+     "P_fus": 365.4,
+     "P_th": 429.5,
+     "P_gross": 173.4,
+     "P_drive": 32.65,
+     "P_heater": 5.069,
+     "P_house": 35.64,
+     "P_recirc": 73.35,
+     "P_net": 100.0,
+     "Q_plant": 2.363,
+     "house": {
+      "pump": 4.295,
+      "fuel": 2.777,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 6.88,
+      "site_var": 18.68
+     }
+    },
+    "adverse r0.5 y0.3 c0.01 eta_wp0.5": {
+     "f_Hz": 0.8659,
+     "P_fus": 162.2,
+     "P_th": 234.7,
+     "P_gross": 95.42,
+     "P_drive": 81.87,
+     "P_heater": 69.63,
+     "P_house": 35.64,
+     "P_recirc": 187.1,
+     "P_net": -91.71,
+     "Q_plant": 0.5099,
+     "house": {
+      "pump": 4.295,
+      "fuel": 2.777,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 6.88,
+      "site_var": 18.68
+     }
+    },
+    "adverse r0.5 only, eta_wp0.5": {
+     "f_Hz": 0.8659,
+     "P_fus": 365.4,
+     "P_th": 429.5,
+     "P_gross": 173.4,
+     "P_drive": 79.48,
+     "P_heater": 5.069,
+     "P_house": 35.64,
+     "P_recirc": 120.2,
+     "P_net": 53.17,
+     "Q_plant": 1.442,
+     "house": {
+      "pump": 4.295,
+      "fuel": 2.777,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 6.88,
+      "site_var": 18.68
+     }
+    }
+   },
+   "eta_wp 0.5": {
+    "nominal": {
+     "f_Hz": 1.151,
+     "P_fus": 485.6,
+     "P_th": 570.8,
+     "P_gross": 230.4,
+     "P_drive": 78.1,
+     "P_heater": 6.736,
+     "P_house": 45.54,
+     "P_recirc": 130.4,
+     "P_net": 100.0,
+     "Q_plant": 1.767,
+     "house": {
+      "pump": 5.708,
+      "fuel": 3.69,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 8.316,
+      "site_var": 24.83
+     }
+    },
+    "adverse r0.5 y0.3 c0.01 eta_wp0.5": {
+     "f_Hz": 1.151,
+     "P_fus": 215.6,
+     "P_th": 311.9,
+     "P_gross": 126.8,
+     "P_drive": 108.8,
+     "P_heater": 92.53,
+     "P_house": 45.54,
+     "P_recirc": 246.9,
+     "P_net": -120.1,
+     "Q_plant": 0.5137,
+     "house": {
+      "pump": 5.708,
+      "fuel": 3.69,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 8.316,
+      "site_var": 24.83
+     }
+    },
+    "adverse r0.5 only, eta_wp0.5": {
+     "f_Hz": 1.151,
+     "P_fus": 485.6,
+     "P_th": 570.8,
+     "P_gross": 230.4,
+     "P_drive": 105.6,
+     "P_heater": 6.736,
+     "P_house": 45.54,
+     "P_recirc": 157.9,
+     "P_net": 72.47,
+     "Q_plant": 1.459,
+     "house": {
+      "pump": 5.708,
+      "fuel": 3.69,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 8.316,
+      "site_var": 24.83
+     }
+    }
+   },
+   "cryo_scan_eta_wp0.5_Q_plant": {
+    "0.0": 1.78,
+    "1.0": 1.767,
+    "3.0": 1.742
+   },
+   "per_pulse_MJ": {
+    "E_heat": 496.0,
+    "E_fus": 421.9,
+    "E_drv": 65.83,
+    "E_conv": 39.87,
+    "E_make": 2.927,
+    "r": 0.8
+   }
+  }
+ },
+ "meas|best_r0.8": {
+  "point": {
+   "I_MA": 0.5,
+   "ell_m": 8.0,
+   "tau_us": 1.0,
+   "T_pk_keV": 48.0,
+   "t_sw_us": 2.0,
+   "Vpk_MV": 2.984,
+   "a_min_um": 167.9,
+   "fdep_eff": 0.005,
+   "X_max": 0.01,
+   "burnup": 0.0037,
+   "E_fus_MJ": 0.063,
+   "E_src_MJ": 1.363,
+   "E_conv_MJ": 1.328,
+   "E_make_MJ": 0.089,
+   "E_end_MJ": 0.087,
+   "charge_C": 1.45,
+   "run": 50560,
+   "QC_r0.5": 0.455,
+   "QC_r0.6": 0.536,
+   "QC_r0.7": 0.618,
+   "QC_r0.8": 0.699,
+   "QC_r0.9": 0.78,
+   "QF_r0.8": 0.744
+  },
+  "variants": {
+   "nominal": {
+    "QC_r0.8": 0.699,
+    "QC_r0.5": 0.455,
+    "QF_r0.8": 0.744,
+    "valid": true,
+    "fdep_eff": 0.005
+   },
+   "f_end 0.2 (r2)": {
+    "QC_r0.8": 0.722,
+    "QC_r0.5": 0.463,
+    "QF_r0.8": 0.741,
+    "valid": true,
+    "fdep_eff": 0.005
+   },
+   "v_z 220 km/s (absolute measured)": {
+    "QC_r0.8": 0.729,
+    "QC_r0.5": 0.466,
+    "QF_r0.8": 0.739,
+    "valid": true,
+    "fdep_eff": 0.005
+   },
+   "y 0.3": {
+    "QC_r0.8": 0.687,
+    "QC_r0.5": 0.443,
+    "QF_r0.8": 0.731,
+    "valid": true,
+    "fdep_eff": 0.005
+   },
+   "y 0.15": {
+    "QC_r0.8": 0.685,
+    "QC_r0.5": 0.441,
+    "QF_r0.8": 0.729,
+    "valid": true,
+    "fdep_eff": 0.005
+   },
+   "c 0.003": {
+    "QC_r0.8": 0.699,
+    "QC_r0.5": 0.455,
+    "QF_r0.8": 0.743,
+    "valid": true,
+    "fdep_eff": 0.005
+   },
+   "c 0.01": {
+    "QC_r0.8": 0.698,
+    "QC_r0.5": 0.454,
+    "QF_r0.8": 0.742,
+    "valid": true,
+    "fdep_eff": 0.005
+   },
+   "c 0.03": {
+    "QC_r0.8": 0.696,
+    "QC_r0.5": 0.452,
+    "QF_r0.8": 0.739,
+    "valid": true,
+    "fdep_eff": 0.005
+   },
+   "c 0.1": {
+    "QC_r0.8": 0.691,
+    "QC_r0.5": 0.447,
+    "QF_r0.8": 0.733,
+    "valid": true,
+    "fdep_eff": 0.005
+   },
+   "c 0.3": {
+    "QC_r0.8": 0.685,
+    "QC_r0.5": 0.442,
+    "QF_r0.8": 0.725,
+    "valid": true,
+    "fdep_eff": 0.005
+   },
+   "adverse physics (y 0.3, c 0.01)": {
+    "QC_r0.8": 0.687,
+    "QC_r0.5": 0.443,
+    "QF_r0.8": 0.731,
+    "valid": true,
+    "fdep_eff": 0.005
+   },
+   "f_dep extrapolated beyond table": {
+    "QC_r0.8": 0.699,
+    "fdep_eff": 0.005,
+    "X_max": 0.01
+   }
+  },
+  "erosion": {
+   "charge_C_per_pulse": 1.45,
+   "fuel_ions_in_column": 6.5e+18,
+   "carbon_per_fuel_ion": {
+    "0.01 mg/C, entrained 0.01": 0.0011,
+    "0.01 mg/C, entrained 0.1": 0.0112,
+    "0.01 mg/C, entrained 1.0": 0.1115,
+    "0.1 mg/C, entrained 0.01": 0.0112,
+    "0.1 mg/C, entrained 0.1": 0.1115,
+    "0.1 mg/C, entrained 1.0": 1.1154
+   },
+   "eroded_mg_per_pulse": [
+    0.014,
+    0.145
+   ]
+  },
+  "plant": {
+   "eta_wp 0.9": {
+    "nominal": {
+     "f_Hz": 10.0,
+     "P_fus": 0.6326,
+     "P_th": 1.993,
+     "P_gross": 0.8042,
+     "P_drive": 3.511,
+     "P_heater": 1.778,
+     "P_house": 10.11,
+     "P_recirc": 15.4,
+     "P_net": -14.59,
+     "Q_plant": 0.05223,
+     "house": {
+      "pump": 0.01993,
+      "fuel": 2.0,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 5.0,
+      "site_var": 0.08667
+     }
+    },
+    "adverse r0.5 y0.3 c0.01 eta_wp0.5": {
+     "f_Hz": 10.0,
+     "P_fus": 0.1779,
+     "P_th": 1.485,
+     "P_gross": 0.601,
+     "P_drive": 14.3,
+     "P_heater": 1.763,
+     "P_house": 10.11,
+     "P_recirc": 26.17,
+     "P_net": -25.57,
+     "Q_plant": 0.02297,
+     "house": {
+      "pump": 0.01993,
+      "fuel": 2.0,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 5.0,
+      "site_var": 0.08667
+     }
+    },
+    "adverse r0.5 only, eta_wp0.5": {
+     "f_Hz": 10.0,
+     "P_fus": 0.6326,
+     "P_th": 1.993,
+     "P_gross": 0.8042,
+     "P_drive": 14.29,
+     "P_heater": 1.778,
+     "P_house": 10.11,
+     "P_recirc": 26.18,
+     "P_net": -25.37,
+     "Q_plant": 0.03072,
+     "house": {
+      "pump": 0.01993,
+      "fuel": 2.0,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 5.0,
+      "site_var": 0.08667
+     }
+    }
+   },
+   "eta_wp 0.5": {
+    "nominal": {
+     "f_Hz": 10.0,
+     "P_fus": 0.6326,
+     "P_th": 1.993,
+     "P_gross": 0.8042,
+     "P_drive": 6.319,
+     "P_heater": 1.778,
+     "P_house": 10.11,
+     "P_recirc": 18.2,
+     "P_net": -17.4,
+     "Q_plant": 0.04418,
+     "house": {
+      "pump": 0.01993,
+      "fuel": 2.0,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 5.0,
+      "site_var": 0.08667
+     }
+    },
+    "adverse r0.5 y0.3 c0.01 eta_wp0.5": {
+     "f_Hz": 10.0,
+     "P_fus": 0.1779,
+     "P_th": 1.485,
+     "P_gross": 0.601,
+     "P_drive": 14.3,
+     "P_heater": 1.763,
+     "P_house": 10.11,
+     "P_recirc": 26.17,
+     "P_net": -25.57,
+     "Q_plant": 0.02297,
+     "house": {
+      "pump": 0.01993,
+      "fuel": 2.0,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 5.0,
+      "site_var": 0.08667
+     }
+    },
+    "adverse r0.5 only, eta_wp0.5": {
+     "f_Hz": 10.0,
+     "P_fus": 0.6326,
+     "P_th": 1.993,
+     "P_gross": 0.8042,
+     "P_drive": 14.29,
+     "P_heater": 1.778,
+     "P_house": 10.11,
+     "P_recirc": 26.18,
+     "P_net": -25.37,
+     "Q_plant": 0.03072,
+     "house": {
+      "pump": 0.01993,
+      "fuel": 2.0,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 5.0,
+      "site_var": 0.08667
+     }
+    }
+   },
+   "cryo_scan_eta_wp0.5_Q_plant": {
+    "0.0": 0.047,
+    "1.0": 0.044,
+    "3.0": 0.04
+   },
+   "per_pulse_MJ": {
+    "E_heat": 0.1993,
+    "E_fus": 0.06326,
+    "E_drv": 1.379,
+    "E_conv": 1.328,
+    "E_make": 0.08892,
+    "r": 0.8
+   }
+  }
+ },
+ "meas|best_r0.8_tau3": {
+  "point": {
+   "I_MA": 0.5,
+   "ell_m": 8.0,
+   "tau_us": 1.0,
+   "T_pk_keV": 48.0,
+   "t_sw_us": 2.0,
+   "Vpk_MV": 2.984,
+   "a_min_um": 167.9,
+   "fdep_eff": 0.005,
+   "X_max": 0.01,
+   "burnup": 0.0037,
+   "E_fus_MJ": 0.063,
+   "E_src_MJ": 1.363,
+   "E_conv_MJ": 1.328,
+   "E_make_MJ": 0.089,
+   "E_end_MJ": 0.087,
+   "charge_C": 1.45,
+   "run": 50560,
+   "QC_r0.5": 0.455,
+   "QC_r0.6": 0.536,
+   "QC_r0.7": 0.618,
+   "QC_r0.8": 0.699,
+   "QC_r0.9": 0.78,
+   "QF_r0.8": 0.744
+  },
+  "variants": {
+   "nominal": {
+    "QC_r0.8": 0.699,
+    "QC_r0.5": 0.455,
+    "QF_r0.8": 0.744,
+    "valid": true,
+    "fdep_eff": 0.005
+   },
+   "f_end 0.2 (r2)": {
+    "QC_r0.8": 0.722,
+    "QC_r0.5": 0.463,
+    "QF_r0.8": 0.741,
+    "valid": true,
+    "fdep_eff": 0.005
+   },
+   "v_z 220 km/s (absolute measured)": {
+    "QC_r0.8": 0.729,
+    "QC_r0.5": 0.466,
+    "QF_r0.8": 0.739,
+    "valid": true,
+    "fdep_eff": 0.005
+   },
+   "y 0.3": {
+    "QC_r0.8": 0.687,
+    "QC_r0.5": 0.443,
+    "QF_r0.8": 0.731,
+    "valid": true,
+    "fdep_eff": 0.005
+   },
+   "y 0.15": {
+    "QC_r0.8": 0.685,
+    "QC_r0.5": 0.441,
+    "QF_r0.8": 0.729,
+    "valid": true,
+    "fdep_eff": 0.005
+   },
+   "c 0.003": {
+    "QC_r0.8": 0.699,
+    "QC_r0.5": 0.455,
+    "QF_r0.8": 0.743,
+    "valid": true,
+    "fdep_eff": 0.005
+   },
+   "c 0.01": {
+    "QC_r0.8": 0.698,
+    "QC_r0.5": 0.454,
+    "QF_r0.8": 0.742,
+    "valid": true,
+    "fdep_eff": 0.005
+   },
+   "c 0.03": {
+    "QC_r0.8": 0.696,
+    "QC_r0.5": 0.452,
+    "QF_r0.8": 0.739,
+    "valid": true,
+    "fdep_eff": 0.005
+   },
+   "c 0.1": {
+    "QC_r0.8": 0.691,
+    "QC_r0.5": 0.447,
+    "QF_r0.8": 0.733,
+    "valid": true,
+    "fdep_eff": 0.005
+   },
+   "c 0.3": {
+    "QC_r0.8": 0.685,
+    "QC_r0.5": 0.442,
+    "QF_r0.8": 0.725,
+    "valid": true,
+    "fdep_eff": 0.005
+   },
+   "adverse physics (y 0.3, c 0.01)": {
+    "QC_r0.8": 0.687,
+    "QC_r0.5": 0.443,
+    "QF_r0.8": 0.731,
+    "valid": true,
+    "fdep_eff": 0.005
+   },
+   "f_dep extrapolated beyond table": {
+    "QC_r0.8": 0.699,
+    "fdep_eff": 0.005,
+    "X_max": 0.01
+   }
+  },
+  "erosion": {
+   "charge_C_per_pulse": 1.45,
+   "fuel_ions_in_column": 6.5e+18,
+   "carbon_per_fuel_ion": {
+    "0.01 mg/C, entrained 0.01": 0.0011,
+    "0.01 mg/C, entrained 0.1": 0.0112,
+    "0.01 mg/C, entrained 1.0": 0.1115,
+    "0.1 mg/C, entrained 0.01": 0.0112,
+    "0.1 mg/C, entrained 0.1": 0.1115,
+    "0.1 mg/C, entrained 1.0": 1.1154
+   },
+   "eroded_mg_per_pulse": [
+    0.014,
+    0.145
+   ]
+  },
+  "plant": {
+   "eta_wp 0.9": {
+    "nominal": {
+     "f_Hz": 10.0,
+     "P_fus": 0.6326,
+     "P_th": 1.993,
+     "P_gross": 0.8042,
+     "P_drive": 3.511,
+     "P_heater": 1.778,
+     "P_house": 10.11,
+     "P_recirc": 15.4,
+     "P_net": -14.59,
+     "Q_plant": 0.05223,
+     "house": {
+      "pump": 0.01993,
+      "fuel": 2.0,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 5.0,
+      "site_var": 0.08667
+     }
+    },
+    "adverse r0.5 y0.3 c0.01 eta_wp0.5": {
+     "f_Hz": 10.0,
+     "P_fus": 0.1779,
+     "P_th": 1.485,
+     "P_gross": 0.601,
+     "P_drive": 14.3,
+     "P_heater": 1.763,
+     "P_house": 10.11,
+     "P_recirc": 26.17,
+     "P_net": -25.57,
+     "Q_plant": 0.02297,
+     "house": {
+      "pump": 0.01993,
+      "fuel": 2.0,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 5.0,
+      "site_var": 0.08667
+     }
+    },
+    "adverse r0.5 only, eta_wp0.5": {
+     "f_Hz": 10.0,
+     "P_fus": 0.6326,
+     "P_th": 1.993,
+     "P_gross": 0.8042,
+     "P_drive": 14.29,
+     "P_heater": 1.778,
+     "P_house": 10.11,
+     "P_recirc": 26.18,
+     "P_net": -25.37,
+     "Q_plant": 0.03072,
+     "house": {
+      "pump": 0.01993,
+      "fuel": 2.0,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 5.0,
+      "site_var": 0.08667
+     }
+    }
+   },
+   "eta_wp 0.5": {
+    "nominal": {
+     "f_Hz": 10.0,
+     "P_fus": 0.6326,
+     "P_th": 1.993,
+     "P_gross": 0.8042,
+     "P_drive": 6.319,
+     "P_heater": 1.778,
+     "P_house": 10.11,
+     "P_recirc": 18.2,
+     "P_net": -17.4,
+     "Q_plant": 0.04418,
+     "house": {
+      "pump": 0.01993,
+      "fuel": 2.0,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 5.0,
+      "site_var": 0.08667
+     }
+    },
+    "adverse r0.5 y0.3 c0.01 eta_wp0.5": {
+     "f_Hz": 10.0,
+     "P_fus": 0.1779,
+     "P_th": 1.485,
+     "P_gross": 0.601,
+     "P_drive": 14.3,
+     "P_heater": 1.763,
+     "P_house": 10.11,
+     "P_recirc": 26.17,
+     "P_net": -25.57,
+     "Q_plant": 0.02297,
+     "house": {
+      "pump": 0.01993,
+      "fuel": 2.0,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 5.0,
+      "site_var": 0.08667
+     }
+    },
+    "adverse r0.5 only, eta_wp0.5": {
+     "f_Hz": 10.0,
+     "P_fus": 0.6326,
+     "P_th": 1.993,
+     "P_gross": 0.8042,
+     "P_drive": 14.29,
+     "P_heater": 1.778,
+     "P_house": 10.11,
+     "P_recirc": 26.18,
+     "P_net": -25.37,
+     "Q_plant": 0.03072,
+     "house": {
+      "pump": 0.01993,
+      "fuel": 2.0,
+      "ctrl": 2.0,
+      "cryo": 1.0,
+      "site_fixed": 5.0,
+      "site_var": 0.08667
+     }
+    }
+   },
+   "cryo_scan_eta_wp0.5_Q_plant": {
+    "0.0": 0.047,
+    "1.0": 0.044,
+    "3.0": 0.04
+   },
+   "per_pulse_MJ": {
+    "E_heat": 0.1993,
+    "E_fus": 0.06326,
+    "E_drv": 1.379,
+    "E_conv": 1.328,
+    "E_make": 0.08892,
+    "r": 0.8
+   }
+  }
+ }
+}

@@ -401,7 +401,7 @@ Breeding-zone mixes:
 **B1: ARC FLiBe blanket, Bae et al. 2022**[^bae][^ornl] (a published multi-code result: Attila4MC-MCNP, OpenMC-DAGMC and Shift-DAGMC, which agree on TBR to 0.05 %[^baeosti]) [X]
 - The case is rebuilt from the repo's existing case file reactor/neutronics/cases/bae2022.json through `run_case.design_from_case`. Both are imported, not edited.
 - Coupled heating is compared for the six regions Bae tabulates.
-- The table below is the mean ± sample SD of 4 seeds at 240 000 particles per batch (`results/review_b1_seeds.csv`, from `src/review_runs.py seeds`). `src/bench.py` runs the same case at lower statistics; its B1 rows in `results/bench.csv` are from before the geometry fix until that run is repeated.
+- The table below is the mean ± sample SD of 4 seeds at 240 000 particles per batch (`results/review_b1_seeds.csv`, from `src/review_runs.py seeds`). `src/bench.py` runs the same case at lower statistics. Its rerun after the geometry fix gives TBR 1.049 and $M$ 1.109 (`results/bench.csv`), inside the seed spread above.
 - The first version of this table read TBR 1.026 (2.6 % low). That came from a bug in the torus builder: OpenMC 0.16 `Polygon` made duplicate facets, which the geometry now merges (`merge_surfaces=True` in reactor/neutronics/tokamak.py). On the fixed geometry TBR is 0.4 % low.
 
 | Quantity | This work | Bae 2022 | Ratio |

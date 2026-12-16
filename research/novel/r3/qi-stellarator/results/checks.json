@@ -1,0 +1,82 @@
+{
+ "sigmav_10keV": {
+  "got": 1.1361654705836232e-22,
+  "ref": 1.14e-22,
+  "rel": -0.003363622295067259,
+  "tol": 0.005,
+  "ok": true,
+  "ref_source": "Heltemes, Moses, Santarius, UWFDM-1268 (2005) Table 6, Bosch-Hale D-T rate, 3 digits [X]; https://fti.neep.wisc.edu/fti.neep.wisc.edu/pdf/fdm1268.pdf"
+ },
+ "sigmav_20keV": {
+  "got": 4.330201895538215e-22,
+  "ref": 4.33e-22,
+  "rel": 4.662714508407717e-05,
+  "tol": 0.005,
+  "ok": true,
+  "ref_source": "Heltemes, Moses, Santarius, UWFDM-1268 (2005) Table 6, Bosch-Hale D-T rate, 3 digits [X]; https://fti.neep.wisc.edu/fti.neep.wisc.edu/pdf/fdm1268.pdf"
+ },
+ "p_ei_vs_NRL": {
+  "got": 53208.225578438876,
+  "ref": 54576.55363320754,
+  "rel": -0.02507171969789046,
+  "tol": 0.05,
+  "ok": true,
+  "ref_source": "NRL formulary equilibration rate"
+ },
+ "stix_15keV": {
+  "got": 0.23109288985235832,
+  "ref": 0.2310928898522429,
+  "rel": 4.993783164763954e-13,
+  "tol": 0.001,
+  "ok": true,
+  "ref_source": "numerical quadrature"
+ },
+ "one_over_nu_scaling_deep": {
+  "got": 3.996407363194492,
+  "ref": 4.0,
+  "rel": -0.0008981592013770356,
+  "tol": 0.02,
+  "ok": true,
+  "ref_source": "analytic 1/nu scaling eps^1.5 T^3.5"
+ },
+ "one_over_nu_scaling_3keV_plateau_bent": {
+  "got": 3.5414873929528277,
+  "ref": 4.0,
+  "rel": -0.11462815176179308,
+  "tol": 0.15,
+  "ok": true,
+  "ref_source": "analytic 1/nu scaling eps^1.5 T^3.5"
+ },
+ "power_balance_w7x_gas_cond_vs_sources": {
+  "got": 4.660291766888136,
+  "ref": 4.6603037854536336,
+  "rel": -2.5789231884454367e-06,
+  "tol": 0.01,
+  "ok": true,
+  "ref_source": "steady-state energy conservation (edge conducted = P_aux + P_alpha - P_rad)",
+  "Te0": 2.0615180034339016,
+  "Ti0": 1.1754222975806823,
+  "P_exch": 2.3114158645868024
+ },
+ "power_balance_w7x_gas_ion_flux_vs_exchange": {
+  "got": 2.311413835073724,
+  "ref": 2.3114158645868024,
+  "rel": -8.780389152418522e-07,
+  "tol": 0.01,
+  "ok": true,
+  "ref_source": "ions have no source on an ECRH-only shot: ion edge flux = integral of p_ei"
+ },
+ "power_balance_reactor_cond_vs_sources": {
+  "got": 587.8652541012781,
+  "ref": 587.8842339855037,
+  "rel": -3.2285070985738074e-05,
+  "tol": 0.01,
+  "ok": true,
+  "ref_source": "steady-state energy conservation, Stellaris machine, peaked n 2.2e20, P_aux 100 MW, alpha heating",
+  "Te0": 20.858601201267994,
+  "Ti0": 17.91944370111582,
+  "P_alpha": 597.0909397777674,
+  "P_exch": 110.07865345289306,
+  "converged": true
+ }
+}

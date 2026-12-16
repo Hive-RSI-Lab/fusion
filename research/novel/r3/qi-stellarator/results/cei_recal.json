@@ -1,0 +1,169 @@
+{
+ "note": "C_an refitted on the W7-X gas shot (f_ren 0.70) for each chi_e/chi_i; Stellaris machine, beta 2.76 %",
+ "w7x": {
+  "0.5": {
+   "C_an": 3.504184805886885,
+   "gas_Te0": 2.427989104787689,
+   "gas_Ti0": 1.122834560647041,
+   "gas_f_ren_abs": 0.6995713399951499
+  },
+  "1.0": {
+   "C_an": 2.4981001689105113,
+   "gas_Te0": 2.0621809863740173,
+   "gas_Ti0": 1.175736963913628,
+   "gas_f_ren_abs": 0.6999548750871222
+  },
+  "2.0": {
+   "C_an": 1.61575568755756,
+   "gas_Te0": 1.8570056189724704,
+   "gas_Ti0": 1.2331935304393546,
+   "gas_f_ren_abs": 0.7004585818827549
+  }
+ },
+ "curves": [
+  {
+   "model": "gas-cal c_ei 0.5",
+   "density": "flat c_ei=0.5",
+   "beta_min": 0.012804364217728273,
+   "beta_max": 0.03326334186097664,
+   "reaches_beta": true,
+   "f_ren_net_at_beta": 0.8030229861296456,
+   "P_aux_at_beta": 767.5822293629834,
+   "f_ren_net_at_beta_max": 0.8157374967924372,
+   "Q_eng_nominal_at_beta": 0.5250099629855522,
+   "P_net_at_beta": -852.4027341384972
+  },
+  {
+   "model": "gas-cal c_ei 0.5",
+   "density": "pellet c_pinch 0.0 c_ei=0.5",
+   "beta_min": 0.006312991135073105,
+   "beta_max": 0.029367327808251256,
+   "reaches_beta": true,
+   "f_ren_net_at_beta": 0.7483350320094282,
+   "P_aux_at_beta": 1048.6548579517778,
+   "f_ren_net_at_beta_max": 0.7518424717667822,
+   "Q_eng_nominal_at_beta": 0.3784506255054738,
+   "P_net_at_beta": -1458.2397568777328
+  },
+  {
+   "model": "gas-cal c_ei 0.5",
+   "density": "pellet c_pinch 1.0 c_ei=0.5",
+   "beta_min": 0.015480491937059098,
+   "beta_max": 0.04267103451209206,
+   "reaches_beta": true,
+   "f_ren_net_at_beta": 0.8539827274004185,
+   "P_aux_at_beta": 291.49742752559405,
+   "f_ren_net_at_beta_max": 0.8862081105574634,
+   "Q_eng_nominal_at_beta": 1.4477154697554127,
+   "P_net_at_beta": 403.73820282161137
+  },
+  {
+   "model": "gas-cal c_ei 0.5",
+   "density": "stellaris c_ei=0.5",
+   "beta_min": 0.0069628654366103914,
+   "beta_max": 0.03584557798805209,
+   "reaches_beta": true,
+   "f_ren_net_at_beta": 0.8248281860093415,
+   "P_aux_at_beta": 627.6450915242793,
+   "f_ren_net_at_beta_max": 0.8430136253573062,
+   "Q_eng_nominal_at_beta": 0.6632828930678417,
+   "P_net_at_beta": -514.0278392252349
+  },
+  {
+   "model": "gas-cal c_ei 1.0",
+   "density": "flat",
+   "beta_min": 0.006689740593798945,
+   "beta_max": 0.033270028142119996,
+   "reaches_beta": true,
+   "f_ren_net_at_beta": 0.7883320125557317,
+   "P_aux_at_beta": 747.8940316456872,
+   "f_ren_net_at_beta_max": 0.7895497344538249,
+   "Q_eng_nominal_at_beta": 0.6087997041146369,
+   "P_net_at_beta": -695.0277119803384
+  },
+  {
+   "model": "gas-cal c_ei 1.0",
+   "density": "pellet c_pinch 0.0",
+   "beta_min": 0.006532055693640854,
+   "beta_max": 0.029146733726522007,
+   "reaches_beta": true,
+   "f_ren_net_at_beta": 0.725298668973536,
+   "P_aux_at_beta": 1057.2220426512777,
+   "f_ren_net_at_beta_max": 0.7252181445787874,
+   "Q_eng_nominal_at_beta": 0.44660287287625566,
+   "P_net_at_beta": -1322.9844587872715
+  },
+  {
+   "model": "gas-cal c_ei 1.0",
+   "density": "pellet c_pinch 1.0",
+   "beta_min": 0.016961794105295937,
+   "beta_max": 0.04329741081040811,
+   "reaches_beta": true,
+   "f_ren_net_at_beta": 0.8494024597746186,
+   "P_aux_at_beta": 254.39232918650097,
+   "f_ren_net_at_beta_max": 0.8513660812912072,
+   "Q_eng_nominal_at_beta": 1.6692700941079892,
+   "P_net_at_beta": 564.5511193766199
+  },
+  {
+   "model": "gas-cal c_ei 1.0",
+   "density": "stellaris",
+   "beta_min": 0.007228123008045711,
+   "beta_max": 0.035981503407670784,
+   "reaches_beta": true,
+   "f_ren_net_at_beta": 0.8132231993144478,
+   "P_aux_at_beta": 596.6621197826589,
+   "f_ren_net_at_beta_max": 0.8149639512413379,
+   "Q_eng_nominal_at_beta": 0.7665899452552304,
+   "P_net_at_beta": -346.3737739911064
+  },
+  {
+   "model": "gas-cal c_ei 2.0",
+   "density": "flat c_ei=2",
+   "beta_min": 0.006922026796796756,
+   "beta_max": 0.03385552631995515,
+   "reaches_beta": true,
+   "f_ren_net_at_beta": 0.7820152915302887,
+   "P_aux_at_beta": 714.3425678817621,
+   "f_ren_net_at_beta_max": 0.7776603793287646,
+   "Q_eng_nominal_at_beta": 0.6963852243790304,
+   "P_net_at_beta": -524.7879935784558
+  },
+  {
+   "model": "gas-cal c_ei 2.0",
+   "density": "pellet c_pinch 0.0 c_ei=2",
+   "beta_min": 0.006748292411451092,
+   "beta_max": 0.029463263744516802,
+   "reaches_beta": true,
+   "f_ren_net_at_beta": 0.7149317393234973,
+   "P_aux_at_beta": 1025.4221778353558,
+   "f_ren_net_at_beta_max": 0.713057212163199,
+   "Q_eng_nominal_at_beta": 0.5240240611481237,
+   "P_net_at_beta": -1119.7514825221415
+  },
+  {
+   "model": "gas-cal c_ei 2.0",
+   "density": "pellet c_pinch 1.0 c_ei=2",
+   "beta_min": 0.018861703683606554,
+   "beta_max": 0.04486258775211487,
+   "reaches_beta": true,
+   "f_ren_net_at_beta": 0.8474401640441023,
+   "P_aux_at_beta": 206.57885535830087,
+   "f_ren_net_at_beta_max": 0.837393928539772,
+   "Q_eng_nominal_at_beta": 1.9670775681471924,
+   "P_net_at_beta": 737.1454705717649
+  },
+  {
+   "model": "gas-cal c_ei 2.0",
+   "density": "stellaris c_ei=2",
+   "beta_min": 0.007485785446153599,
+   "beta_max": 0.036816050346544955,
+   "reaches_beta": true,
+   "f_ren_net_at_beta": 0.8082530178644277,
+   "P_aux_at_beta": 553.5099431991869,
+   "f_ren_net_at_beta_max": 0.8027155045572426,
+   "Q_eng_nominal_at_beta": 0.8795820286034912,
+   "P_net_at_beta": -170.30279242848974
+  }
+ ]
+}

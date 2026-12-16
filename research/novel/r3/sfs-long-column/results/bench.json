@@ -1,0 +1,213 @@
+{
+ "verdict_point": {
+  "fuze": {
+   "t_sw_us": [
+    1.0,
+    2.0,
+    5.0,
+    10.0
+   ],
+   "floorC_r3": [
+    0.63,
+    0.627,
+    0.622,
+    0.616
+   ],
+   "floorF_r3": [
+    1.14,
+    1.153,
+    1.195,
+    1.263
+   ],
+   "valid_r3": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "closure": [
+    -0.0031,
+    -0.0017,
+    -0.00069,
+    -0.00033
+   ],
+   "r2_review_floorC": [
+    0.63,
+    0.63,
+    0.62,
+    0.62
+   ],
+   "r2_review_floorF": [
+    1.14,
+    1.15,
+    1.19,
+    1.26
+   ]
+  },
+  "anchor": {
+   "t_sw_us": [
+    1.0,
+    2.0,
+    5.0,
+    10.0
+   ],
+   "floorC_r3": [
+    1.844,
+    1.844,
+    1.855,
+    1.883
+   ],
+   "floorF_r3": [
+    3.107,
+    3.146,
+    3.28,
+    3.501
+   ],
+   "valid_r3": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "closure": [
+    -0.003,
+    -0.0016,
+    -0.00066,
+    -0.00031
+   ],
+   "r2_review_floorC": [
+    1.84,
+    1.84,
+    1.86,
+    1.88
+   ],
+   "r2_review_floorF": [
+    3.11,
+    3.15,
+    3.28,
+    3.5
+   ]
+  }
+ },
+ "levitt_dd": {
+  "inputs": {
+   "I": 250000.0,
+   "a": 0.006,
+   "n": 5e+22,
+   "T": 1.5,
+   "ell": 0.3
+  },
+  "paper_thermal_estimate_n_per_us": 40000000.0,
+  "paper_measured_n_per_us": 30000000.0,
+  "r3_thermal_n_per_us": 35100000.0,
+  "ratio_r3_to_paper_estimate": 0.88,
+  "NL_measured": 5.65e+18,
+  "NL_bennett_at_1p5keV": 6.5e+18,
+  "floor_at_measured_N_T": {
+   "fuze": {
+    "a_floor_mm": 2.11,
+    "rate_n_per_us": 283000000.0,
+    "ratio_to_measured_3e7": 9.44
+   },
+   "anchor": {
+    "a_floor_mm": 0.64,
+    "rate_n_per_us": 3070000000.0,
+    "ratio_to_measured_3e7": 102.49
+   },
+   "meas": {
+    "a_floor_mm": 6.0,
+    "rate_n_per_us": 35100000.0,
+    "ratio_to_measured_3e7": 1.17
+   }
+  }
+ },
+ "K_table": [
+  {
+   "state": "FuZE 2019 (Zhang PRL 122 135001), 200 kA, 1 keV, a 3 mm [M]; r2 FuZE adiabat",
+   "I_kA": 200.0,
+   "T_keV": 1.0,
+   "a_mm": 3.0,
+   "N_per_m": 6.2e+18,
+   "N_bennett_per_m": 6.24e+18,
+   "K_over_K_FUZE": 1.0
+  },
+  {
+   "state": "FuZE 2024 (Levitt PRL 132 155101), 250 kA, 1.5 keV, a 3 mm (low end of 3-10 mm) [M]",
+   "I_kA": 250.0,
+   "T_keV": 1.5,
+   "a_mm": 3.0,
+   "N_per_m": 5.65e+18,
+   "N_bennett_per_m": 6.5e+18,
+   "K_over_K_FUZE": 1.595
+  },
+  {
+   "state": "FuZE 2024 (Levitt), 250 kA, 1.5 keV, a 6 mm (Gaussian fit) [M]; r3 measured adiabat",
+   "I_kA": 250.0,
+   "T_keV": 1.5,
+   "a_mm": 6.0,
+   "N_per_m": 5.65e+18,
+   "N_bennett_per_m": 6.5e+18,
+   "K_over_K_FUZE": 4.019
+  },
+  {
+   "state": "FuZE 2024 (Levitt), 250 kA, 1.5 keV, a 10 mm (high end) [M]",
+   "I_kA": 250.0,
+   "T_keV": 1.5,
+   "a_mm": 10.0,
+   "N_per_m": 5.65e+18,
+   "N_bennett_per_m": 6.5e+18,
+   "K_over_K_FUZE": 7.942
+  },
+  {
+   "state": "FuZE-Q (Kube 2026 abstract), Te 20 eV, a 1 cm, n 8e22 [M]; current 40 kA unverified, K does not use it",
+   "I_kA": 40.0,
+   "T_keV": 0.02,
+   "a_mm": 10.0,
+   "N_per_m": 2.51e+19,
+   "N_bennett_per_m": 1.25e+19,
+   "K_over_K_FUZE": 0.039
+  },
+  {
+   "state": "Shumlak 2 MA, 32 keV, a 120 um reactor point [X]; r2 anchor adiabat",
+   "I_kA": 2000.0,
+   "T_keV": 32.0,
+   "a_mm": 0.12000000000000001,
+   "N_per_m": 1.95e+19,
+   "N_bennett_per_m": 1.95e+19,
+   "K_over_K_FUZE": 0.204
+  }
+ ],
+ "K_over_K_FUZE": {
+  "fuze": 1.0,
+  "anchor": 0.2039,
+  "meas": 4.0189
+ },
+ "traj_fuze_like": {
+  "inputs": "I_pk 250 kA, ell 0.3 m, T_pk 1.5 keV, tau 2 us, t_sw 1 us, f_end 0.2 (D-T model)",
+  "measured_radius_mm": [
+   3,
+   10
+  ],
+  "measured_fit_mm": 6,
+  "by_adiabat": {
+   "fuze": {
+    "a_flat_min_mm": 2.25,
+    "a_flat_max_mm": 2.25,
+    "a_pk_ad_mm": 2.27,
+    "E_make_J": 1879.0
+   },
+   "meas": {
+    "a_flat_min_mm": 6.42,
+    "a_flat_max_mm": 6.42,
+    "a_pk_ad_mm": 6.43,
+    "E_make_J": 1984.5
+   },
+   "anchor": {
+    "a_flat_min_mm": 0.68,
+    "a_flat_max_mm": 0.68,
+    "a_pk_ad_mm": 0.69,
+    "E_make_J": 1593.5
+   }
+  }
+ }
+}

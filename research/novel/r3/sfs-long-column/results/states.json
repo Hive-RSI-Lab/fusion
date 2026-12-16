@@ -1,0 +1,1359 @@
+{
+ "K_local": [
+  {
+   "state": "FuZE 2019, density peak 1.1e23, T 1 keV",
+   "T_keV": 1.0,
+   "n_m3": 1.1e+23,
+   "K_over_K_FUZE": 1.584,
+   "tag": "[M]"
+  },
+  {
+   "state": "FuZE 2019, density peak 1.1e23, T 2 keV",
+   "T_keV": 2.0,
+   "n_m3": 1.1e+23,
+   "K_over_K_FUZE": 3.168,
+   "tag": "[M]"
+  },
+  {
+   "state": "FuZE 2024 Levitt, 5e22, 1.5 keV (paper yield state)",
+   "T_keV": 1.5,
+   "n_m3": 5e+22,
+   "K_over_K_FUZE": 4.019,
+   "tag": "[M]"
+  },
+  {
+   "state": "FuZE 2024 Levitt, 1e23, 1.5 keV",
+   "T_keV": 1.5,
+   "n_m3": 1e+23,
+   "K_over_K_FUZE": 2.532,
+   "tag": "[M]"
+  },
+  {
+   "state": "FuZE 2024 Goyon, peak 4.9e23 with peak 2.25 keV",
+   "T_keV": 2.25,
+   "n_m3": 4.9e+23,
+   "K_over_K_FUZE": 1.316,
+   "tag": "[M], peaks may not coincide"
+  },
+  {
+   "state": "FuZE-Q 2026, 8e22, 20 eV",
+   "T_keV": 0.02,
+   "n_m3": 8e+22,
+   "K_over_K_FUZE": 0.039,
+   "tag": "[M], cold"
+  },
+  {
+   "state": "FuZE-3 2025, 3e24, T = p_e/n",
+   "T_keV": 1.727,
+   "n_m3": 3e+24,
+   "K_over_K_FUZE": 0.302,
+   "tag": "[M] n and p_e"
+  },
+  {
+   "state": "FuZE-3 2025, 5e24, T = p_e/n",
+   "T_keV": 1.036,
+   "n_m3": 5e+24,
+   "K_over_K_FUZE": 0.129,
+   "tag": "[M] n and p_e"
+  },
+  {
+   "state": "r2 FuZE floor (Bennett N at 200 kA, 1 keV, 3 mm)",
+   "T_keV": 1.0,
+   "n_m3": 2.19e+23,
+   "K_over_K_FUZE": 1.0,
+   "tag": "[N] construction"
+  },
+  {
+   "state": "r2 anchor (Shumlak 2 MA, 32 keV, 120 um)",
+   "T_keV": 32.0,
+   "n_m3": 4.31e+26,
+   "K_over_K_FUZE": 0.204,
+   "tag": "[X]"
+  }
+ ],
+ "flow": {
+  "v_km_s": {
+   "FuZE-Q release, approaching 500,000 mph": 223.5,
+   "FuZE-Q Kube, edge, nearly 200 km/s": 200.0,
+   "FuZE-Q Kube, axis, about 50 km/s": 50.0
+  },
+  "f_end_if_1keV_D": {
+   "FuZE-Q release, approaching 500,000 mph": 0.511,
+   "FuZE-Q Kube, edge, nearly 200 km/s": 0.457,
+   "FuZE-Q Kube, axis, about 50 km/s": 0.114
+  },
+  "f_end_at_FuZE-Q_20eV_D": {
+   "FuZE-Q release, approaching 500,000 mph": 3.61,
+   "FuZE-Q Kube, edge, nearly 200 km/s": 3.23,
+   "FuZE-Q Kube, axis, about 50 km/s": 0.81
+  },
+  "v_A_DT_48keV_km_s": 2712,
+  "v_at_f0.51_48keV_km_s": 1383
+ },
+ "f_end_scan": {
+  "fuze|f0.2": {
+   "n_valid": 198,
+   "QC_r0.8": 1.355,
+   "QC_at": "7 m, 3 MA, tau 10, t_sw 10 us, 48 keV",
+   "Qeng_nom": 1.036,
+   "Pnet_nom_MWe": 13.6,
+   "f_Hz": 10.0,
+   "Qeng_adv": 0.232,
+   "Pnet_adv_MWe": -523.0,
+   "plant_at": "8 m, 3 MA, tau 10, t_sw 10 us, 32 keV"
+  },
+  "fuze|f0.51": {
+   "n_valid": 198,
+   "QC_r0.8": 1.138,
+   "QC_at": "10 m, 2 MA, tau 10, t_sw 10 us, 48 keV",
+   "Qeng_nom": 0.698,
+   "Pnet_nom_MWe": -153.2,
+   "f_Hz": 10.0,
+   "Qeng_adv": 0.242,
+   "Pnet_adv_MWe": -525.8,
+   "plant_at": "10 m, 2 MA, tau 10, t_sw 10 us, 48 keV"
+  },
+  "fuze|f0.75": {
+   "n_valid": 196,
+   "QC_r0.8": 1.004,
+   "QC_at": "10 m, 2 MA, tau 10, t_sw 10 us, 48 keV",
+   "Qeng_nom": 0.565,
+   "Pnet_nom_MWe": -302.3,
+   "f_Hz": 10.0,
+   "Qeng_adv": 0.224,
+   "Pnet_adv_MWe": -684.6,
+   "plant_at": "10 m, 2 MA, tau 10, t_sw 10 us, 48 keV"
+  },
+  "fuze|f1.0": {
+   "n_valid": 184,
+   "QC_r0.8": 0.869,
+   "QC_at": "10 m, 2 MA, tau 10, t_sw 10 us, 48 keV",
+   "Qeng_nom": 0.46,
+   "Pnet_nom_MWe": -506.2,
+   "f_Hz": 10.0,
+   "Qeng_adv": 0.202,
+   "Pnet_adv_MWe": -895.9,
+   "plant_at": "10 m, 2 MA, tau 10, t_sw 10 us, 48 keV"
+  },
+  "anchor|f0.2": {
+   "n_valid": 233,
+   "QC_r0.8": 3.85,
+   "QC_at": "1 m, 8 MA, tau 10, t_sw 10 us, 48 keV",
+   "Qeng_nom": 2.404,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 1.57,
+   "Qeng_adv": 0.73,
+   "Pnet_adv_MWe": -41.2,
+   "plant_at": "2 m, 4 MA, tau 10, t_sw 10 us, 48 keV"
+  },
+  "anchor|f0.51": {
+   "n_valid": 229,
+   "QC_r0.8": 3.426,
+   "QC_at": "2 m, 6 MA, tau 10, t_sw 10 us, 48 keV",
+   "Qeng_nom": 2.176,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 1.378,
+   "Qeng_adv": 0.647,
+   "Pnet_adv_MWe": -65.7,
+   "plant_at": "4 m, 3 MA, tau 10, t_sw 10 us, 48 keV"
+  },
+  "anchor|f0.75": {
+   "n_valid": 228,
+   "QC_r0.8": 3.147,
+   "QC_at": "3 m, 4 MA, tau 10, t_sw 10 us, 48 keV",
+   "Qeng_nom": 1.929,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 1.99,
+   "Qeng_adv": 0.594,
+   "Pnet_adv_MWe": -101.1,
+   "plant_at": "8 m, 2 MA, tau 10, t_sw 10 us, 48 keV"
+  },
+  "anchor|f1.0": {
+   "n_valid": 222,
+   "QC_r0.8": 2.797,
+   "QC_at": "5 m, 3 MA, tau 10, t_sw 10 us, 48 keV",
+   "Qeng_nom": 1.732,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 7.33,
+   "Qeng_adv": 0.528,
+   "Pnet_adv_MWe": -115.6,
+   "plant_at": "10 m, 1 MA, tau 10, t_sw 10 us, 32 keV"
+  },
+  "meas|f0.2": {
+   "n_valid": 218,
+   "QC_r0.8": 0.767,
+   "QC_at": "10 m, 2 MA, tau 10, t_sw 10 us, 48 keV",
+   "Qeng_nom": 0.299,
+   "Pnet_nom_MWe": -308.5,
+   "f_Hz": 10.0,
+   "Qeng_adv": 0.119,
+   "Pnet_adv_MWe": -573.5,
+   "plant_at": "8 m, 3 MA, tau 10, t_sw 10 us, 48 keV"
+  },
+  "meas|f0.51": {
+   "n_valid": 216,
+   "QC_r0.8": 0.684,
+   "QC_at": "10 m, 1 MA, tau 3, t_sw 5 us, 48 keV",
+   "Qeng_nom": 0.242,
+   "Pnet_nom_MWe": -324.6,
+   "f_Hz": 10.0,
+   "Qeng_adv": 0.133,
+   "Pnet_adv_MWe": -479.7,
+   "plant_at": "10 m, 2 MA, tau 10, t_sw 10 us, 48 keV"
+  },
+  "meas|f0.75": {
+   "n_valid": 204,
+   "QC_r0.8": 0.64,
+   "QC_at": "10 m, 1 MA, tau 3, t_sw 5 us, 48 keV",
+   "Qeng_nom": 0.214,
+   "Pnet_nom_MWe": -484.5,
+   "f_Hz": 10.0,
+   "Qeng_adv": 0.137,
+   "Pnet_adv_MWe": -637.9,
+   "plant_at": "10 m, 2 MA, tau 10, t_sw 10 us, 48 keV"
+  },
+  "meas|f1.0": {
+   "n_valid": 192,
+   "QC_r0.8": 0.59,
+   "QC_at": "10 m, 1 MA, tau 3, t_sw 5 us, 48 keV",
+   "Qeng_nom": 0.188,
+   "Pnet_nom_MWe": -697.2,
+   "f_Hz": 10.0,
+   "Qeng_adv": 0.133,
+   "Pnet_adv_MWe": -849.1,
+   "plant_at": "10 m, 2 MA, tau 10, t_sw 10 us, 48 keV"
+  }
+ },
+ "MBLK_scan": {
+  "fuze|M1.0": {
+   "n_valid": 198,
+   "QC_r0.8": 1.077,
+   "QC_at": "10 m, 2 MA, tau 10, t_sw 10 us, 48 keV",
+   "Qeng_nom": 0.643,
+   "Pnet_nom_MWe": -179.5,
+   "f_Hz": 10.0,
+   "Qeng_adv": 0.229,
+   "Pnet_adv_MWe": -531.3,
+   "plant_at": "10 m, 2 MA, tau 10, t_sw 10 us, 48 keV"
+  },
+  "fuze|M1.15": {
+   "n_valid": 198,
+   "QC_r0.8": 1.138,
+   "QC_at": "10 m, 2 MA, tau 10, t_sw 10 us, 48 keV",
+   "Qeng_nom": 0.698,
+   "Pnet_nom_MWe": -153.2,
+   "f_Hz": 10.0,
+   "Qeng_adv": 0.242,
+   "Pnet_adv_MWe": -525.8,
+   "plant_at": "10 m, 2 MA, tau 10, t_sw 10 us, 48 keV"
+  },
+  "fuze|M1.41": {
+   "n_valid": 198,
+   "QC_r0.8": 1.241,
+   "QC_at": "10 m, 2 MA, tau 10, t_sw 10 us, 48 keV",
+   "Qeng_nom": 0.791,
+   "Pnet_nom_MWe": -107.6,
+   "f_Hz": 10.0,
+   "Qeng_adv": 0.265,
+   "Pnet_adv_MWe": -516.2,
+   "plant_at": "10 m, 2 MA, tau 10, t_sw 10 us, 48 keV"
+  },
+  "anchor|M1.0": {
+   "n_valid": 229,
+   "QC_r0.8": 3.153,
+   "QC_at": "2 m, 6 MA, tau 10, t_sw 10 us, 48 keV",
+   "Qeng_nom": 2.043,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 1.627,
+   "Qeng_adv": 0.603,
+   "Pnet_adv_MWe": -85.5,
+   "plant_at": "4 m, 3 MA, tau 10, t_sw 10 us, 48 keV"
+  },
+  "anchor|M1.15": {
+   "n_valid": 229,
+   "QC_r0.8": 3.426,
+   "QC_at": "2 m, 6 MA, tau 10, t_sw 10 us, 48 keV",
+   "Qeng_nom": 2.176,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 1.378,
+   "Qeng_adv": 0.647,
+   "Pnet_adv_MWe": -65.7,
+   "plant_at": "4 m, 3 MA, tau 10, t_sw 10 us, 48 keV"
+  },
+  "anchor|M1.41": {
+   "n_valid": 229,
+   "QC_r0.8": 3.878,
+   "QC_at": "2 m, 6 MA, tau 10, t_sw 10 us, 48 keV",
+   "Qeng_nom": 2.379,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 1.088,
+   "Qeng_adv": 0.719,
+   "Pnet_adv_MWe": -42.7,
+   "plant_at": "4 m, 3 MA, tau 10, t_sw 10 us, 48 keV"
+  },
+  "meas|M1.0": {
+   "n_valid": 216,
+   "QC_r0.8": 0.679,
+   "QC_at": "10 m, 1 MA, tau 3, t_sw 5 us, 48 keV",
+   "Qeng_nom": 0.232,
+   "Pnet_nom_MWe": -328.7,
+   "f_Hz": 10.0,
+   "Qeng_adv": 0.13,
+   "Pnet_adv_MWe": -480.4,
+   "plant_at": "10 m, 2 MA, tau 10, t_sw 10 us, 48 keV"
+  },
+  "meas|M1.15": {
+   "n_valid": 216,
+   "QC_r0.8": 0.684,
+   "QC_at": "10 m, 1 MA, tau 3, t_sw 5 us, 48 keV",
+   "Qeng_nom": 0.242,
+   "Pnet_nom_MWe": -324.6,
+   "f_Hz": 10.0,
+   "Qeng_adv": 0.133,
+   "Pnet_adv_MWe": -479.7,
+   "plant_at": "10 m, 2 MA, tau 10, t_sw 10 us, 48 keV"
+  },
+  "meas|M1.41": {
+   "n_valid": 216,
+   "QC_r0.8": 0.692,
+   "QC_at": "10 m, 1 MA, tau 3, t_sw 5 us, 48 keV",
+   "Qeng_nom": 0.26,
+   "Pnet_nom_MWe": -317.8,
+   "f_Hz": 10.0,
+   "Qeng_adv": 0.137,
+   "Pnet_adv_MWe": -478.6,
+   "plant_at": "10 m, 2 MA, tau 10, t_sw 10 us, 48 keV"
+  }
+ },
+ "fuze3_hold": {
+  "K 0.302|tau 1 us|t_sw 2 us": {
+   "n_valid": 8,
+   "QC_r0.8": 1.061,
+   "QC_at": "3 m, 1 MA, tau 1, t_sw 2 us, 48 keV",
+   "Qeng_nom": 0.525,
+   "Pnet_nom_MWe": -65.2,
+   "f_Hz": 10.0,
+   "Qeng_adv": 0.201,
+   "Pnet_adv_MWe": -144.3,
+   "plant_at": "1 m, 3 MA, tau 1, t_sw 2 us, 48 keV"
+  },
+  "K 0.302|tau 1 us|t_sw 10 us": {
+   "n_valid": 67,
+   "QC_r0.8": 1.906,
+   "QC_at": "3 m, 6 MA, tau 1, t_sw 10 us, 48 keV",
+   "Qeng_nom": 1.569,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 8.942,
+   "Qeng_adv": 0.383,
+   "Pnet_adv_MWe": -230.2,
+   "plant_at": "7 m, 2 MA, tau 1, t_sw 10 us, 48 keV"
+  },
+  "K 0.302|tau 10 us|t_sw 2 us": {
+   "n_valid": 8,
+   "QC_r0.8": 1.556,
+   "QC_at": "3 m, 1 MA, tau 10, t_sw 2 us, 32 keV",
+   "Qeng_nom": 0.889,
+   "Pnet_nom_MWe": -9.3,
+   "f_Hz": 10.0,
+   "Qeng_adv": 0.328,
+   "Pnet_adv_MWe": -69.1,
+   "plant_at": "3 m, 1 MA, tau 10, t_sw 2 us, 32 keV"
+  },
+  "K 0.302|tau 10 us|t_sw 10 us": {
+   "n_valid": 67,
+   "QC_r0.8": 2.873,
+   "QC_at": "3 m, 6 MA, tau 10, t_sw 10 us, 48 keV",
+   "Qeng_nom": 1.99,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 1.532,
+   "Qeng_adv": 0.555,
+   "Pnet_adv_MWe": -96.8,
+   "plant_at": "6 m, 3 MA, tau 10, t_sw 10 us, 48 keV"
+  },
+  "K 0.129|tau 1 us|t_sw 2 us": {
+   "n_valid": 10,
+   "QC_r0.8": 1.839,
+   "QC_at": "1 m, 3 MA, tau 1, t_sw 2 us, 48 keV",
+   "Qeng_nom": 1.331,
+   "Pnet_nom_MWe": 39.1,
+   "f_Hz": 10.0,
+   "Qeng_adv": 0.371,
+   "Pnet_adv_MWe": -127.6,
+   "plant_at": "1 m, 3 MA, tau 1, t_sw 2 us, 48 keV"
+  },
+  "K 0.129|tau 1 us|t_sw 10 us": {
+   "n_valid": 69,
+   "QC_r0.8": 3.172,
+   "QC_at": "1 m, 6 MA, tau 1, t_sw 10 us, 48 keV",
+   "Qeng_nom": 2.009,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 3.605,
+   "Qeng_adv": 0.62,
+   "Pnet_adv_MWe": -73.2,
+   "plant_at": "2 m, 3 MA, tau 1, t_sw 10 us, 48 keV"
+  },
+  "K 0.129|tau 10 us|t_sw 2 us": {
+   "n_valid": 10,
+   "QC_r0.8": 3.402,
+   "QC_at": "1 m, 3 MA, tau 10, t_sw 2 us, 32 keV",
+   "Qeng_nom": 1.905,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 3.244,
+   "Qeng_adv": 0.516,
+   "Pnet_adv_MWe": -91.4,
+   "plant_at": "1 m, 3 MA, tau 10, t_sw 2 us, 32 keV"
+  },
+  "K 0.129|tau 10 us|t_sw 10 us": {
+   "n_valid": 69,
+   "QC_r0.8": 4.15,
+   "QC_at": "1 m, 6 MA, tau 10, t_sw 10 us, 48 keV",
+   "Qeng_nom": 2.308,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 1.278,
+   "Qeng_adv": 0.793,
+   "Pnet_adv_MWe": -36.9,
+   "plant_at": "3 m, 3 MA, tau 10, t_sw 10 us, 48 keV"
+  }
+ },
+ "favourable": {
+  "K 1|tau 10 us|driver 0.5|r 0.8": {
+   "n_valid": 162,
+   "QC_r0.8": 1.339,
+   "QC_at": "10 m, 4 MA, tau 10, t_sw 20 us, 48 keV",
+   "Qeng_nom": 0.872,
+   "Pnet_nom_MWe": -251.0,
+   "f_Hz": 10.0,
+   "Qeng_adv": 0.283,
+   "Pnet_adv_MWe": -2056.5,
+   "plant_at": "10 m, 4 MA, tau 10, t_sw 20 us, 48 keV"
+  },
+  "K 1|tau 10 us|driver 0.9|r 0.8": {
+   "n_valid": 162,
+   "QC_r0.8": 1.339,
+   "QC_at": "10 m, 4 MA, tau 10, t_sw 20 us, 48 keV",
+   "Qeng_nom": 1.097,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 6.665,
+   "Qeng_adv": 0.282,
+   "Pnet_adv_MWe": -1374.6,
+   "plant_at": "10 m, 4 MA, tau 10, t_sw 20 us, 48 keV"
+  },
+  "K 1|tau 10 us|driver 0.9|r 0.9": {
+   "n_valid": 162,
+   "QC_r0.8": 1.339,
+   "QC_at": "10 m, 4 MA, tau 10, t_sw 20 us, 48 keV",
+   "Qeng_nom": 1.161,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 4.231,
+   "Qeng_adv": 0.282,
+   "Pnet_adv_MWe": -876.2,
+   "plant_at": "10 m, 4 MA, tau 10, t_sw 20 us, 48 keV"
+  },
+  "K 1|tau 30 us|driver 0.5|r 0.8": {
+   "n_valid": 162,
+   "QC_r0.8": 1.567,
+   "QC_at": "10 m, 4 MA, tau 30, t_sw 20 us, 48 keV",
+   "Qeng_nom": 0.96,
+   "Pnet_nom_MWe": -143.2,
+   "f_Hz": 10.0,
+   "Qeng_adv": 0.341,
+   "Pnet_adv_MWe": -3225.8,
+   "plant_at": "10 m, 4 MA, tau 30, t_sw 20 us, 48 keV"
+  },
+  "K 1|tau 30 us|driver 0.9|r 0.8": {
+   "n_valid": 162,
+   "QC_r0.8": 1.567,
+   "QC_at": "10 m, 4 MA, tau 30, t_sw 20 us, 48 keV",
+   "Qeng_nom": 1.159,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 2.129,
+   "Qeng_adv": 0.338,
+   "Pnet_adv_MWe": -696.2,
+   "plant_at": "10 m, 4 MA, tau 30, t_sw 20 us, 48 keV"
+  },
+  "K 1|tau 30 us|driver 0.9|r 0.9": {
+   "n_valid": 162,
+   "QC_r0.8": 1.567,
+   "QC_at": "10 m, 4 MA, tau 30, t_sw 20 us, 48 keV",
+   "Qeng_nom": 1.195,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 1.795,
+   "Qeng_adv": 0.337,
+   "Pnet_adv_MWe": -588.5,
+   "plant_at": "10 m, 4 MA, tau 30, t_sw 20 us, 48 keV"
+  },
+  "K 1|tau 100 us|driver 0.5|r 0.8": {
+   "n_valid": 162,
+   "QC_r0.8": 1.819,
+   "QC_at": "10 m, 4 MA, tau 100, t_sw 20 us, 48 keV",
+   "Qeng_nom": 1.022,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 5.006,
+   "Qeng_adv": 0.389,
+   "Pnet_adv_MWe": -3671.1,
+   "plant_at": "10 m, 4 MA, tau 100, t_sw 20 us, 48 keV"
+  },
+  "K 1|tau 100 us|driver 0.9|r 0.8": {
+   "n_valid": 162,
+   "QC_r0.8": 1.819,
+   "QC_at": "10 m, 4 MA, tau 100, t_sw 20 us, 48 keV",
+   "Qeng_nom": 1.221,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 0.778,
+   "Qeng_adv": 0.359,
+   "Pnet_adv_MWe": -465.1,
+   "plant_at": "10 m, 4 MA, tau 100, t_sw 20 us, 32 keV"
+  },
+  "K 1|tau 100 us|driver 0.9|r 0.9": {
+   "n_valid": 162,
+   "QC_r0.8": 1.819,
+   "QC_at": "10 m, 4 MA, tau 100, t_sw 20 us, 48 keV",
+   "Qeng_nom": 1.239,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 0.732,
+   "Qeng_adv": 0.359,
+   "Pnet_adv_MWe": -438.1,
+   "plant_at": "10 m, 4 MA, tau 100, t_sw 20 us, 32 keV"
+  },
+  "K 0.204|tau 10 us|driver 0.5|r 0.8": {
+   "n_valid": 165,
+   "QC_r0.8": 3.793,
+   "QC_at": "2 m, 6 MA, tau 10, t_sw 20 us, 48 keV",
+   "Qeng_nom": 2.212,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 0.976,
+   "Qeng_adv": 0.67,
+   "Pnet_adv_MWe": -54.9,
+   "plant_at": "4 m, 3 MA, tau 10, t_sw 20 us, 48 keV"
+  },
+  "K 0.204|tau 10 us|driver 0.9|r 0.8": {
+   "n_valid": 165,
+   "QC_r0.8": 3.793,
+   "QC_at": "2 m, 6 MA, tau 10, t_sw 20 us, 48 keV",
+   "Qeng_nom": 2.842,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 0.852,
+   "Qeng_adv": 0.735,
+   "Pnet_adv_MWe": -40.1,
+   "plant_at": "5 m, 3 MA, tau 10, t_sw 20 us, 48 keV"
+  },
+  "K 0.204|tau 10 us|driver 0.9|r 0.9": {
+   "n_valid": 165,
+   "QC_r0.8": 3.793,
+   "QC_at": "2 m, 6 MA, tau 10, t_sw 20 us, 48 keV",
+   "Qeng_nom": 3.009,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 1.324,
+   "Qeng_adv": 0.681,
+   "Pnet_adv_MWe": -61.5,
+   "plant_at": "10 m, 2 MA, tau 10, t_sw 20 us, 48 keV"
+  },
+  "K 0.204|tau 30 us|driver 0.5|r 0.8": {
+   "n_valid": 165,
+   "QC_r0.8": 4.64,
+   "QC_at": "4 m, 3 MA, tau 30, t_sw 10 us, 48 keV",
+   "Qeng_nom": 2.439,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 0.453,
+   "Qeng_adv": 0.764,
+   "Pnet_adv_MWe": -37.2,
+   "plant_at": "5 m, 3 MA, tau 30, t_sw 20 us, 48 keV"
+  },
+  "K 0.204|tau 30 us|driver 0.9|r 0.8": {
+   "n_valid": 165,
+   "QC_r0.8": 4.64,
+   "QC_at": "4 m, 3 MA, tau 30, t_sw 10 us, 48 keV",
+   "Qeng_nom": 3.073,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 0.396,
+   "Qeng_adv": 0.76,
+   "Pnet_adv_MWe": -33.2,
+   "plant_at": "5 m, 3 MA, tau 30, t_sw 20 us, 48 keV"
+  },
+  "K 0.204|tau 30 us|driver 0.9|r 0.9": {
+   "n_valid": 165,
+   "QC_r0.8": 4.64,
+   "QC_at": "4 m, 3 MA, tau 30, t_sw 10 us, 48 keV",
+   "Qeng_nom": 3.147,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 0.391,
+   "Qeng_adv": 0.76,
+   "Pnet_adv_MWe": -32.9,
+   "plant_at": "5 m, 3 MA, tau 30, t_sw 20 us, 48 keV"
+  },
+  "K 0.204|tau 100 us|driver 0.5|r 0.8": {
+   "n_valid": 165,
+   "QC_r0.8": 5.985,
+   "QC_at": "5 m, 3 MA, tau 100, t_sw 20 us, 48 keV",
+   "Qeng_nom": 2.616,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 0.154,
+   "Qeng_adv": 0.78,
+   "Pnet_adv_MWe": -32.2,
+   "plant_at": "5 m, 3 MA, tau 100, t_sw 20 us, 48 keV"
+  },
+  "K 0.204|tau 100 us|driver 0.9|r 0.8": {
+   "n_valid": 165,
+   "QC_r0.8": 5.985,
+   "QC_at": "5 m, 3 MA, tau 100, t_sw 20 us, 48 keV",
+   "Qeng_nom": 3.236,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 0.138,
+   "Qeng_adv": 0.777,
+   "Pnet_adv_MWe": -29.3,
+   "plant_at": "5 m, 3 MA, tau 100, t_sw 20 us, 48 keV"
+  },
+  "K 0.204|tau 100 us|driver 0.9|r 0.9": {
+   "n_valid": 165,
+   "QC_r0.8": 5.985,
+   "QC_at": "5 m, 3 MA, tau 100, t_sw 20 us, 48 keV",
+   "Qeng_nom": 3.264,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 0.137,
+   "Qeng_adv": 0.776,
+   "Pnet_adv_MWe": -29.2,
+   "plant_at": "5 m, 3 MA, tau 100, t_sw 20 us, 48 keV"
+  },
+  "K 0.129|tau 10 us|driver 0.5|r 0.8": {
+   "n_valid": 163,
+   "QC_r0.8": 4.402,
+   "QC_at": "2 m, 3 MA, tau 10, t_sw 20 us, 48 keV",
+   "Qeng_nom": 2.388,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 0.867,
+   "Qeng_adv": 0.828,
+   "Pnet_adv_MWe": -26.7,
+   "plant_at": "3 m, 3 MA, tau 10, t_sw 20 us, 48 keV"
+  },
+  "K 0.129|tau 10 us|driver 0.9|r 0.8": {
+   "n_valid": 163,
+   "QC_r0.8": 4.402,
+   "QC_at": "2 m, 3 MA, tau 10, t_sw 20 us, 48 keV",
+   "Qeng_nom": 3.022,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 0.753,
+   "Qeng_adv": 0.823,
+   "Pnet_adv_MWe": -23.9,
+   "plant_at": "3 m, 3 MA, tau 10, t_sw 20 us, 48 keV"
+  },
+  "K 0.129|tau 10 us|driver 0.9|r 0.9": {
+   "n_valid": 163,
+   "QC_r0.8": 4.402,
+   "QC_at": "2 m, 3 MA, tau 10, t_sw 20 us, 48 keV",
+   "Qeng_nom": 3.142,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 2.598,
+   "Qeng_adv": 1.165,
+   "Pnet_adv_MWe": 21.9,
+   "plant_at": "10 m, 2 MA, tau 10, t_sw 10 us, 32 keV"
+  },
+  "K 0.129|tau 30 us|driver 0.5|r 0.8": {
+   "n_valid": 163,
+   "QC_r0.8": 5.536,
+   "QC_at": "3 m, 3 MA, tau 30, t_sw 20 us, 48 keV",
+   "Qeng_nom": 2.581,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 0.399,
+   "Qeng_adv": 0.818,
+   "Pnet_adv_MWe": -26.5,
+   "plant_at": "3 m, 3 MA, tau 30, t_sw 20 us, 48 keV"
+  },
+  "K 0.129|tau 30 us|driver 0.9|r 0.8": {
+   "n_valid": 163,
+   "QC_r0.8": 5.536,
+   "QC_at": "3 m, 3 MA, tau 30, t_sw 20 us, 48 keV",
+   "Qeng_nom": 3.2,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 0.355,
+   "Qeng_adv": 0.814,
+   "Pnet_adv_MWe": -24.2,
+   "plant_at": "3 m, 3 MA, tau 30, t_sw 20 us, 48 keV"
+  },
+  "K 0.129|tau 30 us|driver 0.9|r 0.9": {
+   "n_valid": 163,
+   "QC_r0.8": 5.536,
+   "QC_at": "3 m, 3 MA, tau 30, t_sw 20 us, 48 keV",
+   "Qeng_nom": 3.244,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 0.353,
+   "Qeng_adv": 0.814,
+   "Pnet_adv_MWe": -24.0,
+   "plant_at": "3 m, 3 MA, tau 30, t_sw 20 us, 48 keV"
+  },
+  "K 0.129|tau 100 us|driver 0.5|r 0.8": {
+   "n_valid": 160,
+   "QC_r0.8": 6.649,
+   "QC_at": "3 m, 3 MA, tau 100, t_sw 20 us, 48 keV",
+   "Qeng_nom": 2.716,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 0.138,
+   "Qeng_adv": 0.812,
+   "Pnet_adv_MWe": -26.4,
+   "plant_at": "3 m, 3 MA, tau 100, t_sw 20 us, 48 keV"
+  },
+  "K 0.129|tau 100 us|driver 0.9|r 0.8": {
+   "n_valid": 160,
+   "QC_r0.8": 6.649,
+   "QC_at": "3 m, 3 MA, tau 100, t_sw 20 us, 48 keV",
+   "Qeng_nom": 3.32,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 0.125,
+   "Qeng_adv": 0.809,
+   "Pnet_adv_MWe": -24.3,
+   "plant_at": "3 m, 3 MA, tau 100, t_sw 20 us, 48 keV"
+  },
+  "K 0.129|tau 100 us|driver 0.9|r 0.9": {
+   "n_valid": 160,
+   "QC_r0.8": 6.649,
+   "QC_at": "3 m, 3 MA, tau 100, t_sw 20 us, 48 keV",
+   "Qeng_nom": 3.337,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 0.124,
+   "Qeng_adv": 0.809,
+   "Pnet_adv_MWe": -24.3,
+   "plant_at": "3 m, 3 MA, tau 100, t_sw 20 us, 48 keV"
+  }
+ },
+ "v220_by_K": {
+  "K 1": {
+   "n_valid": 198,
+   "QC_r0.8": 1.549,
+   "QC_at": "4 m, 6 MA, tau 10, t_sw 10 us, 48 keV",
+   "Qeng_nom": 1.312,
+   "Pnet_nom_MWe": 100.0,
+   "f_Hz": 4.088,
+   "Qeng_adv": 0.304,
+   "Pnet_adv_MWe": -409.0,
+   "plant_at": "4 m, 6 MA, tau 10, t_sw 10 us, 48 keV"
+  },
+  "K 1.58": {
+   "n_valid": 200,
+   "QC_r0.8": 1.165,
+   "QC_at": "6 m, 4 MA, tau 10, t_sw 10 us, 48 keV",
+   "Qeng_nom": 0.852,
+   "Pnet_nom_MWe": -70.3,
+   "f_Hz": 10.0,
+   "Qeng_adv": 0.201,
+   "Pnet_adv_MWe": -659.3,
+   "plant_at": "6 m, 4 MA, tau 10, t_sw 10 us, 48 keV"
+  },
+  "K 2.53": {
+   "n_valid": 182,
+   "QC_r0.8": 0.946,
+   "QC_at": "8 m, 3 MA, tau 10, t_sw 10 us, 48 keV",
+   "Qeng_nom": 0.547,
+   "Pnet_nom_MWe": -143.0,
+   "f_Hz": 10.0,
+   "Qeng_adv": 0.132,
+   "Pnet_adv_MWe": -477.6,
+   "plant_at": "8 m, 3 MA, tau 10, t_sw 10 us, 48 keV"
+  },
+  "K 3.17": {
+   "n_valid": 184,
+   "QC_r0.8": 0.877,
+   "QC_at": "8 m, 3 MA, tau 10, t_sw 10 us, 48 keV",
+   "Qeng_nom": 0.44,
+   "Pnet_nom_MWe": -169.4,
+   "f_Hz": 10.0,
+   "Qeng_adv": 0.112,
+   "Pnet_adv_MWe": -466.6,
+   "plant_at": "8 m, 3 MA, tau 10, t_sw 10 us, 48 keV"
+  },
+  "K 4.02": {
+   "n_valid": 218,
+   "QC_r0.8": 0.822,
+   "QC_at": "10 m, 2 MA, tau 10, t_sw 10 us, 48 keV",
+   "Qeng_nom": 0.351,
+   "Pnet_nom_MWe": -189.2,
+   "f_Hz": 10.0,
+   "Qeng_adv": 0.097,
+   "Pnet_adv_MWe": -455.2,
+   "plant_at": "8 m, 3 MA, tau 10, t_sw 10 us, 48 keV"
+  }
+ },
+ "flow_shear": [
+  {
+   "T_keV": 1.5,
+   "vA_kms": 479,
+   "v220_over_vA": 0.459,
+   "edge_minus_centre_200000mph_over_vA": 0.186,
+   "needed_at_ka1_over_vA": 0.1
+  },
+  {
+   "T_keV": 12.0,
+   "vA_kms": 1356,
+   "v220_over_vA": 0.162,
+   "edge_minus_centre_200000mph_over_vA": 0.066,
+   "needed_at_ka1_over_vA": 0.1
+  },
+  {
+   "T_keV": 32.0,
+   "vA_kms": 2215,
+   "v220_over_vA": 0.099,
+   "edge_minus_centre_200000mph_over_vA": 0.04,
+   "needed_at_ka1_over_vA": 0.1
+  },
+  {
+   "T_keV": 48.0,
+   "vA_kms": 2712,
+   "v220_over_vA": 0.081,
+   "edge_minus_centre_200000mph_over_vA": 0.033,
+   "needed_at_ka1_over_vA": 0.1
+  }
+ ],
+ "garage": {
+  "rows": [
+   {
+    "E_kJ": 10.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 47,
+    "T_keV": 0.2,
+    "adiabat": "fuze",
+    "a_mm": 5.3,
+    "n_m3": 1.96e+22,
+    "DD_n_per_us_0p3m": 2.29
+   },
+   {
+    "E_kJ": 10.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 47,
+    "T_keV": 0.2,
+    "adiabat": "anchor",
+    "a_mm": 1.61,
+    "n_m3": 2.13e+23,
+    "DD_n_per_us_0p3m": 24.8
+   },
+   {
+    "E_kJ": 10.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 47,
+    "T_keV": 0.2,
+    "adiabat": "meas",
+    "a_mm": 15.06,
+    "n_m3": 2.43e+21,
+    "DD_n_per_us_0p3m": 0.284
+   },
+   {
+    "E_kJ": 10.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 47,
+    "T_keV": 0.5,
+    "adiabat": "fuze",
+    "a_mm": 1.69,
+    "n_m3": 7.75e+22,
+    "DD_n_per_us_0p3m": 9430.0
+   },
+   {
+    "E_kJ": 10.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 47,
+    "T_keV": 0.5,
+    "adiabat": "anchor",
+    "a_mm": 0.51,
+    "n_m3": 8.42e+23,
+    "DD_n_per_us_0p3m": 102000.0
+   },
+   {
+    "E_kJ": 10.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 47,
+    "T_keV": 0.5,
+    "adiabat": "meas",
+    "a_mm": 4.79,
+    "n_m3": 9.62e+21,
+    "DD_n_per_us_0p3m": 1170.0
+   },
+   {
+    "E_kJ": 10.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 47,
+    "T_keV": 1.0,
+    "adiabat": "fuze",
+    "a_mm": 0.71,
+    "n_m3": 2.19e+23,
+    "DD_n_per_us_0p3m": 1130000.0
+   },
+   {
+    "E_kJ": 10.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 47,
+    "T_keV": 1.0,
+    "adiabat": "anchor",
+    "a_mm": 0.22,
+    "n_m3": 2.38e+24,
+    "DD_n_per_us_0p3m": 12300000.0
+   },
+   {
+    "E_kJ": 10.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 47,
+    "T_keV": 1.0,
+    "adiabat": "meas",
+    "a_mm": 2.01,
+    "n_m3": 2.72e+22,
+    "DD_n_per_us_0p3m": 141000.0
+   },
+   {
+    "E_kJ": 10.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 365,
+    "T_keV": 0.2,
+    "adiabat": "fuze",
+    "a_mm": 41.09,
+    "n_m3": 1.96e+22,
+    "DD_n_per_us_0p3m": 137.0
+   },
+   {
+    "E_kJ": 10.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 365,
+    "T_keV": 0.2,
+    "adiabat": "anchor",
+    "a_mm": 12.47,
+    "n_m3": 2.13e+23,
+    "DD_n_per_us_0p3m": 1490.0
+   },
+   {
+    "E_kJ": 10.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 365,
+    "T_keV": 0.2,
+    "adiabat": "meas",
+    "a_mm": 116.63,
+    "n_m3": 2.43e+21,
+    "DD_n_per_us_0p3m": 17.0
+   },
+   {
+    "E_kJ": 10.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 365,
+    "T_keV": 0.5,
+    "adiabat": "fuze",
+    "a_mm": 13.07,
+    "n_m3": 7.75e+22,
+    "DD_n_per_us_0p3m": 566000.0
+   },
+   {
+    "E_kJ": 10.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 365,
+    "T_keV": 0.5,
+    "adiabat": "anchor",
+    "a_mm": 3.97,
+    "n_m3": 8.42e+23,
+    "DD_n_per_us_0p3m": 6140000.0
+   },
+   {
+    "E_kJ": 10.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 365,
+    "T_keV": 0.5,
+    "adiabat": "meas",
+    "a_mm": 37.1,
+    "n_m3": 9.62e+21,
+    "DD_n_per_us_0p3m": 70200.0
+   },
+   {
+    "E_kJ": 10.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 365,
+    "T_keV": 1.0,
+    "adiabat": "fuze",
+    "a_mm": 5.5,
+    "n_m3": 2.19e+23,
+    "DD_n_per_us_0p3m": 68000000.0
+   },
+   {
+    "E_kJ": 10.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 365,
+    "T_keV": 1.0,
+    "adiabat": "anchor",
+    "a_mm": 1.67,
+    "n_m3": 2.38e+24,
+    "DD_n_per_us_0p3m": 738000000.0
+   },
+   {
+    "E_kJ": 10.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 365,
+    "T_keV": 1.0,
+    "adiabat": "meas",
+    "a_mm": 15.6,
+    "n_m3": 2.72e+22,
+    "DD_n_per_us_0p3m": 8440000.0
+   },
+   {
+    "E_kJ": 25.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 75,
+    "T_keV": 0.2,
+    "adiabat": "fuze",
+    "a_mm": 8.39,
+    "n_m3": 1.96e+22,
+    "DD_n_per_us_0p3m": 5.72
+   },
+   {
+    "E_kJ": 25.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 75,
+    "T_keV": 0.2,
+    "adiabat": "anchor",
+    "a_mm": 2.54,
+    "n_m3": 2.13e+23,
+    "DD_n_per_us_0p3m": 62.1
+   },
+   {
+    "E_kJ": 25.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 75,
+    "T_keV": 0.2,
+    "adiabat": "meas",
+    "a_mm": 23.81,
+    "n_m3": 2.43e+21,
+    "DD_n_per_us_0p3m": 0.709
+   },
+   {
+    "E_kJ": 25.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 75,
+    "T_keV": 0.5,
+    "adiabat": "fuze",
+    "a_mm": 2.67,
+    "n_m3": 7.75e+22,
+    "DD_n_per_us_0p3m": 23600.0
+   },
+   {
+    "E_kJ": 25.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 75,
+    "T_keV": 0.5,
+    "adiabat": "anchor",
+    "a_mm": 0.81,
+    "n_m3": 8.42e+23,
+    "DD_n_per_us_0p3m": 256000.0
+   },
+   {
+    "E_kJ": 25.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 75,
+    "T_keV": 0.5,
+    "adiabat": "meas",
+    "a_mm": 7.57,
+    "n_m3": 9.62e+21,
+    "DD_n_per_us_0p3m": 2920.0
+   },
+   {
+    "E_kJ": 25.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 75,
+    "T_keV": 1.0,
+    "adiabat": "fuze",
+    "a_mm": 1.12,
+    "n_m3": 2.19e+23,
+    "DD_n_per_us_0p3m": 2830000.0
+   },
+   {
+    "E_kJ": 25.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 75,
+    "T_keV": 1.0,
+    "adiabat": "anchor",
+    "a_mm": 0.34,
+    "n_m3": 2.38e+24,
+    "DD_n_per_us_0p3m": 30800000.0
+   },
+   {
+    "E_kJ": 25.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 75,
+    "T_keV": 1.0,
+    "adiabat": "meas",
+    "a_mm": 3.18,
+    "n_m3": 2.72e+22,
+    "DD_n_per_us_0p3m": 352000.0
+   },
+   {
+    "E_kJ": 25.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 577,
+    "T_keV": 0.2,
+    "adiabat": "fuze",
+    "a_mm": 64.97,
+    "n_m3": 1.96e+22,
+    "DD_n_per_us_0p3m": 343.0
+   },
+   {
+    "E_kJ": 25.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 577,
+    "T_keV": 0.2,
+    "adiabat": "anchor",
+    "a_mm": 19.71,
+    "n_m3": 2.13e+23,
+    "DD_n_per_us_0p3m": 3720.0
+   },
+   {
+    "E_kJ": 25.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 577,
+    "T_keV": 0.2,
+    "adiabat": "meas",
+    "a_mm": 184.41,
+    "n_m3": 2.43e+21,
+    "DD_n_per_us_0p3m": 42.6
+   },
+   {
+    "E_kJ": 25.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 577,
+    "T_keV": 0.5,
+    "adiabat": "fuze",
+    "a_mm": 20.67,
+    "n_m3": 7.75e+22,
+    "DD_n_per_us_0p3m": 1410000.0
+   },
+   {
+    "E_kJ": 25.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 577,
+    "T_keV": 0.5,
+    "adiabat": "anchor",
+    "a_mm": 6.27,
+    "n_m3": 8.42e+23,
+    "DD_n_per_us_0p3m": 15400000.0
+   },
+   {
+    "E_kJ": 25.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 577,
+    "T_keV": 0.5,
+    "adiabat": "meas",
+    "a_mm": 58.66,
+    "n_m3": 9.62e+21,
+    "DD_n_per_us_0p3m": 175000.0
+   },
+   {
+    "E_kJ": 25.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 577,
+    "T_keV": 1.0,
+    "adiabat": "fuze",
+    "a_mm": 8.69,
+    "n_m3": 2.19e+23,
+    "DD_n_per_us_0p3m": 170000000.0
+   },
+   {
+    "E_kJ": 25.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 577,
+    "T_keV": 1.0,
+    "adiabat": "anchor",
+    "a_mm": 2.64,
+    "n_m3": 2.38e+24,
+    "DD_n_per_us_0p3m": 1850000000.0
+   },
+   {
+    "E_kJ": 25.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 577,
+    "T_keV": 1.0,
+    "adiabat": "meas",
+    "a_mm": 24.66,
+    "n_m3": 2.72e+22,
+    "DD_n_per_us_0p3m": 21100000.0
+   },
+   {
+    "E_kJ": 50.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 105,
+    "T_keV": 0.2,
+    "adiabat": "fuze",
+    "a_mm": 11.86,
+    "n_m3": 1.96e+22,
+    "DD_n_per_us_0p3m": 11.4
+   },
+   {
+    "E_kJ": 50.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 105,
+    "T_keV": 0.2,
+    "adiabat": "anchor",
+    "a_mm": 3.6,
+    "n_m3": 2.13e+23,
+    "DD_n_per_us_0p3m": 124.0
+   },
+   {
+    "E_kJ": 50.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 105,
+    "T_keV": 0.2,
+    "adiabat": "meas",
+    "a_mm": 33.67,
+    "n_m3": 2.43e+21,
+    "DD_n_per_us_0p3m": 1.42
+   },
+   {
+    "E_kJ": 50.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 105,
+    "T_keV": 0.5,
+    "adiabat": "fuze",
+    "a_mm": 3.77,
+    "n_m3": 7.75e+22,
+    "DD_n_per_us_0p3m": 47100.0
+   },
+   {
+    "E_kJ": 50.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 105,
+    "T_keV": 0.5,
+    "adiabat": "anchor",
+    "a_mm": 1.14,
+    "n_m3": 8.42e+23,
+    "DD_n_per_us_0p3m": 512000.0
+   },
+   {
+    "E_kJ": 50.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 105,
+    "T_keV": 0.5,
+    "adiabat": "meas",
+    "a_mm": 10.71,
+    "n_m3": 9.62e+21,
+    "DD_n_per_us_0p3m": 5850.0
+   },
+   {
+    "E_kJ": 50.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 105,
+    "T_keV": 1.0,
+    "adiabat": "fuze",
+    "a_mm": 1.59,
+    "n_m3": 2.19e+23,
+    "DD_n_per_us_0p3m": 5660000.0
+   },
+   {
+    "E_kJ": 50.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 105,
+    "T_keV": 1.0,
+    "adiabat": "anchor",
+    "a_mm": 0.48,
+    "n_m3": 2.38e+24,
+    "DD_n_per_us_0p3m": 61500000.0
+   },
+   {
+    "E_kJ": 50.0,
+    "current_rule": "FuZE bank scaling",
+    "I_kA": 105,
+    "T_keV": 1.0,
+    "adiabat": "meas",
+    "a_mm": 4.5,
+    "n_m3": 2.72e+22,
+    "DD_n_per_us_0p3m": 703000.0
+   },
+   {
+    "E_kJ": 50.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 816,
+    "T_keV": 0.2,
+    "adiabat": "fuze",
+    "a_mm": 91.88,
+    "n_m3": 1.96e+22,
+    "DD_n_per_us_0p3m": 686.0
+   },
+   {
+    "E_kJ": 50.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 816,
+    "T_keV": 0.2,
+    "adiabat": "anchor",
+    "a_mm": 27.88,
+    "n_m3": 2.13e+23,
+    "DD_n_per_us_0p3m": 7450.0
+   },
+   {
+    "E_kJ": 50.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 816,
+    "T_keV": 0.2,
+    "adiabat": "meas",
+    "a_mm": 260.79,
+    "n_m3": 2.43e+21,
+    "DD_n_per_us_0p3m": 85.1
+   },
+   {
+    "E_kJ": 50.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 816,
+    "T_keV": 0.5,
+    "adiabat": "fuze",
+    "a_mm": 29.23,
+    "n_m3": 7.75e+22,
+    "DD_n_per_us_0p3m": 2830000.0
+   },
+   {
+    "E_kJ": 50.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 816,
+    "T_keV": 0.5,
+    "adiabat": "anchor",
+    "a_mm": 8.87,
+    "n_m3": 8.42e+23,
+    "DD_n_per_us_0p3m": 30700000.0
+   },
+   {
+    "E_kJ": 50.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 816,
+    "T_keV": 0.5,
+    "adiabat": "meas",
+    "a_mm": 82.96,
+    "n_m3": 9.62e+21,
+    "DD_n_per_us_0p3m": 351000.0
+   },
+   {
+    "E_kJ": 50.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 816,
+    "T_keV": 1.0,
+    "adiabat": "fuze",
+    "a_mm": 12.29,
+    "n_m3": 2.19e+23,
+    "DD_n_per_us_0p3m": 340000000.0
+   },
+   {
+    "E_kJ": 50.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 816,
+    "T_keV": 1.0,
+    "adiabat": "anchor",
+    "a_mm": 3.73,
+    "n_m3": 2.38e+24,
+    "DD_n_per_us_0p3m": 3690000000.0
+   },
+   {
+    "E_kJ": 50.0,
+    "current_rule": "all bank energy in 150 nH [A]",
+    "I_kA": 816,
+    "T_keV": 1.0,
+    "adiabat": "meas",
+    "a_mm": 34.88,
+    "n_m3": 2.72e+22,
+    "DD_n_per_us_0p3m": 42200000.0
+   }
+  ],
+  "dlnY_dlnT_at_fixed_I_K": {
+   "0.2 keV": 10.53,
+   "0.5 keV": 7.72,
+   "1.0 keV": 6.11
+  },
+  "dlnY_dlnK": -1.5
+ },
+ "K_thresholds": {
+  "plant_Qeng_nominal_1": 0.939,
+  "pulse_QC_r0.8_1": 1.556,
+  "best_plant_Qeng_any_K": 2.519
+ }
+}
