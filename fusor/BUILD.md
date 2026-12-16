@@ -180,11 +180,11 @@ The HV cable still ends in the dummy load, not on the chamber.
 7. Over Wi-Fi/TCP, try `arm`, `start` and a setpoint change: each must be refused. `stop` and `off` must work (`safety.md` s.4; `sw/SAFETY-LOGIC.md` s.2).
 8. With the vacuum vented, the vacuum-OK element holds the loop open, so HV cannot be enabled.
 9. Enable readback (EN_READBACK, GPIO13, `INTERFACES.md`), HV off:
-   - on a meter, GPIO13 reads high with the loop closed and K1 pulled in (`arm` accepted, K1_PERMIT high), and low with the loop closed before `arm`. Open the loop, wait a second and close it again: no `en_readback` fault may appear. This is the only test of the loop-side switch, so with the loop closed for at least a second and J_HV plugged in, open the interlock loop once after every power-up, before arming: `arm` is refused with "open the interlock loop once" until the controller has seen the test pass since its last restart (step 8);
+   - on a meter, GPIO13 reads high with the loop closed and K1 pulled in (`arm` accepted, K1_PERMIT high), and low with the loop closed before `arm`. Open the loop, wait a second and close it again: no `en_readback` fault may appear. This is the only test of the loop-side switch, and the firmware runs it itself: with J_HV plugged in and the loop closed, `arm` raises K1_PERMIT, waits for the readback to read high, drops K1_PERMIT and checks that the readback goes low within 20 to 200 ms and stays low, then raises K1_PERMIT again (about 2 s in all). `start` is refused with "arming: K1 self-test running" until it has passed since the controller's last restart, so no manual step is needed (opening the interlock loop by hand passes it too; step 8);
    - with the vacuum ready and `arm` accepted, send `stop` and unplug J_HV with the loop closed: the fault must be `en_readback`, K1 must drop (J6 to 0 V, the contactor opens), and `reset` must be refused with "enable readback mismatch". A refused `arm` alone proves nothing, because it is refused for many other reasons.
 10. K1_PERMIT (GPIO14, `INTERFACES.md`; `safety.md` s.5), HV off, J_HV plugged in, a meter on J6:
    - loop closed, not armed: K1 and the mains contactor stay off and J6 reads 0 V. If the contactor pulls in as soon as the loop closes, the K1_PERMIT FET is shorted: stop and repair the board;
-   - `arm`: K1 pulls in, J6 reads about 24 V and GPIO13 goes high within 100 ms. `off` must drop K1 and J6 again (item 9 checks that a fault drops it too).
+   - `arm`: K1 pulls in, J6 reads about 24 V and GPIO13 goes high within 100 ms; during the self-test of item 9 (about 2 s) K1, J6 and the mains contactor drop once and pull in again, which is expected. `off` must drop K1 and J6 again (item 9 checks that a fault drops it too).
 
 **Pass marks:**
 
@@ -340,7 +340,7 @@ The hardware trip stays at 44 kV. It moves to 48 kV only after the cross and arm
 The wall page is `safety.md` s.10. Before HV each time:
 
 - earth bond checked with the meter;
-- after every power-up of the controller, open the interlock loop once, before arming, and close it: no `en_readback` fault, and `arm` is then accepted (step 3 item 9);
+- after every power-up of the controller, `arm` and wait about 2 s: no `en_readback` fault, `start` is refused with "arming: K1 self-test running" for that time and accepted after it; with a loop-side switch shorted, `arm` ends in `en_readback` instead (step 3 item 9);
 - key in, cage shut;
 - everyone behind the 3 m line and nobody upstairs;
 - warning sounded and beacon on;

@@ -35,10 +35,9 @@ static void test_start_needs_ready_and_a_fresh_arm(void)
     TEST_ASSERT_EQUAL_STRING("not ready",
                              rig_cmd(&r, "{\"cmd\":\"start\",\"kv\":30}"));
     rig_ready(&r);
-    rig_open_loop_once(&r);
     TEST_ASSERT_EQUAL_STRING("not armed",
                              rig_cmd(&r, "{\"cmd\":\"start\",\"kv\":30}"));
-    TEST_ASSERT_NULL(rig_cmd(&r, "{\"cmd\":\"arm\"}"));
+    rig_arm_and_settle(&r);
     rig_run(&r, r.cfg.arm_timeout_ms + 10);
     TEST_ASSERT_EQUAL_STRING("not armed",
                              rig_cmd(&r, "{\"cmd\":\"start\",\"kv\":30}"));
@@ -48,8 +47,7 @@ static void test_start_needs_ready_and_a_fresh_arm(void)
 static void test_open_interlock_blocks_start_without_a_fault(void)
 {
     rig_ready(&r);
-    rig_open_loop_once(&r);
-    TEST_ASSERT_NULL(rig_cmd(&r, "{\"cmd\":\"arm\"}"));
+    rig_arm_and_settle(&r);
     r.pl.interlock_open = true;
     rig_run(&r, 5);
     TEST_ASSERT_EQUAL_STRING("not armed",
@@ -63,9 +61,8 @@ static void test_tcp_cannot_raise_hv(void)
     const char *no = "read-only over TCP";
     TEST_ASSERT_EQUAL_STRING(no, rig_cmd_from(&r, "{\"cmd\":\"pump\",\"on\":true}", FC_SRC_TCP));
     rig_ready(&r);
-    rig_open_loop_once(&r);
     TEST_ASSERT_EQUAL_STRING(no, rig_cmd_from(&r, "{\"cmd\":\"arm\"}", FC_SRC_TCP));
-    TEST_ASSERT_NULL(rig_cmd(&r, "{\"cmd\":\"arm\"}"));
+    rig_arm_and_settle(&r);
     TEST_ASSERT_EQUAL_STRING(no, rig_cmd_from(&r, "{\"cmd\":\"start\",\"kv\":30}", FC_SRC_TCP));
     TEST_ASSERT_NULL(rig_cmd(&r, "{\"cmd\":\"start\",\"kv\":20}"));
     TEST_ASSERT_EQUAL_STRING(no, rig_cmd_from(&r, "{\"cmd\":\"set\",\"kv\":35}", FC_SRC_TCP));
@@ -77,8 +74,7 @@ static void test_tcp_cannot_raise_hv(void)
 static void test_setpoints_are_limited(void)
 {
     rig_ready(&r);
-    rig_open_loop_once(&r);
-    TEST_ASSERT_NULL(rig_cmd(&r, "{\"cmd\":\"arm\"}"));
+    rig_arm_and_settle(&r);
     TEST_ASSERT_EQUAL_STRING("kv out of range", rig_cmd(&r, "{\"cmd\":\"start\",\"kv\":41}"));
     TEST_ASSERT_EQUAL_STRING("kv out of range", rig_cmd(&r, "{\"cmd\":\"start\",\"kv\":-1}"));
     TEST_ASSERT_EQUAL_STRING("ma out of range",
@@ -184,11 +180,11 @@ static void test_run_time_is_limited(void)
 static void test_pulses_are_counted(void)
 {
     fc_inputs_t in = { .p1_v = 9.0f, .p2_v = 10.9f, .interlock_closed = true };
-    fc_outputs_t out;
+    fc_outputs_t out = { 0 };
     for (uint32_t t = 1; t <= 5000; t++) {
         in.n_pulses = t % 100 == 0 ? 1 : 0;     /* 10 per second */
         in.gm_pulses = t % 500 == 0 ? 3 : 0;    /* 6 per second */
-        in.en_readback = !out.hv_enable;        /* the enable switch follows the drive */
+        in.en_readback = out.k1_permit && !out.hv_enable;   /* K1 off: low; K1 on: follows the drive */
         fc_step(&r.c, t, &in, &out);
     }
     TEST_ASSERT_NOT_EQUAL(FC_FAULT, r.c.state);
@@ -215,9 +211,8 @@ static void test_warning_sounds_before_hv_is_enabled(void)
     rig_t r;
     rig_init(&r);
     rig_ready(&r);
-    rig_open_loop_once(&r);
     TEST_ASSERT_FALSE(r.out.hv_warn);
-    TEST_ASSERT_NULL(rig_cmd(&r, "{\"cmd\":\"arm\"}"));
+    rig_arm_and_settle(&r);
     TEST_ASSERT_FALSE(r.out.hv_warn);
     TEST_ASSERT_NULL(rig_cmd(&r, "{\"cmd\":\"start\",\"kv\":30}"));
     TEST_ASSERT_TRUE(r.out.hv_warn);

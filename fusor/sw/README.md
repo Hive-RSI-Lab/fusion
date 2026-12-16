@@ -25,7 +25,7 @@ cd host
 python3 -m fusor_host run exec:../sim/build-host/fusor_sim --gas d2
 ```
 
-Type `pump on`, wait for READY (about a minute; the loop closed and J_HV connected), open the interlock loop once (in the simulator `!interlock_open 1`, then `!interlock_open 0`), then `arm` and `start 30`. The controller refuses `arm` until it has seen that loop-open test pass since its last restart.
+Type `pump on`, wait for READY (about a minute; the loop closed and J_HV connected), then `arm` and, about 2 s later, `start 30`. `arm` raises K1_PERMIT and runs the K1 self-test (K1 drops and the enable readback is checked); `start` is refused with "arming: K1 self-test running" until it has passed since the last restart.
 In the simulator, lines starting with `!` inject faults:
 `!interlock_open 1`, `!arc`, `!leak 50`, `!gas_empty 1`, `!gm_extra 200`,
 `!p2 dead`, `!arcs_above 25 2`, `!h2 1`.

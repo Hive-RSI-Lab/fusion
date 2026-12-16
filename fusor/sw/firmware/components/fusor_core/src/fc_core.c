@@ -26,12 +26,20 @@ enum { PH_GAS, PH_RAMP, PH_BACKOFF, PH_HOLD };
 /* HV_MON, I_MON and FAULT are read through the inverter's 12 V, which comes up
  * some time after the loop closes. Until then they are not readings. */
 #define RD_SETTLE_MS    500
-/* Loop-side switch test: EN_READBACK must stay low while the loop is open. It
- * can only be looked at while the inverter's 12 V is still up, 20 to 200 ms
- * after the loop opens. */
+/* K1 is on when the loop is closed AND K1_PERMIT is high. EN_READBACK must stay
+ * low while K1 is off (a loop-side switch shorted shows only while the
+ * inverter's 12 V is still up, 20 to 200 ms after K1 drops; K1 held in by a
+ * shorted permit FET shows at any time), and must follow the drive while K1 is
+ * on: high with HV_ENABLE low, within EN_UP_MS of K1 pulling in. */
 #define EN_OPEN_FROM_MS 20
 #define EN_OPEN_TO_MS   200
 #define EN_MISMATCH_MS  50
+#define EN_UP_MS        100
+/* K1_PERMIT is not raised again sooner than this after K1 dropped, so every
+ * drop gets its whole 20 to 200 ms test window. */
+#define K1_REARM_MS     250
+/* A reset in a fault raises K1_PERMIT this long to read HV_MON. */
+#define PROBE_MS        5000
 
 static bool hv_state(fc_state_t s)
 {
@@ -68,6 +76,13 @@ static void hv_off(fc_t *c)
     arc_history_clear(c);
 }
 
+/* K1_PERMIT low, after HV_ENABLE: the HAL writes them in that order. */
+static void k1_drop(fc_t *c)
+{
+    c->out.k1_permit = false;
+    c->probe = false;
+}
+
 static void enter_fault(fc_t *c, fc_fault_t f)
 {
     if (c->state == FC_FAULT)
@@ -76,12 +91,14 @@ static void enter_fault(fc_t *c, fc_fault_t f)
     c->fault = f;
     c->armed = false;
     hv_off(c);
+    k1_drop(c);
 }
 
 /* End HV without a fault. The pump keeps running. */
 static void stop_hv(fc_t *c, const char *why)
 {
     hv_off(c);
+    k1_drop(c);
     c->state = FC_PUMPDOWN;
     c->armed = false;
     c->t_ready = 0;
@@ -268,37 +285,45 @@ static void check_faults(fc_t *c, uint32_t now, uint32_t gap)
     if (hv && !in->interlock_closed)
         enter_fault(c, FC_F_INTERLOCK);
 
-    /* EN_READBACK against the drive. Loop open: it must be low, and this is the
-     * only time a shorted loop-side switch can be seen. Loop closed: it must be
-     * the opposite of HV_ENABLE. */
-    uint32_t open_ms = now - c->il_since;
-    bool in_window = !in->interlock_closed && c->il_changed &&
-                     open_ms >= EN_OPEN_FROM_MS && open_ms <= EN_OPEN_TO_MS;
-    if (held(&c->t_en_open, in_window && in->en_readback, now, EN_MISMATCH_MS)) {
+    /* EN_READBACK against K1. K1 off (loop open or K1_PERMIT low): it must be
+     * low; a high reading means the loop-side switch is shorted (seen only
+     * while the 12 V is still up) or K1 is held in by a shorted permit FET.
+     * K1 on: it must be the opposite of HV_ENABLE, high within EN_UP_MS of K1
+     * pulling in. A mismatch drops HV_ENABLE and K1_PERMIT and blocks arming. */
+    bool k1 = c->k1_on;
+    uint32_t k1_ms = now - c->k1_since;
+    bool in_window = !k1 && c->k1_changed &&
+                     k1_ms >= EN_OPEN_FROM_MS && k1_ms <= EN_OPEN_TO_MS;
+    if (held(&c->t_en_open, !k1 && k1_ms >= EN_OPEN_FROM_MS && in->en_readback,
+             now, EN_MISMATCH_MS)) {
         c->en_open_bad = true;
         enter_fault(c, FC_F_EN_READBACK);
     }
-    /* The window test passes when the readback was low for 50 ms inside the
-     * window, never high in it, the closure before had shown it high, and the
-     * window then ended with the loop still open and no short seen. Only
-     * that, since the restart, lets the fusor arm. */
+    /* The K1-off window test passes when the readback was low for 50 ms inside
+     * the window, never high in it, the K1 closure before had shown it high,
+     * and the window then ended with K1 still off and no short seen. Only
+     * that, since the restart, lets the fusor start: it is the only look at a
+     * loop-side switch shorted before power-up. */
     if (held(&c->t_en_low, in_window && !in->en_readback, now, EN_MISMATCH_MS))
         c->en_win_low = true;
     if (in_window && in->en_readback)
         c->en_win_high = true;
     /* A low reading proves nothing unless the readback could have read high:
-     * the closure before this opening must have shown it high with HV_ENABLE
-     * low (12 V up, J_HV plugged in, loop-side switch closed). */
-    if (in->interlock_closed && c->rd_valid && in->en_readback && !c->out.hv_enable)
+     * the closure before must have shown it high with HV_ENABLE low (K1 in,
+     * 12 V up, J_HV plugged in, loop-side switch closed). */
+    if (held(&c->t_en_hi, k1 && c->rd_valid && !c->out.hv_enable &&
+                          in->en_readback, now, EN_MISMATCH_MS))
         c->en_hi_seen = true;
-    if (!in->interlock_closed && c->il_changed && open_ms > EN_OPEN_TO_MS &&
+    if (!k1 && c->k1_changed && k1_ms > EN_OPEN_TO_MS &&
         c->en_win_low && !c->en_win_high && c->en_hi_seen && !c->en_open_bad)
         c->en_open_ok = true;
-    c->en_drive_bad = false;
-    if (c->rd_valid && in->en_readback == c->out.hv_enable)
-        c->en_drive_bad = true;
-    if (held(&c->t_en_drive, c->en_drive_bad, now, EN_MISMATCH_MS))
+    c->en_drive_bad = k1 && k1_ms >= EN_UP_MS - EN_MISMATCH_MS &&
+                      in->en_readback == c->out.hv_enable;
+    if (held(&c->t_en_drive, c->en_drive_bad, now, EN_MISMATCH_MS)) {
+        c->probe = false;           /* a reset's look at HV ends with it */
+        c->en_drive_lat = true;     /* K1 stays off until a restart */
         enter_fault(c, FC_F_EN_READBACK);
+    }
 
     /* FAULT, HV_MON and I_MON are not readings while the loop is open or has
      * only just closed: the conditions below then see no condition. */
@@ -444,6 +469,44 @@ static void run_hv(fc_t *c, uint32_t now, float dt_s)
     }
 }
 
+/* K1_PERMIT. Raised only while armed (or arming), in HV, or for a reset's HV
+ * check, and only with HV_ENABLE low and the setpoint at zero; dropped at once
+ * otherwise, and after any fault or `off`. Until the K1-off window test has
+ * passed once, arming raises it, waits for EN_READBACK high, drops it for the
+ * test window, and raises it again. */
+static void k1_update(fc_t *c, uint32_t now)
+{
+    if (c->probe && (c->state != FC_FAULT || !c->in.interlock_closed ||
+                     now - c->probe_ms >= PROBE_MS))
+        c->probe = false;
+    /* The look at HV is over as soon as it sees HV or the FAULT line with the
+     * supply held off; HV present then latches until a restart, so a supply
+     * that is stuck on is not powered again and again. */
+    if (c->probe && c->rd_valid &&
+        (c->in.fault_in || !(c->in.kv < c->cfg.stuck_kv))) {
+        c->probe = false;
+        if (!(c->in.kv < c->cfg.stuck_kv))
+            c->probe_hv_bad = true;
+    }
+    bool want = c->armed || hv_state(c->state) || c->probe;
+    if (c->en_open_bad || c->en_drive_lat)
+        want = false;       /* a readback mismatch: only a restart clears it */
+    /* The test drop comes only once K1 has been on long enough for the 12 V to
+     * be up (rd_valid) and the readback has shown high: a loop-side short
+     * shows only while the 12 V is up. */
+    if (want && !hv_state(c->state) && !c->probe && !c->en_open_ok &&
+        c->rd_valid && c->en_hi_seen)
+        want = false;               /* until its window has passed */
+    if (!want) {
+        c->out.k1_permit = false;
+        return;
+    }
+    if (!c->out.k1_permit && c->in.interlock_closed && !c->out.hv_enable &&
+        c->out.set_kv == 0.0f &&
+        (!c->k1_changed || now - c->k1_since >= K1_REARM_MS))
+        c->out.k1_permit = true;
+}
+
 void fc_step(fc_t *c, uint32_t now, const fc_inputs_t *in, fc_outputs_t *out)
 {
     uint32_t gap = c->stepped ? now - c->now : 0;
@@ -456,30 +519,31 @@ void fc_step(fc_t *c, uint32_t now, const fc_inputs_t *in, fc_outputs_t *out)
     count_pulses(c, now, in->n_pulses, in->gm_pulses);
     c->stepped = true;
 
-    /* loop state: readings are valid once it has been closed for RD_SETTLE_MS */
-    if (c->il_since == 0) {
-        c->il_prev = in->interlock_closed;
-        c->il_since = now ? now : 1;
-    } else if (in->interlock_closed != c->il_prev) {
-        c->il_prev = in->interlock_closed;
-        c->il_since = now ? now : 1;
-        c->il_changed = true;
+    /* K1 state: loop closed AND K1_PERMIT high (the output of the last step).
+     * Readings are valid once K1 has been on for RD_SETTLE_MS. */
+    bool k1 = in->interlock_closed && c->out.k1_permit;
+    c->k1_on = k1;
+    if (c->k1_since == 0) {
+        c->k1_prev = k1;
+        c->k1_since = now ? now : 1;
+    } else if (k1 != c->k1_prev) {
+        c->k1_prev = k1;
+        c->k1_since = now ? now : 1;
+        c->k1_changed = true;
         c->en_win_low = false;
         c->en_win_high = false;
-        if (in->interlock_closed)
+        if (k1)
             c->en_hi_seen = false;
     }
     /* Sticky once settled: the elapsed time wraps after 49.7 days of uptime,
-     * and readings must not drop out while the loop stays closed. */
-    if (!in->interlock_closed)
+     * and readings must not drop out while K1 stays on. */
+    if (!k1)
         c->rd_valid = false;
-    else if (!c->rd_valid && now - c->il_since >= RD_SETTLE_MS)
+    else if (!c->rd_valid && now - c->k1_since >= RD_SETTLE_MS)
         c->rd_valid = true;
-
     if (c->armed && (now - c->armed_ms >= c->cfg.arm_timeout_ms ||
                      !in->interlock_closed || c->state != FC_READY))
         c->armed = false;
-
     check_faults(c, now, gap);
 
     switch (c->state) {
@@ -506,6 +570,7 @@ void fc_step(fc_t *c, uint32_t now, const fc_inputs_t *in, fc_outputs_t *out)
         run_hv(c, now, dt_s);
         break;
     }
+    k1_update(c, now);
     *out = c->out;
 }
 
@@ -529,27 +594,28 @@ static const char *check_setpoints(const fc_t *c, const fc_cmd_t *cmd)
     return NULL;
 }
 
-/* Why arming, starting and reset must wait, or NULL. */
+/* Why arming, starting and reset must wait, or NULL: a mismatch seen. */
 static const char *en_blocks(const fc_t *c)
 {
     if (c->en_open_bad)
         return "enable switch shorted";
-    if (c->en_drive_bad)
+    if (c->en_drive_bad || c->en_drive_lat)
         return "enable readback mismatch";
-    if (!c->rd_valid)
-        return "readings invalid";
     return NULL;
 }
 
-/* Arming and starting also need the loop-open test passed since the restart,
- * which is the only look at a loop-side switch shorted before power-up. */
-static const char *en_arm_blocks(const fc_t *c)
+/* Starting also needs K1 up with settled readings, and the K1-off window test
+ * passed since the restart, the only look at a loop-side switch shorted before
+ * power-up. Arming raises K1_PERMIT and runs that test by itself. */
+static const char *en_start_blocks(const fc_t *c)
 {
     const char *en = en_blocks(c);
     if (en)
         return en;
     if (!c->en_open_ok)
-        return "open the interlock loop once";
+        return "arming: K1 self-test running";
+    if (!c->rd_valid)
+        return "K1 not up yet";
     return NULL;
 }
 
@@ -561,7 +627,7 @@ static const char *start(fc_t *c, const fc_cmd_t *cmd, uint32_t now)
         return "not armed";
     if (!c->in.interlock_closed)
         return "interlock open";
-    const char *en = en_arm_blocks(c);
+    const char *en = en_start_blocks(c);
     if (en)
         return en;
     if (c->in.fault_in)
@@ -596,10 +662,23 @@ static const char *reset_fault(fc_t *c)
 {
     if (c->state != FC_FAULT)
         return "not in fault";
-    /* with the loop open HV_MON reads 0 whatever the HV is */
     const char *en = en_blocks(c);
     if (en)
         return en;
+    /* HV_MON and FAULT come through the inverter's 12 V, up only with K1 on:
+     * the first reset raises K1_PERMIT (only HV_ENABLE-low, setpoint 0) so HV
+     * can be read, the next one checks it. */
+    if (c->probe_hv_bad)
+        return "HV present with K1 up: restart the controller";
+    if (!c->rd_valid) {
+        if (!c->in.interlock_closed)
+            return "interlock open";
+        if (!c->probe) {
+            c->probe = true;
+            c->probe_ms = c->now;
+        }
+        return "checking HV: K1 coming up, retry reset";
+    }
     if (c->in.fault_in)
         return "inverter fault line active";
     if (!(c->in.kv < c->cfg.stuck_kv))
@@ -636,6 +715,7 @@ const char *fc_command(fc_t *c, const fc_cmd_t *cmd, fc_src_t src, uint32_t now)
         return NULL;
     case FC_CMD_OFF:
         hv_off(c);
+        k1_drop(c);
         c->armed = false;
         c->out.pump_on = false;
         if (c->state != FC_FAULT)
@@ -664,7 +744,7 @@ const char *fc_command(fc_t *c, const fc_cmd_t *cmd, fc_src_t src, uint32_t now)
             return "not ready";
         if (!c->in.interlock_closed)
             return "interlock open";
-        const char *en = en_arm_blocks(c);
+        const char *en = en_blocks(c);
         if (en)
             return en;
         c->armed = true;

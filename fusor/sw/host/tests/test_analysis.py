@@ -22,6 +22,14 @@ class Windows(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def test_invalid_hv_reading_counts_as_background_only_with_k1_off(self):
+        off = [common.record(i * 100, n_tot=i, kv=None, k1=0) for i in range(101)]
+        write(self.path, off)
+        self.assertGreater(analysis.windows([(self.path, "d2")])["background"].live, 5)
+        up = [common.record(i * 100, n_tot=i, kv=None, k1=1) for i in range(101)]
+        write(self.path, up)       # K1 just pulled in: no reading, no proof
+        self.assertEqual(analysis.windows([(self.path, "d2")])["background"].live, 0)
+
     def test_gaps_restarts_arcs_and_settling(self):
         recs = [common.record(i * 100, n_tot=i) for i in range(101)]        # 10 s
         recs += [common.record(20000 + i * 100, n_tot=500 + i) for i in range(11)]

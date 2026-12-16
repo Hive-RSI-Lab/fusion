@@ -45,7 +45,7 @@ void fc_plant_init(fc_plant_t *pl, const fc_config_t *cfg, uint32_t seed)
     memset(pl, 0, sizeof(*pl));
     pl->rng = seed ? seed : 1;
     pl->p = ATMOSPHERE;
-    pl->il_was_closed = true;
+    pl->il_was_closed = false;
     pl->il_s = 1.0f;
     pl->cal_p1 = cfg->p1;
     pl->cal_p2 = cfg->p2;
@@ -68,9 +68,10 @@ static void step_pressure(fc_plant_t *pl, float dt, const fc_outputs_t *out)
         pl->p = ATMOSPHERE;
 }
 
-static void step_supply(fc_plant_t *pl, float dt, const fc_outputs_t *out)
+static void step_supply(fc_plant_t *pl, float dt, const fc_outputs_t *out, bool powered)
 {
-    bool on = out->hv_enable || (pl->supply_stuck_on && pl->kv > 1.0f);
+    /* a supply stuck on is still dead without K1: no 12 V */
+    bool on = out->hv_enable || (powered && pl->supply_stuck_on && pl->kv > 1.0f);
 
     if (pl->arc_left > 0) {
         pl->arc_left--;
@@ -114,7 +115,17 @@ void fc_plant_step(fc_plant_t *pl, float dt, const fc_outputs_t *out,
         pl->arc_now = 0;
     }
     bool arc_step = pl->arc_left > 0;
-    step_supply(pl, dt, out);
+    /* K1 pulls in with the loop closed and K1_PERMIT high; a shorted permit FET
+     * pulls it in with the loop alone, a stuck K1 never pulls in. Without K1
+     * the inverter has no 12 V and the HV contactor no feed: HV is off. */
+    bool closed = !pl->interlock_open;
+    bool k1 = closed && !pl->k1_stuck_open && (out->k1_permit || pl->k1_fet_short);
+    fc_outputs_t eff = *out;
+    if (!k1) {
+        eff.hv_enable = false;
+        eff.set_kv = 0.0f;
+    }
+    step_supply(pl, dt, &eff, k1);
 
     memset(in, 0, sizeof(*in));
     in->kv = pl->hv_mon_dead ? 0.0f : fmaxf(0.0f, pl->kv + noise(pl, 0.1f));
@@ -141,19 +152,20 @@ void fc_plant_step(fc_plant_t *pl, float dt, const fc_outputs_t *out,
 
     /* The inverter's 12 V dies 200 ms after the loop opens and is back 300 ms
      * after it closes. Without it FAULT reads low and HV_MON and I_MON read 0. */
-    bool closed = in->interlock_closed;
-    if (closed != pl->il_was_closed) {
-        pl->il_was_closed = closed;
-        pl->il_s = 0.0f;
+    if (k1 != pl->il_was_closed) {
+        pl->il_was_closed = k1;
+        /* a 12 V that never came up does not hold for 200 ms after K1 drops */
+        pl->il_s = (!k1 && !pl->v12_up) ? 0.2f : 0.0f;
     }
     pl->il_s += dt;
-    bool v12 = closed ? pl->il_s >= 0.3f : pl->il_s < 0.2f;
+    bool v12 = k1 ? pl->il_s >= 0.3f : pl->il_s < 0.2f;
+    pl->v12_up = v12;
     if (!v12) {
         in->kv = 0.0f;
         in->ma = 0.0f;
         in->fault_in = true;
     }
-    in->en_readback = closed ? (!out->hv_enable && !pl->en_logic_short &&
+    in->en_readback = k1 ? (!out->hv_enable && !pl->en_logic_short &&
                                 !pl->jhv_unplugged)
                              : (pl->en_loop_short && v12);
 

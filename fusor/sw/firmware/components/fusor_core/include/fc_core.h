@@ -67,6 +67,7 @@ typedef struct {
     float valve;            /* D2 valve duty 0..1 */
     bool pump_on;
     bool hv_warn;           /* pre-ramp sounder */
+    bool k1_permit;         /* GPIO14: K1 pulls in only with the loop closed AND this high */
 } fc_outputs_t;
 
 #define FC_ARC_HIST 5
@@ -120,15 +121,21 @@ typedef struct {
 
     /* Loop and EN_READBACK. HV_MON, I_MON and FAULT mean something only while the
      * inverter's 12 V is up, that is some time after the loop has closed. */
-    bool rd_valid;          /* readings valid: loop closed for RD_SETTLE_MS */
-    bool il_prev;           /* loop state at the last step */
-    uint32_t il_since;      /* when the loop last changed (0 = not seen to change) */
-    bool il_changed;        /* il_since is a real transition, not the boot state */
-    bool en_open_bad;       /* loop-side switch seen shorted; cleared only by a restart */
-    bool en_win_low;        /* EN_READBACK read low for 50 ms in this loop-open window */
-    bool en_win_high;      /* EN_READBACK read high at any time in this loop-open window */
-    bool en_hi_seen;       /* in this closure it read high with HV_ENABLE low: the 12 V was up */
-    bool en_open_ok;        /* a loop-open window test has passed since the restart */
+    bool rd_valid;          /* readings valid: K1 on for RD_SETTLE_MS */
+    bool k1_prev;           /* K1 state at the last step: loop closed AND K1_PERMIT high */
+    bool k1_on;             /* K1 is (or should be) pulled in */
+    uint32_t k1_since;      /* when K1 last changed (boot time until then) */
+    bool k1_changed;        /* k1_since is a real transition, not the boot state */
+    bool probe;             /* a reset asked for K1 to read HV in a fault */
+    uint32_t probe_ms;
+    uint32_t t_en_hi;
+    bool en_open_bad;       /* loop-side switch or K1 seen on when it should be off; cleared only by a restart */
+    bool en_win_low;        /* EN_READBACK read low for 50 ms in this K1-off window */
+    bool en_win_high;      /* EN_READBACK read high at any time in this K1-off window */
+    bool en_hi_seen;       /* in this K1 closure it read high with HV_ENABLE low: the 12 V was up */
+    bool en_open_ok;        /* a K1-off window test has passed since the restart */
+    bool en_drive_lat;      /* a drive mismatch was found: until restart */
+    bool probe_hv_bad;      /* a reset's look found HV with the supply held off */
     bool en_drive_bad;      /* EN_READBACK disagrees with the drive right now */
 
     /* counts */

@@ -19,7 +19,8 @@ It has not yet driven real hardware.
 | Layer | Acts on | Needs the MCU |
 |---|---|---|
 | Interlock loop, E-stop, key | K1, mains contactor, dump to earth | no |
-| K1 contact in the HV_ENABLE opto loop | inverter enable | no |
+| K1 contact in the HV_ENABLE opto loop, and its 12 V and HV contactor feeds | inverter enable and supply | no |
+| K1_PERMIT (GPIO14): K1 coil return, off in reset | K1 | only to stay on |
 | HV_ENABLE = GPIO7 AND watchdog monostable (about 100 ms) | inverter enable | only to stay on |
 | Inverter OVP 44 kV (48 kV only after the lead wrap and a new survey), over-current 28 mA, bridge over-current, load-compensated bus over-voltage (V_bus above 31.46 V + 0.278 V/mA × I_out), all latched | inverter | no |
 | Bleeders, time constant 2.7 s | stored charge | no |
@@ -55,11 +56,12 @@ SAFE --pump on--> PUMPDOWN <--> READY --arm, start--> HV_RAMP <--> RUN
 
 - **READY**: P1 <= 100 mTorr and P2 <= 2 mTorr held for 5 s. It drops back to
   PUMPDOWN if either exceeds twice its limit.
-- **arm**: needs READY, a closed loop, valid readings (below), no
-  EN_READBACK fault and a passed loop-open test since the restart (section 3). It lapses after 10 s, when the loop opens or when READY is
-  lost.
-- **start**: needs READY, armed, loop closed, valid readings, no EN_READBACK
-  fault, the loop-open test passed, FAULT line inactive, both gauges
+- **arm**: needs READY, a closed loop and no EN_READBACK fault. It raises
+  K1_PERMIT (section 3) and runs the K1 self-test by itself, about 1.8 s. It
+  lapses after 10 s, when the loop opens or when READY is lost.
+- **start**: needs READY, armed, loop closed, K1 up with valid readings (below),
+  no EN_READBACK fault, the self-test passed ("arming: K1 self-test running"
+  until it has), FAULT line inactive, both gauges
   good, a GM pulse in the last 60 s, `kv` from 5 to 40, `ma` above 0 and up to
   20, `mtorr` from 3 to 25. A `stop` disarms, so every run needs a new `arm`.
 - **Pre-ramp warning**: HV_WARN goes on at `start` and HV_ENABLE stays off for
@@ -72,62 +74,97 @@ SAFE --pump on--> PUMPDOWN <--> READY --arm, start--> HV_RAMP <--> RUN
   HV_RAMP and is rate limited the same way.
 - **Run time**: 600 s after `start`, HV is dropped (to PUMPDOWN, not a fault).
 
-### Readings valid only with the loop closed
+### Readings valid only with K1 on
 
 HV_MON, I_MON and the FAULT line come from the inverter, which runs on a 12 V
-supply the interlock loop also switches. With the loop open that supply dies:
+supply K1 also switches. K1 is on only with the loop closed **and** K1_PERMIT
+high. With K1 off (loop open, or no `arm`, no run, no reset check) that supply dies:
 FAULT reads low and HV_MON reads 0. That is **not** "0 kV, safe" and it is not
 an inverter fault. So:
 
-- The readings are valid only after the loop has been closed for 500 ms
+- The readings are valid only after K1 has been on for 500 ms
   (`RD_SETTLE_MS`, a placeholder until the 12 V rise time is measured). Until
-  then, and at every moment the loop is open, they are *invalid*. Once settled
-  the flag stays set until the loop opens (a test covers the 49-day clock wrap).
+  then, and at every moment K1 is off, they are *invalid*. Once settled the
+  flag stays set until K1 drops (a test covers the 49-day clock wrap).
 - While invalid, the record carries `"kv":null,"ma":null` (the `il` field
   already says the loop is open), and the host shows "reading invalid" and
-  does not count the record as background or signal.
+  does not count the record as signal. The record's `k1` field says whether K1
+  is on; with `k1` 0 HV is off by construction, so the host analysis counts
+  the record as background, and with `k1` 1 and no reading it counts nothing.
 - While invalid, the trips that read HV_MON, I_MON or the FAULT line
   (`inverter`, `overvolt`, `overcurrent`, `hv_stuck`, `hv_monitor`) are not
   evaluated; the arc detector never runs with the loop open, because the
   `interlock` trip ends the HV states first. With the loop open HV is dropped by hardware and
   the interlock trip has already fired in the HV states; a loop opened outside
   the HV states raises no fault.
-- `arm`, `start` and `reset` are refused with "readings invalid" until they
-  are valid again.
+- `start` is refused with "K1 not up yet" until they are valid.
+- `reset` needs valid readings too, and K1 is off in a FAULT, so the first
+  `reset` raises K1_PERMIT (HV_ENABLE low, setpoint 0) for up to 5 s and answers
+  "checking HV: K1 coming up, retry reset"; the next `reset` after the 500 ms
+  settle does the HV and FAULT-line checks. With the loop open it answers
+  "interlock open". The check ends early, K1_PERMIT dropping, when the loop
+  opens, when the FAULT line is seen low or HV_MON reads at the stuck level (a
+  supply that ignores its disable is not powered again by repeated resets), or
+  after 5 s. Seeing HV in that check latches until the controller restarts:
+  `reset` then answers "HV present with K1 up: restart the controller".
 
-### EN_READBACK
+### K1_PERMIT and EN_READBACK
+
+K1 pulls in only with the interlock loop closed **and** K1_PERMIT (GPIO14,
+output, FET in the K1 coil return, pull-down: the controller in reset means K1
+off) high. K1 carries the inverter's 12 V, the HV contactor feed and the
+HV_ENABLE loop-side switch. Dropping K1_PERMIT is how the firmware kills HV
+besides HV_ENABLE.
+
+K1_PERMIT rules:
+
+- Raised only with HV_ENABLE low and the setpoint at zero, and not within
+  250 ms of dropping (`K1_REARM_MS`; K1 must have dropped before it is
+  tested again).
+- High while armed (and so during the self-test), in HV_RAMP and RUN, and
+  while a `reset` checks HV in a FAULT. Low otherwise: not armed, `stop`,
+  `off`, any fault (`enter_fault` drops it with HV_ENABLE), an arm that lapsed,
+  a drive mismatch below.
+- A mismatch of EN_READBACK also drops K1_PERMIT, not only HV_ENABLE.
 
 EN_READBACK (GPIO13, input, pull-down) shows the state of the HV_ENABLE drive to
 the inverter: high means the loop-side switch is on and the logic-side switch
-is off. It is tested against what the firmware drives:
+is off. It is tested against K1 (loop closed AND K1_PERMIT) and HV_ENABLE:
 
-| Loop | HV_ENABLE | EN_READBACK must be | If not |
+| K1 | HV_ENABLE | EN_READBACK must be | If not |
 |---|---|---|---|
-| closed (readings valid) | low | high | logic-side switch shorted, or J_HV unplugged |
-| closed (readings valid) | high | low | logic-side switch not conducting as driven |
-| open, 20 to 200 ms after it opened | low | low | loop-side switch shorted (HV_ENABLE could stay on with the logic side off) |
+| on, within 100 ms of pulling in | low | high | logic-side switch shorted, J_HV unplugged, or K1 did not pull in |
+| on | high | low | logic-side switch not conducting as driven |
+| off, 20 to 200 ms after it dropped | low | low | loop-side switch shorted, or K1 held in by a shorted K1_PERMIT FET (HV_ENABLE could stay on with the logic side off) |
 
-- A mismatch held for 50 ms is fault `en_readback` in any state (it is checked in FAULT too, so a loop-side short seen then still latches). The
-  drive-side mismatch stops being true when the cause is gone, and the fault can
-  then be reset.
-- A loop-side short is only visible in the 20 to 200 ms after the loop opens,
-  while the inverter's 12 V is still up. Seeing it sets a flag that **only a
-  restart of the controller clears**: a later passing test does not. Until the
-  restart `arm`, `start` and `reset` are refused with "enable switch shorted".
-- A loop that was already open at power-up gives no credit and no test: the
-  window is taken only from an opening the firmware sees.
-- **`arm` and `start` need a passed window test since the last restart.** The
-  test passes when the loop was seen to open, the closure before it had shown
-  EN_READBACK high with HV_ENABLE low (so the 12 V was up, J_HV was plugged in
-  and the readback could read high), EN_READBACK read low for 50 ms inside the
-  20 to 200 ms window and never high in it, and the window then ended with the
-  loop still open and no short seen. Closing the loop before the window ends
-  gives no pass. A loop closed for less than the 500 ms settle before the
-  opening gives no pass either. Until it has passed, `arm` is refused with "open the interlock loop
-  once". The pass is held in RAM, so every restart needs the test again; the
-  operator opens the loop once after power-up, before arming. `reset` does not
-  need it (a reset only returns to a state where HV stays off). This is how a
-  loop-side short that was already there at power-up is caught.
+- A mismatch with K1 on, held 50 ms and at least 50 ms after K1 pulls in (so
+  up to 100 ms after K1_PERMIT rises), is fault `en_readback`: HV_ENABLE and
+  K1_PERMIT drop, and the fault **latches until the controller restarts**:
+  `arm`, `start` and `reset` are refused with "enable readback mismatch" and
+  K1_PERMIT is not raised again, so a persistent cause (a shorted logic-side
+  switch, J_HV unplugged) is not tried again every reset.
+- A K1-off high reading, held 50 ms from 20 ms after K1 dropped, is fault
+  `en_readback` with a flag that **only a restart of the controller clears**:
+  until then `arm`, `start` and `reset` are refused with "enable switch
+  shorted". The short is only visible while the inverter's 12 V is still up,
+  that is in the 20 to 200 ms after K1 drops.
+- A K1 that was already off at power-up gets the high-reading check above
+  (readback high 20 ms or more into the boot, held 50 ms) but no window credit:
+  the pass comes only from a drop the firmware sees, and only if the readback
+  was seen high with K1 on and the readings valid (K1 on at least 500 ms), so a
+  drop before the 12 V was up gives no credit.
+- **`start` needs a passed K1-off window test since the last restart; `arm`
+  runs it.** After `arm` raises K1_PERMIT, K1 pulls in, the 12 V comes up, and
+  EN_READBACK must read high 50 ms with HV_ENABLE low and the readings valid
+  (K1 on at least 500 ms; so the readback could read high). Then the firmware drops K1_PERMIT and watches: EN_READBACK low
+  for 50 ms inside the 20 to 200 ms window and never high in it, and the
+  window ending with K1 still off and no short seen, is a pass; K1_PERMIT then
+  rises again after 250 ms and the run goes on (about 1.8 s after `arm` in
+  all). Closing the loop (or any new K1 pull-in) inside the window gives no pass
+  and the test goes round again. The pass is held in RAM, so every restart
+  needs the test again. Opening the loop by hand passes it as well. `reset`
+  does not need it (a reset only returns to a state where HV stays off). This
+  is how a loop-side short that was already there at power-up is caught.
 
 ## 4. Limits
 
@@ -190,7 +227,7 @@ first cause is the one reported.
 | `gm_dead` | no GM pulse for 60 s | READY, HV |
 | `host_lost` | no USB command for more than 3 s | HV states |
 | `arc` | section 5 | HV |
-| `en_readback` | EN_READBACK against the drive, section 3; held 50 ms | all states |
+| `en_readback` | EN_READBACK against K1 and the drive, section 3; held 50 ms | all states |
 | `reset` | the controller restarted abnormally | at boot |
 
 "HV states" are HV_RAMP and RUN, including the warning and arc back-off.
@@ -202,7 +239,7 @@ limit).
 `hv_stuck` waits 10 s because with no plasma the multiplier discharges only
 through its bleeders: from 43 kV to 5 kV takes about 6 s.
 
-**Reset** needs: state FAULT, valid readings, no EN_READBACK fault, FAULT line
+**Reset** needs: state FAULT, valid readings (K1 raised by the first `reset`, section 2), no EN_READBACK fault, FAULT line
 inactive, HV_MON below 5 kV, GM rate at or below 50 cps. It goes to PUMPDOWN (pump on) or SAFE, never to HV. A new
 `arm` and `start` are needed.
 
@@ -219,7 +256,9 @@ inactive, HV_MON below 5 kV, GM rate at or below 50 cps. It goes to PUMPDOWN (pu
 | One ADC read fails | The value is treated as bad, never as zero |
 | Gauge wire open | The pull-up drives the input over range: `gauge` |
 | Interlock sense wire open | Reads "open" (fail-safe) |
-| EN_READBACK wire open | Reads low (pull-down): with the loop closed and HV off that is a mismatch, `en_readback` |
+| EN_READBACK wire open | Reads low (pull-down): with K1 on and HV off that is a mismatch, `en_readback` |
+| K1_PERMIT wire or FET open | K1 never pulls in: `arm` ends in `en_readback` within 100 ms |
+| K1_PERMIT FET shorted | K1 follows the loop alone: with K1 pulled in and K1_PERMIT low the readback is high with K1 off, `en_readback`, and that mismatch blocks arming |
 | HV_MON wire open | `hv_monitor` |
 | FAULT wire open | **Reads "no fault" (not fail-safe).** Arcs are still seen on HV_MON and I_MON; a wholly unplugged J_CTRL also removes HV_ENABLE |
 
@@ -260,14 +299,14 @@ inactive, HV_MON below 5 kV, GM rate at or below 50 cps. It goes to PUMPDOWN (pu
 - There is no firmware test of the dump, the contactor or the bleeders. Test them
   by hand (below).
 - The gauge curves and the 50 cps trip are placeholders until the parts exist.
-- **A shorted loop-side enable switch is seen only when the loop opens.** The
-  firmware therefore refuses `arm` until a loop-open test has passed since the
-  restart (section 3). The test is a 20 to 200 ms window and 50 ms low, both
-  placeholders until the readback lag is measured. A chattering readback could
-  hide a short from the fault check, but any high reading inside the window
-  blocks the pass, so it cannot pass the test; the operator opens the loop
-  again. A closure that never showed the readback high (J_HV unplugged, 12 V
-  off, loop closed too briefly) cannot pass either, because a low reading then
+- **A shorted loop-side enable switch is seen only when K1 drops.** The
+  firmware therefore runs the K1-off window test at every `arm` and refuses
+  `start` until it has passed since the restart (section 3). The test is a 20
+  to 200 ms window and 50 ms low, both placeholders until the readback lag is
+  measured. A chattering readback could hide a short from the fault check, but
+  any high reading inside the window blocks the pass; the test then goes round
+  again. A pull-in that never showed the readback high (J_HV unplugged, 12 V
+  off, K1 dropped too soon) cannot pass either, because a low reading then
   proves nothing.
 - The 500 ms settle of the readings and the 20 to 200 ms test window are
   placeholders until the 12 V rise and fall times and the readback lag are
@@ -308,15 +347,18 @@ inactive, HV_MON below 5 kV, GM rate at or below 50 cps. It goes to PUMPDOWN (pu
     and no command or build setting can ask for more than 42 kV, so test the
     hardware latch with the controller unplugged: bench sources drive V_SP and the
     enable, and the probe is read on a meter.
-12. EN_READBACK: with the loop closed and HV off it reads high; HV_ENABLE high
-    reads low. Short each enable switch in turn, and unplug J_HV: each ends in
-    `en_readback` within 100 ms (the loop-side short only after the loop is
-    opened). Open the loop once after every power-up and see that no
-    `en_readback` fault appears and that `arm` is refused before it and
-    accepted after it, with a loop-side short refused. Measure the inverter's 12 V up and down times
+12. K1_PERMIT and EN_READBACK: K1_PERMIT low with the loop closed leaves K1
+    off; `arm` raises K1_PERMIT and EN_READBACK reads high with HV off, low
+    with HV_ENABLE high. Short each enable switch in turn, short the
+    K1_PERMIT FET, and unplug J_HV: each ends in `en_readback` (the loop-side
+    short only in the self-test or when K1 drops). `arm` then `start`: no
+    `en_readback` fault appears and `start` is refused with "arming: K1
+    self-test running" for about 1.8 s, accepted after; with a loop-side short
+    present `arm` ends in `en_readback`. Measure the inverter's 12 V up and down times
     and the readback lag against the 500 ms and 20 to 200 ms placeholders.
-13. With the loop open the host shows "reading invalid", not 0 kV, and `arm`,
-    `start` and `reset` are refused with "readings invalid".
+13. With K1 off the host shows "reading invalid", not 0 kV, and `start` is
+    refused with "K1 not up yet" until K1 has been on 500 ms; a `reset` with the
+    loop open answers "interlock open".
 14. WDOG_KICK: with the CPU halted in the debugger (not reset) the pin stops
     toggling and HV_ENABLE drops within about 100 ms. This proves the kick is
     not coming from LEDC, RMT or a timer.
@@ -347,5 +389,13 @@ inactive, HV_MON below 5 kV, GM rate at or below 50 cps. It goes to PUMPDOWN (pu
 - Decided: a loop-side enable short found in the 20 to 200 ms window latches
   until the controller restarts; a later passing test does not clear it.
 - Decided: EN_READBACK debounce 50 ms, as in `../INTERFACES.md`.
-- Decided: `arm` and `start` need a loop-open window test passed since the last restart (lead's call, so a loop-side short present at power-up is caught); `reset` does not.
+- Decided: `start` needs a K1-off window test passed since the last restart (lead's call, so a loop-side short present at power-up is caught); `arm` runs it; `reset` does not need it.
 - Decided: the window test passes only if the closure before it showed EN_READBACK high with HV_ENABLE low and no high reading came in the window (found in review: a low reading proves nothing if the 12 V was never up).
+- Decided: K1_PERMIT stays high while armed, arming and running (HV_RAMP, RUN), not only while armed, so a run is not dropped when `start` clears the arm.
+- Decided: K1_PERMIT re-rises no sooner than 250 ms after it dropped, so K1 has dropped and the window test is a clean one.
+- Decided: `arm` runs the K1-off window test by itself (about 1.8 s), replacing the operator's manual "open the loop once"; `start` waits for it. Opening the loop by hand still passes it.
+- Decided: a `reset` in a FAULT raises K1_PERMIT (HV_ENABLE low, setpoint 0) for up to 5 s to read HV_MON, since the readings need K1 on; it never starts HV. It ends early when the loop opens or the FAULT line or HV_MON shows HV (found in review: 15 s kept a stuck supply powered).
+- Decided: HV seen in that reset check latches until restart ("HV present with K1 up: restart the controller"); `reset` does not raise K1 again.
+- Decided: an EN_READBACK drive mismatch (K1 on) latches until restart, as the loop-side short does, so repeated resets do not raise K1 for 100 ms each time.
+- Decided: window credit needs the readings valid (K1 on 500 ms) before the drop, because a readback high before the 12 V is stable proves little; the plant model no longer holds the 12 V after a drop that came before it was up.
+- Decided: the host analysis counts a record with `k1` 0 as background even though HV_MON is then not a reading, because K1 off means the inverter has no 12 V.

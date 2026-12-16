@@ -16,6 +16,7 @@
 #define PIN_WDOG_KICK       11  /* toggled in software by the control task only, see hal_write */
 #define PIN_HV_WARN         12
 #define PIN_EN_READBACK     13  /* input, pull-down: high = loop side on, logic side off */
+#define PIN_K1_PERMIT       14  /* high = K1 may pull in (needs the loop closed too); external pull-down */
 #define PIN_HV_SETPOINT     15
 #define PIN_I_LIMIT         16
 #define PIN_D2_VALVE        17

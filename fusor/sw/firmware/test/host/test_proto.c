@@ -87,6 +87,7 @@ static void test_record_fits_and_marks_bad_gauges_null(void)
     TEST_ASSERT_TRUE(n > 0 && n == strlen(buf) && buf[n - 1] == '\n');
     TEST_ASSERT_NOT_NULL(strstr(buf, "\"p1\":null,\"p2\":null"));
     TEST_ASSERT_NOT_NULL(strstr(buf, "\"state\":\"SAFE\""));
+    TEST_ASSERT_NOT_NULL(strstr(buf, "\"k1\":0"));
 
     /* readings are null until the loop has been closed a while */
     c.in.kv = 12.0f;

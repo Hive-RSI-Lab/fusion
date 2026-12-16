@@ -27,9 +27,8 @@ def run_script(tmp, name, steps, seconds, seed=1):
 
 def fusion_run(tmp, name, h2=False, hv_seconds=150, kv=35, seed=1, faults=()):
     """400 s of background with the pump on, then one HV run."""
-    start = 401
+    start = 403         # the arm runs its K1 self-test for about 1.8 s first
     steps = [(0, "!h2 1" if h2 else "!h2 0"), (1, {"cmd": "pump", "on": True}),
-             (390, "!interlock_open 1"), (391, "!interlock_open 0"),  # the loop-open test
              (400, {"cmd": "arm"}), (start, {"cmd": "start", "kv": kv, "ma": 10}),
              *faults, (start + hv_seconds, {"cmd": "stop"})]
     steps.sort(key=lambda s: s[0])

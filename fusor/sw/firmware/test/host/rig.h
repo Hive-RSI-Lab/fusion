@@ -85,11 +85,32 @@ static inline void rig_open_loop_once(rig_t *r)
     rig_run(r, 800);
 }
 
+/* Arming raises K1_PERMIT, runs the K1 self-test (drop, 20 to 200 ms window,
+ * raise again) by itself and settles the readings: about 1.3 s. */
+static inline void rig_arm_and_settle(rig_t *r)
+{
+    TEST_ASSERT_NULL(rig_cmd(r, "{\"cmd\":\"arm\"}"));
+    rig_run(r, 1800);
+    TEST_ASSERT_TRUE_MESSAGE(r->c.en_open_ok, "self-test did not pass");
+    TEST_ASSERT_TRUE_MESSAGE(r->c.rd_valid, "readings not valid");
+}
+
+/* A reset in a fault: the first raises K1 to read HV, the second checks it. */
+static inline const char *rig_reset(rig_t *r)
+{
+    const char *e = rig_cmd(r, "{\"cmd\":\"reset\"}");
+    if (!e)
+        return NULL;
+    if (!r->c.probe)
+        return e;
+    rig_run(r, 1000);
+    return rig_cmd(r, "{\"cmd\":\"reset\"}");
+}
+
 static inline void rig_start(rig_t *r, const char *start)
 {
     rig_ready(r);
-    rig_open_loop_once(r);
-    TEST_ASSERT_NULL(rig_cmd(r, "{\"cmd\":\"arm\"}"));
+    rig_arm_and_settle(r);
     TEST_ASSERT_NULL(rig_cmd(r, start));
 }
 

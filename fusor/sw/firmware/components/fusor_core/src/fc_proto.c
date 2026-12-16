@@ -191,7 +191,7 @@ size_t fc_record(const fc_t *c, char *buf, size_t n)
         "\"n_cps\":%.0f,\"gm_cps\":%.0f,\"state\":\"%s\","
         "\"n_tot\":%lu,\"gm_tot\":%lu,\"set_kv\":%.2f,\"target_kv\":%.2f,"
         "\"p_sp\":%.2f,\"valve\":%.3f,\"il\":%d,\"arcs\":%lu,"
-        "\"pump\":%d,\"hv\":%d,\"armed\":%d,\"warn\":%d,\"fault\":\"%s\"}\n",
+        "\"pump\":%d,\"hv\":%d,\"armed\":%d,\"warn\":%d,\"k1\":%d,\"fault\":\"%s\"}\n",
         (unsigned long)c->now,
         num(kv, sizeof(kv), c->in.kv, 2, c->rd_valid),
         num(ma, sizeof(ma), c->in.ma, 2, c->rd_valid),
@@ -203,7 +203,7 @@ size_t fc_record(const fc_t *c, char *buf, size_t n)
         (double)(hv ? c->p_sp : 0.0f), (double)c->out.valve,
         c->in.interlock_closed ? 1 : 0, (unsigned long)c->arcs,
         c->out.pump_on ? 1 : 0, c->out.hv_enable ? 1 : 0, c->armed ? 1 : 0,
-        c->out.hv_warn ? 1 : 0,
+        c->out.hv_warn ? 1 : 0, c->k1_on ? 1 : 0,
         fc_fault_name(c->fault));
     if (w < 0 || (size_t)w >= n)
         return 0;

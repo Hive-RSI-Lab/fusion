@@ -31,7 +31,7 @@ static bool kick;
 
 static const gpio_num_t outputs[] = {
     PIN_HV_ENABLE, PIN_WDOG_KICK, PIN_HV_SETPOINT, PIN_I_LIMIT,
-    PIN_D2_VALVE, PIN_PUMP_ON, PIN_HV_WARN,
+    PIN_D2_VALVE, PIN_PUMP_ON, PIN_HV_WARN, PIN_K1_PERMIT,
 };
 
 static void IRAM_ATTR on_fault_edge(void *arg)
@@ -208,9 +208,12 @@ void hal_read(fc_inputs_t *in)
 
 void hal_write(const fc_outputs_t *out)
 {
-    /* setpoints before enable on the way up, enable first on the way down */
+    /* setpoints before enable on the way up, enable first on the way down;
+     * K1_PERMIT after enable on the way down, before it on the way up (the
+     * core raises it only with HV_ENABLE low) */
     if (!out->hv_enable)
         gpio_set_level(PIN_HV_ENABLE, 0);
+    gpio_set_level(PIN_K1_PERMIT, out->k1_permit);
     pwm_set(LEDC_CHANNEL_0, out->set_kv / HV_MON_CAL / FC_KV_HARD_MAX);
     pwm_set(LEDC_CHANNEL_1, out->lim_ma / FC_MA_HARD_MAX);
     pwm_set(LEDC_CHANNEL_2, out->valve);
