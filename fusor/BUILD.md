@@ -38,7 +38,8 @@ Step 1 (vacuum only, no cathode, no HV) can go ahead while the CNSC answer is aw
 5. KF foreline from the turbo, through the KF25 isolation valve, to the rough pump. Run the rough-pump exhaust hose outdoors (`safety.md` s.6.1).
 6. Fit the Pirani (VAC_P1) and capacitance gauge (VAC_P2) on the tee.
 7. **Pump relay, in its own closed box at the pump.** No mains goes to the controller board: its `PUMP_ON` output (J_PUMP) only drives a 24 V coil (`INTERFACES.md`; `pcb/README.md`, controller outputs).
-   - Relay or contactor: 24 V DC coil with a current inside the J_PUMP rating; contacts with a **motor** rating of at least 1/2 HP at 120 V AC and not below the current on the pump's nameplate. A plain resistive amp rating is not enough.
+   - Relay: TE T92S7D22-24, as `pcb/controller/README.md` chooses it. It has two normally open 30 A contacts and a 24 V DC coil of 350 Ω (about 70 mA; it pulls in at 18 V), and its datasheet rates it 1 HP at 120 V AC. J_PUMP gives at most **0.4 A**, so any substitute needs a 24 V DC coil under 0.4 A and contacts with a **motor** rating of at least 1/2 HP at 120 V AC, not below the pump's nameplate current. A plain resistive amp rating is not enough.
+   - Its terminals are bare quick-connect tabs: use fully insulated female quick-connects on the mains side, and put both contacts in series in the hot wire, so a welded contact alone cannot keep the pump running.
    - Mains side: a cord and plug in, a socket out, so the pump's own cord is not cut. The contact switches the hot wire only. Neutral and earth go straight through, and a metal box is bonded to that earth.
    - The coil pair enters through its own gland, with a barrier or a fixed gap between it and the mains wiring, and strain relief on every cable.
    - Work on the box only with its plug pulled out, and close its cover before plugging it in.
@@ -46,7 +47,7 @@ Step 1 (vacuum only, no cathode, no HV) can go ahead while the CNSC answer is aw
 
 **Test:**
 
-1. Pump relay box, before the pump is plugged into it. Unplugged from the wall, check with a meter: no continuity from either coil wire to hot, neutral or earth; the box and the socket's earth pin both read through to the plug's earth pin; hot is open with the coil off and reads through with 24 V on the coil. Close the cover. Then run the pump from it with the KF25 isolation valve closed: `pump on` and `pump off` switch it, and pulling the coil cable stops it. Until the controller is built, use a 24 V bench supply on the coil.
+1. Pump relay box, before the pump is plugged into it. Unplugged from the wall, check with a meter: no continuity from either coil wire to hot, neutral or earth; the box and the socket's earth pin both read through to the plug's earth pin; hot is open with the coil off and reads through with 24 V on the coil; the coil draws 60-80 mA. Close the cover. Then run the pump from it with the KF25 isolation valve closed: `pump on` and `pump off` switch it, and pulling the coil cable stops it. Until the controller is built, use a 24 V bench supply on the coil.
 2. Rough down with the turbo off. Then start the turbo per its manual, and pump overnight. Close the KF25 isolation valve before the rough pump is ever switched off.
 3. Gauge check (`sw/SAFETY-LOGIC.md` s.10 item 4): both gauges against their data sheets at atmosphere, at rough vacuum and at base.
 4. Rate of rise: close the gate valve with the turbo running and watch VAC_P2 for 10 minutes.
