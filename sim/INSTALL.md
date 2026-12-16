@@ -6,8 +6,9 @@ come from conda-forge, and only the NVIDIA driver comes from the system. Rebuild
     bash sim/install.sh all        # or one step: cpu | env | warpx | athenak
 
 The steps are idempotent (an existing env is kept; delete its folder to rebuild it). Put the build
-through `heavy` on the tower: the WarpX CUDA build needs about 2 GB per nvcc job, so
-`JOBS=3 H2_HEAVY_JOB_MAX_MB=7000 heavy timeout 14400 bash sim/install.sh warpx`.
+through `heavy` on the tower: one `ptxas` process for sm_120 was seen at 5 GB, so the
+default is one compile job at a time, and three at once got the build killed for memory:
+`heavy timeout 21600 bash sim/install.sh warpx`. A stopped build carries on where it left off.
 
 ## Versions
 
@@ -18,7 +19,7 @@ through `heavy` on the tower: the WarpX CUDA build needs about 2 GB per nvcc job
 | micromamba | 2.10.0 | `micro.mamba.pm`, fetched by `install.sh` if missing |
 | **CPU WarpX** (`.envs/warpx`) | WarpX 26.12 (conda-forge `warpx-26.12`, AMReX / pyAMReX 26.12, double precision, no MPI), Python 3.11.18, numpy 2.4.6, scipy 1.17.1, openPMD-api 0.17.1, pytest 9.2.0, numba 0.68.1 (pip, for the test-particle codes) | `install.sh cpu` |
 | GPU toolchain (`.envs/simgpu`) | CUDA 12.9 (nvcc 12.9.86), gcc/g++ 14.4.0, Python 3.12.16, libcusparse-dev 12.5.10.65, libcublas-dev 12.9.2.10 | `install.sh env` |
-| **GPU WarpX** (`.envs/simsrc/warpx`) | tag 26.12, commit a95aa20 (2026-12-03); dims 1, 2, RZ, 3; CUDA, double precision, no MPI, no FFT, no QED, openPMD on | `install.sh warpx` (source build, pip-installs `pywarpx` into `simgpu`) |
+| **GPU WarpX** (`.envs/simsrc/warpx`) | tag 26.12, commit a95aa20 (2026-12-03); dims RZ and 3 (set `WARPX_DIMS` for more; 1-D and 2-D decks run on the CPU env); CUDA, double precision, no MPI, no FFT, no QED, openPMD on | `install.sh warpx` (source build, pip-installs `pywarpx` into `simgpu`) |
 | **AthenaK** (`.envs/simsrc/athenak`) | commit c5a0d7f9 (2026-09-11), Kokkos 4.7.02 submodule, CUDA, `Kokkos_ARCH_BLACKWELL120` | `install.sh athenak` |
 
 The CPU WarpX env is the fallback for every WarpX deck and what the first validation numbers were

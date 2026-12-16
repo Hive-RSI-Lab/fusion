@@ -131,9 +131,11 @@ def load_B():
     wy[...] = arr
 
 
+# --seed also sets WarpX's particle noise. Seed 1 keeps WarpX's own default, which the first runs used.
+seed_kw = {} if A.seed == 1 else dict(warpx_random_seed=A.seed)
 sim = picmi.Simulation(solver=solver, time_step_size=dt, max_steps=nsteps, verbose=0,
                        particle_shape="linear", warpx_serialize_initial_conditions=True,
-                       warpx_use_filter=True, **simlab.warpx_kwargs())
+                       warpx_use_filter=True, **seed_kw, **simlab.warpx_kwargs())
 sim.add_species(ions, layout=picmi.PseudoRandomLayout(n_macroparticles_per_cell=A.ppc, grid=grid))
 sim.add_applied_field(picmi.LoadInitialFieldFromPython(load_from_python=load_B, load_E=False, load_B=True))
 

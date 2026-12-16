@@ -63,7 +63,7 @@ Run these from the repo root.
 | Sheared-flow pinch smoke test, 32 x 32 RZ, 160 steps | CPU build, 4 threads | 7 s |
 | Fusor yield model, one operating point, N = 20000 | CPU, 2 threads | about 5-20 s |
 
-There are no WarpX GPU times yet: the CUDA build is still queued. Expect the 2-D and RZ hybrid-PIC decks
+There are no WarpX GPU times yet: the CUDA build (RZ and 3-D) is not finished. Expect the RZ hybrid-PIC decks
 to gain the most from it. Queue waits for `heavy` slots come on top of these times. On a busy evening
 the wait has been tens of minutes.
 

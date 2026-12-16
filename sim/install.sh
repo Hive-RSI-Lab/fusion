@@ -11,10 +11,10 @@ MM="$ENVS/mm/bin/micromamba"       # micromamba binary (any micromamba/conda wor
 export MAMBA_ROOT_PREFIX="$ENVS/mm/root"
 
 WARPX_TAG=26.12                    # https://github.com/BLAST-WarpX/warpx
-WARPX_DIMS="1;2;RZ;3"
+WARPX_DIMS="${WARPX_DIMS:-RZ;3}"    # the GPU is worth it in RZ and 3-D; 1-D and 2-D decks run on the CPU env
 ATHENAK_COMMIT=c5a0d7f9155a70149931bf0be5a4ffb673f2532a   # https://github.com/IAS-Astrophysics/athenak (2026-09-11, Kokkos 4.7.02 submodule)
 CUDA_ARCH=12.0                     # RTX 5060 Ti = Blackwell sm_120
-JOBS=${JOBS:-3}                    # nvcc on WarpX takes ~1.5-2.5 GB per job
+JOBS=${JOBS:-1}                    # one ptxas process for sm_120 was seen at 5 GB, so allow 5-6 GB per job
 
 step_env() {
   [ -x "$ENV/bin/python" ] && { echo "env exists: $ENV"; return; }
