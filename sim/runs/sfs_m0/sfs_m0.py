@@ -53,6 +53,8 @@ ap.add_argument("--eps", type=float, default=0.005, help="seed amplitude per mod
 ap.add_argument("--tA", type=float, default=15.0, help="run length in a/v_A")
 ap.add_argument("--dt_tA", type=float, default=1 / 160, help="upper bound on dt / t_A")
 ap.add_argument("--substeps", type=int, default=0, help="field substeps (0: from the whistler limit)")
+ap.add_argument("--max_attempts", type=int, default=2000,
+                help="cap on WarpX's adaptive field substeps; it switches to them only when the fixed RK4 substeps hit a NaN")
 ap.add_argument("--floor", type=float, default=0.01, help="density floor in Ohm's law / n_bg")
 ap.add_argument("--n_diag", type=int, default=0, help="diagnostic interval in steps (0: ~t_A/10)")
 ap.add_argument("--t_fit0", type=float, default=1.0, help="growth fit starts at this t/t_A")
@@ -107,7 +109,7 @@ grid = picmi.CylindricalGrid(
     warpx_max_grid_size=max(nr, nz), warpx_blocking_factor=8)
 solver = picmi.HybridPICSolver(grid=grid, gamma=1.0, Te=T, n0=n0, n_floor=A.floor * nbg,
                                plasma_resistivity=2.5e-8, plasma_hyper_resistivity=1e-13 * (dr / 1.875e-4) ** 4,
-                               substeps=substeps)
+                               substeps=substeps, max_substep_attempts=A.max_attempts)
 dist = picmi.AnalyticDistribution(density_expression=dens, momentum_expressions=[None, None, uz],
                                   warpx_momentum_spread_expressions=[f"{vth:.6e}"] * 3)
 ions = picmi.Species(name="ions", charge="q_e", mass=M_D, initial_distribution=dist)
