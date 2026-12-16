@@ -55,11 +55,11 @@ SAFE --pump on--> PUMPDOWN <--> READY --arm, start--> HV_RAMP <--> RUN
 
 - **READY**: P1 <= 100 mTorr and P2 <= 2 mTorr held for 5 s. It drops back to
   PUMPDOWN if either exceeds twice its limit.
-- **arm**: needs READY, a closed loop, valid readings (below) and no
-  EN_READBACK fault. It lapses after 10 s, when the loop opens or when READY is
+- **arm**: needs READY, a closed loop, valid readings (below), no
+  EN_READBACK fault and a passed loop-open test since the restart (section 3). It lapses after 10 s, when the loop opens or when READY is
   lost.
 - **start**: needs READY, armed, loop closed, valid readings, no EN_READBACK
-  fault, FAULT line inactive, both gauges
+  fault, the loop-open test passed, FAULT line inactive, both gauges
   good, a GM pulse in the last 60 s, `kv` from 5 to 40, `ma` above 0 and up to
   20, `mtorr` from 3 to 25. A `stop` disarms, so every run needs a new `arm`.
 - **Pre-ramp warning**: HV_WARN goes on at `start` and HV_ENABLE stays off for
@@ -115,8 +115,19 @@ is off. It is tested against what the firmware drives:
   restart of the controller clears**: a later passing test does not. Until the
   restart `arm`, `start` and `reset` are refused with "enable switch shorted".
 - A loop that was already open at power-up gives no credit and no test: the
-  window is taken only from an opening the firmware sees. The test therefore
-  has not run until the loop has been opened once since power-up (section 9).
+  window is taken only from an opening the firmware sees.
+- **`arm` and `start` need a passed window test since the last restart.** The
+  test passes when the loop was seen to open, the closure before it had shown
+  EN_READBACK high with HV_ENABLE low (so the 12 V was up, J_HV was plugged in
+  and the readback could read high), EN_READBACK read low for 50 ms inside the
+  20 to 200 ms window and never high in it, and the window then ended with the
+  loop still open and no short seen. Closing the loop before the window ends
+  gives no pass. A loop closed for less than the 500 ms settle before the
+  opening gives no pass either. Until it has passed, `arm` is refused with "open the interlock loop
+  once". The pass is held in RAM, so every restart needs the test again; the
+  operator opens the loop once after power-up, before arming. `reset` does not
+  need it (a reset only returns to a state where HV stays off). This is how a
+  loop-side short that was already there at power-up is caught.
 
 ## 4. Limits
 
@@ -249,12 +260,15 @@ inactive, HV_MON below 5 kV, GM rate at or below 50 cps. It goes to PUMPDOWN (pu
 - There is no firmware test of the dump, the contactor or the bleeders. Test them
   by hand (below).
 - The gauge curves and the 50 cps trip are placeholders until the parts exist.
-- **A shorted loop-side enable switch is seen only when the loop opens.** If the
-  loop is never opened after power-up it is untested, and the firmware does not
-  yet refuse `arm` for that. The operator opens the loop once after power-up
-  and checks that EN_READBACK stayed low (no `en_readback` fault); this step
-  belongs in `../BUILD.md`. Making a passed test since boot a condition of `arm`
-  is possible and is open for review.
+- **A shorted loop-side enable switch is seen only when the loop opens.** The
+  firmware therefore refuses `arm` until a loop-open test has passed since the
+  restart (section 3). The test is a 20 to 200 ms window and 50 ms low, both
+  placeholders until the readback lag is measured. A chattering readback could
+  hide a short from the fault check, but any high reading inside the window
+  blocks the pass, so it cannot pass the test; the operator opens the loop
+  again. A closure that never showed the readback high (J_HV unplugged, 12 V
+  off, loop closed too briefly) cannot pass either, because a low reading then
+  proves nothing.
 - The 500 ms settle of the readings and the 20 to 200 ms test window are
   placeholders until the 12 V rise and fall times and the readback lag are
   measured.
@@ -298,7 +312,8 @@ inactive, HV_MON below 5 kV, GM rate at or below 50 cps. It goes to PUMPDOWN (pu
     reads low. Short each enable switch in turn, and unplug J_HV: each ends in
     `en_readback` within 100 ms (the loop-side short only after the loop is
     opened). Open the loop once after every power-up and see that no
-    `en_readback` fault appears. Measure the inverter's 12 V up and down times
+    `en_readback` fault appears and that `arm` is refused before it and
+    accepted after it, with a loop-side short refused. Measure the inverter's 12 V up and down times
     and the readback lag against the 500 ms and 20 to 200 ms placeholders.
 13. With the loop open the host shows "reading invalid", not 0 kV, and `arm`,
     `start` and `reset` are refused with "readings invalid".
@@ -332,3 +347,5 @@ inactive, HV_MON below 5 kV, GM rate at or below 50 cps. It goes to PUMPDOWN (pu
 - Decided: a loop-side enable short found in the 20 to 200 ms window latches
   until the controller restarts; a later passing test does not clear it.
 - Decided: EN_READBACK debounce 50 ms, as in `../INTERFACES.md`.
+- Decided: `arm` and `start` need a loop-open window test passed since the last restart (lead's call, so a loop-side short present at power-up is caught); `reset` does not.
+- Decided: the window test passes only if the closure before it showed EN_READBACK high with HV_ENABLE low and no high reading came in the window (found in review: a low reading proves nothing if the 12 V was never up).

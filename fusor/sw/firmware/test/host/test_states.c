@@ -35,6 +35,7 @@ static void test_start_needs_ready_and_a_fresh_arm(void)
     TEST_ASSERT_EQUAL_STRING("not ready",
                              rig_cmd(&r, "{\"cmd\":\"start\",\"kv\":30}"));
     rig_ready(&r);
+    rig_open_loop_once(&r);
     TEST_ASSERT_EQUAL_STRING("not armed",
                              rig_cmd(&r, "{\"cmd\":\"start\",\"kv\":30}"));
     TEST_ASSERT_NULL(rig_cmd(&r, "{\"cmd\":\"arm\"}"));
@@ -47,6 +48,7 @@ static void test_start_needs_ready_and_a_fresh_arm(void)
 static void test_open_interlock_blocks_start_without_a_fault(void)
 {
     rig_ready(&r);
+    rig_open_loop_once(&r);
     TEST_ASSERT_NULL(rig_cmd(&r, "{\"cmd\":\"arm\"}"));
     r.pl.interlock_open = true;
     rig_run(&r, 5);
@@ -61,6 +63,7 @@ static void test_tcp_cannot_raise_hv(void)
     const char *no = "read-only over TCP";
     TEST_ASSERT_EQUAL_STRING(no, rig_cmd_from(&r, "{\"cmd\":\"pump\",\"on\":true}", FC_SRC_TCP));
     rig_ready(&r);
+    rig_open_loop_once(&r);
     TEST_ASSERT_EQUAL_STRING(no, rig_cmd_from(&r, "{\"cmd\":\"arm\"}", FC_SRC_TCP));
     TEST_ASSERT_NULL(rig_cmd(&r, "{\"cmd\":\"arm\"}"));
     TEST_ASSERT_EQUAL_STRING(no, rig_cmd_from(&r, "{\"cmd\":\"start\",\"kv\":30}", FC_SRC_TCP));
@@ -74,6 +77,7 @@ static void test_tcp_cannot_raise_hv(void)
 static void test_setpoints_are_limited(void)
 {
     rig_ready(&r);
+    rig_open_loop_once(&r);
     TEST_ASSERT_NULL(rig_cmd(&r, "{\"cmd\":\"arm\"}"));
     TEST_ASSERT_EQUAL_STRING("kv out of range", rig_cmd(&r, "{\"cmd\":\"start\",\"kv\":41}"));
     TEST_ASSERT_EQUAL_STRING("kv out of range", rig_cmd(&r, "{\"cmd\":\"start\",\"kv\":-1}"));
@@ -211,6 +215,7 @@ static void test_warning_sounds_before_hv_is_enabled(void)
     rig_t r;
     rig_init(&r);
     rig_ready(&r);
+    rig_open_loop_once(&r);
     TEST_ASSERT_FALSE(r.out.hv_warn);
     TEST_ASSERT_NULL(rig_cmd(&r, "{\"cmd\":\"arm\"}"));
     TEST_ASSERT_FALSE(r.out.hv_warn);

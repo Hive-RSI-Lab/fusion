@@ -278,6 +278,22 @@ static void check_faults(fc_t *c, uint32_t now, uint32_t gap)
         c->en_open_bad = true;
         enter_fault(c, FC_F_EN_READBACK);
     }
+    /* The window test passes when the readback was low for 50 ms inside the
+     * window, never high in it, the closure before had shown it high, and the
+     * window then ended with the loop still open and no short seen. Only
+     * that, since the restart, lets the fusor arm. */
+    if (held(&c->t_en_low, in_window && !in->en_readback, now, EN_MISMATCH_MS))
+        c->en_win_low = true;
+    if (in_window && in->en_readback)
+        c->en_win_high = true;
+    /* A low reading proves nothing unless the readback could have read high:
+     * the closure before this opening must have shown it high with HV_ENABLE
+     * low (12 V up, J_HV plugged in, loop-side switch closed). */
+    if (in->interlock_closed && c->rd_valid && in->en_readback && !c->out.hv_enable)
+        c->en_hi_seen = true;
+    if (!in->interlock_closed && c->il_changed && open_ms > EN_OPEN_TO_MS &&
+        c->en_win_low && !c->en_win_high && c->en_hi_seen && !c->en_open_bad)
+        c->en_open_ok = true;
     c->en_drive_bad = false;
     if (c->rd_valid && in->en_readback == c->out.hv_enable)
         c->en_drive_bad = true;
@@ -448,6 +464,10 @@ void fc_step(fc_t *c, uint32_t now, const fc_inputs_t *in, fc_outputs_t *out)
         c->il_prev = in->interlock_closed;
         c->il_since = now ? now : 1;
         c->il_changed = true;
+        c->en_win_low = false;
+        c->en_win_high = false;
+        if (in->interlock_closed)
+            c->en_hi_seen = false;
     }
     /* Sticky once settled: the elapsed time wraps after 49.7 days of uptime,
      * and readings must not drop out while the loop stays closed. */
@@ -521,6 +541,18 @@ static const char *en_blocks(const fc_t *c)
     return NULL;
 }
 
+/* Arming and starting also need the loop-open test passed since the restart,
+ * which is the only look at a loop-side switch shorted before power-up. */
+static const char *en_arm_blocks(const fc_t *c)
+{
+    const char *en = en_blocks(c);
+    if (en)
+        return en;
+    if (!c->en_open_ok)
+        return "open the interlock loop once";
+    return NULL;
+}
+
 static const char *start(fc_t *c, const fc_cmd_t *cmd, uint32_t now)
 {
     if (c->state != FC_READY)
@@ -529,7 +561,7 @@ static const char *start(fc_t *c, const fc_cmd_t *cmd, uint32_t now)
         return "not armed";
     if (!c->in.interlock_closed)
         return "interlock open";
-    const char *en = en_blocks(c);
+    const char *en = en_arm_blocks(c);
     if (en)
         return en;
     if (c->in.fault_in)
@@ -632,7 +664,7 @@ const char *fc_command(fc_t *c, const fc_cmd_t *cmd, fc_src_t src, uint32_t now)
             return "not ready";
         if (!c->in.interlock_closed)
             return "interlock open";
-        const char *en = en_blocks(c);
+        const char *en = en_arm_blocks(c);
         if (en)
             return en;
         c->armed = true;

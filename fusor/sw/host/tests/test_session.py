@@ -124,6 +124,15 @@ class LiveSimulator(unittest.TestCase):
 
             link.send('{"cmd":"pump","on":true}')
             read_until(lambda r: r["state"] == "READY", ping=True)
+            # the loop-open test: open for 0.3 s of simulated time, then closed
+            link.send("!interlock_open 1")
+            read_until(lambda r: r["il"] == 0, ping=True)
+            t0 = last["t"]
+            read_until(lambda r: r["t"] - t0 >= 300, ping=True)
+            link.send("!interlock_open 0")
+            read_until(lambda r: r["il"] == 1, ping=True)
+            t0 = last["t"]
+            read_until(lambda r: r["t"] - t0 >= 800, ping=True)
             link.send('{"cmd":"arm"}')
             link.send('{"cmd":"start","kv":20}')
             read_until(lambda r: r["state"] == "RUN", ping=True)

@@ -76,9 +76,19 @@ static inline void rig_ready(rig_t *r)
     TEST_ASSERT_TRUE_MESSAGE(rig_until(r, FC_READY, 120000), "never READY");
 }
 
+/* The loop-open test the operator does once after power-up. */
+static inline void rig_open_loop_once(rig_t *r)
+{
+    r->pl.interlock_open = true;
+    rig_run(r, 300);
+    r->pl.interlock_open = false;
+    rig_run(r, 800);
+}
+
 static inline void rig_start(rig_t *r, const char *start)
 {
     rig_ready(r);
+    rig_open_loop_once(r);
     TEST_ASSERT_NULL(rig_cmd(r, "{\"cmd\":\"arm\"}"));
     TEST_ASSERT_NULL(rig_cmd(r, start));
 }

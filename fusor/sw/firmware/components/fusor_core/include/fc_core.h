@@ -116,7 +116,7 @@ typedef struct {
     /* condition timers: 0 = not active, else time it began */
     uint32_t t_overvolt, t_overcur, t_track, t_stuck, t_mon, t_mon_i, t_gauge,
              t_disagree, t_press, t_starve, t_blind, t_ready, t_faultline,
-             t_en_open, t_en_drive;
+             t_en_open, t_en_drive, t_en_low;
 
     /* Loop and EN_READBACK. HV_MON, I_MON and FAULT mean something only while the
      * inverter's 12 V is up, that is some time after the loop has closed. */
@@ -125,6 +125,10 @@ typedef struct {
     uint32_t il_since;      /* when the loop last changed (0 = not seen to change) */
     bool il_changed;        /* il_since is a real transition, not the boot state */
     bool en_open_bad;       /* loop-side switch seen shorted; cleared only by a restart */
+    bool en_win_low;        /* EN_READBACK read low for 50 ms in this loop-open window */
+    bool en_win_high;      /* EN_READBACK read high at any time in this loop-open window */
+    bool en_hi_seen;       /* in this closure it read high with HV_ENABLE low: the 12 V was up */
+    bool en_open_ok;        /* a loop-open window test has passed since the restart */
     bool en_drive_bad;      /* EN_READBACK disagrees with the drive right now */
 
     /* counts */

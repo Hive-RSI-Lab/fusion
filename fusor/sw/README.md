@@ -25,7 +25,7 @@ cd host
 python3 -m fusor_host run exec:../sim/build-host/fusor_sim --gas d2
 ```
 
-Type `pump on`, wait for READY (about a minute), then `arm` and `start 30`.
+Type `pump on`, wait for READY (about a minute; the loop closed and J_HV connected), open the interlock loop once (in the simulator `!interlock_open 1`, then `!interlock_open 0`), then `arm` and `start 30`. The controller refuses `arm` until it has seen that loop-open test pass since its last restart.
 In the simulator, lines starting with `!` inject faults:
 `!interlock_open 1`, `!arc`, `!leak 50`, `!gas_empty 1`, `!gm_extra 200`,
 `!p2 dead`, `!arcs_above 25 2`, `!h2 1`.
@@ -74,7 +74,7 @@ python3 -m fusor_host run tcp:ADDRESS:3333 --gas d2  # watch, stop, off only
 | Type | Effect |
 |---|---|
 | `pump on`, `pump off` | roughing pump, through its relay (off is refused while HV is on) |
-| `arm` | needed before each `start`; lapses after 10 s |
+| `arm` | needed before each `start`; lapses after 10 s; refused until the loop has been opened once since power-up |
 | `start KV [MA [MTORR]]` | 10 s warning, then ramp; default 10 mA, 10 mTorr |
 | `set KV [MA [MTORR]]` | change the running point |
 | `stop` / `off` | HV off / HV and pump off |

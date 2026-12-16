@@ -19,7 +19,7 @@ NOTEBOOK = "calibration.jsonl"
 
 HELP = """commands:
   pump on|off          rough the chamber
-  arm                  required before start, lapses after 10 s
+  arm                  required before start, lapses after 10 s (open the loop once after power-up first)
   start KV [MA [MTORR]]
   set KV [MA [MTORR]]  change a running setpoint
   stop                 HV off, pump stays on

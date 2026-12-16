@@ -469,6 +469,7 @@ static void test_loop_side_short_in_run_reports_the_first_cause(void)
 static void test_healthy_loop_opening_is_not_a_readback_fault(void)
 {
     rig_ready(&r);
+    rig_open_loop_once(&r);
     TEST_ASSERT_NULL(rig_cmd(&r, "{\"cmd\":\"arm\"}"));
     r.pl.interlock_open = true;
     rig_run(&r, 1000);
@@ -477,6 +478,76 @@ static void test_healthy_loop_opening_is_not_a_readback_fault(void)
     r.pl.interlock_open = false;
     rig_run(&r, 1000);
     TEST_ASSERT_EQUAL_STRING("none", fc_fault_name(r.c.fault));
+}
+
+/* Arming needs a loop-open window test passed since the restart: it is the only
+ * look at a loop-side switch that was already shorted at power-up. */
+static void test_arm_needs_a_passed_loop_open_test(void)
+{
+    rig_ready(&r);
+    TEST_ASSERT_EQUAL_STRING("open the interlock loop once",
+                             rig_cmd(&r, "{\"cmd\":\"arm\"}"));
+    rig_open_loop_once(&r);
+    TEST_ASSERT_NULL(rig_cmd(&r, "{\"cmd\":\"arm\"}"));
+    /* a restart forgets it */
+    fc_init(&r.c, &r.cfg, false);
+    rig_ready(&r);
+    TEST_ASSERT_EQUAL_STRING("open the interlock loop once",
+                             rig_cmd(&r, "{\"cmd\":\"arm\"}"));
+    TEST_ASSERT_EQUAL_STRING("not armed", rig_cmd(&r, "{\"cmd\":\"start\",\"kv\":30}"));
+}
+
+static void test_loop_side_short_present_at_power_up_never_passes(void)
+{
+    r.pl.en_loop_short = true;
+    rig_ready(&r);
+    rig_open_loop_once(&r);
+    TEST_ASSERT_TRUE(r.c.en_open_bad);
+    TEST_ASSERT_FALSE(r.c.en_open_ok);
+    TEST_ASSERT_EQUAL_STRING("FAULT", fc_state_name(r.c.state));
+    TEST_ASSERT_EQUAL_STRING("not ready", rig_cmd(&r, "{\"cmd\":\"arm\"}"));
+    TEST_ASSERT_EQUAL_STRING("enable switch shorted", rig_cmd(&r, "{\"cmd\":\"reset\"}"));
+}
+
+static void test_a_loop_closed_inside_the_window_does_not_pass(void)
+{
+    rig_ready(&r);
+    r.pl.interlock_open = true;
+    rig_run(&r, 100);                   /* window not over */
+    r.pl.interlock_open = false;
+    rig_run(&r, 1500);
+    TEST_ASSERT_FALSE(r.c.en_open_ok);
+    TEST_ASSERT_EQUAL_STRING("open the interlock loop once",
+                             rig_cmd(&r, "{\"cmd\":\"arm\"}"));
+}
+
+static void test_a_closure_that_never_read_high_does_not_pass(void)
+{
+    r.pl.jhv_unplugged = true;          /* the readback cannot read high */
+    rig_run(&r, 100);                   /* closed for less than the settle time */
+    r.pl.interlock_open = true;
+    rig_run(&r, 300);
+    r.pl.interlock_open = false;
+    r.pl.jhv_unplugged = false;
+    rig_run(&r, 1500);
+    TEST_ASSERT_FALSE(r.c.en_open_ok);
+}
+
+static void test_a_chattering_loop_side_short_does_not_pass(void)
+{
+    rig_ready(&r);
+    r.pl.interlock_open = true;
+    rig_run(&r, 20);
+    r.pl.en_loop_short = true;  rig_run(&r, 30);    /* high under 50 ms */
+    r.pl.en_loop_short = false; rig_run(&r, 60);    /* low 50 ms or more */
+    r.pl.en_loop_short = true;  rig_run(&r, 30);    /* high under 50 ms */
+    r.pl.en_loop_short = false; rig_run(&r, 400);
+    TEST_ASSERT_FALSE(r.c.en_open_bad);              /* no short held for 50 ms */
+    r.pl.interlock_open = false;
+    rig_run(&r, 1500);
+    TEST_ASSERT_FALSE(r.c.en_open_ok);
+    TEST_ASSERT_EQUAL_STRING("open the interlock loop once",
+                             rig_cmd(&r, "{\"cmd\":\"arm\"}"));
 }
 
 static void test_logic_side_short_is_a_fault_that_blocks_arming(void)
@@ -596,6 +667,11 @@ int main(void)
     RUN_TEST(test_dead_gm_blocks_start);
     RUN_TEST(test_pulse_rates_across_the_clock_wrap);
     RUN_TEST(test_readings_stay_valid_across_the_clock_wrap);
+    RUN_TEST(test_arm_needs_a_passed_loop_open_test);
+    RUN_TEST(test_loop_side_short_present_at_power_up_never_passes);
+    RUN_TEST(test_a_loop_closed_inside_the_window_does_not_pass);
+    RUN_TEST(test_a_closure_that_never_read_high_does_not_pass);
+    RUN_TEST(test_a_chattering_loop_side_short_does_not_pass);
     RUN_TEST(test_radiation_trip);
     RUN_TEST(test_hv_monitor_lost);
     RUN_TEST(test_hv_monitor_lost_before_an_arc_retry);
