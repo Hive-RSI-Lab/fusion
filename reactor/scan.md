@@ -1,137 +1,259 @@
 # R2 tokamak design scan
 
-**Status: headline withdrawn, rescan under way.** The independent review (`review/R-review.md`, 2026-12-14) found the 2026-fit adverse corner (1.04) is break-even, not a pass, and that the 2026 fit was penalised twice. The lab lead's revised gate is in that file; the tables below are the pre-review run and will be replaced.
+**Status: rescanned under the revised gate (2026-12-16). No design passes.** The independent review (`review/R-review.md`, 2026-12-14) withdrew the first headline: its 2026-fit adverse corner (1.04) was break-even, and the 2026 fit was penalised twice. This file is the rescan under the lab lead's revised gate in that file. The closest designs miss only the nominal Q_eng ≥ 3 test, by 1 to 5%.
 
-`scan/run_scan.py` runs POPCON and the plant ledger over major radius, field, edge safety factor, density and temperature. It does this for a positive-triangularity family (ARC V3A shape) and a negative-triangularity family (MANTA shape), under IPB98(y,2) and the 2026 current-dominated fit. Every point that meets the plasma, coil and wall limits goes through `plant.power_ledger` and `plant.cost` (plant.md, reviewed). Designs are ranked by overnight cost per net kWe, and the gate is checked at the adverse corner. Tags as in plant.md: [M] measured, [E] extrapolated from a design study, [A] an assumption with its reason.
+`scan/run_scan.py` runs POPCON and the plant ledger over major radius, field, edge safety factor, density and temperature. It does this for a positive-triangularity family (ARC V3A shape) and a negative-triangularity family (MANTA shape), under IPB98(y,2) and the 2026 current-dominated fit. Every point that meets the plasma, coil and wall limits goes through `plant.power_ledger` and `plant.cost` (plant.md, reviewed). Designs are ranked by overnight cost per net kWe on the lean basis, with the fabricated basis beside it. Tags as in plant.md: [M] measured, [E] extrapolated from a design study, [A] an assumption with its reason.
+
+**The gate** (lab lead's revision, `review/R-review.md`, "Lab lead's answers"):
+- Defaults: heating wall-plug efficiency 0.5 (one value for R1 and R2), dwell 300 s, thermal efficiency 0.40.
+- Nominal Q_eng ≥ 3, cycle-averaged.
+- Line-average Greenwald fraction ≤ 0.90 at every operating point, adverse included.
+- The 2026 fit used as published (H 1.0 nominal, 0.85 adverse); the double-penalised form (family H98 on top) is a sensitivity column only.
+- Adverse Q_eng > 1 on **both** scalings, with the adverse plasma re-tuned to its best (n, T) inside the installed heating, and the cooling, pump, fuel-cycle and site loads held at their design (nominal) size. Net MWe and line Greenwald are printed beside every adverse Q_eng. The "loads scale" figure is printed as the other end of the range. The strict reading (adverse plasma at the same n, T) is printed beside it but is not the gate.
 
 ```
 cd reactor
-heavy timeout 5400 ../.envs/sys/bin/python scan/run_scan.py                  # full scan, 4 workers (~55 min POPCON, cached after)
-heavy timeout 1800 ../.envs/sys/bin/python scan/run_scan.py --systems-only   # plant side only, from the POPCON cache (~5 min)
+heavy timeout 5400 ../.envs/sys/bin/python scan/run_scan.py                  # full scan, 4 workers (POPCON cached after the first run)
+heavy timeout 1800 ../.envs/sys/bin/python scan/run_scan.py --systems-only   # plant side only, from the POPCON cache (under 1 min)
 heavy --quick ../.envs/sys/bin/python scan/run_scan.py --quick               # one machine, for a smoke test
-heavy --quick ../.envs/sys/bin/python -m unittest scan.test_scan             # 26 tests
+heavy --quick ../.envs/sys/bin/python -m unittest scan.test_scan             # 28 tests
+heavy timeout 1500 ../.envs/sys/bin/python scan/what_if.py settings          # what would make it pass: one setting at a time (~9 min)
+heavy timeout 3600 ../.envs/sys/bin/python scan/what_if.py grid              # the nearest machines on a finer, hotter grid (~17 min)
 ```
 
-Output: `results/scan_tables.md` (every table below, generated) and `results/scan.json.gz` (every design, 5.5 MB). The POPCON cache is `results/scan_cache/` (3 780 files, 450 MB, git-ignored). Workers default to 4: the lab's cap is 8, but 8 workers took 5 GB and the tower's memory guard stopped the run.
+Output: `results/scan_tables.md` (every table below, generated), `results/scan.json.gz` (every design, about 15 MB, git-ignored), `results/what_if_settings.md` and `results/what_if_grid.md` (diagnostics, not the gate). The POPCON cache is `results/scan_cache/` (5 820 files including some from earlier settings, 765 MB, git-ignored). Workers default to 4: the lab's cap is 8, but 8 workers took 5 GB and the tower's memory guard stopped the run.
 
 ## Result in one paragraph
 
-**Nothing passes the gate as the brief reads it.** On the full ledger, no design reaches Q_eng ≥ 3 nominal and > 1 at the adverse corner with the adverse plasma held at the same density and temperature. At that same point, worse confinement and flatter profiles must be made up with heating: 528 MW (IPB98) or 358 MW (2026 fit) on the best machine, against 56 MW nominal. That breaks the installed heating, and it breaks the divertor too (q∥ 51 and 41 GW/m² against 40). The gate passes if the operator may move the adverse plasma to its own best (n, T), inside the installed heating and the same wall limits (the "re-tuned" reading). **The best point under that reading is PT, R0 9.0 m, B0 7.0 T, q* 2.6 (Ip 18.5 MA), pulsed, with 150 MW installed heating: about 2.2 GW fusion, 0.72 GWe net, cycle-averaged Q_eng 3.15 (IPB98) and 3.09 (2026 fit) nominal, and 1.62 and 1.04 at the re-tuned adverse corner, at $15,700 to 16,000 per net kWe overnight (COE about $275/MWh first of a kind).** The 2026-fit corner is thin: its re-tuned point uses 149.7 of the 150 MW installed and clears 1 by 0.04. Without the EU-DEMO-scaled site and cooling loads, the same point gives Q_eng 7.12 and 6.83 nominal, and 2.80 and 1.37 re-tuned. Without those loads the strict reading also passes, but only under the 2026 fit, best at PT R8.5 B8 q* 2.6 with 300 MW installed (7.73 nominal, 1.05 adverse). The full ledger pushes the optimum to a large, low-field machine. Compact high-field machines reach a GW of fusion at about 11 MA (R0 4 m, B0 11 to 12 T), but their net power is too small for the fixed site loads (about 187 MWe at this size) to fall below a third of gross. NT costs about 30% more per kWe than PT (H98 0.79, β_N ≤ 2.0). Steady state never reaches Q_eng 3 (best 0.86 to 1.06 nominal).
+**No design passes the revised gate**, on the scan grid or on a finer grid run to 40 keV. Every design that clears the adverse test misses the nominal Q_eng ≥ 3 test. The best nominal Q_eng anywhere is 2.96 on the scan grid (2.99 on the fine grid, under the 2026 fit only). **The closest design is PT, R0 7.5 m, B0 11 T, q* 3.36 (Ip 18.8 MA), pulsed, with 50 MW installed heating: about 1.4 to 1.6 GW fusion, 0.41 to 0.46 GWe net, Q_eng 2.80 (IPB98) and 2.86 (2026 fit) nominal, and 1.79 (245 MWe) and 2.71 (483 MWe) at the re-tuned adverse corner with the loads held, at $20,640 and $22,361 per net kWe lean ($157,810 and $175,634 fabricated).** Its adverse corner is robust. It fails on nominal Q_eng, by 7% under IPB98 and 5% under the 2026 fit. It would pass with a heating wall-plug of 0.7 (sensitivity table). Across the whole scan, four single changes would each produce passing designs: wall-plug 0.7, thermal efficiency 0.45, site and cooling loads 20% lower, or a heating floor of P_fus/100 instead of P_fus/50 (What would make it pass). **Lower confinement can't be made up with heating; it can only be met by moving the operating point.** At the same (n, T), the adverse plasma of the closest design would need 179.7 MW of heating against 50 MW installed (2026 fit; under IPB98 that point does not exist), and no design passes the strict reading on either ledger. Moved to n 12.3 × 10¹⁹ m⁻³ at 14 to 17 keV, inside the same 50 MW, the same plasma gives 1.79 and 2.71. The fixed site and cooling loads (about 130 MWe at this size) are what keep nominal Q_eng under 3. Without them 3 792 records pass. **Tritium self-sufficiency is untested until R3**: the closest design burns 77 to 87 kg of tritium per full-power year, and the breeding ratio is not computed here.
 
-## The best point and its margins
+## The closest design and its margins
 
-PT, R0 9.0 m, B0 7.0 T, q* 2.6, Ip 18.5 MA, pulsed (7 200 s flat-top, 60 s dwell), 150 MW installed heating. Each scaling picks its own nominal (n, T) on the same machine. The re-tuned adverse point is the adverse plasma at its best (n, T) inside the 150 MW and the same wall limits.
+PT, R0 7.5 m, B0 11.0 T, q* 3.36, Ip 18.8 MA, pulsed (7 200 s flat-top, 300 s dwell), 50 MW installed heating. Each scaling picks its own nominal (n, T) on the same machine. The re-tuned adverse point is the adverse plasma at its best (n, T) inside the 50 MW and the same limits. It is ranked closest by the gate margin: the lower of nominal Q_eng / 3 and adverse re-tuned Q_eng with the loads held, taken on the worse scaling.
 
 | | IPB98(y,2) | 2026 fit | Limit | Pass |
 |---|---|---|---|---|
-| n (10¹⁹ m⁻³, volume) / T (keV), nominal | 8.8 / 18 | 8.0 / 21 | | |
-| P_fus / P_heat absorbed (MW) | 2 245 / 56 | 2 223 / 59 | | |
-| Q_eng, cycle-averaged, nominal | **3.15** | **3.09** | ≥ 3 | yes |
-| Q_eng, adverse, same (n, T) | fails: needs 528 MW heating | fails: needs 358 MW heating | > 1 | no |
-| Q_eng, adverse, re-tuned | **1.62** (n 10.4, T 11, 41 MW) | **1.04** (n 10.4, T 12, 150 MW) | > 1 | yes |
-| P_net (MWe) | 723 | 710 | > 0 | yes |
-| Overnight cost per net kWe / COE | $15 723 / $272 per MWh | $15 959 / $276 per MWh | ranked | |
-| Greenwald fraction, line (volume) | 0.90 (0.79) | 0.82 (0.72) | ≤ 1.0 | yes |
-| Greenwald fraction, line, hot | 0.96 | 0.87 | ≤ 1.0 | yes |
-| β_N | 2.04 | 2.16 | ≤ 2.8 | yes |
-| P_SOL / P_LH | 3.85 | 4.13 | ≥ 1 | yes |
-| P_SOL / R (MW/m) | 48.7 | 48.8 | reported | |
-| λq Eich (mm) | 0.47 | 0.47 | | |
-| q∥ upstream, nominal / hot (GW/m²) | 28.1 / 27.9 | 28.2 / 27.9 | ≤ 40 | yes |
-| q∥ at λq/10 (GW/m²) | 281 | 282 | reported | needs 86% extra dissipation |
-| Neutron wall load, nominal / hot (MW/m²) | 1.54 / 1.75 | 1.52 / 1.71 | ≤ 2.5 | yes |
-| Coil life, nominal / hot (FPY) | 11.5 / 10.1 | 11.6 / 10.3 | ≥ 10 | yes, thin when hot |
-| Coil nuclear heating (kW at 20 K) / total 20 K load (kW) | 59 / 139 | 59 / 138 | in the cryoplant | |
-| TF peak field (T) | 10.8 | 10.8 | ≤ 23 | yes |
-| Winding-pack J (A/mm²) / J ÷ Je | 54.9 / 0.03 | 54.9 / 0.03 | ≤ 0.7 | yes |
+| n (10¹⁹ m⁻³, volume) / T (keV), nominal | 8.8 / 21 | 7.1 / 30 | | |
+| P_fus / P_heat absorbed (MW) | 1 553 / 39 | 1 379 / 28 | | |
+| **Q_eng, cycle-averaged, nominal** | **2.80** | **2.86** | ≥ 3 | **no** |
+| P_net, nominal (MWe) | 455 | 408 | > 0 | yes |
+| **Q_eng, adverse re-tuned, loads held (MWe net, fGW line)** | **1.79** (245, 0.78) | **2.71** (483, 0.78) | > 1 | yes |
+| P_net, adverse re-tuned (MWe) | 245 | 483 | reported | |
+| Re-tuned adverse n / T / P_fus / P_heat | 12.3 / 14 / 1 265 / 49.7 | 12.3 / 17 / 1 729 / 43.7 | inside 50 MW | yes |
+| Re-tuned adverse NWL (MW/m²) / coil life (FPY) | 1.25 / 14.2 | 1.71 / 10.4 | ≤ 2.5 / ≥ 10 | yes |
+| Other end: adverse re-tuned, loads scale (MWe net) | 1.91 (264) | 2.49 (459) | reported | |
+| Strict: adverse at the same n, T, loads held (MWe net, fGW line) | no valid point | 0.93 (−43, 0.45); needs 179.7 MW of 50 | > 1 (not the gate) | no |
+| Greenwald fraction, line (volume) / line, hot | 0.62 (0.54) / 0.66 | 0.50 (0.43) / 0.53 | ≤ 0.90 | yes |
+| β_N | 1.27 | 1.46 | ≤ 2.8 | yes |
+| H on this scaling, nominal / adverse | 0.89 / 0.74 | 1.00 / 0.85 (as published) | | |
+| P_SOL / P_LH | 2.43 | 1.53 | ≥ 1 | yes |
+| P_SOL / R (MW/m) | 37.6 | 26.6 | reported | |
+| P_sep·B / R (MW T/m) | 414 | 293 | reported | ITER about 85 |
+| λq Eich (mm) | 0.40 | 0.40 | | |
+| q∥ upstream, nominal / hot (GW/m²) | 33.0 / 32.5 | 23.2 / 22.3 | ≤ 40, ARC V3A class | yes |
+| Radiated share of P_SOL for q∥ 10 GW/m² / total radiated fraction (core + SOL) | 0.70 / 0.76 | 0.57 / 0.72 | reported | |
+| q∥ at λq/10 (GW/m²) / extra dissipation to reach 40 | 330 / 0.88 | 232 / 0.83 | reported | |
+| Neutron wall load, nominal / hot (MW/m²) | 1.53 / 1.72 | 1.36 / 1.48 | ≤ 2.5 | yes |
+| Coil life (FPY); margin nominal / hot | 11.5; 1.15 / 1.03 | 13.0; 1.30 / 1.19 | ≥ 10; ≥ 1 | yes, thin when hot (IPB98) |
+| Coil nuclear heating / total 20 K load (kW) | 41 / 96 | 36 / 92 | in the cryoplant | |
+| TF peak field (T); margin to the limit | 17.4; 5.6 | 17.4; 5.6 | ≤ 23 | yes |
+| Winding-pack J (A/mm²) / J ÷ Je | 110 / 0.085 | 110 / 0.085 | ≤ 0.7 | yes |
 | HTS strain | 0.2% [A] | 0.2% [A] | < 0.4% | assumed |
+| Pulses in 30 years at 80% availability | about 100 000 | about 100 000 | reported | CS and TF fatigue not modelled |
+| Solenoid recharge in the 300 s dwell (MW grid) | 46.9 | 46.9 | in the cycle ledger | |
+| Tritium burned (kg per full-power year) | 87 | 77 | reported | breeding untested until R3 |
+| Overnight cost, lean / fabricated ($B) | 9.40 / 71.86 | 9.11 / 71.57 | | |
+| $ per net kWe, lean / fabricated | 20,640 / 157,810 | 22,361 / 175,634 | ranked on lean | |
+| COE, lean / fabricated ($/MWh) | 350 / 2 562 | 379 / 2 851 | | |
+| plant.r2_corner cross-check (nominal pulse, loads scale) | – | 0.945 | | |
 
-Plant loads at the nominal IPB98 point, in MWe: heating wall-plug 78.8, cryoplant 21.0, pumps 26.6, CS recharge 3.3, tritium/fuel/vacuum 17.1, magnet supplies 2.0, site 71.6, cooling and BOP 115.7. The site and cooling terms (187 MWe together) are the largest; they are why the ledger favours a big machine.
+Plant loads at the nominal IPB98 point, in MWe: heating wall-plug 74.6, cryoplant 14.6, pumps 18.4, CS recharge 1.9, tritium/fuel/vacuum 11.8, magnet supplies 2.0, site 49.7, cooling and BOP 80.0. The site and cooling terms (130 MWe together) are the largest.
 
-The thin margins are the 2026-fit adverse corner (1.04, using all 150 MW), coil life when hot (10.1 FPY against 10), and the narrow-λq divertor.
+Under the 2026 fit the "loads held" figure (2.71) is above the "loads scale" one (2.49). The re-tuned adverse plasma there makes more fusion power than the nominal one (1 729 against 1 379 MW), so loads that scale with power grow. "Loads scale" is the upper end only when adverse power is below nominal, as under IPB98.
+
+### Sensitivity, beside the headline
+
+The same machine and 50 MW, with one setting changed; the operating point is re-picked under each. The adverse corner keeps plant.r2_corner's 0.40 heating wall-plug and ×2 cryo throughout, so the wall-plug rows move only the nominal value. Each cell: Q_eng nominal / adverse re-tuned (net MWe) / $ per kWe lean.
+
+| Case | IPB98(y,2) | 2026 fit | Gate |
+|---|---|---|---|
+| base (wall-plug 0.5, dwell 300 s, thermal 0.40, M_n 1.2, fGW line ≤ 0.90, loads held) | 2.80 / 1.79 (245) / 20,640 | 2.86 / 2.71 (483) / 22,361 | fail |
+| heating wall-plug 0.7 | 3.06 / 1.79 (245) / 19,736 | 3.08 / 2.71 (483) / 21,566 | **pass** |
+| heating wall-plug 0.4 | 2.61 / 1.79 (245) / 21,504 | 2.70 / 2.71 (483) / 23,106 | fail |
+| dwell 60 s | 2.87 / 1.88 (278) / 20,285 | 2.93 / 2.80 (519) / 21,975 | fail |
+| dwell 600 s | 2.72 / 1.70 (210) / 21,652 | 2.77 / 2.60 (443) / 23,477 | fail |
+| thermal efficiency 0.38 | 2.66 / 1.70 (218) / 22,213 | 2.72 / 2.57 (444) / 24,056 | fail |
+| blanket multiplication 1.1 | 2.68 / 1.71 (215) / 22,414 | 2.74 / 2.58 (437) / 24,287 | fail |
+| line Greenwald cap 0.85 | 2.80 / 1.79 (245) / 20,640 | 2.86 / 2.71 (483) / 22,361 | fail |
+| adverse fusion power −5% | 2.80 / 1.71 (219) / 20,640 | 2.86 / 2.61 (405) / 22,361 | fail |
+| adverse loads scale with power | 2.80 / 1.91 (264) / 20,640 | 2.86 / 2.49 (459) / 22,361 | fail |
+| 2026 fit × family H98 (double-penalised) | – | 2.89 / 1.00 (1) / 19,803 | fail |
+
+The adverse corner holds under every change but one. The exception is the double-penalised fit, where it falls to break-even (1.00, 1 MWe). Nominal Q_eng moves 2 to 9% per change and crosses 3 only at wall-plug 0.7.
+
+## The closest designs
+
+One pair of rows per machine, at its best installed heating; ranked by the gate margin. All PT, all pulsed. Nominal and adverse Q_eng are IPB98 / 2026 fit. Adverse is re-tuned with the loads held; MWe net and line Greenwald are in brackets.
+
+| Machine | Ip (MA) | Installed | Q_eng nominal | Adverse IPB98 | Adverse 2026 fit | $ per kWe lean, IPB98 / 2026 |
+|---|---|---|---|---|---|---|
+| R7.5 B11 q* 3.36 | 18.8 | 50 MW | 2.80 / 2.86 | 1.79 (245, 0.78) | 2.71 (483, 0.78) | 20,640 / 22,361 |
+| R7.0 B9 q* 3.0 | 16.1 | 75 MW | 2.83 / 2.79 | 1.04 (14, 0.86) | 1.16 (52, 0.82) | 21,006 / 22,819 |
+| R9.5 B9 q* 3.36 | 19.5 | 75 MW | 2.86 / 2.79 | 1.44 (174, 0.89) | 1.59 (270, 0.89) | 18,801 / 17,569 |
+| R8.0 B9 q* 3.0 | 18.4 | 50 MW | 2.87 / 2.78 | 1.69 (200, 0.89) | 1.81 (274, 0.86) | 19,538 / 17,994 |
+| R8.0 B9 q* 3.36 | 16.4 | 100 MW | 2.76 / 2.84 | 0.97 (−9, 0.89) | 0.95 (−21, 0.89) | 22,467 / 18,657 |
+| R6.5 B9 q* 2.6 | 17.2 | 30 MW | 2.81 / 2.75 | 1.96 (196, 0.89) | 2.21 (244, 0.86) | 21,298 / 21,280 |
+| R9.0 B9 q* 3.36 | 18.4 | 75 MW | 2.73 / 2.73 | 1.23 (85, 0.89) | 1.29 (129, 0.86) | 18,352 / 18,178 |
+| R7.5 B10 q* 3.36 | 17.1 | 50 MW | 2.76 / 2.73 | 0.97 (−8, 0.71) | 1.16 (48, 0.78) | 19,996 / 20,251 |
+
+Several of these sit at or near the 0.90 line-Greenwald cap at the adverse corner: the re-tuned adverse plasma moves to higher density. The cheapest design whatever the gate is PT R10 B7 q* 2.6 pulsed at 100 MW: $16,849 / $15,287 per kWe lean ($83,653 / $75,608 fabricated), Q_eng 2.47 / 2.92 nominal and 1.38 (167 MWe, 0.89) / 1.94 (451 MWe, 0.89) adverse.
+
+## What would make it pass
+
+These are diagnostics. The gate is not relaxed. `scan/what_if.py settings` reruns the whole scan with one setting changed at a time (`results/what_if_settings.md`):
+
+| Setting changed | Designs passing / machines | Highest nominal Q_eng, IPB98 / 2026 | Cheapest pass (or closest) | Its nominal | Its adverse, loads held | $ per kWe lean |
+|---|---|---|---|---|---|---|
+| none (the gate) | 0 / 0 | 2.96 / 2.96 | closest: PT R7.5 B11 q* 3.36, 50 MW | 2.80 / 2.86 | 1.79 / 2.71 | 20,640 / 22,361 |
+| heating wall-plug 0.55 | 0 / 0 | 3.03 / 3.03 | closest: same | 2.88 / 2.93 | 1.79 / 2.71 | 20,343 / 22,101 |
+| heating wall-plug 0.6 | 0 / 0 | 3.09 / 3.09 | closest: same | 2.94 / 2.98 | 1.79 / 2.71 | 20,103 / 21,890 |
+| **heating wall-plug 0.7** | **17 / 3** | 3.19 / 3.19 | PT R9.5 B9 q* 3.36, 75 MW | 3.08 / 3.04 | 1.44 / 1.59 | 18,139 / 16,790 |
+| dwell 120 s | 0 / 0 | 3.02 / 3.01 | closest: same | 2.85 / 2.92 | 1.86 / 2.77 | 20,193 / 21,869 |
+| dwell 60 s | 0 / 0 | 3.04 / 3.03 | closest: same | 2.87 / 2.93 | 1.88 / 2.80 | 20,285 / 21,975 |
+| thermal efficiency 0.42 | 0 / 0 | 3.11 / 3.10 | closest: same | 2.94 / 3.00 | 1.88 / 2.84 | 19,294 / 20,907 |
+| **thermal efficiency 0.45** | **75 / 14** | 3.33 / 3.33 | PT R10 B8 q* 3.0, 100 MW | 3.01 / 3.07 | 1.63 / 2.05 | 14,674 / 14,401 |
+| site and cooling loads −10% | 0 / 0 | 3.13 / 3.13 | closest: PT R7.0 B9 q* 3.0, 75 MW | 3.00 / 2.95 | 1.08 / 1.20 | 20,416 / 22,149 |
+| **site and cooling loads −20%** | **66 / 12** | 3.32 / 3.32 | PT R9.0 B7 q* 2.6, 75 MW | 3.03 / 3.16 | 1.24 / 1.51 | 16,289 / 15,161 |
+| coil life limit 8 FPY | 0 / 0 | 3.07 / 3.14 | closest: PT R7.5 B10 q* 3.36, 75 MW | 2.98 / 2.92 | 1.22 / 1.29 | 16,863 / 16,667 |
+| q∥ limit 50 GW/m² | 0 / 0 | 2.96 / 2.96 | closest: same | 2.80 / 2.86 | 1.79 / 2.71 | 20,640 / 22,361 |
+| **heating floor P_fus/100** | **91 / 14** | 3.33 / 3.38 | PT R10 B7 q* 2.6, 50 MW | 3.16 / 3.25 | 1.43 / 1.94 | 15,155 / 14,567 |
+| heating floor P_fus/30 | 0 / 0 | 2.56 / 2.57 | closest: PT R8.5 B7 q* 2.6, 75 MW | 2.49 / 2.49 | 0.97 / 1.07 | 18,706 / 17,234 |
+| flat-top cap 4 h | 0 / 0 | 3.03 / 3.02 | closest: PT R9.5 B9 q* 3.36, 75 MW | 2.93 / 2.85 | 1.44 / 1.60 | 18,209 / 17,028 |
+
+"Same" is the closest design, PT R7.5 B11 q* 3.36 at 50 MW. A highest nominal Q_eng above 3 on one scaling is not a pass: the same design must reach 3 on the other scaling and clear the adverse test on both.
+
+What each passing change would mean:
+- **Wall-plug 0.7** is what the first scan assumed and the review called favourable. DEMO targets about 0.5.
+- **Thermal 0.45** needs a higher-temperature blanket and cycle than the 0.40 [E] in plant.md.
+- **Loads −20%** means the site and cooling loads are scaled from EU-DEMO and are the least certain term in the ledger (plant.md Limitations 1).
+- **Floor P_fus/100** allows Q_plasma near 100 at the floor. That is further from operated machines than ARC V3A's heating.
+
+None is adopted here; each is the lab lead's call.
+
+`scan/what_if.py grid` reruns POPCON for 25 machines, those nearest the gate and those with the highest nominal Q_eng, on a finer, hotter grid: density step 0.0125 n_GW (scan 0.035), temperature step 0.5 keV up to 40 keV (scan 1 keV up to 30). The result is in `results/what_if_grid.md`. The best nominal Q_eng over these machines rises from 2.96 to 2.99 (PT R10 B8 q* 2.6: 2.94 / 2.99, the 2026 value at 38.5 keV); the largest single change is PT R8.5 B9 q* 3.0 under IPB98, 2.55 to 2.93. **Designs passing on both scalings: 0 on the scan grid, 0 on the fine grid.** The grid spacing is not what keeps designs out.
 
 ## Strict and re-tuned readings
 
-The brief's adverse corner is peaking ±0.4, H98 −0.15, Z_eff +0.3, heating efficiency 40% and cryo ×2. The scan reads it two ways, and reports both for every design.
+The adverse corner is peaking −0.4, H 0.15 lower, Z_eff +0.3, heating wall-plug 40% and cryo ×2. Cooling, pumps, fuel cycle and site are held at design size.
 
-- **Strict**: the adverse plasma at the nominal (n, T). With H98 0.15 lower, holding that point needs the missing confinement replaced by heating. On the headline machine that is 528 MW (IPB98) or 358 MW (2026 fit), at 40% wall-plug efficiency, against 150 MW installed. The point would also put 51 and 41 GW/m² on the divertor. **No design passes strict on the full ledger.**
-- **Re-tuned**: the operator moves the adverse plasma to the best (n, T) it can reach inside the installed heating and the same plasma and wall limits. This is what a plant would do when it finds its confinement lower than designed. **479 designs pass** (229 IPB98, 250 2026 fit).
+- **Strict**: the adverse plasma at the nominal (n, T). Holding that point with 0.15 less H needs the missing confinement replaced by heating. On the closest design that is 179.7 MW against 50 MW installed (2026 fit), and even then Q_eng is 0.93 (−43 MWe). Under IPB98 the point does not exist inside the limits. **No design passes strict on either ledger under both scalings.** Without site loads, 167 records pass strict, but none on both scalings.
+- **Re-tuned (the gate)**: the operator moves the adverse plasma to the best (n, T) it can reach inside the installed heating and the same plasma and wall limits. This is what a plant would do when it finds its confinement lower than designed. On the closest design it moves to higher density (n 12.3, line Greenwald 0.78), lower temperature (14 to 17 keV), and stays inside 50 MW.
 
-The engineering half of the corner uses `plant.r2_corner`. The scan recomputes it independently; the two agree within 0.014 in Q_eng over 4 146 designs (full) and 4 783 (no site loads), median 0.002. For the headline the r2_corner column is blank, because the strict adverse point there does not exist.
+This is a finding in its own right. **Lower confinement can't be made up with heating; it can only be met by moving the operating point.** A plant built for its nominal point needs room to move: Greenwald headroom (here 0.62 → 0.78 of the 0.90 cap) and wall-load headroom (2026 fit: coil life 13.0 → 10.4 FPY against 10).
 
-Recommendation: gate on the re-tuned reading and report the strict one beside it. The strict reading is a brute-heating test that no design with a finite heating plant passes; benchmark.md's wording ("clears Q_eng > 1 at the pessimistic corner") can be read as the plant's best at that corner. The choice is the lab lead's.
+`plant.r2_corner` keeps the nominal pulse and heating mix and lets loads scale. It reads 0.945 for the 2026 strict point, which is its own cross-check. It is not the gate.
 
 ## The two scalings side by side
 
-`results/scan_tables.md` gives every table twice, IPB98(y,2) and the 2026 current-dominated fit [IPFIT], at the same H98. On the headline machine they agree within 2% nominal, but the 2026 fit's adverse corner is much thinner (1.04 against 1.62) and needs all the installed heating. At 75 MW installed the 2026-fit re-tuned corner is 0.84, so the headline needs 150 MW; under IPB98 alone 75 MW would pass and cost $15 193 per kWe.
-
-Some high-current PT machines (for example R10 B8, R9.5 B9 and R8.5 B9 at q* 2.6) show "–" under the 2026 fit. There nearly every point is over-ignited (alpha plus ohmic heating exceeds the losses, so no steady point exists at that H98): 0 to 7 valid points against 78 to 138 under IPB98. The fit's Ip^1.31 gives high-current machines more confinement than a fixed-H98 steady point can use. Such a machine would run at lower H98, which the scan does not search.
+`results/scan_tables.md` gives every table under IPB98(y,2) and the 2026 current-dominated fit [IPFIT].
+- The fit is used as published: H 1.0 nominal, 0.85 adverse for PT; 0.90 and 0.75 for NT. NT keeps its family offset of −0.10 from PT, added rather than multiplied.
+- On the closest design the two scalings agree within 2% nominal. The 2026 fit's adverse corner is stronger (2.71 against 1.79).
+- **Double-penalised** (family H98 multiplied onto the fit, the first scan's form; sensitivity only):
+  - On the closest design the nominal is unchanged (2.89), but the adverse corner falls to 1.00, 1 MWe.
+  - Of the twelve machines in the side-by-side table, only one other clears 1 (R8.5 B10 q* 3.36: 1.03).
+  - Under that form almost nothing has adverse margin. This is why the first scan's 2026 corner was thin.
+- **Machines missing under the published fit.** Some high-current machines (R10 B8 q* 2.6, R10 B10 q* 3.36, R7.0 B12 q* 3.36) have no valid point under the published fit on the scan grid.
+  - Their plasma is over-ignited, or outside the limits, at every temperature up to 30 keV.
+  - The fine grid finds points for them only at 33 to 39 keV, and none passes.
+  - A machine like that would run at lower H, which the scan does not search.
 
 ## Families, steady state and compact machines
 
-| Family | Scaling | Best re-tuned pass | Installed | Q_eng nominal / adverse | $ per net kWe |
-|---|---|---|---|---|---|
-| PT | IPB98 | R9.0 B7 q* 2.6 | 150 MW | 3.15 / 1.62 | 15 723 |
-| PT | 2026 fit | R9.5 B7 q* 2.6 | 75 MW | 3.17 / 1.01 | 14 634 |
-| NT | IPB98 | R8.5 B10 q* 2.6 | 50 MW | 3.06 / 2.29 | 20 782 |
-| NT | 2026 fit | R9.5 B9 q* 2.6 | 50 MW | 3.01 / 1.53 | 19 200 |
+Highest nominal Q_eng reached, any machine within limits, gate or not:
 
-The PT IPB98 row is the headline; under IPB98 alone a cheaper PT pass exists at 75 MW ($15 193). The 2026-fit PT row is cheaper but fails under IPB98, so it is not the headline.
+| Family, mode | IPB98 | 2026 fit | 2026 double-penalised |
+|---|---|---|---|
+| PT pulsed | 2.96 (R9.0 B12 q* 3.36) | 2.96 (R7.5 B9 q* 3.36) | 2.98 |
+| PT steady | 1.14 | 1.52 | 1.36 |
+| NT pulsed | 2.77 (R8.5 B10 q* 2.6) | 2.81 (R7.5 B9 q* 2.6) | 2.83 |
+| NT steady | 1.07 | 1.38 | 1.31 |
 
-- **NT** costs about 30% more per kWe than PT: its lower H98 (0.79) and β_N limit (2.0) need more field. Its re-tuned adverse corner is stronger than PT's.
-- **Steady state** never reaches Q_eng 3. The best steady points are at the R0 10 m edge, B0 6 to 8 T: PT 0.94 (IPB98) and 1.06 (2026 fit), NT 0.86 and 1.02 nominal. The current-drive power is the difference.
-- **Pulsed** reaches at most 3.28 (PT IPB98) and 3.31 (PT 2026 fit), and 3.06 and 3.12 for NT.
-- **Compact machines** do the physics but not the plant. The smallest current that gives 1 GW of fusion at Q_plasma ≥ 10 is about 11 MA (10.6 to 11.2), at R0 4 m and B0 11 to 12 T. The best pulsed Q_eng by size, PT, IPB98 / 2026 fit:
+- **NT** stays below PT on nominal Q_eng (2.77 to 2.81 at best). Its H98 is lower (0.79) and so is its β_N limit (2.0). No NT design is among the closest.
+- **Steady state** never comes near 3. The best points are at R0 9.5 to 10 m, the edge of the grid (1.07 to 1.52); the current-drive power is the difference.
+- **Compact machines** do the physics but not the plant. The smallest current giving 1 GW of fusion at Q_plasma ≥ 10 is 10.3 to 12.0 MA, at R0 3.5 to 4.5 m and B0 10 to 12 T: PT 11.3 MA (IPB98), 10.3 (2026); NT 12.0, 10.6.
+
+Best pulsed nominal Q_eng by size, IPB98 / 2026 fit:
 
 | R0 (m) | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|
-| full ledger | 0.95 / 1.09 | 2.61 / 2.67 | 2.99 / 3.01 | 3.13 / 3.18 | 3.25 / 3.24 | 3.17 / 3.24 | 3.28 / 3.23 | 3.25 / 3.27 |
-| no site loads | 1.19 / 1.43 | 5.59 / 5.87 | 6.93 / 7.03 | 7.34 / 7.53 | 7.68 / 7.70 | 7.67 / 7.81 | 7.85 / 7.76 | 7.78 / 7.76 |
+| PT, full ledger | 0.65 / 0.95 | 1.92 / 2.27 | 2.48 / 2.70 | 2.74 / 2.80 | 2.91 / 2.87 | 2.87 / 2.95 | 2.96 / 2.92 | 2.93 / 2.92 |
+| PT, no site loads | 0.84 / 1.40 | 4.14 / 4.97 | 5.50 / 5.77 | 5.98 / 6.04 | 6.32 / 6.32 | 6.36 / 6.39 | 6.49 / 6.46 | 6.45 / 6.29 |
+| NT, full ledger | 0.52 / 0.85 | 1.48 / 2.14 | 2.05 / 2.45 | 2.31 / 2.65 | 2.58 / 2.74 | 2.58 / 2.80 | 2.60 / 2.71 | 2.68 / 2.77 |
+| NT, no site loads | 0.64 / 1.24 | 3.20 / 4.85 | 4.61 / 5.37 | 5.13 / 5.94 | 5.74 / 6.05 | 5.69 / 6.27 | 5.92 / 6.18 | 6.06 / 6.27 |
 
-Below 5 m the fixed site loads keep Q_eng under 3. Without them a 4 m machine would reach 5.6 to 5.9.
+On the full ledger, nominal Q_eng flattens at about 2.9 above R0 7 m: the site and cooling loads grow with size about as fast as gross power does. Without them a 4 m PT machine reaches 4.1 to 5.0.
 
 ## With and without the site loads
 
-As asked, the best point is also run with P_site_ref = f_site = 0 (`no_site` in scan.json.gz, second half of scan_tables.md).
+As plant.md's Limitations 1 suggests, the scan also runs a ledger with P_site_ref = f_site = 0 (`no_site` in scan.json.gz, second half of scan_tables.md).
 
-| Best point, PT R9.0 B7 q* 2.6, 150 MW | IPB98 | 2026 fit |
+| Closest design, PT R7.5 B11 q* 3.36, 50 MW | IPB98 | 2026 fit |
 |---|---|---|
-| Q_eng nominal, full / no site | 3.15 / 7.12 | 3.09 / 6.83 |
-| Q_eng re-tuned adverse, full / no site | 1.62 / 2.80 | 1.04 / 1.37 |
+| Q_eng nominal, full / no site | 2.80 / 5.75 | 2.86 / 6.36 |
+| Q_eng adverse re-tuned, full / no site | 1.79 / 3.09 | 2.71 / 4.71 |
+| Q_eng strict, full / no site | – / – | 0.93 / 1.16 |
 
-Without the site loads the ranking changes:
-- 2 471 designs pass re-tuned. The best under both scalings is the same machine at 75 MW: 7.12 / 6.83 nominal, 2.80 / 1.20 adverse, $12 146 / $12 294 per kWe.
-- 44 designs pass strict, all PT, all 2026 fit, all pulsed at 150 to 300 MW installed. The cheapest is R8.5 B8 q* 2.6 at 300 MW: Q_eng 7.73 nominal and 1.05 at the strict corner (281 MW heating, q∥ 39.8 GW/m²), $14 784 per kWe. No design passes strict under both scalings.
+Without the site loads:
+- **The gate:** 3 792 records pass. The best on both scalings is PT R10 B7 q* 2.6 pulsed at 100 MW: 4.52 / 6.29 nominal, 2.93 / 4.00 adverse, $12,966 / $12,034 per kWe lean.
+- **Strict:** 167 records pass, none on both scalings.
 
 ## Grid edges
 
-- **q* 2.6** is the grid's floor, and nearly every top design sits on it, the headline included. Lower q* (higher current) would likely help further, but 2.6 is already well below ARC V3A's 3.36 and nearer the range where disruptions become likely, so the floor is kept.
-- **R0 10 m** is the grid's top. The headline is interior (9.0 m), but several top designs are at 10 m within about 4% of its cost, and the best steady points are there too.
-- **B0 and T**: the headline is interior. Some IPB98 high-field designs sit at T 28 to 30 keV, the top of the temperature axis.
+- **Temperature.** The 2026-fit nominal points of the closest design and of several others sit at T 30 keV, the top of the scan's axis. The fine grid runs to 40 keV and still gives no pass (What would make it pass), so the edge does not hide one.
+- **q\*.** The closest design is at q* 3.36, the top of the grid. Higher q* means lower current at the same field, so less confinement under both scalings; it is not expected to help. The cheapest designs sit on the 2.6 floor, which is kept for disruption risk.
+- **R0 and B0.** The closest design is interior (R0 7.5 m, B0 11 T). The cheapest whatever the gate is at the R0 10 m and B0 7 T corner, as are the best steady points.
 
 ## How the scan works
 
-1. **Machines.** R0 3.0 to 10.0 m in 0.5 m steps, B0 6 to 12 T in 1 T steps, and three edge safety factors q* (3.36, ARC V3A's value at 12 MA; 3.0; and 2.6, the floor). The plasma current follows from q* and the shape (ITER Physics Basis q*, as cfspopcon computes it). That makes 315 machines per family. The scan reproduces ARC V3A's 12.0 MA at R0 4.62 m, B0 11.4 T, q* 3.36 [ARC3] and MANTA's 9.99 MA against its stated 10 MA at R0 4.55 m, B0 11 T [MANTA]; both are unit tests.
+1. **Machines.** R0 3.0 to 10.0 m in 0.5 m steps, B0 6 to 12 T in 1 T steps, and three edge safety factors q*: 3.36 (the model's q* for ARC V3A at 12 MA; the paper gives 3.23), 3.0, and 2.6 (the floor). The plasma current follows from q* and the shape (ITER Physics Basis q*, as cfspopcon computes it). That makes 315 machines per family. The scan reproduces ARC V3A's 12.0 MA at R0 4.62 m, B0 11.4 T, q* 3.36 [ARC3] and MANTA's 9.99 MA against its stated 10 MA at R0 4.55 m, B0 11 T [MANTA]; both are unit tests.
 2. **Two families.**
-   - *Positive triangularity (PT):* ARC V3A's shape (ε 0.255, κ_A 1.6, δ95 0.36), cfspopcon's H-mode PRF profiles, H98 0.89, β_N ≤ 2.8, and P_SOL must stay above the L-H threshold [ARC3].
-   - *Negative triangularity (NT):* MANTA's shape (ε 0.264, κ_A 1.4, δ −0.5 at the separatrix), analytic profiles, MANTA's own H98 0.79, β_N ≤ 2.0, and no L-H requirement, since NT runs an L-mode edge [MANTA].
-   - Both start from R1b's fitted ARC V3A settings: density peaking 1.52 (electrons) and 1.42 (ions), Ti/Te 0.9, a/L_T 1.8, temperature peaking 2.5, and ARC V3A's impurity mix (He 6%, W 1.5e-5, O 3.1e-3; Z_eff about 1.35) [ARC3, benchmark.md section 6].
-3. **POPCON.** cfspopcon 9.0.2 over a 25 × 27 grid of volume-average density (0.15 to 1.0 of the Greenwald density) and temperature (4 to 30 keV), for each machine, family, scaling and plasma variant: 3 780 runs. A point whose alpha and ohmic heating already exceed the loss power is over-ignited, which cfspopcon hides by clipping the auxiliary power at zero; those points are dropped.
-4. **Two confinement scalings, side by side.** IPB98(y,2), and the 2026 current-dominated fit [IPFIT]: τ_E = 0.1226 × 0.8958 × Ip^1.308 × P^−0.492 × R^1.052 (high-Z wall, MA, MW, m; no density, field or shape term). Each family's H98 multiplies both. Every design is evaluated under each scaling, and the headline is the cheapest design that passes under **both**.
-5. **Plant side.** Each valid (n, T) point becomes a `plant.OperatingPoint` and goes through `plant.power_ledger` and `plant.cost` (plant.md, reviewed). Ranking is overnight cost per net kWe from `plant.cost`, at the installed heating, not at the absorbed heating of the point.
-   - *Pulsed:* the CS supplies the flux. Its flux scales from ARC V3A's 215 Wb with R0² (same CS field and build). Flat-top comes from cfspopcon's flux balance, capped at 2 h and at least 300 s. Ramps run at 0.5 MA/s, with a 60 s dwell. ICRF heating is at least P_fus/50, about ARC V3A's 23 MW at 1 133 MW. Q_eng is the ledger's cycle average over ramp-up, flat-top, ramp-down and dwell.
-   - *Steady state:* no transformer. The non-inductive current I_p(1 − f_BS) is driven at γ_CD = 0.3 × 10²⁰ A/(W m²) (ECCD, ITER class), so P_CD = n20 R0 I_CD / γ_CD. The absorbed heating must cover both P_CD and the ohmic power it replaces. ECRH carries the current-drive share; ICRF carries the rest.
+   - *Positive triangularity (PT):* ARC V3A's shape (ε 0.255, κ_A 1.6, δ95 0.36), cfspopcon's H-mode PRF profiles, H98 0.89, β_N ≤ 2.8. P_SOL must stay above the L-H threshold [ARC3].
+   - *Negative triangularity (NT):* MANTA's shape (ε 0.264, κ_A 1.4, δ −0.5 at the separatrix), analytic profiles, MANTA's own H98 0.79, β_N ≤ 2.0. There is no L-H requirement, since NT runs an L-mode edge [MANTA].
+   - Both start from R1b's fitted ARC V3A settings [ARC3, benchmark.md section 6]:
+     - density peaking 1.52 (electrons) and 1.42 (ions);
+     - Ti/Te 0.9, a/L_T 1.8 and temperature peaking 2.5;
+     - ARC V3A's impurity mix: He 6%, W 1.5e-5, O 3.1e-3 (Z_eff about 1.35).
+3. **POPCON.** cfspopcon 9.0.2 runs over a 25 × 27 grid: volume-average density 0.15 to 1.0 of the Greenwald density, and temperature 4 to 30 keV. It runs for each machine, family, scaling (IPB98, the 2026 fit as published, and the double-penalised form) and plasma variant: 5 670 runs. A point whose alpha and ohmic heating already exceed the loss power is over-ignited, which cfspopcon hides by clipping the auxiliary power at zero; those points are dropped.
+4. **Two confinement scalings, side by side.**
+   - IPB98(y,2) with each family's H98 (0.89 PT, 0.79 NT).
+   - The 2026 current-dominated fit [IPFIT]: τ_E = 0.1226 × 0.8958 × Ip^1.308 × P^−0.492 × R^1.052 (high-Z wall, MA, MW, m; no density, field or shape term). It is used as published, H 1.0 for PT and 0.90 for NT (the family offset added). The fit already carries its own wall factor (0.8958), so the family H98 is not multiplied onto it.
+   - The double-penalised form (H98 × the fit) is run as a sensitivity column.
+   - Every design is evaluated under IPB98 and the published fit, and the gate needs **both**.
+5. **Plant side.** Each valid (n, T) point becomes a `plant.OperatingPoint` and goes through `plant.power_ledger` and `plant.cost` (plant.md, reviewed). Heating wall-plug efficiency is 0.5 for ICRF and ECRH alike, the same value R1 uses. Thermal efficiency is 0.40. Ranking is overnight cost per net kWe, lean basis, from `plant.cost`, at the installed heating rather than the absorbed heating of the point. The fabricated basis is reported beside it.
+   - *Pulsed:* the CS supplies the flux.
+     - Its flux scales from ARC V3A's 215 Wb with R0² (same CS field and build).
+     - Flat-top comes from cfspopcon's flux balance, capped at 2 h and at least 300 s.
+     - Ramps run at 0.5 MA/s, with a 300 s dwell. The solenoid recharge in the dwell is a grid load inside the cycle ledger (46.9 MW on the closest design).
+     - ICRF heating is at least P_fus/50, about ARC V3A's 23 MW at 1 133 MW.
+     - Q_eng is the ledger's cycle average over ramp-up, flat-top, ramp-down and dwell.
+   - *Steady state:* no transformer.
+     - The non-inductive current I_p(1 − f_BS) is driven at γ_CD = 0.3 × 10²⁰ A/(W m²) (ECCD, ITER class), so P_CD = n20 R0 I_CD / γ_CD.
+     - The absorbed heating must cover both P_CD and the ohmic power it replaces.
+     - ECRH carries the current-drive share; ICRF carries the rest.
    - *Installed heating:* each design is built with 20, 30, 50, 75, 100, 150, 200 or 300 MW of absorbed heating. At each level the scan picks the (n, T) point with the lowest $/kWe that fits.
-6. **Adverse corner.** The corner is goals.md's: peaking −0.4, H98 −0.15, Z_eff +0.3 (as extra oxygen), heating wall-plug efficiency 40% and cryoplant power ×2.
+6. **Adverse corner.** The corner is goals.md's: peaking −0.4, H 0.15 lower, Z_eff +0.3 (as extra oxygen), heating wall-plug efficiency 40% and cryoplant power ×2.
    - The plasma side comes from a separate cfspopcon run per machine. Peaking −0.4 moves the temperature peaking and both density peakings.
-   - The engineering side is `plant.r2_corner`'s: η_heat 0.40, and P_cryo held at twice the nominal design's (rounded up to 0.1 MW).
-   - The adverse point is the **same (n, T)** as the nominal one: the plant is run at its operating point and the plasma turns out worse there. It must still be a valid point (Greenwald, β_N, L-H for PT, flat-top or current drive), its heating must fit the installed heating, and it must stay inside the same wall limits (NWL, coil life, q∥).
-   - A second reading re-tunes the adverse plasma: the operator moves to the adverse plasma's best (n, T) on the same machine, which must be a valid point inside the same wall limits with its heating inside the installed heating.
-   - `plant.r2_corner` itself, which keeps the nominal pulse and heating mix, is reported as a cross-check.
-7. **Gate and selection.** The gate is read two ways, and both are reported.
-   - *Strict:* the coils are within limits, nominal Q_eng ≥ 3, and the same-(n, T) adverse point exists, fits the installed heating and gives Q_eng > 1.
-   - *Re-tuned:* the same, except that the adverse point is the re-tuned one from item 6.
-   - At each installed-heating level the scan keeps the cheapest (n, T) point that passes the strict reading, the cheapest that passes the re-tuned reading, and the cheapest whatever the gate, so the report can show what each reading costs. A third run at peaking +0.4 ("hot", all three peakings, nominal H98) must also stay inside the wall limits: a point whose hot twin breaks NWL, coil life or q∥ is not a candidate.
+   - The engineering side is `plant.r2_corner`'s η_heat 0.40 and twice the nominal design's cryoplant power. The cooling and BOP, coolant pumps, tritium, fuelling and vacuum, and site loads are **held at their nominal design size**: the plant is built for nominal, and the adverse plasma runs at higher density. This is a closed form on the ledger, checked by a test. The "loads scale" figure (those loads in proportion to power, the ledger's default) is reported as the other end.
+   - *Re-tuned (the gate):* the operator moves to the adverse plasma's best (n, T) on the same machine. It must be a valid point (line Greenwald ≤ 0.90, β_N, L-H for PT, flat-top or current drive), with its heating inside the installed heating and inside the same wall limits (NWL, coil life, q∥).
+   - *Strict (reported):* the adverse plasma at the same (n, T) as the nominal one, under the same conditions.
+   - `plant.r2_corner` itself, which keeps the nominal pulse and heating mix and lets loads scale, is reported as a cross-check.
+7. **Gate and selection.** A design passes when, under both IPB98 and the published 2026 fit:
+   - the coils are within limits;
+   - line Greenwald ≤ 0.90 at the nominal and adverse points;
+   - nominal Q_eng ≥ 3;
+   - the re-tuned adverse point exists inside the installed heating and gives Q_eng > 1 with the loads held.
+
+   At each installed-heating level the scan keeps the cheapest point that passes the gate, the cheapest that passes strict, and the cheapest whatever the gate. A third run at peaking +0.4 ("hot", nominal H) must also stay inside the wall limits: a point whose hot twin breaks NWL, coil life or q∥ is not a candidate. When nothing passes, designs are ranked by the gate margin, the lower of nominal Q_eng / 3 and adverse Q_eng, taken on the worse scaling.
 8. **Ledger cases.**
    - The full ledger, which is the one used for ranking.
    - A second ledger with the EU-DEMO-scaled site and cooling loads set to zero (`P_site_ref = f_site = 0`), as plant.md's Limitations item 1 suggests.
@@ -140,33 +262,36 @@ Without the site loads the ranking changes:
 
 | Margin | Limit | Tag and source |
 |---|---|---|
-| Greenwald fraction, line average | ≤ 1.0 | [E] n_GW is defined on the line-average density. cfspopcon reports the volume average, so the scan multiplies it by the line/volume ratio of cfspopcon's own profile at that peaking: 1.146 PT and 1.185 NT nominal (1.04 adverse, 1.22 to 1.31 hot). ARC V3A runs at 0.87 volume, 1.00 line [ARC3] |
+| Greenwald fraction, line average | ≤ 0.90, nominal and adverse | [A] Lab lead's revised gate (`review/R-review.md`). n_GW is defined on the line-average density. cfspopcon reports the volume average, so the scan multiplies it by the line/volume ratio of cfspopcon's own profile at that peaking: 1.146 PT and 1.185 NT nominal (1.04 adverse, 1.22 to 1.31 hot). ARC V3A runs at 0.87 volume, 1.00 line [ARC3]. The hot variant is reported, not capped: it is not an operating point |
 | β_N | ≤ 2.8 PT, ≤ 2.0 NT | [A] LAB: ARC V0 runs 2.59 [ARC1] and ARC V3A 1.8 thermal [ARC3]; 2.8 leaves a margin under the no-wall limit. NT's 2.0 is set lower because NT's ideal limit is lower [MANTA] |
-| H98 | 0.89 PT, 0.79 NT | [E] ARC3 (model value; the brief's ceiling), MANTA |
+| H98 (IPB98) | 0.89 PT, 0.79 NT | [E] The ARC V3A paper states H98 0.9 [ARC3]; 0.89 is R1's solve at its point and is used here. MANTA states 0.79 [MANTA]. The 2026 fit is used as published (H 1.0, 0.90 NT) |
 | P_SOL / P_LH | ≥ 1 (PT only) | [E] Martin 2008 threshold with isotope-mass correction (cfspopcon's default) |
-| q∥ upstream at the Eich λq | ≤ 40 GW/m², nominal and hot | [A] LAB: ARC V3A's own value in this model (40 GW/m² at 1 144 MW, f_GW 0.87), so no design asks more of its divertor than ARC V3A does [ARC3] |
-| q∥ at λq / 10 (narrow case) | reported, with the extra dissipated fraction that brings it back to 40 GW/m² | [E] research/watch.md: ST40 measured a heat channel up to 10 times narrower than Eich. At the q∥ limit the narrow case needs 90% more dissipation than ARC V3A plans; it is a design risk the divertor must carry, not a scan filter |
+| q∥ upstream at the Eich λq | ≤ 40 GW/m², nominal and hot: "ARC V3A class" | [A] LAB: ARC V3A's own value in this model (40 GW/m² at 1 144 MW, f_GW 0.87) [ARC3]. ARC V3A is an unbuilt design, so a pass means "no worse than ARC V3A", not "within operated experience". P_sep·B/R (ITER about 85 MW T/m) and the radiated fraction needed for q∥ 10 GW/m² are reported beside it, not gated |
+| q∥ at λq / 10 (narrow case) | reported, with the extra dissipated fraction that brings it back to 40 GW/m² | [E] research/watch.md: ST40 measured a heat channel up to 10 times narrower than Eich. A design risk the divertor must carry, not a scan filter |
 | Neutron wall load | ≤ 2.5 MW/m², nominal and hot | [A] LAB: benchmark.md ranks on NWL but sets no limit; ARC V0 runs about 2 [ARC1] |
-| Coil lifetime | ≥ 10 full-power years, nominal and hot | [E] ARC V0's REBCO reaches its fluence limit after 9 FPY at its wall load [ARC1]; scaled as 1/NWL on the same surface (plant.py's plasma-edge area). This binds before the NWL limit: it caps NWL at about 1.77 MW/m² |
+| Coil lifetime | ≥ 10 full-power years, nominal and hot; margin (life / 10) reported | [E] ARC V0's REBCO reaches its fluence limit after 9 FPY at its wall load [ARC1]; scaled as 1/NWL on the same surface (plant.py's plasma-edge area). This binds before the NWL limit: it caps NWL at about 1.77 MW/m². R3 neutronics replaces the 1/NWL scaling |
+| Pulse count | reported: pulses in 30 years at 80% availability | [A] CS and TF fatigue are not modelled; about 100 000 pulses at a 2 h flat-top |
 | Coil nuclear heating | in the 20 K load and the cryoplant | [E] plant.py: 3.3e-5 of the neutron power reaches the cold mass (14 kW at 420 MW, ARC1 Table 4); reported per design |
 | TF peak field | ≤ 23 T | [E] ARC V0's design peak [ARC1] |
 | Winding-pack J / REBCO Je(B, 20 K) | ≤ 0.7 | [A] LAB: J scales from ARC V0's ~520 A/mm² as B_peak / R_inboard; Je 1 170 A/mm² at 20 T, ∝ B^−0.7 |
 | HTS strain | < 0.4% irreversible | [A] not computed: plant.py sizes the TF structure at its allowable stress, and the scan assumes that holds the 0.2% design strain at every point. A strain model is open work |
 | Pulsed flat-top | ≥ 300 s | [A] LAB: below this the thermal cycling and dwell share dominate |
+| Tritium | reported: kg burned per full-power year | Not gated. The breeding ratio and start-up inventory are untested until R3 |
 
 ## Limitations
 
-1. **CS flux and CS energy are not linked.** Flat-top uses a CS flux of 215 Wb × (R0/4.62)², independent of B0, while the ledger charges plant.py's E_CS = 0.03·R0³ GJ per pulse. The dwell is a fixed 60 s, so a bigger swing raises the recharge power instead of lengthening the dwell. Pulsed Q_eng is therefore uncertain by the CS recharge term, which is small next to the site loads at these sizes.
-2. **Steady-state current drive is optimistic and does not matter.** γ_CD 0.3 × 10²⁰ A/(W m²) is at the top of the ECCD range. Even so, no steady point comes close to the gate (the best are at the R0 10 m edge), so a more realistic 0.2 would only widen the gap. Steady points are a mask (P_heat ≥ P_CD), not a self-consistent current closure.
+1. **CS flux and CS energy are not linked.** Flat-top uses a CS flux of 215 Wb × (R0/4.62)², independent of B0. The ledger charges plant.py's E_CS = 0.03·R0³ GJ per pulse. The dwell is a fixed 300 s, so the solenoid recharge (46.9 MW on the closest design) must fit inside the installed power: a bigger swing raises the recharge power rather than lengthening the dwell. A 60 s dwell would add about 0.07 to Q_eng; 600 s would take about 0.08 away (sensitivity table).
+2. **Steady-state current drive is optimistic and does not matter.** γ_CD 0.3 × 10²⁰ A/(W m²) is at the top of the ECCD range. Even so, no steady point comes close to the gate, so a more realistic 0.2 would only widen the gap. Steady points are a mask (P_heat ≥ P_CD), not a self-consistent current closure.
 3. **NWL ≤ 2.5 never binds.** Coil life ≥ 10 FPY caps NWL at about 1.77 MW/m² first. The 2.5 limit is kept only so the table shows it.
 4. **HTS strain is assumed, not computed** (see Limits). A TF strain model is open work.
-5. **The narrow-λq case is reported, not gated.** At λq/10 every point needs about 90% more dissipation than at the Eich width; no 0-D scan can say whether a divertor gives that. The exhaust design carries it.
-6. **The pulsed heating floor P_fus/50** follows ARC V3A's heating, which allows Q_plasma near 50 at the floor. A larger floor raises installed heating and cost.
-7. **0-D physics.** POPCON points are steady 0-D balances on fixed profile shapes. No transport model, no pedestal model, no disruption or ELM limit, and no density limit beyond Greenwald (the edge-collisionality limit in research/watch.md is not checked).
-8. **Grid edges.** The best designs sit on the q* 2.6 floor, and several are on the R0 10 m edge (see Grid edges). The optimum along q* is not found; it is held by a floor chosen for disruption risk, not by a computed limit.
-9. **Over-ignition under the 2026 fit.** High-current machines have few or no valid points under the 2026 fit at fixed H98, because the plasma would heat itself past a steady point. The scan does not search lower H98 for them, so those machines are missing rather than failed.
-10. **Radiative collapse is filtered out.** Points where impurity radiation takes all the heating (no power crosses the separatrix) are dropped as not operating points. The filter was added after the review, when such NT points broke the divertor arithmetic.
-11. **Cost per kWe is overnight, first of a kind.** Ranking uses plant.cost as reviewed in plant.md; the absolute dollars carry that ledger's uncertainty.
+5. **The divertor is reported, not gated, beyond q∥ ≤ 40.** The closest design needs 57 to 70% of P_SOL radiated to reach q∥ 10 GW/m², at P_sep·B/R 3.5 to 5 times ITER's. At λq/10 it needs a further 83 to 88% dissipation. No 0-D scan can say whether a divertor gives that, and no seeded-radiation variant is run.
+6. **The pulsed heating floor P_fus/50** follows ARC V3A's heating, which allows Q_plasma near 50 at the floor. The floor matters: P_fus/100 would let designs pass, P_fus/30 would move the best nominal to 2.57 (What would make it pass).
+7. **0-D physics.** POPCON points are steady 0-D balances on fixed profile shapes. There is no transport model, no pedestal model, no disruption or ELM limit, and no density limit beyond Greenwald (the edge-collisionality limit in research/watch.md is not checked).
+8. **Grid edges.** The 2026-fit nominal points sit at the 30 keV top of the scan's temperature axis. The fine grid to 40 keV raises the best nominal from 2.96 to 2.99 and finds no pass. The closest design is at the top of the q* axis (3.36); the cheapest designs are on the q* 2.6 floor and the R0 10 m edge. The optimum along q* is not searched beyond 2.6 to 3.36.
+9. **Over-ignition under the published 2026 fit.** Some high-current machines have no valid point under the fit at H 1.0 up to 30 keV, because the plasma would heat itself past a steady point. The scan does not search lower H for them, so those machines are missing rather than failed. The fine grid finds points for three of them only at 33 to 39 keV.
+10. **Radiative collapse is filtered out.** Points where impurity radiation takes all the heating (no power crosses the separatrix) are dropped as not operating points.
+11. **Cost per kWe is overnight, first of a kind.** Ranking uses plant.cost as reviewed in plant.md, on the lean basis. The fabricated basis, which matches ARC's published TF structure cost, is 5 to 8 times higher at these sizes (7.6 to 7.9 on the closest design). The ranking of the closest designs is not changed by it. The absolute dollars carry that ledger's uncertainty.
+12. **Tritium is not gated.** Burn is reported (77 to 87 kg per full-power year on the closest design); breeding ratio and start-up inventory wait on R3.
 
 ## Review
 
@@ -189,9 +314,16 @@ An independent Opus agent that did not build the scan read run_scan.py, popcon.p
 
 The reviewer also checked and found correct: Z_eff +0.3 from the extra oxygen, P_CD units, Greenwald density units, absorbed versus launched heating, and the engineering side of the adverse corner against `plant.r2_corner`.
 
-After the review, two changes were made: points with no power across the separatrix (radiative collapse) are dropped, and the narrow-λq dissipation guards against a zero q∥. Both have tests (26 in all).
+After that review, two changes were made: points with no power across the separatrix (radiative collapse) are dropped, and the narrow-λq dissipation guards against a zero q∥.
 
-The results and this file were reviewed in `review/R-review.md` (18 findings); the rescan answering them replaces this run.
+The results and this file were then reviewed in `review/R-review.md` (18 findings). This rescan answers them under the lab lead's revised gate, and each finding is marked in that file's Status column. The rescan added:
+- the published 2026 fit, with the double-penalised form as a sensitivity;
+- loads held at the adverse corner;
+- the 0.90 line-Greenwald cap;
+- wall-plug 0.5 and a 300 s dwell;
+- both cost bases, the sensitivity table, and the divertor, coil, pulse and tritium rows.
+
+The tests cover the held-loads closed form and the published-fit H (28 in all).
 
 ## Sources
 

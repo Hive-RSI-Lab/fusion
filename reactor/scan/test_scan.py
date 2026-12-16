@@ -14,7 +14,8 @@ import plant  # noqa: E402  (run_scan puts reactor/ on the path)
 
 class Machines(unittest.TestCase):
     def test_q_star_reproduces_arc_v3a_and_manta_current(self):
-        """q* 3.36 on ARC V3A's machine gives its 12 MA; q* 3.33 on MANTA's gives its 10 MA."""
+        """The scan's q* formula needs 3.36 on ARC V3A's machine to give its 12 MA (the paper quotes q* 3.23 with
+        its own definition); 3.33 on MANTA's gives its 10 MA."""
         _, Ip = s.greenwald_n19(4.62, 11.4, 3.36, s.FAMILIES["PT"])
         self.assertAlmostEqual(Ip, 12.0, delta=0.1)
         _, Ip = s.greenwald_n19(4.55, 11.0, 3.33, s.FAMILIES["NT"])
@@ -27,8 +28,10 @@ class Machines(unittest.TestCase):
 
     def test_grid_size(self):
         self.assertEqual(len(s.machines()), 15 * 7 * 3)
-        self.assertEqual(len(s.jobs()), 2 * 315 * 2 * 3)
-        self.assertEqual(len(s.jobs(quick=True)), 2 * 2 * 3)
+        n = len(s.SCALING_RUNS)
+        self.assertEqual(n, 3)
+        self.assertEqual(len(s.jobs()), 2 * 315 * n * 3)
+        self.assertEqual(len(s.jobs(quick=True)), 2 * n * 3)
 
     def test_cache_key_changes_with_inputs(self):
         j = s.jobs(quick=True)
@@ -69,12 +72,13 @@ class Greenwald(unittest.TestCase):
             self.assertLess(s.line_ratio(fam, "nom"), s.line_ratio(fam, "hot"))
 
     def test_gate_on_line_average(self):
-        """Volume-average 0.9 is over the limit on the line average for the nominal profiles."""
+        """The cap is line Greenwald 0.90 (revised gate); volume-average 0.9 is over it on the line average."""
+        self.assertEqual(s.LIM["f_GW_line"], 0.90)
         d = _fake(greenwald_fraction=[0.80, 0.90, 0.85])
         for f in ("PT", "NT"):
             ok = s.plasma_base(d, s.FAMILIES[f])
             r = s.line_ratio(s.FAMILIES[f])
-            self.assertEqual(list(ok), [x * r <= 1.0 for x in (0.80, 0.90, 0.85)])
+            self.assertEqual(list(ok), [x * r <= s.LIM["f_GW_line"] for x in (0.80, 0.90, 0.85)])
             self.assertFalse(ok[1])
 
 
@@ -169,7 +173,7 @@ class Gate(unittest.TestCase):
         op = plant.OperatingPoint(P_fus=500, P_heat=40.0, R0=4.5, a=1.15, kappa=1.75, B0=11.0)
         for q_nom, q_adv, ph, mok in [(3.2, 1.1, 40.0, True), (2.9, 1.1, 40.0, True), (3.2, 0.9, 40.0, True),
                                       (3.2, 1.1, 60.0, True), (3.2, 1.1, 40.0, False)]:
-            same = (replace(op, P_heat=ph), dict(Q_eng=q_adv))
+            same = (replace(op, P_heat=ph), dict(Q_eng=9.9), dict(Q_eng=q_adv))
             des = dict(machine_ok=mok, key=dict(P_inst=50), nom=dict(Q_eng=q_nom), adv=dict(Q_eng=q_adv, P_heat=ph))
             self.assertEqual(s.passes(mok, dict(Q_eng=q_nom), same, 50), s.gate(des))
         self.assertFalse(s.passes(True, dict(Q_eng=3.2), None, 50))
@@ -185,31 +189,46 @@ class Gate(unittest.TestCase):
         self.assertFalse(s.gate_retuned(dict(base, adv_retuned=dict(Q_eng=1.1, P_heat=55.0))))
         self.assertFalse(s.gate_retuned(dict(base, adv_retuned=None)))
         self.assertFalse(s.gate_retuned(dict(base, machine_ok=False)))
-        self.assertTrue(s.passes_retuned(True, dict(Q_eng=3.2), (0, dict(Q_eng=1.1), None)))
+        # rt = (i, adverse ledger (loads scale), op, held): the held value decides
+        self.assertTrue(s.passes_retuned(True, dict(Q_eng=3.2), (0, dict(Q_eng=0.9), None, dict(Q_eng=1.1))))
+        self.assertFalse(s.passes_retuned(True, dict(Q_eng=3.2), (0, dict(Q_eng=1.1), None, dict(Q_eng=1.0))))
         self.assertFalse(s.passes_retuned(True, dict(Q_eng=3.2), None))
-        self.assertFalse(s.passes_retuned(False, dict(Q_eng=3.2), (0, dict(Q_eng=1.1), None)))
+        self.assertFalse(s.passes_retuned(False, dict(Q_eng=3.2), (0, dict(Q_eng=1.1), None, dict(Q_eng=1.1))))
 
     def test_headline_falls_back(self):
-        """Strict passes first, then re-tuned passes, then the cheapest design within limits."""
+        """Gate passes first, then the design closest to the gate (highest worse-scaling gate margin, the lower of
+        nominal Q_eng / 3 and adverse re-tuned Q_eng), then the cheapest design within limits."""
         k = dict(family="PT", R0=4.5, B0=11.0, q_star=3.0, mode="pulsed", P_inst=50)
-        mk = lambda sc, pk, g, rt, R0=4.5: dict(key=dict(k, scaling=sc, R0=R0), gate=g, gate_retuned=rt,
-                                               per_kWe=pk, machine_ok=True)
-        cheap = [mk("IPB98", 8000.0, False, False), mk("ITPA26", 8100.0, False, False)]
-        rt = [mk("IPB98", 9000.0, False, True, 5.0), mk("ITPA26", 9100.0, False, True, 5.0)]
-        strict = [mk("IPB98", 9500.0, True, True, 5.5), mk("ITPA26", 9600.0, True, True, 5.5)]
-        h, why = s.headline(cheap)
-        self.assertEqual(h["IPB98"]["per_kWe"], 8000.0)
-        self.assertIn("cheapest", why)
-        h, why = s.headline(cheap + rt)
-        self.assertEqual(h["IPB98"]["key"]["R0"], 5.0)
-        self.assertIn("re-tuned", why)
-        h, why = s.headline(cheap + rt + strict)
+
+        def mk(sc, pk, rt, R0=4.5, qn=2.0, qa=0.5):
+            return dict(key=dict(k, scaling=sc, R0=R0), gate=False, gate_retuned=rt, per_kWe=pk, machine_ok=True,
+                        nom=dict(Q_eng=qn), adv_retuned=dict(Q_eng=qa))
+        cheap = [mk("IPB98", 8000.0, False), mk("ITPA26", 8100.0, False)]
+        close = [mk("IPB98", 9000.0, False, 5.0, 3.1, 0.97), mk("ITPA26", 9100.0, False, 5.0, 3.1, 0.92),
+                 mk("IPB98", 8500.0, False, 4.8, 3.2, 1.05), mk("ITPA26", 8600.0, False, 4.8, 3.2, 0.90)]
+        ok = [mk("IPB98", 9500.0, True, 5.5, 3.3, 1.1), mk("ITPA26", 9600.0, True, 5.5, 3.3, 1.05)]
+        dp = [mk("ITPA26dp", 7000.0, True, 4.5, 3.5, 1.2)]                 # sensitivity only: never the headline
+        h, why = s.headline([dict(d, machine_ok=False) for d in cheap] + dp)
+        self.assertIsNone(h)                                               # nothing within limits
+        h, why = s.headline(cheap + dp)
+        self.assertEqual(h["IPB98"]["per_kWe"], 8000.0)                    # below nominal 3: still ranked by margin
+        self.assertIn("closest", why)
+        h, why = s.headline(cheap + close + dp)
+        self.assertEqual(h["IPB98"]["key"]["R0"], 5.0)                     # worse scaling 0.92 beats 0.90
+        self.assertIn("closest", why)
+        short = [mk("IPB98", 9900.0, False, 5.2, 2.85, 1.2), mk("ITPA26", 9900.0, False, 5.2, 2.9, 1.1)]
+        h, why = s.headline(cheap + close + short + dp)
+        self.assertEqual(h["IPB98"]["key"]["R0"], 5.2)                     # nominal 2.85 / 3 = 0.95 beats 0.92
+        self.assertAlmostEqual(s.gate_margin(2.85, 1.2), 0.95)
+        self.assertEqual(s.gate_margin(3.5, None), 0.0)
+        h, why = s.headline(cheap + close + ok + dp)
         self.assertEqual(h["IPB98"]["key"]["R0"], 5.5)
-        self.assertIn("strict", why)
+        self.assertIn("passes the gate", why)
+        self.assertEqual(s.both_scalings(dp), [])
 
     def test_one_per_key_prefers_passing(self):
         k = dict(family="PT", R0=4.5, B0=11.0, q_star=3.0, mode="pulsed", P_inst=50, scaling="IPB98")
-        a, b = dict(key=k, gate=True, per_kWe=9000.0), dict(key=k, gate=False, per_kWe=8000.0)
+        a, b = dict(key=k, gate_retuned=True, per_kWe=9000.0), dict(key=k, gate_retuned=False, per_kWe=8000.0)
         self.assertIs(list(s.one_per_key([b, a]).values())[0], a)
         self.assertIs(list(s.one_per_key([a, b], prefer_gate=False).values())[0], b)
 
@@ -220,6 +239,47 @@ class Gate(unittest.TestCase):
         self.assertEqual(a.eta_heat, 0.40)
         self.assertEqual(a.P_cryo_override, 24.0)
 
+    def test_scan_defaults(self):
+        """The revised gate's defaults: heating wall-plug 0.5 (adverse corner 0.40), dwell 300 s, thermal 0.40,
+        the 2026 fit as published (H 1.0 PT nominal, 0.85 adverse) and IPB98 with the family H98."""
+        asm = s.scan_asm("full")
+        self.assertEqual(asm.eta_heat, 0.5)
+        self.assertEqual(asm.eta_th, 0.40)
+        self.assertEqual(s.adverse_asm(asm, 1.0).eta_heat, 0.40)
+        self.assertEqual(s.PULSE["t_dwell"], 300.0)
+        self.assertEqual(s.GATE_SCALINGS, ("IPB98", "ITPA26"))
+        self.assertAlmostEqual(s.variant_H(s.FAMILIES["PT"], "ITPA26", "nom"), 1.0)
+        self.assertAlmostEqual(s.variant_H(s.FAMILIES["PT"], "ITPA26", "adv"), 0.85)
+        self.assertAlmostEqual(s.variant_H(s.FAMILIES["PT"], "IPB98", "nom"), s.FAMILIES["PT"]["H"])
+        self.assertAlmostEqual(s.variant_H(s.FAMILIES["PT"], "ITPA26dp", "nom"), s.FAMILIES["PT"]["H"])
+
+    def test_held_loads_match_rescaled_ledger(self):
+        """held(): pumps, cooling/site and fuel-cycle loads at the nominal point's size equal power_ledger with
+        f_pump, f_site and p_fuel_cycle rescaled so those loads come out at design size; HELD off is the ledger."""
+        op = plant.OperatingPoint(P_fus=525, P_heat=38.6, R0=3.3, a=1.13, kappa=1.84, B0=9.2,
+                                  t_flat=1800, t_dwell=300, t_ramp_up=60, t_ramp_down=60)
+        aop = replace(op, P_fus=380, P_heat=45.0)
+        asm = s.scan_asm("full")
+        led = plant.power_ledger(op, asm)
+        asm2 = s.adverse_asm(asm, 12.0)
+        led2 = plant.power_ledger(aop, asm2)
+        A = s.adv_arrays([led2], [aop], asm2)
+        q, pn = s.held(A, asm2, led["P_th_burn"], op.P_fus)
+        r_th, r_f = led["P_th_burn"] / led2["P_th_burn"], op.P_fus / aop.P_fus
+        asm3 = replace(asm2, f_pump=asm2.f_pump * r_th, f_site=asm2.f_site * r_th,
+                       p_fuel_cycle=asm2.p_fuel_cycle * r_f)
+        ref = plant.power_ledger(aop, asm3)
+        self.assertAlmostEqual(float(q[0]), ref["Q_eng"], places=9)
+        self.assertAlmostEqual(float(pn[0]), ref["P_net"], places=6)
+        self.assertLess(float(q[0]), led2["Q_eng"])                         # held loads cost the adverse point
+        old = s.HELD
+        try:
+            s.HELD = False
+            q, pn = s.held(A, asm2, led["P_th_burn"], op.P_fus)
+        finally:
+            s.HELD = old
+        self.assertAlmostEqual(float(q[0]), led2["Q_eng"], places=9)
+
     def test_headline_without_site_loads(self):
         op = plant.OperatingPoint(P_fus=525, P_heat=38.6, R0=3.3, a=1.13, kappa=1.84, B0=9.2,
                                   t_flat=1800, t_dwell=300, t_ramp_up=60, t_ramp_down=60)
@@ -227,11 +287,11 @@ class Gate(unittest.TestCase):
         d = dict(op=asdict(op), adv=dict(op=asdict(aop)), adv_retuned=None)
         q_nom, q_adv, q_rt = s.headline_no_site(d)
         self.assertIsNone(q_rt)
-        asm = replace(plant.Assumptions(), P_site_ref=0.0, f_site=0.0)
+        asm = s.scan_asm("no_site")
+        self.assertEqual(asm.f_site, 0.0)
         self.assertAlmostEqual(q_nom, plant.power_ledger(op, asm)["Q_eng"], places=9)
-        self.assertGreater(q_nom, plant.power_ledger(op)["Q_eng"])
+        self.assertGreater(q_nom, plant.power_ledger(op, s.scan_asm("full"))["Q_eng"])
         self.assertLess(q_adv, q_nom)
-
 
 if __name__ == "__main__":
     unittest.main()

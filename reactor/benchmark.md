@@ -62,17 +62,23 @@ Until each case is fitted on those inputs, the model's fusion power carries an u
 
 ## 6. Per-case fit (R1b)
 
-Each published case is rerun with its own paper's dilution, profile shapes and peaking, Ti/Te and H98, instead of the SPARC example's settings. External power is then held at the published value. Script: `fit_cases.py`; results: `results/fit.json`. To rerun all three cases, run `heavy timeout 1500 ../.envs/sys/bin/python fit_cases.py` from `reactor/` (about 2.5 min); name cases as arguments to run only those. No setting was tuned to hit P_fus. Each one cites a page or table in the case's paper, or is marked as an assumption with the reason.
+Each published case is rerun with its own paper's dilution, profile shapes and peaking, Ti/Te and H98, instead of the SPARC example's settings. External power is then held at the published value. Script: `fit_cases.py`; results: `results/fit.json`. To rerun all three cases, run `heavy --quick ../.envs/sys/bin/python fit_cases.py` from `reactor/` (about 2.5 min); name cases as arguments to run only those. No setting was tuned to hit P_fus. Each one cites a page or table in the case's paper, or is marked as an assumption with the reason.
 
 **Method.** The density is held at the published volume average and Te is scanned from 4 to 25 keV (421 points). cfspopcon gives P_in = W/τE with τE = H·τ98(P_in). The heating that balance needs is P_aux_req = P_in + f_rad·P_rad − P_alpha − P_ohm, where f_rad is the share of core radiation the paper subtracts from its loss power before τ98. cfspopcon itself subtracts none. The **operating point** is the Te where P_aux_req equals the published absorbed external power; P_fus and Q are read there. The **pinned** point is the model at the published n and T, as in section 2. Q follows each paper's definition: P_fus/(P_RF + P_ohm) for SPARC and ARC, and P_fus/P_aux for ITER.
 
-| Machine | P_fus pinned / pub (MW) | err | P_fus at operating point (MW) | err | ±15% | Q at operating point / pub | err | ±25% | Te* / pub (keV) |
-|---|---|---|---|---|---|---|---|---|---|
-| SPARC V2 | 142 / 140 | +1.4% | 206 | +47% | **not met** | 16.8 / 11.0 | +53% | **not met** | 8.96 / 7.3 |
-| ARC V3A | 1179 / 1133 | +4.1% | 1235 | +9.0% | met | 55.7 / 51 | +9.2% | met | 11.70 / 11.4 |
-| ITER 500 MW | 506 / 500 | +1.2% | 545 | +9.1% | met | 10.9 / 10 | +9.1% | met | 9.26 / 8.9 |
+| Machine | P_fus pinned / pub (MW) | err | P_fus at operating point (MW) | err | ±15% | Q at operating point / pub | err | ±25% | Te* / pub (keV) | Heating needed when pinned / pub (MW) | err |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| SPARC V2 | 142 / 140 | +1.4% | 206 | +47% | **not met** | 16.8 / 11.0 | +53% | **not met** | 8.96 / 7.3 | 1.0 / 11.1 | −91% |
+| ARC V3A (code-to-code) | 1179 / 1133 | +4.1% | 1235 | +9.0% | met | 55.7 / 51 | +9.2% | met | 11.70 / 11.4 | 10.7 / 21.5 | −50% |
+| ITER 500 MW (T_ped 3.8 keV, clipped) | 506 / 500 | +1.2% | 545 | +9.1% | met | 10.9 / 10 | +9.1% | met | 9.26 / 8.9 | 43.7 / 50 | −13% |
 
 The bounds apply at the operating point, where external power is fixed. All three cases meet the P_fus bound when pinned. The section 2 errors of −23%, +30% and +66% were therefore caused by the inherited settings, not by the fusion and confinement physics. **SPARC misses both bounds once its published heating is fixed.** ARC V3A and ITER meet both.
+
+The last two columns are the external heating the model needs to close the power balance at the published n and T (`P_aux_required_MW` in `fit.json`). This is the sharper check for high-gain machines: near ignition P_fus hardly depends on heating, so a P_fus match can hide a large heating mismatch. ARC V3A balances on half its published heating although it meets both P_fus bounds. No bound is set on this column yet.
+
+**ARC V3A is a code-to-code case.** Its published operating point (Hillesheim et al. 2026, Figure 3) was itself computed with cfsPOPCON, the code used here, so matching it tests the inputs and settings, not the physics.
+
+The ITER row is the clipped point: the PRF peaking ceiling (ν_T 3.0) binds, so the main case runs at T_ped 3.8 keV, not the 3.5 keV target (see Settings and sources).
 
 Further checks at the pinned point, model / paper:
 
@@ -105,11 +111,11 @@ Further checks at the pinned point, model / paper:
 
 **ITER 500 MW** (ITER Technical Basis 2001, Plant Description Document ch.4)
 - Profiles: PRF H-mode with a pedestal (ch.4 p.28, Table 4.5.2-1).
-- Temperature peaking: set so that Te at ρ = 0.95 matches the pedestal temperature, 3–4 keV in Table 4.5.2-1. The PRF fit table stops at ν_T 3.0, which at <Te> 8.9 keV gives a pedestal temperature of 3.8 keV. Targets of 3.0 and 3.5 keV therefore both clip to ν_T 3.0, and `fit.json` flags them. The main case uses ν_T 3.0 (Tped 3.8 keV).
+- Temperature peaking: set so that Te at ρ = 0.95 matches the pedestal temperature, 3–4 keV in Table 4.5.2-1. The PRF fit table stops at ν_T 3.0, which at <Te> 8.9 keV gives a pedestal temperature of 3.8 keV. Targets of 3.0 and 3.5 keV therefore both clip to ν_T 3.0, and `fit.json` flags them. The main case is therefore reported as T_ped 3.8 keV, clipped (ν_T 3.0).
 - Ti/Te 8.1/8.9, Table 4.3.1-1.
 - Density peaking 1.0: §1.3.7 describes a flat density profile, and 1.0 is the flattest the PRF table allows. The model gives n_e(ρ 0.95)/<n_e> = 1.06. Table 4.5.2-1's n_ped/<n> of about 0.7–0.9 is in tension with this; noted, not resolved.
 - a/LT 2.5: **assumption.** It is not stated, so the cfsPOPCON default is kept.
-- Impurities He 3.2%, Be 2%, Ar 0.14%: Table 4.3.1-1. These are axis values, used here as uniform concentrations (**assumption**). The table has no W or O. Model Z_eff 1.73, against Table 4.3.1-1's 1.72.
+- Impurities He 3.2%, Be 2%, Ar 0.14%: Table 4.3.1-1, 500 MW column. Helium 3.2% is the table's volume average (4.4% on axis). Be and Ar are axis values, used here as uniform concentrations (**assumption**). The table has no W or O. Model Z_eff 1.73, against Table 4.3.1-1's 1.72.
 - f_rad 47/61: Table 4.3.1-1 gives P_tot 151, P_loss 104 and P_rad 61 MW, so 47 of the 61 MW is removed before τ98. Ch.4 p.7 defines P_loss as the power across the pedestal top.
 - Radiation model: **assumption.** Ch.4 gives P_rad 61 MW but no model, so the default (Radas) is kept. It gives 55 MW.
 - H98 1.0 and P_aux 50 MW: Table 4.3.1-1.
