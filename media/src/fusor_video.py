@@ -1,7 +1,7 @@
 """Assembly animation frames: parts fly in by build order, orbit, then a section with the grid glow.
 
 blender -b -P media/src/fusor_video.py -- STL_DIR FRAMES_DIR [frame ...]
-Without frame numbers every missing frame is rendered (safe to re-run). fusor_video.sh makes the mp4.
+Without frame numbers every missing frame is rendered (safe to re-run). fusor_video.sh runs this and makes the mp4.
 """
 import math
 import sys
@@ -14,7 +14,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fusor_scene as F  # noqa: E402
 
-FPS = 30
+FPS = 24
 END = 32.0
 CUT = 24.5                 # seconds: the section view starts
 FLY = 0.9                  # seconds one part takes to arrive
@@ -27,7 +27,7 @@ stl, out = args[0], Path(args[1])
 only = [int(a) for a in args[2:]]
 out.mkdir(parents=True, exist_ok=True)
 
-sc = F.reset(samples=48)
+sc = F.reset(samples=32)
 sc.render.use_persistent_data = True
 F.studio()
 whole = F.load(stl)
@@ -92,7 +92,7 @@ KEYS = [(0.0, view(-28, 18, STAND)), (3.0, view(-18, 20, STAND + ("chamber",))),
         (17.5, view(28, 17, ALL)), (19.5, view(31, 17, ALL)), (CUT, view(66, 16, ALL))]
 
 # the glow: a ball of emission that fades out from the grid centre
-grid_c = centre(whole["grid"][0])
+grid_c = whole["grid"][0].matrix_world @ centre(whole["grid"][0])    # STL units are mm
 radius = max(whole["grid"][0].dimensions) / 2
 bpy.ops.mesh.primitive_uv_sphere_add(radius=radius * 1.15, location=grid_c, segments=48, ring_count=24)
 glow = bpy.context.object
@@ -115,7 +115,7 @@ power = nt.nodes.new("ShaderNodeMath")
 power.operation = "MULTIPLY"
 nt.links.new(curve.outputs[0], power.inputs[0])
 emit = nt.nodes.new("ShaderNodeEmission")
-emit.inputs["Color"].default_value = (0.55, 0.22, 1.0, 1)
+emit.inputs["Color"].default_value = (0.45, 0.12, 1.0, 1)
 nt.links.new(power.outputs[0], emit.inputs["Strength"])
 nt.links.new(emit.outputs[0], nt.nodes["Material Output"].inputs["Volume"])
 glow.data.materials.append(gm)
@@ -161,7 +161,7 @@ def set_frame(t):
         o.hide_render = t < t0
     for n, (o, i) in whole.items():
         if section:
-            o.hide_render = i["group"] in ("cage", "tank", "control", "detector") or n == "blank-Y" or n in half
+            o.hide_render = i["group"] in ("cage", "tank", "control", "detector") or n in ("blank-Y", "saddle4") or n in half
     for o, _ in half.values():
         o.hide_render = not section
     floor.hide_render = section
@@ -169,8 +169,8 @@ def set_frame(t):
         o.data.energy = energy * (0.5 if section else 1.0)
     ramp = smooth((t - (CUT + 1.5)) / 3.0) * (1 + 0.06 * math.sin(t * 9.0))
     glow.hide_render = spill.hide_render = not (section and ramp > 0)
-    power.inputs[1].default_value = 260.0 * ramp
-    spill.data.energy = 1.6 * ramp
+    power.inputs[1].default_value = 2500.0 * ramp
+    spill.data.energy = 0.08 * ramp
     az, el, target, dist = pose(t)
     F.camera(target, az, el, dist, lens=65)
 
