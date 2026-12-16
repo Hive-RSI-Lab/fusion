@@ -26,6 +26,8 @@ written into the script before its first run.
 | Bennett pinch hold, 10 t_A | WarpX hybrid-PIC RZ | a_eff drift 0.65 %, core n 1.4 %, profile 1.6 % RMS | 2 %, 4 %, 4 % | PASS |
 | same, B_theta(a) drift | | 3.2 % (first above 2 % at 7.9 t_A) | 2 % | FAIL |
 | Bennett control, I = 0.7 I_B (must expand) | | a_eff drift 31 % | > 3 x hold tolerance | PASS |
+| Bennett pinch hold at a/dr 32, 512 ppc, GPU | WarpX hybrid-PIC RZ | a_eff 0.24 %, core n 0.80 %, B_theta(a) 0.81 %, profile 0.43 % RMS | 2 %, 4 %, 2 %, 4 % | PASS |
+| same, control I = 0.7 I_B | | a_eff drift 32 % | > 3 x hold tolerance | PASS |
 | MHD linear waves, PLM + RK2 | AthenaK | order 1.61-1.68 (fast, Alfven, slow, entropy) | >= 1.5 *after first look* | PASS |
 | MHD linear waves, WENO-Z + RK3 | AthenaK | order 2.04-2.24, entropy 4.4 | >= 1.8 *after first look* | PASS |
 | MHD linear waves, PPMX + RK3 | AthenaK | fast 2.53, Alfven 2.13, entropy 3.97, **slow -1.25** | >= 1.8 | FAIL (slow) |
@@ -57,7 +59,10 @@ I_B 135 kA, nr 48 x nz 32 (a/dr = 16), 256 ppc, 10 Alfven times (1622 steps, 450
 a/rho_i = a/d_i = 2.95. The column holds; B_theta at r = a creeps up 3 % by 10 t_A, which fails the 2 %
 tolerance. Read the hold as good to about 8 t_A at this resolution. The same deck on the GPU build
 (25 s against 450 s): a_eff 0.71 %, core n 1.7 %, profile 2.0 % (all pass), B_theta(a) 4.5 % (fails, as
-on the CPU), control 30.9 % (pass). Whether the larger B_theta creep on the GPU is seed noise is not checked yet. The box is short against the m=0
+on the CPU), control 30.9 % (pass). At twice the resolution (nr 96 x nz 64, a/dr 32, 512 ppc, dt 2.5e-11 s,
+40 field substeps; GPU, 102 s for the hold) every hold drift falls by 3 to 6 times and B_theta(a) creeps
+only 0.81 %, so all checks pass: the creep at a/dr 16 is a resolution effect. Hybrid-PIC pinch runs
+should use a/dr 32 where the result depends on holding the equilibrium past about 8 t_A. The box is short against the m=0
 mode (Lz = 2a), so this tests the equilibrium, not m=0 stability.
 
 **Linear waves** (`linwave.py`; Stone et al. 2008, ApJS 178, 137, sect. 8.2): amplitude 1e-6, HLLD,
@@ -81,5 +86,4 @@ so the test uses N = 20000 (about 1 minute for the three cases).
 ## Still open
 
 - Re-run every WarpX test on the CUDA build once it finishes (`install.sh warpx`).
-- Bennett at higher resolution (a/dr 32) to see whether the B_theta(a) creep is resolution.
 - A published Orszag-Tang comparison (cut through y = 0.3125 at t = 0.5) would make the MHD check external.

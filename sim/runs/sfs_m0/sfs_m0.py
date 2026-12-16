@@ -194,7 +194,7 @@ for m in range(1, nz // 4 + 1):
     g, A0, r2 = simlab.fit_exp(t, Am, tmin=A.t_fit0, tmax=t_end)
     efolds = g * (t_end - A.t_fit0) if np.isfinite(g) else float("nan")
     fits.append(dict(m=m, ka=2 * math.pi * m * a / Lz, S=(A.Vs / (2 * math.pi * m * a / Lz)),
-                     gamma_tA=g, r2=r2, efolds=efolds, t_end=float(t_end), A_start=float(Am[t >= A.t_fit0][0]),
+                     gamma_tA=g, r2=r2, efolds=efolds, t_end=float(t_end), A_start=float(Am[t >= A.t_fit0][0]) if (t >= A.t_fit0).any() else float("nan"),
                      A_max=float(Am.max()), nonlinear=bool(big.size), seeded=m in modes,
                      resolved=bool(np.isfinite(g) and g > 0 and r2 >= 0.8 and efolds >= 1.5)))
 drift = dict(a_mean_end=float(amean[-1] / amean[0] - 1), a_mean_max=float(np.max(np.abs(amean / amean[0] - 1))),

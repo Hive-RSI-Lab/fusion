@@ -11,7 +11,7 @@ The lab's own particle-in-cell (PIC) and MHD codes, checked against published be
 
 Versions and the rebuild script: `INSTALL.md`, `install.sh`. What has been checked and how well:
 `VALIDATION.md`. Short version: most checks pass. Two settings fail and are reported, not hidden: Bennett
-B_theta drift after about 8 t_A, and the PPM slow MHD wave.
+B_theta drift after about 8 t_A at a/dr 16 (it passes at a/dr 32), and the PPM slow MHD wave.
 
 ## Submitting a run
 
@@ -60,6 +60,7 @@ Run these from the repo root.
 | `templates/warpx_deck.py` as shipped (64^2, 32 ppc total, 600 steps) | CPU build, 4 threads | 25 s |
 | Bennett pinch hold, hybrid-PIC RZ, 10 t_A | CPU build, 4 threads | 450 s |
 | Bennett pinch hold, same deck | GPU build, RTX 5060 Ti | 25 s |
+| Bennett pinch hold at a/dr 32, 512 ppc (twice the resolution) | GPU build, RTX 5060 Ti | 102 s |
 | Sheared-flow pinch smoke test, 32 x 32 RZ, 160 steps | CPU build, 4 threads | 7 s |
 | Fusor yield model, one operating point, N = 20000 | CPU, 2 threads | about 5-20 s |
 
