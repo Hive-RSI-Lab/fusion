@@ -173,7 +173,7 @@ BLANKETS = {
                                      "inboard coil 17 cm inward of the design case"),
     # blanket-gain track, torus with Be20 outboard and Be10 inboard fitted into ARC's 82.97 cm inboard space
     # (results/review_torus_fit.csv): M_bb 1.5323, M_all 1.5366, TBR 1.2690. The lead's design choice is 20 cm
-    # out and 3 cm in; until afbeb's 3-D case (be20out_wcb4c) lands this is the nearest computed stack.
+    # out and 3 cm in; afbeb's 3-D case of that choice is "be20out" below. Kept for comparison.
     "be20out_provisional": Blanket("FLiBe90 + 20 cm Be out / 10 cm in (blanket-gain, provisional)",
                                    M_hot=1.5323, M_low=1.5366 - 1.5323, M_fw=(1.500 + 3.295) / 14.06,
                                    TBR=1.2690, TBR_3d=1.2690 * 0.94, t_be=0.20, t_be_in=0.10,
@@ -181,6 +181,31 @@ BLANKETS = {
                                    note="torus stack with no ports or vessel; a 4 % port takes M and TBR down "
                                         "~6 %; first-wall share taken from the Be20 stack; 10 cm inboard where "
                                         "the design choice is 3 cm, so M is on the high side"),
+    # afbeb's 3-D cases (neutronics.md, "Energy multiplication by region"; runs/scan/summary.csv, e96bbca):
+    # ARC build, 90 % Li-6 FLiBe, 51 cm WC+B4C inboard shield, port-free, errors +-0.001 (1 sigma).
+    # be20out_wcb4c: 20 cm Be outboard, 3 cm inboard (the lead's design choice); FW 0.019, VV 0.246,
+    # blanket 1.169, shield 0.011; TBR 1.404. Inboard build as the design case.
+    "be20out": Blanket("20 cm Be out / 3 cm in (own neutronics)", M_hot=0.019 + 0.246 + 1.169, M_low=0.011,
+                       M_fw=0.019 + 0.246, TBR=1.404, t_be=0.20, t_be_in=0.03, d_in_add=0.0, d_out_add=0.17,
+                       src="NEUTRONICS",
+                       note="3-D, port-free; FW and vessel at blanket temperature (1.169 for FLiBe + Be alone); "
+                            "Be-sphere C/E 0.97-1.04 adds ~4 %; coil life 9.3 FPY as the design case"),
+    # be20_wcb4c: 20 cm Be all round; FW 0.019, VV 0.245, blanket 1.281, shield 0.003; TBR 1.465; +17 cm inboard.
+    "be20": Blanket("20 cm Be all round (own neutronics)", M_hot=0.019 + 0.245 + 1.281, M_low=0.003,
+                    M_fw=0.019 + 0.245, TBR=1.465, t_be=0.20, d_in_add=0.17, d_out_add=0.17, src="NEUTRONICS",
+                    note="3-D, port-free; 17 cm more inboard build; coil life 63 FPY"),
+    # 4 % port open area, factors from the blanket-gain review (TBR x0.93-0.955, M x0.93-0.94; not checked by
+    # the neutronics model). Each row takes the end that makes its answer decisive: be20out the high end (if it
+    # fails there it fails over the whole range), be20 the low end (if it passes there it passes throughout).
+    "be20out_ports4": Blanket("20 cm Be out / 3 cm in, 4 % ports, M x0.94 (own neutronics)",
+                              M_hot=(0.019 + 0.246 + 1.169) * 0.94, M_low=0.011, M_fw=(0.019 + 0.246) * 0.94,
+                              TBR=1.404 * 0.955, t_be=0.20, t_be_in=0.03, d_in_add=0.0, d_out_add=0.17,
+                              src="NEUTRONICS",
+                              note="port factors from the blanket-gain review, high end; 0.93 gives M 1.334"),
+    "be20_ports4": Blanket("20 cm Be all round, 4 % ports, M x0.93 (own neutronics)",
+                           M_hot=(0.019 + 0.245 + 1.281) * 0.93, M_low=0.003, M_fw=(0.019 + 0.245) * 0.93,
+                           TBR=1.465 * 0.93, t_be=0.20, d_in_add=0.17, d_out_add=0.17, src="NEUTRONICS",
+                           note="port factors from the blanket-gain review, low end; 0.94 gives M 1.452"),
 }
 
 
