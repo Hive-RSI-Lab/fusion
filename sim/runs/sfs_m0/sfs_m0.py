@@ -55,6 +55,7 @@ ap.add_argument("--dt_tA", type=float, default=1 / 160, help="upper bound on dt 
 ap.add_argument("--substeps", type=int, default=0, help="field substeps (0: from the whistler limit)")
 ap.add_argument("--max_attempts", type=int, default=2000,
                 help="cap on WarpX's adaptive field substeps; it switches to them only when the fixed RK4 substeps hit a NaN")
+ap.add_argument("--hyper", type=float, default=1.0, help="multiplier on the hyper-resistivity (base scales as dr^4)")
 ap.add_argument("--floor", type=float, default=0.01, help="density floor in Ohm's law / n_bg")
 ap.add_argument("--n_diag", type=int, default=0, help="diagnostic interval in steps (0: ~t_A/10)")
 ap.add_argument("--t_fit0", type=float, default=1.0, help="growth fit starts at this t/t_A")
@@ -108,7 +109,7 @@ grid = picmi.CylindricalGrid(
     upper_boundary_conditions_particles=["reflecting", "periodic"],
     warpx_max_grid_size=max(nr, nz), warpx_blocking_factor=8)
 solver = picmi.HybridPICSolver(grid=grid, gamma=1.0, Te=T, n0=n0, n_floor=A.floor * nbg,
-                               plasma_resistivity=2.5e-8, plasma_hyper_resistivity=1e-13 * (dr / 1.875e-4) ** 4,
+                               plasma_resistivity=2.5e-8, plasma_hyper_resistivity=A.hyper * 1e-13 * (dr / 1.875e-4) ** 4,
                                substeps=substeps, max_substep_attempts=A.max_attempts)
 dist = picmi.AnalyticDistribution(density_expression=dens, momentum_expressions=[None, None, uz],
                                   warpx_momentum_spread_expressions=[f"{vth:.6e}"] * 3)
@@ -172,6 +173,7 @@ def snapshot():
     rec["n_min"].append(float(n[w_r].min()))
     print(f"diag step {step}/{nsteps} t/tA {step * dt / tA:.2f} a_mean/a {a_z.mean() / a:.4f} "
           f"n_core/n0 {rec['n_core'][-1] / n0:.3f} n_min/nbg {rec['n_min'][-1] / nbg:.3f} "
+          f"at r/a {r_n[w_r][np.unravel_index(n[w_r].argmin(), n[w_r].shape)[0]] / a:.2f} "
           f"cells/step {rec['cell_step'][-1]:.2f} finite {bool(np.isfinite(rho).all())} wall {time.time() - t0:.0f}s",
           flush=True)
 
@@ -219,7 +221,7 @@ res = dict(test="sfs_m0", a=a, I_B=I_B, T_eV=T, n0=n0, nbg=nbg, nbg_rel=A.nbg, V
            rho_i=rho_i, d_i=d_i, a_rho_i=a / rho_i, a_d_i=a / d_i, nr=nr, nz=nz, dr=dr, Lz=Lz, ppc=A.ppc,
            dt=dt, substeps=substeps, nsteps=nsteps, n_diag=n_diag, eps=A.eps, modes=modes, wall_s=wall,
            t=t, a_mean=amean, A_m={str(m): np.abs(F[:, m]) for m in range(1, nz // 4 + 1)},
-           a_z_first=az[0], a_z_last=az[-1], fits=fits, drift=drift, floor=A.floor, seed=A.seed,
+           a_z_first=az[0], a_z_last=az[-1], fits=fits, drift=drift, floor=A.floor, hyper=A.hyper, seed=A.seed,
            cell_step=rec["cell_step"], n_min=rec["n_min"], limits=res_lim, note=note)
 simlab.write_result(A.out, res)
 print(note)
