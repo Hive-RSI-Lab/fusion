@@ -16,6 +16,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 from matplotlib.colors import LogNorm
 import numpy as np
 
@@ -267,6 +268,8 @@ def scan(prefix):
         ax.set_yticks(y, [lab for _, lab in names])
     ax.axvline(HTS_LIMIT, color="#dc3c3d", lw=1, ls="--")
     ax.set_xscale("log")
+    ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax.set_xticks([3e18, 1e19, 3e19], ["3e18", "1e19", "3e19"])
     ax.set_xlabel("coil fast fluence, 10 FPY (n/cm²); red: HTS limit")
     ax.set_title("(e) shield material, 51 cm inboard", color=INK, fontsize=9, loc="left")
     ax.grid(axis="y", visible=False)
