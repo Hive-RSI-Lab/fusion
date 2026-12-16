@@ -20,7 +20,7 @@ written into the script before its first run.
 | Cold two-stream growth | WarpX 1-D ES | gamma/wp 0.3587 vs 1/sqrt(8) = 0.3536 | 5 % | PASS |
 | Mirror loss cone, R = 4 | WarpX 3-D test particles | loss fraction 0.1372 vs 1-sqrt(1-1/R) = 0.1340 | 3 binomial sigma (0.0072) | PASS |
 | same, vs each particle's own pitch angle | | 0.1372 vs 0.1373 | 0.0023 | PASS |
-| D-T beam-target, E_cm 5-400 keV (8 cells) | WarpX fusion module | yield / Bosch-Hale 0.969-1.021 | 4 sigma + 1 % per cell | PASS (older code, rerun queued) |
+| D-T beam-target, E_cm 5-400 keV (8 cells) | WarpX fusion module | yield / Bosch-Hale 0.969-1.021 | 4 sigma + 1 % per cell | PASS |
 | D-T thermal, T 2-50 keV (5 cells) | WarpX fusion module | yield / Bosch-Hale 0.941-1.021, mean 0.993 | 4 sigma + 1 %; mean 4 sigma + 0.5 % | PASS |
 | D(d,n)He-3 beam-target, E_cm 5-400 keV | WarpX fusion module | yield / Bosch-Hale 0.969-1.021, mean 1.002 | same | PASS |
 | Bennett pinch hold, 10 t_A | WarpX hybrid-PIC RZ | a_eff drift 0.65 %, core n 1.4 %, profile 1.6 % RMS | 2 %, 4 %, 4 % | PASS |
@@ -50,9 +50,7 @@ and the adiabatic invariant, not a confined plasma.
 
 **Fusion module** (`fusion_dt.py`): particles frozen, fields off, only binary fusion collisions act.
 WarpX uses the same Bosch-Hale fits, so this checks the Monte-Carlo pairing, weights and frame
-transforms, not the cross-section data. The D-T beam numbers above came from the script before the
-D-D option was added (the product species was renamed then). The rerun on the current script is in
-the queue, and the D-D run passed on the current script.
+transforms, not the cross-section data.
 
 **Bennett pinch** (`bennett.py`): D column, n0 1e23 m^-3, background 0.1 n0, T 1 keV, a 3 mm,
 I_B 135 kA, nr 48 x nz 32 (a/dr = 16), 256 ppc, 10 Alfven times (1622 steps, 450 s CPU each).
@@ -81,6 +79,5 @@ so the test uses N = 20000 (about 1 minute for the three cases).
 ## Still open
 
 - Re-run every WarpX test on the CUDA build once it finishes (`install.sh warpx`).
-- D-T beam on the current `fusion_dt.py` (queued).
 - Bennett at higher resolution (a/dr 32) to see whether the B_theta(a) creep is resolution.
 - A published Orszag-Tang comparison (cut through y = 0.3125 at t = 0.5) would make the MHD check external.

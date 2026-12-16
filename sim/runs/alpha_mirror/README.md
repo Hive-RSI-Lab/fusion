@@ -37,7 +37,9 @@ Geometry (all cases):
   - The code now flags this (`checks.wall_in_coil_bore`). The R 4 case runs with 1.0 m throat coils instead.
   - All other cases pass the throat at r ≤ 0.24 m.
 - **Convergence (the `conv_*` rows):** doubling steps per gyro-period (40 to 80), halving the table spacing (4 to 2 mm)
-  and changing the seed move the total loss by no more than its standard error, at B0 0.5 T and at 3 T.
+  and changing the seed were each tried at B0 0.5 T and 3 T. At 0.5 T the total moves by 0.0002 at most. At 3 T the
+  largest move is the seed change, 0.0490 to 0.0518, or 1.3 standard errors of the difference; the adiabatic
+  reference moves with it (0.0476 to 0.0507), so this is sampling noise in the birth population.
   - At 0.5 T the split between end and wall loss is not converged: end loss is 0.025 to 0.034 across the three
     changes. Read only the total there.
 - **Step cap:** no particle hit the step cap in any case.
@@ -93,7 +95,11 @@ Loss against time (fraction lost by 50 / 100 / 200 / 300 transits, no rotation):
   ρ_α/a of about 0.1, i.e. B0·a ≈ 2.7 T·m (the 5 T row). B0·a = 1.5 T·m (the 3 T row, ρ/a 0.18) is marginal.
 - **Rotation:**
   - At 0.75 MV across the plasma (v_rot 1e6 m/s), rotation cuts the non-adiabatic part about 3x at 3 T and 2x at 2 T.
-    Both signs work. It does not help at 1 T or below.
+    Both signs work.
+  - At 1 T, ±1e6 m/s cuts the non-adiabatic part by only a quarter (0.283 to 0.211). The total falls to 0.295 with the
+    negative sign, but barely moves with the positive one (0.384), because more alphas reach the wall.
+  - At 0.5 T the negative sign lowers the total from 0.990 to 0.888 and the positive one raises it to 1.000.
+  - The slower 4e5 m/s case does not help: the total is slightly higher at 1 T and unchanged within error at 2 and 3 T.
   - The centrifugal energy of an alpha at 1e6 m/s is about 21 keV, under 1 % of 3.5 MeV. So this is not the
     centrifugal loss cone widening.
   - It must come from the radial E field moving the orbits. The mechanism is UNVERIFIED (no orbit-class diagnosis
