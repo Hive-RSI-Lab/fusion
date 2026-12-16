@@ -16,16 +16,17 @@ cd reactor
 heavy timeout 5400 ../.envs/sys/bin/python scan/run_scan.py                  # full scan, 4 workers (POPCON cached after the first run)
 heavy timeout 1800 ../.envs/sys/bin/python scan/run_scan.py --systems-only   # plant side only, from the POPCON cache (under 1 min)
 heavy --quick ../.envs/sys/bin/python scan/run_scan.py --quick               # one machine, for a smoke test
-heavy --quick ../.envs/sys/bin/python -m unittest scan.test_scan             # 28 tests
+heavy --quick ../.envs/sys/bin/python -m unittest scan.test_scan             # 30 tests
 heavy timeout 1500 ../.envs/sys/bin/python scan/what_if.py settings          # what would make it pass: one setting at a time (~9 min)
 heavy timeout 3600 ../.envs/sys/bin/python scan/what_if.py grid              # the nearest machines on a finer, hotter grid (~17 min)
+heavy timeout 1800 ../.envs/sys/bin/python scan/what_if.py blankets          # the whole scan per blanket option, then a sweep of M (~3 min)
 ```
 
-Output: `results/scan_tables.md` (every table below, generated), `results/scan.json.gz` (every design, about 15 MB, git-ignored), `results/what_if_settings.md` and `results/what_if_grid.md` (diagnostics, not the gate). The POPCON cache is `results/scan_cache/` (5 820 files including some from earlier settings, 765 MB, git-ignored). Workers default to 4: the lab's cap is 8, but 8 workers took 5 GB and the tower's memory guard stopped the run.
+Output: `results/scan_tables.md` (every table below, generated), `results/scan.json.gz` (every design, about 15 MB, git-ignored), `results/what_if_settings.md`, `results/what_if_grid.md` and `results/what_if_blankets.md` (diagnostics, not the gate). The POPCON cache is `results/scan_cache/` (5 820 files including some from earlier settings, 765 MB, git-ignored). Workers default to 4: the lab's cap is 8, but 8 workers took 5 GB and the tower's memory guard stopped the run.
 
 ## Result in one paragraph
 
-**No design passes the revised gate**, on the scan grid or on a finer grid run to 40 keV. Every design that clears the adverse test misses the nominal Q_eng ≥ 3 test. The best nominal Q_eng anywhere is 2.96 on the scan grid (2.99 on the fine grid, under the 2026 fit only). **The closest design is PT, R0 7.5 m, B0 11 T, q* 3.36 (Ip 18.8 MA), pulsed, with 50 MW installed heating: about 1.4 to 1.6 GW fusion, 0.41 to 0.46 GWe net, Q_eng 2.80 (IPB98) and 2.86 (2026 fit) nominal, and 1.79 (245 MWe) and 2.71 (483 MWe) at the re-tuned adverse corner with the loads held, at $20,640 and $22,361 per net kWe lean ($157,810 and $175,634 fabricated).** Its adverse corner is robust. It fails on nominal Q_eng, by 7% under IPB98 and 5% under the 2026 fit. It would pass with a heating wall-plug of 0.7 (sensitivity table). Across the whole scan, four single changes would each produce passing designs: wall-plug 0.7, thermal efficiency 0.45, site and cooling loads 20% lower, or a heating floor of P_fus/100 instead of P_fus/50 (What would make it pass). **Lower confinement can't be made up with heating; it can only be met by moving the operating point.** At the same (n, T), the adverse plasma of the closest design would need 179.7 MW of heating against 50 MW installed (2026 fit; under IPB98 that point does not exist), and no design passes the strict reading on either ledger. Moved to n 12.3 × 10¹⁹ m⁻³ at 14 to 17 keV, inside the same 50 MW, the same plasma gives 1.79 and 2.71. The fixed site and cooling loads (about 130 MWe at this size) are what keep nominal Q_eng under 3. Without them 3 792 records pass. **Tritium self-sufficiency is untested until R3**: the closest design burns 77 to 87 kg of tritium per full-power year, and the breeding ratio is not computed here.
+**No design passes the revised gate**, on the scan grid or on a finer grid run to 40 keV. Every design that clears the adverse test misses the nominal Q_eng ≥ 3 test. The best nominal Q_eng anywhere is 2.96 on the scan grid (2.99 on the fine grid, under the 2026 fit only). **The closest design is PT, R0 7.5 m, B0 11 T, q* 3.36 (Ip 18.8 MA), pulsed, with 50 MW installed heating: about 1.4 to 1.6 GW fusion, 0.41 to 0.46 GWe net, Q_eng 2.80 (IPB98) and 2.86 (2026 fit) nominal, and 1.79 (245 MWe) and 2.71 (483 MWe) at the re-tuned adverse corner with the loads held, at $20,640 and $22,361 per net kWe lean ($157,810 and $175,634 fabricated).** Its adverse corner is robust. It fails on nominal Q_eng, by 7% under IPB98 and 5% under the 2026 fit. It would pass with a heating wall-plug of 0.7 (sensitivity table). Across the whole scan, four single changes would each produce passing designs: wall-plug 0.7, thermal efficiency 0.45, site and cooling loads 20% lower, or a heating floor of P_fus/100 instead of P_fus/50 (What would make it pass). **Lower confinement can't be made up with heating; it can only be met by moving the operating point.** At the same (n, T), the adverse plasma of the closest design would need 179.7 MW of heating against 50 MW installed (2026 fit; under IPB98 that point does not exist), and no design passes the strict reading on either ledger. Moved to n 12.3 × 10¹⁹ m⁻³ at 14 to 17 keV, inside the same 50 MW, the same plasma gives 1.79 and 2.71. The fixed site and cooling loads (about 130 MWe at this size) are what keep nominal Q_eng under 3. Without them 3 792 records pass. **Tritium self-sufficiency is untested until R3**: the closest design burns 77 to 87 kg of tritium per full-power year, and the blanket options below carry breeding from the neutronics models, not a self-sufficiency check. **The blanket is the next lever** (Blanket options): our own neutronics gives a multiplication of 1.19, the assumed 1.2, so nothing changes; the closest design passes from 1.39 with the build held, and the provisional 20 cm Be stacks (1.53 to 1.60, 1-D, not yet from our model) pass 81 to 91 designs.
 
 ## The closest design and its margins
 
@@ -141,6 +142,23 @@ What each passing change would mean:
 None is adopted here; each is the lab lead's call.
 
 `scan/what_if.py grid` reruns POPCON for 25 machines, those nearest the gate and those with the highest nominal Q_eng, on a finer, hotter grid: density step 0.0125 n_GW (scan 0.035), temperature step 0.5 keV up to 40 keV (scan 1 keV up to 30). The result is in `results/what_if_grid.md`. The best nominal Q_eng over these machines rises from 2.96 to 2.99 (PT R10 B8 q* 2.6: 2.94 / 2.99, the 2026 value at 38.5 keV); the largest single change is PT R8.5 B9 q* 3.0 under IPB98, 2.55 to 2.93. **Designs passing on both scalings: 0 on the scan grid, 0 on the fine grid.** The grid spacing is not what keeps designs out.
+
+## Blanket options
+
+The ledger above holds the blanket's energy multiplication at the assumed 1.2. `plant.BLANKETS` now makes the blanket an option. Each option carries its multiplication (heat taken out at blanket temperature, which feeds the cycle, and shield heat, which goes to cooling water and is off the cycle), its tritium breeding, its Be layer (mass at 1,850 kg/m³ and 90 % packing, priced at $1,600/kg [USGS], charged once and assumed recycled), its first-wall nuclear heat and any extra radial build, which moves the TF coil. `scan/what_if.py blankets` reruns the whole scan once per option (`results/what_if_blankets.md`). **Only an option from this lab's own neutronics model can count for the gate**, and the tables in this file are the assumed column, unchanged.
+
+| blanket | M hot / shield | source | designs passing on both | machines | best design | nominal Q_eng, IPB98 / 2026 | adverse, loads held | lean $/kWe | tritium breeding | Be at that design |
+|---|---|---|---|---|---|---|---|---|---|---|
+| assumed | 1.200 / 0 | screening value | 0 | 0 | closest: PT R7.5 B11 q* 3.36 pulsed 50 MW | 2.80 / 2.86 | 1.79 / 2.71 | 20,640 / 22,361 | not computed | none |
+| design: 3 cm Be, ARC build | 1.190 / 0.011 | own neutronics, 3-D [NEUTRONICS] | 0 | 0 | same closest | 2.79 / 2.85 | 1.79 / 2.69 | 20,996 / 22,753 | 1.186 | 40 t, $65M |
+| 20 cm Be all round, +0.17 m in and out | 1.596 / 0.001 | blanket-gain 1-D stack, provisional [BLANKETGAIN] | 91 | 16 | cheapest: PT R10 B8 q* 3.0 pulsed 100 MW | 3.08 / 3.14 | 1.66 / 2.12 | 14,485 / 14,227 | 1.177 (1-D), about 1.08 in 3-D (estimated) | 480 t, $768M |
+| 20 cm Be out, 10 cm in, +0.17 m out | 1.532 / 0.004 | blanket-gain torus fitted to ARC's inboard space, provisional | 81 | 15 | cheapest: same | 3.02 / 3.08 | 1.63 / 2.07 | 14,769 / 14,500 | 1.269, about 1.19 with a 4 % port | 381 t, $610M |
+
+Our own neutronics gives 1.19, which is the assumed 1.2 to within its split: the design blanket changes nothing. The closest design (PT R7.5 B11) passes under either thick-Be stack, at 3.21 / 3.28 (270 t of Be) all round and 3.15 / 3.22 (214 t) with 20 cm outboard only; its inboard coil field rises from 17.4 to 18.1 T in the first case and stays at 17.4 T in the second.
+
+**The multiplication a blanket must reach.** With the design build held and only the multiplication changed, nothing passes up to 1.38 (the closest design reads 3.00 / 3.06 there, just under 3 under IPB98), and the closest design passes from **1.39** (11 designs on 2 machines; 22 on 4 at 1.40, 70 on 13 at 1.50). So a blanket from our own model that reaches about 1.39 at blanket temperature, with breeding of 1.1 or more and no inboard build penalty, would let designs pass the gate, subject to the lead's R2 check.
+
+Caveats on the provisional rows. Both are from simplified stacks with no ports, vessel or 3-D geometry. At 3 cm of Be the 1-D stack gives 1.28 where the 3-D model gives 1.19, so 1.596 is probably high. The all-round stack's breeding falls under 1.1 in 3-D. The outboard-only stack has 10 cm of Be inboard where the lab's design choice is 3 cm, and its first-wall heat is taken from the all-round stack. Be swelling, toxicity and the supply (480 t is about two years of US use [USGS]) are not modelled. `afbeb`'s 3-D runs of 20 cm all round and 20 cm outboard replace both rows when they land; only those numbers can count.
 
 ## Strict and re-tuned readings
 
@@ -323,7 +341,7 @@ The results and this file were then reviewed in `review/R-review.md` (18 finding
 - wall-plug 0.5 and a 300 s dwell;
 - both cost bases, the sensitivity table, and the divertor, coil, pulse and tritium rows.
 
-The tests cover the held-loads closed form and the published-fit H (28 in all).
+The tests cover the held-loads closed form, the published-fit H and the blanket setting (30 in all).
 
 ## Sources
 
@@ -335,3 +353,6 @@ The tests cover the held-loads closed form and the published-fit H (28 in all).
 - **CFSPOPCON**: cfspopcon 9.0.2, Commonwealth Fusion Systems, github.com/cfs-energy/cfspopcon.
 - **PLANT**: reactor/plant.md (reviewed), the power ledger and cost model.
 - **LAB**: Lab choice for this scan; reason given in the Limits table.
+- **NEUTRONICS**: the lab's OpenMC model of the ARC-like FLiBe blanket, region split by `reactor/neutronics/region_split.py` (design case: 3 cm Be, 51 cm WC+B4C shield).
+- **BLANKETGAIN**: `research/novel/r2/blanket-gain`, case FLiBe90+Be20_t100 (1-D-like torus) and the Be20-outboard / Be10-inboard torus fitted to ARC's inboard space (`results/review_torus_fit.csv`); both provisional.
+- **USGS**: U.S. Geological Survey, Mineral Commodity Summaries 2026, Beryllium, pubs.usgs.gov/periodicals/mcs2026/mcs2026-beryllium.pdf (Be in Be-Cu master alloy, $1,600/kg in 2025).

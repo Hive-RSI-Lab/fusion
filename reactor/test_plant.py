@@ -7,7 +7,8 @@ from dataclasses import replace
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from plant import (Assumptions, CostAssumptions, OperatingPoint, Plant, cost, evaluate, power_ledger,
-                   validate, astra_cases, r2_corner, report, tf_coil, F_NEUTRON, main)
+                   validate, astra_cases, r2_corner, report, tf_coil, F_NEUTRON, main, BLANKETS, with_blanket,
+                   blanket_summary, be_mass)
 
 ARC = dict(P_fus=525, P_heat=38.6, R0=3.3, a=1.13, kappa=1.84, B0=9.2)
 
@@ -258,6 +259,62 @@ class Compat(unittest.TestCase):
         out = report()
         for head in ("## Validation", "## Cost, lean basis", "## TF coil check", "## Pulsed example", "## R2 adverse corner"):
             self.assertIn(head, out)
+
+class Blankets(unittest.TestCase):
+    def test_assumed_is_todays_default(self):
+        asm, ca = with_blanket("assumed")
+        op = OperatingPoint(**ARC)
+        self.assertEqual(evaluate(op, asm, ca)["COE"], evaluate(op)["COE"])
+        self.assertEqual(evaluate(op, asm, ca)["Q_eng"], evaluate(op)["Q_eng"])
+
+    def test_design_split_from_neutronics(self):
+        b = BLANKETS["design"]
+        self.assertAlmostEqual(b.M_hot + b.M_low, 1.201, delta=0.002)    # afbeb's total, coils excluded
+        self.assertGreaterEqual(b.TBR, 1.1)
+        self.assertFalse(b.provisional)
+        self.assertTrue(BLANKETS["be20_provisional"].provisional)
+
+    def test_low_grade_heat_is_off_the_cycle(self):
+        op = OperatingPoint(**ARC)
+        a = power_ledger(op, Assumptions(M_low=0.0))
+        b = power_ledger(op, Assumptions(M_low=0.05))
+        self.assertEqual(a["Q_eng"], b["Q_eng"])
+        self.assertAlmostEqual(b["P_th_low"], 0.05 * F_NEUTRON * 525, places=9)
+
+    def test_be20_raises_gain_and_coil_field(self):
+        op = OperatingPoint(**ARC)
+        q0 = evaluate(op, *with_blanket("assumed"))["Q_eng"]
+        q1 = evaluate(op, *with_blanket("be20_provisional"))["Q_eng"]
+        self.assertGreater(q1, q0)
+        ca0, ca1 = with_blanket("assumed")[1], with_blanket("be20_provisional")[1]
+        b0 = tf_coil(3.3, 1.13, 1.84, 9.2, ca0.d_in, ca0.d_out)["B_peak"]
+        b1 = tf_coil(3.3, 1.13, 1.84, 9.2, ca1.d_in, ca1.d_out)["B_peak"]
+        self.assertGreater(b1, b0)
+
+    def test_be_mass_hand_check(self):
+        # blanket-gain README: ~210 m2 first wall x 0.2 m x 0.9 x 1.85 t/m3 ~ 70 t for an ARC-size torus
+        s = blanket_summary("be20_provisional", OperatingPoint(**ARC))
+        self.assertGreater(s["be_t"], 55)
+        self.assertLess(s["be_t"], 85)
+        self.assertAlmostEqual(s["be_M"], s["be_t"] * 1e3 * CostAssumptions().c_be_kg, places=6)
+        acc = evaluate(OperatingPoint(**ARC), *with_blanket("be20_provisional"))["cost"]["accounts"]
+        self.assertAlmostEqual(acc["27 Be multiplier inventory"], s["be_M"], places=6)
+        self.assertNotIn("27 Be multiplier inventory", evaluate(OperatingPoint(**ARC))["cost"]["accounts"])
+
+    def test_split_be_layer(self):
+        # 20 cm out / 10 cm in sits between 10 cm and 20 cm all round, nearer 20 (outboard is ~60 % of the area)
+        op = OperatingPoint(**ARC)
+        ca = CostAssumptions()
+        m10, m20 = be_mass(op, 0.10, ca), be_mass(op, 0.20, ca)
+        m = blanket_summary("be20out_provisional", op)["be_t"] * 1e3
+        self.assertGreater(m, (m10 + m20) / 2)
+        self.assertLess(m, m20)
+        acc = evaluate(op, *with_blanket("be20out_provisional"))["cost"]["accounts"]
+        self.assertAlmostEqual(acc["27 Be multiplier inventory"], m * ca.c_be_kg, places=6)
+        # no inboard build change, so the inboard coil field matches the design case
+        ca0, ca1 = with_blanket("design")[1], with_blanket("be20out_provisional")[1]
+        self.assertEqual(ca0.d_in, ca1.d_in)
+        self.assertTrue(BLANKETS["be20out_provisional"].provisional)
 
 
 if __name__ == "__main__":

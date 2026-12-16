@@ -56,6 +56,13 @@ SOURCES = {
             "Workshop (2022) (CS/PF stored energy ~4 GJ).",
     "CPI": "US BLS CPI-U annual averages: 2014 236.736, 2024 313.689 (ratio 1.325).",
     "LAB": "Lab choice for this model; reason given in the field note.",
+    "NEUTRONICS": "reactor/neutronics.md, region split from reactor/neutronics/region_split.py (OpenMC 0.16.0, "
+                  "ENDF/B-VIII.0, coupled neutron-photon, 3-D Miller-D torus on ARC's build).",
+    "BLANKETGAIN": "research/novel/r2/blanket-gain, results/geom_scan.json case torus__FLiBe90+Be20_t100 (OpenMC "
+                   "0.16.0, ENDF/B-VIII.0, 1-D torus stack with no ports); 3-D TBR factor 0.92 from its benchmark B2.",
+    "USGS": "U.S. Geological Survey, Mineral Commodity Summaries 2026, Beryllium (annual average unit value of "
+            "beryllium-copper master alloy, $ per kg of contained Be: 1,500 in 2024, 1,600 in 2025e; US apparent "
+            "consumption 230 t in 2025).",
 }
 
 
@@ -85,7 +92,8 @@ class OperatingPoint:
 @dataclass
 class Assumptions:
     # ---- thermal side
-    M_n: float = A(1.2, "E", "ASTRA", "blanket energy multiplication on neutron power; ARC V0 FLiBe implies 1.34 [ARC1], ARC 2026 1.11 [ARC3], EU-DEMO HCPB ~1.18 [BARUCCA]")
+    M_n: float = A(1.2, "E", "ASTRA", "blanket energy multiplication on neutron power, counting only heat taken out at blanket temperature (it feeds the cycle); ARC V0 FLiBe implies 1.34 [ARC1], ARC 2026 1.11 [ARC3], EU-DEMO HCPB ~1.18 [BARUCCA]. BLANKETS holds modelled options; with_blanket() sets it from one")
+    M_low: float = A(0.0, "A", "LAB", "nuclear heat on neutron power taken out below blanket temperature (shield, cold structure); it goes to the cooling water, not the cycle, and is reported as P_th_low. It is ~1 % of the heat, so no extra load is charged for it")
     eta_th: float = A(0.40, "E", "ARC1", "thermal-to-electric efficiency of the power cycle (ARC 2026 uses 0.42 [ARC3])")
     # ---- heating and current drive: wall-plug efficiency, electric in to power absorbed in plasma
     eta_wp: dict = field(default_factory=lambda: {"ICRF": 0.70, "ECRH": 0.35, "LHCD": 0.36, "NBI": 0.25},
@@ -121,6 +129,85 @@ class Assumptions:
     eta_store: float = A(0.95, "A", "LAB", "round-trip efficiency of the thermal store; no figure found, molten-salt stores lose a few % of heat")
 
 
+@dataclass(frozen=True)
+class Blanket:
+    """One blanket choice. Multiplications are nuclear heat per source neutron (neutrons and photons) over
+    14.06 MeV. M_hot is the heat taken out at blanket temperature (first wall, vessel and tank wall when FLiBe
+    cools them, multiplier, breeder), which feeds the cycle; M_low is shield heat, a separate line. Coil heat is
+    a cryoplant load (Assumptions.f_coil_nuc), not a gain. M_fw is the part of M_hot deposited in the first wall
+    and the structure in front of the breeder: it sets the first wall's volumetric heating."""
+    name: str
+    M_hot: float
+    M_low: float = 0.0
+    M_fw: float | None = None
+    TBR: float | None = None          # as computed by the source model
+    TBR_3d: float | None = None       # 3-D estimate when the source model is 1-D; None = TBR is already 3-D
+    t_be: float = 0.0                 # Be multiplier thickness behind the first wall, m (outboard; all round
+                                      # when t_be_in is None)
+    t_be_in: float | None = None      # inboard Be thickness (R < R0) when it differs from t_be, m
+    d_in_add: float = 0.0             # extra inboard build over the design case (ARC build, 3 cm Be), m
+    d_out_add: float = 0.0            # extra outboard build, m
+    src: str = "LAB"
+    note: str = ""
+    provisional: bool = False         # True = not from this lab's own neutronics model; cannot pass R2
+
+
+BLANKETS = {
+    "assumed": Blanket("assumed M 1.2", M_hot=1.2, src="ASTRA",
+                       note="screening value; no Be inventory or build change"),
+    # afbeb's design case (neutronics.md): ARC build, 3 cm Be, 51 cm WC+B4C inboard shield, 90 % Li-6.
+    # Regions: first wall (W) 0.019, vessel (Inconel VV + tank wall) 0.252, blanket (FLiBe + Be) 0.919,
+    # shield 0.011, coils 2e-6; total 1.201 +- 0.001. FLiBe cools the first wall and vessel as in ARC.
+    "design": Blanket("design 3 cm Be (own neutronics)", M_hot=0.019 + 0.252 + 0.919, M_low=0.011,
+                      M_fw=0.019 + 0.252, TBR=1.186, t_be=0.03, src="NEUTRONICS",
+                      note="3-D; first wall and vessel at blanket temperature (FLiBe-cooled, as ARC); 0.919 "
+                           "if the vessel is cooled some other way"),
+    # blanket-gain track, torus FLiBe90+Be20_t100 (MeV per source neutron): armour 1.500, fw 3.295,
+    # multiplier 9.392, breeder 8.248, back plate 0.011, shield 0.019; TBR 1.1765 +- 0.0042.
+    "be20_provisional": Blanket("FLiBe90 + 20 cm Be (blanket-gain, provisional)",
+                                M_hot=(1.500 + 3.295 + 9.392 + 8.248 + 0.011) / 14.06, M_low=0.019 / 14.06,
+                                M_fw=(1.500 + 3.295) / 14.06, TBR=1.1765, TBR_3d=1.1765 * 0.92, t_be=0.20,
+                                d_in_add=0.17, d_out_add=0.17, src="BLANKETGAIN", provisional=True,
+                                note="1-D stack with no ports or vessel; 3-D TBR estimate 1.08 is under 1.10; "
+                                     "not benchmarked beyond ~5 cm of solid Be; 20 cm all round moves the "
+                                     "inboard coil 17 cm inward of the design case"),
+    # blanket-gain track, torus with Be20 outboard and Be10 inboard fitted into ARC's 82.97 cm inboard space
+    # (results/review_torus_fit.csv): M_bb 1.5323, M_all 1.5366, TBR 1.2690. The lead's design choice is 20 cm
+    # out and 3 cm in; until afbeb's 3-D case (be20out_wcb4c) lands this is the nearest computed stack.
+    "be20out_provisional": Blanket("FLiBe90 + 20 cm Be out / 10 cm in (blanket-gain, provisional)",
+                                   M_hot=1.5323, M_low=1.5366 - 1.5323, M_fw=(1.500 + 3.295) / 14.06,
+                                   TBR=1.2690, TBR_3d=1.2690 * 0.94, t_be=0.20, t_be_in=0.10,
+                                   d_in_add=0.0, d_out_add=0.17, src="BLANKETGAIN", provisional=True,
+                                   note="torus stack with no ports or vessel; a 4 % port takes M and TBR down "
+                                        "~6 %; first-wall share taken from the Be20 stack; 10 cm inboard where "
+                                        "the design choice is 3 cm, so M is on the high side"),
+}
+
+
+def with_blanket(blanket: Blanket | str, asm: Assumptions | None = None, ca: CostAssumptions | None = None):
+    """(Assumptions, CostAssumptions) with a blanket option applied: its multiplications in the ledger, its
+    Be layer in the cost, and its extra radial build in the TF coil size."""
+    b = BLANKETS[blanket] if isinstance(blanket, str) else blanket
+    asm = replace(asm or Assumptions(), M_n=b.M_hot, M_low=b.M_low)
+    ca = ca or CostAssumptions()
+    ca = replace(ca, t_be=b.t_be, t_be_in=b.t_be_in, d_in=ca.d_in + b.d_in_add, d_out=ca.d_out + b.d_out_add)
+    return asm, ca
+
+
+def blanket_summary(b: Blanket | str, op: OperatingPoint, ca: CostAssumptions | None = None) -> dict:
+    """What a blanket choice means at one operating point: tritium breeding, Be inventory and cost, first-wall
+    nuclear heat."""
+    b = BLANKETS[b] if isinstance(b, str) else b
+    ca = ca or CostAssumptions()
+    P_n = F_NEUTRON * op.P_fus
+    area = _surface(op.R0, op.a, op.kappa, 0.0)
+    m_be = be_mass(op, b.t_be, ca, b.t_be_in)
+    fw = None if b.M_fw is None else b.M_fw * P_n
+    return dict(name=b.name, M_hot=b.M_hot, M_low=b.M_low, TBR=b.TBR, TBR_3d=b.TBR_3d if b.TBR_3d else b.TBR,
+                be_t=m_be / 1e3, be_M=m_be * ca.c_be_kg * ca.m_be, P_fw_nuc=fw,
+                q_fw_nuc=None if fw is None else fw / area, provisional=b.provisional, src=b.src)
+
+
 # ----------------------------------------------------------------------------- energy ledger
 
 def _times(op: OperatingPoint):
@@ -151,6 +238,7 @@ def power_ledger(op: OperatingPoint, asm: Assumptions | None = None) -> dict:
     P_n = F_NEUTRON * op.P_fus
     P_alpha = op.P_fus - P_n
     P_th_burn = asm.M_n * P_n + P_alpha + op.P_heat      # all heating ends up on the walls
+    P_th_low = asm.M_low * P_n                            # shield heat: cooling water, not the cycle
     P_pump = asm.f_pump * P_th_burn                       # sized for the flat-top rating, runs all cycle
     # thermal energy into the coolant over one cycle
     E_th = ((asm.M_n * P_n + P_alpha) * t["t_burn_eq"] + op.P_heat * t["t_heat"]
@@ -227,7 +315,7 @@ def power_ledger(op: OperatingPoint, asm: Assumptions | None = None) -> dict:
     return dict(
         name=op.name, steady=t["steady"], t_cycle=tc, duty=t["t_burn_eq"] / tc,
         Q_plasma=op.P_fus / op.P_heat if op.P_heat else math.inf,
-        P_n=P_n, P_alpha=P_alpha, P_th_burn=P_th_burn, P_th_avg=E_th / tc,
+        P_n=P_n, P_alpha=P_alpha, P_th_burn=P_th_burn, P_th_low=P_th_low, P_th_avg=E_th / tc,
         eta_heat=eta_h, cryo_W_per_W=ww, Q_cold_kW=Q_cold_peak * 1e3, Q_shield_kW=Q_shield * 1e3, P_cryo=P_cryo,
         E_CS_MJ=E_CS, P_cs_charge=P_cs_charge, P_pump=P_pump,
         P_gross_burn=P_gross_burn, P_gross=P_gross, P_recirc=P_recirc, P_net=P_net,
@@ -271,6 +359,15 @@ class CostAssumptions:
     m_inconel: float = A(3.0, "E", "PYFECONS", "Inconel manufacturing factor (materials.py)")
     c_flibe_kg: float = A(154e-6 * CPI_2014_2024, "E", "ARC1", "FLiBe, M$/kg: $154/kg 2014 (Table 10); the quote "
                           "does not say whether Li-7 enrichment is included")
+    t_be: float = A(0.0, "A", "LAB", "Be multiplier layer behind the first wall, m, all round; set by "
+                    "with_blanket(). 0 = no Be account (the screening case)")
+    t_be_in: float | None = A(None, "A", "LAB", "inboard Be layer, m, when it differs from t_be; None = t_be all round")
+    rho_be: float = A(0.9 * 1850.0, "E", "BLANKETGAIN", "Be layer density, kg/m^3: 1850 at 90 % packing, "
+                      "10 % coolant (the blanket-gain stack)")
+    c_be_kg: float = A(1600e-6, "E", "USGS", "Be, M$/kg: $1,600/kg of contained Be, the 2025 unit value of "
+                       "Be-Cu master alloy. Fabricated Be metal costs more, so this is the low side")
+    m_be: float = A(1.0, "A", "LAB", "Be manufacturing factor; 1 = raw price only (no source found for "
+                    "fusion-grade blocks). The Be is charged once and assumed recycled at each vessel change")
     rho_flibe: float = A(1971.0, "E", "ARC1", "FLiBe density, kg/m^3 (Table 11: 475 t in 241 m^3)")
     c_tih2_kg: float = A(26.4e-6 * CPI_2014_2024, "E", "ARC1", "TiH2 shield, M$/kg: $26.4/kg 2014 (Table 10)")
     c_hts_kAm: float = A(50e-6, "E", "PYFECONS", "REBCO tape, M$ per kA.m (inputs/coils.py m_cost_ybco); ARC's "
@@ -362,6 +459,28 @@ def tf_coil(R0, a, kappa, B0, d_in, d_out):
                 L_turn=L_turn)
 
 
+def _outboard_share(R0, a, kappa, n=720):
+    """Share of the plasma-edge area of an elliptical torus that lies outboard (R > R0)."""
+    out = tot = 0.0
+    for i in range(n):
+        t = 2 * math.pi * (i + 0.5) / n
+        x = a * math.cos(t)
+        w = (R0 + x) * math.hypot(a * math.sin(t), kappa * a * math.cos(t))
+        tot += w
+        out += w if x > 0 else 0.0
+    return out / tot
+
+
+def be_mass(op: OperatingPoint, t_be: float, ca: CostAssumptions, t_be_in: float | None = None) -> float:
+    """Be multiplier mass, kg: first-wall area (plasma edge) x thickness x packed density. With t_be_in the
+    inboard half (R < R0) takes t_be_in and the outboard half t_be."""
+    area = _surface(op.R0, op.a, op.kappa, 0.0)
+    if t_be_in is None:
+        return area * t_be * ca.rho_be
+    f_out = _outboard_share(op.R0, op.a, op.kappa)
+    return area * (f_out * t_be + (1 - f_out) * t_be_in) * ca.rho_be
+
+
 def cost(op: OperatingPoint, led: dict, ca: CostAssumptions | None = None) -> dict:
     """Overnight cost by account (M$, 2024) and cost of electricity ($/MWh)."""
     ca = ca or CostAssumptions()
@@ -416,6 +535,9 @@ def cost(op: OperatingPoint, led: dict, ca: CostAssumptions | None = None) -> di
     acc["25 miscellaneous plant"] = ca.c25_misc * P_et
     acc["26 heat rejection"] = ca.c26_heat_rej * P_et
     acc["27 FLiBe inventory"] = m_flibe * ca.c_flibe_kg
+    m_be = be_mass(op, ca.t_be, ca, ca.t_be_in)
+    if m_be > 0:
+        acc["27 Be multiplier inventory"] = m_be * ca.c_be_kg * ca.m_be
     direct = sum(acc.values())
     acc["29 contingency"] = ca.f_contingency * direct
     cas20 = direct + acc["29 contingency"]
@@ -450,7 +572,8 @@ def cost(op: OperatingPoint, led: dict, ca: CostAssumptions | None = None) -> di
                 annual=annual, COE=coe, COE_nth=nth, basis=ca.basis,
                 tf=dict(tf, M_struct_t=M_struct / 1e3, tape_M=tape),
                 masses_t=dict(vacuum_vessel=m_vv / 1e3, blanket_tank=m_tank / 1e3, flibe=m_flibe / 1e3,
-                              shield=m_shield / 1e3, divertor=m_div / 1e3, tf_structure=M_struct / 1e3),
+                              shield=m_shield / 1e3, divertor=m_div / 1e3, tf_structure=M_struct / 1e3,
+                              beryllium=m_be / 1e3),
                 V_shield=V_sh)
 
 

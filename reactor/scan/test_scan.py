@@ -46,6 +46,14 @@ class Coils(unittest.TestCase):
         self.assertAlmostEqual(m["J_wp"], s.J_ARC0 * m["B_peak"] / s.BPK_ARC0, delta=1e-6)
         self.assertLess(m["J_ratio"], s.LIM["J_ratio"])
 
+    def test_thicker_blanket_moves_only_our_coil(self):
+        """A blanket option with extra inboard build raises the inboard field on our machine; ARC V0's anchor
+        stays at its own build, so the current density rises with the field and the smaller bore."""
+        m0 = s.tf_margins(7.5, 2.57, 1.84, 11.0, plant.CostAssumptions())
+        m1 = s.tf_margins(7.5, 2.57, 1.84, 11.0, plant.with_blanket("be20_provisional")[1])
+        self.assertGreater(m1["B_peak"], m0["B_peak"])
+        self.assertGreater(m1["J_ratio"], m0["J_ratio"])
+
     def test_nwl_arc_v0(self):
         self.assertAlmostEqual(s.nwl_arc0(), 1.97, delta=0.02)
 
@@ -252,6 +260,27 @@ class Gate(unittest.TestCase):
         self.assertAlmostEqual(s.variant_H(s.FAMILIES["PT"], "ITPA26", "adv"), 0.85)
         self.assertAlmostEqual(s.variant_H(s.FAMILIES["PT"], "IPB98", "nom"), s.FAMILIES["PT"]["H"])
         self.assertAlmostEqual(s.variant_H(s.FAMILIES["PT"], "ITPA26dp", "nom"), s.FAMILIES["PT"]["H"])
+
+    def test_blanket_setting(self):
+        """BLANKET puts the option's multiplications in the ledger and its build in the cost assumptions; a
+        SCAN_ASM M_n still overrides (the sensitivity row); the default is the screening M 1.2."""
+        self.assertEqual(s.BLANKET, "assumed")
+        self.assertEqual(s.scan_asm().M_n, 1.2)
+        self.assertEqual(s.scan_ca(), plant.CostAssumptions())
+        old = s.BLANKET
+        try:
+            s.BLANKET = "design"
+            self.assertAlmostEqual(s.scan_asm().M_n, 1.19)
+            self.assertAlmostEqual(s.scan_asm().M_low, 0.011)
+            self.assertEqual(s.scan_ca().t_be, 0.03)
+            s.BLANKET = "be20_provisional"
+            self.assertAlmostEqual(s.scan_ca().d_in, plant.CostAssumptions().d_in + 0.17)
+            sa = s.SCAN_ASM
+            s.SCAN_ASM = dict(sa, M_n=1.1)
+            self.assertEqual(s.scan_asm().M_n, 1.1)
+            s.SCAN_ASM = sa
+        finally:
+            s.BLANKET = old
 
     def test_held_loads_match_rescaled_ledger(self):
         """held(): pumps, cooling/site and fuel-cycle loads at the nominal point's size equal power_ledger with

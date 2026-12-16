@@ -118,6 +118,9 @@ PULSE = dict(t_dwell=300.0, ramp_MA_s=0.5, t_flat_cap=7200.0)   # 300 s: plant.m
 # Scan ledger settings on top of plant.Assumptions: one heating wall-plug value for R1 and R2 (the R1
 # benchmark's 0.5, ICRF and ECRH alike); thermal efficiency stays at plant's 0.40.
 SCAN_ASM = dict(eta_heat=0.5)
+# Blanket choice (plant.BLANKETS): its multiplication in the ledger, its Be layer in the cost, its extra radial
+# build in the TF coil. "assumed" is the screening M 1.2 with no Be account; a SCAN_ASM M_n overrides it.
+BLANKET = "assumed"
 HELD = True          # adverse cooling, pump, fuel-cycle and site loads held at design size (the gate)
 ADV_PFUS = 1.0       # multiplier on the adverse fusion power in the ledger (sensitivity only)
 Q_PAR_DIV = 10.0     # GW/m^2: radiated fraction needed to bring q_par to this is reported
@@ -220,7 +223,8 @@ def run_popcon(job_list, workers):
 
 def tf_margins(R0, a, kappa, B0, ca):
     tf = plant.tf_coil(R0, a, kappa, B0, ca.d_in, ca.d_out)
-    tf0 = plant.tf_coil(ARC0["R0"], ARC0["a"], ARC0["kappa"], ARC0["B0"], ca.d_in, ca.d_out)
+    c0 = plant.CostAssumptions()     # ARC V0 at its own build: a thicker blanket moves our coil, not ARC's
+    tf0 = plant.tf_coil(ARC0["R0"], ARC0["a"], ARC0["kappa"], ARC0["B0"], c0.d_in, c0.d_out)
     J = J_ARC0 * (tf["B_peak"] / BPK_ARC0) * (tf0["R_inboard"] / tf["R_inboard"])
     Je = JE_20T * (20.0 / tf["B_peak"]) ** JE_ALPHA
     return dict(B_peak=tf["B_peak"], R_inboard=tf["R_inboard"], J_wp=J, Je_crit=Je, J_ratio=J / Je,
@@ -319,8 +323,15 @@ ASM_CASES = {
 
 
 def scan_asm(asm_case="full"):
-    """plant.Assumptions with the scan's settings (SCAN_ASM) and a ledger case."""
-    return replace(plant.Assumptions(), **dict(SCAN_ASM, **ASM_CASES[asm_case]))
+    """plant.Assumptions with the scan's blanket (BLANKET), settings (SCAN_ASM) and a ledger case."""
+    b = plant.BLANKETS[BLANKET]
+    base = replace(plant.Assumptions(), M_n=b.M_hot, M_low=b.M_low)
+    return replace(base, **dict(SCAN_ASM, **ASM_CASES[asm_case]))
+
+
+def scan_ca():
+    """plant.CostAssumptions with the scan's blanket: Be layer and radial build."""
+    return plant.with_blanket(BLANKET)[1]
 
 
 def adv_arrays(leds, ops, asm):
@@ -355,7 +366,7 @@ def evaluate_machine(args):
     """All designs (mode x installed heating) on one machine under one scaling and one ledger case."""
     key, paths, asm_case = args
     fam = FAMILIES[key["family"]]
-    asm, ca = scan_asm(asm_case), plant.CostAssumptions()
+    asm, ca = scan_asm(asm_case), scan_ca()
     ca_fab = replace(ca, basis="fabricated")
     runs = {}
     for v, p in paths.items():
@@ -1092,7 +1103,7 @@ def main():
                     FAMILIES=FAMILIES, VARIANTS=VARIANTS, NU_T=NU_T, R0S=R0S, B0S=B0S, QSTARS=QSTARS,
                     N_GRID=N_GRID, T_GRID=T_GRID, SCALING_RUNS=SCALING_RUNS, GATE_SCALINGS=GATE_SCALINGS,
                     ASM_CASES=ASM_CASES, SCAN_ASM=SCAN_ASM, HELD=HELD, ADV_PFUS=ADV_PFUS, Q_PAR_DIV=Q_PAR_DIV,
-                    YEARS=YEARS)
+                    YEARS=YEARS, BLANKET=BLANKET)
     with gzip.open(RESULTS / f"{tag}.json.gz", "wt") as f:      # ~15 MB as plain JSON
         json.dump(dict(settings=settings, results=res), f, default=_json, allow_nan=True)
     (RESULTS / f"{tag}_tables.md").write_text(tables(res, job_list))
