@@ -330,8 +330,10 @@ def build() -> schlib.Sheet:
     c.R("1k", "DAC_OUT", "CTRL")
     c.R("100k", "CTRL", "GND")
     c.part("BAT54S,215", c.ref("D"), "BAT54S", {"1": "GND", "2": "+5V", "3": "CTRL"})
-    c.R("100k", "VPS", "VPS_MON")
-    c.R("10k", "VPS_MON", "GND")
+    # 1M / 100k (11:1, firmware VMON_RATIO): with +3V3 off and VPS up, the
+    # ESP pin's clamp takes about 24 uA, under check_backfeed's 50 uA line.
+    c.R("1M", "VPS", "VPS_MON")
+    c.R("100k", "VPS_MON", "GND")
     c.C("100nF", "VPS_MON", "GND")
     c.part("B2B-XH-A", "J7", "J_LAMP", {"1": "VPS", "2": "GND"})
     c.f.newrow()
@@ -439,6 +441,12 @@ def build() -> schlib.Sheet:
     c.C("220nF", "ADC_CAP", "GND")
     tp("CH5P", "CH5")
     tp("VMID", "VMID")
+    c.f.newrow()
+
+    # ================= late additions (appended so no ref shifts) =========
+    # ESD clamp on the interlock loop return: J_LOOP's cable runs out of the
+    # enclosure to the control box with the key switch and E-stop.
+    c.part("SMBJ30A_C113998", c.ref("D"), "SMBJ30A", {"1": "LOOP_RET", "2": "GND"})
     c.f.newrow()
 
     # ================= rail flags =================
