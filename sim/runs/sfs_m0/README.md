@@ -1,7 +1,6 @@
 # m = 0 stability of a sheared-flow Z-pinch (hybrid-PIC, first look)
 
-**Three seeds per case at one coarse resolution (a/dr 16, 256 ions per cell). They give a range per case, not a
-spread, and no growth rate or stability threshold can be taken from them.**
+**Three seeds per shear on two grids. The runs show smaller ripples with increasing shear through 13 t_A. They cannot establish a stability threshold.**
 
 Question (`research/novel/r1/SUMMARY.md`, rank 1): does axial flow shear hold down the sausage mode of a Bennett
 pinch when the ions are kinetic? Not settled here.
@@ -22,7 +21,7 @@ Set-up of the runs:
 - Seed 1 is WarpX's default random seed (the first runs). Seeds 2 and 3 set `warpx_random_seed`, which changes
   the particle noise. The seeded ripples are the same in every run.
 
-## Result: three seeds per shear, 450 kA
+## Coarse grid: three seeds per shear, 450 kA
 
 Amplitude is the relative ripple of the column's rms radius. "Resolved" means a growth fit with r² ≥ 0.8 and at
 least 1.5 e-folds. Values are per seed, in the order 1 / 2 / 3. `tables.md` has every mode of every run next to
@@ -60,8 +59,8 @@ What cannot:
 
 ## Limits
 
-- Three seeds, one resolution and one box length. No convergence study yet.
-- The unseeded modes 5 to 8 reach 1.2 to 4.9 % at Vs = 0 (all three seeds), so particle noise is not small next
+- Three seeds, two resolutions and one box length. No convergence study yet.
+- On the coarse grid the unseeded modes 5 to 8 reach 1.2 to 4.9 % at Vs = 0 (all three seeds), so particle noise is not small next
   to the seeded modes.
 - The column widens while the modes grow. Whether the modes cause that or numerical heating does is not known.
 - 450 kA and 1 keV are not the 2 MA concept. No current ramp, no collisions, no end losses, m = 0 only.
@@ -69,5 +68,27 @@ What cannot:
   with all fields finite. The cause is not known. The deck now logs the fastest ion (cells per step) and the lowest
   density to help find it.
 
-Next: a/dr 32 and 512 ions per cell on the GPU build, at Vs = 0, 0.2 and 0.4, to see whether the spread
-between seeds and the Vs = 0 halo breakdown shrink with resolution.
+## Finer grid and common observation window
+
+At 450 kA the GPU runs used 128 × 128 cells (a/dr 32, 3.25 cells per central ion skin depth),
+512 ions per cell and 15 t_A requested. The coarse grid has 1.62 cells per skin depth and 256 ions
+per cell. Peak relative mode-1 radius ripple through 13 t_A, in seed order, from the saved histories:
+
+| Vs | coarse | fine |
+|---|---|---|
+| 0 | 0.0345 / 0.0445 / 0.0425 | 0.0403 / 0.0604 / 0.0643 |
+| 0.2 | 0.0287 / 0.0107 / 0.0280 | 0.0104 / 0.0206 / 0.0113 |
+| 0.4 | 0.0054 / 0.0059 / 0.0094 | 0.0046 / 0.0068 / 0.0047 |
+
+Both grids separate the three ranges through 13 t_A. The coarse 0 and 0.2 ranges overlap by
+14 t_A, so the observation window matters. The fine runs also changed particle count and
+hyper-resistivity (four times the grid-dependent default), preventing a convergence claim.
+
+All six fine runs with shear completed. At zero shear WarpX exceeded the magnetic field substep
+limit in each rerun. Last saved snapshots were at 13.0, 13.5 and 13.9 t_A. The mean radius drifted
+9.3–10.8% before those stops. This solver failure leaves physical disruption unconfirmed.
+
+Add `--a_dr 32 --ppc 512 --hyper 4` to the example deck command for each shear and seed.
+After an abort repeat the same arguments with `--replay I450_Vs0_s1.partial.npz` (use the
+matching seed file). Replay leaves wall time null. In a directory with only these nine run JSONs,
+use `collect.py -o results32.json I450_Vs*.json > tables32.md` with the interpreter above.
