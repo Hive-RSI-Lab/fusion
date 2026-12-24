@@ -8,7 +8,7 @@ public content can appear. Numbers are parsed from the result files; when a
 file changes shape the build stops instead of showing a stale number.
 Needs Python 3.9+ and Pillow.
 """
-import argparse, csv, datetime, html, io, os, re, shutil, subprocess, sys
+import argparse, csv, datetime, hashlib, html, io, os, re, shutil, subprocess, sys
 
 from PIL import Image
 
@@ -268,8 +268,6 @@ def save_image(repo, path, out, max_w, crop_bottom=0.0):
     im = trim_title(im)
     if im.width > max_w:
         im = im.resize((max_w, round(im.height * max_w / im.width)), Image.LANCZOS)
-    name = re.sub(r"[^a-z0-9_-]", "-", os.path.splitext(path)[0].lower()).strip("-") + ".webp"
-    dest = os.path.join(out, "img", name)
     for q in (82, 74, 66, 58, 50):
         buf = io.BytesIO()
         im.save(buf, "WEBP", quality=q, method=6)
@@ -277,9 +275,16 @@ def save_image(repo, path, out, max_w, crop_bottom=0.0):
             break
     else:
         sys.exit(f"build.py: {path} stays over 400 KB")
-    with open(dest, "wb") as f:
+    name = re.sub(r"[^a-z0-9_-]", "-", os.path.splitext(path)[0].lower()).strip("-")
+    src = f"img/{stamped(name, '.webp', buf.getvalue())}"
+    with open(os.path.join(out, src), "wb") as f:
         f.write(buf.getvalue())
-    return f"img/{name}", im.width, im.height
+    return src, im.width, im.height
+
+
+def stamped(name, ext, data):
+    """name-1a2b3c4d.ext, from the file's own bytes: Cloudflare keeps a picture for a week under one name."""
+    return f"{name}-{hashlib.sha256(data).hexdigest()[:8]}{ext}"
 
 
 def trim_title(im):
@@ -475,9 +480,10 @@ def main():
     data = repo.read(video)
     if len(data) > MAX_VIDEO:
         sys.exit(f"build.py: {video} is over 24 MB")
-    with open(os.path.join(out, os.path.basename(video)), "wb") as f:
+    film = stamped(*os.path.splitext(os.path.basename(video)), data)
+    with open(os.path.join(out, film), "wb") as f:
         f.write(data)
-    ctx["film"] = dict(src=os.path.basename(video), poster=image(poster, "", 1920)["src"], cap=cap)
+    ctx["film"] = dict(src=film, poster=image(poster, "", 1920)["src"], cap=cap)
 
     used = {HERO[0], poster} | {x[0] for x in FUSOR_PICTURES + BOARDS}
     for f in repo.files:
