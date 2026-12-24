@@ -8,8 +8,7 @@ public content can appear. Numbers are parsed from the result files; when a
 file changes shape the build stops instead of showing a stale number.
 Needs Python 3.9+ and Pillow.
 """
-import argparse, csv, datetime, html, io, json, os, re, shutil, subprocess, sys
-from collections import Counter
+import argparse, csv, datetime, html, io, os, re, shutil, subprocess, sys
 
 from PIL import Image
 
@@ -17,69 +16,50 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 GITHUB = "https://github.com/Hive-RSI-Lab/fusion"
 MAX_IMG = 400 * 1024          # site check: no image over 400 KB
 MAX_VIDEO = 24 * 1024 * 1024  # Cloudflare Pages: 25 MiB per file
-TIMELINE_ROWS = 12
+PROGRESS_ROWS = 6
+PASS = 3  # electricity made for each unit used, from the gate in reactor/scan.md
+NUMBERS = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}
 
-# Hero: the first of these that exists on the ref.
-# (path, caption, alt, fraction cropped off the bottom to drop a burned-in caption)
-HERO = [
-    ("media/reactor/tokamak_cutaway.jpg", "ARC-class tokamak · section at the benchmark point",
-     "Section render of a tokamak: copper field coils around a teal blanket and the violet plasma", 0.08),
-    ("media/fusor/fusor_cutaway.jpg", "F1 fusor · section view",
-     "Section render of the fusor chamber showing the spherical cathode grid at its centre", 0.0),
+# The front picture. The bottom of the file has a burned-in caption, cropped off here.
+HERO = ("media/reactor/tokamak_cutaway.jpg", "A tokamak cut open to show the plasma", 0.08)
+FILM = ("media/fusor/fusor_assembly.mp4", "media/fusor/fusor_machine.jpg", "How the fusor goes together.")
+
+# Every picture on the page is listed here with its own caption and alt text.
+# A picture that isn't listed stays off the page, and the build prints its name.
+FUSOR_PICTURES = [
+    ("media/fusor/fusor_cutaway.jpg", "The chamber cut open, with the wire grid in the middle.",
+     "Steel chamber cut in half to show a small round wire grid inside"),
+    ("media/fusor/fusor_cage.jpg", "The whole machine inside its safety cage.",
+     "The fusor and its high-voltage tank inside a tall mesh cage"),
 ]
-DECK = "media/deck/fusion-lab.pdf"
-
-# Renders in page order: (path, caption, alt, wide). Any other image that
-# lands under media/ or reactor/ is added after these with a caption made
-# from its file name.
-RENDERS = [
-    ("media/fusor/fusor_machine.jpg", "F1 fusor on its stand", "Render of the F1 fusor: steel six-way cross chamber on a frame, oil tank below", True),
-    ("media/fusor/fusor_cage.jpg", "Interlocked cage, HV tank inside", "Render of the F1 fusor inside its interlocked mesh cage", True),
-    ("media/fusor/fusor_chamber.jpg", "Chamber, pumps and gauges", "Close render of the fusor chamber with its ports, gauge and HV feedthrough", False),
-    ("media/fusor/fusor_cutaway.jpg", "Section through the chamber", "Section render of the fusor chamber showing the spherical cathode grid at its centre", False),
-    ("media/boards/hv-metering_3d.jpg", "60 kV metering divider", "3D view of the HV metering board, a long divider of series resistors", False),
-    ("media/boards/hv-ballast_3d.jpg", "HV ballast boards", "3D view of the two HV ballast resistor boards", False),
-    ("media/boards/cw-bleeder_3d.jpg", "Bleeder board", "3D view of the bleeder resistor board, a grid of resistors", False),
+BOARDS = [
+    ("media/boards/controller_3d.jpg", "The control board.", "Green circuit board with a processor module and rows of connectors"),
 ]
-SKIP_IMAGES = re.compile(r"(_top\.(jpg|png)$)|(^fusor/cad/)|(^demos/[^/]+/cad/)")
 
-# Timeline: commit subjects rewritten for the page, keyed by short hash.
-# None hides a commit. New commits fall back to their own subject.
-TIMELINE = {
-    "cd39f30": ("Lab deck, revised", "Every slide now cites a public file; new slide on concepts beyond the tokamak."),
-    "169ca85": ("Fusor safety logic", "Over-voltage trip now accounts for load; HV monitor factor set to 1020."),
-    "8bde036": ("Lab deck", "Short slide deck on where the lab stands."),
-    "b9dc945": ("Reactor render", "Concept cutaway of the ARC-class benchmark tokamak."),
-    "73234d6": ("Fusor HV rules", "Trip bounds and oil-tank rules folded into the safety case and build guide."),
-    "16ae46e": None,
-    "25601fc": ("Invention kit", "Shared physics and a whole-plant ledger, so every new concept is scored the same way."),
-    "26e54a9": ("Garage demos", "15 home experiments scored; full HTS coil package."),
-    "e451560": ("Renders", "Fusor and board renders, with the scripts that rebuild them."),
-    "dfef8f5": ("Plant ledger", "Every plant load counted: ARC 2015 goes from the paper's 3.0 to 1.97 electric out per electric in."),
-    "202ed1c": ("Fusor controller", "Firmware, plant simulator and host logger, with tests."),
-    "0aedf96": ("Fusor oil tank", "Tank resized; 28 mA hardware trip."),
-    "003f3c7": ("HV probe calibration", "Probe calibrated up to 36 kV."),
-    "8f5940d": ("Fusor build guide", "Priced BOM with a cost-down route; build and commissioning steps."),
-    "800db47": ("Benchmark fit", "ARC V3A and ITER within bounds; the SPARC gap documented."),
-    "2c942b2": ("New concepts, round 1", "Twelve angles on fusion, each critiqued, then ranked."),
-    "99566e3": ("Garage fusor design", "Safety case, parametric CAD, costed BOM."),
-    "3805f4e": ("Research watch", "Papers wanted and a shared-problems map."),
-    "eb12fae": ("Concept survey", "Cited survey of confinement concepts."),
-    "9204767": ("Lab manual", "How the lab runs: rounds, gates, independent review."),
-    "ac040e0": ("Toolchain", "Pinned simulation codes; first benchmark against published designs."),
-    "15b3409": None,
-    "4350bfc": ("Lab opens", "Plan, feasibility numbers, fusor interfaces."),
+# Experiments: name, what it is, alt text, and words before the price.
+EXPERIMENTS = {
+    "hts-coil": ("Superconducting coils",
+                 "We’ll wind two coils from superconducting tape and cool them in liquid nitrogen. We’re leaving the insulation out of one so the current can get "
+                 "around a bad spot. The other one is insulated and has to be shut off before it burns.",
+                 "The coil in its foam box, with the electronics beside it", "About C${} in parts."),
+    "glow-paschen": ("Glow discharge",
+                     "This measures the voltage it takes to make air, argon and helium glow. The gas sits between two metal discs in a glass tube, and a pump and valves set the pressure.",
+                     "The glass tube under its cover, with the circuit boards in front", "About C${} in parts."),
+    "mirror-probe": ("Magnetic mirror",
+                     "We put a strong magnet at each end of the glow discharge tube, and a probe slides along it to measure how hot and dense the glow is.",
+                     "The tube with a magnet at each end and the probe’s slide beside it", "About C${} on top of the glow discharge parts."),
 }
-AREAS = [("reactor", "reactor"), ("fusor", "fusor"), ("demos", "demos"),
-         ("research", "research"), ("problems", "research"), ("feasibility", "research"),
-         ("media/reactor", "reactor"), ("media/fusor", "fusor"), ("media/boards", "fusor")]
 
-# Demo folders -> names and alt text on the page.
-DEMO_NAMES = {"hts-coil": "HTS coil", "glow-paschen": "Paschen glow", "mirror-probe": "Mirror probe"}
-DEMO_ALT = {"hts-coil": "CAD of the HTS coil rig: cryostat with the coil inside, power and control boxes beside it"}
-
-# Machine names in the result JSON -> names in benchmark.md.
-MACHINES = {"SPARC_PRD": "SPARC V2", "ARC_V3A": "ARC V3A", "ITER_Q10": "ITER 500 MW", "ARC": "ARC V0"}
+# Loads in reactor/plant.md -> words on the graph.
+LOADS = {
+    "heating and current drive": "Heating the plasma",
+    "cooling water, air, BOP": "Cooling water and air",
+    "buildings, site, control": "Buildings and controls",
+    "coolant pumps": "Coolant pumps",
+    "tritium, fuelling, vacuum": "Fuel and vacuum",
+    "cryoplant": "Cooling the magnets",
+    "magnet supplies": "Magnet power supplies",
+}
 
 # The page must never carry these (LAB.md: grep for personal details).
 PRIVATE = re.compile(r"ihsan|salari|gmail|vancouver|toronto|iiks|/home/|hive2|\b(?=[a-z0-9]{5}\b)[a-z](?=[a-f]*\d)[0-9a-f]{4}\b", re.I)
@@ -152,10 +132,10 @@ def bom_total(repo, path):
     for row in rows:
         if row and row[0].startswith("TOTAL"):
             v = float(row[4])
-            if "opened" in row[0]:
-                opened = v
-            elif "incl" in row[0]:
+            if "incl" in row[0]:  # first, since that row's label can also say "opened"
                 incl = v
+            elif "opened" in row[0]:
+                opened = v
     if opened is None and incl is None and rows:
         head = [h.strip() for h in rows[0]]
         iq, iu = head.index("qty"), head.index("unit CAD")
@@ -198,99 +178,83 @@ def plant(repo):
     need(loads, "ARC 2015 load rows")
     recirc = num(rows["Recirculating, cycle average (MWe)"][0])
     net = num(rows["Net electric, cycle average (MWe)"][0])
-    paper = re.search(r"paper's Q_eng of ([\d.]+)", md)
-    return dict(cases=cases, q=q, loads=loads, gross=gross, recirc=recirc, net=net,
-                paper_q=need(paper, "paper's Q_eng").group(1))
+    heating = dict(loads)["heating and current drive"]
+    need(heating > recirc / 2 or None, "heating as more than half of ARC 2015's own use")  # the page says so
+    for name, _ in loads:
+        need(LOADS.get(name) or name == "CS/PF recharge" or None, f"words in LOADS for the load {name!r}")
+    # What each design's own paper says, from the comparison table.
+    paper = {}
+    for name in ("ARC 2015", "ARC 2026"):
+        m = need(re.search(rf"^\| {name}[^|]*\| Q_eng \| ([\d.]+) \|", md, re.M), f"the paper's Q_eng for {name}")
+        paper[name] = float(m.group(1))
+    heaters = float(need(re.search(r"^\| `eta_wp` \| \{'ICRF': ([\d.]+)", md, re.M), "the ICRF heater efficiency in plant.md").group(1))
+    return dict(cases=cases, q=q, loads=loads, gross=gross, recirc=recirc, net=net, paper=paper,
+                heating=heating, heaters=heaters)
 
 
 def benchmark(repo):
-    md = repo.text("reactor/benchmark.md")
-    t2 = need(md_table(md, "Machine (source)"), "benchmark section 2")
-    pinned = []
-    for r in t2[1:]:
-        ours, pub = [num(x) for x in r[2].split("/")]
-        pinned.append((re.sub(r"\s*\[.*?\]|\s*\(.*?\)", "", r[0]).strip(), ours, pub))
-    t6 = need(md_table(md, "Machine | P_fus pinned / pub"), "benchmark section 6")
-    fit = [(r[0], num(r[4]), "not met" not in r[5]) for r in t6[1:]]
-    t4 = need(md_table(md, "Machine | pub P_fus"), "benchmark section 4")
-    pub = {r[0]: num(r[1]) for r in t4[1:]}
-    scan = json.loads(repo.text("reactor/results/peaking_scan.json"))
-    peaking = []
-    for key, pts in scan.items():
-        name = MACHINES.get(key, key)
-        p = need(pub.get(name), f"published P_fus for {name}")
-        xs = sorted(pts, key=float)
-        peaking.append((name, [(float(x), 100 * (pts[x]["P_fusion"] / p - 1)) for x in xs]))
-    return dict(pinned=pinned, fit=fit, peaking=peaking)
+    """How far the plasma model is over on fusion power, in %, for each published design.
+
+    A design marked code-to-code is left out. Its published numbers came from the same code, so a match says little."""
+    t = need(md_table(repo.text("reactor/benchmark.md"), "Machine | P_fus pinned / pub"), "benchmark section 6")
+    over = {r[0].split()[0]: num(r[4]) for r in t[1:] if "code-to-code" not in r[0]}
+    need(set(over) == {"SPARC", "ITER"} and min(over.values()) > 0 or None, "SPARC and ITER, both too high, in benchmark section 6")  # the page says so
+    return over
 
 
-def concepts(repo):
-    rounds = sorted({m.group(1) for f in repo.files if (m := re.match(r"research/novel/(r\d+)/SUMMARY\.md$", f))},
-                    key=lambda r: int(r[1:]))
-    r = need(rounds, "research/novel rounds")[-1]
-    lenses = [f for f in repo.files if re.match(rf"research/novel/{r}/[^/]+\.md$", f)
-              and not f.endswith((".critique.md", "SUMMARY.md"))]
-    md = repo.text(f"research/novel/{r}/SUMMARY.md")
-    bottom = re.search(r"\*\*Bottom line\.\*\*\s*(.+)", md)
-    t = md_table(md, "# | Name")
-    return dict(round=r, lenses=len(lenses), survivors=len(t) - 1 if t else 0,
-                bottom=need(bottom, "SUMMARY bottom line").group(1))
+def scan(repo):
+    """The design closest to the pass mark. Stops the build once a design passes, because the page says none does."""
+    md = repo.text("reactor/scan.md")
+    need(re.search(r"\*\*No design passes", md), "'No design passes' in reactor/scan.md")
+    m = need(re.search(r"\*\*The closest design is \w+, R0 ([\d.]+) m.*?Q_eng ([\d.]+) \(IPB98\) and ([\d.]+) \(2026 fit\) nominal, and ([\d.]+) \(", md),
+             "the closest design in reactor/scan.md")
+    now = need(re.search(r"heating wall-plug efficiency ([\d.]+)", md), "the heater efficiency in reactor/scan.md")
+    better = need(re.search(r"^\| heating wall-plug ([\d.]+) \|.*\| \*\*pass\*\* \|$", md, re.M), "the heater efficiency that passes in reactor/scan.md")
+    return dict(radius=float(m.group(1)), q=float(m.group(2)), worse=float(m.group(4)), heaters=float(now.group(1)), heaters_pass=float(better.group(1)))
 
 
-def demos(repo):
+def pinch(repo):
+    """Ripple of the pinch column in each fine-grid run, in % of its radius, by flow speed."""
+    t = need(md_table(repo.text("sim/runs/sfs_m0/README.md"), "Vs | coarse | fine"), "the fine-grid table in sim/runs/sfs_m0/README.md")
+    return [(float(r[0]), [100 * float(v) for v in r[2].split("/")]) for r in t[1:]]
+
+
+def fusor_volts(repo):
+    """The grid voltage the fusor is designed to run at."""
+    m = need(re.search(r"Target operating point: [-−]([\d.]+) kV", repo.text("fusor/INTERFACES.md")), "the operating point in fusor/INTERFACES.md")
+    return 1000 * float(m.group(1))
+
+
+def fusor_cost(repo):
+    t = need(md_table(repo.text("fusor/BUILD.md"), "Parts | Delivered"), "the cost table in fusor/BUILD.md")
+    return num(need([r[2] for r in t if r[0] == "New parts"], "the 'New parts' row in fusor/BUILD.md")[0])
+
+
+def experiments(repo):
     md = repo.text("demos/README.md")
     table = need(md_table(md, "# | Demo"), "demos candidate table")
-    info = {}
-    for r in table[1:]:
-        m = re.match(r"\*\*(.+?)\*\*:\s*(.+)", r[1])
-        if m:
-            first = re.split(r"(?<=[a-z0-9)])\. ", m.group(2))[0].rstrip(".")
-            info[m.group(1)] = (first, r[2])
-    picks = re.findall(r"^### Pick \d+: ([\w-]+)", md, re.M)
-    built, nxt = [], []
-    for name in picks:
-        if repo.has(f"demos/{name}/BOM.csv"):
-            opened, incl = bom_total(repo, f"demos/{name}/BOM.csv")
-            img = next((f for f in (f"media/demos/{name}.jpg", f"demos/{name}/cad/out/renders/iso.png") if repo.has(f)), None)
-            built.append(dict(name=name, line=info.get(name, ("", ""))[0], opened=opened, incl=incl, img=img))
-        else:
-            nxt.append(dict(name=name, line=info.get(name, ("", ""))[0]))
-    return dict(built=built, next=nxt, candidates=len(table) - 1)
-
-
-def timeline(repo):
-    raw = repo.git("log", repo.ref, "--no-merges", "--format=%x1e%H%x1f%cI%x1f%s", "--name-only").decode()
-    out = []
-    for block in raw.split("\x1e")[1:]:
-        head, _, files = block.partition("\n")
-        sha, when, subject = head.split("\x1f")
-        key = sha[:7]
-        if key in TIMELINE and TIMELINE[key] is None:
+    picks = []
+    for slug in re.findall(r"^### Pick \d+: ([\w-]+)", md, re.M):
+        if slug not in EXPERIMENTS or not repo.has(f"demos/{slug}/BOM.csv"):
+            print(f"left off the page: demos/{slug} (no words in EXPERIMENTS or no BOM.csv)")
             continue
-        paths = [f for f in files.split("\n") if f]
-        if paths and all(f.startswith("site/") for f in paths):
-            continue  # changes to this page are not lab progress
-        if key in TIMELINE:
-            title, line = TIMELINE[key]
-        else:
-            title, _, line = subject.partition(": ")
-            if not line:
-                title, line = subject, ""
-            line = re.split(r";\s", line)[0]
-            title, line = title[:1].upper() + title[1:], line[:1].upper() + line[1:]
-            if line and not line.endswith("."):
-                line += "."
-        tops = Counter()
-        for f in files.split("\n"):
-            top = "/".join(f.split("/")[:2]) if f.startswith("media/") else f.split("/")[0]
-            area = dict(AREAS).get(top)
-            if area:
-                tops[area] += 1
-        area = tops.most_common(1)[0][0] if tops else "lab"
-        if not tops and any(f.startswith("media/") for f in files.split("\n")):
-            area = "media"
-        out.append(dict(when=datetime.datetime.fromisoformat(when), title=title, line=line, area=area))
-    return out
+        opened, incl = bom_total(repo, f"demos/{slug}/BOM.csv")
+        picks.append(dict(slug=slug, cost=need(incl or opened, f"the total in demos/{slug}/BOM.csv"),
+                          img=next((f for f in (f"media/demos/{slug}.jpg", f"demos/{slug}/cad/out/renders/iso.png") if repo.has(f)), None)))
+    return dict(picks=picks, compared=len(table) - 1)
+
+
+def linked(text):
+    """Escape a line of progress.md and turn its [words](address) into links."""
+    return re.sub(r"\[([^\]]+)\]\((#[\w-]+|https://[^)\s]+)\)", r'<a href="\2">\1</a>', esc(text))
+
+
+def progress(repo):
+    """(date, paragraphs) from site/progress.md, newest first."""
+    parts = re.split(r"^## (\d{4}-\d\d-\d\d)\s*$", repo.text("site/progress.md"), flags=re.M)[1:]
+    days = [(datetime.date.fromisoformat(d), [" ".join(x.split()) for x in body.strip().split("\n\n") if x.strip()])
+            for d, body in zip(parts[::2], parts[1::2])]
+    return sorted(need(days, "dated headings in site/progress.md"), reverse=True)[:PROGRESS_ROWS]
 
 
 # ---------------------------------------------------------------- images
@@ -331,272 +295,154 @@ def trim_title(im):
     return im.crop((0, end + 6, im.width, im.height))
 
 
-def is_light(repo, path):
-    im = Image.open(io.BytesIO(repo.read(path))).convert("L").resize((32, 32))
-    px = list(im.tobytes())
-    return sum(px) / len(px) > 170
+# ---------------------------------------------------------------- graphs
+
+def graph(caption, rows, top, ticks, line=None, note="", others=()):
+    """A bar graph in plain HTML. rows are (name, value, text at the end). Names in others get a grey bar."""
+    out = [f'<figure class="graph"><figcaption>{esc(caption)}</figcaption>']
+    marks = "".join(f'<span class="grid" style="left:{100 * t / top:.2f}%"></span>' for t in ticks)
+    target = "" if line is None else f'<span class="mark" style="left:{100 * line / top:.2f}%"></span>'
+    for name, value, text in rows:
+        out.append(f'<div class="row"><span class="name">{esc(name)}</span><span class="track">{marks}'
+                   f'<span class="{"bar other" if name in others else "bar"}" style="width:{100 * value / top:.2f}%"></span>{target}</span><span class="val">{esc(text)}</span></div>')
+    return "".join(out) + scale(ticks, top) + (f'<p class="note">{esc(note)}</p>' if note else "") + "</figure>"
 
 
-def demo_name(slug):
-    return DEMO_NAMES.get(slug, slug.replace("-", " ").capitalize())
+def dots(caption, rows, top, ticks, note):
+    """One point per run. rows are (name, values)."""
+    out = [f'<figure class="graph"><figcaption>{esc(caption)}</figcaption>']
+    marks = "".join(f'<span class="grid" style="left:{100 * t / top:.2f}%"></span>' for t in ticks)
+    for name, values in rows:
+        said = join([f"{v:.1f}%" for v in values])
+        points = "".join(f'<span class="point" style="left:{100 * v / top:.2f}%;top:{h}%"></span>' for v, h in zip(values, (26, 50, 74)))
+        out.append(f'<div class="row"><span class="name">{esc(name)}</span>'
+                   f'<span class="track" role="img" aria-label="{said}">{marks}{points}</span><span class="val"></span></div>')
+    return "".join(out) + scale(ticks, top) + f'<p class="note">{esc(note)}</p></figure>'
 
 
-def caption_from_name(path):
-    base = os.path.splitext(os.path.basename(path))[0]
-    return re.sub(r"[_-]+", " ", base).strip().capitalize()
-
-
-# ---------------------------------------------------------------- charts
-
-def svg(w, h, label, body):
-    return (f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{esc(label)}">' + "".join(body) + "</svg>")
-
-
-def f1(v):
-    return f"{v:.2f}" if abs(v) < 10 else f"{v:.1f}"
-
-
-def chart_qeng(p):
-    W, H, L, B, T = 440, 248, 40, 204, 14
-    top = max(4, int(max(p["q"])) + 1)
-    y = lambda v: B - (B - T) * v / top
-    n = len(p["q"])
-    slot = (W - L) / n
-    bw = min(50, slot * 0.62)
-    body = [f'<line class="ax" x1="{L}" y1="{B}" x2="{W}" y2="{B}"/>']
-    for k in range(top + 1):
-        body.append(f'<text class="tk" x="{L-10}" y="{y(k)+4:.1f}" text-anchor="end">{k}</text>')
-    for g, name in ((1, "&gt;1"), (3, "≥3")):
-        body.append(f'<line class="gate" x1="{L}" y1="{y(g):.1f}" x2="{W}" y2="{y(g):.1f}"/>')
-    for i, (case, v) in enumerate(zip(p["cases"], p["q"])):
-        cx = L + slot * (i + .5)
-        hot = " hot" if i == 0 else ""
-        word, _, rest = case.partition(" ")
-        if word == "Astra":
-            word = "Concept"
-        if case == "ARC 2026":
-            rest += "*"
-        body.append(f'<g><title>{esc(case)}: Q_eng {v:.2f}</title>'
-                    f'<rect class="br{hot}" x="{cx-bw/2:.1f}" y="{y(max(v,0)):.1f}" width="{bw:.1f}" height="{max(B-y(max(v,0)),1):.1f}" rx="2"/></g>'
-                    f'<text class="vl" x="{cx:.1f}" y="{y(max(v,0))-8:.1f}" text-anchor="middle">{v:.2f}</text>'
-                    f'<text class="lb" x="{cx:.1f}" y="{B+20}" text-anchor="middle">{esc(word)}</text>'
-                    f'<text class="tk" x="{cx:.1f}" y="{B+36}" text-anchor="middle">{esc(rest)}</text>')
-    label = "Q_eng by plant case: " + ", ".join(f"{c} {v:.2f}" for c, v in zip(p["cases"], p["q"])) + ". Gate lines at 1 and 3."
-    return svg(W, H, label, body)
-
-
-def chart_loads(p):
-    loads = sorted(p["loads"], key=lambda x: -x[1])
-    loads = [l for l in loads if l[1] > 0]
-    W, X1 = 440, 440
-    mx = loads[0][1]
-    split = W * p["recirc"] / p["gross"]
-    body = [f'<g><title>Recirculated {p["recirc"]:.1f} MWe</title><rect class="br" x="0" y="0" width="{split-2:.1f}" height="14" rx="2"/></g>',
-            f'<g><title>Net {p["net"]:.1f} MWe</title><rect class="br hot" x="{split:.1f}" y="0" width="{W-split:.1f}" height="14" rx="2"/></g>',
-            f'<text class="tk" x="0" y="32">recirculated {p["recirc"]:.1f}</text>',
-            f'<text class="tk hot" x="{W}" y="32" text-anchor="end">net {p["net"]:.1f} MWe</text>',
-            f'<line class="gl" x1="0" y1="48" x2="{W}" y2="48"/>']
-    for i, (name, v) in enumerate(loads):
-        y0 = 76 + 40 * i
-        nice = name[:1].upper() + name[1:]
-        body.append(f'<text class="lb" x="0" y="{y0}">{esc(nice)}</text>'
-                    f'<g><title>{esc(nice)}: {v:.1f} MWe</title><rect class="br" x="0" y="{y0+8}" width="{max(X1*v/mx,1.5):.1f}" height="10" rx="2"/></g>'
-                    f'<text class="vl" x="{W}" y="{y0}" text-anchor="end">{v:.1f}</text>')
-    H = 76 + 40 * len(loads) - 14
-    label = f"ARC 2015 recirculating loads in MWe: " + ", ".join(f"{n} {v:.1f}" for n, v in loads)
-    return svg(W, H, label, body)
-
-
-def chart_fit(b):
-    W, L, R = 440, 112, 336
-    lo, hi = -20, max(50, max(e for _, e, _ in b["fit"]) + 5)
-    x = lambda v: L + (R - L) * (v - lo) / (hi - lo)
-    rows = b["fit"]
-    H = 40 + 40 * len(rows) + 26
-    body = [f'<rect x="{x(-15):.1f}" y="28" width="{x(15)-x(-15):.1f}" height="{40*len(rows)+4}" fill="#ffffff08"/>',
-            f'<text class="tk" x="{x(0):.1f}" y="18" text-anchor="middle">±15% band</text>']
-    for v in (-15, 0, 15, 30, 45):
-        if lo <= v <= hi:
-            body.append(f'<line class="{"ax" if v == 0 else "gl"}" x1="{x(v):.1f}" y1="28" x2="{x(v):.1f}" y2="{32+40*len(rows)}"/>'
-                        f'<text class="tk" x="{x(v):.1f}" y="{H-6}" text-anchor="middle">{v:+d}%</text>'.replace("+0%", "0"))
-    for i, (name, err, ok) in enumerate(rows):
-        y0 = 40 + 40 * i
-        a, z = sorted((x(0), x(err)))
-        body.append(f'<text class="lb" x="0" y="{y0+12}">{esc(name)}</text>'
-                    f'<g><title>{esc(name)}: P_fus {err:+.1f}% vs published, {"met" if ok else "not met"}</title>'
-                    f'<rect class="br{" ok" if ok else ""}" x="{a:.1f}" y="{y0}" width="{max(z-a,1.5):.1f}" height="16" rx="2"/></g>'
-                    f'<text class="vl" x="{z+8:.1f}" y="{y0+12}">{err:+.0f}%</text>'
-                    f'<text class="tk" x="{W}" y="{y0+12}" text-anchor="end">{"met" if ok else "not met"}</text>')
-    label = "Fusion power at the operating point against the published value, after the per-case fit: " + \
-        ", ".join(f"{n} {e:+.1f}% ({'met' if ok else 'not met'})" for n, e, ok in rows)
-    return svg(W, H, label, body)
-
-
-def chart_peaking(b):
-    W, H, L, R, T, B = 440, 262, 44, 336, 14, 222
-    xs = sorted({x for _, pts in b["peaking"] for x, _ in pts})
-    ys = [v for _, pts in b["peaking"] for _, v in pts]
-    lo, hi = min(-50, 10 * (min(ys) // 10)), max(50, 10 * (max(ys) // 10 + 1))
-    step = 25 if hi - lo > 100 else 10
-    lo, hi = step * (lo // step), -step * (-hi // step)
-    X = lambda v: L + (R - L) * (v - xs[0]) / (xs[-1] - xs[0])
-    Y = lambda v: B - (B - T) * (v - lo) / (hi - lo)
-    body = []
-    v = int(lo)
-    while v <= hi:
-        if v >= lo:
-            body.append(f'<line class="{"ax" if v == 0 else "gl"}" x1="{L}" y1="{Y(v):.1f}" x2="{R}" y2="{Y(v):.1f}"/>'
-                        f'<text class="tk" x="{L-8}" y="{Y(v)+4:.1f}" text-anchor="end">{v:+d}%</text>'.replace("+0%", "0"))
-        v += step
-    for x in xs:
-        body.append(f'<text class="tk" x="{X(x):.1f}" y="{B+20}" text-anchor="middle">{x:g}</text>')
-    body.append(f'<text class="tk" x="{(L+R)/2:.0f}" y="{B+38}" text-anchor="middle">temperature peaking factor</text>')
-    body.append(f'<text class="tk" x="{R}" y="{Y(0)-6:.1f}" text-anchor="end">published</text>')
-    ends = []
-    for i, (name, pts) in enumerate(b["peaking"]):
-        hot = " dash" if name == "ARC V0" else ""
-        d = " ".join(f"{X(x):.1f},{Y(v):.1f}" for x, v in pts)
-        body.append(f'<polyline class="ln{hot}" points="{d}"/>')
-        for x, v in pts:
-            body.append(f'<g><title>{esc(name)}, peaking {x:g}: {v:+.0f}% vs published</title>'
-                        f'<circle class="pt" cx="{X(x):.1f}" cy="{Y(v):.1f}" r="4"/></g>')
-        ends.append([Y(pts[-1][1]), name, hot])
-    ends.sort()
-    for k in range(1, len(ends)):
-        ends[k][0] = max(ends[k][0], ends[k-1][0] + 19)
-    for y, name, hot in ends:
-        body.append(f'<text class="lb" x="{R+10}" y="{y+4:.1f}">{esc(name)}</text>')
-    label = "Fusion power from our model against the published value, by temperature peaking: " + \
-        "; ".join(f"{n} {pts[0][1]:+.0f}% to {pts[-1][1]:+.0f}%" for n, pts in b["peaking"])
-    return svg(W, H, label, body)
+def scale(ticks, top):
+    spans = "".join(f'<span style="left:{100 * t / top:.2f}%">{t}</span>' for t in ticks)
+    return f'<div class="row scale" aria-hidden="true"><span class="name"></span><span class="track">{spans}</span><span class="val"></span></div>'
 
 
 # ---------------------------------------------------------------- page
 
 FAVICON = ("<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E"
-           "%3Ccircle cx=%278%27 cy=%278%27 r=%275%27 fill=%27%23ff6a2b%27/%3E%3C/svg%3E\">\n")
+           "%3Ccircle cx=%278%27 cy=%278%27 r=%275.5%27 fill=%27none%27 stroke=%27%230a58b0%27 stroke-width=%273%27/%3E%3C/svg%3E\">\n")
+ABOUT = "Designs and simulations for a fusion power plant and a small fusor."
+
+
+def head(title):
+    css = open(os.path.join(HERE, "style.css")).read()
+    return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            f'<title>{esc(title)}</title>\n<meta name="description" content="{ABOUT}">\n'
+            f'<meta property="og:title" content="Fusion lab">\n<meta property="og:description" content="{ABOUT}">\n'
+            + FAVICON + f'<style>\n{css}</style>\n</head>\n')
 
 
 def header(home=""):
-    return ('<header class="bar"><div class="wrap">'
-            f'<a class="brand" href="{home}#top"><span class="dot"></span>Fusion lab</a>'
-            f'<nav><a class="sec" href="{home}#progress">Progress</a><a class="sec" href="{home}#renders">Renders</a>'
-            f'<a class="sec" href="{home}#graphs">Graphs</a><a class="sec" href="{home}#demos">Demos</a>'
-            f'<a href="{GITHUB}">GitHub ↗</a></nav></div></header>\n')
+    links = [("progress", "Progress"), ("plant", "Power plant"), ("fusor", "Fusor"), ("experiments", "Experiments")]
+    return (f'<header><nav class="wrap"><a href="{home}#top">Fusion lab</a>'
+            + "".join(f'<a href="{home}#{i}">{t}</a>' for i, t in links)
+            + f'<a href="{GITHUB}">GitHub</a></nav></header>\n')
+
+
+def picture(im, caption="", kind="pic"):
+    cap = f"<figcaption>{esc(caption)}</figcaption>" if caption else ""
+    return (f'<figure class="{kind}"><img src="{im["src"]}" width="{im["w"]}" height="{im["h"]}" '
+            f'alt="{esc(im["alt"])}" loading="lazy">{cap}</figure>')
+
+
+def about(v, step):
+    return f"{round(v / step) * step:,.0f}"
+
+
+def join(names):
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
 
 
 def page(ctx):
-    p, b, c, d = ctx["plant"], ctx["bench"], ctx["concepts"], ctx["demos"]
-    css = open(os.path.join(HERE, "style.css")).read()
-    met = sum(1 for _, _, ok in b["fit"] if ok)
-    hero_src, hw, hh = ctx["hero"]
-    stats = [
-        (f'{p["q"][0]:.2f}<small>Q_eng</small>', f'ARC 2015 plant re-checked with every load counted; the paper says {p["paper_q"]}. Q_eng is electric out over electric in. Simulated.'),
-        (f'{len(b["pinned"])}', f'Published machines benchmarked. {met} of the {len(b["fit"])} fitted land within ±15%.'),
-        (f'{c["survivors"]}<small>concepts</small>', 'New reactor ideas that survived critique in round 1. None with a defensible Q_eng above 3.'),
-        ('Fusor', 'Garage-scale deuterium fusor: CAD, safety case, firmware, costed BOM. Not yet built.'),
-    ]
+    p, best, d = ctx["plant"], ctx["scan"], ctx["experiments"]
+    q = dict(zip(p["cases"], p["q"]))
+    said = p["paper"]
     out = []
     w = out.append
-    w('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
-      '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-      '<title>Fusion lab</title>\n'
-      '<meta name="description" content="An open lab working toward energy-positive fusion. Designs, simulations and reviews, all public.">\n'
-      '<meta property="og:title" content="Fusion lab">\n'
-      '<meta property="og:description" content="An open lab working toward energy-positive fusion. Designs, simulations and reviews, all public.">\n'
-      '<meta name="theme-color" content="#07090c">\n'
-      + FAVICON +
-            f'<style>\n{css}</style>\n</head>\n<body>\n')
-    w(header())
-    w(f'<section class="hero" id="top"><img src="{hero_src}" width="{hw}" height="{hh}" fetchpriority="high" alt="{esc(ctx["hero_alt"])}">'
-      f'<div class="caption"><span class="full">{esc(ctx["hero_caption"])}<br></span>concept render, not a photo</div>'
-      '<div class="wrap"><h1>Fusion lab</h1>'
-      '<p>An open lab working toward energy-positive fusion. Every design, simulation and review is public.</p>'
-      f'<div class="ctas"><a class="cta" href="{GITHUB}">github.com/Hive-RSI-Lab/fusion <span aria-hidden="true">→</span></a>'
-      + (f'<a class="cta ghost" href="{GITHUB}/blob/main/{DECK}">Slides · PDF</a>' if ctx["deck"] else "")
-      + '</div></div></section>\n')
-    w('<section class="wrap" id="status"><h2 class="h2">Where it stands</h2><div class="stats">')
-    for n, t in stats:
-        w(f'<div class="stat"><div class="n">{n}</div><p>{esc(t)}</p></div>')
+
+    hero = ctx["hero"]
+    w(head("Fusion lab") + '<body id="top">\n<div class="hero">\n' + header())
+    w(f'<img src="{hero["src"]}" width="{hero["w"]}" height="{hero["h"]}" fetchpriority="high" alt="{esc(hero["alt"])}">\n'
+      f'<div class="title"><div class="wrap"><h1>Fusion lab</h1><p>{ABOUT}</p></div></div>\n</div>\n<main>\n')
+
+    w('<section class="wrap" id="progress"><h2>Progress</h2><dl class="days">')
+    for day, paras in ctx["progress"]:
+        body = "".join(f"<p>{linked(x)}</p>" for x in paras) if len(paras) > 1 else linked(paras[0])
+        w(f'<div><dt><time datetime="{day.isoformat()}">{day.strftime("%B")} {day.day}</time></dt><dd>{body}</dd></div>')
+    w('</dl></section>\n')
+
+    over = {name: about(e, 10) for name, e in ctx["bench"].items()}
+    need(best["heaters"] < best["heaters_pass"] <= p["heaters"] or None, "a closest design that passes with ARC 2026's heaters")  # the page says so
+    w('<section class="wrap" id="plant"><h2>Power plant</h2>\n<div class="pair"><div class="text">'
+      f'<p>We’re working towards a power plant design that makes at least {PASS} times the electricity it uses. '
+      f'The best one we’ve checked is a tokamak that gets to {best["q"]:.1f}. It’s {best["radius"]:g} m from the centre of the machine to the middle of the plasma. '
+      f'If the plasma, heaters and magnet cooling all do worse than we assumed, the best we can get it back to is {best["worse"]:.1f}.</p></div>\n')
+    w(graph("Electricity made for each unit used",
+            [("ARC 2015", q["ARC 2015"], f'{q["ARC 2015"]:.1f}'), ("ARC 2026", q["ARC 2026"], f'{q["ARC 2026"]:.1f}'),
+             ("Our closest design", best["q"], f'{best["q"]:.1f}')],
+            4, range(5), line=PASS, note=f"The black line is our target of {PASS}.", others=("ARC 2015", "ARC 2026")))
+    w('</div>\n')
+
+    loads = sorted(((LOADS[name], v) for name, v in p["loads"] if v > 0), key=lambda x: -x[1])
+    w('<div class="pair"><div class="text">'
+      '<p>We ran the electricity part of our model on two published versions of ARC, a power plant design from MIT and Commonwealth Fusion Systems. '
+      f'The 2015 paper says {said["ARC 2015"]:g} and we get {q["ARC 2015"]:.1f}, because it leaves out things like pumps and cooling water. The 2026 one works out to {said["ARC 2026"]:g} and we get {q["ARC 2026"]:.1f}. It doesn’t list what its electricity goes to, so we can’t tell which is right.</p>'
+      f'<p>We ran the plasma part on SPARC and ITER, two tokamaks that are being built now. It gave about {over["SPARC"]}% too much fusion power for SPARC and about {over["ITER"]}% too much for ITER.</p>'
+      '<p>Heating the plasma is over half of what ARC 2015 uses. '
+      f'We assumed the heaters in our own design are {100 * best["heaters"]:.0f}% efficient, and it would reach {PASS} with {100 * p["heaters"]:.0f}% like in the ARC 2026 run.</p></div>\n')
+    w(graph("What ARC 2015 uses its own electricity for, in MW", [(n, v, f"{v:.0f}") for n, v in loads], 100, range(0, 101, 25), note="These are our estimates."))
+    w('</div>\n')
+
+    w('<div class="pair" id="pinch"><div class="text">'
+      '<p>We’re simulating a pinch too. It’s a column of plasma that gets squeezed by its own current, and it tends to ripple. '
+      'In our runs the ripples stay a lot smaller when the plasma flows along the column and the edge moves faster than the middle.</p>'
+      '<p>These runs haven’t been reviewed yet. They only cover about 30 billionths of a second, at a much lower current than a power plant would need.</p>'
+      f'<p>The other reactor ideas we tried are on <a href="{GITHUB}/tree/main/research/novel">GitHub</a>.</p></div>\n')
+    still, slow, fast = [v for v, _ in ctx["pinch"]]
+    need(still == 0 and slow < fast or None, "runs at no flow, a slower and a faster one")
+    w(dots("How big the longest ripple gets, in % of the column’s radius",
+           list(zip(("No flow", "Slower flow", "Faster flow"), [runs for _, runs in ctx["pinch"]])), 8, range(0, 9, 2),
+           f"Each dot is one run. The flow at the edge is {slow:g} or {fast:g} times the Alfvén speed, which is how fast magnetic waves travel through the plasma."))
     w('</div></section>\n')
 
-    if ctx["videos"]:
-        w('<section class="wrap" id="film"><h2 class="h2">Film</h2><div class="films">')
-        for src, poster, cap in ctx["videos"]:
-            pa = f' poster="{poster}"' if poster else ""
-            w(f'<figure class="film"><video controls muted playsinline preload="none"{pa} src="{src}"></video>'
-              f'<figcaption>{esc(cap)}</figcaption></figure>')
-        w('</div></section>\n')
+    cost = ctx["fusor_cost"]
+    w('<section class="wrap" id="fusor"><h2>Fusor</h2>\n<div class="text">'
+      f'<p>The fusor is a steel vacuum chamber with a small wire grid in the middle. The grid is at −{ctx["fusor_volts"]:,.0f} volts and pulls in deuterium ions, and a few of them fuse.</p>'
+      f'<p>We haven’t built it yet. The drawings, firmware and parts list are done and we’re checking the circuit boards. We estimate the parts at about C${about(cost, 1000)} delivered, and four of them still have no price.</p>'
+      f'<p>{ctx["fusor_volts"]:,.0f} volts can kill you, even after it’s switched off. The fusor gives off X‑rays and neutrons, uses flammable gas and may need a licence, so read the <a href="{GITHUB}/blob/main/fusor/safety.md">safety plan</a> before buying parts.</p></div>\n')
+    film = ctx["film"]
+    w(f'<figure class="pic film"><video controls muted playsinline preload="none" width="1920" height="1080" poster="{film["poster"]}" src="{film["src"]}"></video>'
+      f'<figcaption>{esc(film["cap"])}</figcaption></figure>\n')
+    first, *rest = ctx["fusor_pictures"]
+    w(picture(first, first["cap"], "pic wide") + '\n')
+    w('<div class="two">' + "".join(picture(x, x["cap"]) for x in rest + ctx["boards"]) + '</div></section>\n')
 
-    w('<section class="wrap" id="progress"><h2 class="h2">Progress</h2><ol class="tl">')
-    last = None
-    for e in ctx["timeline"][:TIMELINE_ROWS]:
-        hot = " hot" if e["area"] == "reactor" else ""
-        day = e["when"].astimezone(datetime.timezone.utc).date()
-        tm = (f'<time datetime="{day.isoformat()}">{day.strftime("%d %b %Y")}</time>' if day != last
-              else '<span class="same"></span>')
-        last = day
-        w(f'<li>{tm}<span class="node"></span>'
-          f'<div class="txt"><h3>{esc(e["title"])}</h3>' + (f'<p>{esc(e["line"])}</p>' if e["line"] else "") +
-          f'</div><span class="tag{hot}">{e["area"]}</span></li>')
-    w(f'</ol><p class="more"><a href="{GITHUB}/commits/main">Full history ↗</a></p></section>\n')
-
-    w('<section class="wrap" id="renders"><h2 class="h2">Renders</h2><div class="grid">')
-    for r in ctx["renders"]:
-        cls = "fig wide" if r["wide"] else "fig"
-        w(f'<figure class="{cls}"><div class="ph"><img{" class=light" if r["light"] else ""} src="{r["src"]}" width="{r["w"]}" height="{r["h"]}" alt="{esc(r["alt"])}" loading="lazy"></div>'
-          f'<figcaption>{esc(r["cap"])}</figcaption></figure>')
-    w('</div></section>\n')
-
-    w('<section class="wrap" id="graphs"><h2 class="h2">Graphs</h2><div class="charts">')
-    cards = [
-        ("Q_eng by plant case", "Electric out over electric in, every load counted. Dashed: the lab's pass lines. Concept: Astra, from the lab's round 1 ideas.",
-         chart_qeng(p), "reactor/plant.md",
-         "* ARC 2026: our site and cooling loads exceed the paper's, which says 5." if "ARC 2026" in p["cases"] else ""),
-        ("Where ARC 2015's power goes", f'{p["gross"]:.1f} MWe gross: {p["recirc"]:.1f} runs the plant, {p["net"]:.1f} is sold.',
-         chart_loads(p), "reactor/plant.md", ""),
-        ("Benchmark: our model vs published designs", "Fusion power at each paper's operating point, with each paper's own plasma settings.",
-         chart_fit(b), "reactor/benchmark.md", ""),
-        ("Fusion power vs profile peaking", "With one shared set of settings: how far our simple model lands from each paper as the temperature profile sharpens.",
-         chart_peaking(b), "reactor/results/peaking_scan.json", ""),
-    ]
-    for title, sub, s, src, note in cards:
-        w(f'<div class="card"><h3>{esc(title)}</h3><p class="sub">{esc(sub)}</p>{s}'
-          + (f'<p class="note">{esc(note)}</p>' if note else "") +
-          f'<p class="foot"><a href="{GITHUB}/blob/main/{src}">{esc(src)}</a> · simulated</p></div>')
-    for r in ctx["figures"]:
-        w(f'<figure class="card"><img src="{r["src"]}" width="{r["w"]}" height="{r["h"]}" alt="{esc(r["alt"])}" loading="lazy">'
-          f'<figcaption class="foot">{esc(r["cap"])} · simulated</figcaption></figure>')
-    w('</div></section>\n')
-
-    w('<section class="wrap" id="demos"><h2 class="h2">Garage demos</h2><div class="demos">')
-    for m in d["built"]:
-        img = ""
-        if m["img_src"]:
-            img = f'<div class="ph"><img src="{m["img_src"]}" width="{m["w"]}" height="{m["h"]}" alt="{esc(m["alt"])}" loading="lazy"></div>'
-        cost = (f'≈ C${round(m["incl"], -2):,.0f} <small>incl. estimates</small>' if m["incl"]
-                else f'C${m["opened"]:,.0f}' if m["opened"] is not None else 'cost pending')
-        w(f'<article class="demo">{img}<div class="body"><div class="row"><h3><a href="{GITHUB}/tree/main/demos/{m["name"]}">{esc(demo_name(m["name"]))}</a></h3>'
-          f'<span class="cost">{cost}</span></div><p>{esc(m["line"])}. Full build package, costed, not yet built.</p></div></article>')
-    w('</div>')
-    if d["next"]:
-        nx = " · ".join(f'<b>{esc(demo_name(n["name"]))}</b>' for n in d["next"])
-        w(f'<p class="next"><span class="tag">next</span> {nx}</p>')
-    w(f'<p class="more"><a href="{GITHUB}/blob/main/demos/README.md">All {d["candidates"]} garage experiments, scored ↗</a></p></section>\n')
-
-    w('<footer><div class="wrap">'
-      f'<a href="{GITHUB}">github.com/Hive-RSI-Lab/fusion</a><span>MIT licence</span>'
-      f'<span>Built from <a href="{GITHUB}/commit/{ctx["sha"]}">{ctx["sha"]}</a></span></div></footer>\n</body>\n</html>\n')
+    w('<section class="wrap" id="experiments"><h2>Experiments</h2>\n'
+      f'<div class="text"><p>We also have {NUMBERS[len(d["picks"])].lower()} smaller experiments that fit on a workbench. We picked them from <a href="{GITHUB}/blob/main/demos/README.md">a list of {d["compared"]}</a>, '
+      'and the designs and parts lists are done apart from the circuit boards. We haven’t built any yet.</p>'
+      '<p>The high voltage and the gases can kill, and the magnets can crush fingers and upset pacemakers, so read each safety plan first. The prices are before shipping and tax.</p></div>\n<div class="tests">')
+    for x in d["picks"]:
+        name, text, _, price = EXPERIMENTS[x["slug"]]
+        w(f'<div class="test">{picture(x["im"]) if x["im"] else "<div></div>"}<div><h3><a href="{GITHUB}/tree/main/demos/{x["slug"]}">{esc(name)}</a></h3>'
+          f'<p>{esc(text)} {esc(price.format(about(x["cost"], 100)))} <a href="{GITHUB}/blob/main/demos/{x["slug"]}/safety.md">Safety plan</a></p></div></div>')
+    w('</div></section>\n</main>\n')
+    w(f'<footer><div class="wrap"><a href="{GITHUB}">GitHub</a>'
+      + f'<a href="{GITHUB}/blob/main/LICENSE">MIT licence</a></div></footer>\n</body>\n</html>\n')
     return "".join(out)
 
 
 def page_404():
-    css = open(os.path.join(HERE, "style.css")).read()
-    return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
-            '<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Not found · Fusion lab</title>\n'
-            + FAVICON + f'<style>\n{css}</style>\n</head>\n<body class="nf">\n' + header("/") +
-            '<main class="wrap"><p class="h2">404</p><h1>Nothing here.</h1>'
-            '<p><a href="/">Back to the lab →</a></p></main>\n</body>\n</html>\n')
+    return (head("Page not found") + '<body class="missing">\n' + header("/") +
+            '<main class="wrap"><h1>Page not found</h1><p><a href="/">Go to the front page</a></p></main>\n</body>\n</html>\n')
 
 
 def main():
@@ -611,48 +457,33 @@ def main():
         shutil.rmtree(out)
     os.makedirs(os.path.join(out, "img"))
 
-    ctx = dict(plant=plant(repo), bench=benchmark(repo), concepts=concepts(repo), demos=demos(repo),
-               timeline=timeline(repo), sha=repo.git("rev-parse", "--short=7", a.ref).decode().strip())
+    def image(path, alt, max_w, crop=0.0, **more):
+        need(repo.has(path) or None, path)
+        src, wide, high = save_image(repo, path, out, max_w, crop)
+        return dict(src=src, w=wide, h=high, alt=alt, **more)
 
-    hero, ctx["hero_caption"], ctx["hero_alt"], crop = next(h for h in HERO if repo.has(h[0]))
-    ctx["hero"] = save_image(repo, hero, out, 2000, crop)
-    ctx["deck"] = repo.has(DECK)
+    ctx = dict(plant=plant(repo), bench=benchmark(repo), scan=scan(repo), pinch=pinch(repo),
+               fusor_volts=fusor_volts(repo), fusor_cost=fusor_cost(repo), experiments=experiments(repo), progress=progress(repo))
+    path, alt, crop = HERO
+    ctx["hero"] = image(path, alt, 2400, crop)
+    ctx["fusor_pictures"] = [image(f, alt, 1920, cap=cap) for f, cap, alt in FUSOR_PICTURES]
+    ctx["boards"] = [image(f, alt, 1300, cap=cap) for f, cap, alt in BOARDS]
+    for x in ctx["experiments"]["picks"]:
+        x["im"] = image(x["img"], EXPERIMENTS[x["slug"]][2], 1500) if x["img"] else None
 
-    known = {r[0] for r in RENDERS} | {h[0] for h in HERO}
-    renders = [dict(path=p_, cap=c_, alt=a_, wide=w_) for p_, c_, a_, w_ in RENDERS if repo.has(p_) and p_ != hero]
-    figures = []
+    video, poster, cap = FILM
+    data = repo.read(video)
+    if len(data) > MAX_VIDEO:
+        sys.exit(f"build.py: {video} is over 24 MB")
+    with open(os.path.join(out, os.path.basename(video)), "wb") as f:
+        f.write(data)
+    ctx["film"] = dict(src=os.path.basename(video), poster=image(poster, "", 1920)["src"], cap=cap)
+
+    used = {HERO[0], poster} | {x[0] for x in FUSOR_PICTURES + BOARDS}
     for f in repo.files:
-        if f in known or f in HERO or SKIP_IMAGES.search(f) or not re.search(r"\.(jpe?g|png|webp)$", f, re.I):
-            continue
-        if f.startswith("media/"):
-            renders.append(dict(path=f, cap=caption_from_name(f), alt=caption_from_name(f), wide=False))
-        elif f.startswith("reactor/") and "/figures/" in f or f.startswith("reactor/") and "popcon" in f.lower():
-            figures.append(dict(path=f, cap=caption_from_name(f), alt=f"Plot: {caption_from_name(f)}"))
-    for r in renders + figures:
-        r["src"], r["w"], r["h"] = save_image(repo, r["path"], out, 1600 if r.get("wide") else 1200)
-        r["light"] = is_light(repo, r["path"])
-    ctx["renders"], ctx["figures"] = renders, figures
-
-    for m in ctx["demos"]["built"]:
-        m["img_src"] = None
-        if m["img"]:
-            m["img_src"], m["w"], m["h"] = save_image(repo, m["img"], out, 1200)
-            m["alt"] = DEMO_ALT.get(m["name"], f"CAD of the {demo_name(m['name'])} demo")
-
-    videos = []
-    for f in repo.files:
-        if f.startswith("media/") and f.lower().endswith((".mp4", ".webm")):
-            data = repo.read(f)
-            if len(data) > MAX_VIDEO:
-                print(f"skip {f}: over 24 MB", file=sys.stderr)
-                continue
-            name = os.path.basename(f)
-            with open(os.path.join(out, name), "wb") as fh:
-                fh.write(data)
-            poster = next((g for g in repo.files if g.startswith(os.path.splitext(f)[0] + "_poster.")), None)
-            psrc = save_image(repo, poster, out, 1600)[0] if poster else None
-            videos.append((name, psrc, caption_from_name(f)))
-    ctx["videos"] = videos
+        if (f.startswith(("media/", "reactor/")) and re.search(r"\.(jpe?g|png|webp|mp4|webm)$", f, re.I)
+                and f not in used and f != video and not f.endswith(("_top.jpg", "_top.png"))):
+            print(f"left off the page: {f} (not in the lists at the top of build.py)")
 
     index, nf = page(ctx), page_404()
     for name, text in (("index.html", index), ("404.html", nf)):
@@ -664,8 +495,7 @@ def main():
             f.write(text)
     with open(os.path.join(out, "_headers"), "w") as f:
         f.write("/img/*\n  Cache-Control: public, max-age=604800\n")
-    print(f"built {out} from {a.ref} ({ctx['sha']}): {len(renders)} renders, {len(figures)} figures, "
-          f"{len(videos)} videos, {len(ctx['timeline'])} timeline entries")
+    print(f"built {out} from {a.ref}")
 
 
 if __name__ == "__main__":

@@ -10,12 +10,12 @@ from mathutils import Vector
 FLOOR = -1.0          # m, floor height in the CAD frame (chamber centre is the origin)
 
 
-def reset(samples=128, res=(1920, 1080)):
+def reset(samples=128, res=(1920, 1080), gpu=True):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     prefs = bpy.context.preferences.addons["cycles"].preferences
-    for kind in ("OPTIX", "CUDA"):
+    for kind in ("OPTIX", "CUDA") if gpu else ():
         try:
             prefs.compute_device_type = kind
         except TypeError:
@@ -31,6 +31,7 @@ def reset(samples=128, res=(1920, 1080)):
     sc.cycles.samples = samples
     sc.cycles.use_adaptive_sampling = True
     sc.cycles.use_denoising = True
+    sc.cycles.denoising_use_gpu = gpu
     sc.render.resolution_x, sc.render.resolution_y = res
     sc.view_settings.view_transform = "AgX"
     sc.view_settings.look = "AgX - Medium High Contrast"
@@ -146,7 +147,7 @@ def material_for(item):
     return steel()
 
 
-def load(stl_dir, skip=(), section=False):
+def load(stl_dir, skip=(), section=False, material=material_for):
     """Import every part; returns {name: (object, item)}. section=True loads the y >= 0 halves."""
     stl_dir = Path(stl_dir)
     objs = {}
@@ -166,7 +167,7 @@ def load(stl_dir, skip=(), section=False):
         o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons))
         o.data.set_sharp_from_angle(angle=math.radians(35))
         o.data.materials.clear()
-        o.data.materials.append(material_for(item))
+        o.data.materials.append(material(item))
         if suffix:                    # paint the faces lying in the cut plane
             o.data.materials.append(mat("section", (0.42, 0.075, 0.008), 0.0, 0.6))
             for f in o.data.polygons:
