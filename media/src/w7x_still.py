@@ -223,11 +223,14 @@ def main(shapes, out, width=1800, lights=300):
         else:
             img[m] = body * .42 + (base * .95 + (1 - base) * fresnel[m, None]) * room[m, None] * .85
     m = kind == 3
-    img[m] = np.clip(.12 + .88 * light[m], 0, 1)[:, None] ** .8
+    shade = 1 - np.clip(.12 + .88 * light[m], 0, 1) ** .8
+    y, x = np.divmod(np.flatnonzero(m), w)
+    shade *= step(0, .14 * w, np.minimum(np.minimum(x, w - 1 - x), np.minimum(y, h - 1 - y)))    # white at the picture's edge
+    img[m] = (1 - shade)[:, None]
     img = np.where((kind != 3)[:, None], 1.02 * img / (1 + .18 * img), img)
     img = np.clip(img, 0, 1).reshape(h, w, 3).reshape(h // SS, SS, w // SS, SS, 3).mean((1, 3))
     img = np.where(img <= .0031308, 12.92 * img, 1.055 * np.maximum(img, 1e-9) ** (1 / 2.4) - .055)
-    Image.fromarray((img * 255 + .5).astype(np.uint8)).save(out, quality=92, subsampling=0)
+    Image.fromarray((img * 255 + .5).astype(np.uint8)).save(out, quality=90, optimize=True, progressive=True)
     print(out)
 
 
