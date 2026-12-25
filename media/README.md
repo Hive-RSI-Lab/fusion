@@ -5,7 +5,7 @@ Rebuilt from the design sources; scripts in `src/`. Nothing here edits a design 
 - `fusor/`: Blender renders of the CAD in `../fusor/cad/`. `src/workshop.py` draws what the CAD leaves out: bolts, the backing pump, cords, hoses and the room.
 - `fusor/fusor_assembly.mp4`: the same scene, put together in build order.
 - `reactor/tokamak_hall.jpg`: Blender render of our closest power plant design. `src/export_reactor.py` writes out every layer between the plasma and the coils. The number of coils and everything outside them (ring coils, solenoid, legs, pipes and the hall) is drawn by hand.
-- `deck/fusion-lab.pdf`: 8-slide overview; each number names its repo file. Built from `src/deck.html`.
+- `deck/fusion-lab.pdf`: 8 slides with the same words and numbers as the site. Each slide links the files they come from. `src/deck.sh` builds it from `src/deck.py`.
 - `boards/`: KiCad ray-traced views of the fusor's four boards, from above (`_top`) and in 3D (`_3d`). `boards.sh` crops each 3D view and centres it on white. It reads `../fusor/pcb/`, which isn't in this repo yet, so run it in a checkout that has the board files.
 - `demos/`: Blender renders of the experiments' CAD in `../demos/`. `VIEWS` in `src/demo_stills.py` lists the parts left out so the inside shows.
 

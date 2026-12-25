@@ -420,7 +420,7 @@ def page(ctx):
     cost = ctx["fusor_cost"]
     w('<section class="wrap" id="fusor"><h2>Fusor</h2>\n<div class="text">'
       f'<p>The fusor is a steel vacuum chamber with a small wire grid in the middle. The grid is at −{ctx["fusor_volts"]:,.0f} volts and pulls in deuterium ions, and a few of them fuse.</p>'
-      f'<p>The drawings, firmware and parts list are done, and we’re checking the circuit boards. We expect the parts to cost at least C${about(cost, 1000)} delivered.</p>'
+      f'<p>The firmware and parts list are done. We still have to finish the circuit boards and redraw two parts that get in the way of the bolts. We expect the parts to cost at least C${about(cost, 1000)} delivered.</p>'
       f'<p>{ctx["fusor_volts"]:,.0f} volts can kill you, even after it’s switched off. The fusor gives off X‑rays and neutrons, uses flammable gas and may need a licence, so read the <a href="{GITHUB}/blob/main/fusor/safety.md">safety plan</a> before buying parts.</p></div>\n')
     film = ctx["film"]
     w(f'<figure class="pic film"><video controls muted playsinline preload="none" width="1920" height="1080" poster="{film["poster"]}" src="{film["src"]}"></video>'
