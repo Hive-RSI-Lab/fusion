@@ -19,37 +19,11 @@ nav { display: flex; flex-wrap: wrap; gap: 6px 30px; }
 nav a { color: inherit; text-decoration: none; }
 nav a:hover { text-decoration: underline; }
 
-/* Front picture */
-.hero {
-  position: relative;
-  height: 100vh;
-  height: 100svh;
-  min-height: 600px;
-  background: #04070b;
-  color: #fff;
-  overflow: hidden;
-}
-.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 50% 0 0;
-  background: linear-gradient(rgba(4, 7, 11, 0), rgba(4, 7, 11, .88));
-}
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 150px;
-  z-index: 1;
-  background: linear-gradient(rgba(4, 7, 11, .75), rgba(4, 7, 11, 0));
-}
-.hero header { position: absolute; inset: 0 0 auto; z-index: 1; }
-.hero .title { position: absolute; inset: auto 0 52px; z-index: 1; }
-.hero a:focus-visible { outline-color: #fff; }
-h1 { margin: 0 0 18px; font-size: 104px; line-height: .95; letter-spacing: -.035em; }
-.hero p { max-width: 31em; margin: 0; font-size: 23px; line-height: 1.4; }
-.hero p a { color: inherit; }
+/* Title and front picture */
+.top { padding-top: 40px; padding-bottom: 48px; }
+h1 { margin: 0 0 14px; font-size: 76px; line-height: 1; letter-spacing: -.03em; }
+.top p { max-width: 31em; margin: 0; font-size: 23px; line-height: 1.4; }
+.front { width: 100%; max-height: 88vh; object-fit: cover; }
 
 /* Sections */
 section.wrap { padding-top: 104px; }
@@ -101,7 +75,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 30px; }
 @media (max-width: 1000px) {
   .pair { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .test { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; }
-  h1 { font-size: 80px; }
+  h1 { font-size: 64px; }
 }
 
 @media (max-width: 640px) {
@@ -109,13 +83,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 30px; }
   .wrap { padding: 0 20px; }
   header { padding: 18px 0; }
   nav { gap: 4px 18px; font-size: 16px; }
-  .hero { height: auto; min-height: 0; padding-bottom: 40px; }
-  .hero::before, .hero::after { content: none; }
-  .hero header, .hero .title, .hero img { position: static; }
-  .hero img { height: auto; aspect-ratio: 5 / 4; }
-  .hero .title { margin-top: 28px; }
-  h1 { font-size: 58px; margin-bottom: 14px; }
-  .hero p { font-size: 19px; }
+  .top { padding-top: 18px; padding-bottom: 28px; }
+  h1 { font-size: 48px; }
+  .top p { font-size: 19px; }
+  .front { aspect-ratio: 5 / 4; }
   section.wrap { padding-top: 68px; }
   h2 { font-size: 34px; margin-bottom: 22px; }
   .days div { grid-template-columns: minmax(0, 1fr); gap: 4px; }

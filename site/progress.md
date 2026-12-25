@@ -8,7 +8,7 @@ We reran the [pinch simulations](#pinch) with twice the detail. The ripples were
 
 ## 2026-12-16
 
-We finished the designs and parts lists for the [glow discharge and magnetic mirror experiments](#experiments), apart from the circuit boards. We also did a [third round](https://github.com/Hive-RSI-Lab/fusion/blob/main/research/novel/r3/SUMMARY.md) of other reactor ideas. The best one was a stellarator, but it needs plasma conditions that we’ve only seen held briefly, in the W7‑X machine in Germany.
+We finished the designs and parts lists for the [glow discharge and magnetic mirror experiments](#experiments), apart from the circuit boards. We also did a [third round](https://github.com/Hive-RSI-Lab/fusion/blob/main/research/novel/r3/SUMMARY.md) of other reactor ideas. The best one was a stellarator, but it needs plasma conditions that have only been held briefly so far, in the W7‑X machine in Germany.
 
 ## 2026-12-15
 

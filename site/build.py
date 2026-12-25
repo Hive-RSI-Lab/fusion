@@ -20,8 +20,8 @@ PROGRESS_ROWS = 6
 PASS = 3  # electricity made for each unit used, from the gate in reactor/scan.md
 NUMBERS = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}
 
-# The front picture. The bottom of the file has a burned-in caption, cropped off here.
-HERO = ("media/reactor/tokamak_cutaway.jpg", "A tokamak cut open to show the plasma", 0.08)
+# The front picture
+HERO = ("media/reactor/tokamak_hall.jpg", "Drawing of our tokamak design standing in a hall, with a slice cut out to show the inside", 0)
 FILM = ("media/fusor/fusor_assembly.mp4", "media/fusor/fusor_machine.jpg", "How the fusor goes together.")
 
 # Every picture on the page is listed here with its own caption and alt text.
@@ -334,7 +334,7 @@ def scale(ticks, top):
 
 FAVICON = ("<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E"
            "%3Ccircle cx=%278%27 cy=%278%27 r=%275.5%27 fill=%27none%27 stroke=%27%230a58b0%27 stroke-width=%273%27/%3E%3C/svg%3E\">\n")
-ABOUT = "Designs and simulations for a fusion power plant and a small fusor."
+ABOUT = "We’re designing a fusion power plant and a small fusor."
 
 
 def head(title):
@@ -375,9 +375,9 @@ def page(ctx):
     w = out.append
 
     hero = ctx["hero"]
-    w(head("Fusion lab") + '<body id="top">\n<div class="hero">\n' + header())
-    w(f'<img src="{hero["src"]}" width="{hero["w"]}" height="{hero["h"]}" fetchpriority="high" alt="{esc(hero["alt"])}">\n'
-      f'<div class="title"><div class="wrap"><h1>Fusion lab</h1><p>{ABOUT}</p></div></div>\n</div>\n<main>\n')
+    w(head("Fusion lab") + '<body id="top">\n' + header())
+    w(f'<main>\n<div class="wrap top"><h1>Fusion lab</h1><p>{ABOUT}</p></div>\n'
+      f'<img class="front" src="{hero["src"]}" width="{hero["w"]}" height="{hero["h"]}" fetchpriority="high" alt="{esc(hero["alt"])}">\n')
 
     w('<section class="wrap" id="progress"><h2>Progress</h2><dl class="days">')
     for day, paras in ctx["progress"]:
@@ -399,30 +399,29 @@ def page(ctx):
 
     loads = sorted(((LOADS[name], v) for name, v in p["loads"] if v > 0), key=lambda x: -x[1])
     w('<div class="pair"><div class="text">'
-      '<p>We ran the electricity part of our model on two published versions of ARC, a power plant design from MIT and Commonwealth Fusion Systems. '
-      f'The 2015 paper says {said["ARC 2015"]:g} and we get {q["ARC 2015"]:.1f}, because it leaves out things like pumps and cooling water. The 2026 one works out to {said["ARC 2026"]:g} and we get {q["ARC 2026"]:.1f}. It doesn’t list what its electricity goes to, so we can’t tell which is right.</p>'
-      f'<p>We ran the plasma part on SPARC and ITER, two tokamaks that are being built now. It gave about {over["SPARC"]}% too much fusion power for SPARC and about {over["ITER"]}% too much for ITER.</p>'
-      '<p>Heating the plasma is over half of what ARC 2015 uses. '
-      f'We assumed the heaters in our own design are {100 * best["heaters"]:.0f}% efficient, and it would reach {PASS} with {100 * p["heaters"]:.0f}% like in the ARC 2026 run.</p></div>\n')
-    w(graph("What ARC 2015 uses its own electricity for, in MW", [(n, v, f"{v:.0f}") for n, v in loads], 100, range(0, 101, 25), note="These are our estimates."))
+      '<p>We ran our model on two published versions of ARC, a power plant design from MIT and Commonwealth Fusion Systems. '
+      'We get less electricity out of both than the papers do. The 2015 paper leaves out things like pumps and cooling water, and the 2026 one doesn’t list what its electricity goes to.</p>'
+      f'<p>Over half of what ARC 2015 uses goes into heating the plasma. Our own design would reach {PASS} with heaters as good as the ones in ARC 2026.</p>'
+      f'<p>We also ran it on SPARC and ITER, two tokamaks that are being built now. It gave about {over["SPARC"]}% too much fusion power for SPARC and about {over["ITER"]}% too much for ITER.</p></div>\n')
+    w(graph("Our estimate of what ARC 2015 uses its own electricity for, in MW", [(n, v, f"{v:.0f}") for n, v in loads], 100, range(0, 101, 25)))
     w('</div>\n')
 
     w('<div class="pair" id="pinch"><div class="text">'
       '<p>We’re simulating a pinch too. It’s a column of plasma that gets squeezed by its own current, and it tends to ripple. '
-      'In our runs the ripples stay a lot smaller when the plasma flows along the column and the edge moves faster than the middle.</p>'
-      '<p>These runs haven’t been reviewed yet. They only cover about 30 billionths of a second, at a much lower current than a power plant would need.</p>'
+      'In our first runs the ripples stay a lot smaller when the plasma flows along the column and the edge moves faster than the middle. '
+      'We ran them at a much lower current than a power plant would need.</p>'
       f'<p>The other reactor ideas we tried are on <a href="{GITHUB}/tree/main/research/novel">GitHub</a>.</p></div>\n')
     still, slow, fast = [v for v, _ in ctx["pinch"]]
     need(still == 0 and slow < fast or None, "runs at no flow, a slower and a faster one")
     w(dots("How big the longest ripple gets, in % of the column’s radius",
            list(zip(("No flow", "Slower flow", "Faster flow"), [runs for _, runs in ctx["pinch"]])), 8, range(0, 9, 2),
-           f"Each dot is one run. The flow at the edge is {slow:g} or {fast:g} times the Alfvén speed, which is how fast magnetic waves travel through the plasma."))
+           "Each dot is one run."))
     w('</div></section>\n')
 
     cost = ctx["fusor_cost"]
     w('<section class="wrap" id="fusor"><h2>Fusor</h2>\n<div class="text">'
       f'<p>The fusor is a steel vacuum chamber with a small wire grid in the middle. The grid is at −{ctx["fusor_volts"]:,.0f} volts and pulls in deuterium ions, and a few of them fuse.</p>'
-      f'<p>We haven’t built it yet. The drawings, firmware and parts list are done and we’re checking the circuit boards. We estimate the parts at about C${about(cost, 1000)} delivered, and four of them still have no price.</p>'
+      f'<p>The drawings, firmware and parts list are done, and we’re checking the circuit boards. We expect the parts to cost at least C${about(cost, 1000)} delivered.</p>'
       f'<p>{ctx["fusor_volts"]:,.0f} volts can kill you, even after it’s switched off. The fusor gives off X‑rays and neutrons, uses flammable gas and may need a licence, so read the <a href="{GITHUB}/blob/main/fusor/safety.md">safety plan</a> before buying parts.</p></div>\n')
     film = ctx["film"]
     w(f'<figure class="pic film"><video controls muted playsinline preload="none" width="1920" height="1080" poster="{film["poster"]}" src="{film["src"]}"></video>'
@@ -433,7 +432,7 @@ def page(ctx):
 
     w('<section class="wrap" id="experiments"><h2>Experiments</h2>\n'
       f'<div class="text"><p>We also have {NUMBERS[len(d["picks"])].lower()} smaller experiments that fit on a workbench. We picked them from <a href="{GITHUB}/blob/main/demos/README.md">a list of {d["compared"]}</a>, '
-      'and the designs and parts lists are done apart from the circuit boards. We haven’t built any yet.</p>'
+      'and the designs and parts lists are done. We’re working on the circuit boards.</p>'
       '<p>The high voltage and the gases can kill, and the magnets can crush fingers and upset pacemakers, so read each safety plan first. The prices are before shipping and tax.</p></div>\n<div class="tests">')
     for x in d["picks"]:
         name, text, _, price = EXPERIMENTS[x["slug"]]
