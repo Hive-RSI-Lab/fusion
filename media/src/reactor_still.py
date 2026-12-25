@@ -152,7 +152,7 @@ def glow(name, color, power):
 
 
 STEEL = mat("steel", (0.56, 0.57, 0.585), 1, 0.36, rvar=0.09, rscale=2.2, cvar=0.05, cscale=0.8, bump=0.10, bscale=240, stretch=(1, 1, 6), bevel=0.02)
-PLATE = mat("plate", (0.62, 0.63, 0.64), 1, 0.29, rvar=0.08, rscale=5, cvar=0.03, bump=0.08, bscale=300, bevel=0.012)
+PLATE = mat("plate", (0.62, 0.63, 0.64), 1, 0.31, rvar=0.05, rscale=5, cvar=0.02, bump=0.08, bscale=300, bevel=0.012)
 BOLT = mat("bolt", (0.33, 0.335, 0.35), 1, 0.42)
 TUNGSTEN = mat("tiles", (0.27, 0.27, 0.275), 0.85, 0.40, rvar=0.10, rscale=8, island=0.22, bump=0.05, bscale=200)
 BACK = mat("behind the tiles", (0.02, 0.02, 0.022), 0.4, 0.7)
@@ -673,6 +673,8 @@ for x in (-20, -10, 0, 10, 20):
 lamps.done("lamps", LAMP)
 shades.done("lamp housings", GALV)
 area("open door", (-X - 0.5, -13, -0.6), (0, -9, -1.0), (17.5, 15.0), 26000, (0.82, 0.91, 1.0))
+outside = slab("outside", [(-X - 9, -45, FLOOR - 3), (-X - 9, 20, FLOOR - 3), (-X - 9, 20, TOP), (-X - 9, -45, TOP)], glow("daylight", (0.80, 0.89, 1.0), 1.6))
+outside.visible_diffuse = outside.visible_glossy = outside.visible_shadow = False
 for a in (150, 200, 20):                        # work lights left on inside the vessel
     phi = math.radians(a)
     area("vessel light", at(7.5, 2.2, phi), at(7.5, -2.0, phi), (1.2, 0.5), 260, (1.0, 0.90, 0.76))
@@ -685,10 +687,11 @@ world.node_tree.nodes["Background"].inputs[1].default_value = 0.03
 
 cam = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
 sc.collection.objects.link(cam)
-az, dist = math.radians(25), 28.0
-cam.location = (dist * math.sin(az), -dist * math.cos(az), 3.2)
-cam.data.lens = 30
-cam.rotation_euler = (Vector((0.4, 0, -0.2)) - cam.location).to_track_quat("-Z", "Y").to_euler()
+az, dist = math.radians(29), 30.0
+cam.location = (dist * math.sin(az), -dist * math.cos(az), -1.5)
+cam.data.lens = 27.5
+aim = Vector((0.5 * math.cos(az), 0.5 * math.sin(az), 0.6))
+cam.rotation_euler = (aim - cam.location).to_track_quat("-Z", "Y").to_euler()
 sc.camera = cam
 
 sc.render.engine = "CYCLES"
@@ -700,6 +703,6 @@ c.sample_clamp_indirect, c.caustics_reflective, c.caustics_refractive = 8, False
 sc.render.resolution_x, sc.render.resolution_y = W, H
 sc.render.image_settings.file_format = "PNG"
 sc.view_settings.view_transform, sc.view_settings.look = "AgX", "AgX - Medium High Contrast"
-sc.view_settings.exposure = 0.0
+sc.view_settings.exposure = -0.2
 print("objects", len(sc.objects), "faces", sum(len(o.data.polygons) for o in sc.objects if o.type == "MESH"), "rings", [tuple(round(x, 2) for x in r) for r in rings])
 bpy.ops.wm.save_as_mainfile(filepath=str(Path(out).resolve()), compress=True)
