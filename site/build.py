@@ -408,8 +408,7 @@ def page(ctx):
 
     w('<div class="pair" id="pinch"><div class="text">'
       '<p>We’re simulating a pinch too. It’s a column of plasma that gets squeezed by its own current, and it tends to ripple. '
-      'In our first runs the ripples stay a lot smaller when the plasma flows along the column and the edge moves faster than the middle. '
-      'We ran them at a much lower current than a power plant would need.</p>'
+      'In our first runs, at a much lower current than a power plant would need, the ripples stay a lot smaller when the plasma flows along the column and the edge moves faster than the middle.</p>'
       f'<p>The other reactor ideas we tried are on <a href="{GITHUB}/tree/main/research/novel">GitHub</a>.</p></div>\n')
     still, slow, fast = [v for v, _ in ctx["pinch"]]
     need(still == 0 and slow < fast or None, "runs at no flow, a slower and a faster one")
