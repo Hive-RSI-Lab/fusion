@@ -1,11 +1,16 @@
-"""Shared Blender scene for the fusor visuals: parts from export_fusor.py, materials, lights, camera."""
+"""Shared Blender scene for the fusor visuals: parts from export_fusor.py, materials, the workshop, camera."""
 import json
 import math
+import sys
 from pathlib import Path
 
 import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import surfaces as S  # noqa: E402
 
 FLOOR = -1.0          # m, floor height in the CAD frame (chamber centre is the origin)
 
@@ -57,110 +62,112 @@ def mat(name, color, metal=0.0, rough=0.5, alpha=1.0, trans=0.0, ior=1.45, emit=
     return m
 
 
-def mesh_mat(name, pitch=0.05, wire=0.0011):
-    """Welded mesh: opaque wires on a procedural square grid, clear in between (object coords, m)."""
+def mesh_mat(name, pitch=0.0127, wire=0.00107):
+    """Welded mesh: wires on a square grid that moves with its panel, clear in between (m)."""
+    m = bpy.data.materials.get(name)
+    if m:
+        return m
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
-    out = nt.nodes["Material Output"]
+    new, link = nt.nodes.new, nt.links.new
     bsdf = nt.nodes["Principled BSDF"]
-    bsdf.inputs["Base Color"].default_value = (0.25, 0.27, 0.29, 1)
+    bsdf.inputs["Base Color"].default_value = (0.55, 0.56, 0.57, 1)
     bsdf.inputs["Metallic"].default_value = 1.0
-    bsdf.inputs["Roughness"].default_value = 0.4
-    geo = nt.nodes.new("ShaderNodeNewGeometry")
-    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
-    nrm = nt.nodes.new("ShaderNodeSeparateXYZ")
-    nt.links.new(geo.outputs["Position"], sep.inputs[0])
-    nt.links.new(geo.outputs["True Normal"], nrm.inputs[0])
+    bsdf.inputs["Roughness"].default_value = 0.42
+    tc, pos, nrm = new("ShaderNodeTexCoord"), new("ShaderNodeSeparateXYZ"), new("ShaderNodeSeparateXYZ")
+    link(tc.outputs["Object"], pos.inputs[0])
+    link(tc.outputs["Normal"], nrm.inputs[0])
 
-    def math_node(op, a, b=None):
-        n = nt.nodes.new("ShaderNodeMath")
-        n.operation = op
+    def op(kind, a, b=None):
+        n = new("ShaderNodeMath")
+        n.operation = kind
         for i, v in enumerate((a, b)):
-            if v is None:
-                continue
             if isinstance(v, (int, float)):
                 n.inputs[i].default_value = v
-            else:
-                nt.links.new(v, n.inputs[i])
+            elif v is not None:
+                link(v, n.inputs[i])
         return n.outputs[0]
 
     acc = None
     for axis in "XYZ":
-        f = math_node("FRACT", math_node("DIVIDE", sep.outputs[axis], pitch))
-        line = math_node("LESS_THAN", f, wire / pitch)
+        line = op("LESS_THAN", op("FRACT", op("DIVIDE", pos.outputs[axis], pitch)), wire / pitch)
         # a wire family runs only on faces that contain this axis
-        facing = math_node("LESS_THAN", math_node("ABSOLUTE", nrm.outputs[axis]), 0.5)
-        line = math_node("MULTIPLY", line, facing)
-        acc = line if acc is None else math_node("MAXIMUM", acc, line)
-    clear = nt.nodes.new("ShaderNodeBsdfTransparent")
-    mix = nt.nodes.new("ShaderNodeMixShader")
-    nt.links.new(acc, mix.inputs[0])
-    nt.links.new(clear.outputs[0], mix.inputs[1])
-    nt.links.new(bsdf.outputs[0], mix.inputs[2])
-    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+        line = op("MULTIPLY", line, op("LESS_THAN", op("ABSOLUTE", nrm.outputs[axis]), 0.5))
+        acc = line if acc is None else op("MAXIMUM", acc, line)
+    mix = new("ShaderNodeMixShader")
+    link(acc, mix.inputs[0])
+    link(new("ShaderNodeBsdfTransparent").outputs[0], mix.inputs[1])
+    link(bsdf.outputs[0], mix.inputs[2])
+    link(mix.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
     return m
 
 
+SKIN = {             # name: colour, metal, roughness, then the small variations (surfaces.mat)
+    "steel": ((0.61, 0.605, 0.59), 1, 0.27, dict(rvar=0.05, rscale=14, cvar=0.03, cscale=9, bump=0.05, bscale=900, bevel=0.0007)),
+    "pipe": ((0.60, 0.595, 0.58), 1, 0.33, dict(rvar=0.06, rscale=11, cvar=0.03, cscale=6, bump=0.06, bscale=1200)),
+    "bolt": ((0.50, 0.495, 0.48), 1, 0.30, dict(bevel=0.0004)),
+    "extrusion": ((0.72, 0.725, 0.73), 1, 0.40, dict(rvar=0.05, rscale=9, cvar=0.03, stretch=(1, 1, 0.1), bevel=0.0006)),
+    "plate": ((0.70, 0.705, 0.71), 1, 0.37, dict(rvar=0.09, rscale=7, cvar=0.04, cscale=5, bump=0.05, bscale=260, stretch=(1, 14, 1), bevel=0.0008)),
+    "tank": ((0.60, 0.61, 0.615), 1, 0.43, dict(rvar=0.08, rscale=6, cvar=0.05, cscale=5, bump=0.06, bscale=300, bevel=0.0012)),
+    "cage": ((0.022, 0.023, 0.025), 0.4, 0.40, dict(rvar=0.05, rscale=9, bevel=0.0008)),
+    "black": ((0.020, 0.020, 0.022), 0.5, 0.42, dict(rvar=0.05, rscale=12, bevel=0.0006)),
+    "copper": ((0.80, 0.36, 0.19), 1, 0.28, dict(rvar=0.06, rscale=60)),
+    "tantalum": ((0.30, 0.28, 0.31), 1, 0.30, {}),
+    "ceramic": ((0.83, 0.80, 0.73), 0, 0.22, dict(cvar=0.015, cscale=12, bevel=0.0008)),
+    "acetal": ((0.80, 0.795, 0.77), 0, 0.38, dict(bevel=0.0008)),
+    "polyethylene": ((0.66, 0.665, 0.65), 0, 0.46, dict(rvar=0.10, rscale=9, cvar=0.05, cscale=7, bump=0.16, bscale=150, stretch=(1, 1, 7), bevel=0.0016, milky=0.35)),
+    "lead": ((0.17, 0.175, 0.19), 0.7, 0.55, dict(rvar=0.08, rscale=30, cvar=0.12, cscale=20, bump=0.2, bscale=120)),
+    "turbo": ((0.42, 0.425, 0.435), 1, 0.34, dict(rvar=0.05, rscale=12, bevel=0.0008)),
+    "gauge": ((0.075, 0.08, 0.088), 0, 0.38, dict(rvar=0.05, rscale=14, bevel=0.0015)),
+    "print": ((0.125, 0.13, 0.138), 0, 0.50, dict(cvar=0.03, cscale=8, bump=0.10, bscale=420, stretch=(0.03, 0.03, 1), bevel=0.0008)),
+    "pump blue": ((0.028, 0.085, 0.21), 0, 0.34, dict(rvar=0.05, rscale=12, bump=0.06, bscale=260, bevel=0.0015)),
+    "pump grey": ((0.33, 0.34, 0.35), 0.2, 0.42, dict(rvar=0.06, rscale=12, cvar=0.03, bump=0.12, bscale=300, bevel=0.0015)),
+    "rubber": ((0.018, 0.018, 0.019), 0, 0.62, dict(bevel=0.001)),
+    "cut": ((0.46, 0.026, 0.018), 0, 0.44, dict(rvar=0.05, rscale=14, cvar=0.03, cscale=9, bump=0.03, bscale=500)),
+}
+PARTS = {"cage_frame": "cage", "hv_pin": "copper", "coupler": "copper", "stalk_rod": "copper", "grid": "tantalum",
+         "hv_feedthrough": "ceramic", "stalk_sleeve": "ceramic", "bushing": "acetal", "ft_collar_lead": "lead",
+         "turbo_band": "lead", "ft_collar": "plate", "camera_hood": "black", "turbo": "turbo", "moderator": "polyethylene",
+         "pirani": "gauge", "cdg": "gauge", "cross": "pipe", "gauge_tee": "pipe", "top_plate": "plate", "shelf": "plate"}
+GROUPS = {"tank": "tank", "control": "print", "stand": "extrusion"}
+
+
+def skin(name):
+    color, metal, rough, more = SKIN[name]
+    return bpy.data.materials.get(name) or S.mat(name, color, metal, rough, **more)
+
+
 def material_for(item):
-    n, g, p = item["name"], item["group"], item["potential"]
-    steel = lambda: mat("steel304", (0.56, 0.57, 0.58), 1.0, 0.28)
-    alu = lambda: mat("alu6061", (0.72, 0.73, 0.75), 1.0, 0.42)
-    if n.startswith("panel"):
-        return mesh_mat("mesh_" + n)
-    if n == "door":
-        return mesh_mat("mesh_door")
-    if n == "cage_frame":
-        return mat("cage_anod", (0.04, 0.045, 0.05), 0.8, 0.45)
-    if n in ("hv_pin", "coupler", "stalk_rod"):
-        return mat("hv_copper", (0.93, 0.43, 0.22), 1.0, 0.25)
-    if n == "grid":
-        return mat("tantalum", (0.33, 0.30, 0.36), 1.0, 0.3)
-    if n in ("hv_feedthrough", "stalk_sleeve"):
-        return mat("alumina", (0.85, 0.82, 0.74), 0.0, 0.35)
-    if n == "bushing":
-        return mat("acetal", (0.80, 0.79, 0.75), 0.0, 0.4)
-    if n in ("ft_collar_lead", "turbo_band"):
-        return mat("lead", (0.16, 0.18, 0.22), 1.0, 0.55)
-    if n == "ft_collar":
-        return alu()
+    n = item["name"]
+    if n.startswith("panel") or n == "door":
+        return mesh_mat("mesh")
     if n == "lead_glass":
-        return mat("leadglass", (0.95, 0.80, 0.35), 0.0, 0.05, trans=1.0, ior=1.7)
-    if n == "viewport":
-        return steel()
-    if n == "camera_hood":
-        return mat("black_anod", (0.02, 0.02, 0.022), 0.7, 0.45)
-    if n == "turbo":
-        return mat("turbo", (0.30, 0.31, 0.33), 1.0, 0.35)
-    if n == "rough_pump":
-        return mat("pump_paint", (0.015, 0.08, 0.16), 0.2, 0.35)
-    if n == "moderator":
-        return mat("hdpe", (0.62, 0.70, 0.78), 0.0, 0.55)
-    if n in ("pirani", "cdg"):
-        return mat("gauge", (0.05, 0.06, 0.07), 0.5, 0.4)
-    if g == "tank":
-        return mat("tank_alu", (0.55, 0.58, 0.60), 1.0, 0.5)
-    if g == "control":
-        return mat("petg", (0.02, 0.22, 0.20), 0.0, 0.4)
-    if g == "stand":
-        return alu()
-    return steel()
+        return mat("leadglass", (0.93, 0.86, 0.55), 0.0, 0.03, trans=1.0, ior=1.7)
+    return skin(PARTS.get(n) or GROUPS.get(item["group"], "steel"))
 
 
-def load(stl_dir, skip=(), section=False, material=material_for):
-    """Import every part; returns {name: (object, item)}. section=True loads the y >= 0 halves."""
+def load(stl_dir, skip=(), section=False, whole=(), material=material_for):
+    """Import every part; returns {name: (object, item)}. section=True loads the y >= 0 halves, apart from the parts in whole."""
     stl_dir = Path(stl_dir)
     objs = {}
     for item in json.loads((stl_dir / "items.json").read_text()):
         if item["name"] in skip or (section and item["cut"] is False):
             continue
-        suffix = "_cut" if section and item["cut"] else ""
+        suffix = "_cut" if section and item["cut"] and item["name"] not in whole else ""
         bpy.ops.wm.stl_import(filepath=str(stl_dir / f"{item['name']}{suffix}.stl"), global_scale=0.001)
         o = bpy.context.selected_objects[0]
         o.name = item["name"]
+        o.data.transform(o.matrix_world)               # from here on everything is in metres
+        o.matrix_world = Matrix()
         bm = bmesh.new()
         bm.from_mesh(o.data)
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
+        wires = item["name"] == "door" or item["name"].startswith("panel")
+        if wires:                                      # a mesh panel is one sheet of wires, the CAD draws it as a thin plate
+            side = 0.25 * max(f.calc_area() for f in bm.faces)
+            bmesh.ops.delete(bm, context="FACES", geom=[
+                f for f in bm.faces if (sum(f.normal) > 0 if f.calc_area() > side else item["name"] != "door")])
         bm.to_mesh(o.data)
         bm.free()
         # smooth round surfaces, keep edges over 35 degrees sharp
@@ -168,8 +175,12 @@ def load(stl_dir, skip=(), section=False, material=material_for):
         o.data.set_sharp_from_angle(angle=math.radians(35))
         o.data.materials.clear()
         o.data.materials.append(material(item))
+        if item["name"] == "door":    # the sheet sits in a steel frame
+            o.data.materials.append(skin("cage"))
+            for f in o.data.polygons:
+                f.material_index = int(f.area <= side)
         if suffix:                    # paint the faces lying in the cut plane
-            o.data.materials.append(mat("section", (0.42, 0.075, 0.008), 0.0, 0.6))
+            o.data.materials.append(skin("cut"))
             for f in o.data.polygons:
                 if f.normal.y < -0.999 and abs(f.center.y) < 2e-5:
                     f.material_index = 1

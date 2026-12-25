@@ -1,6 +1,6 @@
-"""A still of one experiment, from the parts written by export_demo.py.
+"""A still of one experiment on the workbench, saved as a .blend for the graphics card to draw.
 
-blender -b -P media/src/demo_stills.py -- SLUG STL_DIR OUT.png [WIDTH] [SAMPLES] [cpu]
+blender -b --factory-startup -P media/src/demo_stills.py -- SLUG STL_DIR OUT.blend [WIDTH] [SAMPLES]
 
 Use an official Blender build. A distribution's own build often has no denoiser and can't see the graphics card,
 so its pictures come out grainy.
@@ -11,11 +11,13 @@ from pathlib import Path
 
 import bmesh
 import bpy
-from mathutils import Matrix
+from mathutils import Vector
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fusor_scene as F  # noqa: E402
+import surfaces as S  # noqa: E402
+import workshop as W  # noqa: E402
 
 args = sys.argv[sys.argv.index("--") + 1:]
 slug, stl, out = args[:3]
@@ -31,35 +33,42 @@ SKIP, AZ, EL, REACH = VIEWS[slug]
 CLEAR = ("cover", "glass")
 GLASS_TUBES = ("sleeve", "spacer_1", "alumina")
 
-steel = lambda: F.mat("steel304", (0.56, 0.57, 0.58), 1.0, 0.28)
-alu = lambda: F.mat("alu6061", (0.72, 0.73, 0.75), 1.0, 0.42)
-brass = lambda: F.mat("brass", (0.76, 0.52, 0.20), 1.0, 0.3)
-printed = lambda: F.mat("printed", (0.045, 0.05, 0.055), 0.0, 0.5)
-black = lambda: F.mat("black", (0.012, 0.012, 0.014), 0.0, 0.4)
-rubber = lambda: F.mat("rubber", (0.02, 0.02, 0.022), 0.0, 0.7)
-pcb = lambda: F.mat("pcb", (0.006, 0.11, 0.045), 0.0, 0.35)
-red = lambda: F.mat("red", (0.55, 0.012, 0.01), 0.0, 0.4)
+F.SKIN.update({
+    "alu6061": ((0.72, 0.725, 0.73), 1, 0.38, dict(rvar=0.07, rscale=18, cvar=0.03, cscale=12, bump=0.05, bscale=500, bevel=0.0005)),
+    "nickel": ((0.62, 0.60, 0.56), 1, 0.20, dict(rvar=0.05, rscale=40)),
+    "winding": ((0.80, 0.36, 0.19), 1, 0.28, dict(rvar=0.06, rscale=60)),
+    "gold": ((0.80, 0.55, 0.16), 1, 0.36, dict(rvar=0.06, rscale=50, bevel=0.0004)),
+    "board": ((0.010, 0.095, 0.045), 0, 0.33, dict(cvar=0.04, cscale=30)),
+    "red": ((0.45, 0.02, 0.015), 0, 0.36, dict(bevel=0.0004)),
+    "amber": ((0.80, 0.33, 0.03), 0, 0.28, dict(bevel=0.0004)),
+    "foam": ((0.30, 0.47, 0.62), 0, 0.85, dict(cvar=0.02, cscale=14, bump=0.25, bscale=420, bevel=0.0010)),
+    "glass fibre": ((0.70, 0.68, 0.58), 0, 0.5, dict(cvar=0.03, cscale=30, bevel=0.0004)),
+    "cell": ((0.022, 0.085, 0.30), 0, 0.35, dict(bevel=0.0010)),
+    "module": ((0.022, 0.022, 0.024), 0, 0.42, dict(bevel=0.0005)),
+})
+use = lambda name: lambda: F.skin(name)
+plywood = lambda: bpy.data.materials.get("plywood") or S.wood("plywood", (0.40, 0.255, 0.13), (0.62, 0.46, 0.28), close=True)
 
 # first match wins: words in the part's name -> material
 NAMES = [
-    (("hv_module_out", "hv_sense", "hv_to_", "lead_0", "estop"), red),
-    (("winding",), lambda: F.mat("copper", (0.90, 0.42, 0.21), 1.0, 0.25)),
-    (("ring_ground", "ring_cathode"), lambda: F.mat("nickel", (0.62, 0.60, 0.56), 1.0, 0.18)),
-    (("lamp",), lambda: F.mat("lamp", (0.9, 0.35, 0.02), 0.0, 0.3)),
-    (("power_base",), lambda: F.mat("plywood", (0.52, 0.33, 0.16), 0.0, 0.6)),
-    (("xps",), lambda: F.mat("xps", (0.32, 0.52, 0.68), 0.0, 0.8)),
-    (("former",), lambda: F.mat("former", (0.75, 0.73, 0.66), 0.0, 0.5)),
-    (("locator",), lambda: F.mat("locator", (0.10, 0.11, 0.12), 0.0, 0.5)),
+    (("hv_module_out", "hv_sense", "hv_to_", "lead_0", "estop"), use("red")),
+    (("winding",), use("winding")),
+    (("ring_ground", "ring_cathode"), use("nickel")),
+    (("lamp",), use("amber")),
+    (("power_base",), plywood),
+    (("xps",), use("foam")),
+    (("former",), use("glass fibre")),
+    (("locator",), use("print")),
     (("cell_tray", "cradle", "stand", "bracket", "standoff", "rim_", "ctrl_", "encl_", "foot", "cup", "screw_cap",
-      "gauge_", "probe_rail", "probe_handle", "shutter", "post", "plug", "saddle", "lid_spacer"), printed),
-    (("cell",), lambda: F.mat("cell", (0.015, 0.09, 0.34), 0.0, 0.35)),
-    (("ballast_r", "ballast_1", "ballast_2", "ballast_3", "ballast_4"), lambda: F.mat("gold", (0.80, 0.55, 0.16), 1.0, 0.4)),
-    (("perfboard", "board"), pcb),
-    (("shunt", "needle", "flare", "vent_valve", "vent_filter", "solenoid", "earth_"), brass),
+      "gauge_", "probe_rail", "probe_handle", "shutter", "post", "plug", "saddle", "lid_spacer"), use("print")),
+    (("cell",), use("cell")),
+    (("ballast_r", "ballast_1", "ballast_2", "ballast_3", "ballast_4"), use("gold")),
+    (("perfboard", "board"), use("board")),
+    (("shunt", "needle", "flare", "vent_valve", "vent_filter", "solenoid", "earth_"), use("brass")),
     (("module", "keyswitch", "d4ns", "reed", "disconnect", "fuse", "thermostat", "pirani", "gland", "q1", "q2", "q3", "d1", "d2",
-      "lead_1"), black),
-    (("hose", "gas_tube", "coax", "loop_cable", "gasket", "pad_", "seal"), rubber),
-    (("plate", "disc", "cooler", "heatsink", "clamp_"), alu),
+      "lead_1"), use("module")),
+    (("hose", "gas_tube", "coax", "loop_cable", "gasket", "pad_", "seal"), use("rubber")),
+    (("plate", "disc", "cooler", "heatsink", "clamp_"), use("alu6061")),
 ]
 
 
@@ -101,7 +110,7 @@ def material(item):
     n = item["name"]
     if n in CLEAR or any(w in n for w in GLASS_TUBES) or n.startswith("anode_spacer"):
         return clear(shiny=n != "cover")
-    return next((m() for words, m in NAMES if any(w in n for w in words)), steel())
+    return next((m() for words, m in NAMES if any(w in n for w in words)), None) or F.skin("steel")
 
 
 def edges(o):
@@ -121,13 +130,13 @@ def edges(o):
     bpy.context.view_layer.objects.active = c
     bpy.ops.object.convert(target="CURVE")
     c = bpy.context.object
-    c.data.bevel_depth = 1.0      # mm, like the mesh
+    c.data.bevel_depth = 0.001
     c.data.materials.clear()
-    c.data.materials.append(F.mat("bond", (0.55, 0.68, 0.72), 0.0, 0.3))
+    c.data.materials.append(F.mat("bond", (0.72, 0.80, 0.82), 0.0, 0.25))
 
 
 def cut_front(o, y):
-    """Take away everything in front of the plane at y (mm) and close the cut."""
+    """Take away everything in front of the plane at y and close the cut."""
     bm = bmesh.new()
     bm.from_mesh(o.data)
     cut = bmesh.ops.bisect_plane(bm, geom=[*bm.verts, *bm.edges, *bm.faces], plane_co=(0, y, 0), plane_no=(0, -1, 0), clear_outer=True)
@@ -137,28 +146,23 @@ def cut_front(o, y):
     bm.free()
 
 
-sc = F.reset(samples=nums[1], res=(nums[0], nums[0] * 2 // 3), gpu="cpu" not in args)
-# light bounced off polished metal only comes out as grain at these sample counts
-sc.cycles.caustics_reflective = sc.cycles.caustics_refractive = False
-sc.cycles.blur_glossy = 1.0
-sc.cycles.sample_clamp_indirect = 2.0
+sc = F.reset(samples=nums[1], res=(nums[0], nums[0] * 2 // 3))
+sc.cycles.sample_clamp_indirect = 4.0
 objs = F.load(stl, skip=SKIP, material=material)
 parts = [o for o, _ in objs.values()]
+spots = [v.co for o in parts for v in o.data.vertices]          # bound_box still has the size in mm here
+low, high = (Vector([pick(p[k] for p in spots) for k in range(3)]) for pick in (min, max))
+for o in parts:                                          # set down in the middle of the bench
+    o.location = (-(low.x + high.x) / 2, -(low.y + high.y) / 2, -low.z)
 bpy.context.view_layer.update()
-pts = [o.matrix_world @ v.co for o in parts for v in o.data.vertices]      # the meshes are in mm, the objects scale them
-mid = [(min(p[k] for p in pts) + max(p[k] for p in pts)) / 2 for k in (0, 1)]
-for o in parts:
-    o.location = (-mid[0], -mid[1], 0)
-bpy.context.view_layer.update()
-F.studio(floor_z=0, key=1.0)
-turn = Matrix.Rotation(math.radians(AZ - 34), 4, "Z")      # the lights keep their place beside the camera
-for o in sc.collection.objects:
-    if o.type == "LIGHT":
-        o.matrix_world = turn @ Matrix.LocRotScale(o.location, o.rotation_euler, None)
 if "cover" in objs:
     edges(objs["cover"][0])
 if slug == "hts-coil":
-    cut_front(objs["xps_box"][0], -74.9)      # the inside of its front wall
+    cut_front(objs["xps_box"][0], -0.0749)               # the inside of its front wall
+W.table(AZ, (high - low) / 2)
 shown = [o for o, item in objs.values() if REACH is None or item["hi"][0] < REACH]
-F.fit(F.camera((0, 0, 0.1), az=AZ, el=EL, dist=3, lens=70), shown, 0.04)
-F.render(out)
+cam = F.camera((0, 0, 0.1), az=AZ, el=EL, dist=3, lens=60)
+F.fit(cam, shown, 0.05)
+W.focus(cam, (0, 0, (high.z - low.z) * 0.4), 9.0)
+bpy.ops.wm.save_as_mainfile(filepath=str(Path(out).resolve()), compress=True)
+print("saved", out, flush=True)

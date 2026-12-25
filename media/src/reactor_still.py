@@ -15,6 +15,10 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from surfaces import mat, panels  # noqa: E402
+
 src, out, *rest = sys.argv[sys.argv.index("--") + 1:]
 W, H, SAMPLES = (int(x) for x in (rest or (1920, 1080, 160)))
 g = json.loads(Path(src).read_text())
@@ -33,113 +37,6 @@ sc = bpy.context.scene
 
 
 # ---- materials ----
-def mat(name, color, metal=0.0, rough=0.5, rvar=0.0, rscale=3.0, cvar=0.0, cscale=1.0, bump=0.0, bscale=60.0,
-        stretch=(1, 1, 1), island=0.0, bevel=0.0):
-    """One surface. rvar/cvar: patches of roughness and tone. bump: fine grain. island: tone change from part to part."""
-    m = bpy.data.materials.new(name)
-    m.use_nodes = True
-    nt = m.node_tree
-    b = nt.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = (*color, 1)
-    b.inputs["Metallic"].default_value = metal
-    b.inputs["Roughness"].default_value = rough
-    new, link = nt.nodes.new, nt.links.new
-    tc, mp, info = new("ShaderNodeTexCoord"), new("ShaderNodeMapping"), new("ShaderNodeObjectInfo")
-    mp.inputs["Scale"].default_value = stretch
-    link(tc.outputs["Object"], mp.inputs[0])
-
-    def noise(scale, detail=6):
-        n = new("ShaderNodeTexNoise")
-        n.noise_dimensions = "4D"
-        n.inputs["Scale"].default_value, n.inputs["Detail"].default_value = scale, detail
-        link(mp.outputs[0], n.inputs["Vector"])
-        w = new("ShaderNodeMath")
-        w.operation = "MULTIPLY"
-        w.inputs[1].default_value = 90.0
-        link(info.outputs["Random"], w.inputs[0])
-        link(w.outputs[0], n.inputs["W"])
-        return n.outputs[0]
-
-    def span(v, lo, hi, a=0.32, c=0.68):
-        r = new("ShaderNodeMapRange")
-        for i, x in enumerate((a, c, lo, hi)):
-            r.inputs[i + 1].default_value = x
-        link(v, r.inputs[0])
-        return r.outputs[0]
-
-    if rvar:
-        link(span(noise(rscale), max(0.03, rough - rvar), min(1, rough + rvar)), b.inputs["Roughness"])
-    if cvar or island:
-        hsv = new("ShaderNodeHueSaturation")
-        hsv.inputs["Color"].default_value = (*color, 1)
-        v = span(noise(cscale), 1 - cvar, 1 + cvar)
-        if island:
-            geo, mul = new("ShaderNodeNewGeometry"), new("ShaderNodeMath")
-            mul.operation = "MULTIPLY"
-            link(span(geo.outputs["Random Per Island"], 1 - island, 1 + island, 0, 1), mul.inputs[0])
-            link(v, mul.inputs[1])
-            v = mul.outputs[0]
-        link(v, hsv.inputs["Value"])
-        link(hsv.outputs[0], b.inputs["Base Color"])
-    last = None
-    if bevel:
-        bv = new("ShaderNodeBevel")
-        bv.samples = 4
-        bv.inputs["Radius"].default_value = bevel
-        last = bv.outputs[0]
-        link(last, b.inputs["Normal"])
-    if bump:
-        bp = new("ShaderNodeBump")
-        bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = bump, 0.004
-        link(noise(bscale, 8), bp.inputs["Height"])
-        if last:
-            link(last, bp.inputs["Normal"])
-        link(bp.outputs[0], b.inputs["Normal"])
-    return m
-
-
-def panels(m, size, gap, depth, axis="xz", holes=0.0):
-    """Joint lines between cast panels, and the holes the formwork ties leave."""
-    nt = m.node_tree
-    new, link = nt.nodes.new, nt.links.new
-    b = nt.nodes["Principled BSDF"]
-    tc, sp = new("ShaderNodeTexCoord"), new("ShaderNodeSeparateXYZ")
-    link(tc.outputs["Object"], sp.inputs[0])
-
-    def op(kind, a, c=0.0):
-        n = new("ShaderNodeMath")
-        n.operation = kind
-        for i, v in enumerate((a, c)):
-            if isinstance(v, (int, float)):
-                n.inputs[i].default_value = v
-            else:
-                link(v, n.inputs[i])
-        return n.outputs[0]
-
-    def edge(coord, pitch):                     # metres to the nearest joint
-        return op("MULTIPLY", op("SUBTRACT", 0.5, op("ABSOLUTE", op("SUBTRACT", op("FRACT", op("DIVIDE", coord, pitch)), 0.5))), pitch)
-
-    u, v = (sp.outputs["XYZ".index(a.upper())] for a in axis)
-    eu, ev = edge(u, size[0]), edge(v, size[1])
-    line = op("LESS_THAN", op("MINIMUM", eu, ev), gap)
-    if holes:
-        hu, hv = op("SUBTRACT", eu, size[0] * 0.22), op("SUBTRACT", ev, size[1] * 0.25)
-        d = op("SQRT", op("ADD", op("MULTIPLY", hu, hu), op("MULTIPLY", hv, hv)))
-        line = op("MAXIMUM", line, op("LESS_THAN", d, holes))
-    old = b.inputs["Base Color"].links
-    mix = new("ShaderNodeMix")
-    mix.data_type = "RGBA"
-    mix.blend_type = "MULTIPLY"
-    link(op("MULTIPLY", line, depth), mix.inputs[0])
-    if old:
-        link(old[0].from_socket, mix.inputs[6])
-    else:
-        mix.inputs[6].default_value = b.inputs["Base Color"].default_value
-    mix.inputs[7].default_value = (0.12, 0.12, 0.12, 1)
-    link(mix.outputs[2], b.inputs["Base Color"])
-    return m
-
-
 def glow(name, color, power):
     m = bpy.data.materials.new(name)
     m.use_nodes = True

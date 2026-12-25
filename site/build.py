@@ -43,7 +43,7 @@ EXPERIMENTS = {
                  "around a bad spot. The other one is insulated and has to be shut off before it burns.",
                  "The coil in its foam box, with the electronics beside it", "About C${} in parts."),
     "glow-paschen": ("Glow discharge",
-                     "This measures the voltage it takes to make air, argon and helium glow. The gas sits between two metal discs in a glass tube, and a pump and valves set the pressure.",
+                     "This measures the voltage it takes to make air, argon and helium glow. The gas is between two metal discs in a glass tube, and a pump and valves set the pressure.",
                      "The glass tube under its cover, with the circuit boards in front", "About C${} in parts."),
     "mirror-probe": ("Magnetic mirror",
                      "We put a strong magnet at each end of the glow discharge tube, and a probe slides along it to measure how hot and dense the glow is.",
