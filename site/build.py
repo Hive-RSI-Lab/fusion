@@ -8,7 +8,7 @@ public content can appear. Numbers are parsed from the result files; when a
 file changes shape the build stops instead of showing a stale number.
 Needs Python 3.9+ and Pillow.
 """
-import argparse, csv, datetime, hashlib, html, io, os, re, shutil, subprocess, sys
+import argparse, csv, datetime, hashlib, html, io, json, os, re, shutil, subprocess, sys
 
 from PIL import Image
 
@@ -16,7 +16,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 GITHUB = "https://github.com/Hive-RSI-Lab/fusion"
 MAX_IMG = 400 * 1024          # site check: no image over 400 KB
 MAX_VIDEO = 24 * 1024 * 1024  # Cloudflare Pages: 25 MiB per file
-PROGRESS_ROWS = 6
+PROGRESS_ROWS = 4
+FLOWS = ("No flow", "Slower flow", "Faster flow")
 PASS = 3  # electricity made for each unit used, from the gate in reactor/scan.md
 NUMBERS = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}
 
@@ -250,11 +251,22 @@ def linked(text):
 
 
 def progress(repo):
-    """(date, paragraphs) from site/progress.md, newest first."""
+    """The newest entries in site/progress.md, newest first: the date, the picture under it and the words."""
     parts = re.split(r"^## (\d{4}-\d\d-\d\d)\s*$", repo.text("site/progress.md"), flags=re.M)[1:]
-    days = [(datetime.date.fromisoformat(d), [" ".join(x.split()) for x in body.strip().split("\n\n") if x.strip()])
-            for d, body in zip(parts[::2], parts[1::2])]
-    return sorted(need(days, "dated headings in site/progress.md"), reverse=True)[:PROGRESS_ROWS]
+    out = []
+    for day, body in zip(parts[::2], parts[1::2]):
+        alt, path = need(re.search(r"^!\[(.+)\]\((\S+)\)\s*$", body, re.M), f"a picture under {day} in site/progress.md").groups()
+        words = re.sub(r"^!\[.*$", "", body, flags=re.M).split("\n\n")
+        out.append(dict(day=datetime.date.fromisoformat(day), alt=alt, path=path, words=[" ".join(x.split()) for x in words if x.strip()]))
+    return sorted(need(out, "dated headings in site/progress.md"), key=lambda x: x["day"], reverse=True)[:PROGRESS_ROWS]
+
+
+def ripples(repo, path):
+    """How the longest ripple of the pinch grew in each run, as (flow speed, [(time in ns, size in % of the radius)]).
+    Every run is cut where the shortest one stopped."""
+    runs = json.loads(repo.text(path))
+    stop = min(r["t"][-1] for r in runs)
+    return [(r["Vs"], [(1e9 * r["tA"] * t, 100 * a) for t, a in zip(r["t"], r["A_m"]["1"]) if t <= stop]) for r in runs]
 
 
 # ---------------------------------------------------------------- images
@@ -325,6 +337,33 @@ def dots(caption, rows, top, ticks, note):
     return "".join(out) + scale(ticks, top) + f'<p class="note">{esc(note)}</p></figure>'
 
 
+def lines(title, below, alt, runs, names, top, ticks, end, marks):
+    """One line per run. runs are (key, points), names are (key, name at the end of its lines)."""
+    keys = [k for k, _ in names]
+    out = [f'<div class="lines" role="img" aria-label="{esc(alt)}"><p class="title">{esc(title)}</p><div class="area">']
+    out += [f'<span class="level" style="bottom:{100 * t / top:.2f}%"><i>{t}</i></span>' for t in ticks]
+    out += [f'<span class="time" style="left:{100 * t / end:.2f}%">{t}</span>' for t in marks]
+    out.append('<svg viewBox="0 0 1000 1000" preserveAspectRatio="none">')
+    for key, points in sorted(runs, key=lambda r: keys.index(r[0])):
+        path = " ".join(f"{1000 * x / end:.0f},{1000 - 1000 * y / top:.0f}" for x, y in points)
+        out.append(f'<polyline class="l{keys.index(key)}" points="{path}"/>')
+    out.append("</svg>")
+    for key, name in names:
+        last = [points[-1][1] for k, points in runs if k == key]
+        out.append(f'<span class="end" style="bottom:{100 * (min(last) + max(last)) / 2 / top:.2f}%">{esc(name)}</span>')
+    return "".join(out) + f'</div><p class="below">{esc(below)}</p></div>'
+
+
+def growth(runs, peaks, alt):
+    """The graph of ripples(), once its peaks agree with the table in the run's README."""
+    drawn = sorted((v, max(y for _, y in points)) for v, points in runs)
+    said = sorted((v, y) for v, values in peaks for y in values)
+    need(len(drawn) == len(said) and all(v == u and abs(y - z) < 0.06 for (v, y), (u, z) in zip(drawn, said)) or None,
+         "the same peaks in the pinch results and their README")
+    return lines("How the longest ripple grew, in % of the column’s radius", "Time in billionths of a second. Each line is one run.",
+                 alt, runs, list(zip([v for v, _ in peaks], FLOWS)), 7, range(0, 7, 2), max(points[-1][0] for _, points in runs), range(0, 31, 10))
+
+
 def scale(ticks, top):
     spans = "".join(f'<span style="left:{100 * t / top:.2f}%">{t}</span>' for t in ticks)
     return f'<div class="row scale" aria-hidden="true"><span class="name"></span><span class="track">{spans}</span><span class="val"></span></div>'
@@ -379,11 +418,13 @@ def page(ctx):
     w(f'<main>\n<div class="wrap top"><h1>Fusion lab</h1><p>{ABOUT}</p></div>\n'
       f'<img class="front" src="{hero["src"]}" width="{hero["w"]}" height="{hero["h"]}" fetchpriority="high" alt="{esc(hero["alt"])}">\n')
 
-    w('<section class="wrap" id="progress"><h2>Progress</h2><dl class="days">')
-    for day, paras in ctx["progress"]:
-        body = "".join(f"<p>{linked(x)}</p>" for x in paras) if len(paras) > 1 else linked(paras[0])
-        w(f'<div><dt><time datetime="{day.isoformat()}">{day.strftime("%B")} {day.day}</time></dt><dd>{body}</dd></div>')
-    w('</dl></section>\n')
+    w('<section class="wrap" id="progress"><h2>Progress</h2>')
+    for i, x in enumerate(ctx["progress"]):
+        day = f'<time datetime="{x["day"].isoformat()}">{x["day"].strftime("%B")} {x["day"].day}</time>'
+        words = "".join(f"<p>{linked(t)}</p>" for t in x["words"])
+        w(f'{"<div class=strip>" if i == 1 else ""}<figure class="{"day" if i else "day pair"}" style="--shape:{x["shape"]:.3f}">'
+          f'{x["html"]}<figcaption>{day}{words}</figcaption></figure>')
+    w(("</div>" if len(ctx["progress"]) > 1 else "") + '</section>\n')
 
     over = {name: about(e, 10) for name, e in ctx["bench"].items()}
     need(best["heaters"] < best["heaters_pass"] <= p["heaters"] or None, "a closest design that passes with ARC 2026's heaters")  # the page says so
@@ -413,7 +454,7 @@ def page(ctx):
     still, slow, fast = [v for v, _ in ctx["pinch"]]
     need(still == 0 and slow < fast or None, "runs at no flow, a slower and a faster one")
     w(dots("How big the longest ripple gets, in % of the column’s radius",
-           list(zip(("No flow", "Slower flow", "Faster flow"), [runs for _, runs in ctx["pinch"]])), 8, range(0, 9, 2),
+           list(zip(FLOWS, [runs for _, runs in ctx["pinch"]])), 8, range(0, 9, 2),
            "Each dot is one run."))
     w('</div></section>\n')
 
@@ -474,6 +515,13 @@ def main():
     for x in ctx["experiments"]["picks"]:
         x["im"] = image(x["img"], EXPERIMENTS[x["slug"]][2], 1500) if x["img"] else None
 
+    for x in ctx["progress"]:
+        if x["path"].endswith(".json"):
+            x.update(html=growth(ripples(repo, x["path"]), ctx["pinch"], x["alt"]), shape=1.5)
+        else:
+            im = image(x["path"], x["alt"], 1500)
+            x.update(html=f'<img src="{im["src"]}" width="{im["w"]}" height="{im["h"]}" alt="{esc(im["alt"])}" loading="lazy">', shape=im["w"] / im["h"])
+
     video, poster, cap = FILM
     data = repo.read(video)
     if len(data) > MAX_VIDEO:
@@ -483,7 +531,7 @@ def main():
         f.write(data)
     ctx["film"] = dict(src=film, poster=image(poster, "", 1920)["src"], cap=cap)
 
-    used = {HERO[0], poster} | {x[0] for x in FUSOR_PICTURES + BOARDS}
+    used = {HERO[0], poster} | {x[0] for x in FUSOR_PICTURES + BOARDS} | {x["path"] for x in ctx["progress"]}
     for f in repo.files:
         if (f.startswith(("media/", "reactor/")) and re.search(r"\.(jpe?g|png|webp|mp4|webm)$", f, re.I)
                 and f not in used and f != video and not f.endswith(("_top.jpg", "_top.png"))):

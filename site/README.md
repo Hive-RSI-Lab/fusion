@@ -14,7 +14,7 @@ It needs Python 3.9 or later and Pillow.
 
 Only files committed on the ref are read, so nothing local or uncommitted can end up on the page.
 
-- Progress comes from `progress.md`, which is written by hand. When something finishes, add a dated heading at the top with a sentence or two about it. The page shows the six newest.
+- Progress comes from `progress.md`, which is written by hand. When something finishes, add a dated heading at the top, then a picture and a line or two about it. The page shows the four newest, and the build stops if one has no picture. The pinch results file is drawn as a graph.
 - The numbers and graphs are read from `reactor/plant.md`, `reactor/benchmark.md`, `reactor/scan.md`, `sim/runs/sfs_m0/README.md`, `fusor/BUILD.md`, `fusor/INTERFACES.md`, `demos/README.md` and each experiment's `BOM.csv`. If one of them changes shape, the build stops and names it.
 - The pictures, their captions and the experiments are listed at the top of `build.py`. A new picture stays off the page until it's added there, and the build prints the name of each one it leaves off.
 - The rest of the text is in `page()` in `build.py`, and the look is in `style.css`.
