@@ -410,7 +410,7 @@ def draw(p):
     s.put("C71", t.left(6), "down")
     divider(s, u["6"], "R53", "R54", "C63")
     s.put("C61", (41, 14), "down")
-    s.note(f"2.5 V x 22k / 25.48k = {OVP:.2f} V.  That is 44 kV at the output.", "kV limit: R51 (R_OVP)")
+    s.note(f"2.5 V x 22k / 25.48k = {OVP:.2f} V.  That is 44 kV at the output,\nbecause the kV reading comes out 2 % low.", "kV limit: R51 (R_OVP)")
     s.note("Trips when the bus passes 31.5 V + 0.28 V for each mA of load.\nIt works even if the kV reading has failed.", "Bus limit: R53 (R_BUSOVP)")
 
     s = p.section("oc", "16  Over-current and low 12 V trips", "Low voltage. Any of these pulls TRIP_N low too.")
