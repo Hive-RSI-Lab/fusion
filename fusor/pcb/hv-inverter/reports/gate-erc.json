@@ -1,0 +1,72 @@
+{
+  "script": "gate",
+  "gate": "erc",
+  "phase": "P4",
+  "tool": "erc",
+  "input": "kicad/hv-inverter.kicad_sch",
+  "input_digest": "sexpr_no_uuid:df5d79603bb5da5887b68a7d244fe8f2c6ab79238ff4f7c31705077f1d1aff3c",
+  "status": "pass",
+  "criteria": {
+    "fail_severities": [
+      "error",
+      "warning"
+    ],
+    "max_count": 0
+  },
+  "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+  },
+  "failing_count": 0,
+  "failing": [],
+  "warnings_count": 0,
+  "warnings": [
+    "pin_types_sparse: 111 of the 136 pins on the 16 ICs are typed passive, so ERC compared only the other 25: run lib_pin_types with the parts' datasheet extracts (parts/<lcsc>.json), or review those pins in the netlist",
+    "pin_types_sparse: every one of drawn:EL357N's 4 pins is typed passive, so ERC can't check that part: run lib_pin_types with its datasheet extract",
+    "pin_types_sparse: every one of drawn:SG3525AP013TR's 16 pins is typed passive, so ERC can't check that part: run lib_pin_types with its datasheet extract",
+    "pin_types_sparse: every one of drawn:TL431AIDBZR's 3 pins is typed passive, so ERC can't check that part: run lib_pin_types with its datasheet extract"
+  ],
+  "input_hashes": {
+    "sch": "sexpr_no_uuid:df5d79603bb5da5887b68a7d244fe8f2c6ab79238ff4f7c31705077f1d1aff3c",
+    "pro": "json_canonical:a72b7ec4892a6c44cffbdfc168ff439b848398fd954f0f86200d0c3dc14b7816"
+  },
+  "pin_types": {
+    "symbols": 25,
+    "pins": 182,
+    "passive": 157,
+    "typed": 25,
+    "untyped": [
+      "drawn:2N7002",
+      "drawn:BAT54S_215",
+      "drawn:BH254V-20P",
+      "drawn:C3D1U506KFAA382",
+      "drawn:EL357N",
+      "drawn:FC-SE2920D-100M-60A",
+      "drawn:IPP045N10N3G",
+      "drawn:IRFB4110PBF",
+      "drawn:KF142V-5.08-4P",
+      "drawn:LBAT54ALT1G",
+      "drawn:SG3525AP013TR",
+      "drawn:TL431AIDBZR"
+    ],
+    "warning": "pin_types_sparse: 111 of the 136 pins on the 16 ICs are typed passive, so ERC compared only the other 25: run lib_pin_types with the parts' datasheet extracts (parts/<lcsc>.json), or review those pins in the netlist",
+    "untyped_warnings": [
+      "pin_types_sparse: every one of drawn:EL357N's 4 pins is typed passive, so ERC can't check that part: run lib_pin_types with its datasheet extract",
+      "pin_types_sparse: every one of drawn:SG3525AP013TR's 16 pins is typed passive, so ERC can't check that part: run lib_pin_types with its datasheet extract",
+      "pin_types_sparse: every one of drawn:TL431AIDBZR's 3 pins is typed passive, so ERC can't check that part: run lib_pin_types with its datasheet extract"
+    ]
+  },
+  "record_result": {
+    "ok": true,
+    "recorded": true,
+    "workspace": ".",
+    "gate": "erc",
+    "status": "pass",
+    "attempts": 5,
+    "inputs": {
+      "sch": "sexpr_no_uuid:df5d79603bb5da5887b68a7d244fe8f2c6ab79238ff4f7c31705077f1d1aff3c",
+      "pro": "json_canonical:a72b7ec4892a6c44cffbdfc168ff439b848398fd954f0f86200d0c3dc14b7816"
+    }
+  }
+}

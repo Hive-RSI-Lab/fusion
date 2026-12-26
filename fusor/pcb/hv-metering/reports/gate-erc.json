@@ -1,0 +1,53 @@
+{
+  "script": "gate",
+  "gate": "erc",
+  "phase": "P4",
+  "tool": "erc",
+  "input": "kicad/hv-metering.kicad_sch",
+  "input_digest": "sexpr_no_uuid:e3823ff997ef13b167510dc5702a50479aba78d0c9a74e84d2db15db9a23163f",
+  "status": "pass",
+  "criteria": {
+    "fail_severities": [
+      "error",
+      "warning"
+    ],
+    "max_count": 0
+  },
+  "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+  },
+  "failing_count": 0,
+  "failing": [],
+  "warnings_count": 0,
+  "warnings": [
+    "all 4 pins of the 1 multi-pin symbols are typed passive, so ERC checked no pin conflicts (its 0/0 says nothing about drivers or outputs): run lib_pin_types with the parts' datasheet extracts (parts/<lcsc>.json), or review the netlist pin by pin"
+  ],
+  "input_hashes": {
+    "sch": "sexpr_no_uuid:e3823ff997ef13b167510dc5702a50479aba78d0c9a74e84d2db15db9a23163f",
+    "pro": "json_canonical:55d134e2df1356f3efee6bd8f77bb9d35e54cf87b117781fdea5be4941b8f205"
+  },
+  "pin_types": {
+    "symbols": 1,
+    "pins": 4,
+    "passive": 4,
+    "typed": 0,
+    "untyped": [
+      "drawn:DB128V-5.08-4P-GN-S"
+    ],
+    "warning": "all 4 pins of the 1 multi-pin symbols are typed passive, so ERC checked no pin conflicts (its 0/0 says nothing about drivers or outputs): run lib_pin_types with the parts' datasheet extracts (parts/<lcsc>.json), or review the netlist pin by pin"
+  },
+  "record_result": {
+    "ok": true,
+    "recorded": true,
+    "workspace": ".",
+    "gate": "erc",
+    "status": "pass",
+    "attempts": 2,
+    "inputs": {
+      "sch": "sexpr_no_uuid:e3823ff997ef13b167510dc5702a50479aba78d0c9a74e84d2db15db9a23163f",
+      "pro": "json_canonical:55d134e2df1356f3efee6bd8f77bb9d35e54cf87b117781fdea5be4941b8f205"
+    }
+  }
+}

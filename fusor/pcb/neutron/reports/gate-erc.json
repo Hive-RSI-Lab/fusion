@@ -1,0 +1,64 @@
+{
+  "script": "gate",
+  "gate": "erc",
+  "phase": "P4",
+  "tool": "erc",
+  "input": "kicad/neutron.kicad_sch",
+  "input_digest": "sexpr_no_uuid:256f2bcaf686867b8537bf9bd7d105cbd4dd344b8a894f1b10c1dfb1801c01b5",
+  "status": "pass",
+  "criteria": {
+    "fail_severities": [
+      "error",
+      "warning"
+    ],
+    "max_count": 0
+  },
+  "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+  },
+  "failing_count": 0,
+  "failing": [],
+  "warnings_count": 0,
+  "warnings": [
+    "pin_types_sparse: 39 of the 51 pins on the 8 ICs are typed passive, so ERC compared only the other 12: run lib_pin_types with the parts' datasheet extracts (parts/<lcsc>.json), or review those pins in the netlist",
+    "pin_types_sparse: every one of drawn:TLC2272AIDR's 8 pins is typed passive, so ERC can't check that part: run lib_pin_types with its datasheet extract"
+  ],
+  "input_hashes": {
+    "sch": "sexpr_no_uuid:256f2bcaf686867b8537bf9bd7d105cbd4dd344b8a894f1b10c1dfb1801c01b5",
+    "pro": "json_canonical:f06d4291b422a886c0a5b5d2238aa3773443ee14e2ea2eef61ba2d383da4787c"
+  },
+  "pin_types": {
+    "symbols": 15,
+    "pins": 73,
+    "passive": 61,
+    "typed": 12,
+    "untyped": [
+      "drawn:3296W-1-103",
+      "drawn:3296W-1-105_C118944",
+      "drawn:3296W-1-205LF_C49190461",
+      "drawn:B4B-XH-A",
+      "drawn:BAT54S_215",
+      "drawn:BAV199LT1G",
+      "drawn:STD3NK80ZT4",
+      "drawn:TLC2272AIDR"
+    ],
+    "warning": "pin_types_sparse: 39 of the 51 pins on the 8 ICs are typed passive, so ERC compared only the other 12: run lib_pin_types with the parts' datasheet extracts (parts/<lcsc>.json), or review those pins in the netlist",
+    "untyped_warnings": [
+      "pin_types_sparse: every one of drawn:TLC2272AIDR's 8 pins is typed passive, so ERC can't check that part: run lib_pin_types with its datasheet extract"
+    ]
+  },
+  "record_result": {
+    "ok": true,
+    "recorded": true,
+    "workspace": ".",
+    "gate": "erc",
+    "status": "pass",
+    "attempts": 2,
+    "inputs": {
+      "sch": "sexpr_no_uuid:256f2bcaf686867b8537bf9bd7d105cbd4dd344b8a894f1b10c1dfb1801c01b5",
+      "pro": "json_canonical:f06d4291b422a886c0a5b5d2238aa3773443ee14e2ea2eef61ba2d383da4787c"
+    }
+  }
+}
