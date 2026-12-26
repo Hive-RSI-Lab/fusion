@@ -477,7 +477,7 @@ def page(ctx):
     for x in d["picks"]:
         name, text, _, price = EXPERIMENTS[x["slug"]]
         w(f'<div class="test">{picture(x["im"]) if x["im"] else "<div></div>"}<div><h3><a href="{GITHUB}/tree/main/demos/{x["slug"]}">{esc(name)}</a></h3>'
-          f'<p>{esc(text)} {esc(price.format(about(x["cost"], 100)))} <a href="{GITHUB}/blob/main/demos/{x["slug"]}/safety.md">Safety plan</a></p></div></div>')
+          f'<p>{esc(text)} {esc(price.format(about(x["cost"], 100)))}</p><p><a class="go" href="{GITHUB}/blob/main/demos/{x["slug"]}/safety.md">Safety plan</a></p></div></div>')
     w('</div></section>\n</main>\n')
     w(f'<footer><div class="wrap"><a href="{GITHUB}">GitHub</a>'
       + f'<a href="{GITHUB}/blob/main/LICENSE">MIT licence</a></div></footer>\n</body>\n</html>\n')
@@ -486,7 +486,7 @@ def page(ctx):
 
 def page_404():
     return (head("Page not found") + '<body class="missing">\n' + header("/") +
-            '<main class="wrap"><h1>Page not found</h1><p><a href="/">Go to the front page</a></p></main>\n</body>\n</html>\n')
+            '<main class="wrap"><h1>Page not found</h1><p><a class="go" href="/">Front page</a></p></main>\n</body>\n</html>\n')
 
 
 def main():
