@@ -480,7 +480,7 @@ def page(ctx):
           f'<p>{esc(text)} {esc(price.format(about(x["cost"], 100)))}</p><p><a class="go" href="{GITHUB}/blob/main/demos/{x["slug"]}/safety.md">Safety plan</a></p></div></div>')
     w('</div></section>\n</main>\n')
     w(f'<footer><div class="wrap"><a href="{GITHUB}">GitHub</a>'
-      + f'<a href="{GITHUB}/blob/main/LICENSE">MIT licence</a></div></footer>\n</body>\n</html>\n')
+      + f'<a href="{GITHUB}/blob/main/LICENSE">MIT licence</a><a href="https://hivelab.ca">Designed with the Hive</a></div></footer>\n</body>\n</html>\n')
     return "".join(out)
 
 
