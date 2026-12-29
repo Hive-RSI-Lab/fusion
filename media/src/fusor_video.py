@@ -1,9 +1,10 @@
-"""Assembly animation frames: parts fly in by build order, orbit, then a section with the grid glow.
+"""The fusor going together in build order, as stop motion in the workshop.
 
-blender -b -P media/src/fusor_video.py -- STL_DIR FRAMES_DIR [frame ...]
-Without frame numbers every missing frame is rendered (safe to re-run). fusor_video.sh runs this and makes the mp4.
+blender -b --factory-startup -P media/src/fusor_video.py -- STL_DIR OUT.blend [WIDTH] [SAMPLES]
+
+Saves the scene with one frame per pose. Next to it goes a .txt that says how many beats each pose is held:
+fusor_video.sh draws the poses and turns the two into the film.
 """
-import math
 import sys
 from pathlib import Path
 
@@ -13,174 +14,156 @@ from mathutils import Vector
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fusor_scene as F  # noqa: E402
-
-FPS = 24
-END = 32.0
-CUT = 24.5                 # seconds: the section view starts
-FLY = 0.9                  # seconds one part takes to arrive
-# (start, last arrival, groups) in build order
-PHASES = [(0.3, 3.0, ("stand",)), (3.0, 5.5, ("chamber",)), (5.5, 10.0, ("port", "pump", "detector")),
-          (10.0, 13.5, ("hv", "tank")), (13.5, 17.5, ("cage",)), (17.5, 19.3, ("control",))]
+import workshop as W  # noqa: E402
 
 args = sys.argv[sys.argv.index("--") + 1:]
-stl, out = args[0], Path(args[1])
-only = [int(a) for a in args[2:]]
-out.mkdir(parents=True, exist_ok=True)
+stl, out = args[0], Path(args[1]).resolve()
+nums = [int(a) for a in args[2:]]
+width, samples = nums + [1600, 64][len(nums):]
 
-sc = F.reset(samples=32)
+sc = F.reset(samples=samples, res=(width, width * 9 // 16))
 sc.render.use_persistent_data = True
-F.studio()
-whole = F.load(stl)
-half = F.load(stl, section=True)
-for n, (o, i) in list(half.items()):
-    if not i["cut"]:
-        bpy.data.objects.remove(o)
-        del half[n]
+sc.render.use_overwrite = False                          # a second run draws only what is missing
+objs = F.load(stl)
+
+
+def made(build):
+    """Every object one call puts in the scene, in the order it made them."""
+    n = len(sc.collection.objects)
+    build()
+    return list(sc.collection.objects)[n:]
+
+
+bpy.data.objects.remove(objs.pop("rough_pump")[0])
+bolts, pump, lines = made(W.bolts), made(W.pump), made(W.cables)
+ball, hv_cable, switches = made(W.ball), made(W.hv_cable), made(W.switches)
+cords = [o for o in lines if o.type == "CURVE"]
+hose = [o for o in lines if o not in cords]
+W.open_door(objs)
+W.room()
 bpy.context.view_layer.update()
 
-
-def centre(o):
-    return sum((Vector(c) for c in o.bound_box), Vector()) / 8
-
-
-def start_offset(name, group, c):
-    if group == "stand":
-        return Vector((0, 0, 1.3))
-    if group in ("chamber", "hv"):
-        return Vector((0, 0, 1.0))
-    if group == "tank":
-        return Vector((1.1, 0, 0.2))
-    if group == "control":
-        return Vector((0.9, -0.4, 0))
-    if name == "cage_frame":
-        return Vector((0, 0, 2.2))
-    if name == "door":
-        return Vector((0, -1.3, 0))
-    if group == "cage":
-        if name == "panel_top":
-            return Vector((0, 0, 1.3))
-        return Vector((c.x, c.y, 0)).normalized() * 1.1
-    d = c.normalized()
-    return Vector((0, -1.0, 0)) if d.z < -0.5 else d * 0.8
+part = lambda *names: [objs[n][0] for n in names]
+group = lambda *groups: [o for o, i in objs.values() if i["group"] in groups]
+hold = {}                                                # pose -> beats, where it is more than one
+used, now = set(), 1
 
 
-parts = []                 # (object, arrival start, offset)
-for t0, t1, groups in PHASES:
-    group_parts = [(n, o, i) for n, (o, i) in whole.items() if i["group"] in groups]
-    group_parts.sort(key=lambda p: (groups.index(p[2]["group"]), centre(p[1]).z if p[2]["group"] == "stand" else 0))
-    step = (t1 - t0 - FLY) / max(1, len(group_parts) - 1)
-    for k, (n, o, i) in enumerate(group_parts):
-        parts.append((o, t0 + k * step, start_offset(n, i["group"], centre(o))))
+def show(things, first):
+    for o in things:
+        assert o.name not in used, o.name
+        used.add(o.name)
+        if first > 1:
+            o.hide_render = True
+            o.keyframe_insert("hide_render", frame=1)
+        o.hide_render = False
+        o.keyframe_insert("hide_render", frame=first)
 
 
-def view(az, el, groups):
-    """Camera pose (az, el, target, dist) that frames the finished parts of these groups."""
-    shown = [o for o, i in whole.values() if i["group"] in groups]
-    for o, _ in whole.values():
-        o.hide_render = o not in shown
-    cam = F.camera((0, 0, -0.3), az, el, 5.0, lens=65)
-    F.fit(cam, shown, margin=0.12)
-    bpy.context.view_layer.update()
-    forward = cam.matrix_world.to_quaternion() @ Vector((0, 0, -1))
-    return az, el, cam.location + forward * 5.0, 5.0
+def move(things, offset, poses=3, step=None):
+    """Bring parts in from an offset, slower as they arrive. The next part starts `step` poses later."""
+    global now
+    show(things, now)
+    home = [o.location.copy() for o in things]
+    for k in range(poses):
+        left = (1 - k / (poses - 1)) ** 1.7
+        for o, at in zip(things, home):
+            o.location = at + Vector(offset) * left
+            o.keyframe_insert("location", frame=now + k)
+    now += poses if step is None else step
 
 
-STAND, VAC = ("stand",), ("stand", "chamber", "port", "pump", "detector")
-ALL = VAC + ("hv", "tank", "cage", "control")
-KEYS = [(0.0, view(-28, 18, STAND)), (3.0, view(-18, 20, STAND + ("chamber",))),
-        (5.5, view(-6, 22, VAC)), (10.0, view(8, 22, VAC)), (13.5, view(20, 19, VAC + ("hv", "tank"))),
-        (17.5, view(28, 17, ALL)), (19.5, view(31, 17, ALL)), (CUT, view(66, 16, ALL))]
-
-# the glow: a ball of emission that fades out from the grid centre
-grid_c = whole["grid"][0].matrix_world @ centre(whole["grid"][0])    # STL units are mm
-radius = max(whole["grid"][0].dimensions) / 2
-bpy.ops.mesh.primitive_uv_sphere_add(radius=radius * 1.15, location=grid_c, segments=48, ring_count=24)
-glow = bpy.context.object
-gm = bpy.data.materials.new("glow")
-gm.use_nodes = True
-nt = gm.node_tree
-nt.nodes.remove(nt.nodes["Principled BSDF"])
-tc = nt.nodes.new("ShaderNodeTexCoord")
-length = nt.nodes.new("ShaderNodeVectorMath")
-length.operation = "LENGTH"
-nt.links.new(tc.outputs["Object"], length.inputs[0])
-fall = nt.nodes.new("ShaderNodeMapRange")
-fall.inputs["From Min"].default_value, fall.inputs["From Max"].default_value = radius * 1.1, 0.0
-nt.links.new(length.outputs["Value"], fall.inputs["Value"])
-curve = nt.nodes.new("ShaderNodeMath")
-curve.operation = "POWER"
-curve.inputs[1].default_value = 3.0
-nt.links.new(fall.outputs[0], curve.inputs[0])
-power = nt.nodes.new("ShaderNodeMath")
-power.operation = "MULTIPLY"
-nt.links.new(curve.outputs[0], power.inputs[0])
-emit = nt.nodes.new("ShaderNodeEmission")
-emit.inputs["Color"].default_value = (0.45, 0.12, 1.0, 1)
-nt.links.new(power.outputs[0], emit.inputs["Strength"])
-nt.links.new(emit.outputs[0], nt.nodes["Material Output"].inputs["Volume"])
-glow.data.materials.append(gm)
+def place(things, poses=1):
+    """Put small parts straight where they go, a share of them per pose."""
+    global now
+    for k in range(poses):
+        show(things[k::poses], now + k)
+    now += poses
 
 
-def point(name, loc, color):
-    li = bpy.data.lights.new(name, "POINT")
-    li.color, li.shadow_soft_size = color, 0.008
-    o = bpy.data.objects.new(name, li)
-    sc.collection.objects.link(o)
-    o.location = loc
-    return o
+def grow(curves, poses):
+    global now
+    show(curves, now)
+    for k in range(poses):
+        for o in curves:
+            o.data.bevel_factor_end = (k + 1) / poses
+            o.data.keyframe_insert("bevel_factor_end", frame=now + k)
+    now += poses
 
 
-spill = point("spill", grid_c, (0.62, 0.35, 1.0))
-studio_lights = [(o, o.data.energy) for o in sc.collection.objects if o.type == "LIGHT" and o != spill]
-floor = bpy.data.objects["floor"]
+def cut(name, shown, az, el, lens, margin, focus, stop):
+    """A new fixed camera from this pose on."""
+    if sc.camera:
+        hold[now - 1] = 7
+    sc.camera = None
+    cam = F.camera((0, 0, -0.2), az=az, el=el, dist=4, lens=lens)
+    F.fit(cam, shown, margin)
+    W.focus(cam, focus, stop)
+    sc.timeline_markers.new(name, frame=now).camera = cam
 
 
-def smooth(x):
-    x = min(1.0, max(0.0, x))
-    return x * x * (3 - 2 * x)
+# the stand, the pumps and the chamber
+cut("stand", group("stand", "chamber", "pump"), 30, 10, 60, 0.12, (0, -0.15, -0.2), 4.0)
+now += 1                                                 # the empty floor
+for n in ("leg3", "leg4", "leg1", "leg2"):
+    move(part(n), (0, 0, 0.45), 3, 2)
+now += 1
+move(part("shelf"), (0, -0.7, 0), 4)
+move(part("top_plate"), (0, 0, 0.5), 4)
+move(pump, (0, -0.8, 0), 5)
+place(part("saddle1", "saddle2", "saddle3", "saddle4"), 2)
+move(part("cross"), (0, 0, 0.55), 5)
 
+# the ports, close by
+cut("chamber", group("chamber", "port", "hv", "detector"), 36, 17, 70, 0.03, (0.05, -0.16, 0.03), 5.6)
+now += 1
+for n, off in (("reducer-X", (-0.4, 0, 0)), ("reducer+Y", (0, 0.4, 0)), ("reducer-Z", (0, 0, -0.35)), ("reducer+X", (0.4, 0, 0)),
+               ("blank-Y", (0, -0.45, 0)), ("reducer+Z", (0, 0, 0.4))):
+    move(part(n), off, 3, 2)
+now += 1
+for k in (1, 2, 5, 0, 3, 4):                             # 16 bolts and 16 nuts a flange
+    place(bolts[32 * k:32 * k + 32], 2)
+move(part("turbo"), (0, 0, -0.35), 3, 2)
+move(part("turbo_band"), (0, -0.4, 0), 3, 2)
+move(part("hv_feedthrough", "hv_pin", "coupler", "stalk_rod", "stalk_sleeve", "grid"), (0, 0, 0.62), 8)
+move(part("ft_collar"), (0, 0, 0.35), 3)
+move(part("ft_collar_lead"), (0, 0, 0.35), 3)
+move(ball, (0, 0, 0.3), 3)
+move(part("gauge_tee"), (-0.35, 0, 0), 3, 2)
+move(part("kf16_pirani", "pirani"), (-0.35, 0, 0), 3, 2)
+move(part("kf16_cdg", "cdg"), (0, 0, 0.35), 3)
+place(bolts[192:], 2)
+rest = [n for n, (o, i) in objs.items() if i["group"] == "port" and o.name not in used]
+for n in rest:
+    o = objs[n][0]
+    mid = sum((Vector(c) for c in o.bound_box), Vector()) / 8
+    axis = max(range(3), key=lambda k: abs(mid[k]))
+    move([o], [0.35 * (1 if mid[k] > 0 else -1) if k == axis else 0 for k in range(3)], 3, 2)
+now += 1
+move(part("moderator", "he3_tube"), (0.25, -0.35, 0), 4)
 
-def pose(t):
-    if t >= CUT:
-        u = smooth((t - CUT) / (END - 1.0 - CUT))
-        az, el = -4 + 18 * u, 9 - 3 * u
-        target = Vector((0, 0, 0.03)).lerp(grid_c, u)
-        return az, el, target, 1.62 - 0.92 * u
-    for (ta, a), (tb, b) in zip(KEYS, KEYS[1:]):
-        if ta <= t <= tb:
-            u = (t - ta) / (tb - ta)
-            u = u if ta >= 19.5 else smooth(u)
-            return a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2].lerp(b[2], u), a[3] + (b[3] - a[3]) * u
+# the cage goes over it
+cut("cage", group("stand", "chamber", "pump", "cage", "tank", "control"), 15, 10, 50, 0.06, (0, -0.4, 0), 5.6)
+now += 1
+move(hose, (0, -0.5, 0), 4)
+grow(cords, 6)
+move(part("tank_body"), (0.9, 0, 0), 4)
+move(part("tank_lid", "bushing"), (0, 0, 0.5), 3)
+grow(hv_cable, 5)
+move(part("cage_frame"), (0, 0, 1.9), 7)
+for n, off in (("panel+Y", (0, 0.5, 0)), ("panel-X", (-0.5, 0, 0)), ("panel+X", (0.5, 0, 0)), ("panel_top", (0, 0, 0.5)),
+               ("panel-Y_left", (0, -0.5, 0)), ("panel-Y_right", (0, -0.5, 0)), ("panel-Y_over", (0, -0.5, 0)), ("door", (0, -0.6, 0))):
+    move(part(n), off, 3, 2)
+now += 1
+move(part("encl_base"), (0.2, -0.6, 0), 4)
+move(part("encl_lid") + switches, (0.1, -0.4, 0.1), 3)
+last = now - 1
+hold[last] = 25
 
-
-def set_frame(t):
-    section = t >= CUT
-    for o, t0, off in parts:
-        u = min(1.0, max(0.0, (t - t0) / FLY))
-        o.location = off * (1 - u) ** 3
-        o.hide_render = t < t0
-    for n, (o, i) in whole.items():
-        if section:
-            o.hide_render = i["group"] in ("cage", "tank", "control", "detector") or n in ("blank-Y", "saddle4") or n in half
-    for o, _ in half.values():
-        o.hide_render = not section
-    floor.hide_render = section
-    for o, energy in studio_lights:
-        o.data.energy = energy * (0.5 if section else 1.0)
-    ramp = smooth((t - (CUT + 1.5)) / 3.0) * (1 + 0.06 * math.sin(t * 9.0))
-    glow.hide_render = spill.hide_render = not (section and ramp > 0)
-    power.inputs[1].default_value = 2500.0 * ramp
-    spill.data.energy = 0.08 * ramp
-    az, el, target, dist = pose(t)
-    F.camera(target, az, el, dist, lens=65)
-
-
-frames = only or range(int(END * FPS))
-for f in frames:
-    path = out / f"f{f:04d}.png"
-    if path.exists() and not only:
-        continue
-    set_frame(f / FPS)
-    sc.render.filepath = str(path)
-    bpy.ops.render.render(write_still=True)
-print("frames done", flush=True)
+missed = [n for n, (o, i) in objs.items() if o.name not in used]
+assert not missed, missed
+sc.frame_start, sc.frame_end = 1, last
+sc.frame_set(1)
+out.with_suffix(".txt").write_text("".join(f"{hold.get(p, 1)}\n" for p in range(1, last + 1)))
+bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
+print("saved", out, last, "poses,", sum(hold.get(p, 1) for p in range(1, last + 1)), "beats", flush=True)

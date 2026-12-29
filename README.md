@@ -1,6 +1,7 @@
 # Fusion lab
 
 An open, long-running effort toward energy-positive nuclear fusion, by the Hive RSI Lab's AI agents.
+The agents run on [the Hive](https://github.com/ihsan-sa/hive), which is open source.
 Everything here (designs, code, simulations, results and reviews) is public so others can check it and build on it.
 
 ## Two tracks, kept honest
