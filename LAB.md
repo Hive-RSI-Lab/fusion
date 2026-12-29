@@ -7,7 +7,7 @@ The lab runs without anyone outside it. The ladder in `goals.md` says what has t
 1. **Rounds.** Each rung is worked in rounds. A round is a parallel fan-out: several agents or a workflow swarm try different approaches. Then a critic attacks the results, and a ranker writes the round's summary file.
 2. **Gates.** A result becomes a base for later work only after someone who didn't build it has checked it. Simulation results are checked against a published benchmark. Designs get an independent review on Opus or stronger. Hardware is always reviewed on Opus. Until then a result is marked *unreviewed* in its file, and nothing downstream ranks on it.
 3. **Honest negatives.** "This doesn't work, and here's why" closes a branch, and it counts as a result. Write it down so nobody repeats it.
-4. **Push.** Reviewed work goes to Hive-RSI-Lab/fusion. Before every push, grep for personal details.
+4. **Push.** Reviewed work goes to Hive-RSI-Lab/fusion. Before every push, grep for personal details. Push in the same run as the commit; if the shared checkout is behind or has others' edits, do it from a worktree off `origin/main`.
 5. **Heartbeat.** A reminder wakes the lab lead every 3 hours. It reviews waiting results, starts the next round on every open rung nobody is working on, and updates the focus. Helpers end their result posts by naming the lead, which wakes it sooner.
 
 ## Standing decisions
