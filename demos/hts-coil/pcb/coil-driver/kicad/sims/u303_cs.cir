@@ -1,0 +1,55 @@
+* u303_cs: chip-select nets ADC1_CS (R329 47 ohm series, R338 10k pull-up) and ADC2_CS (R334, R339), driven by an
+*   ESP32-S3 GPIO (Tier-B boundary model), into the ADS1220 /CS pin (U303 pin 2, U304 pin 2).
+* covers: U303 R329 R338 R334 R339
+* source netlist: kicad/coil-driver.net via sim_run --fragment
+* rename map: /CS_ADC1 -> PAD1, /analog_front/ADC1_CS -> CSA1, /CS_ADC2 -> PAD2, /analog_front/ADC2_CS -> CSA2,
+*   +3V3 -> V33 (DVDD of the ADS1220, pin 13), GND -> 0
+* model provenance: ESP pin = switch (on = driving, Ron 50 ohm, 3 pF pad, assumed from the generic GPIO figure, ESP32-S3 datasheet
+*   not read, UNVERIFIED) behind a source with a 2 ns edge; tri-state = switch open + 1 uA leakage to ground (assumed
+*   worst case). Trace = 10 nH + 2 pF per net (assumed 20 mm). ADS1220 /CS pin = 5 pF (assumed), digital levels from
+*   SBAS501B: VIH 0.7*DVDD, VIL 0.3*DVDD, td(CSSC) 50 ns, tw(CSH) 50 ns, tc(SC) 150 ns (SPI clock here 4 MHz, 250 ns).
+*   DVDD is 3.135 V (3.3 V -5 percent) so the levels are worst case.
+* Sequence per net: tri-stated (idle) to 100 ns; drive low 200 ns (CS falls) to 1.2 us; drive high 1.2 us (CS rises)
+*   to 1.5 us; tri-state; drive high-to-low 2.0 us; tri-state release at 2.5 us (rises through R338 only).
+*   ADC2_CS is an identical copy for R334/R339 with the same stimulus.
+* only ONE analysis per deck runs in this runner.
+.options rshunt=1e9
+Vdd V33 0 3.135
+.model sw1 SW(Vt=1.65 Vh=0.1 Ron=50 Roff=1e12)
+Vdrv DRV 0 PWL(0 3.135 200n 3.135 202n 0 1.2u 0 1.202u 3.135 2.0u 3.135 2.002u 0)
+Vctl CTL 0 PWL(0 0 99n 0 100n 3.3 1.5u 3.3 1.501u 0 1.9u 0 1.901u 3.3 2.5u 3.3 2.501u 0)
+* channel 1
+S1 DRV PADI CTL 0 sw1
+Cpad1 PADI 0 3p
+Ilk1 PADI 0 1u
+R329 PADI A1 47
+Lt1 A1 B1 10n
+Ct1 B1 0 2p
+Rw1 B1 CSA1 1m
+Cin1 CSA1 0 5p
+R338 CSA1 V33 10k
+* channel 2
+S2 DRV PADJ CTL 0 sw1
+Cpad2 PADJ 0 3p
+Ilk2 PADJ 0 1u
+R334 PADJ A2 47
+Lt2 A2 B2 10n
+Ct2 B2 0 2p
+Rw2 B2 CSA2 1m
+Cin2 CSA2 0 5p
+R339 CSA2 V33 10k
+Bvih vih 0 V = 0.7*v(V33)
+.tran 0.25n 3.5u
+.measure tran vidle1 find v(CSA1) at=90n
+.measure tran vidle2 find v(CSA2) at=90n
+.measure tran tf1 trig v(CSA1) val=2.82 fall=1 targ v(CSA1) val=0.31 fall=1
+.measure tran tdf1 trig v(DRV) val=1.5 fall=1 targ v(CSA1) val=1.5 fall=1
+.measure tran vlow1 find v(CSA1) at=1.1u
+.measure tran vlow2 find v(CSA2) at=1.1u
+.measure tran tr1 trig v(CSA1) val=0.31 rise=1 targ v(CSA1) val=2.82 rise=1
+.measure tran tr2 trig v(CSA2) val=0.31 rise=1 targ v(CSA2) val=2.82 rise=1
+.measure tran vmax1 max v(CSA1) from=1.3u to=1.9u
+.measure tran tvih1 trig v(DRV) val=1.5 rise=1 targ v(CSA1) val=2.19 rise=1
+.measure tran trel trig v(CTL) val=1.65 fall=2 targ v(CSA1) val=2.19 rise=2
+.measure tran vhold1 find v(CSA1) at=1.8u
+.end

@@ -1,0 +1,53 @@
+* u105_cout: XC6206P332MR (+3V3_A from +5V_A) output-capacitor window and input margin.
+* source netlist: kicad/coil-driver.net (U105 pin 3 VIN = +5V_A, pin 2 VOUT = +3V3_A with C115 1 uF, C402 10 uF, C401 100 nF)
+* rename map (sim_run --fragment): +3V3_A -> P3V3_A, +5V_A -> P5V_A, GND -> 0
+* covers: U105 C115 C402 C401
+* design intent: XC6206 (Torex ETR0305) is specified with CL = 1 uF ceramic and is
+*   "low-ESR ceramic compatible"; no ESR window or minimum capacitance is
+*   stated. Bench bounds the total derated capacitance on +3V3_A at >= 1 uF
+*   (the datasheet test value) and the loop phase margin >= 45 deg at the low
+*   corner, and warns when C115 alone falls under 1 uF. Corners (all derate
+*   factors ASSUMED, UNVERIFIED): C115 1 uF X5R 50 V 0603 at 3.3 V x 0.85 x 0.8,
+*   C402 10 uF X5R 25 V 0805 x 0.8 x 0.8 behind a 20 mOhm trace (ASSUMED, it
+*   is U401's bulk cap and may sit away from U105), C401 100 nF x 0.9 x 0.8.
+*   Load 15 mA (ledger power.yaml, U105 from +5V_A, dropout 0.35 V max at 30 mA).
+*   Input check: +5V_A never above 5.15 V (TPS70950 +/-1 % plus line/temp,
+*   ASSUMED) against the 7 V abs max of U105 VIN.
+* model provenance: generic agent-authored. One gm stage gmA 1.65 S (set so
+*   closed-loop Rout = 0.6 Ohm, from the datasheet load regulation 60 mV max for
+*   1-100 mA, parts/C5446.json) with one internal pole at 300 kHz, ASSUMED so the
+*   phase margin falls to about 45 deg near CL = 1 uF (UNVERIFIED; no datasheet
+*   loop plot). ESR 5 mOhm, ESL 1 nH.
+.options rshunt=1e9
+.param gma=1.65 vin_max=5.15
+.param c115e={1u*0.85*0.8}
+.param c402e={10u*0.8*0.8}
+.param c401e={100n*0.9*0.8}
+.param ctot={c115e+c402e+c401e}
+Vref nref 0 DC 3.3
+Eea e1 0 nref fb 1
+Rp e1 e2 530.5
+Cp e2 0 1n
+Gpass 0 P3V3_A e2 0 {gma}
+Iload P3V3_A 0 DC 15m
+C115 P3V3_A a115 {c115e}
+R115 a115 b115 5m
+L115 b115 0 1n
+Rtr P3V3_A far 20m
+C402 far a402 {c402e}
+R402 a402 b402 5m
+L402 b402 0 1n
+C401 far a401 {c401e}
+R401 a401 b401 10m
+L401 b401 0 1n
+Lbrk P3V3_A fb 1G
+Cinj fbi fb 1G
+Vac fbi 0 DC 0 AC 1
+.ac dec 50 100 100Meg
+.meas ac ugf WHEN vdb(p3v3_a)=0 FALL=1
+.meas ac pmr FIND vp(p3v3_a) WHEN vdb(p3v3_a)=0 FALL=1
+.meas ac pm param='pmr*180/3.14159265'
+.meas ac ctot_uf param='ctot*1e6'
+.meas ac c115_uf param='c115e*1e6'
+.meas ac vin_margin param='7-vin_max'
+.end

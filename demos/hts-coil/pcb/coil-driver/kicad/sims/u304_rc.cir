@@ -1,0 +1,31 @@
+* u304_rc: shunt channel anti-alias RC into ADS1220 U304 (S1 on AIN0/AIN1, S2 on AIN2/AIN3), step response.
+* covers: U304 R311 R312 R313 R314 C314 C315
+* source netlist: kicad/coil-driver.net via sim_run --fragment
+* rename map: /S1_P -> SP1, /S1_N -> SN1, /S2_P -> SP2, /S2_N -> SN2,
+*   /analog_front/ADC2_AIN0..3 -> AIN0..AIN3, GND -> 0
+* model provenance: U304 modelled as an ideal (infinite impedance) differential input. ADS1220 input
+*   impedance and input capacitance were NOT read from the datasheet, so they are left out; UNVERIFIED.
+*   Differential time constant is (R311+R312) x C314 = 4.4k x 100n = 440 us, corner 362 Hz.
+*   The shunt source impedance is taken as 0 (low-ohm shunt; the cable is not modelled).
+* only ONE analysis per deck runs in this runner.
+.options rshunt=1e9
+Vsp1 SP1 0 PWL(0 0 1m 0 1.001m 1 20m 1)
+Vsn1 SN1 0 0
+Vsp2 SP2 0 PWL(0 0 1m 0 1.001m 1 20m 1)
+Vsn2 SN2 0 0
+R311 SP1 AIN0 2.2k
+R312 SN1 AIN1 2.2k
+C314 AIN0 AIN1 100n
+R313 SP2 AIN2 2.2k
+R314 SN2 AIN3 2.2k
+C315 AIN2 AIN3 100n
+Bd1 d1 0 V = v(AIN0)-v(AIN1)
+Bd2 d2 0 V = v(AIN2)-v(AIN3)
+.tran 5u 12m
+.measure tran t63a trig v(SP1) val=0.5 rise=1 targ v(d1) val=0.632 rise=1
+.measure tran t63b trig v(SP2) val=0.5 rise=1 targ v(d2) val=0.632 rise=1
+.measure tran t16a trig v(SP1) val=0.5 rise=1 targ v(d1) val=0.999985 rise=1
+.measure tran t16b trig v(SP2) val=0.5 rise=1 targ v(d2) val=0.999985 rise=1
+.measure tran t1ma trig v(SP1) val=0.5 rise=1 targ v(d1) val=0.99 rise=1
+.measure tran vfin find v(d1) at=11m
+.end

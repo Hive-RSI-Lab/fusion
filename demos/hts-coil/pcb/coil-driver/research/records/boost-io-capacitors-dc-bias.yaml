@@ -1,0 +1,50 @@
+id: boost-io-capacitors-dc-bias
+classes: [decoupling]
+applies:
+  topologies: [boost]
+  packages: []
+  interfaces: []
+  parts: []
+rule:
+  enforced_by: null
+  ic_supply_bypass_uf: 1
+  ic_supply_bypass_at: IN pin to GND, as close as possible
+  dielectric: X5R or better ceramic, low ESR
+  cout_min: IOUT_max * D / (fs * dVOUT), then derate for DC bias at VOUT
+  esr_ripple: ESR * (IOUT/(1-D) + dIL/2)
+prose: >
+  Three capacitor duties in an integrated-FET boost. (1) The IC supply pin:
+  a 1 uF ceramic bypass from IN to GND as close as possible to the pin, in
+  addition to the 10 uF input ceramic (TPS61085 p13, Table 6: CIN 10 uF
+  1206 16 V, IN bypass 1 uF 0603); Fig 22 (p19) places that small cap right
+  at the IN pin. (2) C_OUT carries the pulsed rectifier current, so the
+  output ripple is set by charge, COUT_min = IOUT_max*D/(fs*dVOUT), plus an
+  ESR step of ESR*(IOUT/(1-D) + dIL/2) that is why low-ESR ceramics are
+  used (SLVA372D p6; TPS61085 p13 eq 10; AN2085 p3 eq 5). TI's design uses
+  two 10 uF (or one 22 uF) ceramics on the output. (3) Dielectric: X5R or
+  better, because ceramic capacitance falls with DC bias and temperature
+  (SLVA372D p6); the output cap sits at the full output voltage, so its
+  EFFECTIVE value at VOUT is what the ripple equation needs - choose rated
+  voltage and case size with that in mind (the Microchip 12 V design uses a
+  50 V X7R 1210 for COUT, AN2085 p5). For internally compensated parts keep
+  the datasheet's L x C_OUT ratio; for externally compensated parts a
+  larger C_OUT is allowed if the compensation is re-tuned (SLVA372D p6).
+sources:
+  - {file: research/sources/tps61085.pdf, page: 13, note: "Input capacitor: low ESR ceramic, 1 uF bypass as close as possible from IN to GND, one 10 uF input ceramic; output: two 10 uF or one 22 uF ceramic; eq 10 output ripple; Table 6 CIN 10 uF 1206 16 V, IN bypass 1 uF 0603, COUT 10 uF 1206 25 V"}
+  - {file: research/sources/slva372d.pdf, page: 6, note: "Input and output capacitor: low ESR ceramic X5R or better (capacitance loss with DC bias/temperature); internal comp keep L x C ratio, external comp may go larger; eq COUT(min) = IOUT(max)*D/(fs*dVOUT) and ESR ripple term"}
+  - {file: research/sources/00002085a.pdf, page: 5, note: "Fig 4 BOM: COUT 10 uF 50 V X7R 1210 for 12 V out; CIN 10 uF 10 V X7R 0805"}
+  - {file: research/sources/tps61085.pdf, page: 19, note: "Fig 22: small IN-pin bypass cap directly at the IN pin between VIN and GND pours, CIN beside it, COUT at the diode cathode"}
+status: active
+origin: research:block-boost-1
+level: topology
+envelope:
+  integration_kind: {in: [integrated-fet]}
+envelope_note: >
+  Bounded by integration: the 1 uF IN-pin bypass exists because the IC's
+  control supply and the power input share the VIN node of a monolithic
+  part; a controller with an external FET has its own VCC/VDD bypass rules.
+  The C_OUT charge and DC-bias rules scale with IOUT, D and VOUT across the
+  CCM range and set no tighter bound.
+maturity: verified
+generalizes: []
+verification: {by: "second-reader", date: "2026-12-14", note: "TPS61085 p13 s9.2.2.6-7: low-ESR ceramic, 1 uF IN-to-GND bypass as close as possible, one 10 uF input, two 10 uF or one 22 uF output, Table 6 CIN 10uF/1206/16V, IN bypass 1uF/0603/16V, COUT 10uF/1206/25V, eq 10 dVc and ESR term; SLVA372D p6 X5R or better for DC bias/temperature, internal comp keep L x C, external comp larger C with re-tuned comp, eq 12 COUT(min)=IOUT*D/(fs*dV), eq 13 ESR*(IOUT/(1-D)+dIL/2); AN2085 p5 BOM COUT 10uF 50V X7R 1210, CIN 10uF 10V X7R 0805; p19 Fig 22 small cap between VIN and GND pours beside the IC, COUT at the cathode. Matches."}

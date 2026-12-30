@@ -1,0 +1,43 @@
+{
+  "mpn": "SRV05-4-P-T7",
+  "lcsc": "C85364",
+  "package": "SOT-23-6",
+  "description": "4-line steering-diode ESD array with internal TVS, VWM 5 V, 3.5 pF (ProTek Devices)",
+  "source_pdf": "parts/datasheets/C85364.pdf",
+  "operating_temp_c": [-55, 150],
+  "operating_temp_source": "datasheet 05150.R16: operating temperature -55 to 150 C",
+  "pinout": [
+    {"pin": "1", "name": "I/O1", "type": "passive"},
+    {"pin": "2", "name": "GND", "type": "ground", "notes": "TVS anode and steering-diode return"},
+    {"pin": "3", "name": "I/O2", "type": "passive"},
+    {"pin": "4", "name": "I/O3", "type": "passive"},
+    {"pin": "5", "name": "REF", "type": "passive", "notes": "steering-diode rail / TVS cathode; may be left open, the internal TVS then clamps the rail (board choice, P8)"},
+    {"pin": "6", "name": "I/O4", "type": "passive"}
+  ],
+  "decoupling": [],
+  "pin_requirements": [],
+  "land_pattern": {
+    "package": "SOT-23-6",
+    "pad_count": 6,
+    "pitch_mm": 0.95,
+    "pin1": "1",
+    "numbering": "ccw_top",
+    "notes": "library footprint aiee:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR"
+  },
+  "exposed_pad": {"present": false},
+  "layout_notes": [
+    "Place near the connector; GND pin straight to the plane."
+  ],
+  "abs_max": [
+    {"param": "Peak pulse power (8/20 us, pins 2-5)", "value": 500, "unit": "W"},
+    {"param": "Peak pulse current (8/20 us, pins 2-5)", "value": 30, "unit": "A"},
+    {"param": "Operating temperature", "value": "-55 to +150", "unit": "C"}
+  ],
+  "electrical": {
+    "VWM_V": 5.0, "VBR_min_V": 6.0, "VC_at_1A_V": 12, "VC_at_5A_V": 15, "IR_max_uA": 5, "C_typ_pF_io_gnd": 3.5,
+    "source": "datasheet 05150.R16 electrical characteristics"
+  },
+  "pin_ratings": [
+    {"pins": ["I/O1", "I/O2", "I/O3", "I/O4"], "kind": "voltage", "level": "recommended", "max": 5.0, "ref": "GND", "source": "VWM 5 V"}
+  ]
+}

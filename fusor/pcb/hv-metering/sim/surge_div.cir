@@ -1,0 +1,62 @@
+* hv-metering: divider end during a B3 collapse (-60 kV ringing to 0).
+* sim_run injects .options rshunt=1e9 unless one is given; 1 G on every chain node
+* would load a 100M chain, so the shunt is set far above the chain impedance.
+.options rshunt=1e16
+* Chain 30 x (100M || 0.2 pF) plus 0.05 pF direct stray HV_IN to DIV_LO,
+* 5 pF on DIV_LO, R31 100k, GDT1 (worst-case 600 V), R34 1k, D1, J_OUT unplugged.
+.model DTVS D(IS=1e-12 N=1.5 BV=6.7 IBV=10m RS=0.04 CJO=1n)
+.model SGDT SW(VT=305 VH=295 RON=5m ROFF=1e12)
+.subckt SEG a b
+R a b 100Meg
+C a b 0.2p
+.ends
+Bhv hv_in 0 V = time < 1u ? -60000 : -60000*exp(-(time-1u)/200n)*cos(6.2831853*5e6*(time-1u))
+X1 hv_in n1 SEG
+X2 n1 n2 SEG
+X3 n2 n3 SEG
+X4 n3 n4 SEG
+X5 n4 n5 SEG
+X6 n5 n6 SEG
+X7 n6 n7 SEG
+X8 n7 n8 SEG
+X9 n8 n9 SEG
+X10 n9 n10 SEG
+X11 n10 n11 SEG
+X12 n11 n12 SEG
+X13 n12 n13 SEG
+X14 n13 n14 SEG
+X15 n14 n15 SEG
+X16 n15 n16 SEG
+X17 n16 n17 SEG
+X18 n17 n18 SEG
+X19 n18 n19 SEG
+X20 n19 n20 SEG
+X21 n20 n21 SEG
+X22 n21 n22 SEG
+X23 n22 n23 SEG
+X24 n23 n24 SEG
+X25 n24 n25 SEG
+X26 n25 n26 SEG
+X27 n26 n27 SEG
+X28 n27 n28 SEG
+X29 n28 n29 SEG
+X30 n29 div_lo SEG
+Cstray hv_in div_lo 0.05p
+Cdl div_lo 0 5p
+R31 div_lo 0 100k
+Bctl ctl 0 V = abs(v(div_lo))
+Rctl ctl 0 1Meg
+Vsense div_lo g1 DC 0
+Barc g1 g2 V = 15*tanh(i(Vsense)*10)
+S1 g2 0 ctl 0 SGDT
+R34 div_lo mon_hv 1k
+D1a mon_hv k1 DTVS
+D1b 0 k1 DTVS
+Rload mon_hv 0 1Meg
+.ic v(div_lo)=-2 v(mon_hv)=-2
+.tran 0.5n 3u 0 0.5n
+.meas tran vmon_max max v(mon_hv) from=1u to=3u
+.meas tran vmon_min min v(mon_hv) from=1u to=3u
+.meas tran vdl_max max v(div_lo) from=1u to=3u
+.meas tran vdl_min min v(div_lo) from=1u to=3u
+.end

@@ -1,0 +1,183 @@
+{
+ "script": "check_body_clash",
+ "status": "violations",
+ "board": "controller.kicad_pcb",
+ "counts": {
+  "total": 6,
+  "by_severity": {
+   "warning": 6
+  },
+  "by_source": {
+   "check_body_clash": 6
+  }
+ },
+ "violations": [
+  {
+   "check": "check_body_clash",
+   "severity": "warning",
+   "pos": [
+    124.95,
+    130.85
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "U19"
+   ],
+   "msg": "U19: the 3D body overhangs the board edge by 0.70 mm and isn't a connector",
+   "source": "check_body_clash",
+   "items": [
+    {
+     "msg": "U19: the 3D body overhangs the board edge by 0.70 mm and isn't a connector",
+     "pos": [
+      124.95,
+      130.85
+     ]
+    }
+   ],
+   "kind": "body_off_board",
+   "past_mm": 0.7
+  },
+  {
+   "check": "check_body_clash",
+   "severity": "warning",
+   "pos": [
+    124.95,
+    141.85
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "U9"
+   ],
+   "msg": "U9: the 3D body overhangs the board edge by 0.70 mm and isn't a connector",
+   "source": "check_body_clash",
+   "items": [
+    {
+     "msg": "U9: the 3D body overhangs the board edge by 0.70 mm and isn't a connector",
+     "pos": [
+      124.95,
+      141.85
+     ]
+    }
+   ],
+   "kind": "body_off_board",
+   "past_mm": 0.7
+  },
+  {
+   "check": "check_body_clash",
+   "severity": "warning",
+   "pos": [
+    174.85,
+    170.65
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "C1"
+   ],
+   "msg": "C1: the 3D body stands 2.85 mm outside its own courtyard, so nothing placing a part beside it can see that much of it. Fix: draw the courtyard to the part's real outline in the library, or fix the model if the drawing disagrees",
+   "source": "check_body_clash",
+   "items": [
+    {
+     "msg": "C1: the 3D body stands 2.85 mm outside its own courtyard, so nothing placing a part beside it can see that much of it. Fix: draw the courtyard to the part's real outline in the library, or fix the model if the drawing disagrees",
+     "pos": [
+      174.85,
+      170.65
+     ]
+    }
+   ],
+   "kind": "body_past_courtyard",
+   "past_mm": 2.85
+  },
+  {
+   "check": "check_body_clash",
+   "severity": "warning",
+   "pos": [
+    124.95,
+    136.15
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "U10"
+   ],
+   "msg": "U10: the 3D body overhangs the board edge by 0.70 mm and isn't a connector",
+   "source": "check_body_clash",
+   "items": [
+    {
+     "msg": "U10: the 3D body overhangs the board edge by 0.70 mm and isn't a connector",
+     "pos": [
+      124.95,
+      136.15
+     ]
+    }
+   ],
+   "kind": "body_off_board",
+   "past_mm": 0.7
+  },
+  {
+   "check": "check_body_clash",
+   "severity": "warning",
+   "pos": [
+    124.95,
+    154.05
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "U7"
+   ],
+   "msg": "U7: the 3D body overhangs the board edge by 0.70 mm and isn't a connector",
+   "source": "check_body_clash",
+   "items": [
+    {
+     "msg": "U7: the 3D body overhangs the board edge by 0.70 mm and isn't a connector",
+     "pos": [
+      124.95,
+      154.05
+     ]
+    }
+   ],
+   "kind": "body_off_board",
+   "past_mm": 0.7
+  },
+  {
+   "check": "check_body_clash",
+   "severity": "warning",
+   "pos": [
+    124.95,
+    162.05
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "U6"
+   ],
+   "msg": "U6: the 3D body overhangs the board edge by 0.70 mm and isn't a connector",
+   "source": "check_body_clash",
+   "items": [
+    {
+     "msg": "U6: the 3D body overhangs the board edge by 0.70 mm and isn't a connector",
+     "pos": [
+      124.95,
+      162.05
+     ]
+    }
+   ],
+   "kind": "body_off_board",
+   "past_mm": 0.7
+  }
+ ],
+ "bodies": 213,
+ "pairs_compared": 7,
+ "open_shells": [],
+ "allowed_overlaps": {},
+ "tallest_mm": 10.1,
+ "drawn_edges": {},
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T07:19:46+00:00",
+ "input": "kicad/controller.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:96a54585ea8123d3d4c0fcec52e85e29e2d9881ab1a6ddf1cd34df36178d0198"
+}

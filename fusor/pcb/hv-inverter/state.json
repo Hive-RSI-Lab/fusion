@@ -1,0 +1,762 @@
+{
+ "version": 2,
+ "board": "hv-inverter",
+ "workspace_schema": 2,
+ "workspace": "hv-inverter",
+ "created": "2026-12-14T18:28:31",
+ "updated": "2026-12-16T07:20:13",
+ "phase": "P0",
+ "gates": {
+  "erc": {
+   "phase": "P4",
+   "status": "pass",
+   "attempts": 4,
+   "last": {
+    "ts": "2026-12-14T19:22:26",
+    "status": "pass",
+    "failing_count": 0,
+    "total": 0,
+    "inputs": {
+     "sch": "sexpr_no_uuid:08361e2d8bf141a63b233e9b6da9ee624b43fcf447a502fd0989daaaeddf33a5",
+     "pro": "json_canonical:da2883ff4cb89815c465dc7afa58a9366804d481a1b4280e59d89835f03a2d5a"
+    }
+   },
+   "history": [
+    {
+     "ts": "2026-12-14T19:17:38",
+     "status": "fail",
+     "failing_count": 309,
+     "total": 309,
+     "inputs": {
+      "sch": "sexpr_no_uuid:91d88292e3a081243ad2e69e7874599eff5c86179d0f48f17f2e90771ce5a8b5",
+      "pro": "json_canonical:da2883ff4cb89815c465dc7afa58a9366804d481a1b4280e59d89835f03a2d5a"
+     }
+    },
+    {
+     "ts": "2026-12-14T19:18:48",
+     "status": "fail",
+     "failing_count": 1,
+     "total": 1,
+     "inputs": {
+      "sch": "sexpr_no_uuid:de96821d52e49fc83ad22d15390ecb758ed9eebb718b5686343c966d7b671bc4",
+      "pro": "json_canonical:da2883ff4cb89815c465dc7afa58a9366804d481a1b4280e59d89835f03a2d5a"
+     }
+    },
+    {
+     "ts": "2026-12-14T19:19:45",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "sch": "sexpr_no_uuid:45b3f1754ca9b5831942c1662024f6cba2858131529d4d83887a28cd791379e7",
+      "pro": "json_canonical:da2883ff4cb89815c465dc7afa58a9366804d481a1b4280e59d89835f03a2d5a"
+     }
+    },
+    {
+     "ts": "2026-12-14T19:22:26",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "sch": "sexpr_no_uuid:08361e2d8bf141a63b233e9b6da9ee624b43fcf447a502fd0989daaaeddf33a5",
+      "pro": "json_canonical:da2883ff4cb89815c465dc7afa58a9366804d481a1b4280e59d89835f03a2d5a"
+     }
+    }
+   ]
+  },
+  "place": {
+   "phase": "P6",
+   "status": "pass",
+   "attempts": 7,
+   "last": {
+    "ts": "2026-12-16T00:19:16",
+    "status": "pass",
+    "failing_count": 0,
+    "total": 5,
+    "inputs": {
+     "pcb": "sexpr_no_uuid:ca99a0aa7d33cd3e16b2a88524016e1b9d2f74aad604d6257871cbb64b2600da",
+     "constraints": "json_canonical:61253243626fd7d145242400cac26133aa2fb997ed24aa67aedfbedde72824e3",
+     "decoupling": "json_canonical:3afaba1c85b7e89b142a97502113607105cd4a6f7355421ae7e3d016237b0b2c",
+     "place_waivers": null
+    }
+   },
+   "history": [
+    {
+     "ts": "2026-12-14T20:33:27",
+     "status": "fail",
+     "failing_count": 6,
+     "total": 11,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:767f8d33496947ff1f61a8d0cc1de46199f7754bf63a62b6c1e45c41da425969",
+      "constraints": "json_canonical:5df35711a8471d3f2fa872c42eb56ef4772317c17c9f68a7235dd9bb523f338b",
+      "decoupling": "json_canonical:3afaba1c85b7e89b142a97502113607105cd4a6f7355421ae7e3d016237b0b2c",
+      "place_waivers": null
+     }
+    },
+    {
+     "ts": "2026-12-14T20:34:27",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 5,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:307f3e6e48d293cdc36469bf4671023fc55aa58421f086f53962e32e571290d2",
+      "constraints": "json_canonical:16e00dd1fe04eb41f780c52b65ff2843d5baf6df6478baddfaec2ecd58c29d41",
+      "decoupling": "json_canonical:3afaba1c85b7e89b142a97502113607105cd4a6f7355421ae7e3d016237b0b2c",
+      "place_waivers": null
+     }
+    },
+    {
+     "ts": "2026-12-14T21:06:58",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 5,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:3aa6064821054776cf0728ad4f8bdb4a32d8a4432328b68b0c297790f237641c",
+      "constraints": "json_canonical:16e00dd1fe04eb41f780c52b65ff2843d5baf6df6478baddfaec2ecd58c29d41",
+      "decoupling": "json_canonical:3afaba1c85b7e89b142a97502113607105cd4a6f7355421ae7e3d016237b0b2c",
+      "place_waivers": null
+     }
+    },
+    {
+     "ts": "2026-12-15T21:48:00",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 5,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:70f2c1f343a497a73dc3a0a9d1bad340e7f54344da7327c1f66297d4bfca7008",
+      "constraints": "json_canonical:afca98846c866c14767409d14e03ddab2f6fa87b1b4a3bce1903665c571af447",
+      "decoupling": "json_canonical:3afaba1c85b7e89b142a97502113607105cd4a6f7355421ae7e3d016237b0b2c",
+      "place_waivers": null
+     }
+    },
+    {
+     "ts": "2026-12-15T21:56:57",
+     "status": "fail",
+     "failing_count": 1,
+     "total": 6,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:3ce6c555d4b4a898aaab402fa788f71f74585bee7e25509dced240dfd00ff00b",
+      "constraints": "json_canonical:afca98846c866c14767409d14e03ddab2f6fa87b1b4a3bce1903665c571af447",
+      "decoupling": "json_canonical:3afaba1c85b7e89b142a97502113607105cd4a6f7355421ae7e3d016237b0b2c",
+      "place_waivers": null
+     }
+    },
+    {
+     "ts": "2026-12-15T23:24:46",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 5,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:e49f79bd360622bf9166ad6ee5dea07a244d09ff54741cacf666986bf8482efb",
+      "constraints": "json_canonical:afca98846c866c14767409d14e03ddab2f6fa87b1b4a3bce1903665c571af447",
+      "decoupling": "json_canonical:3afaba1c85b7e89b142a97502113607105cd4a6f7355421ae7e3d016237b0b2c",
+      "place_waivers": null
+     }
+    },
+    {
+     "ts": "2026-12-16T00:19:16",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 5,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:ca99a0aa7d33cd3e16b2a88524016e1b9d2f74aad604d6257871cbb64b2600da",
+      "constraints": "json_canonical:61253243626fd7d145242400cac26133aa2fb997ed24aa67aedfbedde72824e3",
+      "decoupling": "json_canonical:3afaba1c85b7e89b142a97502113607105cd4a6f7355421ae7e3d016237b0b2c",
+      "place_waivers": null
+     }
+    }
+   ]
+  },
+  "drc_routed": {
+   "phase": "P7",
+   "status": "pass",
+   "attempts": 20,
+   "last": {
+    "ts": "2026-12-16T07:20:13",
+    "status": "pass",
+    "failing_count": 0,
+    "total": 0,
+    "inputs": {
+     "pcb": "sexpr_no_uuid:285ddff800d7ae41e023fc6ccf146bbad427e421e8d5bf176f8c59bc478b029e",
+     "sch": "sexpr_no_uuid:8ca2ecb4bd0980aad5ff58b07005e1ff8c3eed9a60caecb1c750306191fc34e1",
+     "pro": "json_canonical:a72b7ec4892a6c44cffbdfc168ff439b848398fd954f0f86200d0c3dc14b7816",
+     "dru": "text_eol:480ec32edcd07ec7e6481adbba677c55660925ec7f4dd56046a53dc6444986e0"
+    }
+   },
+   "history": [
+    {
+     "ts": "2026-12-14T23:13:08",
+     "status": "fail",
+     "failing_count": 355,
+     "total": 355,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:0a8914ec44a9fe958b4e2390e0274ae7651e350002a40778552a14a60e1c9f96",
+      "sch": "sexpr_no_uuid:c110a61862f9d447d2e74636b1f3530bd8b0a0dce0b86110865b3d30686c3167",
+      "pro": "json_canonical:6cfad7126ba890b1a3ab65af475b6bb6385270b965db785ef889a28ac24e796f",
+      "dru": "text_eol:dc06b3c6d6371ff7f5abec081db34514f6fd9fc19ded6ee80370627e2df4362a"
+     }
+    },
+    {
+     "ts": "2026-12-14T23:17:32",
+     "status": "fail",
+     "failing_count": 326,
+     "total": 326,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:4430c72de88a80ecd2fcbb3edde87c5107ceb588bdf933ffad8b392abe32d229",
+      "sch": "sexpr_no_uuid:c110a61862f9d447d2e74636b1f3530bd8b0a0dce0b86110865b3d30686c3167",
+      "pro": "json_canonical:6cfad7126ba890b1a3ab65af475b6bb6385270b965db785ef889a28ac24e796f",
+      "dru": "text_eol:82e14c91ae35670ae1a61f89627e7dc1341827c6a03dbf8653e4f8d52747b8e0"
+     }
+    },
+    {
+     "ts": "2026-12-14T23:51:30",
+     "status": "fail",
+     "failing_count": 322,
+     "total": 322,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:2bb3253c6921feca211940b87f4e7712531cfd8a8b12fded60279db0f8df02d5",
+      "sch": "sexpr_no_uuid:c110a61862f9d447d2e74636b1f3530bd8b0a0dce0b86110865b3d30686c3167",
+      "pro": "json_canonical:6cfad7126ba890b1a3ab65af475b6bb6385270b965db785ef889a28ac24e796f",
+      "dru": "text_eol:480ec32edcd07ec7e6481adbba677c55660925ec7f4dd56046a53dc6444986e0"
+     }
+    },
+    {
+     "ts": "2026-12-15T21:21:20",
+     "status": "fail",
+     "failing_count": 341,
+     "total": 341,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:ad0d8f866e56a6694bafb6d5ffbbbf0edaf494b0c12d4e4271e95610ed832381",
+      "sch": "sexpr_no_uuid:c110a61862f9d447d2e74636b1f3530bd8b0a0dce0b86110865b3d30686c3167",
+      "pro": "json_canonical:6cfad7126ba890b1a3ab65af475b6bb6385270b965db785ef889a28ac24e796f",
+      "dru": "text_eol:480ec32edcd07ec7e6481adbba677c55660925ec7f4dd56046a53dc6444986e0"
+     }
+    },
+    {
+     "ts": "2026-12-15T21:57:48",
+     "status": "fail",
+     "failing_count": 632,
+     "total": 632,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:3ce6c555d4b4a898aaab402fa788f71f74585bee7e25509dced240dfd00ff00b",
+      "sch": "sexpr_no_uuid:7d132298226567258a8ebaa0c75372684942259367598a78b299e879b382c5cf",
+      "pro": "json_canonical:6cfad7126ba890b1a3ab65af475b6bb6385270b965db785ef889a28ac24e796f",
+      "dru": "text_eol:480ec32edcd07ec7e6481adbba677c55660925ec7f4dd56046a53dc6444986e0"
+     }
+    },
+    {
+     "ts": "2026-12-15T23:20:17",
+     "status": "fail",
+     "failing_count": 615,
+     "total": 615,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:a5a3ac448adc229b2e7f3341197802a7663189188ad6841de68bf17a950572fa",
+      "sch": "sexpr_no_uuid:7d132298226567258a8ebaa0c75372684942259367598a78b299e879b382c5cf",
+      "pro": "json_canonical:6cfad7126ba890b1a3ab65af475b6bb6385270b965db785ef889a28ac24e796f",
+      "dru": "text_eol:480ec32edcd07ec7e6481adbba677c55660925ec7f4dd56046a53dc6444986e0"
+     }
+    },
+    {
+     "ts": "2026-12-15T23:22:46",
+     "status": "fail",
+     "failing_count": 614,
+     "total": 614,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:e49f79bd360622bf9166ad6ee5dea07a244d09ff54741cacf666986bf8482efb",
+      "sch": "sexpr_no_uuid:7d132298226567258a8ebaa0c75372684942259367598a78b299e879b382c5cf",
+      "pro": "json_canonical:6cfad7126ba890b1a3ab65af475b6bb6385270b965db785ef889a28ac24e796f",
+      "dru": "text_eol:480ec32edcd07ec7e6481adbba677c55660925ec7f4dd56046a53dc6444986e0"
+     }
+    },
+    {
+     "ts": "2026-12-16T00:09:57",
+     "status": "fail",
+     "failing_count": 336,
+     "total": 336,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:e0e900d8a005fb98260a5922e0b9d597b48ef9119200465c0c89b3a97940280d",
+      "sch": "sexpr_no_uuid:7d132298226567258a8ebaa0c75372684942259367598a78b299e879b382c5cf",
+      "pro": "json_canonical:6cfad7126ba890b1a3ab65af475b6bb6385270b965db785ef889a28ac24e796f",
+      "dru": "text_eol:480ec32edcd07ec7e6481adbba677c55660925ec7f4dd56046a53dc6444986e0"
+     }
+    },
+    {
+     "ts": "2026-12-16T00:13:38",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:113d282b6d4f6b9a9327f28aeb9db86565b1fc717c50e1ff3c814a508a4c5ad4",
+      "sch": "sexpr_no_uuid:7d132298226567258a8ebaa0c75372684942259367598a78b299e879b382c5cf",
+      "pro": "json_canonical:6cfad7126ba890b1a3ab65af475b6bb6385270b965db785ef889a28ac24e796f",
+      "dru": "text_eol:480ec32edcd07ec7e6481adbba677c55660925ec7f4dd56046a53dc6444986e0"
+     }
+    },
+    {
+     "ts": "2026-12-16T00:15:41",
+     "status": "fail",
+     "failing_count": 5,
+     "total": 5,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:0d7812c61df7b80291c5d0f4504f43db34de725f6c6cb89f1428b40ebc7fa90e",
+      "sch": "sexpr_no_uuid:7d132298226567258a8ebaa0c75372684942259367598a78b299e879b382c5cf",
+      "pro": "json_canonical:6cfad7126ba890b1a3ab65af475b6bb6385270b965db785ef889a28ac24e796f",
+      "dru": "text_eol:480ec32edcd07ec7e6481adbba677c55660925ec7f4dd56046a53dc6444986e0"
+     }
+    },
+    {
+     "ts": "2026-12-16T00:16:25",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:ca99a0aa7d33cd3e16b2a88524016e1b9d2f74aad604d6257871cbb64b2600da",
+      "sch": "sexpr_no_uuid:7d132298226567258a8ebaa0c75372684942259367598a78b299e879b382c5cf",
+      "pro": "json_canonical:6cfad7126ba890b1a3ab65af475b6bb6385270b965db785ef889a28ac24e796f",
+      "dru": "text_eol:480ec32edcd07ec7e6481adbba677c55660925ec7f4dd56046a53dc6444986e0"
+     }
+    },
+    {
+     "ts": "2026-12-16T00:19:57",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:ca99a0aa7d33cd3e16b2a88524016e1b9d2f74aad604d6257871cbb64b2600da",
+      "sch": "sexpr_no_uuid:7d132298226567258a8ebaa0c75372684942259367598a78b299e879b382c5cf",
+      "pro": "json_canonical:6cfad7126ba890b1a3ab65af475b6bb6385270b965db785ef889a28ac24e796f",
+      "dru": "text_eol:480ec32edcd07ec7e6481adbba677c55660925ec7f4dd56046a53dc6444986e0"
+     }
+    },
+    {
+     "ts": "2026-12-16T00:57:25",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:aae2773c756c79c2ce17284b0e3b5a12672b16500e7fabb3771e8c4c07936b38",
+      "sch": "sexpr_no_uuid:7d132298226567258a8ebaa0c75372684942259367598a78b299e879b382c5cf",
+      "pro": "json_canonical:6cfad7126ba890b1a3ab65af475b6bb6385270b965db785ef889a28ac24e796f",
+      "dru": "text_eol:480ec32edcd07ec7e6481adbba677c55660925ec7f4dd56046a53dc6444986e0"
+     }
+    },
+    {
+     "ts": "2026-12-16T01:18:08",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:b9027d942f6825a5e003ad8a51a4dad4bbdfeb3f4511ad992fe1e2065a37f363",
+      "sch": "sexpr_no_uuid:7d132298226567258a8ebaa0c75372684942259367598a78b299e879b382c5cf",
+      "pro": "json_canonical:6cfad7126ba890b1a3ab65af475b6bb6385270b965db785ef889a28ac24e796f",
+      "dru": "text_eol:480ec32edcd07ec7e6481adbba677c55660925ec7f4dd56046a53dc6444986e0"
+     }
+    },
+    {
+     "ts": "2026-12-16T01:25:22",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:86214128598cd176070bf7a1089972a9ee6ff2709720f9e330f4ada4acc450bb",
+      "sch": "sexpr_no_uuid:7d132298226567258a8ebaa0c75372684942259367598a78b299e879b382c5cf",
+      "pro": "json_canonical:6cfad7126ba890b1a3ab65af475b6bb6385270b965db785ef889a28ac24e796f",
+      "dru": "text_eol:480ec32edcd07ec7e6481adbba677c55660925ec7f4dd56046a53dc6444986e0"
+     }
+    },
+    {
+     "ts": "2026-12-16T01:29:27",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:7acf757d6b60c7da081e7291168d28eeec550a7db6b431849b950a0a240deda2",
+      "sch": "sexpr_no_uuid:7d132298226567258a8ebaa0c75372684942259367598a78b299e879b382c5cf",
+      "pro": "json_canonical:6cfad7126ba890b1a3ab65af475b6bb6385270b965db785ef889a28ac24e796f",
+      "dru": "text_eol:480ec32edcd07ec7e6481adbba677c55660925ec7f4dd56046a53dc6444986e0"
+     }
+    },
+    {
+     "ts": "2026-12-16T06:39:40",
+     "status": "fail",
+     "failing_count": 9,
+     "total": 9,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:adbaf8d99f69034f7616a96cbf0da38a6bc0e3068b9a7148225582d446138825",
+      "sch": "sexpr_no_uuid:8ca2ecb4bd0980aad5ff58b07005e1ff8c3eed9a60caecb1c750306191fc34e1",
+      "pro": "json_canonical:a72b7ec4892a6c44cffbdfc168ff439b848398fd954f0f86200d0c3dc14b7816",
+      "dru": "text_eol:480ec32edcd07ec7e6481adbba677c55660925ec7f4dd56046a53dc6444986e0"
+     }
+    },
+    {
+     "ts": "2026-12-16T06:44:52",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:b4a2197442f62d728defc2fdb904a5ad0a4fc902a2136b098d6eb60a0bb87ca5",
+      "sch": "sexpr_no_uuid:8ca2ecb4bd0980aad5ff58b07005e1ff8c3eed9a60caecb1c750306191fc34e1",
+      "pro": "json_canonical:a72b7ec4892a6c44cffbdfc168ff439b848398fd954f0f86200d0c3dc14b7816",
+      "dru": "text_eol:480ec32edcd07ec7e6481adbba677c55660925ec7f4dd56046a53dc6444986e0"
+     }
+    },
+    {
+     "ts": "2026-12-16T06:58:24",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:8d919cdf119893a20ee0afc74aa886068c16305ac48a93388415aa09f21977e1",
+      "sch": "sexpr_no_uuid:8ca2ecb4bd0980aad5ff58b07005e1ff8c3eed9a60caecb1c750306191fc34e1",
+      "pro": "json_canonical:a72b7ec4892a6c44cffbdfc168ff439b848398fd954f0f86200d0c3dc14b7816",
+      "dru": "text_eol:480ec32edcd07ec7e6481adbba677c55660925ec7f4dd56046a53dc6444986e0"
+     }
+    },
+    {
+     "ts": "2026-12-16T07:20:13",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:285ddff800d7ae41e023fc6ccf146bbad427e421e8d5bf176f8c59bc478b029e",
+      "sch": "sexpr_no_uuid:8ca2ecb4bd0980aad5ff58b07005e1ff8c3eed9a60caecb1c750306191fc34e1",
+      "pro": "json_canonical:a72b7ec4892a6c44cffbdfc168ff439b848398fd954f0f86200d0c3dc14b7816",
+      "dru": "text_eol:480ec32edcd07ec7e6481adbba677c55660925ec7f4dd56046a53dc6444986e0"
+     }
+    }
+   ]
+  }
+ },
+ "human": {},
+ "artifacts": {
+  "sch": {
+   "path": "kicad/hv-inverter.kicad_sch",
+   "kind": "sch",
+   "sha256": "sexpr_no_uuid:8ca2ecb4bd0980aad5ff58b07005e1ff8c3eed9a60caecb1c750306191fc34e1",
+   "hashed": "2026-12-16T07:20:13"
+  },
+  "pro": {
+   "path": "kicad/hv-inverter.kicad_pro",
+   "kind": "pro",
+   "sha256": "json_canonical:a72b7ec4892a6c44cffbdfc168ff439b848398fd954f0f86200d0c3dc14b7816",
+   "hashed": "2026-12-16T07:20:13"
+  },
+  "pcb": {
+   "path": "kicad/hv-inverter.kicad_pcb",
+   "kind": "pcb",
+   "sha256": "sexpr_no_uuid:285ddff800d7ae41e023fc6ccf146bbad427e421e8d5bf176f8c59bc478b029e",
+   "hashed": "2026-12-16T07:20:13"
+  },
+  "constraints": {
+   "path": "kicad/constraints.json",
+   "kind": "constraints",
+   "sha256": "json_canonical:61253243626fd7d145242400cac26133aa2fb997ed24aa67aedfbedde72824e3",
+   "hashed": "2026-12-16T00:19:16"
+  },
+  "decoupling": {
+   "path": "kicad/decoupling.json",
+   "kind": "decoupling",
+   "sha256": "json_canonical:3afaba1c85b7e89b142a97502113607105cd4a6f7355421ae7e3d016237b0b2c",
+   "hashed": "2026-12-16T00:19:16"
+  },
+  "place_waivers": {
+   "path": "reports/place-waivers.json",
+   "kind": "place_waivers",
+   "sha256": null,
+   "hashed": "2026-12-16T00:19:16"
+  },
+  "dru": {
+   "path": "kicad/hv-inverter.kicad_dru",
+   "kind": "dru",
+   "sha256": "text_eol:480ec32edcd07ec7e6481adbba677c55660925ec7f4dd56046a53dc6444986e0",
+   "hashed": "2026-12-16T07:20:13"
+  }
+ },
+ "open_issues": [],
+ "next_issue_id": 1,
+ "budgets": {
+  "fix_loops": {
+   "erc": 3,
+   "place": 3,
+   "drc_routed": 3,
+   "verify": 3,
+   "dfm": 3
+  },
+  "freerouting_retries": 2,
+  "place_edit_iterations": 8,
+  "research": {
+   "per_run": 6,
+   "depth_per_gap": 4
+  },
+  "cross_stage_spawns": {
+   "P4": 2,
+   "P5": 2,
+   "P6": 2,
+   "P7": 2,
+   "P8": 2,
+   "P9": 2
+  }
+ },
+ "decisions": [],
+ "edits": [],
+ "spawns": [],
+ "history": [
+  {
+   "ts": "2026-12-14T18:28:31",
+   "event": "init",
+   "board": "hv-inverter",
+   "phase": "P0",
+   "agent": "ad6f1",
+   "utc": "2026-12-14T23:28:31Z",
+   "thread": "12141716d470"
+  },
+  {
+   "ts": "2026-12-14T19:17:38",
+   "event": "gate",
+   "gate": "erc",
+   "status": "fail",
+   "attempt": 1,
+   "failing_count": 309
+  },
+  {
+   "ts": "2026-12-14T19:18:48",
+   "event": "gate",
+   "gate": "erc",
+   "status": "fail",
+   "attempt": 2,
+   "failing_count": 1
+  },
+  {
+   "ts": "2026-12-14T19:19:45",
+   "event": "gate",
+   "gate": "erc",
+   "status": "pass",
+   "attempt": 3,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T19:22:26",
+   "event": "gate",
+   "gate": "erc",
+   "status": "pass",
+   "attempt": 4,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T20:33:27",
+   "event": "gate",
+   "gate": "place",
+   "status": "fail",
+   "attempt": 1,
+   "failing_count": 6
+  },
+  {
+   "ts": "2026-12-14T20:34:27",
+   "event": "gate",
+   "gate": "place",
+   "status": "pass",
+   "attempt": 2,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T21:06:58",
+   "event": "gate",
+   "gate": "place",
+   "status": "pass",
+   "attempt": 3,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T23:13:08",
+   "event": "gate",
+   "gate": "drc_routed",
+   "status": "fail",
+   "attempt": 1,
+   "failing_count": 355
+  },
+  {
+   "ts": "2026-12-14T23:17:32",
+   "event": "gate",
+   "gate": "drc_routed",
+   "status": "fail",
+   "attempt": 2,
+   "failing_count": 326
+  },
+  {
+   "ts": "2026-12-14T23:51:30",
+   "event": "gate",
+   "gate": "drc_routed",
+   "status": "fail",
+   "attempt": 3,
+   "failing_count": 322
+  },
+  {
+   "ts": "2026-12-15T21:21:20",
+   "event": "gate",
+   "gate": "drc_routed",
+   "status": "fail",
+   "attempt": 4,
+   "failing_count": 341
+  },
+  {
+   "ts": "2026-12-15T21:48:00",
+   "event": "gate",
+   "gate": "place",
+   "status": "pass",
+   "attempt": 4,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-15T21:56:57",
+   "event": "gate",
+   "gate": "place",
+   "status": "fail",
+   "attempt": 5,
+   "failing_count": 1
+  },
+  {
+   "ts": "2026-12-15T21:57:48",
+   "event": "gate",
+   "gate": "drc_routed",
+   "status": "fail",
+   "attempt": 5,
+   "failing_count": 632
+  },
+  {
+   "ts": "2026-12-15T23:20:17",
+   "event": "gate",
+   "gate": "drc_routed",
+   "status": "fail",
+   "attempt": 6,
+   "failing_count": 615
+  },
+  {
+   "ts": "2026-12-15T23:22:46",
+   "event": "gate",
+   "gate": "drc_routed",
+   "status": "fail",
+   "attempt": 7,
+   "failing_count": 614
+  },
+  {
+   "ts": "2026-12-15T23:24:46",
+   "event": "gate",
+   "gate": "place",
+   "status": "pass",
+   "attempt": 6,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-16T00:09:57",
+   "event": "gate",
+   "gate": "drc_routed",
+   "status": "fail",
+   "attempt": 8,
+   "failing_count": 336
+  },
+  {
+   "ts": "2026-12-16T00:13:38",
+   "event": "gate",
+   "gate": "drc_routed",
+   "status": "pass",
+   "attempt": 9,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-16T00:15:41",
+   "event": "gate",
+   "gate": "drc_routed",
+   "status": "fail",
+   "attempt": 10,
+   "failing_count": 5
+  },
+  {
+   "ts": "2026-12-16T00:16:25",
+   "event": "gate",
+   "gate": "drc_routed",
+   "status": "pass",
+   "attempt": 11,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-16T00:19:16",
+   "event": "gate",
+   "gate": "place",
+   "status": "pass",
+   "attempt": 7,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-16T00:19:57",
+   "event": "gate",
+   "gate": "drc_routed",
+   "status": "pass",
+   "attempt": 12,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-16T00:57:25",
+   "event": "gate",
+   "gate": "drc_routed",
+   "status": "pass",
+   "attempt": 13,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-16T01:18:08",
+   "event": "gate",
+   "gate": "drc_routed",
+   "status": "pass",
+   "attempt": 14,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-16T01:25:22",
+   "event": "gate",
+   "gate": "drc_routed",
+   "status": "pass",
+   "attempt": 15,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-16T01:29:27",
+   "event": "gate",
+   "gate": "drc_routed",
+   "status": "pass",
+   "attempt": 16,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-16T06:39:40",
+   "event": "gate",
+   "gate": "drc_routed",
+   "status": "fail",
+   "attempt": 17,
+   "failing_count": 9
+  },
+  {
+   "ts": "2026-12-16T06:44:53",
+   "event": "gate",
+   "gate": "drc_routed",
+   "status": "pass",
+   "attempt": 18,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-16T06:58:24",
+   "event": "gate",
+   "gate": "drc_routed",
+   "status": "pass",
+   "attempt": 19,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-16T07:20:13",
+   "event": "gate",
+   "gate": "drc_routed",
+   "status": "pass",
+   "attempt": 20,
+   "failing_count": 0
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "script": "lib_pull",
+ "status": "pass",
+ "deferred": [],
+ "resume": null,
+ "lib_name": "aiee",
+ "parts_file": null,
+ "paced_s": 0.0,
+ "retried": 0,
+ "symbol_lib": "~/projects/fusion/fusor/pcb/hv-ballast/lib/aiee.kicad_sym",
+ "footprint_lib": "~/projects/fusion/fusor/pcb/hv-ballast/lib/aiee.pretty",
+ "results": [
+  {
+   "lcsc": "C121824",
+   "status": "pulled",
+   "symbol": "MOF3WS-470\u03a9\u00b15%T",
+   "symbol_verified": true,
+   "footprint_verified": true,
+   "symbol_lib": "~/projects/fusion/fusor/pcb/hv-ballast/lib/aiee.kicad_sym",
+   "footprint_lib": "~/projects/fusion/fusor/pcb/hv-ballast/lib/aiee.pretty",
+   "footprints": [
+    {
+     "name": "RES-TH_BD5.0-L15.5-P19.50-D0.7",
+     "file": "~/projects/fusion/fusor/pcb/hv-ballast/lib/aiee.pretty/RES-TH_BD5.0-L15.5-P19.50-D0.7.kicad_mod",
+     "copper_pads": 2,
+     "courtyard": true,
+     "silk": true
+    }
+   ],
+   "warnings": []
+  }
+ ],
+ "symbol_dedup": {
+  "removed": 0,
+  "names": []
+ },
+ "registered": {
+  "fp": "created",
+  "sym": "created"
+ },
+ "model_fit": {
+  "footprints": 1,
+  "changed": 0,
+  "fixed": [],
+  "left": [],
+  "errors": {}
+ },
+ "autofix": {
+  "footprints": 1,
+  "changed": 1,
+  "actions": 2,
+  "residue": 0,
+  "flags": [],
+  "results": [
+   {
+    "footprint": "RES-TH_BD5.0-L15.5-P19.50-D0.7",
+    "file": "~/projects/fusion/fusor/pcb/hv-ballast/lib/aiee.pretty/RES-TH_BD5.0-L15.5-P19.50-D0.7.kicad_mod",
+    "changed": true,
+    "actions": [
+     {
+      "rule": "A",
+      "action": "promote_silk_width",
+      "kind": "fp_circle",
+      "from_mm": 0.06,
+      "to_mm": 0.15,
+      "gap_mm": 1.2774
+     },
+     {
+      "rule": "E",
+      "action": "rebuild_courtyard",
+      "layer": "F.CrtYd",
+      "from_bbox": [
+       -7.75,
+       -2.5,
+       7.75,
+       2.5
+      ],
+      "to_bbox": [
+       -11.15,
+       -2.5,
+       11.15,
+       2.5
+      ],
+      "copper_outside_mm2": 8.3036
+     }
+    ],
+    "residue": 0,
+    "flags": [],
+    "before": {
+     "worst_gap_mm": 0.725,
+     "unprintable_silk": 1,
+     "under_gap_silk": 0,
+     "plated_pegs": 0
+    },
+    "after": {
+     "worst_gap_mm": 0.725,
+     "unprintable_silk": 0,
+     "under_gap_silk": 0,
+     "plated_pegs": 0
+    }
+   }
+  ]
+ },
+ "refdes_norm": {
+  "footprints": 1,
+  "changed": 1,
+  "unchanged": 0,
+  "skipped": 0,
+  "results": [
+   {
+    "footprint": "RES-TH_BD5.0-L15.5-P19.50-D0.7",
+    "status": "changed",
+    "from": [
+     0.0,
+     -4.0
+    ],
+    "to": [
+     0.0,
+     -3.325
+    ],
+    "pad_top": -1.15,
+    "silk_top": -2.5,
+    "clear_of": -2.5,
+    "inked_half_h": 0.575
+   }
+  ]
+ },
+ "pin_types": {
+  "changed": 2,
+  "symbols": [
+   "MOF3WS-470\u03a9\u00b15%T"
+  ],
+  "extracts_matched": [],
+  "power_in": []
+ },
+ "multi_unit": [],
+ "model_paths": {
+  "rewritten": 1,
+  "footprints": {
+   "RES-TH_BD5.0-L15.5-P19.50-D0.7.kicad_mod": [
+    "${KIPRJMOD}/../lib/aiee.3dshapes/RES-TH_BD5.0-L15.5-P19.50.wrl"
+   ]
+  }
+ },
+ "models_restored": {
+  "restored": [],
+  "still_missing": []
+ },
+ "load_check": null,
+ "drc_check": null
+}

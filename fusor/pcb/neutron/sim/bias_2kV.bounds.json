@@ -1,0 +1,35 @@
+[
+ {
+  "measure": "hv_mean",
+  "min": 1960.0,
+  "max": 2040.0,
+  "severity": "error",
+  "msg": "HVRAW regulated to 2000 V +-2 %"
+ },
+ {
+  "measure": "hv_drift",
+  "min": -10.0,
+  "max": 10.0,
+  "severity": "error",
+  "msg": "loop settled: HVRAW mean drifts < 0.5 % over 10 ms"
+ },
+ {
+  "measure": "hv_pp",
+  "max": 20.0,
+  "severity": "error",
+  "msg": "HVRAW switching ripple <= 20 V p-p before the 2-stage RC filter (the 10 V-amplitude level bias_ripple injects; it bounds the anode and CSA ripple)"
+ },
+ {
+  "measure": "vb_max",
+  "max": 385.0,
+  "severity": "error",
+  "msg": "boost stays below the 390 V OVP (regulation is the MCP6002 loop, not OVP)"
+ },
+ {
+  "measure": "comp_mean",
+  "min": 1.45,
+  "max": 4.0,
+  "severity": "error",
+  "msg": "COMP held in the linear range by EA1 (not railed)"
+ }
+]

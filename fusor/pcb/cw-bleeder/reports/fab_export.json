@@ -1,0 +1,95 @@
+{
+ "script": "fab_export",
+ "status": "pass",
+ "board": "cw-bleeder.kicad_pcb",
+ "name": "cw-bleeder",
+ "layer_count": 2,
+ "copper_layers": [
+  "F.Cu",
+  "B.Cu"
+ ],
+ "layers_exported": [
+  "F.Cu",
+  "B.Cu",
+  "F.Silkscreen",
+  "B.Silkscreen",
+  "F.Mask",
+  "B.Mask",
+  "F.Paste",
+  "B.Paste",
+  "Edge.Cuts"
+ ],
+ "out_dir": "fab",
+ "gerber_dir": "fab/gerbers",
+ "pos_file": "fab/cw-bleeder-pos.csv",
+ "ipc_netlist": "fab/gerbers/cw-bleeder.ipc",
+ "files": [
+  {
+   "name": "cw-bleeder-B_Cu.gbl",
+   "sha256": "52c2a62d07d20b247d0974e93b065d54bc9b11a79b807bc1751c471ddb3509df",
+   "bytes": 633
+  },
+  {
+   "name": "cw-bleeder-B_Mask.gbs",
+   "sha256": "421d007db5f73095d4aefd4859161b165d9ac6de35c4c221abb9f9bf2cc43dfc",
+   "bytes": 566
+  },
+  {
+   "name": "cw-bleeder-B_Paste.gbp",
+   "sha256": "355c083fe135ec4060b5e086eff5961f04ca747acf12386c933491dc6f57302e",
+   "bytes": 455
+  },
+  {
+   "name": "cw-bleeder-B_Silkscreen.gbo",
+   "sha256": "72c7bbcae5741656788d68b3ee215fbbab875d6723b14cc661486adf71ba405a",
+   "bytes": 456
+  },
+  {
+   "name": "cw-bleeder-Edge_Cuts.gm1",
+   "sha256": "34747629fc40b02f7e47cbe73f702d007f7230fa1e90c3fd2f3e86e5463437f6",
+   "bytes": 1151
+  },
+  {
+   "name": "cw-bleeder-F_Cu.gtl",
+   "sha256": "853252f1b3dfdbdf0a2f9f86cd232c5e2ec5547e150234dc709690275186a851",
+   "bytes": 2714
+  },
+  {
+   "name": "cw-bleeder-F_Mask.gts",
+   "sha256": "2e12eba81e28a3606b9b0fdbe24a33643a355f30e097073704b0dbc532bc29e7",
+   "bytes": 1265
+  },
+  {
+   "name": "cw-bleeder-F_Paste.gtp",
+   "sha256": "85690e5e378be8e42547ac9e234625da2c0f90e73027474e1ae23069740fa046",
+   "bytes": 1139
+  },
+  {
+   "name": "cw-bleeder-F_Silkscreen.gto",
+   "sha256": "02b6e9c2f9bd1ce7be04b72f090a5b42a70cb82bb6acd671bd2d97d4bfccb7da",
+   "bytes": 16731
+  },
+  {
+   "name": "cw-bleeder-job.gbrjob",
+   "sha256": "579dda4b39bb1f1b45ace0636926301ca911d0fecb6ac592164e073a732378ee",
+   "bytes": 2528
+  },
+  {
+   "name": "cw-bleeder.drl",
+   "sha256": "4dd0271c15bd20d7a39472e280a3820b50a994e89ccfbd9d7fa73bc8e949d499",
+   "bytes": 346
+  },
+  {
+   "name": "cw-bleeder.ipc",
+   "sha256": "63ab04cf2a1fe0089211372da4bf6770227f20b4d680acfa99ec18191391a900",
+   "bytes": 1675
+  }
+ ],
+ "gerber_zip": "fab/cw-bleeder_gerbers.zip",
+ "gerber_zip_sha256": "c3bab51e772646b538cb0436ee6c212c1f1e54a4dc77853010551f813809ccb6",
+ "board_digest": "sexpr_no_uuid:a99eb67a4fba32d2d051d04dfe917c3944c9645b1fe3a298e5addea1e66029ee",
+ "gates_checked": [
+  "drc_routed",
+  "verify"
+ ]
+}

@@ -1,0 +1,283 @@
+{
+  "script": "gate",
+  "gate": "drc",
+  "phase": "P6",
+  "tool": "drc",
+  "input": "kicad/coil-driver.kicad_pcb",
+  "input_digest": "sexpr_no_uuid:23c57f705478d5e4bc3fd6445c4ef201e76b18f5c2c5bec7b870b409e48b7f4e",
+  "status": "pass",
+  "criteria": {
+    "fail_severities": [
+      "error"
+    ],
+    "max_count": 0
+  },
+  "counts": {
+    "total": 7,
+    "by_severity": {
+      "warning": 7
+    },
+    "by_source": {
+      "drc": 7
+    }
+  },
+  "failing_count": 0,
+  "failing": [],
+  "warnings_count": 7,
+  "ignored_count": 0,
+  "ignored": {},
+  "warnings": [
+    {
+      "check": "silk_overlap",
+      "severity": "warning",
+      "pos": [
+        100.15,
+        46.79
+      ],
+      "layer": "F.Silkscreen",
+      "net": null,
+      "refs": [
+        "C102",
+        "R102"
+      ],
+      "msg": "Silkscreen clearance",
+      "source": "drc",
+      "items": [
+        {
+          "msg": "Segment of C102 on F.Silkscreen",
+          "pos": [
+            100.15,
+            46.79
+          ],
+          "uuid": "5da907a0-241a-4084-ac19-013c45b3da74"
+        },
+        {
+          "msg": "Reference field of R102",
+          "pos": [
+            100.125,
+            48.5
+          ],
+          "uuid": "c733a8fe-24da-4d01-bbb2-901c7bf0f4e7"
+        }
+      ]
+    },
+    {
+      "check": "silk_overlap",
+      "severity": "warning",
+      "pos": [
+        100.15,
+        46.48
+      ],
+      "layer": "F.Silkscreen",
+      "net": null,
+      "refs": [
+        "C102",
+        "R102"
+      ],
+      "msg": "Silkscreen clearance",
+      "source": "drc",
+      "items": [
+        {
+          "msg": "Arc of C102 on F.Silkscreen",
+          "pos": [
+            100.15,
+            46.48
+          ],
+          "uuid": "31958082-7424-459e-80bc-b9cd2f60b6dc"
+        },
+        {
+          "msg": "Reference field of R102",
+          "pos": [
+            100.125,
+            48.5
+          ],
+          "uuid": "c733a8fe-24da-4d01-bbb2-901c7bf0f4e7"
+        }
+      ]
+    },
+    {
+      "check": "silk_overlap",
+      "severity": "warning",
+      "pos": [
+        97.84,
+        48.93
+      ],
+      "layer": "F.Silkscreen",
+      "net": null,
+      "refs": [
+        "C102",
+        "R102"
+      ],
+      "msg": "Silkscreen clearance",
+      "source": "drc",
+      "items": [
+        {
+          "msg": "Segment of R102 on F.Silkscreen",
+          "pos": [
+            97.84,
+            48.93
+          ],
+          "uuid": "c1be82ce-6bac-4402-b2c8-b6586e4220eb"
+        },
+        {
+          "msg": "Reference field of C102",
+          "pos": [
+            97.875,
+            47.4
+          ],
+          "uuid": "cc38af91-4e95-4a40-a8a8-b08de63d54c8"
+        }
+      ]
+    },
+    {
+      "check": "silk_overlap",
+      "severity": "warning",
+      "pos": [
+        97.84,
+        48.07
+      ],
+      "layer": "F.Silkscreen",
+      "net": null,
+      "refs": [
+        "C102",
+        "R102"
+      ],
+      "msg": "Silkscreen clearance",
+      "source": "drc",
+      "items": [
+        {
+          "msg": "Segment of R102 on F.Silkscreen",
+          "pos": [
+            97.84,
+            48.07
+          ],
+          "uuid": "1739a9d7-7dfa-4904-add8-59ca58f40aff"
+        },
+        {
+          "msg": "Reference field of C102",
+          "pos": [
+            97.875,
+            47.4
+          ],
+          "uuid": "cc38af91-4e95-4a40-a8a8-b08de63d54c8"
+        }
+      ]
+    },
+    {
+      "check": "silk_overlap",
+      "severity": "warning",
+      "pos": [
+        97.84,
+        47.11
+      ],
+      "layer": "F.Silkscreen",
+      "net": null,
+      "refs": [
+        "C102",
+        "R102"
+      ],
+      "msg": "Silkscreen clearance",
+      "source": "drc",
+      "items": [
+        {
+          "msg": "Segment of R102 on F.Silkscreen",
+          "pos": [
+            97.84,
+            47.11
+          ],
+          "uuid": "48530117-b590-4249-ae12-161cbf72acde"
+        },
+        {
+          "msg": "Reference field of C102",
+          "pos": [
+            97.875,
+            47.4
+          ],
+          "uuid": "cc38af91-4e95-4a40-a8a8-b08de63d54c8"
+        }
+      ]
+    },
+    {
+      "check": "silk_over_copper",
+      "severity": "warning",
+      "pos": [
+        97.875,
+        47.4
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [
+        "C102",
+        "R102"
+      ],
+      "msg": "Silkscreen clipped by solder mask",
+      "source": "drc",
+      "items": [
+        {
+          "msg": "Reference field of C102",
+          "pos": [
+            97.875,
+            47.4
+          ],
+          "uuid": "cc38af91-4e95-4a40-a8a8-b08de63d54c8"
+        },
+        {
+          "msg": "Pad 2 [GND] of R102 on F.Cu",
+          "pos": [
+            98.5,
+            49.25
+          ],
+          "uuid": "b83f2a95-7c8d-42f5-88da-c0805cbef8a6"
+        }
+      ]
+    },
+    {
+      "check": "silk_over_copper",
+      "severity": "warning",
+      "pos": [
+        97.875,
+        47.4
+      ],
+      "layer": "F.Cu",
+      "net": "/power/CC2",
+      "refs": [
+        "C102",
+        "R102"
+      ],
+      "msg": "Silkscreen clipped by solder mask",
+      "source": "drc",
+      "items": [
+        {
+          "msg": "Reference field of C102",
+          "pos": [
+            97.875,
+            47.4
+          ],
+          "uuid": "cc38af91-4e95-4a40-a8a8-b08de63d54c8"
+        },
+        {
+          "msg": "Pad 1 [/power/CC2] of R102 on F.Cu",
+          "pos": [
+            98.5,
+            47.75
+          ],
+          "uuid": "243f3951-57de-4cd7-bd0c-2db84b01c248"
+        }
+      ]
+    }
+  ],
+  "record_result": {
+    "ok": true,
+    "recorded": true,
+    "workspace": ".",
+    "gate": "drc",
+    "status": "pass",
+    "attempts": 12,
+    "inputs": {
+      "pcb": "sexpr_no_uuid:23c57f705478d5e4bc3fd6445c4ef201e76b18f5c2c5bec7b870b409e48b7f4e",
+      "sch": "sexpr_no_uuid:2bd7b05f050495a39e885bae2870ef0318dc214f9b4821db346c28b57991a239",
+      "pro": "json_canonical:3312acd9f1900c848f516e27b7c0828ee7a73d94ecab5cf35161cecb7342fde8",
+      "dru": "text_eol:79467ab13e6df4de2653e7d59898d468c58eacc8ac81e4d9f68b2cef8b8fb47d"
+    }
+  }
+}

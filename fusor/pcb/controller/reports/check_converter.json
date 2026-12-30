@@ -1,0 +1,104 @@
+{
+ "script": "check_converter",
+ "status": "pass",
+ "board": "controller.kicad_pcb",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "checked": [
+  {
+   "converters": 2
+  }
+ ],
+ "converters": [
+  {
+   "inductor": "L1",
+   "ic": "U2",
+   "topology": "buck",
+   "node": "/SW12",
+   "vin_v": 30.0,
+   "vout_v": 12.0,
+   "vin_net": "+24V",
+   "vout_net": "+12V",
+   "vin_source": "declared",
+   "vout_source": "net name",
+   "L_h": 2.2e-05,
+   "fsw_hz": 500000.0,
+   "fsw_source": "buck block fsw_khz",
+   "duty": 0.4,
+   "ripple_a": 0.6545,
+   "limits_row": null,
+   "layout": "not judged",
+   "vout_inferred": {
+    "how": "read from the net name +12V only"
+   },
+   "isat_a": 2.1,
+   "isat_source": "block operating_point inductor_isat_a",
+   "cout_ripple_rms_a": 0.189,
+   "iout_a": 1.0,
+   "peak_a": 1.3273,
+   "ripple_ratio": 0.655,
+   "ripple_band": [
+    0.2,
+    0.4
+   ],
+   "ripple_in_band": false,
+   "ripple_note": "dI 0.655 A is 65% of the 1 A load (TI SLVA477C eq. 6); guidance 20% to 40%",
+   "missing": [
+    "U2 has no row in reference/converter_limits.yaml for its current limits and minimum on-time"
+   ],
+   "status": "checked"
+  },
+  {
+   "inductor": "L2",
+   "ic": "U3",
+   "topology": "buck",
+   "node": "/SW3",
+   "vin_v": 30.0,
+   "vout_v": 3.3,
+   "vin_net": "+24V",
+   "vout_net": "+3V3",
+   "vin_source": "declared",
+   "vout_source": "net name",
+   "L_h": 2.2e-05,
+   "fsw_hz": 700000.0,
+   "fsw_source": "buck block fsw_khz",
+   "duty": 0.11,
+   "ripple_a": 0.1907,
+   "limits_row": null,
+   "layout": "not judged",
+   "vout_inferred": {
+    "how": "read from the net name +3V3 only"
+   },
+   "isat_a": 1.0,
+   "isat_source": "block operating_point inductor_isat_a",
+   "cout_ripple_rms_a": 0.0551,
+   "iout_a": 0.5,
+   "peak_a": 0.5954,
+   "ripple_ratio": 0.381,
+   "ripple_band": [
+    0.2,
+    0.4
+   ],
+   "ripple_in_band": true,
+   "ripple_note": "dI 0.191 A is 38% of the 0.5 A load (TI SLVA477C eq. 6); guidance 20% to 40%",
+   "missing": [
+    "U3 has no row in reference/converter_limits.yaml for its current limits and minimum on-time"
+   ],
+   "status": "checked"
+  }
+ ],
+ "layout": "layout not judged (switch-node copper area: check_current with max_area_mm2 / max_length_mm; input hot loop: check_decoupling with role reg_input): a pass judges the parts only",
+ "not_judged": [
+  "L1 (buck, U2, 30 V to 12 V, 22 uH at 500 kHz): U2 has no row in reference/converter_limits.yaml for its current limits and minimum on-time",
+  "L2 (buck, U3, 30 V to 3.3 V, 22 uH at 700 kHz): U3 has no row in reference/converter_limits.yaml for its current limits and minimum on-time"
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T07:19:36+00:00",
+ "input": "kicad/controller.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:96a54585ea8123d3d4c0fcec52e85e29e2d9881ab1a6ddf1cd34df36178d0198"
+}

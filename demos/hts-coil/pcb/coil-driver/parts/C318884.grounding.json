@@ -1,0 +1,699 @@
+{
+ "script": "datasheet_extract",
+ "status": "extracted",
+ "source_pdf": "parts/datasheets/C318884.pdf",
+ "lcsc": "C318884",
+ "n_pages": 1,
+ "text_chars": 0,
+ "pages_trimmed": 1,
+ "text_by_page": [
+  {
+   "page": 0,
+   "first_line": "Lode-X H",
+   "chars": 1043
+  }
+ ],
+ "schema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hwde datasheet extraction",
+  "type": "object",
+  "required": [
+   "mpn",
+   "pinout"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "mpn": {
+    "type": "string",
+    "minLength": 1
+   },
+   "lcsc": {
+    "type": "string"
+   },
+   "package": {
+    "type": "string"
+   },
+   "description": {
+    "type": "string"
+   },
+   "operating_temp_c": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "minItems": 2,
+    "maxItems": 2
+   },
+   "operating_temp_source": {
+    "type": "string"
+   },
+   "output_voltage": {
+    "type": "number",
+    "exclusiveMinimum": 0
+   },
+   "pinout": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pin",
+      "name",
+      "type"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1
+      },
+      "type": {
+       "type": "string",
+       "enum": [
+        "power_in",
+        "power_out",
+        "ground",
+        "input",
+        "output",
+        "bidirectional",
+        "passive",
+        "analog",
+        "clock",
+        "nc",
+        "open_collector",
+        "tristate",
+        "unspecified"
+       ]
+      },
+      "notes": {
+       "type": "string"
+      },
+      "self_driven": {
+       "type": "boolean"
+      },
+      "internal_v": {
+       "type": "number"
+      },
+      "supply": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "decoupling": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "value": {
+       "type": "string",
+       "minLength": 1
+      },
+      "placement": {
+       "type": "string"
+      },
+      "notes": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "land_pattern": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "pad_count"
+    ],
+    "properties": {
+     "package": {
+      "type": "string"
+     },
+     "pad_count": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "pitch_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "pitches_mm": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "pads",
+        "pitch_mm"
+       ],
+       "properties": {
+        "pads": {
+         "oneOf": [
+          {
+           "type": "string",
+           "minLength": 1
+          },
+          {
+           "type": "array",
+           "minItems": 2,
+           "items": {
+            "type": "string"
+           }
+          }
+         ]
+        },
+        "pitch_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      }
+     },
+     "pads": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "number",
+        "at_mm"
+       ],
+       "properties": {
+        "number": {
+         "type": "string",
+         "minLength": 1
+        },
+        "at_mm": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "size_mm": {
+         "type": "array",
+         "items": {
+          "oneOf": [
+           {
+            "type": "number",
+            "minimum": 0
+           },
+           {
+            "type": "array",
+            "items": {
+             "type": "number",
+             "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "source": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "pads_source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     },
+     "numbering": {
+      "enum": [
+       "ccw_top"
+      ]
+     },
+     "pad_size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "row_spacing_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "gap_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_length_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_width_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "drill_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "annulus_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "courtyard_excess_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "courtyard_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "wire_entry_local": {
+      "type": "string",
+      "enum": [
+       "+X",
+       "-X",
+       "+Y",
+       "-Y"
+      ],
+      "description": "connector wire/cable entry direction in footprint-local coords (KiCad y down)"
+     },
+     "pin1": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]{0,7}$",
+      "description": "pad or ball name that is pin 1 (default '1'; 'A1' on a ball grid, even when that ball is depopulated). A name, not a description: put where pin 1 is in notes"
+     },
+     "notes": {
+      "type": "string"
+     }
+    }
+   },
+   "exposed_pad": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "present": {
+      "type": "boolean"
+     },
+     "connect_to": {
+      "type": "string"
+     },
+     "thermal_vias": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     }
+    },
+    "required": [
+     "present"
+    ]
+   },
+   "mechanical": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "pins": {
+      "type": "array",
+      "description": "THT leads: which pads they go through and their cross-section",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "pads": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "pad numbers (default: every numbered plated hole)"
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "the drawing's recommended finished hole"
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "entry": {
+      "type": "object",
+      "description": "a horizontal connector's mating end, read by check_mating for its mouth direction (#952)",
+      "additionalProperties": false,
+      "required": [
+       "contacts_at"
+      ],
+      "properties": {
+       "contacts_at": {
+        "enum": [
+         "back",
+         "mouth"
+        ],
+        "description": "which end of the housing the contact tails (the signal pads) are at, from the drawing: back (most connectors) or mouth (Molex 104031 inner-lead microSD, many push-push card sockets)"
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "posts": {
+      "type": "array",
+      "description": "locating posts / bosses / snap pegs that need their own (usually unplated) holes",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "count"
+       ],
+       "properties": {
+        "count": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "overhang_mm"
+      ],
+      "description": "where the drawing puts the PCB edge",
+      "properties": {
+       "overhang_mm": {
+        "type": "number",
+        "description": "how far the body's front stands past the PCB edge line (negative: set back behind it)"
+       },
+       "tol_mm": {
+        "type": "number",
+        "minimum": 0
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     }
+    }
+   },
+   "layout_notes": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "abs_max": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "param",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "param": {
+       "type": "string"
+      },
+      "value": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "unit": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_ratings": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "voltage",
+        "current",
+        "power"
+       ]
+      },
+      "level": {
+       "type": "string",
+       "enum": [
+        "abs_max",
+        "recommended"
+       ]
+      },
+      "min": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "max": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "ref": {
+       "type": "string"
+      },
+      "source": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_requirements": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "id",
+      "pin",
+      "to",
+      "kinds",
+      "source"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "minLength": 1
+      },
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "to": {
+       "type": "string",
+       "minLength": 1
+      },
+      "kinds": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string",
+        "enum": [
+         "C",
+         "L",
+         "R"
+        ]
+       }
+      },
+      "value": {
+       "type": "string"
+      },
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      },
+      "when": {
+       "type": "string",
+       "enum": [
+        "connected"
+       ]
+      },
+      "source": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "source_pdf": {
+    "type": "string"
+   },
+   "layout_implications": {
+    "type": "object"
+   }
+  }
+ },
+ "template": {
+  "mpn": "",
+  "lcsc": "",
+  "package": "",
+  "pinout": [
+   {
+    "pin": "1",
+    "name": "",
+    "type": "unspecified"
+   }
+  ],
+  "decoupling": [],
+  "pin_requirements": [],
+  "land_pattern": {
+   "pad_count": 0
+  },
+  "layout_notes": [],
+  "abs_max": []
+ },
+ "note": "Fill the template from text_by_page and the PDF pages, then re-run with --validate. Pages without schema-relevant keywords are stubs {page, first_line, chars} - read those PDF pages directly if needed, or re-run with --full-text. If text_chars is ~0 the PDF is image-only; read the rendered pages directly (--render DIR writes them as PNGs, OCR'd when tesseract is installed). Read the mechanical drawing into `mechanical` (pin and post cross-sections, where the PCB edge falls) for check_connector_fit, and for a side-entry connector which end the contact tails are at (mechanical.entry.contacts_at) for check_mating.",
+ "rendered": {
+  "renderer": "/usr/bin/pdftoppm",
+  "ocr": "/usr/bin/tesseract",
+  "dir": "parts/C318884.pages",
+  "rendered": [
+   {
+    "page": 0,
+    "why": "image_only",
+    "png": "parts/C318884.pages/page-001.png",
+    "ocr_chars": 1043
+   }
+  ],
+  "pages": [
+   {
+    "page": 0,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   }
+  ]
+ }
+}

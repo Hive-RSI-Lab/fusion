@@ -1,0 +1,135 @@
+{
+ "script": "netlist_audit",
+ "status": "pass",
+ "board": "hv-inverter.net",
+ "counts": {
+  "total": 3,
+  "by_severity": {
+   "warning": 3
+  },
+  "by_source": {
+   "audit.netlist": 3
+  }
+ },
+ "violations": [
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/Q_N",
+   "refs": [],
+   "msg": "net '/Q_N' looks differential but partner '/Q_P' does not exist",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "net '/Q_N' looks differential but partner '/Q_P' does not exist",
+     "pos": null
+    }
+   ],
+   "kind": "diffpair_unpaired"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/SET_N",
+   "refs": [],
+   "msg": "net '/SET_N' looks differential but partner '/SET_P' does not exist",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "net '/SET_N' looks differential but partner '/SET_P' does not exist",
+     "pos": null
+    }
+   ],
+   "kind": "diffpair_unpaired"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/TRIP_N",
+   "refs": [],
+   "msg": "net '/TRIP_N' looks differential but partner '/TRIP_P' does not exist",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "net '/TRIP_N' looks differential but partner '/TRIP_P' does not exist",
+     "pos": null
+    }
+   ],
+   "kind": "diffpair_unpaired"
+  }
+ ],
+ "mode": "audit",
+ "nets": 112,
+ "components": 181,
+ "unconnected_pins": 19,
+ "constraint_nets_checked": 0,
+ "constraint_refs_checked": 0,
+ "pins_expected": 525,
+ "pins_connected": 525,
+ "decoupling_associations": 23,
+ "power": [],
+ "common_mode_inputs_checked": 0,
+ "amp_inputs_dc_checked": 12,
+ "polarized_caps_checked": 0,
+ "min_gain_loops_checked": 0,
+ "pin_state_parts_checked": 0,
+ "mcu_pwm_groups_checked": 0,
+ "mcu_pwm_pairs_checked": 0,
+ "mcu_input_only_parts_checked": 0,
+ "i2c_buses_checked": 0,
+ "i2c_devices_placed": 0,
+ "bus_lines_checked": 0,
+ "pulls_vs_leakage_checked": 0,
+ "reset_contention_found": 0,
+ "io_drive_pins_checked": 0,
+ "power_good_pins_checked": 0,
+ "power_path_fets_checked": 0,
+ "power_switches_checked": 0,
+ "power_switches_not_judged": {
+  "gate tied to a rail or not traced": 5,
+  "channel not stated": 6
+ },
+ "battery_protectors_checked": 0,
+ "unverified_findings": 1,
+ "offboard_inputs_checked": 0,
+ "symbol_sizes_checked": 0,
+ "symbol_pinmaps_checked": 22,
+ "symbol_pinmaps_by_table": 0,
+ "channel_parts_checked": 0,
+ "mcu_i2c_parts_checked": 0,
+ "offboard_inputs_judged": 0,
+ "pin_role_parts_checked": 18,
+ "protector_cell_sides_checked": 0,
+ "debug_mcus_checked": 0,
+ "source_limits_checked": 1,
+ "switched_loads_checked": 0,
+ "polarity_pins_checked": 2,
+ "latch_enables_checked": 0,
+ "latch_drive_checked": 0,
+ "drive_levels_checked": 0,
+ "io_domain_pairs_checked": 0,
+ "bus_groups_checked": 0,
+ "uart_parts_checked": 0,
+ "uart_flow_pairs_checked": 0,
+ "transceivers_checked": 0,
+ "connector_pairs_checked": 0,
+ "bus_orders_checked": 0,
+ "pin_contracts_checked": 39,
+ "supply_pins_judged": 0,
+ "i2s_converters_checked": 0,
+ "line_inputs_checked": 0,
+ "not_judged": [
+  "rail_over on +5V: U2 (AMS1117-5.0) is rated 1000 mA; the loads with a datasheet row ask 0 mA, and 8 load(s) have no current row (U10 (TLV9062), U18 (74LVC1G14), U19 (74LVC1G00), U20 (74LVC1G74))"
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-15T00:22:27+00:00",
+ "input": "kicad/hv-inverter.net",
+ "input_digest": "netlist_canonical:971638cd397302f33f238155604e9df2ed0dcfd2eba8aa8079de8b0641e3b54b"
+}

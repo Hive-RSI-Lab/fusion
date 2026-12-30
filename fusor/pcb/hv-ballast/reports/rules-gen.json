@@ -1,0 +1,55 @@
+{
+  "script": "rules_gen",
+  "status": "pass",
+  "capability_class": "2layer_1oz",
+  "stackup": "JLC2313_1.6",
+  "copper_oz": 1.0,
+  "material": "fr4",
+  "rule_count": 10,
+  "rule_names": [
+    "aiee_track_width_floor",
+    "aiee_clearance_floor",
+    "aiee_via_drill_floor",
+    "aiee_via_diameter_floor",
+    "aiee_annular_floor",
+    "aiee_edge_clearance_floor",
+    "aiee_hole_to_hole_floor",
+    "aiee_silk_width_floor",
+    "aiee_fpwaive_hole_clearance_USB_C_SMD_MC_311D",
+    "aiee_fpwaive_hole_clearance_USB_C_GCT_USB4105"
+  ],
+  "renamed_rules": [],
+  "kept_rules": [],
+  "power": [],
+  "diff_pairs": [],
+  "impedance": [],
+  "stripline_layers": {},
+  "hv_rules": [],
+  "footprint_waivers": [
+    {
+      "name": "aiee_fpwaive_hole_clearance_USB_C_SMD_MC_311D",
+      "footprint": "*:USB-C-SMD_MC-311D",
+      "min_mm": 0.18,
+      "issue": 813
+    },
+    {
+      "name": "aiee_fpwaive_hole_clearance_USB_C_GCT_USB4105",
+      "footprint": "*:USB_C_GCT_USB4105*",
+      "min_mm": 0.19,
+      "issue": null
+    }
+  ],
+  "isolation_rules": [],
+  "package_rules": [],
+  "necks": [],
+  "sense_widths": [],
+  "switch_nodes": [],
+  "class_clearance_rules": [],
+  "zone_clearance_overridden": [],
+  "warnings": [],
+  "pcb": "kicad/hv-ballast.kicad_pcb",
+  "classes": [],
+  "class_clearances": {},
+  "out_dru": "kicad/hv-ballast.kicad_dru",
+  "pro": "kicad/hv-ballast.kicad_pro"
+}

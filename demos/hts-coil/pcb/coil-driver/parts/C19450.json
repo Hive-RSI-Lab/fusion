@@ -1,0 +1,215 @@
+{
+ "mpn": "INA333AIDGKR",
+ "lcsc": "C19450",
+ "package": "MSOP-8 (TI DGK)",
+ "description": "Micro-power (50 uA) zero-drift rail-to-rail-out instrumentation amplifier, G = 1 + 100k/RG (1 to 1000), single 1.8-5.5 V or dual +/-0.9 to +/-2.75 V. Input CM range: table spec (V-)+0.1 V to (V+)-0.1 V at VO = 0 V (= VREF, VREF = 0); the linear CM range shrinks with |VO - VREF| (p.8 Figs 20-21, 'All Gains'). Read for this board (+5 V single supply, REF = 2.5 V, about 3.2 V CM): Fig 20 (+/-2.5 V, VREF = 0, i.e. the same as +5 V with REF at mid-supply shifted 2.5 V) gives typical CM upper limit about 2.45 V at VO = VREF falling to about 1.2 V at VO - VREF = +/-2.5 V, i.e. 4.95 V down to about 3.7 V absolute; lower limit 0.05 V rising to about 1.25 V absolute. 3.2 V CM sits inside the typical window for the whole 0-5 V output, about 0.5 V under the top edge at full swing. These plots are typical only; the only guaranteed CM figure is the table's (V+)-0.1 V at VO = 0 V.",
+ "operating_temp_c": [
+  -40,
+  125
+ ],
+ "operating_temp_source": "TI SBOS445 (July 2008) p.4 Electrical characteristics: specified -40 to +125 C; operating -40 to +150 C (p.2 abs max and p.4)",
+ "source_pdf": "parts/datasheets/C19450.pdf",
+ "pinout": [
+  {
+   "pin": "1",
+   "name": "RG",
+   "type": "passive",
+   "notes": "gain resistor terminal; RG between pins 1 and 8, G = 1 + 100k/RG (p.11 Eq 1). Open = G 1 (p.12 Table 1 'NC'). Keep parasitic C at RG under a few pF, matched on both RG pins (p.11)"
+  },
+  {
+   "pin": "2",
+   "name": "VIN-",
+   "type": "input",
+   "notes": "inverting input; internal RFI filter; diode-clamped to both rails, limit to 10 mA if it can go 0.3 V past a rail (p.2 note 2, p.14). Needs a DC bias-current return path (p.12)"
+  },
+  {
+   "pin": "3",
+   "name": "VIN+",
+   "type": "input",
+   "notes": "non-inverting input; same as VIN-. Linear CM range depends on VO - VREF (p.8 Figs 20-23; see description)"
+  },
+  {
+   "pin": "4",
+   "name": "V-",
+   "type": "power_in",
+   "notes": "negative supply; ground in single-supply use (p.13 Single-supply operation)"
+  },
+  {
+   "pin": "5",
+   "name": "REF",
+   "type": "input",
+   "notes": "output reference; RIN 300 kohm, range V- to V+ (p.4). Must be driven from a low impedance: <= 15 ohm stray keeps specified CMRR, tens of ohms degrade it (p.11); use an op-amp buffer (p.12 Fig 33)"
+  },
+  {
+   "pin": "6",
+   "name": "VOUT",
+   "type": "output",
+   "notes": "rail-to-rail output, 50 mV from rail at 5.5 V, RL 10k; drives up to 500 pF; short-circuit continuous to common (p.4)"
+  },
+  {
+   "pin": "7",
+   "name": "V+",
+   "type": "power_in",
+   "notes": "positive supply 1.8-5.5 V single (p.4)"
+  },
+  {
+   "pin": "8",
+   "name": "RG",
+   "type": "passive",
+   "notes": "gain resistor terminal (pair of pin 1)"
+  }
+ ],
+ "decoupling": [
+  {
+   "pins": [
+    "7"
+   ],
+   "value": "0.1uF V+ to ground",
+   "placement": "closely across the supply pins, close to the device pins (p.11 and p.14)",
+   "notes": "TI SBOS445 (July 2008) p.11 Fig 32 Basic Connections: 0.1 uF at V+ (pin 7); p.14 General layout guidelines: 'Place a 0.1uF bypass capacitor closely across the supply pins.'"
+  },
+  {
+   "pins": [
+    "4"
+   ],
+   "value": "0.1uF V- to ground (dual supply only)",
+   "placement": "close to pin 4",
+   "notes": "TI SBOS445 (July 2008) p.11 Fig 32 shows a second 0.1 uF at V- for a split supply; on a single supply V- is ground and needs no capacitor of its own"
+  }
+ ],
+ "pin_requirements": [
+  {
+   "id": "CBYP",
+   "pin": "V+",
+   "to": "V-",
+   "kinds": [
+    "C"
+   ],
+   "value": "100nF",
+   "source": "TI SBOS445 (July 2008) p.11 Fig 32 (0.1 uF at V+) and p.14 General layout guidelines 'Place a 0.1uF bypass capacitor closely across the supply pins.'"
+  }
+ ],
+ "land_pattern": {
+  "package": "MSOP-8 (DGK, S-PDSO-G8, JEDEC MO-187 AA)",
+  "pad_count": 8,
+  "pitch_mm": 0.65,
+  "pin1": "1",
+  "numbering": "ccw_top",
+  "pads_source": "TI SBOS445 (July 2008) p.21 DGK (S-PDSO-G8) mechanical data, drawing 4073329/E 05/06 (package outline only)",
+  "notes": "This datasheet revision has NO recommended land pattern, only the package outline: lead pitch 0.65, lead width 0.25-0.38, foot length 0.40-0.70, body 2.90-3.10 x 2.90-3.10 (excl. flash; interlead flash up to 0.50 per side, end flash 0.15), tip-to-tip span 4.75-5.05, height 1.10 max, standoff 0.05-0.15. Pins 1-4 on one side, 5-8 opposite, pin 1 at the dot. Pad size, row spacing and courtyard not stated: use a standard MSOP-8 0.65 mm land and check it against these numbers."
+ },
+ "exposed_pad": {
+  "present": false
+ },
+ "layout_notes": [
+  "0.1 uF bypass closely across the supply pins; ground plane; SMD parts as close to the pins as possible; short traces (p.14).",
+  "REF must be low impedance: <= 15 ohm stray keeps specified CMRR, tens of ohms in series with REF visibly degrade CMRR; drive REF from an op-amp buffer (p.11, p.12 Fig 33).",
+  "RG: avoid more than a few pF parasitic capacitance at the RG pins for stability; match parasitics on both RG pins for CMRR over frequency; low RG values at high gain make wiring/socket resistance matter (p.11).",
+  "Inputs need a DC bias-current return path (e.g. resistors to a CM point or a centre tap), else they float out of the CM range and saturate (p.12, p.13 Fig 34).",
+  "Input clamp diodes to the rails: limit input current to < 10 mA (series resistor) if an input can exceed a rail by > 0.3 V (p.14 Input protection).",
+  "Input overload can give a normal-looking output near 0 V when both input amplifiers sit at their swing limit (p.13).",
+  "Internal RFI filters on VIN+/VIN-; strong RF fields may still need shielding (p.14).",
+  "After power-up about 100 us to reach specified VOS (auto-zero, p.12)."
+ ],
+ "abs_max": [
+  {
+   "param": "Supply voltage (V+ to V-)",
+   "value": 7,
+   "unit": "V"
+  },
+  {
+   "param": "Analog input voltage range",
+   "value": "(V-)-0.3 to (V+)+0.3",
+   "unit": "V"
+  },
+  {
+   "param": "Output short-circuit to ground",
+   "value": "Continuous"
+  },
+  {
+   "param": "Operating temperature range",
+   "value": "-40 to +150",
+   "unit": "C"
+  },
+  {
+   "param": "Storage temperature range",
+   "value": "-65 to +150",
+   "unit": "C"
+  },
+  {
+   "param": "Junction temperature",
+   "value": 150,
+   "unit": "C"
+  },
+  {
+   "param": "ESD HBM",
+   "value": 4000,
+   "unit": "V"
+  },
+  {
+   "param": "ESD CDM",
+   "value": 1000,
+   "unit": "V"
+  },
+  {
+   "param": "ESD MM",
+   "value": 200,
+   "unit": "V"
+  }
+ ],
+ "pin_ratings": [
+  {
+   "pins": [
+    "V+"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "max": 7,
+   "ref": "V-",
+   "source": "TI SBOS445 (July 2008) p.2 Absolute maximum ratings: supply voltage +7 V"
+  },
+  {
+   "pins": [
+    "V+"
+   ],
+   "kind": "voltage",
+   "level": "recommended",
+   "min": 1.8,
+   "max": 5.5,
+   "ref": "V-",
+   "source": "TI SBOS445 (July 2008) p.4 Power supply voltage range, single +1.8 to +5.5 V"
+  },
+  {
+   "pins": [
+    "VIN+",
+    "VIN-"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "min": "(V-)-0.3",
+   "max": "(V+)+0.3",
+   "source": "TI SBOS445 (July 2008) p.2 Analog input voltage range; current limit 10 mA beyond that (note 2)"
+  },
+  {
+   "pins": [
+    "VIN+",
+    "VIN-"
+   ],
+   "kind": "voltage",
+   "level": "recommended",
+   "min": "(V-)+0.1",
+   "max": "(V+)-0.1",
+   "source": "TI SBOS445 (July 2008) p.3 Common-mode voltage range at VO = 0 V; narrows with |VO - VREF| per p.8 Figs 20-21"
+  },
+  {
+   "pins": [
+    "REF"
+   ],
+   "kind": "voltage",
+   "level": "recommended",
+   "min": "(V-)+0",
+   "max": "(V+)+0",
+   "source": "TI SBOS445 (July 2008) p.4 Reference input voltage range V- to V+"
+  }
+ ]
+}

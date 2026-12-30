@@ -1,0 +1,263 @@
+{
+ "_comment": "hv-ballast, arc case (HV-DESIGN.md s5): the cathode end falls to earth and 52.2 kV sits across the 210-part string, 248.6 V per part, 26.1 kV across each board. Volts here are relative to this board's IN. One group per row of five parts (node n at 0.2486 n kV). pair_min_creepage_mm = 8 is the README's >= 8 mm between rows (applies to every pair of distinct row groups).",
+ "clearance_mm_per_kv": 0.5,
+ "creepage_mm_per_kv": 1.0,
+ "base_clearance_mm": 1.0,
+ "base_creepage_mm": 2.0,
+ "pair_min_creepage_mm": 8.0,
+ "groups": [
+  {
+   "name": "ROW1",
+   "nets": [
+    "/IN",
+    "/N1",
+    "/N2",
+    "/N3",
+    "/N4",
+    "/N5"
+   ],
+   "vmin": 0.0,
+   "vmax": 1.243
+  },
+  {
+   "name": "ROW2",
+   "nets": [
+    "/N6",
+    "/N7",
+    "/N8",
+    "/N9",
+    "/N10"
+   ],
+   "vmin": 1.491,
+   "vmax": 2.486
+  },
+  {
+   "name": "ROW3",
+   "nets": [
+    "/N11",
+    "/N12",
+    "/N13",
+    "/N14",
+    "/N15"
+   ],
+   "vmin": 2.734,
+   "vmax": 3.729
+  },
+  {
+   "name": "ROW4",
+   "nets": [
+    "/N16",
+    "/N17",
+    "/N18",
+    "/N19",
+    "/N20"
+   ],
+   "vmin": 3.977,
+   "vmax": 4.971
+  },
+  {
+   "name": "ROW5",
+   "nets": [
+    "/N21",
+    "/N22",
+    "/N23",
+    "/N24",
+    "/N25"
+   ],
+   "vmin": 5.22,
+   "vmax": 6.214
+  },
+  {
+   "name": "ROW6",
+   "nets": [
+    "/N26",
+    "/N27",
+    "/N28",
+    "/N29",
+    "/N30"
+   ],
+   "vmin": 6.463,
+   "vmax": 7.457
+  },
+  {
+   "name": "ROW7",
+   "nets": [
+    "/N31",
+    "/N32",
+    "/N33",
+    "/N34",
+    "/N35"
+   ],
+   "vmin": 7.706,
+   "vmax": 8.7
+  },
+  {
+   "name": "ROW8",
+   "nets": [
+    "/N36",
+    "/N37",
+    "/N38",
+    "/N39",
+    "/N40"
+   ],
+   "vmin": 8.949,
+   "vmax": 9.943
+  },
+  {
+   "name": "ROW9",
+   "nets": [
+    "/N41",
+    "/N42",
+    "/N43",
+    "/N44",
+    "/N45"
+   ],
+   "vmin": 10.191,
+   "vmax": 11.186
+  },
+  {
+   "name": "ROW10",
+   "nets": [
+    "/N46",
+    "/N47",
+    "/N48",
+    "/N49",
+    "/N50"
+   ],
+   "vmin": 11.434,
+   "vmax": 12.429
+  },
+  {
+   "name": "ROW11",
+   "nets": [
+    "/N51",
+    "/N52",
+    "/N53",
+    "/N54",
+    "/N55"
+   ],
+   "vmin": 12.677,
+   "vmax": 13.671
+  },
+  {
+   "name": "ROW12",
+   "nets": [
+    "/N56",
+    "/N57",
+    "/N58",
+    "/N59",
+    "/N60"
+   ],
+   "vmin": 13.92,
+   "vmax": 14.914
+  },
+  {
+   "name": "ROW13",
+   "nets": [
+    "/N61",
+    "/N62",
+    "/N63",
+    "/N64",
+    "/N65"
+   ],
+   "vmin": 15.163,
+   "vmax": 16.157
+  },
+  {
+   "name": "ROW14",
+   "nets": [
+    "/N66",
+    "/N67",
+    "/N68",
+    "/N69",
+    "/N70"
+   ],
+   "vmin": 16.406,
+   "vmax": 17.4
+  },
+  {
+   "name": "ROW15",
+   "nets": [
+    "/N71",
+    "/N72",
+    "/N73",
+    "/N74",
+    "/N75"
+   ],
+   "vmin": 17.649,
+   "vmax": 18.643
+  },
+  {
+   "name": "ROW16",
+   "nets": [
+    "/N76",
+    "/N77",
+    "/N78",
+    "/N79",
+    "/N80"
+   ],
+   "vmin": 18.891,
+   "vmax": 19.886
+  },
+  {
+   "name": "ROW17",
+   "nets": [
+    "/N81",
+    "/N82",
+    "/N83",
+    "/N84",
+    "/N85"
+   ],
+   "vmin": 20.134,
+   "vmax": 21.129
+  },
+  {
+   "name": "ROW18",
+   "nets": [
+    "/N86",
+    "/N87",
+    "/N88",
+    "/N89",
+    "/N90"
+   ],
+   "vmin": 21.377,
+   "vmax": 22.371
+  },
+  {
+   "name": "ROW19",
+   "nets": [
+    "/N91",
+    "/N92",
+    "/N93",
+    "/N94",
+    "/N95"
+   ],
+   "vmin": 22.62,
+   "vmax": 23.614
+  },
+  {
+   "name": "ROW20",
+   "nets": [
+    "/N96",
+    "/N97",
+    "/N98",
+    "/N99",
+    "/N100"
+   ],
+   "vmin": 23.863,
+   "vmax": 24.857
+  },
+  {
+   "name": "ROW21",
+   "nets": [
+    "/N101",
+    "/N102",
+    "/N103",
+    "/N104",
+    "/OUT"
+   ],
+   "vmin": 25.106,
+   "vmax": 26.1
+  }
+ ]
+}

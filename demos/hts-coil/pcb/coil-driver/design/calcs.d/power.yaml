@@ -1,0 +1,372 @@
+schema: eng-ledger/1
+subject: coil-driver/power
+entries:
+- id: pwr-vbus-hotplug
+  req: 'USB-C VBUS hot-plug: the ceramics on VBUS (C106 22 uF boost input, C104
+    1 uF, C102/C103/C107 100 nF, about 23 uF) ring with a 2 m cable; the peak must
+    stay under the LDL1117 / MT3608 / USBLC6 limits (6.5 V budget from design/calcs.yaml);
+    C101 47 uF tantalum (ESR 0.15 ohm) damps it'
+  calc: hotplug
+  args:
+    v: 5.5
+    c: 23u
+    esr: 0.005
+    v_abs_max: 6.5
+    c_bulk: '@C101'
+    esr_bulk: 0.15
+  sets:
+    C101: 47u
+  limits:
+  - key: headroom_v
+    min: 0.0
+    why: without C101 the same ceramics ring to 7.4 V (zeta 0.33), so the bulk cap
+      is load-bearing
+  - key: r_bulk_opt_ohm
+    min: 0.075
+    max: 0.3
+    why: the C101 ESR (0.15 ohm, TPSD476K016R0150) must sit within 2x of the damping
+      optimum for this bulk value; a smaller C101 pushes the optimum up and away
+  decision: accept
+  result:
+    zeta: null
+    v_peak_v: 5.5
+    overshoot: 0.0
+    f_ring_hz: 42843.1
+    t_peak_s: null
+    r_damp_ohm: 0.0565146
+    c_bulk_f: 4.7e-05
+    r_bulk_opt_ohm: 0.145504
+    headroom_v: 1.0
+  margin:
+    headroom_v: 1.0
+    r_bulk_opt_ohm: 0.515
+- id: pwr-boost-fb
+  req: 'MT3608 +12V set point: VOUT = 0.6 V (1 + R103/R104); the worst case must
+    stay under the +12V max of 12.6 V (constraints.json voltages) and above the
+    fan (12 V -10%) and the +5V_A LDO dropper chain minimum'
+  calc: fb
+  args:
+    vref: 0.6
+    r_top: '@R103'
+    r_bot: '@R104'
+    r_tol: 0.01
+    vref_tol: 0.02
+  sets:
+    R103: 75k
+    R104: 4.02k
+  limits:
+  - key: vout_max_v
+    max: 12.6
+    why: constraints.json +12V max 12.6 V (UCC27517 / fan ratings budget)
+  - key: vout_min_v
+    min: 10.8
+    why: 12 V fan minimum (-10%) and TPS70950 VIN after the 2.5 V dropper
+  decision: accept
+  result:
+    vout_v: 11.794
+    vout_min_v: 11.3409
+    vout_max_v: 12.2606
+  margin:
+    vout_max_v: 0.0269
+    vout_min_v: 0.0501
+- id: pwr-boost-ovp
+  req: 'MT3608 OVP backup. D102 BZT52C15 (K on +12V) + R107 1k into BST_FB: with
+    R103 open the zener closes the loop, so +12V clamps at Vz + 0.6 V + 0.6 V x
+    R107/R104 instead of running to the 28 V switch limit. Diodes ds18004: Vz 13.8-15.6
+    V at 5 mA, IR 0.1 uA at 10.5 V, TC up to 13 mV/K; vwm is the highest normal
+    +12V (12.26 V), at least 1.2 V under the coldest Vz (13.8 V - 25 K x 13 mV/K
+    = 13.5 V); vc = 15.6 V + 25 K x 13 mV/K + 0.75 V = 16.7 V'
+  calc: tvs
+  args:
+    vwm: 12.26
+    v_rail_max: 12.26
+    vc: 16.7
+    v_abs_max: 20
+    vbr_min: 13.5
+  sets: {}
+  limits:
+  - key: clamp_headroom_v
+    min: 3.0
+    why: UCC27517 VDD 20 V abs max is the lowest rating straight on +12V (C108/C109
+      25 V, SS14 40 V); U104 TPS70950 (30 V recommended, 32 V abs max, TI
+      SBVS186G p.5) sits behind the 50 ohm dropper and takes the full 16.7 V
+      clamp even at zero +5V_A load (changed from the 16 V LP2985 after the P4
+      schematic re-review W2)
+  - key: breakdown_headroom_v
+    min: 1.0
+    why: the zener stays below its knee at 12.26 V, so its leakage (under 1 uA,
+      estimated from IR 0.1 uA at 10.5 V) moves +12V by under 75 mV (R103 x I),
+      and only downward
+  decision: accept
+  result:
+    standoff_headroom_v: 0.0
+    clamp_headroom_v: 3.3
+    breakdown_headroom_v: 1.24
+  margin:
+    clamp_headroom_v: 0.1
+    breakdown_headroom_v: 0.24
+- id: pwr-fixed-ovp-r
+  fixed:
+    R107: 1k
+  why: R107 1k in series with D102 keeps the zener off the MT3608 FB pin directly
+    (a zener short then leaves 1k against R104 4.02k, not a dead FB node) and adds
+    only 0.6 V x 1k / 4.02k = 0.15 V to the clamp (in pwr-boost-ovp vc)
+- id: pwr-boost-12v
+  req: MT3608 boost VBUS (4.5 V min) to +12V (worst-case high set point 12.26 V)
+    at 0.4 A with L101 10 uH; inductor peak under the 2 A switch budget and the
+    CR6045-100M 2.5 A saturation rating. COUT is the effective capacitance at 12
+    V bias of C108 22 uF 1206 + C109 10 uF 0805 X5R 25 V (about 12 uF)
+  calc: boost
+  args:
+    vin_min: 4.5
+    vout: 12.26
+    iout: 0.4
+    fsw: 1.2M
+    l: '@L101'
+    ripple: 0.3
+    eff: 0.85
+    ilim: 2.0
+    cout: 12u
+    esr: 0.005
+  sets:
+    L101: 10u
+  limits:
+  - key: il_peak_a
+    max: 2.0
+    why: MT3608 switch current budget (design/calcs.yaml boost-12v ilim 2.0 A);
+      CR6045-100M Isat 2.5 A
+  - key: dv_out_v
+    max: 0.12
+    why: 1 % ripple on +12V before FB101 filters +12V_A
+  decision: accept
+  result:
+    d: 0.68801
+    il_avg_a: 1.28209
+    l_for_ripple_h: 6.70788e-06
+    l_h: 1.0e-05
+    dil_a: 0.258004
+    il_peak_a: 1.41109
+    iout_max_a: 0.583733
+    ilim_headroom: 0.459333
+    dv_out_v: 0.0261668
+  margin:
+    il_peak_a: 0.2945
+    dv_out_v: 0.7819
+- id: pwr-dropper-r105
+  req: '+5V_A LDO dropper, one of two 100 ohm 1206 in parallel (R105 || R106 = 50
+    ohm) from +12V to U104: at the highest +12V (12.26 V) and 50 mA +5V_A load (constraints.json),
+    each carries 25 mA and drops 2.5 V; keeps the U104 Tj low'
+  calc: led_r
+  args:
+    vs: 12.26
+    vf: 9.76
+    i: 0.025
+    r: '@R105'
+  sets:
+    R105: 100
+  limits:
+  - key: p_r_w
+    max: 0.125
+    why: 1206 0.25 W (C17901) held to half its rating, so the 73 mW sim_board worst
+      case stays under it
+  decision: accept
+  result:
+    r_for_i_ohm: 100.0
+    i_a: 0.025
+    p_r_w: 0.0625
+    i_err: 0.0
+  margin:
+    p_r_w: 0.5
+- id: pwr-dropper-r106
+  req: Second dropper resistor R106 (100 ohm 1206) in parallel with R105, same share
+    of the 50 mA
+  calc: led_r
+  args:
+    vs: 12.26
+    vf: 9.76
+    i: 0.025
+    r: '@R106'
+  sets:
+    R106: 100
+  limits:
+  - key: p_r_w
+    max: 0.125
+    why: 1206 0.25 W (C17901) held to half its rating, so the 73 mW sim_board worst
+      case stays under it
+  decision: accept
+  result:
+    r_for_i_ohm: 100.0
+    i_a: 0.025
+    p_r_w: 0.0625
+    i_err: 0.0
+  margin:
+    p_r_w: 0.5
+- id: pwr-ldo-5va-thermal
+  req: U104 TPS70950 +5V_A at 50 mA from the dropper output (9.76 V at the highest
+    +12V); theta JA 212.1 C/W (DBV, TI SBVS186G p.5 6.4), 40 C ambient
+  calc: ldo
+  args:
+    vin: 9.76
+    vout: 5
+    iout: 0.05
+    theta_ja: 212.1
+    t_amb: 40
+    tj_max: 125
+  limits:
+  - key: tj_c
+    max: 105
+    why: 20 C below the 125 C Tj max
+  decision: accept
+  result:
+    pd_w: 0.238
+    tj_c: 90.4798
+    tj_headroom_c: 34.5202
+  margin:
+    tj_c: 0.1383
+- id: pwr-ldo-5va-dropout
+  req: U104 TPS70950 still in regulation at the lowest +12V (11.34 V) less the
+    2.5 V dropper drop at 50 mA (8.84 V in); dropout 0.5 V max at 50 mA (TI
+    SBVS186G p.6)
+  calc: ldo
+  args:
+    vin: 8.84
+    vout: 5
+    iout: 0.05
+    theta_ja: 212.1
+    t_amb: 40
+    vdrop: 0.5
+  limits:
+  - key: dropout_headroom_v
+    min: 0.5
+    why: room for the FB102 ferrite drop (0.45 ohm) and load steps
+  decision: accept
+  result:
+    pd_w: 0.192
+    tj_c: 80.7232
+    tj_headroom_c: 44.2768
+    dropout_headroom_v: 3.34
+  margin:
+    dropout_headroom_v: 5.68
+- id: pwr-ldo-3v3-thermal
+  req: U101 LDL1117S33R +3V3 at 0.4 A from VBUS (5.5 V max); theta JA 60 C/W with
+    the SOT-223 tab copper on +3V3 (design/calcs.yaml ldo-3v3; Table 3 gives 120
+    C/W on the minimum pad), 40 C ambient
+  calc: ldo
+  args:
+    vin: 5.5
+    vout: 3.3
+    iout: 0.4
+    theta_ja: 60
+    t_amb: 40
+    vdrop: 0.4
+  limits:
+  - key: tj_c
+    max: 110
+    why: 15 C below the 125 C Tj max, needs the tab copper area
+  decision: accept
+  result:
+    pd_w: 0.88
+    tj_c: 92.8
+    tj_headroom_c: 32.2
+    dropout_headroom_v: 1.8
+  margin:
+    tj_c: 0.1564
+- id: pwr-ldo-3v3-dropout
+  req: U101 LDL1117S33R stays in regulation at the lowest VBUS (4.5 V, constraints.json)
+    with 0.4 V dropout at 0.4 A
+  calc: ldo
+  args:
+    vin: 4.5
+    vout: 3.3
+    iout: 0.4
+    theta_ja: 60
+    t_amb: 40
+    vdrop: 0.4
+  limits:
+  - key: dropout_headroom_v
+    min: 0.3
+    why: cable drop and USB load steps on VBUS
+  decision: accept
+  result:
+    pd_w: 0.48
+    tj_c: 68.8
+    tj_headroom_c: 56.2
+    dropout_headroom_v: 0.8
+  margin:
+    dropout_headroom_v: 1.6667
+- id: pwr-ldo-3v3a
+  req: U105 XC6206P332MR +3V3_A at 15 mA from +5V_A; SOT-23 Pd limit 250 mW at 25
+    C gives about 400 C/W; dropout 0.35 V max at 30 mA (Torex p.5)
+  calc: ldo
+  args:
+    vin: 4.925
+    vout: 3.3
+    iout: 0.015
+    theta_ja: 400
+    t_amb: 40
+    vdrop: 0.35
+  limits:
+  - key: tj_c
+    max: 100
+    why: well inside the 125 C limit
+  - key: dropout_headroom_v
+    min: 0.5
+    why: +5V_A at its -1.5 % low still leaves margin
+  decision: accept
+  result:
+    pd_w: 0.024375
+    tj_c: 49.75
+    tj_headroom_c: 75.25
+    dropout_headroom_v: 1.275
+  margin:
+    tj_c: 0.5025
+    dropout_headroom_v: 1.55
+- id: pwr-fixed-usb
+  fixed:
+    R101: 5.1k
+    R102: 5.1k
+    C102: 100n
+    C103: 100n
+  why: R101/R102 5.1k on CC1/CC2 to GND are the USB Type-C sink pull-downs (Rd,
+    USB Type-C spec 4.11.1), so a C-to-C source enables VBUS. C102 100 nF on the
+    USBLC6-2SC6 VBUS pin is the ST application circuit value. C103 100 nF beside
+    C101 on VBUS takes the high-frequency part the tantalum cannot.
+- id: pwr-fixed-ldo-caps
+  fixed:
+    C104: 1u
+    C105: 4.7u
+    C111: 1u
+    C113: 10u
+    C114: 1u
+    C115: 1u
+  why: 'Datasheet regulator caps. LDL1117: CIN C104 1 uF min (ST p.10 sec 6.2);
+    COUT C105 4.7 uF X5R 16 V 0603 (C19666), the sec 6.2 recommended value, above
+    the 3.3 uF floor; with C201 22 uF at the module the DC-bias-derated total stays
+    inside the 1-22 uF stable range of p.14 Fig 20. TPS70950: CIN C111 1 uF (inside
+    the 0.1-2.2 uF of TI SBVS186G p.14 8.1.1; also the FB102 prefilter cap of
+    blocks.md) and COUT C113 10 uF X5R 25 V 0805 (C15850, the part already used
+    for C109/C110; after about 40 % DC-bias loss at 5 V and -20 % tolerance it
+    keeps about 4.8 uF alone, over the 1.5 uF effective minimum (2.2 uF in the pin
+    table) without counting the +5V_A bank; the whole +5V_A bank must stay under
+    the 47 uF stability maximum with ESR 0-0.2 ohm, checked in sim u104_stab).
+    The TPS709 has no BYPASS pin, so the old LP2985 C112 10 nF is gone. XC6206: CIN C114 1 uF and CL
+    C115 1 uF (Torex application circuit).'
+- id: pwr-fixed-boost-caps
+  fixed:
+    C106: 22u
+    C107: 100n
+    C108: 22u
+    C109: 10u
+    C110: 10u
+  why: MT3608 CIN C106 22 uF plus a 100 nF HF cap C107 and COUT 22 uF (Aerosemi
+    application circuit, 22 uF in/out). COUT adds C109 10 uF so the effective value
+    at 12 V bias stays at or above the 10 uF of power_tree.md. C110 10 uF after
+    FB101 on +12V_A is the power_tree.md filter cap.
+- id: pwr-fixed-ferrites
+  fixed:
+    FB101: 600
+    FB102: 600
+  why: GZ1608D601TF 600 ohm at 100 MHz, 200 mA, 0.45 ohm DCR (parts.json). FB101
+    isolates +12V_A (10 mA) from the boost switch noise, FB102 with C111 prefilters
+    the U104 input (50 mA, 23 mV drop). Both are the power_tree.md ferrite + cap
+    filters; loads are well under the 200 mA rating.

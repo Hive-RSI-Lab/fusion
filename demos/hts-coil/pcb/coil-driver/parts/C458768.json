@@ -1,0 +1,216 @@
+{
+  "mpn": "74LVC1G74DP",
+  "lcsc": "C458768",
+  "package": "TSSOP8 (Nexperia SOT505-2), body 3 x 3 mm, 0.65 mm pitch, 1.1 mm max height",
+  "description": "Single D-type flip-flop, positive edge trigger, active-LOW async set/reset, Schmitt-trigger inputs, 5.5 V tolerant inputs, IOFF, 1.65-5.5 V",
+  "operating_temp_c": [
+    -40,
+    125
+  ],
+  "operating_temp_source": "Nexperia 74LVC1G74 Rev. 16 (18 Aug 2023) p.5 Table 7: Tamb -40 to +125 C",
+  "source_pdf": "parts/datasheets/C458768.pdf",
+  "pinout": [
+    {
+      "pin": "1",
+      "name": "CP",
+      "type": "clock",
+      "notes": "clock input, LOW-to-HIGH edge-triggered"
+    },
+    {
+      "pin": "2",
+      "name": "D",
+      "type": "input",
+      "notes": "data input"
+    },
+    {
+      "pin": "3",
+      "name": "/Q",
+      "type": "output",
+      "notes": "complement output (Q overbar, Table 3)"
+    },
+    {
+      "pin": "4",
+      "name": "GND",
+      "type": "ground",
+      "notes": "ground (0 V)"
+    },
+    {
+      "pin": "5",
+      "name": "Q",
+      "type": "output",
+      "notes": "true output"
+    },
+    {
+      "pin": "6",
+      "name": "/RD",
+      "type": "input",
+      "notes": "asynchronous reset-direct input, active LOW (L: Q=L, /Q=H; Table 4)"
+    },
+    {
+      "pin": "7",
+      "name": "/SD",
+      "type": "input",
+      "notes": "asynchronous set-direct input, active LOW (L: Q=H, /Q=L; /SD=/RD=L gives Q=/Q=H; Table 4)"
+    },
+    {
+      "pin": "8",
+      "name": "VCC",
+      "type": "power_in",
+      "notes": "supply 1.65-5.5 V"
+    }
+  ],
+  "pin_requirements": [],
+  "land_pattern": {
+    "package": "SOT505-2",
+    "pad_count": 8,
+    "pitch_mm": 0.65,
+    "pin1": "1",
+    "notes": "datasheet gives only the package outline (p.11 Fig 9), no recommended footprint: pitch is outline e = 0.65; pad size, row spacing and courtyard not stated. Outline: D 2.9-3.1, E 2.9-3.1, HE 3.9-4.1, bp 0.22-0.38, Lp 0.33-0.47, L 0.5, A 1.1 max"
+  },
+  "exposed_pad": {
+    "present": false
+  },
+  "layout_notes": [
+    "Datasheet has no layout or decoupling section",
+    "Input rise/fall rate max 20 ns/V (VCC 1.65-2.7 V), 10 ns/V (VCC 2.7-5.5 V) (Table 7); Schmitt-trigger action on all inputs (sec 1)",
+    "Inputs 5.5 V tolerant regardless of VCC; IOFF partial power-down (sec 1, 2)"
+  ],
+  "abs_max": [
+    {
+      "param": "VCC supply voltage",
+      "value": "-0.5~6.5",
+      "unit": "V"
+    },
+    {
+      "param": "VI input voltage (CP, D, /RD, /SD)",
+      "value": "-0.5~6.5",
+      "unit": "V"
+    },
+    {
+      "param": "IIK input clamping current, VI < 0 V",
+      "value": -50,
+      "unit": "mA"
+    },
+    {
+      "param": "VO output voltage (Q, /Q), active mode",
+      "value": "-0.5~VCC+0.5",
+      "unit": "V"
+    },
+    {
+      "param": "VO output voltage (Q, /Q), power-down VCC = 0 V",
+      "value": "-0.5~6.5",
+      "unit": "V"
+    },
+    {
+      "param": "IOK output clamping current",
+      "value": 50,
+      "unit": "mA"
+    },
+    {
+      "param": "IO output current, VO = 0 V to VCC",
+      "value": 50,
+      "unit": "mA"
+    },
+    {
+      "param": "ICC supply current",
+      "value": 100,
+      "unit": "mA"
+    },
+    {
+      "param": "IGND ground current",
+      "value": -100,
+      "unit": "mA"
+    },
+    {
+      "param": "Ptot total power dissipation (TSSOP8 derates 4.6 mW/K above 96 C)",
+      "value": 250,
+      "unit": "mW"
+    },
+    {
+      "param": "Tstg storage temperature",
+      "value": "-65~150",
+      "unit": "C"
+    }
+  ],
+  "pin_ratings": [
+    {
+      "pins": [
+        "VCC"
+      ],
+      "kind": "voltage",
+      "level": "abs_max",
+      "min": -0.5,
+      "max": 6.5,
+      "source": "Nexperia 74LVC1G74 Rev. 16 (18 Aug 2023) p.4 Table 6: VCC -0.5 to +6.5 V"
+    },
+    {
+      "pins": [
+        "VCC"
+      ],
+      "kind": "voltage",
+      "level": "recommended",
+      "min": 1.65,
+      "max": 5.5,
+      "source": "Nexperia 74LVC1G74 Rev. 16 (18 Aug 2023) p.5 Table 7: VCC 1.65 to 5.5 V"
+    },
+    {
+      "pins": [
+        "CP",
+        "D",
+        "/RD",
+        "/SD"
+      ],
+      "kind": "voltage",
+      "level": "abs_max",
+      "min": -0.5,
+      "max": 6.5,
+      "source": "Nexperia 74LVC1G74 Rev. 16 (18 Aug 2023) p.4 Table 6: VI input voltage -0.5 to +6.5 V"
+    },
+    {
+      "pins": [
+        "CP",
+        "D",
+        "/RD",
+        "/SD"
+      ],
+      "kind": "voltage",
+      "level": "recommended",
+      "min": 0,
+      "max": 5.5,
+      "source": "Nexperia 74LVC1G74 Rev. 16 (18 Aug 2023) p.5 Table 7: VI input voltage 0 to 5.5 V"
+    },
+    {
+      "pins": [
+        "Q",
+        "/Q"
+      ],
+      "kind": "voltage",
+      "level": "abs_max",
+      "min": -0.5,
+      "max": "VCC+0.5",
+      "source": "Nexperia 74LVC1G74 Rev. 16 (18 Aug 2023) p.4 Table 6: VO active mode -0.5 to VCC + 0.5 V"
+    },
+    {
+      "pins": [
+        "Q",
+        "/Q"
+      ],
+      "kind": "voltage",
+      "level": "recommended",
+      "min": 0,
+      "max": "VCC",
+      "source": "Nexperia 74LVC1G74 Rev. 16 (18 Aug 2023) p.5 Table 7: VO active mode 0 to VCC"
+    },
+    {
+      "pins": [
+        "Q",
+        "/Q"
+      ],
+      "kind": "current",
+      "level": "abs_max",
+      "min": -0.05,
+      "max": 0.05,
+      "source": "Nexperia 74LVC1G74 Rev. 16 (18 Aug 2023) p.4 Table 6: IO +-50 mA"
+    }
+  ]
+}

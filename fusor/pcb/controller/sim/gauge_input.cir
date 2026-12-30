@@ -1,0 +1,62 @@
+* controller: vacuum gauge input (VAC_P1 / VAC_P2, GPIO4 / GPIO5).
+* rev 2.1: Gauge 0-10 V -> divider 56k/18.7k 0.1 % (x0.25033, 10 V = 2.503 V,
+* firmware constant 18.7/74.7) -> 10k -> BAT54S clamp, 100 nF -> ESP32 ADC
+* (full scale kept under 2.9 V, where the ESP32 ADC goes non-linear). A 49.9k 1 % pull-up
+* from the gauge's own +24 V makes an open signal wire read >= 3.05 V
+* (firmware: open wire / gauge fault).
+* Circuit A: nominal parts, gauge driving through 100 ohm, VG swept 0-10 V.
+* Circuit B: nominal parts, wire open, supply 21.6..26.4 V (=21.6+0.48*VG).
+* Circuit C: full-scale corner (Rtop -0.1 %, Rbot +0.1 %) - must stay < 3.05 V.
+* Circuit D: open-wire corner (Rpu +1 %, Rtop +0.1 %, Rbot -0.1 %, 21.6 V).
+.options savecurrents
+V33 n33 0 DC 3.3
+VG ng 0 DC 0
+* --- A
+VSUP nsup 0 DC 24
+RSRC ng nsig 100
+RPU nsup nsig 49.9k
+RTOP nsig nmid 56k
+RBOT nmid 0 18.7k
+RS nmid nadc 10k
+CF nadc 0 100n
+RLK nadc 0 10Meg
+DH nadc n33 DBAT
+DL 0 nadc DBAT
+* --- B
+BSB nsb 0 V=21.6+0.48*V(ng)
+RPUB nsb nsigb 49.9k
+RTOPB nsigb nmidb 56k
+RBOTB nmidb 0 18.7k
+RSB nmidb nadcb 10k
+CFB nadcb 0 100n
+RLKB nadcb 0 10Meg
+DHB nadcb n33 DBAT
+DLB 0 nadcb DBAT
+* --- C
+RSRCC ng nsigc 100
+RPUC nsup nsigc 49.9k
+RTOPC nsigc nmidc 55.944k
+RBOTC nmidc 0 18.7187k
+RSC nmidc nadcc 10k
+RLKC nadcc 0 10Meg
+DHC nadcc n33 DBAT
+DLC 0 nadcc DBAT
+* --- D
+VSD nsd 0 DC 21.6
+RPUD nsd nsigd 50.399k
+RTOPD nsigd nmidd 56.056k
+RBOTD nmidd 0 18.6813k
+RSD nmidd nadcd 10k
+RLKD nadcd 0 10Meg
+DHD nadcd n33 DBAT
+DLD 0 nadcd DBAT
+.model DBAT D(IS=1e-8 N=1.0 RS=2 BV=30)
+.dc VG 0 10 0.05
+.measure dc v_zero FIND v(nadc) AT=0
+.measure dc v_mid FIND v(nadc) AT=5
+.measure dc v_full FIND v(nadc) AT=10
+.measure dc v_full_corner FIND v(nadcc) AT=10
+.measure dc v_open_21v6 FIND v(nadcb) AT=0
+.measure dc v_open_26v4 FIND v(nadcb) AT=10
+.measure dc v_open_corner FIND v(nadcd) AT=0
+.end

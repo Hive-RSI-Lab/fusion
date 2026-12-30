@@ -1,0 +1,39 @@
+id: boost
+kind: coverage-checklist
+applies:
+  topologies: [boost]
+requires:
+  - {class: selection, min_level: topology, note: "IC switch-current limit vs peak switch current at MIN VIN, inductor Isat, rectifier Vr/If - the boost's output current is bounded by ILIM(min)*(1-D), so selection comes first"}
+  - {class: power-loop, min_level: topology, note: "the discontinuous loop is on the OUTPUT side (SW -> rectifier -> C_OUT -> PGND), not the input side as in a buck"}
+  - {class: emi, min_level: topology, note: "the output hot loop and the SW node are the radiators; vendor layout says a careless layout shows EMI and stability problems"}
+  - {class: feedback, min_level: topology, note: "FB divider current floor, sense taken at VOUT, COMP network for current-mode parts"}
+  - {class: decoupling, min_level: topology, note: "IC supply-pin bypass, ceramic C_IN/C_OUT with DC-bias derating, C_OUT sized by ripple"}
+  - {class: return-path, min_level: topology, note: "power ground and control ground as separate nodes joined once at the IC GND terminal"}
+  - {class: inrush, min_level: topology, note: "a diode boost has a DC path VIN -> L -> D -> VOUT: C_OUT charges from the source at attach and in shutdown; soft-start cannot stop it"}
+  - {class: thermal, min_level: topology, note: "rectifier dissipation If*Vf at full load and the IC's high theta-JA in small packages"}
+  - {class: sequencing, min_level: principle, note: "EN/UVLO/soft-start behaviour - principle: describes part behaviour, bounds no operating point"}
+  - {class: constraints-emission, min_level: principle, note: "what the block must emit into constraints.json - an emission contract, not physics"}
+maturity: draft
+sources:
+  - {file: research/sources/tps61085.pdf, page: 19, note: "s11.1 Layout Guidelines: most critical path for all boost converters is FET -> rectifier diode -> output caps -> FET ground; separate power and control ground joined at IC GND; careless layout gives stability and EMI problems. Fig 22 layout example."}
+  - {file: research/sources/slva372d.pdf, page: 2, note: "Fig 1-1 boost power stage (VIN, CIN, L, SW, D, COUT); duty cycle computed at minimum VIN because that gives the maximum switch current"}
+  - {file: research/sources/00002085a.pdf, page: 6, note: "Non-synchronous boost drawbacks: no output disconnect and no output short-circuit protection; with EN = GND the input is bypassed through the inductor and rectifier diode to the output; Fig 6 adds a PNP disconnect"}
+  - {file: research/sources/tps61085.pdf, page: 4, note: "Thermal information table: theta-JA 189.3 C/W (DGK) and 183.3 C/W (PW); recommended VIN 2.3-6 V, VS up to 18.5 V; switch current limit 2.0 A min"}
+prose: >
+  What a designer must know before laying out a non-isolated boost. The
+  boost differs from the buck in where the discontinuous current flows: the
+  input current is continuous (through L) and the OUTPUT current is pulsed,
+  so the hot loop is SW -> rectifier -> C_OUT -> PGND and C_OUT placement is
+  layout rule one (TPS61085 p19). Output current capacity is bounded by the
+  IC switch limit times (1-D), evaluated at minimum VIN (SLVA372D p2-3), so
+  selection precedes everything. A diode boost has no off state: VIN reaches
+  VOUT through L and D whenever it is applied (AN2085 p6), which moves the
+  inrush question to the source side and makes EN a regulation control, not
+  a power switch. thermal-via is not demanded at topology level: the
+  TPS61085 packages (DGK, PW) list theta-JA of about 183-189 C/W (p4), a
+  leaded package without a pad-to-plane path, and the dominant dissipator
+  is often the rectifier, covered under thermal; an exposed-pad part adds
+  thermal-via at part level.
+  Part-level coverage (the chosen IC's own datasheet layout extraction) is
+  checked per part slot, not from this list.
+origin: research:block-boost-1

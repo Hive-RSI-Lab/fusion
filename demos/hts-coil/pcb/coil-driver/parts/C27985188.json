@@ -1,0 +1,112 @@
+{
+ "mpn": "HC-PZ254-11.5L-1x3PZ",
+ "lcsc": "C27985188",
+ "package": "THT straight pin header, 1x3P, P=2.54mm",
+ "description": "HC 2.54 mm pitch 1x3 straight pin header, 11.5 mm pin length, 0.64 mm square brass pins, gold flash plating",
+ "operating_temp_c": [
+  -40,
+  105
+ ],
+ "operating_temp_source": "parts/datasheets/C27985188.pdf p1 (single sheet drawing, rev A) SPECIFICATIONS: Operation Temperature -40 to +105",
+ "source_pdf": "parts/datasheets/C27985188.pdf",
+ "pinout": [
+  {
+   "pin": "1",
+   "name": "1",
+   "type": "passive",
+   "notes": "pin position from the PIN/DIM table (pin 1 is the reference end); no pin-1 mark is drawn on the body"
+  },
+  {
+   "pin": "2",
+   "name": "2",
+   "type": "passive",
+   "notes": "pin position from the PIN/DIM table (pin 1 is the reference end); no pin-1 mark is drawn on the body"
+  },
+  {
+   "pin": "3",
+   "name": "3",
+   "type": "passive",
+   "notes": "pin position from the PIN/DIM table (pin 1 is the reference end); no pin-1 mark is drawn on the body"
+  }
+ ],
+ "decoupling": [],
+ "pin_requirements": [],
+ "land_pattern": {
+  "package": "HC-PZ254 1x3 RECOMMEND P.C.B LAYOUT",
+  "pad_count": 3,
+  "pitch_mm": 2.54,
+  "drill_mm": 1.02,
+  "courtyard_mm": [
+   7.62,
+   2.5
+  ],
+  "notes": "parts/datasheets/C27985188.pdf p1 (single sheet drawing, rev A) RECOMMEND P.C.B LAYOUT (top view, PCB tolerance +/-0.05): holes dia 1.02 on one row, pitch 2.54; PIN/DIM table for 3 pins: A (hole span) 5.08, B (body length) 7.62 +/-0.3; body 2.50 wide. courtyard_mm is that body outline; the drawing gives no courtyard margin. Vertical header, so wire_entry_local (in-plane) does not apply and is left out. No copper pad size given."
+ },
+ "mechanical": {
+  "pins": [
+   {
+    "w_mm": 0.64,
+    "t_mm": 0.64,
+    "hole_mm": 1.02,
+    "source": "parts/datasheets/C27985188.pdf p1 (single sheet drawing, rev A) front view 'SQ 0.64' and RECOMMEND P.C.B LAYOUT dia 1.02"
+   }
+  ],
+  "source": "parts/datasheets/C27985188.pdf p1 (single sheet drawing, rev A): top/front/side views, PIN/DIM table, PA/PB/PC/L/H table and recommended PCB layout"
+ },
+ "layout_notes": [
+  "Straight header: pin length L 11.5 +/-0.2; tail below the body PC 3.0 +/-0.2; body PB 2.5 high; mating length above the body PA 6.0 (dimension table).",
+  "Body 7.62 +/-0.3 long (B for 3 pins) x 2.50 wide; pitch 2.54 +/-0.1.",
+  "Max processing temperature 200 C for 30-60 s (255 C for 5 s).",
+  "No locating posts or pegs drawn."
+ ],
+ "abs_max": [
+  {
+   "param": "Current rating",
+   "value": 3,
+   "unit": "A"
+  },
+  {
+   "param": "Withstanding voltage",
+   "value": "AC 1000",
+   "unit": "V"
+  },
+  {
+   "param": "Insulation resistance, min",
+   "value": 1000,
+   "unit": "MOhm"
+  },
+  {
+   "param": "Contact resistance, max",
+   "value": 20,
+   "unit": "mOhm"
+  },
+  {
+   "param": "Operating temperature",
+   "value": "-40 to +105",
+   "unit": "C"
+  },
+  {
+   "param": "Max processing temperature, 30-60 s",
+   "value": 200,
+   "unit": "C"
+  },
+  {
+   "param": "Max processing temperature, 5 s",
+   "value": 255,
+   "unit": "C"
+  }
+ ],
+ "pin_ratings": [
+  {
+   "pins": [
+    "1",
+    "2",
+    "3"
+   ],
+   "kind": "current",
+   "level": "abs_max",
+   "max": 3,
+   "source": "parts/datasheets/C27985188.pdf p1 (single sheet drawing, rev A) SPECIFICATIONS: Current Rating 3 Amps"
+  }
+ ]
+}

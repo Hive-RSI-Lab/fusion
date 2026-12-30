@@ -1,0 +1,102 @@
+{
+ "script": "sim_run",
+ "status": "pass",
+ "board": "trips",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "input": "sim/trips",
+ "engine": {
+  "dll": "~/tools/hive-tools/kicad-10.0.6/lib/libngspice.so",
+  "ngspice_version": 45
+ },
+ "timeout_s": 60.0,
+ "testbenches": [
+  {
+   "name": "trip_latch",
+   "cir": "sim/trips/trip_latch.cir",
+   "bounds": 17,
+   "elapsed_s": 1.407,
+   "measures": {
+    "sd_off0": 11.99994,
+    "sd_run": 0.3495145,
+    "sd_hold": 11.99994,
+    "sd_rearm": 0.3495145,
+    "q_off0": 1.11023e-15,
+    "shut_off0": 5.0,
+    "shut_run": 1.220783e-06,
+    "q_trip": 4.999998,
+    "q_hold": 5.0,
+    "shut_hold": 4.999998,
+    "fault_hold": 0.001649175,
+    "q_clear": 2.371316e-06,
+    "fault_clear": 3.299967,
+    "q_rearm": 1.110223e-15,
+    "shut_rearm": 1.223838e-06,
+    "q_enable_into_trip": 4.999997,
+    "t_trip": 0.0200085,
+    "t_hv": 0.020008,
+    "trip_delay_us": 0.50025
+   },
+   "status": "pass"
+  },
+  {
+   "name": "trip_latch_u21stuck",
+   "cir": "sim/trips/trip_latch_u21stuck.cir",
+   "bounds": 10,
+   "elapsed_s": 0.706,
+   "measures": {
+    "sd_off0": 11.99994,
+    "sd_run": 0.3495145,
+    "sd_hold": 11.99994,
+    "sd_rearm": 0.3495145,
+    "q_off0": 1.11023e-15,
+    "shut_off0": 0.0,
+    "shut_run": 0.0,
+    "q_trip": 4.999998,
+    "q_hold": 5.0,
+    "shut_hold": 0.0,
+    "fault_hold": 0.001649175,
+    "q_clear": 2.371316e-06,
+    "fault_clear": 3.299967,
+    "q_rearm": 1.110223e-15,
+    "shut_rearm": 0.0,
+    "q_enable_into_trip": 4.999998,
+    "t_trip": 0.0200085,
+    "t_hv": 0.020008,
+    "trip_delay_us": 0.50025
+   },
+   "status": "pass"
+  },
+  {
+   "name": "trip_thresholds",
+   "cir": "sim/trips/trip_thresholds.cir",
+   "bounds": 11,
+   "elapsed_s": 1.205,
+   "measures": {
+    "ovp_v": 2.153084,
+    "ovp_kv": 43.9704,
+    "ovp48_v": 2.347586,
+    "ovp48_kv": 47.9425,
+    "busovp0_v": 31.37709,
+    "busovp1_v": 34.15788,
+    "busovp2_v": 36.93866,
+    "busovp_slope_v_per_ma": 0.278078,
+    "stuck_trip_bus": 31.62066,
+    "stuck_out_final": 0.04950495,
+    "ocp_mv": 98.65131,
+    "ocp_a": 49.3257,
+    "hardoc_v": 2.7921,
+    "uvlo_v": 10.58375
+   },
+   "status": "pass"
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T12:27:44+00:00",
+ "input_digest": "dir_text:9c8cc5c701670d7ce4c3cbe44aba4aeca36942b2090ca1609a6c607b51bc098a"
+}

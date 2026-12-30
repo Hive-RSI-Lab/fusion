@@ -1,0 +1,127 @@
+* u402_step: OPA2188 (U402) channel current loops, small setpoint step (tran).
+* source netlist: kicad/coil-driver.net, loop sheet; same channel netlist and
+*   rename map as u402_loop.cir (subckt CH = one channel with ch1 refs; ch2 is
+*   R406/R407/R410/R411/C407/R413/R415/D402/R421/R423).
+* covers: U402 R404 R405 R406 R407 R408 R409 R410 R411 C406 C407 R412 R413 R414 R415 D401 D402 R420 R421 R422 R423
+* why a third U402 bench: the runner reports the measures of one analysis per
+*   deck, and an AC phase margin cannot show a local oscillation or a slow
+*   common-mode ring between the two channels; this deck checks the time domain.
+* design intent (architecture/blocks.md): step overshoot < 10 % for a small
+*   setpoint step. Steps (1 A, at the divider top = DAC_OUT after its 1k):
+*   a = one channel 20 -> 21 A; b = one channel 44 -> 45 A; c = both channels
+*   on one coil, 44 -> 45 A each (shared setpoint, the real case);
+*   d = both channels 20 -> 21 A each. Off-board: 3.2 V cell, 19 mOhm loop R
+*   (18.5 mOhm shared), 123 uH coil, Schottky freewheel.
+* model provenance: as u402_loop.cir (generic OPA2188 gm model, level-1
+*   IXTH80N075L2 from datasheet Ciss/Crss/gfs/VGS(th); knee and C(Vds)
+*   UNVERIFIED).
+* measures: x_i0 before the step, x_pk max after it, x_fin mean of 50-60 ms,
+*   os_x = overshoot in % of the step, x_rip = p-p in 50-60 ms (limit cycle check).
+* calibration (agent runs on copies, reverted): board values os_a 0, os_b
+*   34.3, os_c 35.2, os_d 0 (%). Seed C406/C407 1 nF: os_a 48.9, os_d 71.0
+*   (trips). C406/C407 33 nF: os_b 9.8, os_c 11.4 (fails); 47 nF: os_b 4.1,
+*   os_c 5.5, os_a/os_d ~0 (passes).
+.options rshunt=1e9
+* board: C406/C407 47 nF, R409/R411 1k, R422/R423 1k INNx -> U402 -IN (INMx)
+.param rf=1k cf=47n kp=11.2 cgs=4.5n cgd=1.5n
+.subckt OPA188 inp inn vp vn out
+G1 vn nint inp inn 1m
+Rint nint vn 3.16e9
+Cint nint vn 79.6p
+Vchi vp chi DC 0.25
+Dchi nint chi DCLMP
+Vclo clo vn DC 0.05
+Dclo clo nint DCLMP
+E2 n2 vn nint vn 1
+R2 n2 n3 1k
+C2 n3 vn 39.8p
+Bo vn out I=max(min((v(n3)-v(out))/120, 0.018), -0.018)
+Dp1 inp vp DESD
+Dp2 vn inp DESD
+Dn1 inn vp DESD
+Dn2 vn inn DESD
+.model DCLMP D(IS=1e-15 N=0.05)
+.model DESD D(IS=1e-14 RS=10)
+.ends
+.subckt IXTH d g s
+Lg g gi 100n
+M1 d gi s s MLIN W=1 L=1
+Cgs gi s {cgs}
+Cgd gi d {cgd}
+Cds d s 2.5n
+.model MLIN NMOS(LEVEL=1 VTO=3.5 KP={kp} LAMBDA=0.01 RD=3m RS=3m)
+.ends
+.subckt CH dac fbin sp d g vp
+R404 dac set 43.2k
+R405 set 0 1.0k
+R408 fbin inn 1k
+R409 inn comp {rf}
+C406 comp out {cf}
+R420 inn 0 1meg
+R422 inn inm 1k
+XU set inm vp 0 out OPA188
+R412 out g 100
+R414 g sp 10k
+D401 sp g DZ15
+XQ d g sp IXTH
+Rsh sp 0 1.5m
+.model DZ15 D(BV=15 IBV=5m RS=10 CJO=50p)
+.ends
+.model DSCH D(IS=1e-5 N=1.05 RS=2m CJO=4n VJ=0.5 M=0.5 BV=45)
+VP12A P12V_A 0 DC 12
+* ---- case a: one channel 20 -> 21 A
+VDa daca 0 PULSE(1.326 1.3923 1m 10u 10u 1 2)
+VCa cella 0 DC 3.2
+RLa cella topa 19m
+LCa topa drna 123u
+D1a drna topa DSCH
+D2a drna topa DSCH
+Xa1 daca sa sa drna gatea1 P12V_A CH
+* ---- case b: one channel 44 -> 45 A
+VDb dacb 0 PULSE(2.9172 2.9835 1m 10u 10u 1 2)
+VCb cellb 0 DC 3.2
+RLb cellb topb 19m
+LCb topb drnb 123u
+D1b drnb topb DSCH
+D2b drnb topb DSCH
+Xb1 dacb sb sb drnb gateb1 P12V_A CH
+* ---- case c: both channels 44 -> 45 A
+VDc dacc 0 PULSE(2.9172 2.9835 1m 10u 10u 1 2)
+VCc cellc 0 DC 3.2
+RLc cellc topc 18.5m
+LCc topc drnc 123u
+D1c drnc topc DSCH
+D2c drnc topc DSCH
+Xc1 dacc sc sc drnc gatec1 P12V_A CH
+Xc2 dacc sc2 sc2 drnc gatec2 P12V_A CH
+* ---- case d: both channels 20 -> 21 A
+VDd dacd 0 PULSE(1.326 1.3923 1m 10u 10u 1 2)
+VCd celld 0 DC 3.2
+RLd celld topd 18.5m
+LCd topd drnd 123u
+D1d drnd topd DSCH
+D2d drnd topd DSCH
+Xd1 dacd sd sd drnd gated1 P12V_A CH
+Xd2 dacd sd2 sd2 drnd gated2 P12V_A CH
+.tran 1u 60m 0 1u
+.meas tran a_i0 find v(sa) at=0.9m
+.meas tran a_pk max v(sa) from=1m to=45m
+.meas tran a_fin avg v(sa) from=50m to=60m
+.meas tran a_rip pp v(sa) from=50m to=60m
+.meas tran os_a param='(a_pk-a_fin)/(a_fin-a_i0)*100'
+.meas tran b_i0 find v(sb) at=0.9m
+.meas tran b_pk max v(sb) from=1m to=45m
+.meas tran b_fin avg v(sb) from=50m to=60m
+.meas tran b_rip pp v(sb) from=50m to=60m
+.meas tran os_b param='(b_pk-b_fin)/(b_fin-b_i0)*100'
+.meas tran c_i0 find v(sc) at=0.9m
+.meas tran c_pk max v(sc) from=1m to=45m
+.meas tran c_fin avg v(sc) from=50m to=60m
+.meas tran c_rip pp v(sc) from=50m to=60m
+.meas tran os_c param='(c_pk-c_fin)/(c_fin-c_i0)*100'
+.meas tran d_i0 find v(sd) at=0.9m
+.meas tran d_pk max v(sd) from=1m to=45m
+.meas tran d_fin avg v(sd) from=50m to=60m
+.meas tran d_rip pp v(sd) from=50m to=60m
+.meas tran os_d param='(d_pk-d_fin)/(d_fin-d_i0)*100'
+.end

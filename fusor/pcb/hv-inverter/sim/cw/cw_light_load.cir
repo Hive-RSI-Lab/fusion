@@ -1,0 +1,44 @@
+* fusor F1 HV: 3-stage half-wave Cockcroft-Walton, negative output, light load about 2 mA at the highest bus (44 V, above the 43 V ceiling, loop saturated): worst-case part stress
+* Source: HV transformer secondary as vs peak (Np 4 : Ns 920, ratio 230, bus 42.1 V at full load; 10.12 kV = above the 43 V bus ceiling, margin case), 30 kHz sine, 100 ohm winding R.
+* Caps: TDK UHV-6A 2700 pF 30 kV doorknobs. Diodes: 2CL2030H 30 kV 200 mA 80 ns.
+* Bleeders: 1 Gohm (10 x 100M CRHV2512) across each cap; 3 Gohm HV_MON divider (30 x 100M) on the output.
+* Load: ballast 98.7 kohm (210 x 470R) then cathode modelled as resistor 25meg.
+.param vs=10.12k f=30k c=2.7n
+.model DHV D(IS=1e-10 N=25 RS=60 TT=50n CJO=3p BV=36k IBV=1u)
+Vsec src 0 SIN(0 {vs} {f})
+Rw src s 100
+* push column
+C1 s a1 {c}
+C3 a1 a2 {c}
+C5 a2 a3 {c}
+* smoothing column
+C2 0 b1 {c}
+C4 b1 b2 {c}
+C6 b2 b3 {c}
+* diodes reversed for negative output (cathode toward ground side)
+D1 a1 0 DHV
+D2 b1 a1 DHV
+D3 a2 b1 DHV
+D4 b2 a2 DHV
+D5 a3 b2 DHV
+D6 b3 a3 DHV
+Rb1 s a1 1g
+Rb3 a1 a2 1g
+Rb5 a2 a3 1g
+Rb2 0 b1 1g
+Rb4 b1 b2 1g
+Rb6 b2 b3 1g
+Rdiv b3 0 3g
+Rballast b3 cath 98.7k
+Rload cath 0 25meg
+.tran 0.2u 30m 25m 0.2u uic
+.measure tran vout_avg_kv AVG par('-v(b3)/1000') from=25m to=30m
+.measure tran vout_max PP v(b3) from=25m to=30m
+.measure tran ripple_pp_kv param='vout_max/1000'
+.measure tran iload_ma AVG par('-v(cath)/25meg*1000') from=25m to=30m
+.measure tran vcath_kv AVG par('-v(cath)/1000') from=25m to=30m
+.measure tran vc1_max_kv MAX par('abs(v(s,a1))/1000') from=25m to=30m
+.measure tran vc6_max_kv MAX par('abs(v(b2,b3))/1000') from=25m to=30m
+.measure tran vd6_rev_kv MAX par('(v(a3)-v(b3))/1000') from=25m to=30m
+.measure tran vd1_rev_kv MAX par('-v(a1)/1000') from=25m to=30m
+.end

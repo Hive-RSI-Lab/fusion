@@ -1,0 +1,105 @@
+[
+ {
+  "measure": "q_off0",
+  "max": 0.5,
+  "severity": "error",
+  "msg": "disabled at power-up: latch clear"
+ },
+ {
+  "measure": "shut_off0",
+  "min": 4.5,
+  "severity": "error",
+  "msg": "disabled: SHUT high (bridge and buck off)"
+ },
+ {
+  "measure": "shut_run",
+  "max": 0.5,
+  "severity": "error",
+  "msg": "enabled, no trip: SHUT low (run)"
+ },
+ {
+  "measure": "q_trip",
+  "min": 4.5,
+  "severity": "error",
+  "msg": "an OVP trip sets the latch"
+ },
+ {
+  "measure": "q_hold",
+  "min": 4.5,
+  "severity": "error",
+  "msg": "the latch holds after the trip condition goes away while HV_ENABLE stays high"
+ },
+ {
+  "measure": "shut_hold",
+  "min": 4.5,
+  "severity": "error",
+  "msg": "latched: SHUT stays high"
+ },
+ {
+  "measure": "fault_hold",
+  "max": 0.4,
+  "severity": "error",
+  "msg": "latched: FAULT_n low"
+ },
+ {
+  "measure": "q_clear",
+  "max": 0.5,
+  "severity": "error",
+  "msg": "HV_ENABLE low holds the latch clear, even while a trip is asserted (45-55 ms)"
+ },
+ {
+  "measure": "fault_clear",
+  "min": 3.0,
+  "severity": "error",
+  "msg": "FAULT_n reads inactive the whole time HV_ENABLE is low, before the firmware re-enables"
+ },
+ {
+  "measure": "q_rearm",
+  "max": 0.5,
+  "severity": "error",
+  "msg": "re-enable with no trip present: latch stays clear"
+ },
+ {
+  "measure": "shut_rearm",
+  "max": 0.5,
+  "severity": "error",
+  "msg": "re-enabled: SHUT low (runs)"
+ },
+ {
+  "measure": "q_enable_into_trip",
+  "min": 4.5,
+  "severity": "error",
+  "msg": "enabling into a standing trip latches the fault at once"
+ },
+ {
+  "measure": "trip_delay_us",
+  "min": 0.0,
+  "max": 5.0,
+  "severity": "error",
+  "msg": "logic adds only microseconds (real LM393 adds about 1 us)"
+ },
+ {
+  "measure": "sd_off0",
+  "min": 10,
+  "severity": "error",
+  "msg": "SD high (IR2110 off) while disabled"
+ },
+ {
+  "measure": "sd_run",
+  "max": 2,
+  "severity": "error",
+  "msg": "SD low (IR2110 runs) while enabled and clear"
+ },
+ {
+  "measure": "sd_hold",
+  "min": 10,
+  "severity": "error",
+  "msg": "a trip also drops the SD channel (SD high) until disable"
+ },
+ {
+  "measure": "sd_rearm",
+  "max": 2,
+  "severity": "error",
+  "msg": "SD low again after re-enable"
+ }
+]

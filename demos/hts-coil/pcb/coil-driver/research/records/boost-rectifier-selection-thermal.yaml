@@ -1,0 +1,50 @@
+id: boost-rectifier-selection-thermal
+classes: [selection, thermal]
+applies:
+  topologies: [boost]
+  packages: []
+  interfaces: []
+  parts: []
+rule:
+  enforced_by: null
+  rectifier_type: Schottky
+  reverse_voltage: above maximum VOUT
+  average_current: IF = IOUT_max
+  peak_current: above the inductor peak / switch limit
+  dissipation: PD = IF * VF
+prose: >
+  Use a Schottky rectifier to reduce losses. Rating:
+  reverse voltage above the maximum output voltage; average forward current
+  equals the output current IOUT (all load current passes through it);
+  peak rating above the inductor peak current / switch limit; dissipation
+  PD = IF*VF (TPS61085 p11; SLVA372D p4; AN2085 p4 eq 6). TI notes a 2 A
+  rated part is usually sufficient and the diode should be able to
+  dissipate about 500 mW (TPS61085 p11, Table 4 lists 20 V 0.75-1 A parts in
+  SOT23/SOD123/SMA); the Microchip 12 V reference design uses a 40 V 1 A
+  SMA Schottky (MBRA140T3G) with a 50 V X7R output cap (AN2085 p5 BOM).
+  Thermal consequence: at 0.4 A out with VF about 0.5 V, IF*VF puts about
+  0.2 W in the diode while the IC's own loss is switch conduction plus
+  switching; with theta-JA around 183-189 C/W for the TPS61085 leaded
+  packages (p4) neither part has margin for a copper-starved layout. Give
+  the diode cathode/anode pads real copper (the VOUT pour in Fig 22, p19)
+  and include the diode in the block's thermal budget, not only the IC.
+sources:
+  - {file: research/sources/tps61085.pdf, page: 11, note: "Rectifier diode selection: Schottky, reverse voltage above max output voltage, average current = output current, 2 A rating usually sufficient, PD = IAVG * VF, diode should be able to dissipate about 500 mW; Table 4 diodes 20 V 0.75-1 A in SOT23/SOD123/SMA"}
+  - {file: research/sources/slva372d.pdf, page: 4, note: "Rectifier diode: Schottky for losses, forward current rating = IOUT(max), peak current not a problem, PD = IF * VF"}
+  - {file: research/sources/00002085a.pdf, page: 4, note: "Rectifier Diode Selection: Schottky; forward current rating = IOUT; peak rating above inductor peak current limit; reverse voltage above max VOUT; Equation 6 PD = IF * VF"}
+  - {file: research/sources/00002085a.pdf, page: 5, note: "Fig 4 BOM for 12 V out: D = MBRA140T3G Schottky 40 V 1 A SMA, COUT 10 uF 50 V X7R 1210, CIN 10 uF 10 V X7R 0805"}
+  - {file: research/sources/tps61085.pdf, page: 4, note: "Thermal information: theta-JA 189.3 C/W DGK, 183.3 C/W PW; thermal shutdown 150 C"}
+status: active
+origin: research:block-boost-1
+level: topology
+envelope:
+  rectifier_kind: {in: [diode]}
+envelope_note: >
+  Bounded by the rectifier: the IF*VF loss and the Schottky rating rules
+  exist only when the rectifier is a diode. A synchronous boost replaces it
+  with a FET whose loss is I^2*R and whose rating is the IC's, so the rule
+  stops applying. Within diode boosts the loss scales with IOUT, which is
+  why no current bound is set.
+maturity: verified
+generalizes: []
+verification: {by: "second-reader", date: "2026-12-14", note: "Re-read every page. TPS61085 p11: Schottky, Vr above max VOUT, eq 6 Iavg = IOUT, 2 A rating usually sufficient, eq 7 PD = Iavg*Vforward, 'Typically the diode should be able to dissipate around 500mW' (matches the corrected wording), and Table 4 lists 20 V 0.75-1 A parts in SOT23/SOD123/SMA. SLVA372D p4: eq 7 IF = IOUT(max), eq 8 PD = IF*VF, Schottky peak current not a problem. AN2085 p4: peak rating above the inductor peak current limit, Vr above max VOUT, eq 6. AN2085 p5 BOM: MBRA140T3G 40 V 1 A SMA, COUT 50 V X7R 1210. TPS61085 p4: theta-JA 189.3/183.3 C/W, TSD 150 C. p19 Fig 22 shows the diode cathode on the VOUT pour. 0.4 A x 0.5 V = 0.2 W is correct."}

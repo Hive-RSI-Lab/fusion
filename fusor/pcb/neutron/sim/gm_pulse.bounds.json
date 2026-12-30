@@ -1,0 +1,48 @@
+[
+ {
+  "measure": "gmp_base",
+  "min": 2.3,
+  "max": 2.7,
+  "severity": "error",
+  "msg": "GMP rest level must sit above GTHR (2.13 V)"
+ },
+ {
+  "measure": "gmp_min",
+  "min": -0.4,
+  "max": 1.9,
+  "severity": "error",
+  "msg": "GM pulse at GMP crosses below GTHR and the BAT54S keeps it above -0.4 V (LM393 input limit -0.3 V nominal)"
+ },
+ {
+  "measure": "gmp_max",
+  "max": 5.4,
+  "severity": "error",
+  "msg": "GMP overshoot stays inside the 5 V Schottky clamp"
+ },
+ {
+  "measure": "out_width",
+  "min": 8e-05,
+  "max": 0.00013,
+  "severity": "error",
+  "msg": "GM_PULSE is the 100 us holdoff (100k x 1 nF); spec needs >= 1 us"
+ },
+ {
+  "measure": "out_high",
+  "min": 2.4,
+  "severity": "error",
+  "msg": "GM_PULSE high level (3V3 logic)"
+ },
+ {
+  "measure": "n_rise_late",
+  "max": 1.0,
+  "severity": "error",
+  "msg": "no second GM_PULSE during anode recovery (single count per discharge)"
+ },
+ {
+  "measure": "cmp_width",
+  "min": 5e-07,
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "one comparator pulse per discharge, inside the holdoff"
+ }
+]

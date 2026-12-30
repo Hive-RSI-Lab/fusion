@@ -1,0 +1,8 @@
+{"bounds":[
+ {"measure":"vout72","min":2.85,"max":2.92,"severity":"error","msg":"U306A x40: 72 mV shunt (48 A trip) reads 2.886 V within +-1.2 % (10 mV/ms ramp lag included)"},
+ {"measure":"vout135","min":3.2,"max":3.3,"severity":"error","msg":"U306A at 135 mV (90 A) clamps at the swing limit, under 3.3 V and so under the ESP32 3.6 V pin limit"},
+ {"measure":"vzero","min":0.0,"max":0.06,"severity":"warning","msg":"U306A zero-current output sits at the low swing limit, under 60 mV"},
+ {"measure":"vstep0","min":0.78,"max":0.82,"severity":"error","msg":"20 mV input settles to 0.80 V (gain 40)"},
+ {"measure":"vmax","max":2.44,"severity":"error","msg":"20 to 60 mV step overshoot under 1.5 % above the 2.405 V final value (stability with 1k + 10 nF on I1_MON)"},
+ {"measure":"t90","max":0.00112,"severity":"warning","msg":"90 % of the 60 mV step reached within 120 us"}
+],"tolerance":{"analysis":"mc","n":60,"seed":1}}

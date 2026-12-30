@@ -1,0 +1,192 @@
+{
+ "id": "block-boost-1",
+ "slot": "block:B3",
+ "kind": "block",
+ "token": "boost",
+ "phase": "P2",
+ "status": "closed",
+ "outcome": "verified",
+ "opened": "2026-12-14T18:06:24",
+ "closed": "2026-12-14T18:37:05",
+ "coverage_report": "log/coverage-P2.json",
+ "gap": {
+  "slot": "block:B3",
+  "kind": "block",
+  "topology": "boost",
+  "operating_point": {
+   "vin_v": 5.0,
+   "vout_v": 12.0,
+   "iout_a": 0.4,
+   "pdiss_w": 0.85,
+   "board_layers": 4,
+   "switching_kind": "hard",
+   "rectifier_kind": "diode",
+   "integration_kind": "integrated-fet",
+   "source_kind": "usb"
+  },
+  "missing": [
+   {
+    "class": "coverage-checklist",
+    "min_level": null
+   }
+  ],
+  "reasons": [
+   "no coverage checklist for block 'boost' - the first research pass on a new topology/interface produces one (reference/knowledge/checklists/)"
+  ],
+  "related_records": [],
+  "principle_parents": [],
+  "task": "research block 'boost': produce its coverage checklist, then populate it"
+ },
+ "checklist_needed": true,
+ "caps": {
+  "depth_per_gap": 4,
+  "attempt_factor": 3
+ },
+ "sources": [
+  {
+   "n": 1,
+   "url": "https://www.ti.com/lit/ds/symlink/tps61085.pdf",
+   "final_url": "https://www.ti.com/lit/ds/symlink/tps61085.pdf",
+   "host": "www.ti.com",
+   "domain": "ti.com",
+   "domain_kind": "vendor",
+   "tier": "vendor-layout",
+   "declared_tier": "vendor-layout",
+   "about": "TPS61085",
+   "file": "research/sources/tps61085.pdf",
+   "sha256": "1bb954788393db7f1c4622d5ea790a942943c1ee17eae2df73425509404f33c3",
+   "bytes": 1076239,
+   "content_type": "application/pdf",
+   "pages": 32,
+   "fetched": "2026-12-14T18:07:41",
+   "via": "http",
+   "note": null,
+   "deduplicated": false,
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "url": "https://www.ti.com/lit/an/slva372d/slva372d.pdf",
+   "final_url": "https://www.ti.com/lit/an/slva372d/slva372d.pdf",
+   "host": "www.ti.com",
+   "domain": "ti.com",
+   "domain_kind": "vendor",
+   "tier": "vendor-appnote",
+   "declared_tier": "vendor-appnote",
+   "about": null,
+   "file": "research/sources/slva372d.pdf",
+   "sha256": "27f8a71623f240dfb3515c26107f201f7410ad3998461f921f6b392478465b36",
+   "bytes": 621292,
+   "content_type": "application/pdf",
+   "pages": 10,
+   "fetched": "2026-12-14T18:07:42",
+   "via": "http",
+   "note": null,
+   "deduplicated": false,
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "url": "https://ww1.microchip.com/downloads/en/appnotes/00002085a.pdf",
+   "final_url": "https://ww1.microchip.com/downloads/en/appnotes/00002085a.pdf",
+   "host": "ww1.microchip.com",
+   "domain": "microchip.com",
+   "domain_kind": "vendor",
+   "tier": "cross-vendor",
+   "declared_tier": "cross-vendor",
+   "about": "MCP1661",
+   "file": "research/sources/00002085a.pdf",
+   "sha256": "40323b1d2590ca06e75bef009e423eef6da2f98fbce2a7737f532907ef8282f4",
+   "bytes": 783821,
+   "content_type": "application/pdf",
+   "pages": 26,
+   "fetched": "2026-12-14T18:07:42",
+   "via": "http",
+   "note": null,
+   "deduplicated": false,
+   "fallback": null
+  }
+ ],
+ "attempts": [],
+ "verdicts": {
+  "boost-output-hot-loop": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "TPS61085 p19 s11.1 text states the most critical path for all boost converters is FET -> rectifier -> output caps -> FET ground, caps on the IC layer between SW and GND, stability+EMI on poor layout; p7 block diagram shows internal N-FET SW->PGND and external Schottky to VS; AN2085 p5 Fig 4 values (4.7 uH, 1 A 20 V, 10 uF, 12 V) and Fig 5 photo show D1/C2 beside U1 and the SW test point. Claims match the pages.",
+   "ts": "2026-12-14T18:16:19"
+  },
+  "boost-output-loop-placement": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "TPS61085 p19 Fig 22 re-read at 400 dpi: L bridges the VIN pour to an SW pour holding only the right L pad, Schottky anode and pin 5; cathode in VOUT pour with COUT below it returning into the GND band that holds pin 4 PGND; CIN and a small cap between VIN and GND pours on the left; COMP R/C, SS cap and FB divider on separate copper below the IC, dashed SS route and dashed FB sense from a VOUT-pour via to the R1 pad. Text: wide short main/power-ground traces, CIN/COUT/L close to IC. AN2085 p5 Fig 5 photo shows L1 beside U1, D1/C2 by SW, RT/RB beside U1. Matches.",
+   "ts": "2026-12-14T18:16:20"
+  },
+  "boost-power-control-ground-join": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "TPS61085 p19 s11.1 text: common node for power ground, different one for control ground, connected at the IC GND terminal. Fig 22 (400 dpi): COMP R/C, SS cap, extra COMP cap and R2 bottom sit on a bottom strip separated from the GND band by a white gap on the left; the strip's only copper link to the power pour is a neck on the PGND side, entering the pour region between pin 4 and the COUT ground pad, not via the CIN side. CIN and COUT in the power pour. Record's reading holds.",
+   "ts": "2026-12-14T18:16:20"
+  },
+  "boost-fb-divider-compensation": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "SLVA372D p5 eq 9 divider current >= 100 x IFB gives <1% error, eq 10-11 R2/R1; TPS61085 p12 s9.2.2.4 min 50 uA, R2 = VFB/70 uA ~ 18k, R1 = R2(VS/VFB-1), s9.2.2.5 13k/3.3nF standard, eq 9, RCOMP<120k CCOMP>820pF, Table 5 1.2 MHz 3.3 uH 12 V 5 V row 51k/1.1nF; AN2085 p4 eq 7 RT=RB(VOUT/VFB-1) VFB 1.227 V, high vs low resistor trade, Table 5 12 V 1050k/120k; p19 Fig 22 dashed FB sense from VOUT pour to divider below IC. All match.",
+   "ts": "2026-12-14T18:16:20"
+  },
+  "boost-io-capacitors-dc-bias": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "TPS61085 p13 s9.2.2.6-7: low-ESR ceramic, 1 uF IN-to-GND bypass as close as possible, one 10 uF input, two 10 uF or one 22 uF output, Table 6 CIN 10uF/1206/16V, IN bypass 1uF/0603/16V, COUT 10uF/1206/25V, eq 10 dVc and ESR term; SLVA372D p6 X5R or better for DC bias/temperature, internal comp keep L x C, external comp larger C with re-tuned comp, eq 12 COUT(min)=IOUT*D/(fs*dV), eq 13 ESR*(IOUT/(1-D)+dIL/2); AN2085 p5 BOM COUT 10uF 50V X7R 1210, CIN 10uF 10V X7R 0805; p19 Fig 22 small cap between VIN and GND pours beside the IC, COUT at the cathode. Matches.",
+   "ts": "2026-12-14T18:16:20"
+  },
+  "boost-no-disconnect-inrush": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "AN2085 p6: topology gives no output disconnect or short-circuit protection; with EN=GND input is bypassed through inductor and rectifier to output; Fig 6 PNP after D, slight efficiency drawback. TPS61085 p7 block diagram VIN-L-SW-Schottky-VS with no series switch; p8 SS 10 uA, 0.3-0.8 V ramps peak inductor current limit 0 A to full, 100 nF, EN low discharges CSS; p16 Fig 17 BC857C after PMEG2010AEH, RISO 10k, CISO 1uF/25V, 12 V/300 mA. Attach-surge consequence follows from the p6 DC path; envelope bounded to diode rectifier. Matches.",
+   "ts": "2026-12-14T18:16:20"
+  },
+  "boost-enable-softstart-sequencing": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "TPS61085 p8 s8.3.1-8.3.5: CSS charged to 0.3 V then 10 uA, SS 0.3-0.8 V sets peak inductor current 0 A to full, 100 nF usually sufficient, EN low discharges CSS; UVLO disables below 2.2 V; TSD 150 C, restarts below ~136 C; OVP stops switching at FB ~3% above 1.238 V. AN2085 p6: with EN=GND input bypassed through L and diode to output, Fig 6 PNP disconnect. Claims match.",
+   "ts": "2026-12-14T18:16:20"
+  },
+  "boost-constraints-emission": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "TPS61085 p19 text+Fig 22: output-loop priority, wide short main/power-ground traces, power/control ground joined at IC GND, FB/COMP/SS parts on separate control copper, dashed FB sense from VOUT; AN2085 p3 eq 1 IIN = VOUT*IOUT/(VIN*eta_est), eq 4 inductor peak, CCM only; TPS61085 p11 eq 7 PD = Iavg*Vforward, diode should dissipate ~500 mW. Emission items trace to these pages.",
+   "ts": "2026-12-14T18:16:20"
+  },
+  "boost-switch-current-selection": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Re-read SLVA372D p2 (eq 1 D=1-VINmin*eta/VOUT at min VIN, 80% worst-case eta example; eq 2 ripple), p3 (eq 3 IMAXOUT=(ILIM(min)-dIL/2)(1-D), higher-limit IC if short; eq 4 ISW(max) peak for inductor/switch/diode), p4 (inductor in datasheet range, higher L more current, rating above eq 4; eqs 5-6). TPS61085 p10 eqs 1-4 at min VIN with 90% eta, Isat above peak with margin or above 3.2 A max limit, 3-6 uH at 1.2 MHz, ripple <35%; p4 ILIM 2.0/2.6/3.2 A, fs 1.2 MHz, rDS(on) 0.13-0.20 at 5 V. AN2085 p3 eqs 1-5 CCM only; p4 Table 5 4.7 uH <15 V, 10 uH >15 V, 12 V row 1050k/120k. Equation numbers and efficiency attributions now match the pages.",
+   "ts": "2026-12-14T18:36:50"
+  },
+  "boost-rectifier-selection-thermal": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Re-read every page. TPS61085 p11: Schottky, Vr above max VOUT, eq 6 Iavg = IOUT, 2 A rating usually sufficient, eq 7 PD = Iavg*Vforward, 'Typically the diode should be able to dissipate around 500mW' (matches the corrected wording), and Table 4 lists 20 V 0.75-1 A parts in SOT23/SOD123/SMA. SLVA372D p4: eq 7 IF = IOUT(max), eq 8 PD = IF*VF, Schottky peak current not a problem. AN2085 p4: peak rating above the inductor peak current limit, Vr above max VOUT, eq 6. AN2085 p5 BOM: MBRA140T3G 40 V 1 A SMA, COUT 50 V X7R 1210. TPS61085 p4: theta-JA 189.3/183.3 C/W, TSD 150 C. p19 Fig 22 shows the diode cathode on the VOUT pour. 0.4 A x 0.5 V = 0.2 W is correct.",
+   "ts": "2026-12-14T18:25:12"
+  }
+ },
+ "queue_entry": "2026-12-14-research-task-block-boost-1-10-verified",
+ "updated": "2026-12-14T18:37:05",
+ "accepted_drafts": null,
+ "summary": {
+  "verified": 10,
+  "refuted": 0,
+  "checklists": 1,
+  "sources": 3
+ }
+}

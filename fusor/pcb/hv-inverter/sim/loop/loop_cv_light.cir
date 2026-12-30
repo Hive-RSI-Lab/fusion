@@ -1,0 +1,130 @@
+* hv-inverter averaged outer kV/mA loop: constant-voltage step from HV_ENABLE, light load
+* V_SP 2.0 V (40 kV), I_SP 2.0 V (20 mA), load 100 Mohm (0.4 mA). Pass: rises to 40 kV with under 5 % overshoot, bus under the 35.2 V ceiling, no trip.
+* Positive-voltage model: HV and currents are magnitudes (the real output is negative).
+.param gbw=1meg
+.subckt opa inp inn out vcc vee
+* TLV9062-class rail-to-rail op amp (GBW lowered to 1 MHz for run time; loop crossover is about 5 Hz)
+G1 0 n1 inp inn 1m
+R1 n1 0 100meg
+C1 n1 0 {1m/(6.2832*gbw)}
+Dh n1 vcc DCL
+Dl vee n1 DCL
+* output limited exactly to the rails (the soft clamp diodes alone let it sit 40 mV outside)
+B1 o2 0 V='min(max(v(n1),v(vee)),v(vcc))'
+Ro o2 out 20
+.model DCL D(IS=1e-14 N=0.05)
+.ends
+.model BAT54 D(IS=2e-7 N=1.05 RS=2 CJO=10p BV=30)
+.model SWR SW(VT=2.5 VH=0.1 RON=10 ROFF=1g)
+V5 v5 0 5
+Vref ref 0 2.495
+* setpoints, already filtered (firmware sets the PWM before HV_ENABLE)
+Vsp vsp 0 2.0
+Visp isp 0 2.0
+* HV_EN low (SHUT high) until HV_ENABLE at 10 ms; SHUT = NOT(HV_EN) OR fault latch
+Vshut shut0 0 PWL(0 5 10m 5 10.01m 0)
+Bshut shut 0 V='max(v(shut0),1*max(v(lat_bus),v(lat_ovp)))'
+* bridge runs only while SHUT is low (SG3525 SHUT pin)
+Bbr br 0 V='1-0.5*(1+tanh((v(shut)-2.5)*20))'
+* ---- fault latch flags (74LVC1G74 stand-ins): set when a comparator trips and then hold themselves (Q fed back), cleared only by HV_EN low ----
+* bus OVP: U15B, BUSDIV (158k/11k) vs BOVP_TH = (100k x REF + 22.1k x I_MON)/122.1k
+R_BUSOVP bus busdiv 158k
+Rbd busdiv 0 11k
+Cbd busdiv 0 10n
+Rbt1 ref bovp_th 22.1k
+Rbt2 imon bovp_th 100k
+Cbt bovp_th 0 10n
+Blb 0 lat_bus I='2m*0.5*(1+tanh(max((v(busdiv)-v(bovp_th))*2000,(v(lat_bus)-2.5)*20)))'
+Clb lat_bus 0 1n
+Dlb lat_bus v5 DCLG
+Rlb lat_bus 0 1g
+* HV OVP: U15A, HV_MON vs REF x 22k/(22k + R_OVP 3.48k)
+R_OVP ref ovpth 3.48k
+Rov2 ovpth 0 22k
+Blo 0 lat_ovp I='2m*0.5*(1+tanh(max((v(hvmon)-v(ovpth))*2000,(v(lat_ovp)-2.5)*20)))'
+Clo lat_ovp 0 1n
+Dlo lat_ovp v5 DCLG
+Rlo lat_ovp 0 1g
+.model DCLG D(IS=1e-14 N=0.05)
+* ---- kV integrator: + = V_SP, - = HV_MON via 100k, 330 nF from N to - ----
+XUk vsp xk ok v5 0 opa
+Rk hvmon xk 100k
+Ck n xk 330n
+Sk n xk shut 0 SWR
+Dk n ok BAT54
+* ---- mA integrator: + = I_SP, - = I_MON via 75k, 330 nF from N to - ----
+XUi isp xi oi v5 0 opa
+Ri imon xi 75k
+Ci n xi 330n
+Si n xi shut 0 SWR
+Di n oi BAT54
+* 4.7k pull-up so that, with both integrators at the rail, N reaches 4.89 V and Vc bottoms at 0 V (10k only gave N 4.78, Vc 0.09 V, bus 34.2 V)
+Rpn v5 n 4.7k
+* ---- Vc stage: inverting, + = REF: Vc = 2.495 x 2.346 - 1.21 N ----
+XUc ref xc vc v5 0 opa
+Rin n xc 100k
+Rfb xc vc 121k
+Ro xc 0 887k
+* ---- LM5116 FB network: R1 100k bus-FB, R_CEIL 6.98k FB-GND, R3 7.32k FB-Vc ----
+R1 bus fb 100k
+R_CEIL fb 0 6.98k
+R3 vc fb 7.32k
+* soft start 10 uA into 100 nF, held low by SHUT; error amp reference = min(SS, 1.215 V)
+Iss 0 ss 10u
+Css ss 0 100n
+Sss ss 0 shut 0 SWR
+Bvr vr 0 V='min(v(ss),1.215)'
+XUe vr fb comp v5 0 opa
+Rc comp cz 180k
+Cc cz fb 2.2n
+Chf comp fb 100p
+Scomp comp 0 shut 0 SWR
+* current-mode modulator: CS gain 10 on RS 2 mohm (R34) -> 50 A per volt above 1.0 V; diode emulation (no reverse);
+* the 33.8 A clamp stands in for the cycle-by-cycle limit at its MINIMUM (36.2 A peak less half the 4.8 A ripple,
+* VCS(TH) 94 mV, with CRAMP 2.2n / RRAMP 121k); max duty 90 % of 48 V caps the bus at 43.2 V
+Bil 0 ilr I='max(min((v(comp)-1.0)*50,33.8),0)*(1-0.5*(1+tanh((v(bus)-43.2)*20)))'
+Ril ilr 0 1
+Cil ilr 0 8u
+Bl 0 bus I='v(ilr)'
+* bus bank: C42-C44 3x470u + C82-C87 6x100u polymer + 4x2.2u = 2.02 mF; R75+R76 bleeder 9.4k (tau 19 s)
+Cbus bus 0 2.02m
+Rbleed bus 0 9.4k
+Resr bus 0 1meg
+* ---- bridge + transformer + CW as a one-directional Thevenin source ----
+Bcw 0 b3 I='v(br)*max((1375*v(bus)-v(b3))/282k,0)'
+Bbus bus 0 I='v(br)*1375*max((1375*v(bus)-v(b3))/282k,0)/0.93'
+Cout b3 0 10.2n
+* 3 Gohm hv-metering divider into the TIA (current = V/3G), TIA 150k||1n -> HV_MON = V/20000
+Rdiv b3 0 3g
+Bmon 0 tia I='v(b3)/3g'
+Rtf tia 0 150k
+Ctf tia 0 1n
+* the TIA op amp drives HV_MON from a low impedance (100 ohm series); 0.9794: reads 2 % low (sim/tia)
+Ehm tiab 0 tia 0 0.9794
+Rhm tiab hvmon 100
+* load: ballast 98.7k + cathode
+Vsi b3 b3a 0
+Rbal b3a cath 98.7k
+Rload cath 0 100meg
+* I_MON: hv-metering shunt 100 ohm (30 mA -> 3 V) with a 1.6 kHz filter, buffered
+Bim 0 imr I='i(Vsi)*100'
+Rim imr 0 1
+Rimf imr imf 10k
+Cimf imf 0 10n
+* buffered (spare TLV9062 half) so the 75k integrator input does not load the filter
+Eimb imon 0 imf 0 1
+.tran 20u 0.6 0 100u
+
+.measure tran hv_final AVG v(hvmon) from=0.5 to=0.6
+.measure tran hv_max MAX v(hvmon) from=10m to=0.6
+.measure tran overshoot_pct param='(hv_max/hv_final-1)*100'
+.measure tran sp_error_pct param='(hv_final/2.0-1)*100'
+.measure tran t90 WHEN v(hvmon)=1.8 RISE=1
+.measure tran t90_ms param='(t90-10m)*1000'
+.measure tran bus_max MAX v(bus) from=10m to=0.6
+.measure tran bus_final AVG v(bus) from=0.5 to=0.6
+.measure tran hv_off_max MAX v(hvmon) from=0 to=10m
+
+.measure tran bovp_margin_v MIN par('(v(bovp_th)-v(busdiv))*169/11') from=10m to=0.6
+.measure tran latch_max MAX par('max(v(lat_bus),v(lat_ovp))') from=0 to=0.6
+.end

@@ -1,0 +1,166 @@
+{
+ "script": "netlist_audit",
+ "status": "pass",
+ "board": "neutron.net",
+ "counts": {
+  "total": 3,
+  "by_severity": {
+   "warning": 3
+  },
+  "by_source": {
+   "audit.netlist": 3
+  }
+ },
+ "violations": [
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/+3V3",
+   "refs": [
+    "U7",
+    "U8"
+   ],
+   "msg": "net '/+3V3' feeds power_in pins (U7.8, U8.8) but is not declared in constraints power[]/voltages[]",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "net '/+3V3' feeds power_in pins (U7.8, U8.8) but is not declared in constraints power[]/voltages[]",
+     "pos": null
+    }
+   ],
+   "kind": "power_undeclared"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/+5V",
+   "refs": [
+    "U10",
+    "U4"
+   ],
+   "msg": "net '/+5V' feeds power_in pins (U10.5, U4.5) but is not declared in constraints power[]/voltages[]",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "net '/+5V' feeds power_in pins (U10.5, U4.5) but is not declared in constraints power[]/voltages[]",
+     "pos": null
+    }
+   ],
+   "kind": "power_undeclared"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/GND",
+   "refs": [
+    "U5"
+   ],
+   "msg": "U5 (TLC2272A) has a pin whose role doesn't fit its net: VDD-GND (pin 4, a supply pin) on '/GND'. A ground pin on a supply rail or a supply pin on ground shorts the rail through the part or leaves it unpowered; check the symbol's pin map and the wiring against the datasheet",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "U5 (TLC2272A) has a pin whose role doesn't fit its net: VDD-GND (pin 4, a supply pin) on '/GND'. A ground pin on a supply rail or a supply pin on ground shorts the rail through the part or leaves it unpowered; check the symbol's pin map and the wiring against the datasheet",
+     "pos": null
+    }
+   ],
+   "kind": "pin_role_net",
+   "pins": [
+    {
+     "pin": "4",
+     "function": "VDD-GND",
+     "role": "supply",
+     "net": "/GND"
+    }
+   ]
+  }
+ ],
+ "mode": "audit",
+ "nets": 104,
+ "components": 182,
+ "unconnected_pins": 0,
+ "constraint_nets_checked": 2,
+ "constraint_refs_checked": 182,
+ "pins_expected": 405,
+ "pins_connected": 405,
+ "decoupling_associations": 0,
+ "power": [
+  {
+   "net": "/+12_IN",
+   "nodes": 2,
+   "power_in": 0,
+   "power_out": 0,
+   "passive_fed_via": [
+    "D1"
+   ]
+  },
+  {
+   "net": "/+12",
+   "nodes": 15,
+   "power_in": 2,
+   "power_out": 0
+  }
+ ],
+ "common_mode_inputs_checked": 0,
+ "amp_inputs_dc_checked": 0,
+ "polarized_caps_checked": 0,
+ "min_gain_loops_checked": 0,
+ "pin_state_parts_checked": 0,
+ "mcu_pwm_groups_checked": 0,
+ "mcu_pwm_pairs_checked": 0,
+ "mcu_input_only_parts_checked": 0,
+ "i2c_buses_checked": 0,
+ "i2c_devices_placed": 0,
+ "bus_lines_checked": 0,
+ "pulls_vs_leakage_checked": 0,
+ "reset_contention_found": 0,
+ "io_drive_pins_checked": 0,
+ "power_good_pins_checked": 0,
+ "power_path_fets_checked": 0,
+ "power_switches_checked": 0,
+ "power_switches_not_judged": {
+  "channel not stated": 2
+ },
+ "battery_protectors_checked": 0,
+ "unverified_findings": 1,
+ "offboard_inputs_checked": 0,
+ "symbol_sizes_checked": 0,
+ "symbol_pinmaps_checked": 3,
+ "symbol_pinmaps_by_table": 0,
+ "channel_parts_checked": 0,
+ "mcu_i2c_parts_checked": 0,
+ "offboard_inputs_judged": 0,
+ "pin_role_parts_checked": 10,
+ "protector_cell_sides_checked": 0,
+ "debug_mcus_checked": 0,
+ "source_limits_checked": 1,
+ "switched_loads_checked": 0,
+ "polarity_pins_checked": 0,
+ "latch_enables_checked": 0,
+ "latch_drive_checked": 0,
+ "drive_levels_checked": 0,
+ "io_domain_pairs_checked": 0,
+ "bus_groups_checked": 0,
+ "uart_parts_checked": 0,
+ "uart_flow_pairs_checked": 0,
+ "transceivers_checked": 0,
+ "connector_pairs_checked": 0,
+ "bus_orders_checked": 0,
+ "pin_contracts_checked": 16,
+ "supply_pins_judged": 0,
+ "i2s_converters_checked": 0,
+ "line_inputs_checked": 0,
+ "not_judged": [
+  "rail_over on /+3V3: U2 (XC6206 3.3V) is rated 200 mA; the loads with a datasheet row ask 0 mA, and 2 load(s) have no current row (U7 (74LVC1G123), U8 (74LVC1G123))"
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T08:15:58+00:00",
+ "input": "~/.cache/h2-tmp/aiee_audit_7der7cpy/neutron.net",
+ "input_digest": "netlist_canonical:e71d5e48a92fe3bb5b0ac2dc0ef43f7401ee56b1555fa5f44a6af0638e9568f8"
+}

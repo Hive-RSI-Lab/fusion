@@ -1,0 +1,8 @@
+[
+ {"measure": "v30kv", "min": 1.455, "max": 1.485, "severity": "error", "msg": "-30 kV through 3 Gohm = 10 uA, less 2 % into hv-metering R31 100k -> 1.47 V"},
+ {"measure": "v60kv", "min": 2.91, "max": 2.97, "severity": "error", "msg": "-60 kV = 20 uA, less 2 % into R31 -> 2.94 V (full scale reads 2 % low)"},
+ {"measure": "fpole_khz", "min": 0.9, "max": 1.25, "severity": "error", "msg": "Rf 150k x Cf 1n pole 1.06 kHz (sets the loop's monitor lag)"},
+ {"measure": "vx_min", "min": -0.6, "severity": "error", "msg": "50 mA surge into the pin: BAT54S holds the op-amp input near GND (1k limits the current)"},
+ {"measure": "vx_max", "max": 0.6, "severity": "error", "msg": "input held within +0.6 V of GND"},
+ {"measure": "vout_post", "min": 2.91, "max": 2.97, "severity": "error", "msg": "output recovers to 2.94 V after the surge"}
+]

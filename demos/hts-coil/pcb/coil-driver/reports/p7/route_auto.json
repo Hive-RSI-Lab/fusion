@@ -1,0 +1,6441 @@
+{
+ "script": "route_auto",
+ "status": "violations",
+ "board": "~/projects/fusion/demos/hts-coil/pcb/coil-driver/kicad/coil-driver.kicad_pcb",
+ "counts": {
+  "total": 207,
+  "by_severity": {
+   "warning": 207
+  },
+  "by_source": {
+   "drc": 8,
+   "parity": 199
+  }
+ },
+ "violations": [
+  {
+   "check": "via_dangling",
+   "severity": "warning",
+   "pos": [
+    101.2,
+    48.8
+   ],
+   "layer": "F.Cu",
+   "net": "GND",
+   "refs": [],
+   "msg": "Via is not connected or connected on only one layer",
+   "source": "drc",
+   "items": [
+    {
+     "msg": "Via [GND] on F.Cu - B.Cu",
+     "pos": [
+      101.2,
+      48.8
+     ],
+     "uuid": "ebcb1773-1fb9-420b-9e77-57e03149c452"
+    }
+   ]
+  },
+  {
+   "check": "silk_overlap",
+   "severity": "warning",
+   "pos": [
+    100.15,
+    46.79
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C102",
+    "R102"
+   ],
+   "msg": "Silkscreen clearance",
+   "source": "drc",
+   "items": [
+    {
+     "msg": "Segment of C102 on F.Silkscreen",
+     "pos": [
+      100.15,
+      46.79
+     ],
+     "uuid": "5da907a0-241a-4084-ac19-013c45b3da74"
+    },
+    {
+     "msg": "Reference field of R102",
+     "pos": [
+      100.125,
+      48.5
+     ],
+     "uuid": "c733a8fe-24da-4d01-bbb2-901c7bf0f4e7"
+    }
+   ]
+  },
+  {
+   "check": "silk_overlap",
+   "severity": "warning",
+   "pos": [
+    100.15,
+    46.48
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C102",
+    "R102"
+   ],
+   "msg": "Silkscreen clearance",
+   "source": "drc",
+   "items": [
+    {
+     "msg": "Arc of C102 on F.Silkscreen",
+     "pos": [
+      100.15,
+      46.48
+     ],
+     "uuid": "31958082-7424-459e-80bc-b9cd2f60b6dc"
+    },
+    {
+     "msg": "Reference field of R102",
+     "pos": [
+      100.125,
+      48.5
+     ],
+     "uuid": "c733a8fe-24da-4d01-bbb2-901c7bf0f4e7"
+    }
+   ]
+  },
+  {
+   "check": "silk_overlap",
+   "severity": "warning",
+   "pos": [
+    97.84,
+    48.93
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C102",
+    "R102"
+   ],
+   "msg": "Silkscreen clearance",
+   "source": "drc",
+   "items": [
+    {
+     "msg": "Segment of R102 on F.Silkscreen",
+     "pos": [
+      97.84,
+      48.93
+     ],
+     "uuid": "c1be82ce-6bac-4402-b2c8-b6586e4220eb"
+    },
+    {
+     "msg": "Reference field of C102",
+     "pos": [
+      97.875,
+      47.4
+     ],
+     "uuid": "cc38af91-4e95-4a40-a8a8-b08de63d54c8"
+    }
+   ]
+  },
+  {
+   "check": "silk_overlap",
+   "severity": "warning",
+   "pos": [
+    97.84,
+    48.07
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C102",
+    "R102"
+   ],
+   "msg": "Silkscreen clearance",
+   "source": "drc",
+   "items": [
+    {
+     "msg": "Segment of R102 on F.Silkscreen",
+     "pos": [
+      97.84,
+      48.07
+     ],
+     "uuid": "1739a9d7-7dfa-4904-add8-59ca58f40aff"
+    },
+    {
+     "msg": "Reference field of C102",
+     "pos": [
+      97.875,
+      47.4
+     ],
+     "uuid": "cc38af91-4e95-4a40-a8a8-b08de63d54c8"
+    }
+   ]
+  },
+  {
+   "check": "silk_overlap",
+   "severity": "warning",
+   "pos": [
+    97.84,
+    47.11
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C102",
+    "R102"
+   ],
+   "msg": "Silkscreen clearance",
+   "source": "drc",
+   "items": [
+    {
+     "msg": "Segment of R102 on F.Silkscreen",
+     "pos": [
+      97.84,
+      47.11
+     ],
+     "uuid": "48530117-b590-4249-ae12-161cbf72acde"
+    },
+    {
+     "msg": "Reference field of C102",
+     "pos": [
+      97.875,
+      47.4
+     ],
+     "uuid": "cc38af91-4e95-4a40-a8a8-b08de63d54c8"
+    }
+   ]
+  },
+  {
+   "check": "silk_over_copper",
+   "severity": "warning",
+   "pos": [
+    97.875,
+    47.4
+   ],
+   "layer": "F.Cu",
+   "net": "GND",
+   "refs": [
+    "C102",
+    "R102"
+   ],
+   "msg": "Silkscreen clipped by solder mask",
+   "source": "drc",
+   "items": [
+    {
+     "msg": "Reference field of C102",
+     "pos": [
+      97.875,
+      47.4
+     ],
+     "uuid": "cc38af91-4e95-4a40-a8a8-b08de63d54c8"
+    },
+    {
+     "msg": "Pad 2 [GND] of R102 on F.Cu",
+     "pos": [
+      98.5,
+      49.25
+     ],
+     "uuid": "b83f2a95-7c8d-42f5-88da-c0805cbef8a6"
+    }
+   ]
+  },
+  {
+   "check": "silk_over_copper",
+   "severity": "warning",
+   "pos": [
+    97.875,
+    47.4
+   ],
+   "layer": "F.Cu",
+   "net": "/power/CC2",
+   "refs": [
+    "C102",
+    "R102"
+   ],
+   "msg": "Silkscreen clipped by solder mask",
+   "source": "drc",
+   "items": [
+    {
+     "msg": "Reference field of C102",
+     "pos": [
+      97.875,
+      47.4
+     ],
+     "uuid": "cc38af91-4e95-4a40-a8a8-b08de63d54c8"
+    },
+    {
+     "msg": "Pad 1 [/power/CC2] of R102 on F.Cu",
+     "pos": [
+      98.5,
+      47.75
+     ],
+     "uuid": "243f3951-57de-4cd7-bd0c-2db84b01c248"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    63.7602,
+    98.907
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C404"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C404",
+     "pos": [
+      63.7602,
+      98.907
+     ],
+     "uuid": "00f0b2ee-28c2-4272-8432-3c1a72ac961a"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    55.75,
+    50.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R551"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R551",
+     "pos": [
+      55.75,
+      50.25
+     ],
+     "uuid": "0322ef54-15ea-418d-b16c-11d81585bdee"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    99.75,
+    45.4
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C102"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C102",
+     "pos": [
+      99.75,
+      45.4
+     ],
+     "uuid": "05765497-eee4-4cda-a555-155efd9ff007"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    82.0,
+    64.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R315"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R315",
+     "pos": [
+      82.0,
+      64.75
+     ],
+     "uuid": "05d092f9-fb35-4227-81cb-5e76abe1160b"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    106.0,
+    93.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "TP104"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint TP104",
+     "pos": [
+      106.0,
+      93.25
+     ],
+     "uuid": "06849440-90d6-4188-a8da-a7340e4d0b1d"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    76.25,
+    90.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R410"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R410",
+     "pos": [
+      76.25,
+      90.75
+     ],
+     "uuid": "0779b361-4a4d-46eb-b2ae-76fc9dd84416"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    60.75,
+    82.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R417"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R417",
+     "pos": [
+      60.75,
+      82.5
+     ],
+     "uuid": "07d9c001-998d-4e94-9deb-7eca4d8853f3"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    100.25,
+    68.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "D601"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint D601",
+     "pos": [
+      100.25,
+      68.0
+     ],
+     "uuid": "083bc196-15f9-4972-9c87-c1a1f0adaca0"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    49.2168,
+    72.6362
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C504"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C504",
+     "pos": [
+      49.2168,
+      72.6362
+     ],
+     "uuid": "08791cc4-0991-40fc-889b-150f5062fa89"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    27.0,
+    76.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "TP105"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint TP105",
+     "pos": [
+      27.0,
+      76.75
+     ],
+     "uuid": "0a0d7cfc-5856-488e-a635-65083a97cf6e"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    77.5,
+    74.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R314"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R314",
+     "pos": [
+      77.5,
+      74.25
+     ],
+     "uuid": "0b094f6d-1ae6-48b3-8c8c-f9e5c2bbbf4f"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    82.0,
+    97.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R107"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R107",
+     "pos": [
+      82.0,
+      97.5
+     ],
+     "uuid": "0dab8222-e131-4f39-a088-06034a245640"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    84.75,
+    26.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R504"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R504",
+     "pos": [
+      84.75,
+      26.75
+     ],
+     "uuid": "1059bcbb-aca5-441d-b5ed-cddabc9a38e9"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    41.0,
+    38.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U105"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint U105",
+     "pos": [
+      41.0,
+      38.5
+     ],
+     "uuid": "11c29fc8-fb45-47ed-884e-ba7b4ca0cf41"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    67.25,
+    39.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R318"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R318",
+     "pos": [
+      67.25,
+      39.25
+     ],
+     "uuid": "12333c90-71a4-4d7e-b5ef-4a4f68ad53f2"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    61.5,
+    76.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R538"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R538",
+     "pos": [
+      61.5,
+      76.25
+     ],
+     "uuid": "139d970f-8a85-466b-9829-d89c076de37e"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    33.25,
+    96.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R422"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R422",
+     "pos": [
+      33.25,
+      96.0
+     ],
+     "uuid": "13fea7e8-d057-4991-b7f6-3a56388c2a06"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    104.57,
+    50.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "J101"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint J101",
+     "pos": [
+      104.57,
+      50.0
+     ],
+     "uuid": "141870e9-38e6-4980-aaf4-391cbebd1c9d"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    24.75,
+    45.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U303"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint U303",
+     "pos": [
+      24.75,
+      45.75
+     ],
+     "uuid": "14551340-c570-449b-a45a-eddcfeb5565a"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    90.25,
+    68.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U103"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint U103",
+     "pos": [
+      90.25,
+      68.25
+     ],
+     "uuid": "14c59330-97de-4c2e-9d3a-9de9f394df5d"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    76.75,
+    24.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R515"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R515",
+     "pos": [
+      76.75,
+      24.5
+     ],
+     "uuid": "14c8c403-65ce-4008-b4fa-c4b101bff883"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    10.75,
+    35.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R308"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R308",
+     "pos": [
+      10.75,
+      35.75
+     ],
+     "uuid": "15531305-0f33-44ed-ab74-593dd108d7b5"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    22.75,
+    61.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C312"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C312",
+     "pos": [
+      22.75,
+      61.25
+     ],
+     "uuid": "16be0094-5cf3-45a9-9616-c5942f2fd59d"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    25.0,
+    32.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "TP108"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint TP108",
+     "pos": [
+      25.0,
+      32.25
+     ],
+     "uuid": "17683302-e0fb-4fae-a360-873d92475a77"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    69.75,
+    24.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R205"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R205",
+     "pos": [
+      69.75,
+      24.25
+     ],
+     "uuid": "17eede1c-fa18-4c88-a217-9d9f0db70829"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    90.25,
+    78.7
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "L101"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint L101",
+     "pos": [
+      90.25,
+      78.7
+     ],
+     "uuid": "18ab473b-7005-44b1-92a9-13f620681407"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    10.625,
+    29.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "J604"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint J604",
+     "pos": [
+      10.625,
+      29.0
+     ],
+     "uuid": "1b973677-defd-4874-83b4-9ef8e790b83d"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    61.0,
+    44.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R339"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R339",
+     "pos": [
+      61.0,
+      44.5
+     ],
+     "uuid": "1cca700a-5a33-4007-9bff-2b6753d53e16"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    77.5,
+    39.45
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U306"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint U306",
+     "pos": [
+      77.5,
+      39.45
+     ],
+     "uuid": "1cd5813b-d070-4317-bd13-ba49f74bce20"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    45.25,
+    80.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C601"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C601",
+     "pos": [
+      45.25,
+      80.5
+     ],
+     "uuid": "1ce10acd-b023-43b1-ae30-206f660f93aa"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    62.0,
+    30.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "SW202"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint SW202",
+     "pos": [
+      62.0,
+      30.0
+     ],
+     "uuid": "1d7da6a5-b22f-4e4b-9f9a-726f23f35250"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    88.75,
+    90.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "D604"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint D604",
+     "pos": [
+      88.75,
+      90.25
+     ],
+     "uuid": "1fa28582-e7ae-4b04-80f2-612cd0664e50"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    99.75,
+    76.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "TP102"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint TP102",
+     "pos": [
+      99.75,
+      76.5
+     ],
+     "uuid": "20157d29-a4fe-4549-adaf-747539205863"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    102.5,
+    38.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C602"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C602",
+     "pos": [
+      102.5,
+      38.0
+     ],
+     "uuid": "203f8989-cf4f-49d3-b772-7bd9f6b42a02"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    80.5,
+    54.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C314"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C314",
+     "pos": [
+      80.5,
+      54.75
+     ],
+     "uuid": "20efb613-b019-44cd-bd22-8ae49267f5de"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    84.25,
+    62.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R319"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R319",
+     "pos": [
+      84.25,
+      62.0
+     ],
+     "uuid": "222eba1f-7dbd-4b6a-ba97-ed1d6b04b7fe"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    23.25,
+    55.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R301"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R301",
+     "pos": [
+      23.25,
+      55.75
+     ],
+     "uuid": "22f24db9-9872-4e32-b4cf-fc8e5cc00eca"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    53.25,
+    53.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R524"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R524",
+     "pos": [
+      53.25,
+      53.75
+     ],
+     "uuid": "2410f9fc-5e03-4e21-9821-20e7217f1f55"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    66.0,
+    78.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R537"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R537",
+     "pos": [
+      66.0,
+      78.75
+     ],
+     "uuid": "246f346e-3730-455d-9288-300429999e23"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    40.75,
+    92.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R404"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R404",
+     "pos": [
+      40.75,
+      92.25
+     ],
+     "uuid": "24857020-0505-4f48-8b6c-9a7a5129688f"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    96.9529,
+    53.1138
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C104"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C104",
+     "pos": [
+      96.9529,
+      53.1138
+     ],
+     "uuid": "24bbe34a-7c8f-47f5-bbe9-67fec61a906c"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    65.1763,
+    96.9693
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C405"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C405",
+     "pos": [
+      65.1763,
+      96.9693
+     ],
+     "uuid": "25f683e5-df13-4e4a-bec6-ca076b1871f3"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    86.75,
+    21.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U501"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint U501",
+     "pos": [
+      86.75,
+      21.0
+     ],
+     "uuid": "26e2d55a-19e4-45f3-8da2-bec60d68fa49"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    87.5,
+    50.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R501"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R501",
+     "pos": [
+      87.5,
+      50.25
+     ],
+     "uuid": "26e6472a-a74f-4e30-98be-778a0bf50537"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    29.25,
+    73.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "FB102"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint FB102",
+     "pos": [
+      29.25,
+      73.0
+     ],
+     "uuid": "26f13882-59a6-423a-be02-bf2fa31c8497"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    32.0,
+    59.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U307"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint U307",
+     "pos": [
+      32.0,
+      59.25
+     ],
+     "uuid": "2748a130-0a22-4377-869d-8707ac1db2f4"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    81.9884,
+    36.2512
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C309"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C309",
+     "pos": [
+      81.9884,
+      36.2512
+     ],
+     "uuid": "2a29c7fa-2da6-4898-9b6e-0158b45f37b9"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    56.7169,
+    60.8862
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C503"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C503",
+     "pos": [
+      56.7169,
+      60.8862
+     ],
+     "uuid": "2c355b61-6a46-4df2-9e98-1f5fab28a802"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    63.0,
+    61.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U506"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint U506",
+     "pos": [
+      63.0,
+      61.5
+     ],
+     "uuid": "2df33ca6-9656-4e83-ad9e-65982d6d999c"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    10.7,
+    46.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "J606"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint J606",
+     "pos": [
+      10.7,
+      46.0
+     ],
+     "uuid": "2e463a93-40f4-4605-b8c6-9f9650e57f2d"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    51.25,
+    52.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R526"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R526",
+     "pos": [
+      51.25,
+      52.0
+     ],
+     "uuid": "2ed28fb5-efc1-40cc-a617-a8d921e7f505"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    56.0,
+    67.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R520"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R520",
+     "pos": [
+      56.0,
+      67.25
+     ],
+     "uuid": "2f256db4-59d0-4d1a-9738-5f24cc317608"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    98.5,
+    96.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R104"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R104",
+     "pos": [
+      98.5,
+      96.75
+     ],
+     "uuid": "2f3fe1c8-9d7a-48ba-88b4-c2e554faf64c"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    26.25,
+    99.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R304"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R304",
+     "pos": [
+      26.25,
+      99.25
+     ],
+     "uuid": "2f573fed-23cf-4030-b1f0-38f840e20036"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    79.0,
+    21.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R511"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R511",
+     "pos": [
+      79.0,
+      21.5
+     ],
+     "uuid": "2fb7d683-adba-4fa5-ad72-5cc3e008a6d0"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    57.75,
+    14.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C316"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C316",
+     "pos": [
+      57.75,
+      14.5
+     ],
+     "uuid": "31ceb993-e9d3-417c-80a2-9e8d5c78a924"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    56.5,
+    33.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R335"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R335",
+     "pos": [
+      56.5,
+      33.75
+     ],
+     "uuid": "331dee63-2cad-4f47-b65e-6e5ad5732fa4"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    13.75,
+    95.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "D303"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint D303",
+     "pos": [
+      13.75,
+      95.0
+     ],
+     "uuid": "34bd510b-3f78-42a7-8e64-bf275750f908"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    85.5,
+    97.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "D102"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint D102",
+     "pos": [
+      85.5,
+      97.0
+     ],
+     "uuid": "36bb50a2-f641-4139-b856-e49c86054091"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    41.25,
+    84.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "Q401"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint Q401",
+     "pos": [
+      41.25,
+      84.75
+     ],
+     "uuid": "3715d8ee-e982-42e1-812a-2a6ee00e183a"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    79.25,
+    67.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R312"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R312",
+     "pos": [
+      79.25,
+      67.75
+     ],
+     "uuid": "37c24684-df56-495a-b8a9-ce0f44ca2d48"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    25.5622,
+    38.6869
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C303"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C303",
+     "pos": [
+      25.5622,
+      38.6869
+     ],
+     "uuid": "380ce25e-28f5-47d2-9c67-df85354a4e54"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    57.75,
+    102.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R418"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R418",
+     "pos": [
+      57.75,
+      102.5
+     ],
+     "uuid": "38d60de2-e00a-44af-b313-bf80afb3e653"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    97.75,
+    60.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "JP601"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint JP601",
+     "pos": [
+      97.75,
+      60.5
+     ],
+     "uuid": "398da3cc-b627-49b7-bf6a-b31bcbbe4395"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    10.9,
+    59.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "J605"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint J605",
+     "pos": [
+      10.9,
+      59.75
+     ],
+     "uuid": "39f4206b-3b0b-46f6-9682-e8717108a006"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    96.5,
+    27.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R503"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R503",
+     "pos": [
+      96.5,
+      27.0
+     ],
+     "uuid": "39fc5b6d-9c97-4d2f-8e17-18ca2966f50c"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    38.6995,
+    35.4972
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C115"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C115",
+     "pos": [
+      38.6995,
+      35.4972
+     ],
+     "uuid": "3a25ab7d-b5e5-4170-bac7-298e82cc99e0"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    28.75,
+    66.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "TP109"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint TP109",
+     "pos": [
+      28.75,
+      66.75
+     ],
+     "uuid": "3cf4cf41-c881-4751-a147-ed37dd23950c"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    14.0,
+    81.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R307"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R307",
+     "pos": [
+      14.0,
+      81.0
+     ],
+     "uuid": "3d0c95a6-3b54-4b06-aa00-231cf1f4ef92"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    95.25,
+    106.7
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "J607"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint J607",
+     "pos": [
+      95.25,
+      106.7
+     ],
+     "uuid": "3d1ab977-b0d8-46d6-a9db-c4e4b07925c3"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    44.25,
+    55.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "D511"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint D511",
+     "pos": [
+      44.25,
+      55.25
+     ],
+     "uuid": "3fa5b8b3-446b-41f5-acab-1ac76001f639"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    64.5,
+    45.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R542"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R542",
+     "pos": [
+      64.5,
+      45.5
+     ],
+     "uuid": "40024428-c493-452a-a191-f0c1464a3ddd"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    64.0,
+    68.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U511"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint U511",
+     "pos": [
+      64.0,
+      68.5
+     ],
+     "uuid": "408aa565-0546-4f17-82ef-45adbb4e0e6c"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    55.75,
+    57.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R545"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R545",
+     "pos": [
+      55.75,
+      57.75
+     ],
+     "uuid": "41f0be87-6b8a-4473-8108-b0649cd90c94"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    75.25,
+    106.7
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "J602"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint J602",
+     "pos": [
+      75.25,
+      106.7
+     ],
+     "uuid": "42fc37a6-7f0f-4651-b1ba-fb999dc1ba50"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    54.0,
+    31.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R207"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R207",
+     "pos": [
+      54.0,
+      31.5
+     ],
+     "uuid": "4353e41c-aedf-468e-a3ec-6165a6cc2ba6"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    45.25,
+    106.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "J603"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint J603",
+     "pos": [
+      45.25,
+      106.5
+     ],
+     "uuid": "44d5ca41-6eb1-4e47-90eb-2d4c65c473e2"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    81.0,
+    103.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R601"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R601",
+     "pos": [
+      81.0,
+      103.25
+     ],
+     "uuid": "451ba214-c190-4cfd-b858-59a5257949cd"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    85.25,
+    13.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R505"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R505",
+     "pos": [
+      85.25,
+      13.25
+     ],
+     "uuid": "45aa203d-2ff1-4f43-b226-6689b3740a96"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    64.3208,
+    55.7134
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U508"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint U508",
+     "pos": [
+      64.3208,
+      55.7134
+     ],
+     "uuid": "46010bd6-092c-4db2-bdb9-e1c8a2e6c3a4"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    67.6023,
+    62.0755
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C508"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C508",
+     "pos": [
+      67.6023,
+      62.0755
+     ],
+     "uuid": "476806f5-16b8-467a-bf29-741490ee851f"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    68.1831,
+    59.004
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U509"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint U509",
+     "pos": [
+      68.1831,
+      59.004
+     ],
+     "uuid": "47d28b01-6858-49ef-9bd6-a00f015f71b5"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    35.75,
+    31.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R330"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R330",
+     "pos": [
+      35.75,
+      31.0
+     ],
+     "uuid": "47f4f727-40b3-4d6e-9747-c58a1d585ccc"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    78.75,
+    34.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R320"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R320",
+     "pos": [
+      78.75,
+      34.75
+     ],
+     "uuid": "4a2b04ea-e47a-4cbe-9c74-1fd585e6d5f9"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    52.75,
+    48.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "D502"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint D502",
+     "pos": [
+      52.75,
+      48.25
+     ],
+     "uuid": "4adef255-2f6a-4271-a1e3-1713623321f4"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    97.25,
+    103.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "NT601"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint NT601",
+     "pos": [
+      97.25,
+      103.75
+     ],
+     "uuid": "4cc2824d-1709-4d58-9745-d077564e02c8"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    100.75,
+    89.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "D602"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint D602",
+     "pos": [
+      100.75,
+      89.5
+     ],
+     "uuid": "52939798-1a33-4b06-9301-1d98dd61a2bc"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    42.25,
+    97.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R409"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R409",
+     "pos": [
+      42.25,
+      97.0
+     ],
+     "uuid": "52c4d27f-2ae7-414a-a8dc-09c20f5303c5"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    103.8,
+    103.8
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "H604"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint H604",
+     "pos": [
+      103.8,
+      103.8
+     ],
+     "uuid": "5321eedf-9350-4981-9c36-319bb58bb50a"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    46.25,
+    75.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U504"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint U504",
+     "pos": [
+      46.25,
+      75.0
+     ],
+     "uuid": "545f07d4-873d-459c-af1d-e14a7db2867b"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    103.8,
+    13.8
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "H602"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint H602",
+     "pos": [
+      103.8,
+      13.8
+     ],
+     "uuid": "546fc4c9-b03f-4ae7-842f-bedac7f0b823"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    99.5,
+    80.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R103"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R103",
+     "pos": [
+      99.5,
+      80.0
+     ],
+     "uuid": "54cde3dc-1bf3-406f-85dd-e65d29335a55"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    53.25,
+    80.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R532"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R532",
+     "pos": [
+      53.25,
+      80.0
+     ],
+     "uuid": "55a87acf-8aef-4b13-908b-010c54038715"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    29.5,
+    96.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C406"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C406",
+     "pos": [
+      29.5,
+      96.5
+     ],
+     "uuid": "55b2fa22-666a-433d-9a8f-5111078e1c9e"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    105.75,
+    32.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "Q603"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint Q603",
+     "pos": [
+      105.75,
+      32.25
+     ],
+     "uuid": "562494bb-ab40-4f8f-a69f-7e7e291e0916"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    91.0,
+    37.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R337"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R337",
+     "pos": [
+      91.0,
+      37.25
+     ],
+     "uuid": "5672bc6d-4d2a-4029-bd62-1732bdb1bc02"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    41.0,
+    101.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "Q403"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint Q403",
+     "pos": [
+      41.0,
+      101.25
+     ],
+     "uuid": "56e11b0d-9387-4675-a5ab-0a4e4a36fe97"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    32.75,
+    25.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R401"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R401",
+     "pos": [
+      32.75,
+      25.5
+     ],
+     "uuid": "56f15430-8105-4ba5-abd6-3baee6cea473"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    61.0,
+    54.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C513"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C513",
+     "pos": [
+      61.0,
+      54.5
+     ],
+     "uuid": "57b549d7-d5ea-41a1-8ec6-9eb1b98d8123"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    94.0,
+    11.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "TP106"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint TP106",
+     "pos": [
+      94.0,
+      11.5
+     ],
+     "uuid": "584f2766-1a30-4cb8-97da-4317b808d485"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    35.75,
+    101.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "D402"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint D402",
+     "pos": [
+      35.75,
+      101.25
+     ],
+     "uuid": "58721322-dee6-4798-998f-89001940d19d"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    19.4258,
+    47.6878
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U305"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint U305",
+     "pos": [
+      19.4258,
+      47.6878
+     ],
+     "uuid": "59688666-59dc-4dcf-979e-3c04f0490bb1"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    13.8,
+    103.8
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "H603"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint H603",
+     "pos": [
+      13.8,
+      103.8
+     ],
+     "uuid": "5aa9bc9b-1505-4f8c-9749-9399592c03df"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    58.0,
+    18.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R201"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R201",
+     "pos": [
+      58.0,
+      18.25
+     ],
+     "uuid": "5ad33e7f-b9c6-4d35-95ca-78499a0d0037"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    73.75,
+    20.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U502"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint U502",
+     "pos": [
+      73.75,
+      20.75
+     ],
+     "uuid": "5bba36d2-42ee-43ef-8d3f-f0768f0dfda3"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    32.6529,
+    67.5806
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C113"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C113",
+     "pos": [
+      32.6529,
+      67.5806
+     ],
+     "uuid": "5d3ca708-e47b-4458-bb84-ee79b64b94ac"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    48.0,
+    60.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R547"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R547",
+     "pos": [
+      48.0,
+      60.0
+     ],
+     "uuid": "5d3e890a-2699-41b3-b29a-e3ebdf87cdf2"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    87.75,
+    26.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R502"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R502",
+     "pos": [
+      87.75,
+      26.0
+     ],
+     "uuid": "5eb422e8-d623-466f-bbbf-43056c5fd0d6"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    38.3621,
+    33.1357
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C401"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C401",
+     "pos": [
+      38.3621,
+      33.1357
+     ],
+     "uuid": "5eee8071-ef9c-49f1-b79a-bf84a9108a30"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    69.75,
+    19.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R324"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R324",
+     "pos": [
+      69.75,
+      19.5
+     ],
+     "uuid": "605a45b8-b369-4b4a-ae57-9833a32d1a85"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    25.25,
+    19.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C510"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C510",
+     "pos": [
+      25.25,
+      19.0
+     ],
+     "uuid": "633a35d6-c033-487b-ab1e-90aa469187c2"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    44.25,
+    69.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R528"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R528",
+     "pos": [
+      44.25,
+      69.0
+     ],
+     "uuid": "649c4d20-65b5-4548-8770-8fda4ec46644"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    53.75,
+    63.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U503"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint U503",
+     "pos": [
+      53.75,
+      63.25
+     ],
+     "uuid": "667daa0a-f602-4620-bd4e-96999fe2b210"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    65.1813,
+    65.7292
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C506"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C506",
+     "pos": [
+      65.1813,
+      65.7292
+     ],
+     "uuid": "67da2b6f-8902-4744-ab92-755fb06c6988"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    36.0,
+    89.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R423"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R423",
+     "pos": [
+      36.0,
+      89.75
+     ],
+     "uuid": "68025b2b-24ea-4b29-83bf-fef4889e1b12"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    50.5,
+    87.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R406"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R406",
+     "pos": [
+      50.5,
+      87.0
+     ],
+     "uuid": "69a257f2-e6fb-4362-9cbf-4172a1c3641a"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    42.25,
+    80.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R419"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R419",
+     "pos": [
+      42.25,
+      80.5
+     ],
+     "uuid": "69bdf5f9-f7c4-443b-b537-b9eb7af70000"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    42.75,
+    62.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R534"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R534",
+     "pos": [
+      42.75,
+      62.0
+     ],
+     "uuid": "69ce183a-8712-4343-8337-4916940ba6af"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    54.25,
+    43.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R208"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R208",
+     "pos": [
+      54.25,
+      43.75
+     ],
+     "uuid": "6c73c919-bf5a-4672-a14d-e348c966e0a2"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    75.0,
+    50.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R317"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R317",
+     "pos": [
+      75.0,
+      50.5
+     ],
+     "uuid": "6d208eeb-44d5-4288-81d6-e5db006544cd"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    91.25,
+    84.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C109"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C109",
+     "pos": [
+      91.25,
+      84.75
+     ],
+     "uuid": "6e0976d8-ccae-4bcf-b68b-b9bb4d527cab"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    36.75,
+    69.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R106"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R106",
+     "pos": [
+      36.75,
+      69.0
+     ],
+     "uuid": "6e128943-86e7-4f02-b0d0-a55cf28a5cc5"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    28.0,
+    20.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R529"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R529",
+     "pos": [
+      28.0,
+      20.25
+     ],
+     "uuid": "6fbfab82-2263-4b59-9809-943ee8608a69"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    98.5,
+    48.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R102"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R102",
+     "pos": [
+      98.5,
+      48.5
+     ],
+     "uuid": "6ffdf5f1-11f0-4dfc-85ee-a47f9fb49690"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    60.9393,
+    68.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C515"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C515",
+     "pos": [
+      60.9393,
+      68.5
+     ],
+     "uuid": "70d7b030-b303-412f-81dc-668795f4e1b2"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    35.75,
+    38.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R310"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R310",
+     "pos": [
+      35.75,
+      38.0
+     ],
+     "uuid": "713df408-5058-4e83-b11a-f9a7271846e6"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    76.75,
+    16.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R509"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R509",
+     "pos": [
+      76.75,
+      16.5
+     ],
+     "uuid": "7173323b-4e8e-4c8d-a366-c608e65efdc7"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    21.4299,
+    40.9675
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C308"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C308",
+     "pos": [
+      21.4299,
+      40.9675
+     ],
+     "uuid": "71f9d2ad-36d9-42e7-94e4-836a941c0b07"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    97.75,
+    31.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R607"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R607",
+     "pos": [
+      97.75,
+      31.0
+     ],
+     "uuid": "73995782-733a-4344-b041-b09710d14d83"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    42.75,
+    78.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R531"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R531",
+     "pos": [
+      42.75,
+      78.5
+     ],
+     "uuid": "73e0c073-61a4-4103-9a7f-45811488ec0a"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    40.5,
+    49.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R326"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R326",
+     "pos": [
+      40.5,
+      49.5
+     ],
+     "uuid": "75235927-884f-492e-bca3-d14255c906f4"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    69.0,
+    27.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "D501"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint D501",
+     "pos": [
+      69.0,
+      27.75
+     ],
+     "uuid": "7643a4f9-d006-4102-ba8e-c357cdf4f5f9"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    35.5,
+    35.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U401"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint U401",
+     "pos": [
+      35.5,
+      35.5
+     ],
+     "uuid": "7824e764-769d-4755-aa00-97bf54a8d274"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    77.5,
+    45.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U304"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint U304",
+     "pos": [
+      77.5,
+      45.0
+     ],
+     "uuid": "789bd305-b017-413a-b435-d29f03ba6ead"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    24.1396,
+    40.2754
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C304"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C304",
+     "pos": [
+      24.1396,
+      40.2754
+     ],
+     "uuid": "7978c210-5e9a-4e8c-a52a-485f3aa573a1"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    103.5,
+    65.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R101"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R101",
+     "pos": [
+      103.5,
+      65.25
+     ],
+     "uuid": "7b50c577-980e-4167-8f0d-9ec34cff2e56"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    50.75,
+    97.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C409"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C409",
+     "pos": [
+      50.75,
+      97.75
+     ],
+     "uuid": "7bccc450-a5df-41ef-bd56-0417470e5293"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    63.5,
+    20.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R206"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R206",
+     "pos": [
+      63.5,
+      20.25
+     ],
+     "uuid": "7e12069b-f121-482b-bf74-48267e93e8ff"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    29.986,
+    51.5038
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C311"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C311",
+     "pos": [
+      29.986,
+      51.5038
+     ],
+     "uuid": "7e5fc1f5-a341-44bd-bf6a-d8790f764fa9"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    73.5,
+    61.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "SW501"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint SW501",
+     "pos": [
+      73.5,
+      61.75
+     ],
+     "uuid": "7f820091-4ec3-4a4f-916e-b7eb6b79c293"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    77.5,
+    59.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C315"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C315",
+     "pos": [
+      77.5,
+      59.5
+     ],
+     "uuid": "81800ec2-c815-430f-beec-82480a02cda6"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    106.5,
+    42.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "Q602"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint Q602",
+     "pos": [
+      106.5,
+      42.25
+     ],
+     "uuid": "81f3a6c4-e043-4aed-b073-03fc5a1d0d01"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    71.0,
+    50.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "Q601"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint Q601",
+     "pos": [
+      71.0,
+      50.75
+     ],
+     "uuid": "82489ea5-a7ae-4126-9ff2-922c26724d81"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    49.5,
+    54.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R523"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R523",
+     "pos": [
+      49.5,
+      54.5
+     ],
+     "uuid": "8354c79b-d9e1-4d7a-8dcb-706bf7620998"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    47.0,
+    44.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R332"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R332",
+     "pos": [
+      47.0,
+      44.75
+     ],
+     "uuid": "8442ee77-68f2-4e58-9345-59e96a540006"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    39.25,
+    96.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R415"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R415",
+     "pos": [
+      39.25,
+      96.25
+     ],
+     "uuid": "844bd68f-f180-4a1b-8564-876ce2d7209f"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    48.0,
+    84.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R530"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R530",
+     "pos": [
+      48.0,
+      84.25
+     ],
+     "uuid": "85253e62-a95c-44a6-9949-de9938846626"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    60.0,
+    17.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C203"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C203",
+     "pos": [
+      60.0,
+      17.0
+     ],
+     "uuid": "8587f0ee-9271-4ad5-8ff1-4214fe1b8742"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    55.75,
+    36.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R334"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R334",
+     "pos": [
+      55.75,
+      36.25
+     ],
+     "uuid": "85a7b148-4b11-4c1a-ad20-fcb6b0e1697e"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    106.9,
+    84.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "J610"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint J610",
+     "pos": [
+      106.9,
+      84.0
+     ],
+     "uuid": "86740b85-7ff5-4eaf-b875-74521dbecf4e"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    10.7,
+    74.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "J608"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint J608",
+     "pos": [
+      10.7,
+      74.5
+     ],
+     "uuid": "86828a73-89f8-45f6-aa0b-9c2430bd3db0"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    49.5,
+    94.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "Q402"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint Q402",
+     "pos": [
+      49.5,
+      94.25
+     ],
+     "uuid": "88771f28-3304-430e-ae58-bf0abc41e722"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    56.5,
+    46.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R527"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R527",
+     "pos": [
+      56.5,
+      46.0
+     ],
+     "uuid": "88ea4d2e-f388-43a8-a651-eab5e2ba09fe"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    15.75,
+    44.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R309"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R309",
+     "pos": [
+      15.75,
+      44.5
+     ],
+     "uuid": "89b8a642-e64e-407b-b97a-38d18fcaa316"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    66.5,
+    22.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R323"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R323",
+     "pos": [
+      66.5,
+      22.75
+     ],
+     "uuid": "8c858b41-b9c0-43db-a689-e8aba820de4b"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    46.25,
+    16.0914
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U201"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint U201",
+     "pos": [
+      46.25,
+      16.0914
+     ],
+     "uuid": "8cdda72a-89ad-41b1-85e1-a2ba9ed12443"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    22.25,
+    82.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "D302"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint D302",
+     "pos": [
+      22.25,
+      82.0
+     ],
+     "uuid": "91495fe1-425a-443b-9a56-d36a16f75d2c"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    41.0,
+    41.9607
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C114"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C114",
+     "pos": [
+      41.0,
+      41.9607
+     ],
+     "uuid": "9209adbe-c9fd-4625-908d-730be81e02be"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    82.9745,
+    44.3896
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C306"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C306",
+     "pos": [
+      82.9745,
+      44.3896
+     ],
+     "uuid": "92758e89-c956-4a96-8238-9b05d1bfe222"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    101.5,
+    73.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "TP602"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint TP602",
+     "pos": [
+      101.5,
+      73.0
+     ],
+     "uuid": "9323fcbc-1715-463b-8019-2b7ba258e981"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    53.75,
+    37.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R204"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R204",
+     "pos": [
+      53.75,
+      37.5
+     ],
+     "uuid": "93909e58-fe91-4b7d-a3f9-08457ee46c87"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    84.3862,
+    18.0331
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C501"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C501",
+     "pos": [
+      84.3862,
+      18.0331
+     ],
+     "uuid": "94654ecf-5d0a-4f69-b812-f147a9491811"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    94.5,
+    32.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R606"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R606",
+     "pos": [
+      94.5,
+      32.5
+     ],
+     "uuid": "96a264ae-9a9b-4d7d-9b10-43ef7cb544ef"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    27.5,
+    89.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R413"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R413",
+     "pos": [
+      27.5,
+      89.75
+     ],
+     "uuid": "96f547f8-2d0c-4c02-83cc-c723002e09c4"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    20.75,
+    35.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R338"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R338",
+     "pos": [
+      20.75,
+      35.5
+     ],
+     "uuid": "986e18ab-21da-441e-a1bf-19833bb00143"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    68.5,
+    92.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R420"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R420",
+     "pos": [
+      68.5,
+      92.0
+     ],
+     "uuid": "98a5c4a1-1d78-4130-8e18-ae6453124947"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    91.75,
+    21.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R510"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R510",
+     "pos": [
+      91.75,
+      21.0
+     ],
+     "uuid": "99490434-8f3d-4dcf-a530-e15f914d003d"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    29.0,
+    70.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U104"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint U104",
+     "pos": [
+      29.0,
+      70.25
+     ],
+     "uuid": "99ce17c8-8fed-47d1-9a39-9d8d2150f607"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    40.4386,
+    31.4202
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C402"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C402",
+     "pos": [
+      40.4386,
+      31.4202
+     ],
+     "uuid": "9a1d25d5-72a4-4bbc-b6e2-b51fced83edb"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    82.0,
+    33.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R516"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R516",
+     "pos": [
+      82.0,
+      33.25
+     ],
+     "uuid": "9a61cb51-a742-47d5-bcd7-11619a42f44e"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    49.25,
+    41.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R331"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R331",
+     "pos": [
+      49.25,
+      41.0
+     ],
+     "uuid": "9bc1d279-43aa-4f33-ba07-700939c0a1c0"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    17.6124,
+    52.6233
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C307"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C307",
+     "pos": [
+      17.6124,
+      52.6233
+     ],
+     "uuid": "9c6e07ec-c321-4300-8ad3-28672d318a27"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    41.75,
+    70.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "TP501"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint TP501",
+     "pos": [
+      41.75,
+      70.25
+     ],
+     "uuid": "9d8c1154-1b32-4dca-8ac3-0ce0cac3a22a"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    32.75,
+    98.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R412"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R412",
+     "pos": [
+      32.75,
+      98.0
+     ],
+     "uuid": "9d8f7ade-cb7f-464a-90e9-9f61490a70f3"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    75.0,
+    56.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R311"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R311",
+     "pos": [
+      75.0,
+      56.75
+     ],
+     "uuid": "9db34ede-b91f-40bb-ae7b-08636711ab39"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    50.25,
+    65.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R522"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R522",
+     "pos": [
+      50.25,
+      65.0
+     ],
+     "uuid": "9ed6c281-f99b-40c9-ae7b-4f8e8cbc473b"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    31.25,
+    43.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R328"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R328",
+     "pos": [
+      31.25,
+      43.25
+     ],
+     "uuid": "a014359c-742a-4e9f-8cdb-3f8d3fcb6d6b"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    25.75,
+    80.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "D301"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint D301",
+     "pos": [
+      25.75,
+      80.5
+     ],
+     "uuid": "a06e0ebc-3fa3-43f6-91f1-f6d8bc394a40"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    61.5,
+    102.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U403"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint U403",
+     "pos": [
+      61.5,
+      102.0
+     ],
+     "uuid": "a320926c-6ba4-4d18-bfdd-eb99a9a10595"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    88.3397,
+    72.7088
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C107"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C107",
+     "pos": [
+      88.3397,
+      72.7088
+     ],
+     "uuid": "a3382112-2252-4dd1-83ec-d856fc3f0e77"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    25.5,
+    34.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R329"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R329",
+     "pos": [
+      25.5,
+      34.75
+     ],
+     "uuid": "a421a17c-ffd6-490d-8417-c48a1b79f1d4"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    93.0,
+    54.1007
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C105"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C105",
+     "pos": [
+      93.0,
+      54.1007
+     ],
+     "uuid": "a4505a4a-2c46-41f8-82b6-05123cab5869"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    81.75,
+    27.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R517"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R517",
+     "pos": [
+      81.75,
+      27.0
+     ],
+     "uuid": "a4810f74-31f6-4224-859d-37e5d54dc1c8"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    55.5,
+    91.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "D201"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint D201",
+     "pos": [
+      55.5,
+      91.0
+     ],
+     "uuid": "a482fa31-68e9-4863-a0b2-12528f2b2802"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    30.25,
+    17.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C317"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C317",
+     "pos": [
+      30.25,
+      17.5
+     ],
+     "uuid": "a7572632-5ec9-466b-8700-8ef169d99a6d"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    95.05,
+    68.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "D101"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint D101",
+     "pos": [
+      95.05,
+      68.25
+     ],
+     "uuid": "a822305c-fa82-49f8-9b53-760273026d30"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    73.25,
+    35.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C318"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C318",
+     "pos": [
+      73.25,
+      35.25
+     ],
+     "uuid": "a85b592c-0091-4445-8b8f-027cbda7e6c8"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    35.25,
+    49.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "SW502"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint SW502",
+     "pos": [
+      35.25,
+      49.75
+     ],
+     "uuid": "a8a769a7-6fd5-4351-a684-ffdccd901c39"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    34.75,
+    84.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "TP103"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint TP103",
+     "pos": [
+      34.75,
+      84.75
+     ],
+     "uuid": "a99ea91f-e217-4b0b-a6ad-449f509a9a8d"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    64.75,
+    50.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "D503"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint D503",
+     "pos": [
+      64.75,
+      50.5
+     ],
+     "uuid": "aaca3115-302b-47a3-9af4-e68447101452"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    24.75,
+    106.7
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "J601"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint J601",
+     "pos": [
+      24.75,
+      106.7
+     ],
+     "uuid": "ac32b564-193c-4bf0-b5eb-7f66f3b5b6f7"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    44.5,
+    93.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R405"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R405",
+     "pos": [
+      44.5,
+      93.75
+     ],
+     "uuid": "ac3bc23e-0599-4604-ade1-b7115c6efe13"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    84.5,
+    67.75
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R322"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R322",
+     "pos": [
+      84.5,
+      67.75
+     ],
+     "uuid": "ae170bf5-8e2c-4b8e-a16d-8bb5e352ec90"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    25.0,
+    87.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C110"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C110",
+     "pos": [
+      25.0,
+      87.0
+     ],
+     "uuid": "ae279781-669a-4570-8d1c-a5ce73e0072a"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    73.5,
+    54.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R552"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint R552",
+     "pos": [
+      73.5,
+      54.5
+     ],
+     "uuid": "ae74de31-e7a2-4496-b3f5-4a2b93a1a241"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    45.5,
+    60.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "TP502"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint TP502",
+     "pos": [
+      45.5,
+      60.0
+     ],
+     "uuid": "aeb64619-cc4f-458b-b00c-13a97029b952"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    19.2726,
+    44.7939
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C302"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C302",
+     "pos": [
+      19.2726,
+      44.7939
+     ],
+     "uuid": "af7b519e-2517-410a-9175-b6f1bdae0231"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    99.75,
+    42.25
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U102"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint U102",
+     "pos": [
+      99.75,
+      42.25
+     ],
+     "uuid": "b04a8d45-3ff7-464e-8abc-1a295e4ed431"
+    }
+   ]
+  },
+  {
+   "check": "extra_footprint",
+   "severity": "warning",
+   "pos": [
+    76.7168,
+    18.3862
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C502"
+   ],
+   "msg": "Extra footprint",
+   "source": "parity",
+   "items": [
+    {
+     "msg": "Footprint C502",
+     "pos": [
+      76.7168,
+      18.3862
+     ],
+     "uuid": "b2614e46-42da-4ff0-9908-aa692989eb05"
+    }
+   ]
+  }
+ ],
+ "facts": {
+  "completion": 1.0,
+  "routable_nets": 171,
+  "unrouted_nets": [],
+  "needs_hdi": [],
+  "tracks_before": 736,
+  "tracks_after": 2670,
+  "ses_items_added": 2179,
+  "best_rung": "try3",
+  "rungs": [
+   {
+    "rung": 1,
+    "options": {
+     "mp": 20
+    },
+    "unrouted": 106,
+    "started_unrouted": 465,
+    "final_score": 952.09,
+    "passes": 20,
+    "timed_out": false,
+    "kill_reason": null,
+    "ses_written": true,
+    "session_completed": true,
+    "job_timeout_hit": false
+   },
+   {
+    "rung": 2,
+    "options": {
+     "mp": 60,
+     "oit": 0.05
+    },
+    "unrouted": 106,
+    "started_unrouted": 465,
+    "final_score": 952.09,
+    "passes": 23,
+    "timed_out": false,
+    "kill_reason": null,
+    "ses_written": true,
+    "session_completed": true,
+    "job_timeout_hit": false
+   },
+   {
+    "rung": 3,
+    "options": {
+     "mp": 100,
+     "us": "global"
+    },
+    "unrouted": 106,
+    "started_unrouted": 465,
+    "final_score": 952.09,
+    "passes": 23,
+    "timed_out": false,
+    "kill_reason": null,
+    "ses_written": true,
+    "session_completed": true,
+    "job_timeout_hit": false
+   }
+  ],
+  "tries": [
+   {
+    "try": 2,
+    "seed": 2,
+    "rung": 1,
+    "unrouted": 104,
+    "final_score": 953.01,
+    "timed_out": false
+   },
+   {
+    "try": 3,
+    "seed": 3,
+    "rung": 1,
+    "unrouted": 103,
+    "final_score": 952.97,
+    "timed_out": false
+   }
+  ],
+  "graded": [
+   {
+    "candidate": "try3",
+    "fr_unrouted": 103,
+    "drc_unrouted_nets": 4,
+    "drc_errors": 6,
+    "drc_total": 214
+   },
+   {
+    "candidate": "try2",
+    "fr_unrouted": 104,
+    "drc_unrouted_nets": 5,
+    "drc_errors": 8,
+    "drc_total": 216
+   },
+   {
+    "candidate": 1,
+    "fr_unrouted": 106,
+    "drc_unrouted_nets": 9,
+    "drc_errors": 12,
+    "drc_total": 220
+   },
+   {
+    "candidate": 2,
+    "fr_unrouted": 106,
+    "drc_unrouted_nets": 9,
+    "drc_errors": 12,
+    "drc_total": 220
+   },
+   {
+    "candidate": 3,
+    "fr_unrouted": 106,
+    "drc_unrouted_nets": 9,
+    "drc_errors": 12,
+    "drc_total": 220
+   }
+  ],
+  "variance": {
+   "drc_unrouted_nets": [
+    4,
+    9
+   ],
+   "drc_errors": [
+    6,
+    12
+   ],
+   "drc_total": [
+    214,
+    220
+   ]
+  },
+  "fr_completion": 0.778494623655914,
+  "power_layers": [
+   "In1.Cu",
+   "In2.Cu"
+  ],
+  "board_layer_types": {
+   "F.Cu": "signal",
+   "In1.Cu": "power",
+   "In2.Cu": "power",
+   "B.Cu": "signal"
+  },
+  "dsn_net_rules": [],
+  "dsn_courtyards": {},
+  "dsn_layer_widths": [],
+  "dsn_track_bans": [
+   {
+    "net": "/power/BST_SW",
+    "use_layer": [
+     "F.Cu"
+    ]
+   }
+  ],
+  "dsn_barriers": [],
+  "dsn_fp_copper": {
+   "refs": [
+    "NT601"
+   ],
+   "keepouts": 1
+  },
+  "dsn_hole_rules": {
+   "hole_to_hole_mm": 0.5,
+   "via_padstacks_grown": {
+    "Via[0-3]_450:200_um": [
+     450.0,
+     575.0
+    ],
+    "Via[0-3]_600:300_um": [
+     600.0,
+     675.0
+    ]
+   },
+   "npth_keepouts": 7,
+   "npth_margin_mm": 0.3,
+   "edge_keepouts": 36,
+   "edge_margin_mm": 0.3
+  },
+  "dsn_wires_merged": 512,
+  "krt_finish": {
+   "kept": true,
+   "nets": [
+    "/SPI_MISO",
+    "/power/BST_FB",
+    "VBUS"
+   ],
+   "plane_nets_left": [
+    "GND"
+   ],
+   "ripped_vias": 0,
+   "narrow_stripped": 30,
+   "errors_before": {
+    "unconnected:unconnected_items": 6
+   },
+   "errors_after": {
+    "unconnected:unconnected_items": 5
+   }
+  },
+  "ses_import_check": null,
+  "maze_finish": {
+   "unconnected_before": 5,
+   "errors_before": {},
+   "passes": [
+    {
+     "pass": 1,
+     "pairs": 5,
+     "by_status": {
+      "routed": 5
+     },
+     "connections": [
+      {
+       "net": "GND",
+       "a": [
+        38.662,
+        32.686
+       ],
+       "b": [
+        38.662,
+        32.686
+       ],
+       "pa": [
+        38.6621,
+        32.6857
+       ],
+       "pb": [
+        38.6621,
+        32.6857
+       ],
+       "dist": 0.0,
+       "status": "routed",
+       "width": 0.2,
+       "vias": 0
+      },
+      {
+       "net": "VBUS",
+       "a": [
+        99.3,
+        44.7
+       ],
+       "b": [
+        98.825,
+        44.7
+       ],
+       "pa": [
+        99.3,
+        44.7
+       ],
+       "pb": [
+        98.82499999999999,
+        44.7
+       ],
+       "dist": 0.4750000000000085,
+       "status": "routed",
+       "width": 1.451,
+       "vias": 0
+      },
+      {
+       "net": "VBUS",
+       "a": [
+        99.3,
+        44.3
+       ],
+       "b": [
+        99.3,
+        42.516
+       ],
+       "pa": [
+        99.3,
+        44.3
+       ],
+       "pb": [
+        99.3,
+        42.516
+       ],
+       "dist": 1.783999999999999,
+       "status": "routed",
+       "width": 1.451,
+       "vias": 2
+      },
+      {
+       "net": "VBUS",
+       "a": [
+        101.64,
+        47.325
+       ],
+       "b": [
+        100.2,
+        45.1
+       ],
+       "pa": [
+        101.64,
+        47.325
+       ],
+       "pb": [
+        100.2,
+        45.099999999999994
+       ],
+       "dist": 2.6503254517134365,
+       "status": "routed",
+       "width": 1.451,
+       "vias": 1
+      },
+      {
+       "net": "VBUS",
+       "a": [
+        101.64,
+        47.875
+       ],
+       "b": [
+        101.035,
+        51.681
+       ],
+       "pa": [
+        101.64,
+        47.875
+       ],
+       "pb": [
+        101.03463148935954,
+        51.68120247550399
+       ],
+       "dist": 3.854043113174492,
+       "status": "routed",
+       "width": 1.451,
+       "vias": 1
+      }
+     ],
+     "unconnected_before": 5,
+     "unconnected_after": 0,
+     "grew": {},
+     "kept": true
+    }
+   ],
+   "ripped": 0,
+   "rules": {
+    "clearance": 0.1016,
+    "hole_clearance": 0.25,
+    "hole_to_hole": 0.5,
+    "edge_clearance": 0.3,
+    "min_width": 0.2,
+    "via_size": 0.45,
+    "via_drill": 0.2,
+    "margin": 0.02,
+    "track_floor": 0.1016,
+    "via_floor": [
+     0.45,
+     0.2
+    ],
+    "spans": [],
+    "span_hole_clearance": 0.15,
+    "span_hole_to_hole": 0.24,
+    "copper": [],
+    "via_in_pad_refs": [],
+    "bans": {
+     "track": [
+      {
+       "nets": [
+        "/power/BST_SW"
+       ],
+       "not": [],
+       "classes": [],
+       "not_classes": [],
+       "layers": [
+        "B.Cu",
+        "In1.Cu",
+        "In2.Cu"
+       ]
+      },
+      {
+       "nets": [
+        "/USB_DP"
+       ],
+       "not": [],
+       "classes": [],
+       "not_classes": [],
+       "layers": [
+        "In1.Cu",
+        "In2.Cu"
+       ]
+      },
+      {
+       "nets": [
+        "/USB_DN"
+       ],
+       "not": [],
+       "classes": [],
+       "not_classes": [],
+       "layers": [
+        "In1.Cu",
+        "In2.Cu"
+       ]
+      }
+     ],
+     "via": [
+      {
+       "nets": [
+        "/power/BST_SW"
+       ],
+       "not": [],
+       "classes": [],
+       "not_classes": [],
+       "kinds": [
+        "blind",
+        "buried",
+        "micro",
+        "through"
+       ]
+      }
+     ],
+     "unread": []
+    },
+    "sized_nets": [
+     "+12V",
+     "+12V_A",
+     "+3V3",
+     "+3V3_A",
+     "+5V_A",
+     "/USB_DN",
+     "/USB_DP",
+     "/power/BST_SW",
+     "/power/LDO5_IN",
+     "HEAT_P",
+     "VBUS"
+    ],
+    "pad_vias": false,
+    "pair": [
+     "aiee_clearance_floor",
+     "aiee_sw_away_power_BST_SW_U301",
+     "aiee_sw_away_power_BST_SW_U302",
+     "aiee_sw_away_power_BST_SW_U303",
+     "aiee_sw_away_power_BST_SW_U304",
+     "aiee_sw_away_power_BST_SW_U305",
+     "aiee_sw_away_power_BST_SW_U306",
+     "aiee_sw_away_power_BST_SW_J601",
+     "aiee_sw_away_power_BST_SW_J602"
+    ]
+   },
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "kept": true,
+   "drc_s": 22.2,
+   "unconnected_after": 0,
+   "errors_after": {}
+  },
+  "escape_drops": null,
+  "stub_trim": {
+   "items": 0
+  },
+  "teardrops_restored": 0,
+  "teardrop_necks": [],
+  "ses_echo_dups_removed": 1,
+  "neckdowns_snapped": 1,
+  "fix_restored": [],
+  "work_dir": "~/.cache/h2-tmp/aa741-ra/w1",
+  "preexisting": {
+   "vias": 235,
+   "tracks": 736,
+   "lost": [
+    {
+     "kind": "track",
+     "net": "+12V",
+     "layer": "F.Cu",
+     "start": [
+      87.2,
+      97.0
+     ],
+     "end": [
+      87.15,
+      97.0
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+12V",
+     "layer": "F.Cu",
+     "start": [
+      62.7,
+      100.7
+     ],
+     "end": [
+      62.4,
+      100.7
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+12V",
+     "layer": "F.Cu",
+     "start": [
+      62.4,
+      100.7
+     ],
+     "end": [
+      62.45,
+      100.7
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+12V",
+     "layer": "F.Cu",
+     "start": [
+      100.2,
+      80.0
+     ],
+     "end": [
+      100.25,
+      80.0
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+12V",
+     "layer": "F.Cu",
+     "start": [
+      63.8,
+      99.6
+     ],
+     "end": [
+      63.7602,
+      99.607
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+12V",
+     "layer": "F.Cu",
+     "start": [
+      67.0,
+      94.25
+     ],
+     "end": [
+      67.0,
+      94.2
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+12V",
+     "layer": "F.Cu",
+     "start": [
+      65.2,
+      97.7
+     ],
+     "end": [
+      65.1763,
+      97.6693
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+12V",
+     "layer": "F.Cu",
+     "start": [
+      106.0,
+      93.2
+     ],
+     "end": [
+      106.0,
+      93.25
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "VBUS",
+     "layer": "F.Cu",
+     "start": [
+      102.2,
+      52.4
+     ],
+     "end": [
+      100.94,
+      52.4
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "VBUS",
+     "layer": "F.Cu",
+     "start": [
+      99.8,
+      76.5
+     ],
+     "end": [
+      99.75,
+      76.5
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "VBUS",
+     "layer": "F.Cu",
+     "start": [
+      87.8,
+      78.7
+     ],
+     "end": [
+      87.83,
+      78.7
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "VBUS",
+     "layer": "F.Cu",
+     "start": [
+      97.3,
+      76.5
+     ],
+     "end": [
+      99.8,
+      76.5
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "VBUS",
+     "layer": "F.Cu",
+     "start": [
+      96.7,
+      75.9
+     ],
+     "end": [
+      96.8,
+      76.0
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "VBUS",
+     "layer": "F.Cu",
+     "start": [
+      99.75,
+      44.7
+     ],
+     "end": [
+      98.6,
+      44.7
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "VBUS",
+     "layer": "F.Cu",
+     "start": [
+      99.75,
+      42.25
+     ],
+     "end": [
+      99.75,
+      44.7
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "VBUS",
+     "layer": "B.Cu",
+     "start": [
+      97.1,
+      44.7
+     ],
+     "end": [
+      97.1,
+      49.1
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "VBUS",
+     "layer": "B.Cu",
+     "start": [
+      96.8,
+      51.3
+     ],
+     "end": [
+      96.8,
+      49.4
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "VBUS",
+     "layer": "B.Cu",
+     "start": [
+      94.7,
+      65.0
+     ],
+     "end": [
+      94.7,
+      63.6
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "VBUS",
+     "layer": "B.Cu",
+     "start": [
+      94.7,
+      63.6
+     ],
+     "end": [
+      94.7,
+      63.8025
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "VBUS",
+     "layer": "B.Cu",
+     "start": [
+      96.8,
+      49.4
+     ],
+     "end": [
+      97.1,
+      49.1
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "VBUS",
+     "layer": "B.Cu",
+     "start": [
+      97.0,
+      51.5
+     ],
+     "end": [
+      96.8,
+      51.3
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "VBUS",
+     "layer": "B.Cu",
+     "start": [
+      98.6,
+      44.7
+     ],
+     "end": [
+      97.1,
+      44.7
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+5V_A",
+     "layer": "F.Cu",
+     "start": [
+      20.2,
+      50.9
+     ],
+     "end": [
+      20.1883,
+      50.9468
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+5V_A",
+     "layer": "F.Cu",
+     "start": [
+      47.5,
+      74.0
+     ],
+     "end": [
+      47.48,
+      74.02
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+5V_A",
+     "layer": "F.Cu",
+     "start": [
+      41.0,
+      41.3
+     ],
+     "end": [
+      41.0,
+      41.2607
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+5V_A",
+     "layer": "F.Cu",
+     "start": [
+      25.1,
+      42.9
+     ],
+     "end": [
+      25.08,
+      42.88
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+5V_A",
+     "layer": "F.Cu",
+     "start": [
+      55.0,
+      62.3
+     ],
+     "end": [
+      54.98,
+      62.27
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+5V_A",
+     "layer": "F.Cu",
+     "start": [
+      28.2,
+      45.8
+     ],
+     "end": [
+      28.2186,
+      45.8454
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+5V_A",
+     "layer": "F.Cu",
+     "start": [
+      16.9,
+      52.6
+     ],
+     "end": [
+      16.9124,
+      52.6233
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+5V_A",
+     "layer": "F.Cu",
+     "start": [
+      75.0,
+      19.8
+     ],
+     "end": [
+      74.98,
+      19.77
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+5V_A",
+     "layer": "F.Cu",
+     "start": [
+      85.8,
+      19.8
+     ],
+     "end": [
+      85.77,
+      19.77
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+5V_A",
+     "layer": "F.Cu",
+     "start": [
+      84.4,
+      18.7
+     ],
+     "end": [
+      84.3862,
+      18.7331
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+5V_A",
+     "layer": "F.Cu",
+     "start": [
+      21.3,
+      80.8
+     ],
+     "end": [
+      21.3,
+      80.76
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+5V_A",
+     "layer": "F.Cu",
+     "start": [
+      80.4,
+      45.3
+     ],
+     "end": [
+      80.37,
+      45.33
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+5V_A",
+     "layer": "F.Cu",
+     "start": [
+      19.3,
+      45.5
+     ],
+     "end": [
+      19.2726,
+      45.4939
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+5V_A",
+     "layer": "F.Cu",
+     "start": [
+      41.0,
+      39.7
+     ],
+     "end": [
+      41.0,
+      41.3
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+5V_A",
+     "layer": "F.Cu",
+     "start": [
+      25.6,
+      39.4
+     ],
+     "end": [
+      25.5622,
+      39.3869
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+5V_A",
+     "layer": "F.Cu",
+     "start": [
+      48.5,
+      72.6
+     ],
+     "end": [
+      48.5168,
+      72.6362
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+5V_A",
+     "layer": "F.Cu",
+     "start": [
+      83.863,
+      45.8121
+     ],
+     "end": [
+      83.9,
+      45.8
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+12V_A",
+     "layer": "F.Cu",
+     "start": [
+      27.0,
+      76.75
+     ],
+     "end": [
+      27.0,
+      76.8
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+3V3_A",
+     "layer": "F.Cu",
+     "start": [
+      25.0,
+      32.25
+     ],
+     "end": [
+      25.0,
+      32.2
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "+3V3_A",
+     "layer": "F.Cu",
+     "start": [
+      39.4,
+      31.4
+     ],
+     "end": [
+      39.4386,
+      31.4202
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "/power/BST_SW",
+     "layer": "F.Cu",
+     "start": [
+      92.7,
+      78.7
+     ],
+     "end": [
+      92.67,
+      78.7
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "/USB_DN",
+     "layer": "F.Cu",
+     "start": [
+      55.8,
+      31.05
+     ],
+     "end": [
+      55.8,
+      31.0334
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "/USB_DN",
+     "layer": "F.Cu",
+     "start": [
+      96.9,
+      41.55
+     ],
+     "end": [
+      96.9239,
+      41.5261
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "/USB_DN",
+     "layer": "F.Cu",
+     "start": [
+      37.5,
+      26.0714
+     ],
+     "end": [
+      37.5,
+      26.05
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "/USB_DN",
+     "layer": "F.Cu",
+     "start": [
+      97.15,
+      41.3
+     ],
+     "end": [
+      96.9,
+      41.55
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "/USB_DP",
+     "layer": "F.Cu",
+     "start": [
+      41.5,
+      32.85
+     ],
+     "end": [
+      41.55,
+      32.85
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "/USB_DP",
+     "layer": "F.Cu",
+     "start": [
+      41.35,
+      32.75
+     ],
+     "end": [
+      41.4,
+      32.75
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "/USB_DP",
+     "layer": "F.Cu",
+     "start": [
+      41.25,
+      32.7
+     ],
+     "end": [
+      41.3,
+      32.7
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "/USB_DP",
+     "layer": "F.Cu",
+     "start": [
+      41.7,
+      32.95
+     ],
+     "end": [
+      41.75,
+      32.95
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "/USB_DP",
+     "layer": "F.Cu",
+     "start": [
+      41.1,
+      32.6
+     ],
+     "end": [
+      41.15,
+      32.6
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "/USB_DP",
+     "layer": "F.Cu",
+     "start": [
+      42.1,
+      33.2
+     ],
+     "end": [
+      42.15,
+      33.2
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "/USB_DP",
+     "layer": "F.Cu",
+     "start": [
+      96.5,
+      41.95
+     ],
+     "end": [
+      96.4761,
+      41.9739
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "/USB_DP",
+     "layer": "F.Cu",
+     "start": [
+      55.8,
+      31.65
+     ],
+     "end": [
+      55.8,
+      31.6666
+     ]
+    },
+    {
+     "kind": "track",
+     "net": "/USB_DP",
+     "layer": "F.Cu",
+     "start": [
+      41.6,
+      32.9
+     ],
+     "end": [
+      41.65,
+      32.9
+     ]
+    }
+   ]
+  }
+ },
+ "warnings": [
+  "0 via(s) and 56 track(s) placed before routing are gone from the routed board (facts.preexisting.lost); put them back or confirm they were meant to go"
+ ]
+}

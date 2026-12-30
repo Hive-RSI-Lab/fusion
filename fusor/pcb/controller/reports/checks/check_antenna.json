@@ -1,0 +1,84 @@
+{
+ "script": "check_antenna",
+ "status": "violations",
+ "board": "controller.kicad_pcb",
+ "counts": {
+  "total": 1,
+  "by_severity": {
+   "warning": 1
+  },
+  "by_source": {
+   "check_antenna": 1
+  }
+ },
+ "violations": [
+  {
+   "check": "check_antenna",
+   "severity": "warning",
+   "pos": [
+    152.0,
+    103.4
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U1"
+   ],
+   "msg": "U1: copper starts 0.2 mm beside the antenna (Espressif asks for 15 mm clear along the edge, or the board cut away there): widen the keepout or notch the board",
+   "source": "check_antenna",
+   "items": [
+    {
+     "msg": "U1: copper starts 0.2 mm beside the antenna (Espressif asks for 15 mm clear along the edge, or the board cut away there): widen the keepout or notch the board",
+     "pos": [
+      152.0,
+      103.4
+     ]
+    }
+   ],
+   "kind": "antenna_side_clearance",
+   "cleared_mm": [
+    0.25,
+    0.25
+   ]
+  }
+ ],
+ "checked": [
+  {
+   "modules": [
+    {
+     "ref": "U1",
+     "value": "ESP32-S3-WROOM-1-N8R2",
+     "footprint": "aiee:WIRELM-SMD_ESP32-S3-WROOM-1",
+     "antenna": "pcb",
+     "depth_mm": 6.0,
+     "antenna_bbox": [
+      142.25,
+      100.4,
+      161.75,
+      106.4
+     ],
+     "antenna_from": "datasheet",
+     "keepout_bbox": [
+      142.25,
+      100.4,
+      161.75,
+      106.4
+     ],
+     "over_board_mm2": 117.0,
+     "end_inside_mm": 0.4,
+     "side_cleared_mm": [
+      0.25,
+      0.25
+     ],
+     "source": "ESP32 Hardware Design Guidelines, Positioning a Module on a Base Board, https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/pcb-layout-design.html",
+     "keepout_source": "ESP32-S3-WROOM-1 & WROOM-1U datasheet v1.8 \u00a711.1 Recommended PCB Land Pattern, Fig. 11-1 \"Antenna Area\" 18 x 6 mm"
+    }
+   ]
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T07:19:42+00:00",
+ "input": "kicad/controller.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:96a54585ea8123d3d4c0fcec52e85e29e2d9881ab1a6ddf1cd34df36178d0198"
+}

@@ -1,0 +1,1244 @@
+{
+ "script": "bom_cpl",
+ "status": "pass",
+ "board": "hv-metering.kicad_pcb",
+ "n_parts": 40,
+ "n_placed": 40,
+ "bom": "fab/BOM.csv",
+ "bom_full": "fab/BOM-full.csv",
+ "cpl": "fab/CPL.csv",
+ "prebuy": "fab/prebuy.csv",
+ "build_qty": 1,
+ "distributor_boms": {
+  "digikey": "fab/hv-metering_BOM_digikey.csv",
+  "mouser": "fab/hv-metering_BOM_mouser.csv",
+  "cost": "fab/hv-metering_BOM_cost.json",
+  "boards": 1,
+  "lines": 7,
+  "priced": {
+   "digikey": true,
+   "mouser": false
+  },
+  "missing_mpn": [],
+  "warnings": [
+   "digikey: SMBJ5.0CA (D1,D2) not priced: HTTP 429",
+   "digikey: 2R090SD-8 (GDT1,GDT2) not priced: HTTP 429",
+   "digikey: CRHV2512AF100MFKE5 (R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12,R13,R14,R15,R16,R17,R18,R19,R20,R21,R22,R23,R24,R25,R26,R27,R28,R29,R30) not priced: HTTP 429",
+   "digikey: KTR18EZPF1003 (R31) not priced: HTTP 429",
+   "digikey: 25121WF2000T4E (R32,R33) not priced: HTTP 429",
+   "digikey: 25121WF1001T4E (R34,R35) not priced: HTTP 429",
+   "digikey: DB128V-5.08-4P-GN-S (J1) not priced: HTTP 429",
+   "mouser: prices not looked up (no HWDE_MOUSER_API_KEY)"
+  ]
+ },
+ "stock": {
+  "status": "pass",
+  "boards": 1,
+  "checked_at": "2026-12-14T23:47:54+00:00",
+  "counts": {
+   "ok": 7
+  },
+  "rows": [
+   {
+    "lcsc": "C113975",
+    "need": 2,
+    "mpn": "SMBJ5.0CA",
+    "value": "SMBJ5.0CA",
+    "checked_at": "2026-12-14T23:47:50+00:00",
+    "notes": [
+     "JLC also lists C140896, C151911, C266340, C2758501, C357962, C362092, C384911, C440264, C693626, C726851, C83323, C841129, C908207, C908835 as SMBJ5.0CA: its BOM review may match by MPN, so check it shows C113975"
+    ],
+    "jlc": {
+     "code": "C113975",
+     "model": "SMBJ5.0CA",
+     "brand": "MDD(Microdiode Semiconductor)",
+     "library": "extended",
+     "stock": 135238,
+     "can_sell": 134121,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-65\u2103~+150\u2103 5V 600W@10/1000us 65.3A@10/1000us 7V 800uA 9.2V Bidirectional TVS DO-214AA(SMB) ESD and Surge Protection (TVS/ESD) ROHS",
+     "package": "DO-214AA(SMB)"
+    },
+    "lcsc_record": {
+     "code": "C113975",
+     "model": "SMBJ5.0CA",
+     "brand": "MDD(Microdiode Semiconductor)",
+     "stock": 133200
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM value SMBJ5.0CA is JLC model SMBJ5.0CA"
+    },
+    "available": 134121,
+    "status": "ok",
+    "why": "134121 available at JLC, need 2; BOM value SMBJ5.0CA is JLC model SMBJ5.0CA",
+    "refs": [
+     "D1",
+     "D2"
+    ],
+    "comment": "SMBJ5.0CA"
+   },
+   {
+    "lcsc": "C48642401",
+    "need": 2,
+    "mpn": "2R090SD-8",
+    "value": "90V GDT",
+    "checked_at": "2026-12-14T23:47:50+00:00",
+    "notes": [
+     "JLC also lists C42218296 as 2R090SD-8: its BOM review may match by MPN, so check it shows C48642401"
+    ],
+    "jlc": {
+     "code": "C48642401",
+     "model": "2R090SD-8",
+     "brand": "hongjiacheng",
+     "library": "extended",
+     "stock": 5033,
+     "can_sell": 5029,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-40\u2103~+85\u2103 1.5pF 2 20kA 600V 8mm 90V \u00b120% SMD,D8xL6mm Gas Discharge Tube Arresters (GDT) ROHS",
+     "package": "SMD,D8xL6mm"
+    },
+    "lcsc_record": {
+     "code": "C48642401",
+     "model": "2R090SD-8",
+     "brand": "R+O",
+     "stock": 5033
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 2R090SD-8 vs JLC model 2R090SD-8"
+    },
+    "available": 5029,
+    "status": "ok",
+    "why": "5029 available at JLC, need 2; BOM MPN 2R090SD-8 vs JLC model 2R090SD-8",
+    "refs": [
+     "GDT1",
+     "GDT2"
+    ],
+    "comment": "90V GDT"
+   },
+   {
+    "lcsc": "C2915641",
+    "need": 1,
+    "mpn": "DB128V-5.08-4P-GN-S",
+    "value": "J_OUT",
+    "checked_at": "2026-12-14T23:47:50+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C2915641",
+     "model": "DB128V-5.08-4P-GN-S",
+     "brand": "DORABO",
+     "library": "extended",
+     "stock": 48136,
+     "can_sell": 46971,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-40\u2103~+105\u2103 1 12~22 14mm 16A 1x4P 2.5 300V 4 4P 5.08mm Green M2.5 Through Hole Plugin,P=5.08mm Screw Terminal Blocks ROHS",
+     "package": "Plugin,P=5.08mm"
+    },
+    "lcsc_record": {
+     "code": "C2915641",
+     "model": "DB128V-5.08-4P-GN-S",
+     "brand": "DORABO",
+     "stock": 48135
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN DB128V-5.08-4P-GN-S vs JLC model DB128V-5.08-4P-GN-S"
+    },
+    "available": 46971,
+    "status": "ok",
+    "why": "46971 available at JLC, need 1; BOM MPN DB128V-5.08-4P-GN-S vs JLC model DB128V-5.08-4P-GN-S",
+    "refs": [
+     "J1"
+    ],
+    "comment": "J_OUT"
+   },
+   {
+    "lcsc": "C2073729",
+    "need": 30,
+    "mpn": "CRHV2512AF100MFKE5",
+    "value": "100M 3kV",
+    "checked_at": "2026-12-14T23:47:50+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C2073729",
+     "model": "CRHV2512AF100MFKE5",
+     "brand": "Vishay Intertech",
+     "library": "extended",
+     "stock": 901,
+     "can_sell": 888,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 100M\u03a9 1W 3kV Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 2512 Chip Resistor - Surface Mount ROHS",
+     "package": "2512"
+    },
+    "lcsc_record": {
+     "code": "C2073729",
+     "model": "CRHV2512AF100MFKE5",
+     "brand": "VISHAY",
+     "stock": 901
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN CRHV2512AF100MFKE5 vs JLC model CRHV2512AF100MFKE5"
+    },
+    "available": 888,
+    "status": "ok",
+    "why": "888 available at JLC, need 30; BOM MPN CRHV2512AF100MFKE5 vs JLC model CRHV2512AF100MFKE5",
+    "refs": [
+     "R1",
+     "R2",
+     "R3",
+     "R4",
+     "R5",
+     "R6",
+     "R7",
+     "R8",
+     "R9",
+     "R10",
+     "R11",
+     "R12",
+     "R13",
+     "R14",
+     "R15",
+     "R16",
+     "R17",
+     "R18",
+     "R19",
+     "R20",
+     "R21",
+     "R22",
+     "R23",
+     "R24",
+     "R25",
+     "R26",
+     "R27",
+     "R28",
+     "R29",
+     "R30"
+    ],
+    "comment": "100M 3kV"
+   },
+   {
+    "lcsc": "C510124",
+    "need": 1,
+    "mpn": "KTR18EZPF1003",
+    "value": "100k",
+    "checked_at": "2026-12-14T23:47:50+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C510124",
+     "model": "KTR18EZPF1003",
+     "brand": "ROHM Semicon",
+     "library": "extended",
+     "stock": 48996,
+     "can_sell": 47603,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 100k\u03a9 250mW 500V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 1206 Chip Resistor - Surface Mount ROHS",
+     "package": "1206"
+    },
+    "lcsc_record": {
+     "code": "C510124",
+     "model": "KTR18EZPF1003",
+     "brand": "ROHM",
+     "stock": 48980
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN KTR18EZPF1003 vs JLC model KTR18EZPF1003"
+    },
+    "available": 47603,
+    "status": "ok",
+    "why": "47603 available at JLC, need 1; BOM MPN KTR18EZPF1003 vs JLC model KTR18EZPF1003",
+    "refs": [
+     "R31"
+    ],
+    "comment": "100k"
+   },
+   {
+    "lcsc": "C921014",
+    "need": 2,
+    "mpn": "25121WF2000T4E",
+    "value": "200R 1W",
+    "checked_at": "2026-12-14T23:47:50+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C921014",
+     "model": "25121WF2000T4E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "extended",
+     "stock": 22703,
+     "can_sell": 22481,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 1W 200V 200\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 2512 Chip Resistor - Surface Mount ROHS",
+     "package": "2512"
+    },
+    "lcsc_record": {
+     "code": "C921014",
+     "model": "25121WF2000T4E",
+     "brand": "UNI-ROYAL",
+     "stock": 22700
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 25121WF2000T4E vs JLC model 25121WF2000T4E"
+    },
+    "available": 22481,
+    "status": "ok",
+    "why": "22481 available at JLC, need 2; BOM MPN 25121WF2000T4E vs JLC model 25121WF2000T4E",
+    "refs": [
+     "R32",
+     "R33"
+    ],
+    "comment": "200R 1W"
+   },
+   {
+    "lcsc": "C54315",
+    "need": 2,
+    "mpn": "25121WF1001T4E",
+    "value": "1k",
+    "checked_at": "2026-12-14T23:47:52+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C54315",
+     "model": "25121WF1001T4E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "extended",
+     "stock": 39449,
+     "can_sell": 30852,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 1W 1k\u03a9 200V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 2512 Chip Resistor - Surface Mount ROHS",
+     "package": "2512"
+    },
+    "lcsc_record": {
+     "code": "C54315",
+     "model": "25121WF1001T4E",
+     "brand": "UNI-ROYAL",
+     "stock": 22660
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 25121WF1001T4E vs JLC model 25121WF1001T4E"
+    },
+    "available": 30852,
+    "status": "ok",
+    "why": "30852 available at JLC, need 2; BOM MPN 25121WF1001T4E vs JLC model 25121WF1001T4E",
+    "refs": [
+     "R34",
+     "R35"
+    ],
+    "comment": "1k"
+   }
+  ],
+  "blocking": [],
+  "global_sourcing": [],
+  "ledger": "~/projects/fusion/fusor/pcb/hv-metering/ledger.json"
+ },
+ "bom_rows": [
+  {
+   "Comment": "SMBJ5.0CA",
+   "Designator": "D1,D2",
+   "Footprint": "SMB_L4.6-W3.6-LS5.3-BI",
+   "LCSC": "C113975"
+  },
+  {
+   "Comment": "90V GDT",
+   "Designator": "GDT1,GDT2",
+   "Footprint": "DIO-DT-SMD_BD8.0-L6.0",
+   "LCSC": "C48642401"
+  },
+  {
+   "Comment": "J_OUT",
+   "Designator": "J1",
+   "Footprint": "CONN-TH_4P-P5.08_DIBO_DB128V-5.08",
+   "LCSC": "C2915641"
+  },
+  {
+   "Comment": "100M 3kV",
+   "Designator": "R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12,R13,R14,R15,R16,R17,R18,R19,R20,R21,R22,R23,R24,R25,R26,R27,R28,R29,R30",
+   "Footprint": "R2512",
+   "LCSC": "C2073729"
+  },
+  {
+   "Comment": "100k",
+   "Designator": "R31",
+   "Footprint": "R1206",
+   "LCSC": "C510124"
+  },
+  {
+   "Comment": "200R 1W",
+   "Designator": "R32,R33",
+   "Footprint": "R2512",
+   "LCSC": "C921014"
+  },
+  {
+   "Comment": "1k",
+   "Designator": "R34,R35",
+   "Footprint": "R2512",
+   "LCSC": "C54315"
+  }
+ ],
+ "prebuy_rows": [],
+ "bom_full_rows": [
+  {
+   "Comment": "SMBJ5.0CA",
+   "Designator": "D1,D2",
+   "Qty Per Board": "2",
+   "Footprint": "SMB_L4.6-W3.6-LS5.3-BI",
+   "MPN": "SMBJ5.0CA",
+   "LCSC": "C113975",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "90V GDT",
+   "Designator": "GDT1,GDT2",
+   "Qty Per Board": "2",
+   "Footprint": "DIO-DT-SMD_BD8.0-L6.0",
+   "MPN": "2R090SD-8",
+   "LCSC": "C48642401",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "100M 3kV",
+   "Designator": "R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12,R13,R14,R15,R16,R17,R18,R19,R20,R21,R22,R23,R24,R25,R26,R27,R28,R29,R30",
+   "Qty Per Board": "30",
+   "Footprint": "R2512",
+   "MPN": "CRHV2512AF100MFKE5",
+   "LCSC": "C2073729",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "100k",
+   "Designator": "R31",
+   "Qty Per Board": "1",
+   "Footprint": "R1206",
+   "MPN": "KTR18EZPF1003",
+   "LCSC": "C510124",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "200R 1W",
+   "Designator": "R32,R33",
+   "Qty Per Board": "2",
+   "Footprint": "R2512",
+   "MPN": "25121WF2000T4E",
+   "LCSC": "C921014",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "1k",
+   "Designator": "R34,R35",
+   "Qty Per Board": "2",
+   "Footprint": "R2512",
+   "MPN": "25121WF1001T4E",
+   "LCSC": "C54315",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "J_OUT",
+   "Designator": "J1",
+   "Qty Per Board": "1",
+   "Footprint": "CONN-TH_4P-P5.08_DIBO_DB128V-5.08",
+   "MPN": "DB128V-5.08-4P-GN-S",
+   "LCSC": "C2915641",
+   "Assembly Class": "tht",
+   "Instructions": "Through-hole - JLC THT assembly (or hand-solder after reflow); not on the SMT line."
+  },
+  {
+   "Comment": "",
+   "Designator": "H1,H2,H3,H4,H5",
+   "Qty Per Board": "5",
+   "Footprint": "",
+   "MPN": "",
+   "LCSC": "",
+   "Assembly Class": "board_feature",
+   "Instructions": "Realised in copper - nothing to buy or place."
+  }
+ ],
+ "cpl_rows": [
+  {
+   "Designator": "D1",
+   "Mid X": "308.0000",
+   "Mid Y": "-56.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "D2",
+   "Mid X": "298.0000",
+   "Mid Y": "-66.5100",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "GDT1",
+   "Mid X": "305.0000",
+   "Mid Y": "-45.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "GDT2",
+   "Mid X": "291.0000",
+   "Mid Y": "-66.5100",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "J1",
+   "Mid X": "311.0000",
+   "Mid Y": "-72.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R1",
+   "Mid X": "20.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R2",
+   "Mid X": "29.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R3",
+   "Mid X": "38.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R4",
+   "Mid X": "47.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R5",
+   "Mid X": "56.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R6",
+   "Mid X": "65.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R7",
+   "Mid X": "74.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R8",
+   "Mid X": "83.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R9",
+   "Mid X": "92.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R10",
+   "Mid X": "101.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R11",
+   "Mid X": "110.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R12",
+   "Mid X": "119.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R13",
+   "Mid X": "128.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R14",
+   "Mid X": "137.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R15",
+   "Mid X": "146.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R16",
+   "Mid X": "155.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R17",
+   "Mid X": "164.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R18",
+   "Mid X": "173.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R19",
+   "Mid X": "182.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R20",
+   "Mid X": "191.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R21",
+   "Mid X": "200.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R22",
+   "Mid X": "209.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R23",
+   "Mid X": "218.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R24",
+   "Mid X": "227.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R25",
+   "Mid X": "236.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R26",
+   "Mid X": "245.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R27",
+   "Mid X": "254.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R28",
+   "Mid X": "263.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R29",
+   "Mid X": "272.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R30",
+   "Mid X": "281.0000",
+   "Mid Y": "-46.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R31",
+   "Mid X": "298.0000",
+   "Mid Y": "-49.0100",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R32",
+   "Mid X": "279.0000",
+   "Mid Y": "-66.5100",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R33",
+   "Mid X": "284.0000",
+   "Mid Y": "-66.5100",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R34",
+   "Mid X": "293.5000",
+   "Mid Y": "-51.0100",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R35",
+   "Mid X": "292.0000",
+   "Mid Y": "-59.5100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  }
+ ],
+ "assembly_classes": {
+  "D1": "smt_placed",
+  "D2": "smt_placed",
+  "GDT1": "smt_placed",
+  "GDT2": "smt_placed",
+  "H1": "board_feature",
+  "H2": "board_feature",
+  "H3": "board_feature",
+  "H4": "board_feature",
+  "H5": "board_feature",
+  "J1": "tht",
+  "R1": "smt_placed",
+  "R2": "smt_placed",
+  "R3": "smt_placed",
+  "R4": "smt_placed",
+  "R5": "smt_placed",
+  "R6": "smt_placed",
+  "R7": "smt_placed",
+  "R8": "smt_placed",
+  "R9": "smt_placed",
+  "R10": "smt_placed",
+  "R11": "smt_placed",
+  "R12": "smt_placed",
+  "R13": "smt_placed",
+  "R14": "smt_placed",
+  "R15": "smt_placed",
+  "R16": "smt_placed",
+  "R17": "smt_placed",
+  "R18": "smt_placed",
+  "R19": "smt_placed",
+  "R20": "smt_placed",
+  "R21": "smt_placed",
+  "R22": "smt_placed",
+  "R23": "smt_placed",
+  "R24": "smt_placed",
+  "R25": "smt_placed",
+  "R26": "smt_placed",
+  "R27": "smt_placed",
+  "R28": "smt_placed",
+  "R29": "smt_placed",
+  "R30": "smt_placed",
+  "R31": "smt_placed",
+  "R32": "smt_placed",
+  "R33": "smt_placed",
+  "R34": "smt_placed",
+  "R35": "smt_placed"
+ },
+ "class_counts": {
+  "smt_placed": 39,
+  "tht": 1,
+  "board_feature": 5
+ },
+ "not_placed": [],
+ "rotation_audit": [
+  {
+   "ref": "D1",
+   "package": "SMB_L4.6-W3.6-LS5.3-BI",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D2",
+   "package": "SMB_L4.6-W3.6-LS5.3-BI",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "GDT1",
+   "package": "DIO-DT-SMD_BD8.0-L6.0",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "GDT2",
+   "package": "DIO-DT-SMD_BD8.0-L6.0",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "J1",
+   "package": "CONN-TH_4P-P5.08_DIBO_DB128V-5.08",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R1",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R2",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R3",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R4",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R5",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R6",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R7",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R8",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R9",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R10",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R11",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R12",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R13",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R14",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R15",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R16",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R17",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R18",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R19",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R20",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R21",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R22",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R23",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R24",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R25",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R26",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R27",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R28",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R29",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R30",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R31",
+   "package": "R1206",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R32",
+   "package": "R2512",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R33",
+   "package": "R2512",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R34",
+   "package": "R2512",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R35",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  }
+ ],
+ "bottom_preview": null,
+ "n_rotation_corrections": 0,
+ "rotation_from_table": [],
+ "easyeda_cache": "parts/easyeda",
+ "model_fetch_failed": [],
+ "easyeda_rate_limited": null,
+ "missing_lcsc": [],
+ "missing_lcsc_unplaced": [
+  "H1",
+  "H2",
+  "H3",
+  "H4",
+  "H5"
+ ],
+ "unsourced": [],
+ "off_lcsc": [],
+ "unplaced_smt": [],
+ "qty_mismatch": [],
+ "attr_mismatch": [],
+ "violations": [],
+ "bom_complete": true,
+ "castellated_pads": 0,
+ "castellated_refs": []
+}

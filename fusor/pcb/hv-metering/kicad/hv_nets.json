@@ -1,0 +1,261 @@
+{
+ "_comment": "hv-metering at 60 kV (HV-DESIGN.md s6): 30 x 100 MOhm, 2.0 kV per part, node N_k at 60 - 2k kV. LOW holds the divider foot and everything at earth potential (all within ~100 V of earth even on an arc, clamped by the GDTs). One group per chain node; hv_rules.py merges the pair rules that need the same spacing into one rule per need.",
+ "clearance_mm_per_kv": 0.5,
+ "creepage_mm_per_kv": 1.0,
+ "base_clearance_mm": 0.5,
+ "base_creepage_mm": 1.0,
+ "groups": [
+  {
+   "name": "HV_IN",
+   "nets": [
+    "/HV_IN"
+   ],
+   "vmin": 60.0,
+   "vmax": 60.0
+  },
+  {
+   "name": "N1",
+   "nets": [
+    "/N1"
+   ],
+   "vmin": 58.0,
+   "vmax": 58.0
+  },
+  {
+   "name": "N2",
+   "nets": [
+    "/N2"
+   ],
+   "vmin": 56.0,
+   "vmax": 56.0
+  },
+  {
+   "name": "N3",
+   "nets": [
+    "/N3"
+   ],
+   "vmin": 54.0,
+   "vmax": 54.0
+  },
+  {
+   "name": "N4",
+   "nets": [
+    "/N4"
+   ],
+   "vmin": 52.0,
+   "vmax": 52.0
+  },
+  {
+   "name": "N5",
+   "nets": [
+    "/N5"
+   ],
+   "vmin": 50.0,
+   "vmax": 50.0
+  },
+  {
+   "name": "N6",
+   "nets": [
+    "/N6"
+   ],
+   "vmin": 48.0,
+   "vmax": 48.0
+  },
+  {
+   "name": "N7",
+   "nets": [
+    "/N7"
+   ],
+   "vmin": 46.0,
+   "vmax": 46.0
+  },
+  {
+   "name": "N8",
+   "nets": [
+    "/N8"
+   ],
+   "vmin": 44.0,
+   "vmax": 44.0
+  },
+  {
+   "name": "N9",
+   "nets": [
+    "/N9"
+   ],
+   "vmin": 42.0,
+   "vmax": 42.0
+  },
+  {
+   "name": "N10",
+   "nets": [
+    "/N10"
+   ],
+   "vmin": 40.0,
+   "vmax": 40.0
+  },
+  {
+   "name": "N11",
+   "nets": [
+    "/N11"
+   ],
+   "vmin": 38.0,
+   "vmax": 38.0
+  },
+  {
+   "name": "N12",
+   "nets": [
+    "/N12"
+   ],
+   "vmin": 36.0,
+   "vmax": 36.0
+  },
+  {
+   "name": "N13",
+   "nets": [
+    "/N13"
+   ],
+   "vmin": 34.0,
+   "vmax": 34.0
+  },
+  {
+   "name": "N14",
+   "nets": [
+    "/N14"
+   ],
+   "vmin": 32.0,
+   "vmax": 32.0
+  },
+  {
+   "name": "N15",
+   "nets": [
+    "/N15"
+   ],
+   "vmin": 30.0,
+   "vmax": 30.0
+  },
+  {
+   "name": "N16",
+   "nets": [
+    "/N16"
+   ],
+   "vmin": 28.0,
+   "vmax": 28.0
+  },
+  {
+   "name": "N17",
+   "nets": [
+    "/N17"
+   ],
+   "vmin": 26.0,
+   "vmax": 26.0
+  },
+  {
+   "name": "N18",
+   "nets": [
+    "/N18"
+   ],
+   "vmin": 24.0,
+   "vmax": 24.0
+  },
+  {
+   "name": "N19",
+   "nets": [
+    "/N19"
+   ],
+   "vmin": 22.0,
+   "vmax": 22.0
+  },
+  {
+   "name": "N20",
+   "nets": [
+    "/N20"
+   ],
+   "vmin": 20.0,
+   "vmax": 20.0
+  },
+  {
+   "name": "N21",
+   "nets": [
+    "/N21"
+   ],
+   "vmin": 18.0,
+   "vmax": 18.0
+  },
+  {
+   "name": "N22",
+   "nets": [
+    "/N22"
+   ],
+   "vmin": 16.0,
+   "vmax": 16.0
+  },
+  {
+   "name": "N23",
+   "nets": [
+    "/N23"
+   ],
+   "vmin": 14.0,
+   "vmax": 14.0
+  },
+  {
+   "name": "N24",
+   "nets": [
+    "/N24"
+   ],
+   "vmin": 12.0,
+   "vmax": 12.0
+  },
+  {
+   "name": "N25",
+   "nets": [
+    "/N25"
+   ],
+   "vmin": 10.0,
+   "vmax": 10.0
+  },
+  {
+   "name": "N26",
+   "nets": [
+    "/N26"
+   ],
+   "vmin": 8.0,
+   "vmax": 8.0
+  },
+  {
+   "name": "N27",
+   "nets": [
+    "/N27"
+   ],
+   "vmin": 6.0,
+   "vmax": 6.0
+  },
+  {
+   "name": "N28",
+   "nets": [
+    "/N28"
+   ],
+   "vmin": 4.0,
+   "vmax": 4.0
+  },
+  {
+   "name": "N29",
+   "nets": [
+    "/N29"
+   ],
+   "vmin": 2.0,
+   "vmax": 2.0
+  },
+  {
+   "name": "LOW",
+   "nets": [
+    "/DIV_LO",
+    "/MON_HV",
+    "/MON_I",
+    "/COM",
+    "/EARTH"
+   ],
+   "vmin": 0.0,
+   "vmax": 0.0
+  }
+ ]
+}

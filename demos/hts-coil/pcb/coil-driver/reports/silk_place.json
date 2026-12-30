@@ -1,0 +1,6392 @@
+{
+ "script": "silk_place",
+ "status": "violations",
+ "board": "coil-driver.kicad_pcb",
+ "counts": {
+  "total": 161,
+  "by_severity": {
+   "warning": 20,
+   "error": 141
+  },
+  "by_source": {
+   "silk_place": 161
+  }
+ },
+ "violations": [
+  {
+   "check": "silk_place",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C514"
+   ],
+   "msg": "C514: unplaceable - none of 12 collision-free spots passes check_silk; the closest is 1.05 mm beyond its own pads and 0.46 mm from R545 (silk_misattributed); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "C514: unplaceable - none of 12 collision-free spots passes check_silk; the closest is 1.05 mm beyond its own pads and 0.46 mm from R545 (silk_misattributed); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+     "pos": null
+    }
+   ],
+   "kind": "silk_residual",
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "C514",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "C514",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "check": "silk_place",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U505"
+   ],
+   "msg": "U505: unplaceable - none of 31 collision-free spots passes check_silk; the closest is 2.08 mm beyond its own pads and 0.07 mm from C314 (silk_misattributed); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "U505: unplaceable - none of 31 collision-free spots passes check_silk; the closest is 2.08 mm beyond its own pads and 0.07 mm from C314 (silk_misattributed); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+     "pos": null
+    }
+   ],
+   "kind": "silk_residual",
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "U505",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "U505",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "check": "silk_place",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C505"
+   ],
+   "msg": "C505: unplaceable - none of 11 collision-free spots passes check_silk; the closest is 1.05 mm beyond its own pads and 0.25 mm from C314 (silk_misattributed); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "C505: unplaceable - none of 11 collision-free spots passes check_silk; the closest is 1.05 mm beyond its own pads and 0.25 mm from C314 (silk_misattributed); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+     "pos": null
+    }
+   ],
+   "kind": "silk_residual",
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "C505",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "C505",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "check": "silk_place",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R311"
+   ],
+   "msg": "R311: unplaceable - no collision-free candidate within +3.0 mm push (channel narrower than the label); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "R311: unplaceable - no collision-free candidate within +3.0 mm push (channel narrower than the label); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+     "pos": null
+    }
+   ],
+   "kind": "silk_residual",
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "R311",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "R311",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "check": "silk_place",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R545"
+   ],
+   "msg": "R545: unplaceable - no collision-free candidate within +3.0 mm push (channel narrower than the label); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "R545: unplaceable - no collision-free candidate within +3.0 mm push (channel narrower than the label); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+     "pos": null
+    }
+   ],
+   "kind": "silk_residual",
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "R545",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "R545",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "check": "silk_place",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R552"
+   ],
+   "msg": "R552: unplaceable - none of 17 collision-free spots passes check_silk; the closest is 1.32 mm beyond its own pads and 0.00 mm from Q601 (silk_misattributed); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "R552: unplaceable - none of 17 collision-free spots passes check_silk; the closest is 1.32 mm beyond its own pads and 0.00 mm from Q601 (silk_misattributed); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+     "pos": null
+    }
+   ],
+   "kind": "silk_residual",
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "R552",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "R552",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "check": "silk_place",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U507"
+   ],
+   "msg": "U507: unplaceable - none of 1 collision-free spots passes check_silk; the closest is 3.07 mm beyond its own pads and 0.14 mm from C507 (silk_misattributed); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "U507: unplaceable - none of 1 collision-free spots passes check_silk; the closest is 3.07 mm beyond its own pads and 0.14 mm from C507 (silk_misattributed); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+     "pos": null
+    }
+   ],
+   "kind": "silk_residual",
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "U507",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "U507",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "check": "silk_place",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C513"
+   ],
+   "msg": "C513: unplaceable - none of 3 collision-free spots passes check_silk; the closest is 2.55 mm beyond its own pads and 0.08 mm from U510 (silk_misattributed); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "C513: unplaceable - none of 3 collision-free spots passes check_silk; the closest is 2.55 mm beyond its own pads and 0.08 mm from U510 (silk_misattributed); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+     "pos": null
+    }
+   ],
+   "kind": "silk_residual",
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "C513",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "C513",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "check": "silk_place",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R524"
+   ],
+   "msg": "R524: unplaceable - none of 9 collision-free spots passes check_silk; the closest is 1.07 mm beyond its own pads and 0.27 mm from R551 (silk_misattributed); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "R524: unplaceable - none of 9 collision-free spots passes check_silk; the closest is 1.07 mm beyond its own pads and 0.27 mm from R551 (silk_misattributed); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+     "pos": null
+    }
+   ],
+   "kind": "silk_residual",
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "R524",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "R524",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "check": "silk_place",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U509"
+   ],
+   "msg": "U509: unplaceable - none of 2 collision-free spots passes check_silk; the closest is 3.05 mm beyond its own pads and 0.93 mm from Q601 (silk_misattributed); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "U509: unplaceable - none of 2 collision-free spots passes check_silk; the closest is 3.05 mm beyond its own pads and 0.93 mm from Q601 (silk_misattributed); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+     "pos": null
+    }
+   ],
+   "kind": "silk_residual",
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "U509",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "U509",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "check": "silk_place",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C401"
+   ],
+   "msg": "C401: unplaceable - none of 23 collision-free spots passes check_silk; the closest is 1.80 mm beyond its own pads and 0.01 mm from U105 (silk_misattributed); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "C401: unplaceable - none of 23 collision-free spots passes check_silk; the closest is 1.80 mm beyond its own pads and 0.01 mm from U105 (silk_misattributed); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+     "pos": null
+    }
+   ],
+   "kind": "silk_residual",
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "C401",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "C401",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "check": "silk_place",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R323"
+   ],
+   "msg": "R323: unplaceable - none of 14 collision-free spots passes check_silk; the closest is 1.85 mm beyond its own pads and 0.07 mm from R206 (silk_misattributed); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "R323: unplaceable - none of 14 collision-free spots passes check_silk; the closest is 1.85 mm beyond its own pads and 0.07 mm from R206 (silk_misattributed); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+     "pos": null
+    }
+   ],
+   "kind": "silk_residual",
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "R323",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "R323",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "check": "silk_place",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R411"
+   ],
+   "msg": "R411: unplaceable - no collision-free candidate within +3.0 mm push (channel narrower than the label); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "R411: unplaceable - no collision-free candidate within +3.0 mm push (channel narrower than the label); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+     "pos": null
+    }
+   ],
+   "kind": "silk_residual",
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "R411",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "R411",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "check": "silk_place",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R421"
+   ],
+   "msg": "R421: unplaceable - no collision-free candidate within +3.0 mm push (channel narrower than the label); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "R421: unplaceable - no collision-free candidate within +3.0 mm push (channel narrower than the label); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+     "pos": null
+    }
+   ],
+   "kind": "silk_residual",
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "R421",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "R421",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "check": "silk_place",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C503"
+   ],
+   "msg": "C503: unplaceable - no collision-free candidate within +3.0 mm push (channel narrower than the label); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "C503: unplaceable - no collision-free candidate within +3.0 mm push (channel narrower than the label); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+     "pos": null
+    }
+   ],
+   "kind": "silk_residual",
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "C503",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "C503",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "check": "silk_place",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R423"
+   ],
+   "msg": "R423: unplaceable - no collision-free candidate within +3.0 mm push (channel narrower than the label); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "R423: unplaceable - no collision-free candidate within +3.0 mm push (channel narrower than the label); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+     "pos": null
+    }
+   ],
+   "kind": "silk_residual",
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "R423",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "R423",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "check": "silk_place",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R530"
+   ],
+   "msg": "R530: unplaceable - none of 13 collision-free spots passes check_silk; the closest is 1.82 mm beyond its own pads and 0.07 mm from R403 (silk_misattributed); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "R530: unplaceable - none of 13 collision-free spots passes check_silk; the closest is 1.82 mm beyond its own pads and 0.07 mm from R403 (silk_misattributed); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+     "pos": null
+    }
+   ],
+   "kind": "silk_residual",
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "R530",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "R530",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "check": "silk_place",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R534"
+   ],
+   "msg": "R534: unplaceable - none of 3 collision-free spots passes check_silk; the closest is 2.35 mm beyond its own pads and 0.10 mm from R521 (silk_misattributed); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "R534: unplaceable - none of 3 collision-free spots passes check_silk; the closest is 2.35 mm beyond its own pads and 0.10 mm from R521 (silk_misattributed); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+     "pos": null
+    }
+   ],
+   "kind": "silk_residual",
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "R534",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "R534",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "check": "silk_place",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R101"
+   ],
+   "msg": "R101: unplaceable - no collision-free candidate within +3.0 mm push (channel narrower than the label); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "R101: unplaceable - no collision-free candidate within +3.0 mm push (channel narrower than the label); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+     "pos": null
+    }
+   ],
+   "kind": "silk_residual",
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "R101",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "R101",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "check": "silk_place",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "TP104"
+   ],
+   "msg": "TP104: unplaceable - no collision-free candidate within +3.0 mm push (channel narrower than the label); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "TP104: unplaceable - no collision-free candidate within +3.0 mm push (channel narrower than the label); label left where it is. Fix: hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+     "pos": null
+    }
+   ],
+   "kind": "silk_residual",
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "TP104",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "TP104",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    108.8,
+    10.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "TP104"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      108.8,
+      10.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    108.8,
+    10.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "J101"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      108.8,
+      10.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    108.8,
+    10.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "J101"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      108.8,
+      10.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    8.8,
+    106.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "J604"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      8.8,
+      106.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    8.8,
+    106.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "J604"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      8.8,
+      106.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    8.8,
+    106.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "J604"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      8.8,
+      106.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    8.8,
+    106.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "J604"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      8.8,
+      106.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    8.8,
+    106.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "J606"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      8.8,
+      106.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    8.8,
+    106.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "J606"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      8.8,
+      106.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    8.8,
+    106.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "J605"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      8.8,
+      106.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    8.8,
+    106.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "J605"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      8.8,
+      106.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    106.8,
+    108.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "J607"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      106.8,
+      108.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    106.8,
+    108.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "J607"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      106.8,
+      108.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    106.8,
+    108.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "J602"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      106.8,
+      108.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    106.8,
+    108.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "J602"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      106.8,
+      108.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    106.8,
+    108.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "J603"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      106.8,
+      108.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    106.8,
+    108.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "J603"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      106.8,
+      108.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    108.8,
+    10.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "Q603"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      108.8,
+      10.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    108.8,
+    10.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "J610"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      108.8,
+      10.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    108.8,
+    10.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "J610"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      108.8,
+      10.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    108.8,
+    10.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "J610"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      108.8,
+      10.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    8.8,
+    106.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "J608"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      8.8,
+      106.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    8.8,
+    106.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "J608"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      8.8,
+      106.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    10.8,
+    8.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "U201"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      10.8,
+      8.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    10.8,
+    8.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "U201"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      10.8,
+      8.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    106.8,
+    108.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "J601"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      106.8,
+      108.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    106.8,
+    108.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "J601"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      106.8,
+      108.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    108.8,
+    10.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "J609"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      108.8,
+      10.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    108.8,
+    10.8
+   ],
+   "layer": "Edge.Cuts",
+   "net": null,
+   "refs": [
+    "J609"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by board edge",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by board edge",
+     "pos": [
+      108.8,
+      10.8
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    110.2,
+    85.08
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "J610",
+    "TP104"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      110.2,
+      85.08
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    93.25,
+    75.7
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C106",
+    "L101"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      93.25,
+      75.7
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    93.25,
+    75.7
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C106",
+    "L101"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      93.25,
+      75.7
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    93.25,
+    75.7
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C106",
+    "L101"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      93.25,
+      75.7
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    103.5,
+    63.765
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "JP601",
+    "R101"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      103.5,
+      63.765
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    89.16,
+    72.013
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C106",
+    "C107"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      89.16,
+      72.013
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    89.16,
+    72.013
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C106",
+    "C107"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      89.16,
+      72.013
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    89.16,
+    73.873
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C106",
+    "C107"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      89.16,
+      73.873
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    89.16,
+    73.873
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C106",
+    "C107"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      89.16,
+      73.873
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    79.11,
+    55.15
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C314",
+    "C505"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      79.11,
+      55.15
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    68.1831,
+    61.379
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C508",
+    "U509"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      68.1831,
+      61.379
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    67.2023,
+    60.9955
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C508",
+    "U509"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      67.2023,
+      60.9955
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    68.3123,
+    61.7955
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C508",
+    "U509"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      68.3123,
+      61.7955
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    68.0023,
+    60.9955
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C508",
+    "U509"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      68.0023,
+      60.9955
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    69.0831,
+    60.554
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C508",
+    "U509"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      69.0831,
+      60.554
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    67.2023,
+    60.6855
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C508",
+    "U509"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      67.2023,
+      60.6855
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    69.0831,
+    60.554
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C508",
+    "U509"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      69.0831,
+      60.554
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    69.0831,
+    60.554
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C508",
+    "U509"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      69.0831,
+      60.554
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    84.0545,
+    44.7896
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C305",
+    "C306"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      84.0545,
+      44.7896
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    84.283,
+    45.1021
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C305",
+    "C306"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      84.283,
+      45.1021
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    83.483,
+    45.4121
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C305",
+    "C306"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      83.483,
+      45.4121
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    75.0,
+    55.265
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C505",
+    "R311"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      75.0,
+      55.265
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    73.93,
+    55.16
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "R311",
+    "R552"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      73.93,
+      55.16
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    74.89,
+    55.16
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "R311",
+    "R552"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      74.89,
+      55.16
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    76.9816,
+    54.6589
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C505",
+    "R311"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      76.9816,
+      54.6589
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    103.5,
+    63.765
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "JP601",
+    "R101"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      103.5,
+      63.765
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    64.3,
+    22.83
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "R323",
+    "SW201"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      64.3,
+      22.83
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    61.5,
+    62.7
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "U506",
+    "U507"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      61.5,
+      62.7
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    64.51,
+    60.32
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "U506",
+    "U507"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      64.51,
+      60.32
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    59.4442,
+    60.7121
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C507",
+    "U507"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      59.4442,
+      60.7121
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    60.8642,
+    60.7121
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C507",
+    "U507"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      60.8642,
+      60.7121
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    60.5542,
+    59.9121
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C507",
+    "U507"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      60.5542,
+      59.9121
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    59.7542,
+    59.6021
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C507",
+    "U507"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      59.7542,
+      59.6021
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    59.7542,
+    59.9121
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C507",
+    "U507"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      59.7542,
+      59.9121
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    59.61,
+    54.9
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C513",
+    "C514"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      59.61,
+      54.9
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    59.785,
+    54.5607
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C513",
+    "C514"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      59.785,
+      54.5607
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    60.72,
+    55.21
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C513",
+    "C514"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      60.72,
+      55.21
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    60.72,
+    53.79
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C513",
+    "C514"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      60.72,
+      53.79
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    59.92,
+    54.1
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C513",
+    "C514"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      59.92,
+      54.1
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    61.0,
+    52.965
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C513",
+    "C514"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      61.0,
+      52.965
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    52.25,
+    60.125
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "D510",
+    "R545"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      52.25,
+      60.125
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    54.24,
+    56.49
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "D510",
+    "R545"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      54.24,
+      56.49
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    54.24,
+    58.52
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "D510",
+    "R545"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      54.24,
+      58.52
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    54.265,
+    57.75
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "D510",
+    "R545"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      54.265,
+      57.75
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    47.5,
+    67.375
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R522",
+    "R536"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      47.5,
+      67.375
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    46.91,
+    82.86
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "R403",
+    "R530"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      46.91,
+      82.86
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    46.515,
+    84.25
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "R403",
+    "R530"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      46.515,
+      84.25
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    46.515,
+    84.25
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "R403",
+    "R530"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      46.515,
+      84.25
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    45.59,
+    82.86
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "R403",
+    "R530"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      45.59,
+      82.86
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    42.75,
+    63.485
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "R521",
+    "R534"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      42.75,
+      63.485
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    42.75,
+    63.485
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "R521",
+    "R534"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      42.75,
+      63.485
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    56.7169,
+    59.3512
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C503",
+    "R545"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      56.7169,
+      59.3512
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    56.41,
+    58.18
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C503",
+    "R545"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      56.41,
+      58.18
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    56.7169,
+    59.3512
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C503",
+    "R545"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      56.7169,
+      59.3512
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    64.4702,
+    98.627
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C404",
+    "C405"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      64.4702,
+      98.627
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    64.4702,
+    98.627
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C404",
+    "C405"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      64.4702,
+      98.627
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    64.1602,
+    97.827
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C404",
+    "C405"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      64.1602,
+      97.827
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    42.125,
+    92.75
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "R404"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      42.125,
+      92.75
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    41.41,
+    90.86
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "R404"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      41.41,
+      90.86
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    34.78,
+    88.73
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "R423",
+    "U402"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      34.78,
+      88.73
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    34.515,
+    89.75
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "R423",
+    "U402"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      34.515,
+      89.75
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    33.99,
+    88.73
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "R423",
+    "U402"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      33.99,
+      88.73
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    34.78,
+    88.73
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "R423",
+    "U402"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      34.78,
+      88.73
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    25.1622,
+    39.7669
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C303",
+    "C304"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      25.1622,
+      39.7669
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    24.8522,
+    38.9669
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C303",
+    "C304"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      24.8522,
+      38.9669
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    24.5396,
+    39.1954
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C303",
+    "C304"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      24.5396,
+      39.1954
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    18.7783,
+    51.3768
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C307",
+    "U302"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      18.7783,
+      51.3768
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    18.7783,
+    51.3768
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C307",
+    "U302"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      18.7783,
+      51.3768
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    18.7783,
+    51.3768
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C307",
+    "U302"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      18.7783,
+      51.3768
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    18.7783,
+    51.3768
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C307",
+    "U302"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      18.7783,
+      51.3768
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    18.7783,
+    51.3768
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C307",
+    "U302"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      18.7783,
+      51.3768
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    18.8726,
+    45.8739
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C302",
+    "U305"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      18.8726,
+      45.8739
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    19.6726,
+    46.1839
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C302",
+    "U305"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      19.6726,
+      46.1839
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    18.8726,
+    45.8739
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C302",
+    "U305"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      18.8726,
+      45.8739
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    19.6726,
+    45.8739
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C302",
+    "U305"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      19.6726,
+      45.8739
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    56.7169,
+    59.3512
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C503",
+    "U507"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      56.7169,
+      59.3512
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    64.89,
+    20.91
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "R206",
+    "R323"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      64.89,
+      20.91
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    38.3621,
+    31.6007
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C401",
+    "R330"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      38.3621,
+      31.6007
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    38.3621,
+    31.6007
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C401",
+    "R330"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      38.3621,
+      31.6007
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    34.8532,
+    13.9367
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C201",
+    "C202"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      34.8532,
+      13.9367
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    35.4132,
+    13.9367
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C201",
+    "C202"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      35.4132,
+      13.9367
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    35.4132,
+    13.9367
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C201",
+    "C202"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      35.4132,
+      13.9367
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    36.2132,
+    13.6267
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C201",
+    "C202"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      36.2132,
+      13.6267
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    36.2132,
+    13.6267
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C201",
+    "C202"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      36.2132,
+      13.6267
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    51.765,
+    53.75
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "R524",
+    "R526"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      51.765,
+      53.75
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    51.765,
+    53.75
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "R524",
+    "R526"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      51.765,
+      53.75
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    30.386,
+    52.8938
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C310",
+    "C311"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      30.386,
+      52.8938
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    29.586,
+    52.5838
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C310",
+    "C311"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      29.586,
+      52.5838
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    30.386,
+    52.8938
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C310",
+    "C311"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      30.386,
+      52.8938
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    39.485,
+    88.5
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R411",
+    "R421"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      39.485,
+      88.5
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    27.1872,
+    38.6869
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C303",
+    "U303"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      27.1872,
+      38.6869
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    38.6421,
+    32.4257
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C401",
+    "C402"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      38.6421,
+      32.4257
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    38.6421,
+    32.4257
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C401",
+    "C402"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      38.6421,
+      32.4257
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    39.4421,
+    32.7357
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C401",
+    "C402"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      39.4421,
+      32.7357
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    36.8,
+    37.17
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "R310",
+    "U401"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      36.8,
+      37.17
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    38.4786,
+    32.1702
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C401",
+    "C402"
+   ],
+   "msg": "post-apply DRC: Silkscreen clearance",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clearance",
+     "pos": [
+      38.4786,
+      32.1702
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    106.26,
+    75.41
+   ],
+   "layer": "F.Silkscreen",
+   "net": "/io/FAN_PWM_OUT",
+   "refs": [
+    "J609",
+    "J610"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+     "pos": [
+      106.26,
+      75.41
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    68.1831,
+    61.379
+   ],
+   "layer": "F.Cu",
+   "net": "+3V3",
+   "refs": [
+    "C508",
+    "U509"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+     "pos": [
+      68.1831,
+      61.379
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    75.0,
+    55.265
+   ],
+   "layer": "F.Cu",
+   "net": "/safety/POR_OK_N",
+   "refs": [
+    "R311",
+    "R552"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+     "pos": [
+      75.0,
+      55.265
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    60.1542,
+    59.9865
+   ],
+   "layer": "F.Cu",
+   "net": "+3V3",
+   "refs": [
+    "C507",
+    "U507"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+     "pos": [
+      60.1542,
+      59.9865
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    60.1542,
+    59.9865
+   ],
+   "layer": "F.Cu",
+   "net": "GND",
+   "refs": [
+    "U506",
+    "U507"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+     "pos": [
+      60.1542,
+      59.9865
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    59.785,
+    54.5607
+   ],
+   "layer": "F.Cu",
+   "net": "/safety/WD_RX",
+   "refs": [
+    "C513",
+    "C514"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+     "pos": [
+      59.785,
+      54.5607
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    46.515,
+    84.25
+   ],
+   "layer": "F.Cu",
+   "net": "/loop/DAC_OUT",
+   "refs": [
+    "R403",
+    "R530"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+     "pos": [
+      46.515,
+      84.25
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    46.515,
+    84.25
+   ],
+   "layer": "F.Cu",
+   "net": "/DAC_VOUT",
+   "refs": [
+    "R403",
+    "R530"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+     "pos": [
+      46.515,
+      84.25
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    54.265,
+    57.75
+   ],
+   "layer": "F.Cu",
+   "net": "/safety/ARM_LED",
+   "refs": [
+    "D510",
+    "R545"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+     "pos": [
+      54.265,
+      57.75
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    34.515,
+    89.75
+   ],
+   "layer": "F.Cu",
+   "net": "/loop/SET2",
+   "refs": [
+    "R423",
+    "U402"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+     "pos": [
+      34.515,
+      89.75
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    18.7783,
+    51.3768
+   ],
+   "layer": "F.Silkscreen",
+   "net": "GND",
+   "refs": [
+    "C307",
+    "U302"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+     "pos": [
+      18.7783,
+      51.3768
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    65.015,
+    22.75
+   ],
+   "layer": "F.Cu",
+   "net": "<no net>",
+   "refs": [
+    "R323",
+    "SW201"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+     "pos": [
+      65.015,
+      22.75
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    38.3621,
+    31.6007
+   ],
+   "layer": "F.Cu",
+   "net": "/DRDY_ADC1",
+   "refs": [
+    "C401",
+    "R330"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+     "pos": [
+      38.3621,
+      31.6007
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    51.765,
+    53.75
+   ],
+   "layer": "F.Cu",
+   "net": "/safety/REF_NOPEN",
+   "refs": [
+    "R524",
+    "R526"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+     "pos": [
+      51.765,
+      53.75
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    56.7169,
+    59.3512
+   ],
+   "layer": "F.Cu",
+   "net": "/ARMED",
+   "refs": [
+    "C503",
+    "R545"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+     "pos": [
+      56.7169,
+      59.3512
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  },
+  {
+   "check": "silk_place",
+   "severity": "error",
+   "pos": [
+    38.3621,
+    31.6007
+   ],
+   "layer": "F.Cu",
+   "net": "+3V3_A",
+   "refs": [
+    "C401",
+    "C402"
+   ],
+   "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+   "source": "silk_place",
+   "items": [
+    {
+     "msg": "post-apply DRC: Silkscreen clipped by solder mask",
+     "pos": [
+      38.3621,
+      31.6007
+     ]
+    }
+   ],
+   "kind": "silk_drc_regression"
+  }
+ ],
+ "targets": 289,
+ "moved": 266,
+ "residual": [
+  {
+   "ref": "C514",
+   "reason": "none of 12 collision-free spots passes check_silk; the closest is 1.05 mm beyond its own pads and 0.46 mm from R545 (silk_misattributed)",
+   "unplaceable": true,
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "C514",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "C514",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "ref": "U505",
+   "reason": "none of 31 collision-free spots passes check_silk; the closest is 2.08 mm beyond its own pads and 0.07 mm from C314 (silk_misattributed)",
+   "unplaceable": true,
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "U505",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "U505",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "ref": "C505",
+   "reason": "none of 11 collision-free spots passes check_silk; the closest is 1.05 mm beyond its own pads and 0.25 mm from C314 (silk_misattributed)",
+   "unplaceable": true,
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "C505",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "C505",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "ref": "R311",
+   "reason": "no collision-free candidate within +3.0 mm push (channel narrower than the label)",
+   "unplaceable": true,
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "R311",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "R311",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "ref": "R545",
+   "reason": "no collision-free candidate within +3.0 mm push (channel narrower than the label)",
+   "unplaceable": true,
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "R545",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "R545",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "ref": "R552",
+   "reason": "none of 17 collision-free spots passes check_silk; the closest is 1.32 mm beyond its own pads and 0.00 mm from Q601 (silk_misattributed)",
+   "unplaceable": true,
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "R552",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "R552",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "ref": "U507",
+   "reason": "none of 1 collision-free spots passes check_silk; the closest is 3.07 mm beyond its own pads and 0.14 mm from C507 (silk_misattributed)",
+   "unplaceable": true,
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "U507",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "U507",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "ref": "C513",
+   "reason": "none of 3 collision-free spots passes check_silk; the closest is 2.55 mm beyond its own pads and 0.08 mm from U510 (silk_misattributed)",
+   "unplaceable": true,
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "C513",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "C513",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "ref": "R524",
+   "reason": "none of 9 collision-free spots passes check_silk; the closest is 1.07 mm beyond its own pads and 0.27 mm from R551 (silk_misattributed)",
+   "unplaceable": true,
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "R524",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "R524",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "ref": "U509",
+   "reason": "none of 2 collision-free spots passes check_silk; the closest is 3.05 mm beyond its own pads and 0.93 mm from Q601 (silk_misattributed)",
+   "unplaceable": true,
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "U509",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "U509",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "ref": "C401",
+   "reason": "none of 23 collision-free spots passes check_silk; the closest is 1.80 mm beyond its own pads and 0.01 mm from U105 (silk_misattributed)",
+   "unplaceable": true,
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "C401",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "C401",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "ref": "R323",
+   "reason": "none of 14 collision-free spots passes check_silk; the closest is 1.85 mm beyond its own pads and 0.07 mm from R206 (silk_misattributed)",
+   "unplaceable": true,
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "R323",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "R323",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "ref": "R411",
+   "reason": "no collision-free candidate within +3.0 mm push (channel narrower than the label)",
+   "unplaceable": true,
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "R411",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "R411",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "ref": "R421",
+   "reason": "no collision-free candidate within +3.0 mm push (channel narrower than the label)",
+   "unplaceable": true,
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "R421",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "R421",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "ref": "C503",
+   "reason": "no collision-free candidate within +3.0 mm push (channel narrower than the label)",
+   "unplaceable": true,
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "C503",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "C503",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "ref": "R423",
+   "reason": "no collision-free candidate within +3.0 mm push (channel narrower than the label)",
+   "unplaceable": true,
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "R423",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "R423",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "ref": "R530",
+   "reason": "none of 13 collision-free spots passes check_silk; the closest is 1.82 mm beyond its own pads and 0.07 mm from R403 (silk_misattributed)",
+   "unplaceable": true,
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "R530",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "R530",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "ref": "R534",
+   "reason": "none of 3 collision-free spots passes check_silk; the closest is 2.35 mm beyond its own pads and 0.10 mm from R521 (silk_misattributed)",
+   "unplaceable": true,
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "R534",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "R534",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "ref": "R101",
+   "reason": "no collision-free candidate within +3.0 mm push (channel narrower than the label)",
+   "unplaceable": true,
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "R101",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "R101",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  },
+  {
+   "ref": "TP104",
+   "reason": "no collision-free candidate within +3.0 mm push (channel narrower than the label)",
+   "unplaceable": true,
+   "suggest": "hide this reference on silk and keep it on the fab layer for assembly, or shrink the refdes text to 0.8 mm (check_silk's legibility floor) and re-run - fix_ops holds both as place_edit set_text ops",
+   "fix_ops": {
+    "shrink": {
+     "op": "set_text",
+     "ref": "TP104",
+     "field": "reference",
+     "size": 0.8
+    },
+    "hide": {
+     "op": "set_text",
+     "ref": "TP104",
+     "field": "reference",
+     "hide": true
+    }
+   }
+  }
+ ],
+ "unplaceable": [
+  "C514",
+  "U505",
+  "C505",
+  "R311",
+  "R545",
+  "R552",
+  "U507",
+  "C513",
+  "R524",
+  "U509",
+  "C401",
+  "R323",
+  "R411",
+  "R421",
+  "C503",
+  "R423",
+  "R530",
+  "R534",
+  "R101",
+  "TP104"
+ ],
+ "skipped": [
+  {
+   "ref": "NT601",
+   "reason": "hidden"
+  }
+ ],
+ "min_silk_clearance": 0.0,
+ "median_beyond_extent_mm_before": 0.478,
+ "median_beyond_extent_mm": 0.618,
+ "ops_out": "~/.cache/h2-tmp/aa741-silk_ops.json",
+ "results": [
+  {
+   "ref": "U201",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 6.24
+  },
+  {
+   "ref": "U303",
+   "moved": true,
+   "clearance_mm": 0.035,
+   "beyond_extent_mm": 0.3645
+  },
+  {
+   "ref": "U402",
+   "moved": true,
+   "clearance_mm": 0.135,
+   "beyond_extent_mm": 0.35
+  },
+  {
+   "ref": "U301",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 1.188
+  },
+  {
+   "ref": "U506",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.35
+  },
+  {
+   "ref": "D510",
+   "moved": true,
+   "clearance_mm": 0.035,
+   "beyond_extent_mm": 1.35
+  },
+  {
+   "ref": "SW201",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.35
+  },
+  {
+   "ref": "SW501",
+   "moved": true,
+   "clearance_mm": 0.297,
+   "beyond_extent_mm": 0.35
+  },
+  {
+   "ref": "U508",
+   "moved": true,
+   "clearance_mm": 0.215,
+   "beyond_extent_mm": 0.667
+  },
+  {
+   "ref": "U510",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.37
+  },
+  {
+   "ref": "C101",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.3975
+  },
+  {
+   "ref": "D402",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.385
+  },
+  {
+   "ref": "Q401",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.35
+  },
+  {
+   "ref": "R403",
+   "moved": true,
+   "clearance_mm": 0.24,
+   "beyond_extent_mm": 3.118
+  },
+  {
+   "ref": "R415",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.647
+  },
+  {
+   "ref": "R547",
+   "moved": true,
+   "clearance_mm": 0.285,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "SW202",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.35
+  },
+  {
+   "ref": "SW502",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.9764
+  },
+  {
+   "ref": "U306",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.3875
+  },
+  {
+   "ref": "U503",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.394
+  },
+  {
+   "ref": "C301",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C407",
+   "moved": true,
+   "clearance_mm": 0.235,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C508",
+   "moved": true,
+   "clearance_mm": 0.231,
+   "beyond_extent_mm": 1.1
+  },
+  {
+   "ref": "D101",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 1.06
+  },
+  {
+   "ref": "D502",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.884
+  },
+  {
+   "ref": "J603",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.35
+  },
+  {
+   "ref": "Q601",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.35
+  },
+  {
+   "ref": "R330",
+   "moved": true,
+   "clearance_mm": 0.085,
+   "beyond_extent_mm": 0.397
+  },
+  {
+   "ref": "R404",
+   "moved": true,
+   "clearance_mm": 0.035,
+   "beyond_extent_mm": 0.368
+  },
+  {
+   "ref": "R521",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R533",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R551",
+   "moved": true,
+   "clearance_mm": 0.05,
+   "beyond_extent_mm": 0.397
+  },
+  {
+   "ref": "TP502",
+   "moved": true,
+   "clearance_mm": 0.237,
+   "beyond_extent_mm": 0.6
+  },
+  {
+   "ref": "U101",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.385
+  },
+  {
+   "ref": "U304",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.3645
+  },
+  {
+   "ref": "U401",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.364
+  },
+  {
+   "ref": "U502",
+   "moved": false,
+   "clearance_mm": 0.175,
+   "beyond_extent_mm": 0.545
+  },
+  {
+   "ref": "U504",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.394
+  },
+  {
+   "ref": "C108",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.636
+  },
+  {
+   "ref": "C115",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 1.1
+  },
+  {
+   "ref": "C303",
+   "moved": true,
+   "clearance_mm": 0.048,
+   "beyond_extent_mm": 0.6
+  },
+  {
+   "ref": "C304",
+   "moved": true,
+   "clearance_mm": 0.177,
+   "beyond_extent_mm": 3.35
+  },
+  {
+   "ref": "C507",
+   "moved": true,
+   "clearance_mm": 0.185,
+   "beyond_extent_mm": 0.6
+  },
+  {
+   "ref": "C509",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C601",
+   "moved": true,
+   "clearance_mm": 0.24,
+   "beyond_extent_mm": 0.6
+  },
+  {
+   "ref": "D601",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.38
+  },
+  {
+   "ref": "Q501",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.35
+  },
+  {
+   "ref": "R205",
+   "moved": true,
+   "clearance_mm": 0.085,
+   "beyond_extent_mm": 0.397
+  },
+  {
+   "ref": "R310",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 2.647
+  },
+  {
+   "ref": "R322",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R335",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.647
+  },
+  {
+   "ref": "R409",
+   "moved": true,
+   "clearance_mm": 0.285,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R412",
+   "moved": true,
+   "clearance_mm": 0.285,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R503",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R511",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.647
+  },
+  {
+   "ref": "R518",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R522",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R523",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.647
+  },
+  {
+   "ref": "R525",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 3.397
+  },
+  {
+   "ref": "R536",
+   "moved": true,
+   "clearance_mm": 0.035,
+   "beyond_extent_mm": 0.368
+  },
+  {
+   "ref": "U102",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.364
+  },
+  {
+   "ref": "U302",
+   "moved": true,
+   "clearance_mm": 0.093,
+   "beyond_extent_mm": 0.354
+  },
+  {
+   "ref": "U501",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.394
+  },
+  {
+   "ref": "C107",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C113",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.625
+  },
+  {
+   "ref": "C203",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C302",
+   "moved": true,
+   "clearance_mm": 0.166,
+   "beyond_extent_mm": 0.6
+  },
+  {
+   "ref": "C305",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C310",
+   "moved": true,
+   "clearance_mm": 0.185,
+   "beyond_extent_mm": 1.1
+  },
+  {
+   "ref": "C311",
+   "moved": true,
+   "clearance_mm": 0.24,
+   "beyond_extent_mm": 0.6
+  },
+  {
+   "ref": "C315",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C402",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.645
+  },
+  {
+   "ref": "C405",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C406",
+   "moved": true,
+   "clearance_mm": 0.094,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C502",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C506",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C511",
+   "moved": true,
+   "clearance_mm": 0.175,
+   "beyond_extent_mm": 1.1
+  },
+  {
+   "ref": "C512",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "D401",
+   "moved": true,
+   "clearance_mm": 0.055,
+   "beyond_extent_mm": 0.425
+  },
+  {
+   "ref": "D503",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.3815
+  },
+  {
+   "ref": "D603",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.3815
+  },
+  {
+   "ref": "F601",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.636
+  },
+  {
+   "ref": "J201",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 1.0
+  },
+  {
+   "ref": "J610",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.46
+  },
+  {
+   "ref": "Q403",
+   "moved": true,
+   "clearance_mm": 0.295,
+   "beyond_extent_mm": 0.625
+  },
+  {
+   "ref": "Q404",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.35
+  },
+  {
+   "ref": "R201",
+   "moved": true,
+   "clearance_mm": 0.085,
+   "beyond_extent_mm": 0.397
+  },
+  {
+   "ref": "R204",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R207",
+   "moved": true,
+   "clearance_mm": 0.065,
+   "beyond_extent_mm": 0.368
+  },
+  {
+   "ref": "R301",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.647
+  },
+  {
+   "ref": "R317",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R324",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.647
+  },
+  {
+   "ref": "R328",
+   "moved": false,
+   "clearance_mm": 0.161,
+   "beyond_extent_mm": 0.478
+  },
+  {
+   "ref": "R340",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R402",
+   "moved": true,
+   "clearance_mm": 0.035,
+   "beyond_extent_mm": 0.397
+  },
+  {
+   "ref": "R419",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R422",
+   "moved": true,
+   "clearance_mm": 0.1,
+   "beyond_extent_mm": 0.647
+  },
+  {
+   "ref": "R506",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R508",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R514",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 3.118
+  },
+  {
+   "ref": "R515",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R517",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 1.868
+  },
+  {
+   "ref": "R528",
+   "moved": true,
+   "clearance_mm": 0.035,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R531",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R535",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R541",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R554",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.647
+  },
+  {
+   "ref": "TP103",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.6
+  },
+  {
+   "ref": "TP501",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.6
+  },
+  {
+   "ref": "TP602",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.6
+  },
+  {
+   "ref": "U103",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.884
+  },
+  {
+   "ref": "U104",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.6
+  },
+  {
+   "ref": "U105",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "U305",
+   "moved": true,
+   "clearance_mm": 0.158,
+   "beyond_extent_mm": 0.375
+  },
+  {
+   "ref": "U307",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.3765
+  },
+  {
+   "ref": "C110",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.625
+  },
+  {
+   "ref": "C111",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C307",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C308",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C312",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C314",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C317",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C403",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C408",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C504",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C602",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "D511",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "FB102",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 3.1
+  },
+  {
+   "ref": "J101",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.38
+  },
+  {
+   "ref": "J609",
+   "moved": true,
+   "clearance_mm": 0.125,
+   "beyond_extent_mm": 0.35
+  },
+  {
+   "ref": "L101",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.38
+  },
+  {
+   "ref": "Q402",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.35
+  },
+  {
+   "ref": "R105",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.616
+  },
+  {
+   "ref": "R206",
+   "moved": true,
+   "clearance_mm": 0.035,
+   "beyond_extent_mm": 3.118
+  },
+  {
+   "ref": "R208",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R315",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.647
+  },
+  {
+   "ref": "R316",
+   "moved": false,
+   "clearance_mm": 0.13,
+   "beyond_extent_mm": 0.478
+  },
+  {
+   "ref": "R320",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R325",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R327",
+   "moved": true,
+   "clearance_mm": 0.1,
+   "beyond_extent_mm": 1.397
+  },
+  {
+   "ref": "R329",
+   "moved": true,
+   "clearance_mm": 0.285,
+   "beyond_extent_mm": 0.647
+  },
+  {
+   "ref": "R334",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R401",
+   "moved": true,
+   "clearance_mm": 0.175,
+   "beyond_extent_mm": 0.647
+  },
+  {
+   "ref": "R405",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R416",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.647
+  },
+  {
+   "ref": "R502",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R507",
+   "moved": true,
+   "clearance_mm": 0.085,
+   "beyond_extent_mm": 0.397
+  },
+  {
+   "ref": "R510",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R512",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R516",
+   "moved": true,
+   "clearance_mm": 0.085,
+   "beyond_extent_mm": 0.397
+  },
+  {
+   "ref": "R519",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R520",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R526",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 1.618
+  },
+  {
+   "ref": "R527",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R543",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R546",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R553",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R604",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "TP503",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.6
+  },
+  {
+   "ref": "U403",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.35
+  },
+  {
+   "ref": "C103",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C104",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C106",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.636
+  },
+  {
+   "ref": "C114",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C201",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.6175
+  },
+  {
+   "ref": "C306",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C313",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C316",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C404",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C501",
+   "moved": true,
+   "clearance_mm": 0.168,
+   "beyond_extent_mm": 0.6
+  },
+  {
+   "ref": "C510",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C515",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "D201",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "D301",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.375
+  },
+  {
+   "ref": "D501",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.3815
+  },
+  {
+   "ref": "D604",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.375
+  },
+  {
+   "ref": "J601",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.6
+  },
+  {
+   "ref": "JP601",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 1.0
+  },
+  {
+   "ref": "R102",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R103",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R106",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.301
+  },
+  {
+   "ref": "R303",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R304",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R309",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R312",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R314",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R336",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R338",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R339",
+   "moved": true,
+   "clearance_mm": 0.1,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R406",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R408",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R413",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R414",
+   "moved": true,
+   "clearance_mm": 0.1,
+   "beyond_extent_mm": 3.397
+  },
+  {
+   "ref": "R501",
+   "moved": true,
+   "clearance_mm": 0.065,
+   "beyond_extent_mm": 0.368
+  },
+  {
+   "ref": "R504",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.647
+  },
+  {
+   "ref": "R509",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R513",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R529",
+   "moved": true,
+   "clearance_mm": 0.285,
+   "beyond_extent_mm": 0.647
+  },
+  {
+   "ref": "R537",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R542",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R548",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 2.868
+  },
+  {
+   "ref": "R550",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R606",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R607",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "TP102",
+   "moved": true,
+   "clearance_mm": 0.265,
+   "beyond_extent_mm": 0.6
+  },
+  {
+   "ref": "TP105",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.6
+  },
+  {
+   "ref": "TP107",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.6
+  },
+  {
+   "ref": "TP108",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.6
+  },
+  {
+   "ref": "TP109",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.6
+  },
+  {
+   "ref": "U511",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 1.125
+  },
+  {
+   "ref": "C102",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C105",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C109",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.625
+  },
+  {
+   "ref": "C202",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C309",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C318",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "C409",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.85
+  },
+  {
+   "ref": "D302",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.375
+  },
+  {
+   "ref": "H604",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 1.95
+  },
+  {
+   "ref": "J605",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.6
+  },
+  {
+   "ref": "J606",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 2.2
+  },
+  {
+   "ref": "Q602",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.35
+  },
+  {
+   "ref": "R202",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R203",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R302",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R313",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R319",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R321",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R331",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R333",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R417",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R420",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R539",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R540",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R603",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R605",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "D102",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.35
+  },
+  {
+   "ref": "D303",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.375
+  },
+  {
+   "ref": "D602",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.38
+  },
+  {
+   "ref": "H603",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 1.95
+  },
+  {
+   "ref": "J607",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.6
+  },
+  {
+   "ref": "J608",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 2.1
+  },
+  {
+   "ref": "Q603",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.35
+  },
+  {
+   "ref": "R107",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R306",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R318",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R326",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R332",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R407",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R418",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R505",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R532",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R538",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R549",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R601",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R602",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "TP601",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.6
+  },
+  {
+   "ref": "FB101",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "J602",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.6
+  },
+  {
+   "ref": "J604",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 2.295
+  },
+  {
+   "ref": "R104",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R305",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R308",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R337",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "R410",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  },
+  {
+   "ref": "TP106",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.6
+  },
+  {
+   "ref": "H601",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 1.95
+  },
+  {
+   "ref": "H602",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 1.95
+  },
+  {
+   "ref": "R307",
+   "moved": true,
+   "clearance_mm": 0.3,
+   "beyond_extent_mm": 0.618
+  }
+ ],
+ "applied": true,
+ "drc_silk_total": 141,
+ "drc_total": 640,
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T04:05:48+00:00",
+ "input": "kicad/coil-driver.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:3d684931c18715fe9216da5028d2e49db3116d0f2820d6c46636c94b97b3b79a"
+}

@@ -1,0 +1,157 @@
+{
+ "script": "check_silk",
+ "status": "pass",
+ "board": "coil-driver.kicad_pcb",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "checked": [
+  {
+   "silk_items": 2179,
+   "texts": 264,
+   "graphics": 1915,
+   "refdes_checked": 264,
+   "refdes_off_silk": 26
+  }
+ ],
+ "refdes_off_silk": [
+  {
+   "ref": "C303",
+   "why": "hidden"
+  },
+  {
+   "ref": "C401",
+   "why": "hidden"
+  },
+  {
+   "ref": "C503",
+   "why": "hidden"
+  },
+  {
+   "ref": "C505",
+   "why": "hidden"
+  },
+  {
+   "ref": "C513",
+   "why": "hidden"
+  },
+  {
+   "ref": "C514",
+   "why": "hidden"
+  },
+  {
+   "ref": "D510",
+   "why": "hidden"
+  },
+  {
+   "ref": "NT601",
+   "why": "hidden"
+  },
+  {
+   "ref": "Q603",
+   "why": "hidden"
+  },
+  {
+   "ref": "R101",
+   "why": "hidden"
+  },
+  {
+   "ref": "R311",
+   "why": "hidden"
+  },
+  {
+   "ref": "R323",
+   "why": "hidden"
+  },
+  {
+   "ref": "R404",
+   "why": "hidden"
+  },
+  {
+   "ref": "R411",
+   "why": "hidden"
+  },
+  {
+   "ref": "R421",
+   "why": "hidden"
+  },
+  {
+   "ref": "R423",
+   "why": "hidden"
+  },
+  {
+   "ref": "R522",
+   "why": "hidden"
+  },
+  {
+   "ref": "R524",
+   "why": "hidden"
+  },
+  {
+   "ref": "R530",
+   "why": "hidden"
+  },
+  {
+   "ref": "R534",
+   "why": "hidden"
+  },
+  {
+   "ref": "R536",
+   "why": "hidden"
+  },
+  {
+   "ref": "R545",
+   "why": "hidden"
+  },
+  {
+   "ref": "TP104",
+   "why": "hidden"
+  },
+  {
+   "ref": "U303",
+   "why": "hidden"
+  },
+  {
+   "ref": "U507",
+   "why": "hidden"
+  },
+  {
+   "ref": "U509",
+   "why": "hidden"
+  }
+ ],
+ "polarity_marks": {
+  "ok": 27,
+  "wrong": 0,
+  "not_judged": 9,
+  "not_judged_refs": [
+   {
+    "why": "no polarity or pin-1 mark found on its silk",
+    "refs": [
+     "D101",
+     "D102",
+     "D601",
+     "D602",
+     "U105",
+     "U305",
+     "U401"
+    ]
+   },
+   {
+    "why": "5 mark-like shapes on its silk, so which one is pin 1's is not sure",
+    "refs": [
+     "U301",
+     "U302"
+    ]
+   }
+  ]
+ },
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T09:55:38+00:00",
+ "input": "kicad/coil-driver.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:01a0b8a9610fb469651590ae6de30590ba4dca50cf3c181b16508ae98a476f2b"
+}

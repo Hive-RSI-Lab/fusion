@@ -1,0 +1,39 @@
+{
+  "script": "gate",
+  "gate": "drc_routed",
+  "phase": "P7",
+  "tool": "drc",
+  "input": "kicad/neutron.kicad_pcb",
+  "input_digest": "sexpr_no_uuid:eccc84c4ab3c1c7fc75c0a28056b14f7840984edfcedddcc7541d34c1b953392",
+  "status": "pass",
+  "criteria": {
+    "fail_severities": [
+      "error",
+      "warning"
+    ],
+    "max_count": 0
+  },
+  "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+  },
+  "failing_count": 0,
+  "failing": [],
+  "warnings_count": 0,
+  "warnings": [],
+  "record_result": {
+    "ok": true,
+    "recorded": true,
+    "workspace": "~/projects/fusion/fusor/pcb/neutron",
+    "gate": "drc_routed",
+    "status": "pass",
+    "attempts": 1,
+    "inputs": {
+      "pcb": "sexpr_no_uuid:eccc84c4ab3c1c7fc75c0a28056b14f7840984edfcedddcc7541d34c1b953392",
+      "sch": "sexpr_no_uuid:835b060941d103b4307a0a7f1d52c568c08817305be68357e9b48a25f9f12653",
+      "pro": "json_canonical:9a903f24242fbee5e318fbdb2a0de8d79fe4d8fcba1f8ada64e3e79f85d4f2f9",
+      "dru": "text_eol:b7fbf878f4975b907a195e83dec9273dc72085d6bf833f893e7a4a214d7d4435"
+    }
+  }
+}

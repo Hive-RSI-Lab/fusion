@@ -1,0 +1,398 @@
+{
+  "mpn": "MAX31865ATP+T",
+  "lcsc": "C118474",
+  "package": "20-pin TQFN-EP 5 mm x 5 mm (Maxim package code T2055+5, outline 21-0140, land pattern 90-0010)",
+  "description": "Maxim MAX31865 RTD-to-digital converter for PT100-PT1000, 15-bit delta-sigma ADC, ratiometric to external RREF, 2/3/4-wire, +-45 V protected RTD inputs, SPI (5 MHz), 50/60 Hz notch, fault detection (19-6478 Rev 3)",
+  "source_pdf": "parts/datasheets/C118474.pdf (Maxim 19-6478 Rev 3, 7/15)",
+  "operating_temp_c": [
+    -40,
+    125
+  ],
+  "operating_temp_source": "PDF p.2 Absolute Maximum Ratings: operating temperature range -40 to +125 C; p.25 Ordering Information MAX31865ATP+T -40 to +125 C",
+  "pinout": [
+    {
+      "pin": "1",
+      "name": "BIAS",
+      "type": "analog",
+      "notes": "Bias voltage output VBIAS 1.95-2.06 V, 0.2-5.75 mA (p.3); drives REFIN+ and the RTD via RREF"
+    },
+    {
+      "pin": "2",
+      "name": "REFIN+",
+      "type": "analog",
+      "notes": "Positive reference input. Connect to BIAS. RREF between REFIN+ and REFIN-"
+    },
+    {
+      "pin": "3",
+      "name": "REFIN-",
+      "type": "analog",
+      "notes": "Negative reference input. RREF between REFIN+ and REFIN-"
+    },
+    {
+      "pin": "4",
+      "name": "ISENSOR",
+      "type": "analog",
+      "notes": "Low side of RREF. Connect to REFIN-"
+    },
+    {
+      "pin": "5",
+      "name": "FORCE+",
+      "type": "analog",
+      "notes": "High-side RTD drive. Connect to FORCE2 in 3-wire only. Protected to +-45 V"
+    },
+    {
+      "pin": "6",
+      "name": "FORCE2",
+      "type": "analog",
+      "notes": "Positive input used in 3-wire only. 2-wire or 4-wire: connect to ground. Protected to +-45 V"
+    },
+    {
+      "pin": "7",
+      "name": "RTDIN+",
+      "type": "analog",
+      "notes": "Positive RTD input. Protected to +-45 V"
+    },
+    {
+      "pin": "8",
+      "name": "RTDIN-",
+      "type": "analog",
+      "notes": "Negative RTD input. Protected to +-45 V"
+    },
+    {
+      "pin": "9",
+      "name": "FORCE-",
+      "type": "analog",
+      "notes": "Low-side RTD return. Protected to +-45 V"
+    },
+    {
+      "pin": "10",
+      "name": "GND2",
+      "type": "ground",
+      "notes": "Analog ground. Connect to GND1"
+    },
+    {
+      "pin": "11",
+      "name": "SDI",
+      "type": "input",
+      "notes": "Serial-data input",
+      "supply": "DVDD"
+    },
+    {
+      "pin": "12",
+      "name": "SCLK",
+      "type": "clock",
+      "notes": "Serial-data clock input, DC-5 MHz, either polarity (p.4-5)",
+      "supply": "DVDD"
+    },
+    {
+      "pin": "13",
+      "name": "CS",
+      "type": "input",
+      "notes": "Active-low chip select. Set low to enable the serial interface",
+      "supply": "DVDD"
+    },
+    {
+      "pin": "14",
+      "name": "SDO",
+      "type": "tristate",
+      "notes": "Serial-data output; high-Z when CS is high (tCDZ, p.4)",
+      "supply": "DVDD"
+    },
+    {
+      "pin": "15",
+      "name": "DGND",
+      "type": "ground",
+      "notes": "Digital ground"
+    },
+    {
+      "pin": "16",
+      "name": "GND1",
+      "type": "ground",
+      "notes": "Analog ground. Connect to GND2"
+    },
+    {
+      "pin": "17",
+      "name": "N.C.",
+      "type": "nc",
+      "notes": "Do not connect"
+    },
+    {
+      "pin": "18",
+      "name": "DRDY",
+      "type": "output",
+      "notes": "Active-low push-pull data-ready output; low when a new result is available, high again after an RTD data register read",
+      "supply": "DVDD"
+    },
+    {
+      "pin": "19",
+      "name": "DVDD",
+      "type": "power_in",
+      "notes": "Digital supply, 3.0-3.6 V (3.3 V). Bypass to DGND with 0.1 uF"
+    },
+    {
+      "pin": "20",
+      "name": "VDD",
+      "type": "power_in",
+      "notes": "Analog supply, 3.0-3.6 V (3.3 V). Bypass to GND1 with 0.1 uF"
+    }
+  ],
+  "decoupling": [
+    {
+      "pins": [
+        "VDD"
+      ],
+      "value": "100nF",
+      "placement": "VDD (pin 20) to GND1 (pin 16)",
+      "notes": "PDF p.8 VDD: 'Bypass to GND1 with a 0.1uF bypass capacitor'; p.21 Power-Supply Decoupling: high-quality ceramic SMD. No bulk value stated."
+    },
+    {
+      "pins": [
+        "DVDD"
+      ],
+      "value": "100nF",
+      "placement": "DVDD (pin 19) to DGND (pin 15)",
+      "notes": "PDF p.8 DVDD: 'Bypass to DGND with a 0.1uF bypass capacitor'; p.21 Power-Supply Decoupling."
+    }
+  ],
+  "pin_requirements": [
+    {
+      "id": "CVDD",
+      "pin": "VDD",
+      "to": "GND1",
+      "kinds": [
+        "C"
+      ],
+      "value": "100n",
+      "source": "Maxim MAX31865 19-6478 Rev 3 (7/15) p.8 Pin Description VDD: 'Bypass to GND1 with a 0.1uF bypass capacitor.'"
+    },
+    {
+      "id": "CDVDD",
+      "pin": "DVDD",
+      "to": "DGND",
+      "kinds": [
+        "C"
+      ],
+      "value": "100n",
+      "source": "Maxim MAX31865 19-6478 Rev 3 (7/15) p.8 Pin Description DVDD: 'Bypass to DGND with a 0.1uF bypass capacitor.'"
+    },
+    {
+      "id": "RREF",
+      "pin": "REFIN+",
+      "to": "REFIN-",
+      "kinds": [
+        "R"
+      ],
+      "value": "400",
+      "min": 350,
+      "max": 10000,
+      "source": "Maxim MAX31865 19-6478 Rev 3 (7/15) p.8 REFIN+/REFIN-: 'Connect the reference resistor between REFIN+ and REFIN-'; p.2 Recommended DC Operating Conditions RREF 350 to 10k ohm; p.20-21 Table 9 example for PT100 uses 400 ohm RREF."
+    },
+    {
+      "id": "CI",
+      "pin": "RTDIN+",
+      "to": "RTDIN-",
+      "kinds": [
+        "C"
+      ],
+      "value": "100n",
+      "source": "Maxim MAX31865 19-6478 Rev 3 (7/15) p.1 and p.24 Typical Application Circuits: CI across RTDIN+/RTDIN-, 'CI = 10nF FOR 1kohm RTD, 100nF FOR 100ohm RTD' (this board: PT100)."
+    }
+  ],
+  "exposed_pad": {
+    "present": true,
+    "connect_to": "GND1"
+  },
+  "layout_notes": [
+    "EP (bottom of TQFN) connects to GND1 (p.8). EP land size, paste apertures and thermal vias are not in this PDF: Maxim land pattern 90-0010 (p.25).",
+    "Decouple VDD and DVDD each with 0.1 uF high-quality ceramic SMD capacitors (p.8, p.21).",
+    "GND2 connects to GND1; DGND is the digital ground (p.8). VDD is rated to GND1 and DVDD to DGND (p.2).",
+    "REFIN+ ties to BIAS, ISENSOR ties to REFIN-, RREF between REFIN+ and REFIN- (p.8).",
+    "4-wire PT100 (p.1 circuit): FORCE+ and FORCE- to the outer RTD leads, RTDIN+ and RTDIN- to the sense leads, FORCE2 to ground, CI = 100 nF across RTDIN+/RTDIN-. Cable resistance up to 50 ohm per lead (p.2).",
+    "Optional: 10 Mohm from RTDIN+ to BIAS makes a broken RTDIN+ lead read full scale in 3/4-wire setups; otherwise that fault can go undetected and readings depend on PCB layout and noise (p.21).",
+    "BIAS startup and input RC settling: wait at least 10.5 time constants of the input RC network for 15-bit settling (p.4 note 4).",
+    "SDO goes high-Z when CS is high, so the SPI bus can be shared; SCLK up to 5 MHz, either polarity (p.4-5)."
+  ],
+  "abs_max": [
+    {
+      "param": "VDD to GND1",
+      "value": "-0.3 to +4.0",
+      "unit": "V"
+    },
+    {
+      "param": "DVDD to DGND",
+      "value": "-0.3 to +4.0",
+      "unit": "V"
+    },
+    {
+      "param": "BIAS, REFIN+, REFIN-, ISENSOR",
+      "value": "-0.3 to (VDD+0.3)",
+      "unit": "V"
+    },
+    {
+      "param": "FORCE+, FORCE2, FORCE-, RTDIN+, RTDIN- to GND1",
+      "value": "-50 to +50",
+      "unit": "V"
+    },
+    {
+      "param": "All digital pins to DGND",
+      "value": "-0.3 to (DVDD+0.3)",
+      "unit": "V"
+    },
+    {
+      "param": "Continuous power dissipation TQFN (TA=+70 C, derate 34.5 mW/C)",
+      "value": 2758.6,
+      "unit": "mW"
+    },
+    {
+      "param": "ESD HBM (all pins)",
+      "value": "+-2000",
+      "unit": "V"
+    },
+    {
+      "param": "Operating temperature",
+      "value": "-40 to +125",
+      "unit": "C"
+    },
+    {
+      "param": "Junction temperature",
+      "value": 150,
+      "unit": "C"
+    },
+    {
+      "param": "Storage temperature",
+      "value": "-65 to +150",
+      "unit": "C"
+    },
+    {
+      "param": "Soldering temperature (reflow)",
+      "value": 260,
+      "unit": "C"
+    }
+  ],
+  "pin_ratings": [
+    {
+      "pins": [
+        "VDD"
+      ],
+      "kind": "voltage",
+      "level": "abs_max",
+      "min": -0.3,
+      "max": 4.0,
+      "ref": "GND1",
+      "source": "PDF p.2 Absolute Maximum Ratings: VDD relative to GND1 -0.3 to +4.0 V"
+    },
+    {
+      "pins": [
+        "DVDD"
+      ],
+      "kind": "voltage",
+      "level": "abs_max",
+      "min": -0.3,
+      "max": 4.0,
+      "ref": "DGND",
+      "source": "PDF p.2 Absolute Maximum Ratings: DVDD relative to DGND -0.3 to +4.0 V"
+    },
+    {
+      "pins": [
+        "VDD"
+      ],
+      "kind": "voltage",
+      "level": "recommended",
+      "min": 3.0,
+      "max": 3.6,
+      "ref": "GND1",
+      "source": "PDF p.2 Recommended DC Operating Conditions: VDD 3.0-3.6 V"
+    },
+    {
+      "pins": [
+        "DVDD"
+      ],
+      "kind": "voltage",
+      "level": "recommended",
+      "min": 3.0,
+      "max": 3.6,
+      "ref": "DGND",
+      "source": "PDF p.2 Recommended DC Operating Conditions: DVDD 3.0-3.6 V"
+    },
+    {
+      "pins": [
+        "BIAS",
+        "REFIN+",
+        "REFIN-",
+        "ISENSOR"
+      ],
+      "kind": "voltage",
+      "level": "abs_max",
+      "min": -0.3,
+      "max": "VDD+0.3",
+      "source": "PDF p.2 Absolute Maximum Ratings: BIAS, REFIN+, REFIN-, ISENSOR -0.3 V to (VDD+0.3 V)"
+    },
+    {
+      "pins": [
+        "FORCE+",
+        "FORCE2",
+        "FORCE-",
+        "RTDIN+",
+        "RTDIN-"
+      ],
+      "kind": "voltage",
+      "level": "abs_max",
+      "min": -50,
+      "max": 50,
+      "ref": "GND1",
+      "source": "PDF p.2 Absolute Maximum Ratings: FORCE+, FORCE2, FORCE-, RTDIN+, RTDIN- relative to GND1 -50 to +50 V (p.8: protected to +-45 V)"
+    },
+    {
+      "pins": [
+        "FORCE+",
+        "FORCE2",
+        "FORCE-",
+        "RTDIN+",
+        "RTDIN-"
+      ],
+      "kind": "voltage",
+      "level": "recommended",
+      "min": 0,
+      "max": "BIAS",
+      "source": "PDF p.2 Recommended DC Operating Conditions: analog voltages, normal conversion results 0 to VBIAS"
+    },
+    {
+      "pins": [
+        "SDI",
+        "SCLK",
+        "CS",
+        "SDO",
+        "DRDY"
+      ],
+      "kind": "voltage",
+      "level": "abs_max",
+      "min": -0.3,
+      "max": "DVDD+0.3",
+      "ref": "DGND",
+      "source": "PDF p.2 Absolute Maximum Ratings: all digital pins relative to DGND -0.3 V to (VDVDD+0.3 V)"
+    },
+    {
+      "pins": [
+        "SDI",
+        "SCLK",
+        "CS"
+      ],
+      "kind": "voltage",
+      "level": "recommended",
+      "min": -0.3,
+      "max": "DVDD+0.3",
+      "ref": "DGND",
+      "source": "PDF p.2 Recommended DC Operating Conditions: VIL -0.3 to 0.3xVDVDD, VIH 0.7xVDVDD to VDVDD+0.3"
+    },
+    {
+      "pins": [
+        "BIAS"
+      ],
+      "kind": "current",
+      "level": "recommended",
+      "min": 0.0002,
+      "max": 0.00575,
+      "source": "PDF p.3 Electrical Characteristics: bias voltage output current 0.2 to 5.75 mA"
+    }
+  ]
+}

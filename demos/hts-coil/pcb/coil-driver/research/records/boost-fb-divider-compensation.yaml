@@ -1,0 +1,48 @@
+id: boost-fb-divider-compensation
+classes: [feedback]
+applies:
+  topologies: [boost]
+  packages: []
+  interfaces: []
+  parts: []
+rule:
+  enforced_by: null
+  divider: R_top = R_bot * (VOUT/VFB - 1)
+  divider_current_min: 100 x IFB for under 1% error (TI DS floor about 50 uA)
+  sense_point: VOUT at the output cap, routed away from SW
+  comp_network: per datasheet table / equation for the chosen L, fs, VOUT, VIN
+prose: >
+  Set VOUT with R_top = R_bot*(VOUT/VFB - 1). Divider current: at least
+  100 x the FB input bias current to hold the bias error under 1% (SLVA372D
+  p5); the TPS61085 datasheet asks for at least 50 uA (R2 around 18 kohm,
+  about 70 uA) (p12). Microchip shows the opposite trade for the MCP1661
+  input: megohm dividers (1.05 M / 120 k for 12 V) cut no-load and shutdown
+  current but raise noise and error; low values are more accurate and
+  quieter at a power cost (AN2085 p4). The two vendors disagree on the
+  default only because their goals differ; pick by whether battery idle
+  current or accuracy/noise matters. Route the sense from the VOUT pour (at
+  C_OUT) to the divider as a separate trace, and keep the divider, COMP
+  network and soft-start cap on the control side of the IC away from SW
+  (TPS61085 Fig 22 p19: dashed FB sense from VOUT to the divider below the
+  IC). Current-mode parts with an external COMP pin need the R/C from the
+  datasheet: TPS61085 standard 13 k / 3.3 nF, Table 5 gives 51 k / 1.1 nF
+  for 1.2 MHz, 3.3 uH, 5 V in, 12 V out, with Rcomp under 120 k and Ccomp
+  over 820 pF (p12). Re-check compensation whenever L or C_OUT changes.
+sources:
+  - {file: research/sources/slva372d.pdf, page: 5, note: "Output voltage setting: resistive divider, current through divider at least 100 x FB bias current for under 1% error"}
+  - {file: research/sources/tps61085.pdf, page: 12, note: "FB divider at least 50 uA, R2 about 18k (about 70 uA), R1 = R2(VS/VFB - 1); COMP 13k/3.3 nF standard; eq 9; Rcomp under 120k, Ccomp over 820 pF; Table 5 1.2 MHz 3.3 uH VS 12 V VIN 5 V gives 51k / 1.1 nF"}
+  - {file: research/sources/00002085a.pdf, page: 4, note: "Feedback resistors: eq 7 RT = RB(VOUT/VFB - 1), VFB 1.227 V; high values cut no-load and shutdown current but add noise, low values more accurate and quieter but lossier; Table 5 12 V row 1050k / 120k"}
+  - {file: research/sources/tps61085.pdf, page: 19, note: "Fig 22: FB divider and COMP R/C below the IC on control copper; dashed FB sense trace from the VOUT pour to the divider"}
+status: active
+origin: research:block-boost-1
+level: topology
+envelope:
+  integration_kind: {in: [integrated-fet]}
+envelope_note: >
+  Bounded by integration: the COMP values and divider floors are those of
+  monolithic current-mode boost ICs with an FB pin; a controller with an
+  external FET adds a current-sense path and slope compensation that these
+  sources do not cover. The divider equation itself holds for any VOUT.
+maturity: verified
+generalizes: []
+verification: {by: "second-reader", date: "2026-12-14", note: "SLVA372D p5 eq 9 divider current >= 100 x IFB gives <1% error, eq 10-11 R2/R1; TPS61085 p12 s9.2.2.4 min 50 uA, R2 = VFB/70 uA ~ 18k, R1 = R2(VS/VFB-1), s9.2.2.5 13k/3.3nF standard, eq 9, RCOMP<120k CCOMP>820pF, Table 5 1.2 MHz 3.3 uH 12 V 5 V row 51k/1.1nF; AN2085 p4 eq 7 RT=RB(VOUT/VFB-1) VFB 1.227 V, high vs low resistor trade, Table 5 12 V 1050k/120k; p19 Fig 22 dashed FB sense from VOUT pour to divider below IC. All match."}

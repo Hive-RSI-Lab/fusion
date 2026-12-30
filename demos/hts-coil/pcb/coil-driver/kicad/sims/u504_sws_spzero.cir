@@ -1,0 +1,138 @@
+* u504_sws_spzero: U504 SW_SENSE (Q3 gate on/off sense) and SP_ZERO (setpoint at
+*   zero, arms RESET) windows, with the REF_BUF_2V5 buffer U505B and the U511
+*   Schmitt pair that feeds SP_ZERO_D to the U506 latch D input.
+* source netlist: kicad/coil-driver.net (sim_run --fragment, refs as below)
+*   U504 TLV7022: OUTA=/SW_SENSE, INA+=/safety/SWS_P, INA-=/safety/REF_1V25,
+*     OUTB=/safety/SP_ZERO, INB+=/safety/SPZ_P, INB-=/DAC_VOUT, VCC=+5V_A, VEE=GND
+*   R530 30k /Q3G-SWS_DIV; R531 10k SWS_DIV-GND; R532 10k SWS_DIV-SWS_P;
+*   R533 1M SWS_P-/SW_SENSE; R534 10k REF_BUF_2V5-REF_1V25; R535 10k REF_1V25-GND;
+*   R536 10k +3V3-/SW_SENSE (ESP input U201.30 IO37, boundary 5 pF)
+*   R539 100k REF_BUF_2V5-REF_SPZ; R540 1.8k REF_SPZ-GND; R537 1k REF_SPZ-SPZ_P;
+*   R538 1M SPZ_P-SP_ZERO; R541 10k +3V3-SP_ZERO
+*   U511 74LVC2G14: 1A=SP_ZERO, 1Y=2A=SP_ZERO_I, 2Y=SP_ZERO_D (U506 D, boundary 5 pF)
+*   U505B OPA2333: INB+=REF_2V5, INB-=OUTB=/safety/REF_BUF_2V5
+*   /Q3G: J603.3 (off-board Q3 gate), R418 10 ohm from the gate driver, R419 10k
+*     to GND (boundary: the driver is a ramp source behind R418)
+*   /DAC_VOUT: U401 MCP4725 VOUT (boundary: ramp source, 1 ohm), R403 1k to the
+*     clamp (loop side, not modelled); SP_ZERO senses DAC_VOUT before R403
+*     (ledger safety-sp-zero, loop.yaml dac-clamp note).
+* rename map (sim_run --fragment): +3V3 -> P3V3, +5V_A -> P5V_A, /Q3G -> N_Q3G,
+*   /SW_SENSE -> N_SW_SENSE, /DAC_VOUT -> N_DAC_VOUT, /safety/X -> N_SAFETY_X,
+*   REF_2V5 -> REF_2V5, GND -> 0
+* covers: U504 U505 U511 R530 R531 R532 R533 R534 R535 R536 R537 R538 R539 R540 R541
+* design intent (ledger design/calcs.d/safety.yaml):
+*   safety-sw-sense-div: Q3G/4 into U504A; 12.6 V gives 3.15 V, under 4.8 V.
+*   safety-sw-sense-thr: REF_1V25 1.2-1.3 V, so SW_SENSE reports on with Q3G
+*     above about 4.8 V (and under 5.2 V nominal band centre).
+*   safety-hyst-sws: 10k/1M from the 3.3 V pull-up: 20-80 mV at the comparator
+*     (0.08-0.32 V at Q3G).
+*   safety-sp-zero: REF_SPZ 44.2 mV (R540 1.8k since the P4 re-review W1);
+*     SP_ZERO high while DAC_VOUT is under it; 32.8 mV min (TLV7022 8 mV offset
+*     plus the MCP4725 worst code-0 output 24.75 mV), 50 mV max (0.72 A).
+*   safety-hyst-spz: 1k/1M: 2-10 mV band.
+*   requirements.md line 68: RESET clears only while the setpoint is zero;
+*   line 72: clean logic edges.
+* stimulus: Q3G 0 -> 12.6 V from 0.5 to 3.5 ms, held to 4 ms, back to 0 at 7 ms,
+*   with 50 mV pk 200 kHz ringing. DAC_VOUT 0 -> 100 mV from 0.5 to 6.5 ms, held,
+*   down to -15 mV at 14.5 ms (below 0 only so the release point can be read in
+*   every tolerance corner; the MCP4725 cannot go under 0 V), back to 0 at
+*   15.5 ms; 1 mV pk 100 kHz noise (about one LSB at 5 V / 4096).
+* model provenance: all generic, agent-authored, no vendor model.
+*   TLV7022 channel: as u501_coil_window (TI ZHCSGK4E: VIO +/-8 mV max, VHYS
+*     2/9/15 mV, tPHL 310 ns typ, VOL 350 mV at 3 mA -> 117 ohm), 2 pF inputs.
+*   OPA2333 (U505B): ideal VCVS gain 1e6, offset vos5b +/-10 uV (SBOS351).
+*   74LVC2G14: as u501_coil_window (VT+ 1.76 V, VT- 1.04 V at 3.3 V).
+*   MCP4725 zero-code output: not modelled (UNVERIFIED, no number in the ledger).
+* tolerance sidecar: wca over the 1 % resistors, REF3325 0.15 %, TLV7022
+*   offset and hysteresis per channel, OPA2333 offset.
+.options reltol=1e-4
+* Comparator and OPA terms ride on *_k scale params centred on 100 with tol 0.01
+*   k=99..101 -> vos -8..+8 mV, vh 2..15 mV, vos5b -10..+10 uV.
+.param vref=2.5 tol_vref=0.0015
+.param vosa_k=100 tol_vosa_k=0.01
+.param vosb_k=100 tol_vosb_k=0.01
+.param vha_k=100 tol_vha_k=0.01
+.param vhb_k=100 tol_vhb_k=0.01
+.param vos5b_k=100 tol_vos5b_k=0.01
+
+.subckt tlv7022ch inp inn out vee params: vos=0 vh=9m
+Cinp inp vee 2p
+Cinn inn vee 2p
+Bdec sraw vee V={0.5+0.5*tanh(5e3*(V(inp)-V(inn)-vos+vh*(V(s)-0.5)))}
+Rs sraw s 1k
+Cs s vee 0.65n
+Bout out vee I={(0.5+0.5*tanh(20*(0.5-V(s))))*V(out,vee)/117}
+.ends
+
+.subckt lvc14 a y vcc gnd
+Cin a gnd 3.5p
+Bdec sraw gnd V={0.5+0.5*tanh(200*(V(a)-1.04-0.72*(1-V(s))))}
+Rs sraw s 1k
+Cs s gnd 3p
+By y gnd V={V(vcc)*(1-V(s))}
+.ends
+
+VP5 P5V_A 0 DC 5.0
+VP3 P3V3 0 DC 3.3
+Vref REF_2V5 0 DC {vref}
+
+Eu505b N_SAFETY_REF_BUF_2V5 0 VALUE={1e6*(V(REF_2V5)+(vos5b_k-100)*10u-V(N_SAFETY_REF_BUF_2V5))}
+
+* Q3 gate drive (behind R418) and DAC output
+Bdrv QDRV 0 V={PWL(time, 0,0, 0.5m,0, 3.5m,12.6, 4m,12.6, 7m,0, 16m,0) + 50m*sin(1.2566371e6*time)*(time>0.5m)*(time<7m)}
+R418 QDRV N_Q3G 10
+R419 N_Q3G 0 10k
+Bdac DACS 0 V={PWL(time, 0,0, 0.5m,0, 6.5m,100m, 7m,100m, 14.5m,-15m, 15m,-15m, 15.5m,0, 16m,0) + 1m*sin(6.2831853e5*time)*(time>0.5m)*(time<15m)}
+Rdac DACS N_DAC_VOUT 1
+
+* SW_SENSE
+R530 N_Q3G N_SAFETY_SWS_DIV 30k ; 1%
+R531 N_SAFETY_SWS_DIV 0 10k ; 1%
+R532 N_SAFETY_SWS_DIV N_SAFETY_SWS_P 10k ; 1%
+R533 N_SAFETY_SWS_P N_SW_SENSE 1meg ; 1%
+R534 N_SAFETY_REF_BUF_2V5 N_SAFETY_REF_1V25 10k ; 1%
+R535 N_SAFETY_REF_1V25 0 10k ; 1%
+R536 P3V3 N_SW_SENSE 10k ; 1%
+XU504A N_SAFETY_SWS_P N_SAFETY_REF_1V25 N_SW_SENSE 0 tlv7022ch vos={(vosa_k-100)*8m} vh={8.5m+(vha_k-100)*6.5m}
+Cio N_SW_SENSE 0 5p
+
+* SP_ZERO
+R539 N_SAFETY_REF_BUF_2V5 N_SAFETY_REF_SPZ 100k ; 1%
+R540 N_SAFETY_REF_SPZ 0 1.8k ; 1%
+R537 N_SAFETY_REF_SPZ N_SAFETY_SPZ_P 1k ; 1%
+R538 N_SAFETY_SPZ_P N_SAFETY_SP_ZERO 1meg ; 1%
+R541 P3V3 N_SAFETY_SP_ZERO 10k ; 1%
+XU504B N_SAFETY_SPZ_P N_DAC_VOUT N_SAFETY_SP_ZERO 0 tlv7022ch vos={(vosb_k-100)*8m} vh={8.5m+(vhb_k-100)*6.5m}
+XU511A N_SAFETY_SP_ZERO N_SAFETY_SP_ZERO_I P3V3 0 lvc14
+XU511B N_SAFETY_SP_ZERO_I N_SAFETY_SP_ZERO_D P3V3 0 lvc14
+Cd N_SAFETY_SP_ZERO_D 0 5p
+
+.tran 1u 16m 0 1u
+
+* SW_SENSE: on while Q3G rises, off while it falls (V at Q3G)
+.meas tran sws_on_v FIND v(n_q3g) WHEN v(n_sw_sense)=1.65 RISE=1
+.meas tran sws_off_v FIND v(n_q3g) WHEN v(n_sw_sense)=1.65 FALL=1
+.meas tran sws_hyst_v param='sws_on_v-sws_off_v'
+.meas tran sws_mid_v param='(sws_on_v+sws_off_v)/2'
+.meas tran t_sr1 WHEN v(n_sw_sense)=1.65 RISE=1
+.meas tran t_sf1 WHEN v(n_sw_sense)=1.65 FALL=1
+.meas tran sws_gap_ms param='(t_sf1-t_sr1)*1000'
+.meas tran sws_div_v FIND v(n_safety_sws_div) AT=3.9m
+.meas tran sws_lo_v FIND v(n_sw_sense) AT=0.4m
+.meas tran sws_hi_v FIND v(n_sw_sense) AT=3.9m
+* SP_ZERO: falls as DAC_VOUT rises past the zero band, back high on the way down (mV)
+.meas tran spz_off_v FIND v(n_dac_vout) WHEN v(n_safety_sp_zero)=1.65 FALL=1
+.meas tran spz_on_v FIND v(n_dac_vout) WHEN v(n_safety_sp_zero)=1.65 RISE=1
+.meas tran spz_off_mv param='spz_off_v*1000'
+.meas tran spz_on_mv param='spz_on_v*1000'
+.meas tran spz_band_mv param='(spz_off_v-spz_on_v)*1000'
+.meas tran t_zf1 WHEN v(n_safety_sp_zero)=1.65 FALL=1
+.meas tran t_zr1 WHEN v(n_safety_sp_zero)=1.65 RISE=1
+.meas tran t_df1 WHEN v(n_safety_sp_zero_d)=1.65 FALL=1
+.meas tran t_dr1 WHEN v(n_safety_sp_zero_d)=1.65 RISE=1
+.meas tran spz_gap_ms param='(t_zr1-t_zf1)*1000'
+.meas tran spzd_gap_ms param='(t_dr1-t_df1)*1000'
+.meas tran spzd_delay_us param='(t_df1-t_zf1)*1e6'
+.meas tran spzd_hi_v FIND v(n_safety_sp_zero_d) AT=0.4m
+.meas tran spzd_lo_v FIND v(n_safety_sp_zero_d) AT=6.9m
+.end

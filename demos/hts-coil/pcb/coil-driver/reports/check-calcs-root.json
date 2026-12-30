@@ -1,0 +1,1733 @@
+{
+ "script": "check_calcs",
+ "status": "pass",
+ "board": "coil-driver.net",
+ "counts": {
+  "total": 2,
+  "by_severity": {
+   "info": 2
+  },
+  "by_source": {
+   "check_calcs": 2
+  }
+ },
+ "violations": [
+  {
+   "check": "check_calcs",
+   "severity": "info",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [],
+   "msg": "coil-fast-aa: settle_headroom = -0.9963 below 0, a headroom (margin -99.6%); override: The 10 nF hold cap at the ESP pin is about 5000x the SAR sample cap (~2 pF), so the sample is charge-shared from the cap, not settled through the 6k: the error is 2p/10n = 2e-4 (0.8 LSB at 12 bit). COIL_FAST is a trend and trip-capture channel; the hardware window comparator, not this ADC path, does the coil trip.",
+   "source": "check_calcs",
+   "items": [
+    {
+     "msg": "coil-fast-aa: settle_headroom = -0.9963 below 0, a headroom (margin -99.6%); override: The 10 nF hold cap at the ESP pin is about 5000x the SAR sample cap (~2 pF), so the sample is charge-shared from the cap, not settled through the 6k: the error is 2p/10n = 2e-4 (0.8 LSB at 12 bit). COIL_FAST is a trend and trip-capture channel; the hardware window comparator, not this ADC path, does the coil trip.",
+     "pos": null
+    }
+   ],
+   "kind": "margin_negative",
+   "target": null,
+   "id": "coil-fast-aa",
+   "key": "settle_headroom",
+   "margin": -0.9963007819464386
+  },
+  {
+   "check": "check_calcs",
+   "severity": "info",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [],
+   "msg": "af-coil-fast-aa: settle_headroom = -0.9963 below 0, a headroom (margin -99.6%); override: The 10 nF hold cap at the ESP pin is about 5000x the SAR sample cap (~2 pF), so the sample is charge-shared from the cap, not settled through the 6k: the error is 2p/10n = 2e-4 (0.8 LSB at 12 bit). COIL_FAST is a trend and trip-capture channel; the hardware window comparator, not this ADC path, does the coil trip.",
+   "source": "check_calcs",
+   "items": [
+    {
+     "msg": "af-coil-fast-aa: settle_headroom = -0.9963 below 0, a headroom (margin -99.6%); override: The 10 nF hold cap at the ESP pin is about 5000x the SAR sample cap (~2 pF), so the sample is charge-shared from the cap, not settled through the 6k: the error is 2p/10n = 2e-4 (0.8 LSB at 12 bit). COIL_FAST is a trend and trip-capture channel; the hardware window comparator, not this ADC path, does the coil trip.",
+     "pos": null
+    }
+   ],
+   "kind": "margin_negative",
+   "target": null,
+   "id": "af-coil-fast-aa",
+   "key": "settle_headroom",
+   "margin": -0.9963007819464386
+  }
+ ],
+ "ledger": [
+  "design/calcs.yaml",
+  "design/calcs.d/analog_front.yaml",
+  "design/calcs.d/io.yaml",
+  "design/calcs.d/loop.yaml",
+  "design/calcs.d/mcu.yaml",
+  "design/calcs.d/power.yaml",
+  "design/calcs.d/safety.yaml"
+ ],
+ "netlist": "kicad/coil-driver.net",
+ "summary": {
+  "entries": 134,
+  "calc_entries": 119,
+  "required": 165,
+  "backed_by_calc": 115,
+  "backed_by_sim": 0,
+  "fixed_or_exempt": 50,
+  "exempt": 0,
+  "missing": 0,
+  "backed_frac": 0.697,
+  "min_margin": -0.9963,
+  "errors": 0,
+  "warnings": 0
+ },
+ "entries": [
+  {
+   "id": "vbus-hotplug",
+   "calc": "hotplug",
+   "margins": {
+    "headroom_v": 1.0
+   },
+   "result": {
+    "zeta": null,
+    "v_peak_v": 5.5,
+    "overshoot": 0.0,
+    "f_ring_hz": 83882.02017414507,
+    "t_peak_s": null,
+    "r_damp_ohm": 0.21122776601683793,
+    "c_bulk_f": 4.7e-05,
+    "r_bulk_opt_ohm": 0.13645880790488324,
+    "headroom_v": 1.0
+   }
+  },
+  {
+   "id": "budget-boost-in",
+   "calc": "rail_input",
+   "margins": {},
+   "result": {
+    "pout_w": 4.800000000000001,
+    "pin_w": 5.647058823529413,
+    "iin_a": 1.1888544891640869,
+    "ploss_w": 0.8470588235294123
+   }
+  },
+  {
+   "id": "budget-3v3-in",
+   "calc": "rail_input",
+   "margins": {},
+   "result": {
+    "pout_w": 1.32,
+    "pin_w": 2.0005,
+    "iin_a": 0.4001,
+    "ploss_w": 0.6805000000000001
+   }
+  },
+  {
+   "id": "budget-5va-in",
+   "calc": "rail_input",
+   "margins": {},
+   "result": {
+    "pout_w": 0.2,
+    "pin_w": 0.48120000000000007,
+    "iin_a": 0.040100000000000004,
+    "ploss_w": 0.28120000000000006
+   }
+  },
+  {
+   "id": "boost-12v",
+   "calc": "boost",
+   "margins": {
+    "ilim_headroom": 0.49196166992187473
+   },
+   "result": {
+    "d": 0.68125,
+    "il_avg_a": 1.254901960784314,
+    "l_for_ripple_h": 6.785888671874999e-06,
+    "l_h": 9.999999999999999e-06,
+    "dil_a": 0.2554687500000001,
+    "il_peak_a": 1.3826363357843139,
+    "iout_max_a": 0.59678466796875,
+    "ilim_headroom": 0.49196166992187473,
+    "dv_out_v": 0.029621515012254906
+   }
+  },
+  {
+   "id": "ldo-3v3",
+   "calc": "ldo",
+   "margins": {
+    "tj_headroom_c": 38.168499999999995,
+    "dropout_headroom_v": 1.5500000000000003
+   },
+   "result": {
+    "pd_w": 0.7805250000000001,
+    "tj_c": 86.8315,
+    "tj_headroom_c": 38.168499999999995,
+    "dropout_headroom_v": 1.5500000000000003
+   }
+  },
+  {
+   "id": "ldo-5va",
+   "calc": "ldo",
+   "margins": {
+    "tj_headroom_c": 23.948000000000008,
+    "dropout_headroom_v": 7.1
+   },
+   "result": {
+    "pd_w": 0.30526,
+    "tj_c": 101.05199999999999,
+    "tj_headroom_c": 23.948000000000008,
+    "dropout_headroom_v": 7.1
+   }
+  },
+  {
+   "id": "ldo-3v3a",
+   "calc": "ldo",
+   "margins": {
+    "tj_headroom_c": 79.8,
+    "dropout_headroom_v": 1.4000000000000001
+   },
+   "result": {
+    "pd_w": 0.026000000000000002,
+    "tj_c": 45.2,
+    "tj_headroom_c": 79.8,
+    "dropout_headroom_v": 1.4000000000000001
+   }
+  },
+  {
+   "id": "heater-ptc",
+   "calc": "fuse",
+   "margins": {
+    "headroom": 0.08749999999999991
+   },
+   "result": {
+    "i_allowed_a": 0.54375,
+    "headroom": 0.08749999999999991
+   }
+  },
+  {
+   "id": "hall-led-3v3",
+   "calc": "led_r",
+   "margins": {},
+   "result": {
+    "r_for_i_ohm": 649.9999999999999,
+    "i_a": 0.0019117647058823526,
+    "p_r_w": 0.002485294117647058,
+    "i_err": -0.044117647058823706
+   }
+  },
+  {
+   "id": "shunt-x40",
+   "calc": "shunt",
+   "margins": {
+    "headroom": 0.12621978265690847
+   },
+   "result": {
+    "v_drop_v": 0.07200000000000001,
+    "p_w": 3.456,
+    "v_amp_out_v": 2.8857600000000003,
+    "ifs_a": 54.05854956753161,
+    "headroom": 0.12621978265690847,
+    "r_for_fs_ohm": 0.0016893296739853626
+   }
+  },
+  {
+   "id": "opamp-x40",
+   "calc": "opamp",
+   "margins": {
+    "swing_headroom_v": 0.21409485637942632,
+    "bw_headroom": 7.519927801356163
+   },
+   "result": {
+    "gain": -40.08016032064128,
+    "noise_gain": 41.08016032064128,
+    "bw_hz": 8519.927801356163,
+    "bw_headroom": 7.519927801356163,
+    "vout_pk_v": 2.885771543086172,
+    "swing_headroom_v": 0.3642284569138279,
+    "fpbw_hz": 0.008824257400317309
+   }
+  },
+  {
+   "id": "ref-x1p4",
+   "calc": "opamp",
+   "margins": {
+    "bw_headroom": 25212.980028530674,
+    "swing_headroom_v": 1.47970297029703
+   },
+   "result": {
+    "gain": 1.388118811881188,
+    "noise_gain": 1.388118811881188,
+    "bw_hz": 252139.80028530673,
+    "bw_headroom": 25212.980028530674,
+    "vout_pk_v": 3.4702970297029703,
+    "swing_headroom_v": 1.47970297029703,
+    "fpbw_hz": 0.00733792833199723
+   }
+  },
+  {
+   "id": "coil-fast",
+   "calc": "divider",
+   "margins": {
+    "vout_max_v": 0.024531581997295698
+   },
+   "result": {
+    "vout_v": 3.0,
+    "vout_min_v": 2.975951903807615,
+    "vout_max_v": 3.0239520958083834,
+    "i_a": 0.0002,
+    "r_thevenin_ohm": 6000.0
+   }
+  },
+  {
+   "id": "coil-fast-aa",
+   "calc": "antialias",
+   "margins": {
+    "settle_headroom": -0.9963007819464386
+   },
+   "result": {
+    "fc_hz": 2652.5823848649225,
+    "nyquist_hz": 10000.0,
+    "atten_nyquist_db": -11.821928927044215,
+    "fc_over_nyquist": 0.26525823848649227,
+    "t_settle_s": 0.0005406548008367573,
+    "settle_headroom": -0.9963007819464386
+   }
+  },
+  {
+   "id": "hall-div",
+   "calc": "divider",
+   "margins": {
+    "vout_max_v": 0.046299116661590034
+   },
+   "result": {
+    "vout_v": 2.325,
+    "vout_min_v": 2.313316582914573,
+    "vout_max_v": 2.3365671641791046,
+    "i_a": 7.75e-05,
+    "r_thevenin_ohm": 7500.0
+   }
+  },
+  {
+   "id": "vbat-div",
+   "calc": "divider",
+   "margins": {
+    "vout_max_v": 0.11254212806933075
+   },
+   "result": {
+    "vout_v": 2.7375,
+    "vout_min_v": 2.723743718592965,
+    "vout_max_v": 2.7511194029850747,
+    "i_a": 9.125e-06,
+    "r_thevenin_ohm": 75000.0
+   }
+  },
+  {
+   "id": "sw-sense",
+   "calc": "divider",
+   "margins": {},
+   "result": {
+    "vout_v": 3.0,
+    "vout_min_v": 2.955223880597015,
+    "vout_max_v": 3.0452261306532664,
+    "i_a": 0.0003,
+    "r_thevenin_ohm": 7500.0
+   }
+  },
+  {
+   "id": "sp-zero",
+   "calc": "divider",
+   "margins": {},
+   "result": {
+    "vout_v": 0.024752475247524754,
+    "vout_min_v": 0.02426708500833415,
+    "vout_max_v": 0.02524747525247475,
+    "i_a": 2.4752475247524754e-05,
+    "r_thevenin_ohm": 990.0990099009902
+   }
+  },
+  {
+   "id": "ntc-hs",
+   "calc": "ntc",
+   "margins": {},
+   "result": {
+    "r_lo_ohm": 33620.60372143574,
+    "r_hi_ohm": 697.5197729861881,
+    "v_lo_v": 2.276547532585169,
+    "v_25_v": 1.8796992481203008,
+    "v_hi_v": 0.4362203394838581,
+    "slope_lo_v_per_c": 0.010772752363170213,
+    "slope_hi_v_per_c": 0.01021568667737921,
+    "rbias_best_ohm": 3588.182581929083,
+    "i_max_a": 0.0006253877759139824,
+    "counts_per_c_min": 16.737381052218097
+   }
+  },
+  {
+   "id": "ntc-open",
+   "calc": "divider",
+   "margins": {},
+   "result": {
+    "vout_v": 2.34375,
+    "vout_min_v": 2.340794451450189,
+    "vout_max_v": 2.346654275092937,
+    "i_a": 0.00015625,
+    "r_thevenin_ohm": 937.5
+   }
+  },
+  {
+   "id": "wdog-tw",
+   "calc": "rc",
+   "margins": {
+    "tau_s": 0.37625000000000003
+   },
+   "result": {
+    "tau_s": 0.0499,
+    "fc_hz": 3.1894778174728526,
+    "t_s": 0.049883649806578986
+   }
+  },
+  {
+   "id": "reset-debounce",
+   "calc": "rc",
+   "margins": {},
+   "result": {
+    "tau_s": 0.01,
+    "fc_hz": 15.915494309189533,
+    "t_s": 0.009996723408132062
+   }
+  },
+  {
+   "id": "esp-en",
+   "calc": "rc",
+   "margins": {},
+   "result": {
+    "tau_s": 0.01,
+    "fc_hz": 15.915494309189533,
+    "t_s": 0.009996723408132062
+   }
+  },
+  {
+   "id": "shunt-esp-rc",
+   "calc": "rc",
+   "margins": {},
+   "result": {
+    "tau_s": 1e-05,
+    "fc_hz": 15915.494309189537,
+    "t_s": 9.996723408132061e-06
+   }
+  },
+  {
+   "id": "q3-drive",
+   "calc": "gate_drive",
+   "margins": {
+    "i_headroom": 3.166666666666667
+   },
+   "result": {
+    "i_peak_a": 0.96,
+    "t_sw_s": 4.166666666666667e-07,
+    "r_total_ohm": 12.5,
+    "p_drive_w": 2.4000000000000003e-06,
+    "p_rg_w": 1.9200000000000003e-06,
+    "i_headroom": 3.166666666666667
+   }
+  },
+  {
+   "id": "i2c-dac",
+   "calc": "i2c",
+   "margins": {
+    "cb_headroom": 7.0,
+    "rmin_headroom": 1.2758620689655173,
+    "rmax_headroom": 2.2187805113569303
+   },
+   "result": {
+    "rp_min_ohm": 966.6666666666666,
+    "rp_max_ohm": 7081.317124985247,
+    "tr_max_s": 3.0000000000000004e-07,
+    "cb_headroom": 7.0,
+    "tr_s": 9.320300000000002e-08,
+    "rmin_headroom": 1.2758620689655173,
+    "rmax_headroom": 2.2187805113569303
+   }
+  },
+  {
+   "id": "af-ina1-gain",
+   "calc": "opamp",
+   "margins": {
+    "gain": 0.009802960494069183,
+    "bw_headroom": 2.4996534996535
+   },
+   "result": {
+    "gain": 100.00990099009901,
+    "noise_gain": 100.00990099009901,
+    "bw_hz": 3499.6534996534997,
+    "bw_headroom": 2.4996534996535
+   }
+  },
+  {
+   "id": "af-ina2-gain",
+   "calc": "opamp",
+   "margins": {
+    "gain": 0.009802960494069183,
+    "bw_headroom": 2.4996534996535
+   },
+   "result": {
+    "gain": 100.00990099009901,
+    "noise_gain": 100.00990099009901,
+    "bw_hz": 3499.6534996534997,
+    "bw_headroom": 2.4996534996535
+   }
+  },
+  {
+   "id": "af-tap-p",
+   "calc": "led_r",
+   "margins": {
+    "i_a": 0.37,
+    "p_headroom": 24.195263290501384
+   },
+   "result": {
+    "r_for_i_ohm": 6300.0,
+    "i_a": 0.00063,
+    "p_r_w": 0.003969,
+    "i_err": -0.37,
+    "p_headroom": 24.195263290501384
+   }
+  },
+  {
+   "id": "af-tap-ct",
+   "calc": "led_r",
+   "margins": {
+    "i_a": 0.37,
+    "p_headroom": 24.195263290501384
+   },
+   "result": {
+    "r_for_i_ohm": 6300.0,
+    "i_a": 0.00063,
+    "p_r_w": 0.003969,
+    "i_err": -0.37,
+    "p_headroom": 24.195263290501384
+   }
+  },
+  {
+   "id": "af-tap-n",
+   "calc": "led_r",
+   "margins": {
+    "i_a": 0.37,
+    "p_headroom": 24.195263290501384
+   },
+   "result": {
+    "r_for_i_ohm": 6300.0,
+    "i_a": 0.00063,
+    "p_r_w": 0.003969,
+    "i_err": -0.37,
+    "p_headroom": 24.195263290501384
+   }
+  },
+  {
+   "id": "af-coil-fast",
+   "calc": "divider",
+   "margins": {
+    "vout_max_v": 0.024531581997295698
+   },
+   "result": {
+    "vout_v": 3.0,
+    "vout_min_v": 2.975951903807615,
+    "vout_max_v": 3.0239520958083834,
+    "i_a": 0.0002,
+    "r_thevenin_ohm": 6000.0
+   }
+  },
+  {
+   "id": "af-coil-fast-aa",
+   "calc": "antialias",
+   "margins": {
+    "fc_hz": 0.4694835230270155,
+    "settle_headroom": -0.9963007819464386
+   },
+   "result": {
+    "fc_hz": 2652.5823848649225,
+    "nyquist_hz": 10000.0,
+    "atten_nyquist_db": -11.821928927044215,
+    "fc_over_nyquist": 0.26525823848649227,
+    "t_settle_s": 0.0005406548008367573,
+    "settle_headroom": -0.9963007819464386
+   }
+  },
+  {
+   "id": "af-hall-div",
+   "calc": "divider",
+   "margins": {
+    "vout_max_v": 0.046299116661590034
+   },
+   "result": {
+    "vout_v": 2.325,
+    "vout_min_v": 2.313316582914573,
+    "vout_max_v": 2.3365671641791046,
+    "i_a": 7.75e-05,
+    "r_thevenin_ohm": 7500.0
+   }
+  },
+  {
+   "id": "af-vref-mon",
+   "calc": "led_r",
+   "margins": {
+    "i_a": 0.75
+   },
+   "result": {
+    "r_for_i_ohm": 10000.0,
+    "i_a": 0.00025,
+    "p_r_w": 0.000625,
+    "i_err": 0.0
+   }
+  },
+  {
+   "id": "af-adc2-s1p",
+   "calc": "rc",
+   "margins": {
+    "t_s": 0.2683274638889707,
+    "fc_hz": 0.8553136880982769
+   },
+   "result": {
+    "tau_s": 0.00022,
+    "fc_hz": 723.431559508615,
+    "t_s": 0.0036583626805551466
+   }
+  },
+  {
+   "id": "af-adc2-s1n",
+   "calc": "rc",
+   "margins": {
+    "t_s": 0.2683274638889707,
+    "fc_hz": 0.8553136880982769
+   },
+   "result": {
+    "tau_s": 0.00022,
+    "fc_hz": 723.431559508615,
+    "t_s": 0.0036583626805551466
+   }
+  },
+  {
+   "id": "af-adc2-s2p",
+   "calc": "rc",
+   "margins": {
+    "t_s": 0.2683274638889707,
+    "fc_hz": 0.8553136880982769
+   },
+   "result": {
+    "tau_s": 0.00022,
+    "fc_hz": 723.431559508615,
+    "t_s": 0.0036583626805551466
+   }
+  },
+  {
+   "id": "af-adc2-s2n",
+   "calc": "rc",
+   "margins": {
+    "t_s": 0.2683274638889707,
+    "fc_hz": 0.8553136880982769
+   },
+   "result": {
+    "tau_s": 0.00022,
+    "fc_hz": 723.431559508615,
+    "t_s": 0.0036583626805551466
+   }
+  },
+  {
+   "id": "af-x40-1",
+   "calc": "opamp",
+   "margins": {
+    "swing_headroom_v": 0.21409485637942632,
+    "bw_headroom": 7.519927801356163
+   },
+   "result": {
+    "gain": -40.08016032064128,
+    "noise_gain": 41.08016032064128,
+    "bw_hz": 8519.927801356163,
+    "bw_headroom": 7.519927801356163,
+    "vout_pk_v": 2.885771543086172,
+    "swing_headroom_v": 0.3642284569138279,
+    "fpbw_hz": 0.008824257400317309
+   }
+  },
+  {
+   "id": "af-x40-1-pos",
+   "calc": "opamp",
+   "margins": {
+    "gain": 0.00198803982466915
+   },
+   "result": {
+    "gain": -40.08016032064128,
+    "noise_gain": 41.08016032064128
+   }
+  },
+  {
+   "id": "af-x40-2",
+   "calc": "opamp",
+   "margins": {
+    "swing_headroom_v": 0.21409485637942632,
+    "bw_headroom": 7.519927801356163
+   },
+   "result": {
+    "gain": -40.08016032064128,
+    "noise_gain": 41.08016032064128,
+    "bw_hz": 8519.927801356163,
+    "bw_headroom": 7.519927801356163,
+    "vout_pk_v": 2.885771543086172,
+    "swing_headroom_v": 0.3642284569138279,
+    "fpbw_hz": 0.008824257400317309
+   }
+  },
+  {
+   "id": "af-x40-2-pos",
+   "calc": "opamp",
+   "margins": {
+    "gain": 0.00198803982466915
+   },
+   "result": {
+    "gain": -40.08016032064128,
+    "noise_gain": 41.08016032064128
+   }
+  },
+  {
+   "id": "af-i1-mon",
+   "calc": "rc",
+   "margins": {
+    "gain": 0.018399902554739573
+   },
+   "result": {
+    "tau_s": 1e-05,
+    "fc_hz": 15915.494309189537,
+    "gain": 0.9980319045036448,
+    "gain_db": -0.01711150434458287
+   }
+  },
+  {
+   "id": "af-i2-mon",
+   "calc": "rc",
+   "margins": {
+    "gain": 0.018399902554739573
+   },
+   "result": {
+    "tau_s": 1e-05,
+    "fc_hz": 15915.494309189537,
+    "gain": 0.9980319045036448,
+    "gain_db": -0.01711150434458287
+   }
+  },
+  {
+   "id": "af-x40-supply",
+   "calc": "rc",
+   "margins": {
+    "fc_hz": 0.20422528454052316
+   },
+   "result": {
+    "tau_s": 9.999999999999999e-06,
+    "fc_hz": 15915.494309189537,
+    "gain": 0.15717672547758987,
+    "gain_db": -16.072235265805517
+   }
+  },
+  {
+   "id": "io-heater-ptc",
+   "calc": "fuse",
+   "margins": {
+    "headroom": 0.03571428571428559
+   },
+   "result": {
+    "i_allowed_a": 0.54375,
+    "headroom": 0.03571428571428559
+   }
+  },
+  {
+   "id": "io-heater-gate",
+   "calc": "divider",
+   "margins": {
+    "vout_min_v": 0.05492376464415098
+   },
+   "result": {
+    "vout_v": 2.6373626373626373,
+    "vout_min_v": 2.6373094116103775,
+    "vout_max_v": 2.6374148112246414,
+    "i_a": 2.6373626373626374e-05,
+    "r_thevenin_ohm": 99.9000999000999
+   }
+  },
+  {
+   "id": "io-fan-hold",
+   "calc": "rc",
+   "margins": {
+    "tau_s": 0.5
+   },
+   "result": {
+    "tau_s": 0.001,
+    "fc_hz": 159.15494309189535,
+    "gain": 0.8467330159648304,
+    "gain_db": -1.445070116205287
+   }
+  },
+  {
+   "id": "io-fan-charge",
+   "calc": "rc",
+   "margins": {
+    "tau_s": 0.5
+   },
+   "result": {
+    "tau_s": 1e-06,
+    "fc_hz": 159154.94309189534
+   }
+  },
+  {
+   "id": "io-fan-gate-level",
+   "calc": "divider",
+   "margins": {
+    "vout_min_v": 0.11885853825894799
+   },
+   "result": {
+    "vout_v": 2.237762237762238,
+    "vout_min_v": 2.237717076517896,
+    "vout_max_v": 2.2378065064936354,
+    "i_a": 2.237762237762238e-05,
+    "r_thevenin_ohm": 99.9000999000999
+   }
+  },
+  {
+   "id": "io-vbat-div",
+   "calc": "divider",
+   "margins": {
+    "vout_max_v": 0.11254212806933075
+   },
+   "result": {
+    "vout_v": 2.7375,
+    "vout_min_v": 2.723743718592965,
+    "vout_max_v": 2.7511194029850747,
+    "i_a": 9.125e-06,
+    "r_thevenin_ohm": 75000.0
+   }
+  },
+  {
+   "id": "io-vbat-filter",
+   "calc": "rc",
+   "margins": {
+    "tau_s": 0.85
+   },
+   "result": {
+    "tau_s": 0.007500000000000001,
+    "fc_hz": 21.220659078919375
+   }
+  },
+  {
+   "id": "loop-i2c-pullup",
+   "calc": "i2c",
+   "margins": {
+    "tr_s": 0.6893233333333333,
+    "rmin_headroom": 0.27586206896551735,
+    "cb_headroom": 7.0,
+    "rmax_headroom": 2.2187805113569303
+   },
+   "result": {
+    "rp_min_ohm": 966.6666666666666,
+    "rp_max_ohm": 7081.317124985247,
+    "tr_max_s": 3.0000000000000004e-07,
+    "cb_headroom": 7.0,
+    "tr_s": 9.320300000000002e-08,
+    "rmin_headroom": 1.2758620689655173,
+    "rmax_headroom": 2.2187805113569303
+   }
+  },
+  {
+   "id": "loop-i2c-pullup-scl",
+   "calc": "i2c",
+   "margins": {
+    "tr_s": 0.6893233333333333,
+    "rmin_headroom": 0.27586206896551735,
+    "cb_headroom": 7.0,
+    "rmax_headroom": 2.2187805113569303
+   },
+   "result": {
+    "rp_min_ohm": 966.6666666666666,
+    "rp_max_ohm": 7081.317124985247,
+    "tr_max_s": 3.0000000000000004e-07,
+    "cb_headroom": 7.0,
+    "tr_s": 9.320300000000002e-08,
+    "rmin_headroom": 1.2758620689655173,
+    "rmax_headroom": 2.2187805113569303
+   }
+  },
+  {
+   "id": "loop-dac-load",
+   "calc": "divider",
+   "margins": {
+    "vout_min_v": 0.051461400672812165,
+    "i_a": 0.7835497835497837
+   },
+   "result": {
+    "vout_v": 3.157142857142857,
+    "vout_min_v": 3.1543842020184365,
+    "vout_max_v": 3.1598515722191243,
+    "i_a": 0.00014285714285714284,
+    "r_thevenin_ohm": 956.7099567099567
+   }
+  },
+  {
+   "id": "loop-dac-clamp",
+   "calc": "divider",
+   "margins": {
+    "i_a": 0.7810945273631841,
+    "vout_max_v": 0.3246813663116296
+   },
+   "result": {
+    "vout_v": 0.016417910447761194,
+    "vout_min_v": 0.016094388886152028,
+    "vout_max_v": 0.016747902115471586,
+    "i_a": 0.0032835820895522386,
+    "r_thevenin_ohm": 4.975124378109452
+   }
+  },
+  {
+   "id": "loop-setpoint-div-1",
+   "calc": "divider",
+   "margins": {
+    "vout_v": 0.02328566427673116,
+    "vout_max_v": 0.004657975549327819
+   },
+   "result": {
+    "vout_v": 0.07142533936651584,
+    "vout_min_v": 0.07128585377761504,
+    "vout_max_v": 0.07156509155800334,
+    "i_a": 7.142533936651583e-05,
+    "r_thevenin_ohm": 977.3755656108598
+   }
+  },
+  {
+   "id": "loop-setpoint-div-2",
+   "calc": "divider",
+   "margins": {
+    "vout_v": 0.02328566427673116,
+    "vout_max_v": 0.004657975549327819
+   },
+   "result": {
+    "vout_v": 0.07142533936651584,
+    "vout_min_v": 0.07128585377761504,
+    "vout_max_v": 0.07156509155800334,
+    "i_a": 7.142533936651583e-05,
+    "r_thevenin_ohm": 977.3755656108598
+   }
+  },
+  {
+   "id": "loop-comp-int-1",
+   "calc": "rc",
+   "margins": {
+    "fc_hz": 0.8871241538355352
+   },
+   "result": {
+    "tau_s": 4.7000000000000004e-05,
+    "fc_hz": 3386.2753849339438
+   }
+  },
+  {
+   "id": "loop-comp-zero-1",
+   "calc": "rc",
+   "margins": {
+    "fc_hz": 0.9322744923013212
+   },
+   "result": {
+    "tau_s": 4.7000000000000004e-05,
+    "fc_hz": 3386.2753849339438
+   }
+  },
+  {
+   "id": "loop-comp-int-2",
+   "calc": "rc",
+   "margins": {
+    "fc_hz": 0.8871241538355352
+   },
+   "result": {
+    "tau_s": 4.7000000000000004e-05,
+    "fc_hz": 3386.2753849339438
+   }
+  },
+  {
+   "id": "loop-comp-zero-2",
+   "calc": "rc",
+   "margins": {
+    "fc_hz": 0.9322744923013212
+   },
+   "result": {
+    "tau_s": 4.7000000000000004e-05,
+    "fc_hz": 3386.2753849339438
+   }
+  },
+  {
+   "id": "loop-gate-pole-1",
+   "calc": "rc",
+   "margins": {
+    "fc_hz": 2.978873577297384
+   },
+   "result": {
+    "tau_s": 2e-06,
+    "fc_hz": 79577.47154594767
+   }
+  },
+  {
+   "id": "loop-gate-pole-2",
+   "calc": "rc",
+   "margins": {
+    "fc_hz": 2.978873577297384
+   },
+   "result": {
+    "tau_s": 2e-06,
+    "fc_hz": 79577.47154594767
+   }
+  },
+  {
+   "id": "loop-clampg-pullup",
+   "calc": "divider",
+   "margins": {
+    "vout_max_v": 0.9877613215349242,
+    "i_a": 0.7600719784064781
+   },
+   "result": {
+    "vout_v": 0.0035989203239028293,
+    "vout_min_v": 0.003527675525117861,
+    "vout_max_v": 0.0036716035395227523,
+    "i_a": 0.00011996401079676097,
+    "r_thevenin_ohm": 29.991002699190243
+   }
+  },
+  {
+   "id": "loop-clampg-rise",
+   "calc": "rc",
+   "margins": {
+    "tau_s": 0.8300000000000001
+   },
+   "result": {
+    "tau_s": 1.7e-05,
+    "fc_hz": 9362.055475993844,
+    "t_s": 4.8905952316802754e-06
+   }
+  },
+  {
+   "id": "loop-aw-clampg-high",
+   "calc": "divider",
+   "margins": {
+    "vout_min_v": 1.0929530201342281,
+    "vout_max_v": 0.5259354304635762
+   },
+   "result": {
+    "vout_v": 9.45,
+    "vout_min_v": 9.418288590604027,
+    "vout_max_v": 9.481291390728478,
+    "i_a": 1.89e-05,
+    "r_thevenin_ohm": 83333.33333333333
+   }
+  },
+  {
+   "id": "loop-aw-sign-1",
+   "calc": "divider",
+   "margins": {
+    "vout_min_v": 10.506048526691659
+   },
+   "result": {
+    "vout_v": 0.009390609390609391,
+    "vout_min_v": 0.009204838821353327,
+    "vout_max_v": 0.009580125326686915,
+    "i_a": 9.39060939060939e-06,
+    "r_thevenin_ohm": 999.000999000999
+   }
+  },
+  {
+   "id": "loop-aw-sign-2",
+   "calc": "divider",
+   "margins": {
+    "vout_min_v": 10.506048526691659
+   },
+   "result": {
+    "vout_v": 0.009390609390609391,
+    "vout_min_v": 0.009204838821353327,
+    "vout_max_v": 0.009580125326686915,
+    "i_a": 9.39060939060939e-06,
+    "r_thevenin_ohm": 999.000999000999
+   }
+  },
+  {
+   "id": "loop-aw-err-1",
+   "calc": "divider",
+   "margins": {
+    "vout_max_v": 0.7544875206820802
+   },
+   "result": {
+    "vout_v": 0.00017182817182817182,
+    "vout_min_v": 0.00016842896566731616,
+    "vout_max_v": 0.00017529591023299462,
+    "i_a": 1.718281718281718e-07,
+    "r_thevenin_ohm": 999.000999000999
+   }
+  },
+  {
+   "id": "loop-aw-err-2",
+   "calc": "divider",
+   "margins": {
+    "vout_max_v": 0.7544875206820802
+   },
+   "result": {
+    "vout_v": 0.00017182817182817182,
+    "vout_min_v": 0.00016842896566731616,
+    "vout_max_v": 0.00017529591023299462,
+    "i_a": 1.718281718281718e-07,
+    "r_thevenin_ohm": 999.000999000999
+   }
+  },
+  {
+   "id": "loop-aw-unwind-1",
+   "calc": "holdup",
+   "margins": {
+    "t_s": 0.5104166666666665
+   },
+   "result": {
+    "t_s": 0.014687500000000003
+   }
+  },
+  {
+   "id": "loop-aw-unwind-2",
+   "calc": "holdup",
+   "margins": {
+    "t_s": 0.5104166666666665
+   },
+   "result": {
+    "t_s": 0.014687500000000003
+   }
+  },
+  {
+   "id": "loop-aw-isc-thermal",
+   "calc": "thermal",
+   "margins": {
+    "tj_c": 0.2981600000000001,
+    "headroom_c": 37.27000000000001
+   },
+   "result": {
+    "tj_c": 87.72999999999999,
+    "headroom_c": 37.27000000000001,
+    "p_max_w": 0.7657657657657657
+   }
+  },
+  {
+   "id": "loop-q3-drive",
+   "calc": "gate_drive",
+   "margins": {
+    "i_headroom": 0.5833333333333335
+   },
+   "result": {
+    "i_peak_a": 0.96,
+    "t_sw_s": 4.166666666666667e-07,
+    "r_total_ohm": 12.5,
+    "p_drive_w": 2.4000000000000003e-06,
+    "p_rg_w": 1.9200000000000003e-06,
+    "i_headroom": 3.166666666666667
+   }
+  },
+  {
+   "id": "mcu-en-rc",
+   "calc": "rc",
+   "margins": {
+    "tau_s": 0.7999999999999999
+   },
+   "result": {
+    "tau_s": 0.01,
+    "fc_hz": 15.915494309189533,
+    "t_s": 0.009996723408132062
+   }
+  },
+  {
+   "id": "mcu-pwr-led",
+   "calc": "led_r",
+   "margins": {
+    "i_a": 1.1212121212121204
+   },
+   "result": {
+    "r_for_i_ohm": 349.9999999999999,
+    "i_a": 0.0021212121212121206,
+    "p_r_w": 0.001484848484848484,
+    "i_err": 0.06060606060606033
+   }
+  },
+  {
+   "id": "mcu-pwr-led-vfmax",
+   "calc": "led_r",
+   "margins": {
+    "i_a": 0.21212121212121057
+   },
+   "result": {
+    "r_for_i_ohm": 333.3333333333329,
+    "i_a": 0.0006060606060606053,
+    "p_r_w": 0.00012121212121212091,
+    "i_err": 0.010101010101008834
+   }
+  },
+  {
+   "id": "pwr-vbus-hotplug",
+   "calc": "hotplug",
+   "margins": {
+    "headroom_v": 1.0,
+    "r_bulk_opt_ohm": 0.5149868101041769
+   },
+   "result": {
+    "zeta": null,
+    "v_peak_v": 5.5,
+    "overshoot": 0.0,
+    "f_ring_hz": 42843.07049188685,
+    "t_peak_s": null,
+    "r_damp_ohm": 0.05651457061744963,
+    "c_bulk_f": 4.7e-05,
+    "r_bulk_opt_ohm": 0.14550395696874693,
+    "headroom_v": 1.0
+   }
+  },
+  {
+   "id": "pwr-boost-fb",
+   "calc": "fb",
+   "margins": {
+    "vout_max_v": 0.026938467833990155,
+    "vout_min_v": 0.05008505328144752
+   },
+   "result": {
+    "vout_v": 11.794029850746268,
+    "vout_min_v": 11.340918575439634,
+    "vout_max_v": 12.260575305291724
+   }
+  },
+  {
+   "id": "pwr-boost-ovp",
+   "calc": "tvs",
+   "margins": {
+    "clamp_headroom_v": 0.10000000000000024,
+    "breakdown_headroom_v": 0.2400000000000002,
+    "standoff_headroom_v": 0.0
+   },
+   "result": {
+    "standoff_headroom_v": 0.0,
+    "clamp_headroom_v": 3.3000000000000007,
+    "breakdown_headroom_v": 1.2400000000000002
+   }
+  },
+  {
+   "id": "pwr-boost-12v",
+   "calc": "boost",
+   "margins": {
+    "il_peak_a": 0.29445333074774216,
+    "dv_out_v": 0.7819429192455939,
+    "ilim_headroom": 0.45933278552614754
+   },
+   "result": {
+    "d": 0.6880097879282219,
+    "il_avg_a": 1.282091503267974,
+    "l_for_ripple_h": 6.707884988849531e-06,
+    "l_h": 9.999999999999999e-06,
+    "dil_a": 0.2580036704730832,
+    "il_peak_a": 1.4110933385045157,
+    "iout_max_a": 0.583733114210459,
+    "ilim_headroom": 0.45933278552614754,
+    "dv_out_v": 0.02616684969052874
+   }
+  },
+  {
+   "id": "pwr-dropper-r105",
+   "calc": "led_r",
+   "margins": {
+    "p_r_w": 0.4999999999999999
+   },
+   "result": {
+    "r_for_i_ohm": 100.0,
+    "i_a": 0.025,
+    "p_r_w": 0.06250000000000001,
+    "i_err": 0.0
+   }
+  },
+  {
+   "id": "pwr-dropper-r106",
+   "calc": "led_r",
+   "margins": {
+    "p_r_w": 0.4999999999999999
+   },
+   "result": {
+    "r_for_i_ohm": 100.0,
+    "i_a": 0.025,
+    "p_r_w": 0.06250000000000001,
+    "i_err": 0.0
+   }
+  },
+  {
+   "id": "pwr-ldo-5va-thermal",
+   "calc": "ldo",
+   "margins": {
+    "tj_c": 0.13828761904761908,
+    "tj_headroom_c": 34.5202
+   },
+   "result": {
+    "pd_w": 0.238,
+    "tj_c": 90.4798,
+    "tj_headroom_c": 34.5202
+   }
+  },
+  {
+   "id": "pwr-ldo-5va-dropout",
+   "calc": "ldo",
+   "margins": {
+    "dropout_headroom_v": 5.68,
+    "tj_headroom_c": 44.27680000000001
+   },
+   "result": {
+    "pd_w": 0.192,
+    "tj_c": 80.72319999999999,
+    "tj_headroom_c": 44.27680000000001,
+    "dropout_headroom_v": 3.34
+   }
+  },
+  {
+   "id": "pwr-ldo-3v3-thermal",
+   "calc": "ldo",
+   "margins": {
+    "tj_c": 0.15636363636363626,
+    "tj_headroom_c": 32.19999999999999,
+    "dropout_headroom_v": 1.8000000000000003
+   },
+   "result": {
+    "pd_w": 0.8800000000000001,
+    "tj_c": 92.80000000000001,
+    "tj_headroom_c": 32.19999999999999,
+    "dropout_headroom_v": 1.8000000000000003
+   }
+  },
+  {
+   "id": "pwr-ldo-3v3-dropout",
+   "calc": "ldo",
+   "margins": {
+    "dropout_headroom_v": 1.6666666666666674,
+    "tj_headroom_c": 56.19999999999999
+   },
+   "result": {
+    "pd_w": 0.4800000000000001,
+    "tj_c": 68.80000000000001,
+    "tj_headroom_c": 56.19999999999999,
+    "dropout_headroom_v": 0.8000000000000002
+   }
+  },
+  {
+   "id": "pwr-ldo-3v3a",
+   "calc": "ldo",
+   "margins": {
+    "tj_c": 0.5025,
+    "dropout_headroom_v": 1.5499999999999998,
+    "tj_headroom_c": 75.25
+   },
+   "result": {
+    "pd_w": 0.024375,
+    "tj_c": 49.75,
+    "tj_headroom_c": 75.25,
+    "dropout_headroom_v": 1.275
+   }
+  },
+  {
+   "id": "safety-ref-x1p4",
+   "calc": "opamp",
+   "margins": {
+    "gain": 0.0035040833588025817,
+    "swing_headroom_v": 1.5594059405940595
+   },
+   "result": {
+    "gain": 1.388118811881188,
+    "noise_gain": 1.388118811881188,
+    "bw_hz": 252139.80028530673,
+    "vout_pk_v": 3.4702970297029703,
+    "swing_headroom_v": 1.2797029702970297
+   }
+  },
+  {
+   "id": "safety-win-low",
+   "calc": "divider",
+   "margins": {
+    "vout_min_v": 0.004887028569758996,
+    "vout_max_v": 0.0057971240966295315
+   },
+   "result": {
+    "vout_v": 1.5492410714285714,
+    "vout_min_v": 1.547526023997429,
+    "vout_max_v": 1.550956486409258,
+    "i_a": 0.00015492410714285714,
+    "r_thevenin_ohm": 5535.714285714285
+   }
+  },
+  {
+   "id": "safety-oc1-threshold",
+   "calc": "divider",
+   "margins": {
+    "vout_min_v": 0.013710027029111924,
+    "vout_max_v": 0.01339169343570129
+   },
+   "result": {
+    "vout_v": 2.8799170124481326,
+    "vout_min_v": 2.8789364767626777,
+    "vout_max_v": 2.880896255167752,
+    "i_a": 0.0002879917012448133,
+    "r_thevenin_ohm": 1701.2448132780082
+   }
+  },
+  {
+   "id": "safety-oc2-threshold",
+   "calc": "divider",
+   "margins": {
+    "vout_min_v": 0.013710027029111924,
+    "vout_max_v": 0.01339169343570129
+   },
+   "result": {
+    "vout_v": 2.8799170124481326,
+    "vout_min_v": 2.8789364767626777,
+    "vout_max_v": 2.880896255167752,
+    "i_a": 0.0002879917012448133,
+    "r_thevenin_ohm": 1701.2448132780082
+   }
+  },
+  {
+   "id": "safety-ntc-bias",
+   "calc": "ntc",
+   "margins": {
+    "counts_per_c_min": 0.6737381052218098,
+    "v_lo_v": 0.023383650932253402
+   },
+   "result": {
+    "r_lo_ohm": 20174.57702398485,
+    "r_hi_ohm": 697.5197729861881,
+    "v_lo_v": 2.1485559679490427,
+    "v_25_v": 1.8796992481203008,
+    "v_hi_v": 0.4362203394838581,
+    "slope_lo_v_per_c": 0.014880812906042262,
+    "slope_hi_v_per_c": 0.01021568667737921,
+    "rbias_best_ohm": 2978.4358964646267,
+    "i_max_a": 0.0006253877759139824,
+    "counts_per_c_min": 16.737381052218097
+   }
+  },
+  {
+   "id": "safety-ntc-80c",
+   "calc": "ntc",
+   "margins": {
+    "v_hi_v": 0.021303028332307298
+   },
+   "result": {
+    "r_lo_ohm": 1270.3202348436205,
+    "r_hi_ohm": 1270.3202348436205,
+    "v_lo_v": 0.6948748498840618,
+    "v_25_v": 1.8796992481203008,
+    "v_hi_v": 0.6948748498840618,
+    "slope_lo_v_per_c": 0.015891103810467322,
+    "slope_hi_v_per_c": 0.015891103810467322,
+    "rbias_best_ohm": 1270.3202348436205,
+    "i_max_a": 0.0005470076212472539
+   }
+  },
+  {
+   "id": "safety-ot-threshold",
+   "calc": "divider",
+   "margins": {
+    "vout_min_v": 0.0037896586442351093,
+    "vout_max_v": 0.004177472518302616
+   },
+   "result": {
+    "vout_v": 0.7418397626112759,
+    "vout_min_v": 0.7407967680794455,
+    "vout_max_v": 0.7428836055013462,
+    "i_a": 7.41839762611276e-05,
+    "r_thevenin_ohm": 7032.640949554896
+   }
+  },
+  {
+   "id": "safety-ntc-open",
+   "calc": "divider",
+   "margins": {
+    "vout_min_v": 0.017736718021821404,
+    "vout_max_v": 0.022227385377942926
+   },
+   "result": {
+    "vout_v": 2.34375,
+    "vout_min_v": 2.340794451450189,
+    "vout_max_v": 2.346654275092937,
+    "i_a": 0.00015625,
+    "r_thevenin_ohm": 937.5
+   }
+  },
+  {
+   "id": "safety-sw-sense-div",
+   "calc": "divider",
+   "margins": {
+    "vout_max_v": 0.333856783919598,
+    "vout_min_v": 0.5514925373134327
+   },
+   "result": {
+    "vout_v": 3.15,
+    "vout_min_v": 3.1029850746268655,
+    "vout_max_v": 3.1974874371859294,
+    "i_a": 0.000315,
+    "r_thevenin_ohm": 7500.0
+   }
+  },
+  {
+   "id": "safety-sw-sense-thr",
+   "calc": "divider",
+   "margins": {
+    "vout_min_v": 0.031250000000000076,
+    "vout_max_v": 0.028846153846153914
+   },
+   "result": {
+    "vout_v": 1.25,
+    "vout_min_v": 1.2375,
+    "vout_max_v": 1.2625,
+    "i_a": 0.000125,
+    "r_thevenin_ohm": 5000.0
+   }
+  },
+  {
+   "id": "safety-sp-zero",
+   "calc": "divider",
+   "margins": {
+    "vout_min_v": 0.3214684549017076,
+    "vout_max_v": 0.09837529012676316
+   },
+   "result": {
+    "vout_v": 0.04420432220039293,
+    "vout_min_v": 0.043344165320776014,
+    "vout_max_v": 0.045081235493661845,
+    "i_a": 2.455795677799607e-05,
+    "r_thevenin_ohm": 1768.172888015717
+   }
+  },
+  {
+   "id": "safety-hyst-coil",
+   "calc": "divider",
+   "margins": {
+    "vout_v": 0.34653465346534656
+   },
+   "result": {
+    "vout_v": 0.032673267326732675,
+    "vout_min_v": 0.032673267326732675,
+    "vout_max_v": 0.032673267326732675,
+    "i_a": 3.267326732673267e-06,
+    "r_thevenin_ohm": 9900.990099009901
+   }
+  },
+  {
+   "id": "safety-hyst-coil-lo",
+   "calc": "divider",
+   "margins": {
+    "vout_v": 0.34653465346534656
+   },
+   "result": {
+    "vout_v": 0.032673267326732675,
+    "vout_min_v": 0.032673267326732675,
+    "vout_max_v": 0.032673267326732675,
+    "i_a": 3.267326732673267e-06,
+    "r_thevenin_ohm": 9900.990099009901
+   }
+  },
+  {
+   "id": "safety-hyst-oc1",
+   "calc": "divider",
+   "margins": {
+    "vout_v": 0.4554455445544554
+   },
+   "result": {
+    "vout_v": 0.032673267326732675,
+    "vout_min_v": 0.032673267326732675,
+    "vout_max_v": 0.032673267326732675,
+    "i_a": 3.267326732673267e-06,
+    "r_thevenin_ohm": 9900.990099009901
+   }
+  },
+  {
+   "id": "safety-hyst-oc2",
+   "calc": "divider",
+   "margins": {
+    "vout_v": 0.4554455445544554
+   },
+   "result": {
+    "vout_v": 0.032673267326732675,
+    "vout_min_v": 0.032673267326732675,
+    "vout_max_v": 0.032673267326732675,
+    "i_a": 3.267326732673267e-06,
+    "r_thevenin_ohm": 9900.990099009901
+   }
+  },
+  {
+   "id": "safety-hyst-ot",
+   "calc": "divider",
+   "margins": {
+    "vout_v": 0.4554455445544554
+   },
+   "result": {
+    "vout_v": 0.032673267326732675,
+    "vout_min_v": 0.032673267326732675,
+    "vout_max_v": 0.032673267326732675,
+    "i_a": 3.267326732673267e-06,
+    "r_thevenin_ohm": 9900.990099009901
+   }
+  },
+  {
+   "id": "safety-hyst-nopen",
+   "calc": "divider",
+   "margins": {
+    "vout_v": 0.4554455445544554
+   },
+   "result": {
+    "vout_v": 0.032673267326732675,
+    "vout_min_v": 0.032673267326732675,
+    "vout_max_v": 0.032673267326732675,
+    "i_a": 3.267326732673267e-06,
+    "r_thevenin_ohm": 9900.990099009901
+   }
+  },
+  {
+   "id": "safety-hyst-sws",
+   "calc": "divider",
+   "margins": {
+    "vout_v": 0.5915841584158416
+   },
+   "result": {
+    "vout_v": 0.032673267326732675,
+    "vout_min_v": 0.032673267326732675,
+    "vout_max_v": 0.032673267326732675,
+    "i_a": 3.267326732673267e-06,
+    "r_thevenin_ohm": 9900.990099009901
+   }
+  },
+  {
+   "id": "safety-hyst-spz",
+   "calc": "divider",
+   "margins": {
+    "vout_v": 0.6703296703296703
+   },
+   "result": {
+    "vout_v": 0.0032967032967032967,
+    "vout_min_v": 0.0032967032967032967,
+    "vout_max_v": 0.0032967032967032967,
+    "i_a": 3.2967032967032963e-06,
+    "r_thevenin_ohm": 999.000999000999
+   }
+  },
+  {
+   "id": "safety-pullup-cmp",
+   "calc": "led_r",
+   "margins": {
+    "i_a": 2.3
+   },
+   "result": {
+    "r_for_i_ohm": 10000.0,
+    "i_a": 0.00033,
+    "p_r_w": 0.0010890000000000001,
+    "i_err": 0.0
+   }
+  },
+  {
+   "id": "safety-tps-sense-ok",
+   "calc": "divider",
+   "margins": {
+    "vout_min_v": 0.039467146375166455
+   },
+   "result": {
+    "vout_v": 0.6293478260869565,
+    "vout_min_v": 0.618482952093224,
+    "vout_max_v": 0.6403745072273325,
+    "i_a": 4.195652173913044e-05,
+    "r_thevenin_ohm": 13043.478260869566
+   }
+  },
+  {
+   "id": "safety-tps-sense-trip",
+   "calc": "divider",
+   "margins": {
+    "vout_max_v": 0.0045992115637318864
+   },
+   "result": {
+    "vout_v": 0.4891304347826087,
+    "vout_min_v": 0.48068623219680623,
+    "vout_max_v": 0.49770039421813406,
+    "i_a": 3.260869565217391e-05,
+    "r_thevenin_ohm": 13043.478260869566
+   }
+  },
+  {
+   "id": "safety-wdog-tw",
+   "calc": "rc",
+   "margins": {
+    "tau_s": 0.37625000000000003
+   },
+   "result": {
+    "tau_s": 0.0499,
+    "fc_hz": 3.1894778174728526,
+    "t_s": 0.049883649806578986
+   }
+  },
+  {
+   "id": "safety-reset-debounce",
+   "calc": "rc",
+   "margins": {
+    "t_s": 0.8152228959130647,
+    "tau_s": 4.0
+   },
+   "result": {
+    "tau_s": 0.01,
+    "fc_hz": 15.915494309189533,
+    "t_s": 0.011086626245216114
+   }
+  },
+  {
+   "id": "safety-loop-rc",
+   "calc": "rc",
+   "margins": {
+    "tau_s": 9.0
+   },
+   "result": {
+    "tau_s": 0.0001,
+    "fc_hz": 1591.5494309189535
+   }
+  },
+  {
+   "id": "safety-ntc-hs-rc",
+   "calc": "rc",
+   "margins": {
+    "tau_s": 0.9900000000000001,
+    "fc_hz": 0.6816901138162093
+   },
+   "result": {
+    "tau_s": 0.0001,
+    "fc_hz": 1591.5494309189535
+   }
+  },
+  {
+   "id": "safety-arm-led",
+   "calc": "led_r",
+   "margins": {
+    "i_a": 1.1212121212121204
+   },
+   "result": {
+    "r_for_i_ohm": 349.9999999999999,
+    "i_a": 0.0021212121212121206,
+    "p_r_w": 0.001484848484848484,
+    "i_err": 0.06060606060606033
+   }
+  },
+  {
+   "id": "safety-trip-led",
+   "calc": "led_r",
+   "margins": {
+    "i_a": 0.9117647058823526
+   },
+   "result": {
+    "r_for_i_ohm": 684.2105263157894,
+    "i_a": 0.0019117647058823526,
+    "p_r_w": 0.002485294117647058,
+    "i_err": 0.006191950464396134
+   }
+  }
+ ],
+ "checked": 165,
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T02:47:05+00:00",
+ "input": "kicad/coil-driver.net",
+ "input_digest": "netlist_canonical:87ec28e6a37f51f69f752771c157fc92f4d785bc4ca1966cefa368f79ee4619b"
+}

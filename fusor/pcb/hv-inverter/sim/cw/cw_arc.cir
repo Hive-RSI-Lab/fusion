@@ -1,0 +1,43 @@
+* fusor F1 HV: 3-stage half-wave Cockcroft-Walton, negative output, cathode-to-chamber arc at 26 ms from full load (ballast limits fault current)
+* Source: HV transformer secondary as vs peak (Np 4 : Ns 920, ratio 230, bus 42.1 V at full load; 10.12 kV = above the 43 V bus ceiling, margin case), 30 kHz sine, 100 ohm winding R.
+* Caps: TDK UHV-6A 2700 pF 30 kV doorknobs. Diodes: 2CL2030H 30 kV 200 mA 80 ns.
+* Bleeders: 1 Gohm (10 x 100M CRHV2512) across each cap; 3 Gohm HV_MON divider (30 x 100M) on the output.
+* Load: ballast 98.7 kohm (210 x 470R) then cathode modelled as resistor 2.5meg.
+.param vs=9.68k f=30k c=2.7n
+.model DHV D(IS=1e-10 N=25 RS=60 TT=50n CJO=3p BV=36k IBV=1u)
+Vsec src 0 SIN(0 {vs} {f})
+Rw src s 100
+* push column
+C1 s a1 {c}
+C3 a1 a2 {c}
+C5 a2 a3 {c}
+* smoothing column
+C2 0 b1 {c}
+C4 b1 b2 {c}
+C6 b2 b3 {c}
+* diodes reversed for negative output (cathode toward ground side)
+D1 a1 0 DHV
+D2 b1 a1 DHV
+D3 a2 b1 DHV
+D4 b2 a2 DHV
+D5 a3 b2 DHV
+D6 b3 a3 DHV
+Rb1 s a1 1g
+Rb3 a1 a2 1g
+Rb5 a2 a3 1g
+Rb2 0 b1 1g
+Rb4 b1 b2 1g
+Rb6 b2 b3 1g
+Rdiv b3 0 3g
+Rballast b3 cath 98.7k
+Rload cath 0 2.5meg
+* arc: 1 ohm switch from cathode to earth closes at 26 ms for 1 ms
+Varc ctl 0 PWL(0 0 26m 0 26.001m 1 27m 1 27.001m 0)
+Sarc cath arcn ctl 0 SWARC
+Rarc arcn 0 1
+.model SWARC SW(VT=0.5 VH=0.1 RON=1 ROFF=1e12)
+.tran 0.1u 27m 25m 0.1u uic
+.measure tran iarc_pk_a MAX par('abs(v(arcn))') from=25.9m to=27m
+.measure tran earc_j INTEG par('v(cath)*v(arcn)') from=26m to=27m
+.measure tran vout_pre_kv AVG par('-v(b3)/1000') from=25m to=26m
+.end

@@ -1,0 +1,75 @@
+{
+ "script": "fp_verify",
+ "status": "pass",
+ "board": "SOT-223-4_L6.5-W3.5-P2.30-LS7.0-BR.kicad_mod",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "footprint": "SOT-223-4_L6.5-W3.5-P2.30-LS7.0-BR",
+ "footprint_file": "lib/aiee.pretty/SOT-223-4_L6.5-W3.5-P2.30-LS7.0-BR.kicad_mod",
+ "copper_pads": 4,
+ "total_pads": 4,
+ "measured_pitch_mm": 2.3,
+ "pitch_rows": [
+  {
+   "pads": "3..1 (3 pads)",
+   "pitch_mm": 2.3,
+   "expected_mm": 2.3,
+   "ok": true
+  }
+ ],
+ "measured_pad_size_mm": [
+  0.98,
+  2.47
+ ],
+ "pad_size_by_axis": null,
+ "two_terminal_land": null,
+ "measured_row_spacing_mm": null,
+ "has_courtyard": true,
+ "has_silk": true,
+ "land_pattern": {
+  "package": "SOT-223",
+  "pad_count": 4,
+  "pitch_mm": 2.3,
+  "pitches_mm": [
+   {
+    "pads": [
+     "1",
+     "2",
+     "3"
+    ],
+    "pitch_mm": 2.3
+   }
+  ],
+  "pads_source": "ST LDL1117 DocID030319 Rev 3 p.16 Figure 28 and p.17 Table 5 (package outline only)",
+  "pin1": "1",
+  "notes": "The datasheet gives NO recommended land pattern, only the package: e 2.3 (lead pitch), e1 4.6 (pin 1 to pin 3), B 0.6/0.7/0.85 lead width, B1 2.9/3.0/3.15 tab width, D 6.3/6.5/6.7 body length, E 3.3/3.5/3.7 body width, H 6.7/7.0/7.3 overall span over leads and tab, A 1.8 max height, c 0.24-0.35 lead thickness. Tab (pad 4) is opposite leads 1-3, centred on pin 2, and is VOUT. Pad sizes and courtyard must come from a standard SOT-223 land."
+ },
+ "mechanical": null,
+ "pin1": null,
+ "pad_numbering": null,
+ "ball_map": null,
+ "not_judged": [
+  {
+   "check": "pad_numbering",
+   "why": "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+  }
+ ],
+ "coverage": {
+  "pin1": "judged",
+  "pad_numbering": "not_judged",
+  "pitch": "judged",
+  "pad_size": "not_stated",
+  "land_gap": "not_stated",
+  "ball_map": "not_stated"
+ },
+ "svg": "reports/fp_verify_U101_C435835.overlay.svg",
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-15T00:19:46+00:00",
+ "input": "lib/aiee.pretty/SOT-223-4_L6.5-W3.5-P2.30-LS7.0-BR.kicad_mod",
+ "input_digest": "sexpr_no_uuid:f74f75661adf4ab790e7888ff541c50877caa77ba7e410583276b14c288e5f96"
+}

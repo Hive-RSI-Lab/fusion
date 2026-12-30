@@ -1,0 +1,240 @@
+{
+ "mpn": "MCP4725A0T-E/CH",
+ "lcsc": "C144198",
+ "package": "SOT-23-6 (Microchip CH, drawing C04-028B)",
+ "description": "12-bit single-channel voltage-output DAC with EEPROM, I2C, VDD is the reference; address option A0 (A2A1 = 00)",
+ "operating_temp_c": [
+  -40,
+  125
+ ],
+ "operating_temp_source": "Microchip MCP4725 datasheet DS22039D (2009) p.5 Temperature Characteristics: operating TA -40 to +125 C",
+ "source_pdf": "parts/datasheets/C144198.pdf",
+ "pinout": [
+  {
+   "pin": "1",
+   "name": "VOUT",
+   "type": "output",
+   "notes": "analog output, amplifier drives VSS to VDD (3.1); stable into CL up to 1000 pF with RL 5k (p.3); ISC 15 typ / 24 max mA at VDD 5 V"
+  },
+  {
+   "pin": "2",
+   "name": "VSS",
+   "type": "ground",
+   "notes": "low-impedance path to the ground plane; analog ground preferred (3.2, 8.4)"
+  },
+  {
+   "pin": "3",
+   "name": "VDD",
+   "type": "power_in",
+   "notes": "supply and DAC reference input, 2.7-5.5 V (3.2)"
+  },
+  {
+   "pin": "4",
+   "name": "SDA",
+   "type": "open_collector",
+   "notes": "I2C data, open-drain N-channel; needs a pull-up from VDD (3.3, 8.1)"
+  },
+  {
+   "pin": "5",
+   "name": "SCL",
+   "type": "input",
+   "notes": "I2C clock, slave only, accepts external clock only; datasheet calls it open-drain and requires a pull-up from VDD (3.4, 8.1)"
+  },
+  {
+   "pin": "6",
+   "name": "A0",
+   "type": "input",
+   "notes": "address bit A0: tie to VSS (0) or VDD (1) or drive with logic; must be set before I2C traffic (Table 3-1, 3.5, 7.2). A0T part: address 1100 0 0 A0 = 0x60 (A0=0) / 0x61 (A0=1)"
+  }
+ ],
+ "decoupling": [
+  {
+   "pins": [
+    "VDD"
+   ],
+   "value": "0.1uF",
+   "placement": "VDD (pin 3) to VSS, ceramic, at the pin",
+   "notes": "3.2: requires a bypass capacitor of about 0.1 uF (ceramic) to ground"
+  },
+  {
+   "pins": [
+    "VDD"
+   ],
+   "value": "10uF",
+   "placement": "VDD (pin 3) to VSS, in parallel with the 0.1 uF",
+   "notes": "3.2: an additional 10 uF (tantalum) in parallel is also recommended; Fig. 8-1 shows both"
+  }
+ ],
+ "pin_requirements": [
+  {
+   "id": "C_BYP",
+   "pin": "VDD",
+   "to": "VSS",
+   "kinds": [
+    "C"
+   ],
+   "value": "100n",
+   "source": "Microchip MCP4725 datasheet DS22039D (2009) p.13 section 3.2: VDD requires an appropriate bypass capacitor of about 0.1 uF (ceramic) to ground; Fig. 8-1"
+  },
+  {
+   "id": "R_SDA",
+   "pin": "SDA",
+   "to": "VDD",
+   "kinds": [
+    "R"
+   ],
+   "min": 1000,
+   "max": 10000,
+   "source": "Microchip MCP4725 datasheet DS22039D (2009) p.13 section 3.3: SDA is open-drain, needs a pull-up resistor from the VDD line; p.33 section 8.1: typically 1k-10k for standard and fast modes (below 1k for HS mode)"
+  },
+  {
+   "id": "R_SCL",
+   "pin": "SCL",
+   "to": "VDD",
+   "kinds": [
+    "R"
+   ],
+   "min": 1000,
+   "max": 10000,
+   "source": "Microchip MCP4725 datasheet DS22039D (2009) p.13 section 3.4: SCL needs a pull-up resistor from the VDD line; p.33 section 8.1: typically 1k-10k for standard and fast modes (below 1k for HS mode)"
+  }
+ ],
+ "land_pattern": {
+  "package": "SOT-23-6 package outline (Microchip drawing C04-028B, p.44)",
+  "pad_count": 6,
+  "pitch_mm": 0.95,
+  "numbering": "ccw_top",
+  "pads_source": "Microchip MCP4725 datasheet DS22039D (2009) p.44 6-lead SOT-23 (CH) package outline, top view: pins 1-2-3 left to right on one side, 4-5-6 right to left on the other; pin 1 by laser mark. The PDF has no recommended land pattern",
+  "pin1": "1",
+  "notes": "Package dims (p.44, mm): e 0.95 BSC, e1 1.90 BSC; D 2.70-3.10; E 2.20-3.20; E1 1.30-1.80; L 0.10-0.60; L1 0.35-0.80; b 0.20-0.51; A 0.90-1.45. No pad size, row spacing or courtyard given; use a standard SOT-23-6 footprint."
+ },
+ "exposed_pad": {
+  "present": false
+ },
+ "layout_notes": [
+  "8.4: multi-layer board with a low-inductance ground plane, isolated inputs and outputs, and proper decoupling; with split grounds, VSS and the VDD capacitor grounds go to the analog ground plane.",
+  "3.2: VSS to ground plane through a low-impedance connection; tie to analog ground if available.",
+  "3.2 / 8.3: VDD is also the DAC reference; noise on VDD shows on VOUT. 0.1 uF ceramic plus 10 uF in parallel.",
+  "p.4: VDD_RAMP >= 1 V/ms needed for EEPROM loading at power-up (validation only); VPOR 2 V typ.",
+  "7.2: A0 logic state must be set before I2C communication; A2/A1 are factory '00' on the A0T part.",
+  "p.5: theta_JA 190.5 C/W (SOT-23-6)."
+ ],
+ "abs_max": [
+  {
+   "param": "VDD",
+   "value": "6.5",
+   "unit": "V"
+  },
+  {
+   "param": "All inputs and outputs w.r.t. VSS",
+   "value": "-0.3 to VDD+0.3",
+   "unit": "V"
+  },
+  {
+   "param": "Current at input pins",
+   "value": "+/-2",
+   "unit": "mA"
+  },
+  {
+   "param": "Current at supply pins",
+   "value": "+/-50",
+   "unit": "mA"
+  },
+  {
+   "param": "Current at output pins",
+   "value": "+/-25",
+   "unit": "mA"
+  },
+  {
+   "param": "Storage temperature",
+   "value": "-65 to 150",
+   "unit": "C"
+  },
+  {
+   "param": "Ambient temperature with power applied",
+   "value": "-55 to 125",
+   "unit": "C"
+  },
+  {
+   "param": "Junction temperature TJ max",
+   "value": "150",
+   "unit": "C"
+  },
+  {
+   "param": "ESD HBM",
+   "value": ">=6000",
+   "unit": "V"
+  },
+  {
+   "param": "ESD MM",
+   "value": ">=400",
+   "unit": "V"
+  }
+ ],
+ "pin_ratings": [
+  {
+   "pins": [
+    "VDD"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "max": 6.5,
+   "source": "Microchip MCP4725 datasheet DS22039D (2009) p.3 Absolute Maximum Ratings: VDD 6.5 V"
+  },
+  {
+   "pins": [
+    "VDD"
+   ],
+   "kind": "voltage",
+   "level": "recommended",
+   "min": 2.7,
+   "max": 5.5,
+   "source": "Microchip MCP4725 datasheet DS22039D (2009) p.3 Electrical Characteristics: operating voltage VDD 2.7 to 5.5 V"
+  },
+  {
+   "pins": [
+    "VOUT",
+    "SDA",
+    "SCL",
+    "A0"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "min": -0.3,
+   "max": "VDD+0.3",
+   "source": "Microchip MCP4725 datasheet DS22039D (2009) p.3 Absolute Maximum Ratings: all inputs and outputs w.r.t. VSS -0.3 V to VDD+0.3 V"
+  },
+  {
+   "pins": [
+    "SCL",
+    "A0"
+   ],
+   "kind": "current",
+   "level": "abs_max",
+   "min": -0.002,
+   "max": 0.002,
+   "source": "Microchip MCP4725 datasheet DS22039D (2009) p.3 Absolute Maximum Ratings: current at input pins +/-2 mA"
+  },
+  {
+   "pins": [
+    "VOUT"
+   ],
+   "kind": "current",
+   "level": "abs_max",
+   "min": -0.025,
+   "max": 0.025,
+   "source": "Microchip MCP4725 datasheet DS22039D (2009) p.3 Absolute Maximum Ratings: current at output pins +/-25 mA"
+  },
+  {
+   "pins": [
+    "VDD",
+    "VSS"
+   ],
+   "kind": "current",
+   "level": "abs_max",
+   "min": -0.05,
+   "max": 0.05,
+   "source": "Microchip MCP4725 datasheet DS22039D (2009) p.3 Absolute Maximum Ratings: current at supply pins +/-50 mA"
+  }
+ ]
+}

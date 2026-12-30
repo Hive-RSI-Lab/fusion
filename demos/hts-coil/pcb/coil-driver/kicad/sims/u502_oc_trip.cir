@@ -1,0 +1,169 @@
+* u502_oc_trip: U502 overcurrent comparators (OC1 / OC2) on the x40 shunt amps,
+*   REF_OC1 / REF_OC2 dividers off U505A REF_THR_3V5, hysteresis, and the CMP_OC
+*   edge through D501 into TRIP_BUS and U510.
+* source netlist: kicad/coil-driver.net (sim_run --fragment, refs as below)
+*   U502 TLV7022: OUTA/OUTB=/CMP_OC, INA-=/OC1_AMP, INA+=/safety/OC1_P,
+*     INB-=/OC2_AMP, INB+=/safety/OC2_P, VCC=+5V_A, VEE=GND
+*   R512 REF_THR_3V5->REF_OC1, R513 REF_OC1->GND, R510 REF_OC1->OC1_P,
+*   R511 OC1_P->CMP_OC; R516/R517/R514/R515 the same for OC2; R518 +3V3->CMP_OC
+*   U505A OPA2333: INA+=REF_2V5, INA-=/safety/REF_FB, OUTA=/safety/REF_THR_3V5
+*     (R501 THR->FB, R502 FB->GND)
+*   D501 BAT54A: K1=/CMP_COIL (held high by R509), K2=/CMP_OC, A=/safety/TRIP_BUS
+*   U510 74LVC2G14: 1A=TRIP_BUS, 1Y=2A=TRIP_BUS_I, 2Y=/safety/TRIP_RD_N
+*   stimulus chain (not covered here, see u306_*): U306A/B OPA2333 difference
+*     amps R315/R317 4.99k, R316/R318 200k (OC1) and R319..R322 (OC2), all 0.1 %
+*     (TC0325B / TD03G...B), G = 200k/4.99k = 40.08; shunt low side S1_N = GND.
+* rename map (sim_run --fragment): +3V3 -> P3V3, +5V_A -> P5V_A,
+*   /CMP_OC -> N_CMP_OC, /CMP_COIL -> N_CMP_COIL, /OC1_AMP -> N_OC1_AMP,
+*   /OC2_AMP -> N_OC2_AMP, /S1_P -> N_S1_P, /S2_P -> N_S2_P,
+*   /analog_front/X40A_INN -> XA_INN (X40A_INP -> XA_INP, B the same),
+*   /safety/X -> N_SAFETY_X, GND -> 0
+* covers: U502 R510 R511 R512 R513 R514 R515 R516 R517 R518 U505 R501 R502 D501 U510
+* design intent (requirements.md line 70, ledger design/calcs.d/safety.yaml):
+*   trip either channel over 48 A = 72 mV on the 1.5 mOhm shunt. REF_OC =
+*   3.470 x 10k/12.05k = 2.880 V = 71.85 mV at G 40.08 (0.1 % dividers); ledger limits
+*   safety-oc1/oc2-threshold 2.84-2.92 V (71-73 mV at the shunt). Hysteresis
+*   R510 (+1.77k divider source) / R511 from the 3.3 V pulled-up output: about
+*   38 mV at the comparator (ledger safety-hyst-oc 20-60 mV = 0.50-1.50 mV of shunt).
+* stimulus (shunt volts at S1_P / S2_P): both channels idle at 69 mV; OC1 ramps
+*   69 -> 74 -> 69 mV at 2 mV/ms (0.08 V/ms at the amp; the x40 stage lags
+*   18.7 us = 37 uV of shunt, read as a slightly late trip, conservative);
+*   then OC2 the same; then OC1 again with 10 mV pk 100 kHz ripple added at
+*   OC1_AMP (amp noise / pickup, below the hysteresis) which must give one clean
+*   edge per crossing; at 15.8 ms OC1 steps to 100 mV in 1 us for the trip delay.
+* model provenance: all generic, agent-authored, no vendor model.
+*   TLV7022 channel: behavioural decision, offset vos (TI datasheet VIO +/-8 mV
+*     max), internal hysteresis vh (2 / 9 / 15 mV min/typ/max), open-drain
+*     117 Ohm pull-down, about 0.35 us decision delay (tPHL 310 ns typ).
+*   OPA2333 (U505A): ideal VCVS gain 1e6, offset +/-10 uV max (SBOS351).
+*   OPA2333 (U306A/B): single pole, Aol 1e6, GBW 350 kHz (SBOS351), offset
+*     +/-10 uV; closed-loop bandwidth 350k/41 = 8.5 kHz. Rails not modelled
+*     (output stays 2.7-4.0 V, X40_VCC is 3.3 V: the 100 mV step clips at 3.25 V
+*     in the real part; that does not change the trip edge at 2.89 V).
+*   BAT54A: Schottky fit to the BAT54 family limits (240 mV at 0.1 mA, 320 mV at 1 mA).
+*   74LVC2G14: Schmitt inverter VT+ 1.76 / VT- 1.04 V typ at VCC 3.0 V (Nexperia
+*     table 8), 3.5 pF input. Bus 95 pF (ledger estimate).
+* tolerance sidecar: wca over the 1 % divider/hysteresis resistors, the 0.1 %
+*   x40 resistors, REF3325 0.15 %, U505A/U306 offsets, TLV7022 offset and
+*   hysteresis per channel. Comparator and OPA terms ride on *_k params centred
+*   on 100 with tol 0.01 so the 1e-3 sensitivity step is 1/20 of the span:
+*   k = 99..101 -> vos -8..+8 mV, vh 2..15 mV, OPA vos -10..+10 uV.
+.options reltol=1e-4
+.param vref=2.5 tol_vref=0.0015
+.param vosa_k=100 tol_vosa_k=0.01
+.param vosb_k=100 tol_vosb_k=0.01
+.param vha_k=100 tol_vha_k=0.01
+.param vhb_k=100 tol_vhb_k=0.01
+.param vos5_k=100 tol_vos5_k=0.01
+.param vos6a_k=100 tol_vos6a_k=0.01
+.param vos6b_k=100 tol_vos6b_k=0.01
+
+.subckt tlv7022ch inp inn out vee params: vos=0 vh=9m
+* s = 1 when IN+ > IN- (output off); decision gain 5e3 /V, Rs/Cs 0.65 us
+Cinp inp vee 2p
+Cinn inn vee 2p
+Bdec sraw vee V={0.5+0.5*tanh(5e3*(V(inp)-V(inn)-vos+vh*(V(s)-0.5)))}
+Rs sraw s 1k
+Cs s vee 0.65n
+Bout out vee I={(0.5+0.5*tanh(20*(0.5-V(s))))*V(out,vee)/117}
+.ends
+
+.subckt lvc14 a y vcc gnd
+Cin a gnd 3.5p
+Bdec sraw gnd V={0.5+0.5*tanh(200*(V(a)-1.04-0.72*(1-V(s))))}
+Rs sraw s 1k
+Cs s gnd 3p
+By y gnd V={V(vcc)*(1-V(s))}
+.ends
+
+* single-pole op amp: Aol 1e6, pole 0.35 Hz (GBW 350 kHz)
+.subckt opa1p inp inn out
+Gin 0 a inp inn 1m
+Rgain a 0 1e9
+Cpole a 0 0.4547n
+Eout out 0 a 0 1
+.ends
+
+.model bat54 D(IS=9.8e-8 N=1.34 RS=1 CJO=10p BV=30)
+
+VP5 P5V_A 0 DC 5.0
+VP3 P3V3 0 DC 3.3
+Vref REF_2V5 0 DC {vref}
+
+* U505A + R501/R502: REF_THR_3V5
+Eu505 N_SAFETY_REF_THR_3V5 0 VALUE={1e6*(V(REF_2V5)+(vos5_k-100)*10u-V(N_SAFETY_REF_FB))}
+R501 N_SAFETY_REF_THR_3V5 N_SAFETY_REF_FB 3.92k ; 0.1%
+R502 N_SAFETY_REF_FB 0 10.1k ; 0.1%
+
+* stimulus: shunt voltages (V), low side at GND
+VS1 N_S1_P 0 PWL(0 0 0.2m 69m 2.7m 74m 5.2m 69m 10.6m 69m 13.1m 74m 15.6m 69m 15.8m 69m 15.801m 100m 15.9m 100m)
+VS2 N_S2_P 0 PWL(0 0 0.2m 69m 5.4m 69m 7.9m 74m 10.4m 69m 15.9m 69m)
+
+* U306A/B x40 difference amps (stimulus chain, 0.1 % resistors)
+R315 0 XA_INN 4.99k ; 0.1%
+R316 N_OC1_RAW XA_INN 200k ; 0.1%
+R317 N_S1_P XA_INP 4.99k ; 0.1%
+R318 XA_INP 0 200k ; 0.1%
+XU306A XA_INP2 XA_INN N_OC1_RAW opa1p
+Vos6a XA_INP2 XA_INP DC {(vos6a_k-100)*10u}
+R319 0 XB_INN 4.99k ; 0.1%
+R320 N_OC2_AMP XB_INN 200k ; 0.1%
+R321 N_S2_P XB_INP 4.99k ; 0.1%
+R322 XB_INP 0 200k ; 0.1%
+XU306B XB_INP2 XB_INN N_OC2_AMP opa1p
+Vos6b XB_INP2 XB_INP DC {(vos6b_k-100)*10u}
+* ripple at OC1_AMP during the third pass (in series with the U306A output)
+Brip N_OC1_AMP N_OC1_RAW V={10m*sin(6.283185e5*time)*(time>10.6m)*(time<15.6m)}
+
+* U502 thresholds and hysteresis
+R512 N_SAFETY_REF_THR_3V5 N_SAFETY_REF_OC1 2.05k ; 0.1%
+R513 N_SAFETY_REF_OC1 0 10k ; 0.1%
+R510 N_SAFETY_REF_OC1 N_SAFETY_OC1_P 10k ; 1%
+R511 N_SAFETY_OC1_P N_CMP_OC 1meg ; 1%
+R516 N_SAFETY_REF_THR_3V5 N_SAFETY_REF_OC2 2.05k ; 0.1%
+R517 N_SAFETY_REF_OC2 0 10k ; 0.1%
+R514 N_SAFETY_REF_OC2 N_SAFETY_OC2_P 10k ; 1%
+R515 N_SAFETY_OC2_P N_CMP_OC 1meg ; 1%
+R518 P3V3 N_CMP_OC 10k ; 1%
+XU502A N_SAFETY_OC1_P N_OC1_AMP N_CMP_OC 0 tlv7022ch vos={(vosa_k-100)*8m} vh={8.5m+(vha_k-100)*6.5m}
+XU502B N_SAFETY_OC2_P N_OC2_AMP N_CMP_OC 0 tlv7022ch vos={(vosb_k-100)*8m} vh={8.5m+(vhb_k-100)*6.5m}
+
+* trip bus: D501 (K1 CMP_COIL idle high via R509), R542, bus C, U510
+R509 P3V3 N_CMP_COIL 10k ; 1%
+D501A N_SAFETY_TRIP_BUS N_CMP_COIL bat54
+D501B N_SAFETY_TRIP_BUS N_CMP_OC bat54
+R542 P3V3 N_SAFETY_TRIP_BUS 10k ; 1%
+Cbus N_SAFETY_TRIP_BUS 0 95p
+XU510A N_SAFETY_TRIP_BUS N_SAFETY_TRIP_BUS_I P3V3 0 lvc14
+XU510B N_SAFETY_TRIP_BUS_I N_SAFETY_TRIP_RD_N P3V3 0 lvc14
+Crd N_SAFETY_TRIP_RD_N 0 5p
+
+.tran 0.5u 15.9m 0 0.5u
+
+* OC1 pass, OC2 pass (shunt volts at the CMP_OC edges)
+.meas tran a_trip FIND v(n_s1_p) WHEN v(n_cmp_oc)=1.65 FALL=1
+.meas tran a_rel FIND v(n_s1_p) WHEN v(n_cmp_oc)=1.65 RISE=1
+.meas tran b_trip FIND v(n_s2_p) WHEN v(n_cmp_oc)=1.65 FALL=2
+.meas tran b_rel FIND v(n_s2_p) WHEN v(n_cmp_oc)=1.65 RISE=2
+.meas tran a_trip_mv param='a_trip*1000'
+.meas tran b_trip_mv param='b_trip*1000'
+* error from 72 mV in uV of shunt (difference keeps sensitivities resolvable)
+.meas tran a_err_uv param='(a_trip-0.072)*1e6'
+.meas tran b_err_uv param='(b_trip-0.072)*1e6'
+.meas tran a_hyst_mv param='(a_trip-a_rel)*1000'
+.meas tran b_hyst_mv param='(b_trip-b_rel)*1000'
+* ripple pass: one fall, one rise; the next fall only at the 15.8 ms step
+.meas tran t_f3 WHEN v(n_cmp_oc)=1.65 FALL=3
+.meas tran t_r3 WHEN v(n_cmp_oc)=1.65 RISE=3
+.meas tran t_f4 WHEN v(n_cmp_oc)=1.65 FALL=4
+.meas tran rd_f3 WHEN v(n_safety_trip_rd_n)=1.65 FALL=3
+.meas tran rd_r3 WHEN v(n_safety_trip_rd_n)=1.65 RISE=3
+.meas tran rd_f4 WHEN v(n_safety_trip_rd_n)=1.65 FALL=4
+.meas tran ripple_gap_ms param='(t_r3-t_f3)*1000'
+.meas tran rd_gap_ms param='(rd_r3-rd_f3)*1000'
+.meas tran next_fall_ms param='t_f4*1000'
+.meas tran rd_next_fall_ms param='rd_f4*1000'
+.meas tran rd_delay_us param='(rd_f4-15.8m)*1e6'
+.meas tran bus_low_v FIND v(n_safety_trip_bus) AT=15.89m
+.meas tran bus_idle_v FIND v(n_safety_trip_bus) AT=0.1m
+.end

@@ -1,0 +1,385 @@
+{
+ "script": "lib_pull",
+ "status": "pass",
+ "deferred": [],
+ "resume": null,
+ "lib_name": "aiee",
+ "parts_file": null,
+ "paced_s": 0.0,
+ "retried": 0,
+ "symbol_lib": "~/projects/fusion/fusor/pcb/controller/lib/aiee.kicad_sym",
+ "footprint_lib": "~/projects/fusion/fusor/pcb/controller/lib/aiee.pretty",
+ "results": [
+  {
+   "lcsc": "C2831526",
+   "status": "pulled",
+   "symbol": "PESD15VL1BA_C2831526",
+   "symbol_verified": true,
+   "footprint_verified": true,
+   "symbol_lib": "~/projects/fusion/fusor/pcb/controller/lib/aiee.kicad_sym",
+   "footprint_lib": "~/projects/fusion/fusor/pcb/controller/lib/aiee.pretty",
+   "footprints": [
+    {
+     "name": "SOD-323_L1.7-W1.3-LS2.6-BI",
+     "file": "~/projects/fusion/fusor/pcb/controller/lib/aiee.pretty/SOD-323_L1.7-W1.3-LS2.6-BI.kicad_mod",
+     "copper_pads": 2,
+     "courtyard": true,
+     "silk": true
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "lcsc": "C2686443",
+   "status": "pulled",
+   "symbol": "ARG03BTC1872",
+   "symbol_verified": true,
+   "footprint_verified": true,
+   "symbol_lib": "~/projects/fusion/fusor/pcb/controller/lib/aiee.kicad_sym",
+   "footprint_lib": "~/projects/fusion/fusor/pcb/controller/lib/aiee.pretty",
+   "footprints": [
+    {
+     "name": "R0603",
+     "file": "~/projects/fusion/fusor/pcb/controller/lib/aiee.pretty/R0603.kicad_mod",
+     "copper_pads": 2,
+     "courtyard": true,
+     "silk": true
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "lcsc": "C85378",
+   "status": "pulled",
+   "symbol": "PESD15VL1BA,115",
+   "symbol_verified": true,
+   "footprint_verified": true,
+   "symbol_lib": "~/projects/fusion/fusor/pcb/controller/lib/aiee.kicad_sym",
+   "footprint_lib": "~/projects/fusion/fusor/pcb/controller/lib/aiee.pretty",
+   "footprints": [
+    {
+     "name": "SOD-323_L1.8-W1.3-LS2.5-BI",
+     "file": "~/projects/fusion/fusor/pcb/controller/lib/aiee.pretty/SOD-323_L1.8-W1.3-LS2.5-BI.kicad_mod",
+     "copper_pads": 2,
+     "courtyard": true,
+     "silk": true
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "lcsc": "C855662",
+   "status": "pulled",
+   "symbol": "AT0603BRD0718K7L",
+   "symbol_verified": true,
+   "footprint_verified": true,
+   "symbol_lib": "~/projects/fusion/fusor/pcb/controller/lib/aiee.kicad_sym",
+   "footprint_lib": "~/projects/fusion/fusor/pcb/controller/lib/aiee.pretty",
+   "footprints": [
+    {
+     "name": "R0603",
+     "file": "~/projects/fusion/fusor/pcb/controller/lib/aiee.pretty/R0603.kicad_mod",
+     "copper_pads": 2,
+     "courtyard": true,
+     "silk": true
+    }
+   ],
+   "warnings": []
+  }
+ ],
+ "symbol_dedup": {
+  "removed": 0,
+  "names": []
+ },
+ "registered": {
+  "fp": "present",
+  "sym": "present"
+ },
+ "model_fit": {
+  "footprints": 3,
+  "changed": 0,
+  "fixed": [],
+  "left": [],
+  "errors": {}
+ },
+ "autofix": {
+  "footprints": 3,
+  "changed": 2,
+  "actions": 17,
+  "residue": 13,
+  "flags": [],
+  "results": [
+   {
+    "footprint": "SOD-323_L1.7-W1.3-LS2.6-BI",
+    "file": "~/projects/fusion/fusor/pcb/controller/lib/aiee.pretty/SOD-323_L1.7-W1.3-LS2.6-BI.kicad_mod",
+    "changed": true,
+    "actions": [
+     {
+      "rule": "A",
+      "action": "promote_silk_width",
+      "kind": "fp_circle",
+      "from_mm": 0.06,
+      "to_mm": 0.15,
+      "gap_mm": 0.23
+     },
+     {
+      "rule": "B",
+      "action": "residue_silk_gap",
+      "kind": "fp_line",
+      "width_mm": 0.15,
+      "gap_mm": 0.11,
+      "detail": "cannot reach the gap by narrowing to the 0.15 mm line-width floor"
+     },
+     {
+      "rule": "B",
+      "action": "residue_silk_gap",
+      "kind": "fp_line",
+      "width_mm": 0.15,
+      "gap_mm": 0.11,
+      "detail": "cannot reach the gap by narrowing to the 0.15 mm line-width floor"
+     },
+     {
+      "rule": "B",
+      "action": "residue_silk_gap",
+      "kind": "fp_line",
+      "width_mm": 0.15,
+      "gap_mm": 0.11,
+      "detail": "cannot reach the gap by narrowing to the 0.15 mm line-width floor"
+     },
+     {
+      "rule": "B",
+      "action": "residue_silk_gap",
+      "kind": "fp_line",
+      "width_mm": 0.15,
+      "gap_mm": 0.11,
+      "detail": "cannot reach the gap by narrowing to the 0.15 mm line-width floor"
+     },
+     {
+      "rule": "B",
+      "action": "residue_silk_gap",
+      "kind": "fp_line",
+      "width_mm": 0.15,
+      "gap_mm": 0.14,
+      "detail": "cannot reach the gap by narrowing to the 0.15 mm line-width floor"
+     },
+     {
+      "rule": "B",
+      "action": "residue_silk_gap",
+      "kind": "fp_line",
+      "width_mm": 0.15,
+      "gap_mm": 0.14,
+      "detail": "cannot reach the gap by narrowing to the 0.15 mm line-width floor"
+     },
+     {
+      "rule": "E",
+      "action": "rebuild_courtyard",
+      "layer": "F.CrtYd",
+      "from_bbox": [
+       -0.85,
+       -0.65,
+       0.85,
+       0.65
+      ],
+      "to_bbox": [
+       -1.85,
+       -0.65,
+       1.85,
+       0.65
+      ],
+      "copper_outside_mm2": 0.8883
+     }
+    ],
+    "residue": 6,
+    "flags": [],
+    "before": {
+     "worst_gap_mm": 0.11,
+     "unprintable_silk": 1,
+     "under_gap_silk": 6,
+     "plated_pegs": 0
+    },
+    "after": {
+     "worst_gap_mm": 0.11,
+     "unprintable_silk": 0,
+     "under_gap_silk": 6,
+     "plated_pegs": 0
+    }
+   },
+   {
+    "footprint": "SOD-323_L1.8-W1.3-LS2.5-BI",
+    "file": "~/projects/fusion/fusor/pcb/controller/lib/aiee.pretty/SOD-323_L1.8-W1.3-LS2.5-BI.kicad_mod",
+    "changed": true,
+    "actions": [
+     {
+      "rule": "A",
+      "action": "promote_silk_width",
+      "kind": "fp_circle",
+      "from_mm": 0.06,
+      "to_mm": 0.15,
+      "gap_mm": 0.27
+     },
+     {
+      "rule": "B",
+      "action": "residue_silk_gap",
+      "kind": "fp_line",
+      "width_mm": 0.15,
+      "gap_mm": 0.0725,
+      "detail": "cannot reach the gap by narrowing to the 0.15 mm line-width floor"
+     },
+     {
+      "rule": "B",
+      "action": "residue_silk_gap",
+      "kind": "fp_line",
+      "width_mm": 0.15,
+      "gap_mm": 0.0725,
+      "detail": "cannot reach the gap by narrowing to the 0.15 mm line-width floor"
+     },
+     {
+      "rule": "B",
+      "action": "residue_silk_gap",
+      "kind": "fp_line",
+      "width_mm": 0.15,
+      "gap_mm": 0.0825,
+      "detail": "cannot reach the gap by narrowing to the 0.15 mm line-width floor"
+     },
+     {
+      "rule": "B",
+      "action": "residue_silk_gap",
+      "kind": "fp_line",
+      "width_mm": 0.15,
+      "gap_mm": 0.13,
+      "detail": "cannot reach the gap by narrowing to the 0.15 mm line-width floor"
+     },
+     {
+      "rule": "B",
+      "action": "residue_silk_gap",
+      "kind": "fp_line",
+      "width_mm": 0.15,
+      "gap_mm": 0.13,
+      "detail": "cannot reach the gap by narrowing to the 0.15 mm line-width floor"
+     },
+     {
+      "rule": "B",
+      "action": "residue_silk_gap",
+      "kind": "fp_line",
+      "width_mm": 0.15,
+      "gap_mm": 0.13,
+      "detail": "cannot reach the gap by narrowing to the 0.15 mm line-width floor"
+     },
+     {
+      "rule": "B",
+      "action": "residue_silk_gap",
+      "kind": "fp_line",
+      "width_mm": 0.15,
+      "gap_mm": 0.13,
+      "detail": "cannot reach the gap by narrowing to the 0.15 mm line-width floor"
+     },
+     {
+      "rule": "E",
+      "action": "rebuild_courtyard",
+      "layer": "F.CrtYd",
+      "from_bbox": [
+       -0.85,
+       -0.65,
+       0.85,
+       0.65
+      ],
+      "to_bbox": [
+       -1.9,
+       -0.65,
+       1.9,
+       0.65
+      ],
+      "copper_outside_mm2": 0.7473
+     }
+    ],
+    "residue": 7,
+    "flags": [],
+    "before": {
+     "worst_gap_mm": 0.0725,
+     "unprintable_silk": 1,
+     "under_gap_silk": 7,
+     "plated_pegs": 0
+    },
+    "after": {
+     "worst_gap_mm": 0.0725,
+     "unprintable_silk": 0,
+     "under_gap_silk": 7,
+     "plated_pegs": 0
+    }
+   }
+  ]
+ },
+ "refdes_norm": {
+  "footprints": 52,
+  "changed": 2,
+  "unchanged": 50,
+  "skipped": 0,
+  "results": [
+   {
+    "footprint": "SOD-323_L1.7-W1.3-LS2.6-BI",
+    "status": "changed",
+    "from": [
+     0.0,
+     -4.0
+    ],
+    "to": [
+     0.0,
+     -1.465
+    ],
+    "pad_top": -0.415,
+    "silk_top": -0.64,
+    "clear_of": -0.64,
+    "inked_half_h": 0.575
+   },
+   {
+    "footprint": "SOD-323_L1.8-W1.3-LS2.5-BI",
+    "status": "changed",
+    "from": [
+     0.0,
+     -4.0
+    ],
+    "to": [
+     0.0,
+     -1.555
+    ],
+    "pad_top": -0.245,
+    "silk_top": -0.73,
+    "clear_of": -0.73,
+    "inked_half_h": 0.575
+   }
+  ]
+ },
+ "pin_types": {
+  "changed": 8,
+  "symbols": [
+   "ARG03BTC1872",
+   "AT0603BRD0718K7L",
+   "PESD15VL1BA,115",
+   "PESD15VL1BA_C2831526"
+  ],
+  "extracts_matched": [],
+  "power_in": []
+ },
+ "multi_unit": [],
+ "model_paths": {
+  "rewritten": 2,
+  "footprints": {
+   "SOD-323_L1.7-W1.3-LS2.6-BI.kicad_mod": [
+    "${KIPRJMOD}/../lib/aiee.3dshapes/SOD-323_L1.7-W1.3-LS2.6-BI.wrl"
+   ],
+   "SOD-323_L1.8-W1.3-LS2.5-BI.kicad_mod": [
+    "${KIPRJMOD}/../lib/aiee.3dshapes/SOD-323_L1.8-W1.3-LS2.5-BI.wrl"
+   ]
+  }
+ },
+ "models_restored": {
+  "restored": [],
+  "still_missing": []
+ },
+ "load_check": {
+  "ok": true,
+  "svgs": 52,
+  "detail": "ok"
+ },
+ "drc_check": null
+}

@@ -1,0 +1,64 @@
+[
+ {
+  "measure": "v_rb_a",
+  "min": 3.5,
+  "max": 5.5,
+  "severity": "error",
+  "msg": "loop closed, HV_ENABLE low: EN_RB_F must read high (>= VIH 3.5 V) and stay inside the ISO7742F input range"
+ },
+ {
+  "measure": "v_rb_b",
+  "max": 1.5,
+  "severity": "error",
+  "msg": "HV_ENABLE high (Q2 on): EN_RB_F must read low"
+ },
+ {
+  "measure": "v_rb_c",
+  "max": 1.5,
+  "severity": "error",
+  "msg": "loop open (Q7 off): EN_RB_F must read low"
+ },
+ {
+  "measure": "i_led_a",
+  "max": 6e-05,
+  "severity": "error",
+  "msg": "the readback bleed through the 2 series LEDs stays under 60 uA"
+ },
+ {
+  "measure": "ic_a_ctr600",
+  "max": 0.0006,
+  "severity": "error",
+  "msg": "at the EL357N maximum CTR (600 %) the bleed sinks under half of the 1.2 mA that inverter R67 10k to +12V needs to be pulled low: SD stays high, bridge off"
+ },
+ {
+  "measure": "i_led_b",
+  "min": 0.007,
+  "max": 0.011,
+  "severity": "error",
+  "msg": "HV enabled, nominal: 7-11 mA through the inverter LED pair (inverter README about 8.4 mA)"
+ },
+ {
+  "measure": "i_led_w",
+  "min": 0.005,
+  "severity": "error",
+  "msg": "HV enabled at the weak corner: at least 5 mA (EL357N CTR is specified at 5 mA)"
+ },
+ {
+  "measure": "i_u19_l",
+  "min": 0.0035,
+  "severity": "error",
+  "msg": "loop at 21.6 V: U19 LED current at least 3.5 mA"
+ },
+ {
+  "measure": "vgs_q7_l",
+  "min": 4.5,
+  "severity": "error",
+  "msg": "loop at 21.6 V, U19 at minimum CTR: Q7 BSS84 gets at least 4.5 V of gate drive"
+ },
+ {
+  "measure": "i_led_l",
+  "min": 0.005,
+  "severity": "error",
+  "msg": "loop at 21.6 V, weak corner: at least 5 mA through the inverter LEDs"
+ }
+]

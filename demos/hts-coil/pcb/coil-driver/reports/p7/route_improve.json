@@ -1,0 +1,199 @@
+{
+ "script": "route_improve",
+ "status": "pass",
+ "board": "~/projects/fusion/demos/hts-coil/pcb/coil-driver/kicad/coil-driver.kicad_pcb",
+ "counts": {
+  "total": 206,
+  "by_severity": {
+   "warning": 206
+  },
+  "by_source": {
+   "drc": 7,
+   "parity": 199
+  }
+ },
+ "violations": [],
+ "facts": {
+  "score_before": 0.753,
+  "classes_before": {
+   "plane": null,
+   "diff_pair": 0.868,
+   "power": 0.7935,
+   "signal": 0.7197
+  },
+  "unconnected_before": 0,
+  "issues_before": {
+   "drc:silk_overlap": 5,
+   "drc:silk_over_copper": 2,
+   "parity:extra_footprint": 199
+  },
+  "rounds": [
+   {
+    "round": 1,
+    "nets": [
+     "VBUS",
+     "REF_2V5",
+     "+5V_A",
+     "/NTC"
+    ],
+    "score_before": 0.753,
+    "waste_mm": 191.05,
+    "restored": [
+     "VBUS"
+    ],
+    "score_after": 0.7572,
+    "kept": true,
+    "gain": 0.0042
+   },
+   {
+    "round": 2,
+    "nets": [
+     "/INA1_OUT",
+     "/HALL",
+     "/analog_front/INA2_OUT",
+     "/loop/CLAMP_G"
+    ],
+    "score_before": 0.7572,
+    "waste_mm": 132.06,
+    "restore_skipped": "['/analog_front/INA2_OUT']: DRC grew: drc:hole_clearance 0->1, drc:shorting_items 0->10, drc:tracks_crossing 0->1",
+    "score_after": 0.7656,
+    "kept": false,
+    "reason": "unconnected 0 -> 1"
+   },
+   {
+    "round": 3,
+    "nets": [
+     "/COIL_FAST",
+     "+12V",
+     "/CMP_OT",
+     "/safety/LOOP_RC"
+    ],
+    "score_before": 0.7572,
+    "waste_mm": 99.21,
+    "score_after": 0.7622,
+    "kept": true,
+    "gain": 0.005
+   },
+   {
+    "round": 4,
+    "nets": [
+     "/io/HEAT_G",
+     "/io/HEAT_D",
+     "/safety/SP_ZERO_I",
+     "/mcu/CMP_OT_IO"
+    ],
+    "score_before": 0.7622,
+    "waste_mm": 92.51,
+    "score_after": 0.768,
+    "kept": true,
+    "gain": 0.0058
+   },
+   {
+    "round": 5,
+    "nets": [
+     "/power/BST_FB",
+     "/safety/TRIP_BUS",
+     "/CMP_COIL",
+     "/CS_RTD"
+    ],
+    "score_before": 0.768,
+    "waste_mm": 89.4,
+    "score_after": 0.7735,
+    "kept": true,
+    "gain": 0.0055
+   },
+   {
+    "round": 6,
+    "nets": [
+     "/SPI_MOSI",
+     "/I1_MON",
+     "/DAC_VOUT",
+     "/analog_front/ADC1_DRDY"
+    ],
+    "score_before": 0.7735,
+    "waste_mm": 77.23,
+    "restored": [
+     "/SPI_MOSI",
+     "/DAC_VOUT",
+     "/analog_front/ADC1_DRDY"
+    ],
+    "score_after": 0.775,
+    "kept": true,
+    "gain": 0.0015
+   },
+   {
+    "round": 7,
+    "nets": [
+     "/WDOG_KICK",
+     "/safety/SP_ZERO",
+     "/SPI_MISO",
+     "/analog_front/ADC2_DIN"
+    ],
+    "score_before": 0.775,
+    "waste_mm": 65.62,
+    "restored": [
+     "/WDOG_KICK",
+     "/SPI_MISO"
+    ],
+    "score_after": 0.7782,
+    "kept": true,
+    "gain": 0.0032
+   },
+   {
+    "round": 8,
+    "nets": [
+     "/SW_SENSE",
+     "/VBAT_MON",
+     "/OC2_AMP",
+     "/DRDY_RTD"
+    ],
+    "score_before": 0.7782,
+    "waste_mm": 62.4,
+    "score_after": 0.7796,
+    "kept": true,
+    "gain": 0.0014
+   },
+   {
+    "round": 9,
+    "nets": [
+     "/safety/REF_THR_3V5",
+     "/safety/OC1_P",
+     "/safety/REF_BUF_2V5",
+     "/safety/TRIPPED"
+    ],
+    "score_before": 0.7796,
+    "waste_mm": 54.29,
+    "restored": [
+     "/safety/OC1_P",
+     "/safety/REF_BUF_2V5",
+     "/safety/TRIPPED"
+    ],
+    "score_after": 0.7802,
+    "kept": true,
+    "gain": 0.0006
+   }
+  ],
+  "classes_touched": [
+   "signal",
+   "power",
+   "high_speed"
+  ],
+  "score_after": 0.7802,
+  "classes_after": {
+   "plane": null,
+   "diff_pair": 0.868,
+   "power": 0.8171,
+   "signal": 0.7528
+  },
+  "unconnected_after": 0,
+  "issues_after": {
+   "drc:silk_overlap": 5,
+   "drc:silk_over_copper": 2,
+   "parity:extra_footprint": 199
+  },
+  "stopped": "stopped improving: 2 round(s) in a row under +0.002",
+  "kept_rounds": 8,
+  "swapped": true,
+  "work_dir": "~/.cache/h2-tmp/aa741-ri/work"
+ }
+}

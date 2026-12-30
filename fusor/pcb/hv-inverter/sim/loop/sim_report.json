@@ -1,0 +1,184 @@
+{
+ "script": "sim_run",
+ "status": "pass",
+ "board": "loop",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "input": "sim/loop",
+ "engine": {
+  "dll": "~/tools/hive-tools/kicad-10.0.6/lib/libngspice.so",
+  "ngspice_version": 45
+ },
+ "timeout_s": 60.0,
+ "testbenches": [
+  {
+   "name": "loop_cc_strike",
+   "cir": "sim/loop/loop_cc_strike.cir",
+   "bounds": 8,
+   "elapsed_s": 1.121,
+   "measures": {
+    "hv_pre": 1.999884,
+    "im_final": 0.999813,
+    "im_max": 1.587946,
+    "hv_final": 1.236287,
+    "im_over_pct": 58.7946,
+    "t_settle": 0.491921,
+    "t_settle_ms": 91.9205,
+    "bus_max": 31.39846,
+    "bovp_margin_v": 1.718634,
+    "latch_max": 0.002503748
+   },
+   "status": "pass"
+  },
+  {
+   "name": "loop_ceiling",
+   "cir": "sim/loop/loop_ceiling.cir",
+   "bounds": 4,
+   "elapsed_s": 1.038,
+   "measures": {
+    "bus_final": 35.16913,
+    "bus_max": 35.17049,
+    "hv_final": 2.358853,
+    "n_final": 4.890484,
+    "hv_kv": 48.17658,
+    "bovp_margin_final": -3.614578
+   },
+   "status": "pass"
+  },
+  {
+   "name": "loop_cv_heavy",
+   "cir": "sim/loop/loop_cv_heavy.cir",
+   "bounds": 6,
+   "elapsed_s": 0.691,
+   "measures": {
+    "hv_final": 1.999879,
+    "hv_max": 1.999879,
+    "overshoot_pct": 3.46888e-06,
+    "im_final": 1.642485,
+    "im_max": 1.642485,
+    "bus_max": 33.08524,
+    "bovp_margin_v": 2.876049,
+    "latch_max": 0.002503748
+   },
+   "status": "pass"
+  },
+  {
+   "name": "loop_cv_light",
+   "cir": "sim/loop/loop_cv_light.cir",
+   "bounds": 7,
+   "elapsed_s": 0.869,
+   "measures": {
+    "hv_final": 1.999901,
+    "hv_max": 1.999901,
+    "overshoot_pct": 3.67977e-07,
+    "sp_error_pct": -0.00494958,
+    "t90": 0.0860802,
+    "t90_ms": 76.0802,
+    "bus_max": 29.81737,
+    "bus_final": 29.81737,
+    "hv_off_max": 0.001997982,
+    "bovp_margin_v": 1.712694,
+    "latch_max": 0.002503748
+   },
+   "status": "pass"
+  },
+  {
+   "name": "loop_dropout",
+   "cir": "sim/loop/loop_dropout.cir",
+   "bounds": 6,
+   "elapsed_s": 0.809,
+   "measures": {
+    "bus_pre": 33.99608,
+    "im_pre": 2.086829,
+    "hv_kv_pre": 40.84429,
+    "latch_pre": 0.002503748,
+    "t_bus": 0.400298,
+    "t_bus_ms": 0.298153,
+    "ovp_max": 0.002503748,
+    "hv_kv_max": 41.31492,
+    "hv_kv_final": 31.79339,
+    "bridge_final": 1.110223e-16,
+    "il_final": -9.513597e-227
+   },
+   "status": "pass"
+  },
+  {
+   "name": "loop_hold_0ma",
+   "cir": "sim/loop/loop_hold_0ma.cir",
+   "bounds": 5,
+   "elapsed_s": 0.47,
+   "measures": {
+    "hv_final": 1.999902,
+    "hv_kv": 40.84545,
+    "im_final": 0.008172689,
+    "bus_final": 29.73371,
+    "bovp_th_bus": 31.41632,
+    "hv_max": 1.999902,
+    "overshoot_pct": 3.44215e-07,
+    "bovp_margin_v": 1.682913,
+    "latch_max": 0.002503748
+   },
+   "status": "pass"
+  },
+  {
+   "name": "loop_hold_10ma",
+   "cir": "sim/loop/loop_hold_10ma.cir",
+   "bounds": 5,
+   "elapsed_s": 0.483,
+   "measures": {
+    "hv_final": 1.999887,
+    "hv_kv": 40.84516,
+    "im_final": 1.029088,
+    "bus_final": 31.82733,
+    "bovp_th_bus": 34.25524,
+    "hv_max": 1.999887,
+    "overshoot_pct": 1.57642e-06,
+    "bovp_margin_v": 2.428236,
+    "latch_max": 0.002503748
+   },
+   "status": "pass"
+  },
+  {
+   "name": "loop_hold_20ma",
+   "cir": "sim/loop/loop_hold_20ma.cir",
+   "bounds": 5,
+   "elapsed_s": 0.568,
+   "measures": {
+    "hv_final": 1.999873,
+    "hv_kv": 40.84487,
+    "im_final": 2.049998,
+    "bus_final": 33.92093,
+    "bovp_th_bus": 37.09414,
+    "hv_max": 1.999873,
+    "overshoot_pct": 5.61101e-06,
+    "bovp_margin_v": 3.173557,
+    "latch_max": 0.002503748
+   },
+   "status": "pass"
+  },
+  {
+   "name": "loop_hvmon_fail",
+   "cir": "sim/loop/loop_hvmon_fail.cir",
+   "bounds": 4,
+   "elapsed_s": 0.593,
+   "measures": {
+    "t_trip": 0.0532439,
+    "t_trip_ms": 43.2439,
+    "bus_at_trip": 31.59055,
+    "bus_max": 31.67684,
+    "hv_kv_max": 39.32369,
+    "hv_kv_final": 20.56964,
+    "bridge_final": 1.110223e-16
+   },
+   "status": "pass"
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T12:25:37+00:00",
+ "input_digest": "dir_text:25f8de40220339c83878919239f1aa81bc5c769c60c5fc3efd65acf02c1788a1"
+}

@@ -1,0 +1,390 @@
+{
+ "version": 2,
+ "board": "cw-bleeder",
+ "workspace_schema": 2,
+ "workspace": ".",
+ "created": "2026-12-14T18:00:31",
+ "updated": "2026-12-14T18:56:54",
+ "phase": "P0",
+ "gates": {
+  "erc": {
+   "phase": "P4",
+   "status": "pass",
+   "attempts": 1,
+   "last": {
+    "ts": "2026-12-14T18:00:34",
+    "status": "pass",
+    "failing_count": 0,
+    "total": 0,
+    "inputs": {
+     "sch": "sexpr_no_uuid:200352385e362bd0d497a87eb1ece9a12e7db992eda29dda1a72c03d5bf9e8fa",
+     "pro": "json_canonical:76bc5f91981aeaecc252a4a3f7c2b49221d1f718e0be0e98988826ac79a68f0c"
+    }
+   },
+   "history": [
+    {
+     "ts": "2026-12-14T18:00:34",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "sch": "sexpr_no_uuid:200352385e362bd0d497a87eb1ece9a12e7db992eda29dda1a72c03d5bf9e8fa",
+      "pro": "json_canonical:76bc5f91981aeaecc252a4a3f7c2b49221d1f718e0be0e98988826ac79a68f0c"
+     }
+    }
+   ]
+  },
+  "place": {
+   "phase": "P6",
+   "status": "pass",
+   "attempts": 1,
+   "last": {
+    "ts": "2026-12-14T18:04:22",
+    "status": "pass",
+    "failing_count": 0,
+    "total": 0,
+    "inputs": {
+     "pcb": "sexpr_no_uuid:a99eb67a4fba32d2d051d04dfe917c3944c9645b1fe3a298e5addea1e66029ee",
+     "constraints": "json_canonical:995982e2dd92b2b24a51777c1e89d173250c37ab09e805b05072c38ce9ecf62e",
+     "decoupling": null,
+     "place_waivers": null
+    }
+   },
+   "history": [
+    {
+     "ts": "2026-12-14T18:04:22",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:a99eb67a4fba32d2d051d04dfe917c3944c9645b1fe3a298e5addea1e66029ee",
+      "constraints": "json_canonical:995982e2dd92b2b24a51777c1e89d173250c37ab09e805b05072c38ce9ecf62e",
+      "decoupling": null,
+      "place_waivers": null
+     }
+    }
+   ]
+  },
+  "drc_routed": {
+   "phase": "P7",
+   "status": "pass",
+   "attempts": 1,
+   "last": {
+    "ts": "2026-12-14T18:04:23",
+    "status": "pass",
+    "failing_count": 0,
+    "total": 0,
+    "inputs": {
+     "pcb": "sexpr_no_uuid:a99eb67a4fba32d2d051d04dfe917c3944c9645b1fe3a298e5addea1e66029ee",
+     "sch": "sexpr_no_uuid:200352385e362bd0d497a87eb1ece9a12e7db992eda29dda1a72c03d5bf9e8fa",
+     "pro": "json_canonical:66f0c6401eae13ba771b10ed5fafca2e63a084526f0e39a6f48ca45ae1198a65",
+     "dru": "text_eol:81260b0a83256433833ed6e2c934acced1f352bc1fbf0c8cd6bca760dc0918bf"
+    }
+   },
+   "history": [
+    {
+     "ts": "2026-12-14T18:04:23",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:a99eb67a4fba32d2d051d04dfe917c3944c9645b1fe3a298e5addea1e66029ee",
+      "sch": "sexpr_no_uuid:200352385e362bd0d497a87eb1ece9a12e7db992eda29dda1a72c03d5bf9e8fa",
+      "pro": "json_canonical:66f0c6401eae13ba771b10ed5fafca2e63a084526f0e39a6f48ca45ae1198a65",
+      "dru": "text_eol:81260b0a83256433833ed6e2c934acced1f352bc1fbf0c8cd6bca760dc0918bf"
+     }
+    }
+   ]
+  },
+  "verify": {
+   "phase": "P8",
+   "status": "pass",
+   "attempts": 1,
+   "last": {
+    "ts": "2026-12-14T18:04:26",
+    "status": "pass",
+    "failing_count": 0,
+    "total": 0,
+    "inputs": {
+     "pcb": "sexpr_no_uuid:a99eb67a4fba32d2d051d04dfe917c3944c9645b1fe3a298e5addea1e66029ee",
+     "constraints": "json_canonical:995982e2dd92b2b24a51777c1e89d173250c37ab09e805b05072c38ce9ecf62e",
+     "decoupling": null,
+     "waivers": null
+    }
+   },
+   "history": [
+    {
+     "ts": "2026-12-14T18:04:26",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:a99eb67a4fba32d2d051d04dfe917c3944c9645b1fe3a298e5addea1e66029ee",
+      "constraints": "json_canonical:995982e2dd92b2b24a51777c1e89d173250c37ab09e805b05072c38ce9ecf62e",
+      "decoupling": null,
+      "waivers": null
+     }
+    }
+   ]
+  },
+  "dfm": {
+   "phase": "P9",
+   "status": "pass",
+   "attempts": 2,
+   "last": {
+    "ts": "2026-12-14T18:56:54",
+    "status": "pass",
+    "failing_count": 0,
+    "total": 0,
+    "inputs": {
+     "pcb": "sexpr_no_uuid:a99eb67a4fba32d2d051d04dfe917c3944c9645b1fe3a298e5addea1e66029ee",
+     "sch": "sexpr_no_uuid:200352385e362bd0d497a87eb1ece9a12e7db992eda29dda1a72c03d5bf9e8fa",
+     "parts": null
+    }
+   },
+   "history": [
+    {
+     "ts": "2026-12-14T18:05:03",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:a99eb67a4fba32d2d051d04dfe917c3944c9645b1fe3a298e5addea1e66029ee",
+      "sch": "sexpr_no_uuid:200352385e362bd0d497a87eb1ece9a12e7db992eda29dda1a72c03d5bf9e8fa",
+      "parts": null
+     }
+    },
+    {
+     "ts": "2026-12-14T18:56:54",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:a99eb67a4fba32d2d051d04dfe917c3944c9645b1fe3a298e5addea1e66029ee",
+      "sch": "sexpr_no_uuid:200352385e362bd0d497a87eb1ece9a12e7db992eda29dda1a72c03d5bf9e8fa",
+      "parts": null
+     }
+    }
+   ]
+  },
+  "sim_due": {
+   "phase": "P4",
+   "status": "pass",
+   "attempts": 1,
+   "last": {
+    "ts": "2026-12-14T18:06:11",
+    "status": "pass",
+    "failing_count": 0,
+    "total": 0,
+    "inputs": {
+     "sch": "sexpr_no_uuid:200352385e362bd0d497a87eb1ece9a12e7db992eda29dda1a72c03d5bf9e8fa",
+     "sims": null
+    }
+   },
+   "history": [
+    {
+     "ts": "2026-12-14T18:06:11",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "sch": "sexpr_no_uuid:200352385e362bd0d497a87eb1ece9a12e7db992eda29dda1a72c03d5bf9e8fa",
+      "sims": null
+     }
+    }
+   ]
+  }
+ },
+ "human": {},
+ "artifacts": {
+  "sch": {
+   "path": "kicad/cw-bleeder.kicad_sch",
+   "kind": "sch",
+   "sha256": "sexpr_no_uuid:200352385e362bd0d497a87eb1ece9a12e7db992eda29dda1a72c03d5bf9e8fa",
+   "hashed": "2026-12-14T18:56:54"
+  },
+  "pro": {
+   "path": "kicad/cw-bleeder.kicad_pro",
+   "kind": "pro",
+   "sha256": "json_canonical:66f0c6401eae13ba771b10ed5fafca2e63a084526f0e39a6f48ca45ae1198a65",
+   "hashed": "2026-12-14T18:04:23"
+  },
+  "pcb": {
+   "path": "kicad/cw-bleeder.kicad_pcb",
+   "kind": "pcb",
+   "sha256": "sexpr_no_uuid:a99eb67a4fba32d2d051d04dfe917c3944c9645b1fe3a298e5addea1e66029ee",
+   "hashed": "2026-12-14T18:56:54"
+  },
+  "constraints": {
+   "path": "kicad/constraints.json",
+   "kind": "constraints",
+   "sha256": "json_canonical:995982e2dd92b2b24a51777c1e89d173250c37ab09e805b05072c38ce9ecf62e",
+   "hashed": "2026-12-14T18:04:26"
+  },
+  "decoupling": {
+   "path": "kicad/decoupling.json",
+   "kind": "decoupling",
+   "sha256": null,
+   "hashed": "2026-12-14T18:04:26"
+  },
+  "place_waivers": {
+   "path": "reports/place-waivers.json",
+   "kind": "place_waivers",
+   "sha256": null,
+   "hashed": "2026-12-14T18:04:22"
+  },
+  "dru": {
+   "path": "kicad/cw-bleeder.kicad_dru",
+   "kind": "dru",
+   "sha256": "text_eol:81260b0a83256433833ed6e2c934acced1f352bc1fbf0c8cd6bca760dc0918bf",
+   "hashed": "2026-12-14T18:04:23"
+  },
+  "waivers": {
+   "path": "reports/verify-waivers.json",
+   "kind": "waivers",
+   "sha256": null,
+   "hashed": "2026-12-14T18:04:26"
+  },
+  "parts": {
+   "path": "kicad/parts.json",
+   "kind": "parts",
+   "sha256": null,
+   "hashed": "2026-12-14T18:56:54"
+  },
+  "sims": {
+   "path": "kicad/sims",
+   "kind": "sims",
+   "sha256": null,
+   "hashed": "2026-12-14T18:06:11"
+  }
+ },
+ "open_issues": [],
+ "next_issue_id": 1,
+ "budgets": {
+  "fix_loops": {
+   "erc": 3,
+   "place": 3,
+   "drc_routed": 3,
+   "verify": 3,
+   "dfm": 3
+  },
+  "freerouting_retries": 2,
+  "place_edit_iterations": 8,
+  "research": {
+   "per_run": 6,
+   "depth_per_gap": 4
+  },
+  "cross_stage_spawns": {
+   "P4": 2,
+   "P5": 2,
+   "P6": 2,
+   "P7": 2,
+   "P8": 2,
+   "P9": 2
+  }
+ },
+ "decisions": [
+  {
+   "what": "62 x 54 mm, two vertical columns of 5 with the U-turn at the bottom and a 2 x 42 mm notch from the top edge between them, instead of ~60 x 25 with rows",
+   "why": "the eyelets must sit at the two chain ends 50 mm apart on one cap; columns put one under each eyelet, and the notch makes the open-end surface path 75.8 mm",
+   "phase": "P0",
+   "ts": "2026-12-14T18:06:17"
+  },
+  {
+   "what": "oil HV rules appended to the .kicad_dru by kicad/gen/hv_rules.py (0.5 mm/kV clearance, 1 mm/kV creepage per net pair); no voltages in constraints.json",
+   "why": "rules_gen sizes from IPC-2221 in air only; HV-DESIGN s8 sets the oil limits",
+   "phase": "P0",
+   "ts": "2026-12-14T18:06:17"
+  },
+  {
+   "what": "hand-placed straight tracks, no route_auto",
+   "why": "a single series chain; straight pad-to-pad tracks are simpler and DRC-clean",
+   "phase": "P0",
+   "ts": "2026-12-14T18:06:17"
+  }
+ ],
+ "edits": [],
+ "spawns": [],
+ "history": [
+  {
+   "ts": "2026-12-14T18:00:31",
+   "event": "init",
+   "board": "cw-bleeder",
+   "phase": "P0",
+   "agent": "ad6f1",
+   "utc": "2026-12-14T23:00:31Z",
+   "thread": "12141716d470"
+  },
+  {
+   "ts": "2026-12-14T18:00:34",
+   "event": "gate",
+   "gate": "erc",
+   "status": "pass",
+   "attempt": 1,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T18:04:22",
+   "event": "gate",
+   "gate": "place",
+   "status": "pass",
+   "attempt": 1,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T18:04:23",
+   "event": "gate",
+   "gate": "drc_routed",
+   "status": "pass",
+   "attempt": 1,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T18:04:26",
+   "event": "gate",
+   "gate": "verify",
+   "status": "pass",
+   "attempt": 1,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T18:05:03",
+   "event": "gate",
+   "gate": "dfm",
+   "status": "pass",
+   "attempt": 1,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T18:06:11",
+   "event": "gate",
+   "gate": "sim_due",
+   "status": "pass",
+   "attempt": 1,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T18:06:17",
+   "event": "decision",
+   "what": "62 x 54 mm, two vertical columns of 5 with the U-turn at the bottom and a 2 x 42 mm notch from the top edge between them, instead of ~60 x 25 with rows"
+  },
+  {
+   "ts": "2026-12-14T18:06:17",
+   "event": "decision",
+   "what": "oil HV rules appended to the .kicad_dru by kicad/gen/hv_rules.py (0.5 mm/kV clearance, 1 mm/kV creepage per net pair); no voltages in constraints.json"
+  },
+  {
+   "ts": "2026-12-14T18:06:17",
+   "event": "decision",
+   "what": "hand-placed straight tracks, no route_auto"
+  },
+  {
+   "ts": "2026-12-14T18:56:54",
+   "event": "gate",
+   "gate": "dfm",
+   "status": "pass",
+   "attempt": 2,
+   "failing_count": 0
+  }
+ ]
+}

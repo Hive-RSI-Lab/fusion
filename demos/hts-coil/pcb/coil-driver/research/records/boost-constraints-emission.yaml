@@ -1,0 +1,36 @@
+id: boost-constraints-emission
+classes: [constraints-emission]
+applies:
+  topologies: [boost]
+  packages: []
+  interfaces: []
+  parts: []
+rule:
+  enforced_by: null
+  placement_group: IC anchor + rectifier + C_OUT (first), L, C_IN, IN bypass
+  thermal_entries: IC and rectifier (PD = IF * VF) separately
+  power_entry_current: input current = VOUT * IOUT / (VIN_min * eta), not IOUT
+prose: >
+  What a boost block must emit into constraints.json so P6/P7 and the
+  checkers see the facts the layout depends on. (1) A placement group
+  anchored on the IC whose first members are the rectifier and C_OUT (the
+  output hot loop, TPS61085 p19), then the inductor, C_IN and the IN-pin
+  bypass, locked before the annealer runs. (2) Route-critical facts: wide
+  short main-path and power-ground traces, the SW island kept minimal, the
+  FB sense from VOUT routed on the control side, the control parts returned
+  to the IC GND (p19). (3) Power entries on BOTH sides: the input rail
+  carries IIN = VOUT*IOUT/(VIN*eta), several times the output current at
+  high step-up (AN2085 p3 eq 1), and the inductor/switch/rectifier path
+  carries the peak ISW. (4) Thermal entries for the IC and separately for
+  the rectifier (PD = IF*VF, TPS61085 p11). (5) A blocks entry
+  ({topology: boost}) so knowledge retrieval keys on it.
+sources:
+  - {file: research/sources/tps61085.pdf, page: 19, note: "s11.1 Layout Guidelines and Fig 22: output-loop priority, wide short main-path traces, power/control ground join at IC GND, FB/COMP parts on control copper - the facts the placement group and route notes carry"}
+  - {file: research/sources/00002085a.pdf, page: 3, note: "Equation 1 input current IIN = VOUT*IOUT/(VIN*eta_est); equation 4 inductor peak current"}
+  - {file: research/sources/tps61085.pdf, page: 11, note: "Schottky dissipation PD = IAVG * VF, typically about 500 mW"}
+status: active
+origin: research:block-boost-1
+level: principle
+maturity: verified
+generalizes: []
+verification: {by: "second-reader", date: "2026-12-14", note: "TPS61085 p19 text+Fig 22: output-loop priority, wide short main/power-ground traces, power/control ground joined at IC GND, FB/COMP/SS parts on separate control copper, dashed FB sense from VOUT; AN2085 p3 eq 1 IIN = VOUT*IOUT/(VIN*eta_est), eq 4 inductor peak, CCM only; TPS61085 p11 eq 7 PD = Iavg*Vforward, diode should dissipate ~500 mW. Emission items trace to these pages."}

@@ -1,0 +1,63 @@
+* controller rev 2.1: beacon hold. BEACON_DRV (GPIO, 3V3 logic) -> R78 100R ->
+* D23 BAV199 (pins 1-3, one low-leakage diode) -> BH_C: C48+C49 2x 47 uF 10 V
+* X5R 1206 (CL31A476MPHNNNE) || R79 1.5M. BH_C -> R80 10k -> U20 TLV7031 IN+;
+* IN- = BH_REF = 3V3 x 1k / (100k + 1k) (rev 2.1: R81 1.5k -> 1k). U20 out (BEACON_HOLD) ORs with
+* BEACON_DRV in D24 BAT54C into the beacon FET gate.
+* BEACON_DRV is high for 0..2 s, then low. Hold = time the comparator output
+* stays high after BEACON_DRV fell. Three corners run side by side, each with
+* cap leakage (insulation resistance IR, in Mohm.uF, per 47 uF part, two parallel).
+* Drive: U15 74LVC1G32 output (~50 ohm at 3.3 V) + R78 100R = 150 ohm.
+* Worst corner adds D23 BAV199 reverse leakage at 50 C (20 nA, as a constant
+* sink) and U20 TLV7031 input leakage via R80 (1 nA). D24 BAT54C leakage and
+* the Q3 gate leakage load U20's push-pull output, not BH_C, so they do not
+* change the hold time.
+*  _w worst short: 3V3 = 3.20 V, diode Vf 0.9 V @ 1 mA (datasheet max),
+*     Ceff 35.7 uF (94 uF -20 % tol, -50 % DC bias at 3 V, -5 % at 50 C),
+*     R79 -1 %, leakage 0.266 Mohm (Samsung end-of-life IR 25 Mohm.uF),
+*     Vth: R82 +1 %, R81 -1 %, offset +8 mV, falling trip -1 mV.
+*  _n nominal: 3.30 V, Vf 0.65 V @ 1 mA, Ceff 56 uF (-40 % bias),
+*     leakage 1.06 Mohm (IR 100 Mohm.uF).
+*  _x longest: 3.40 V, Vf 0.65 V, Ceff 85 uF (+20 % tol, -25 % bias), R79 +1 %,
+*     leakage 10.6 Mohm (IR 1000 Mohm.uF), Vth with R82 -1 %, R81 +1 %,
+*     offset -8 mV, falling trip -8.5 mV (max hyst / 2).
+.model DW D(IS=1.1e-11 N=1.9)
+.model DN D(IS=1.8e-9 N=1.9)
+VDRV0 d0 0 PULSE(0 1 0.01 1m 1m 2 1000)
+BDW dw 0 V=3.20*V(d0)
+BDN dn 0 V=3.30*V(d0)
+BDX dx 0 V=3.40*V(d0)
+* worst short
+RGw dw aw 150
+Dw aw cw DW
+Cw cw 0 35.7u IC=0
+R79w cw 0 1.485Meg
+RLw cw 0 0.266Meg
+ILw cw 0 DC 21n
+BVTw tw 0 V=3.20*1.01/(99+1.01)+0.008-0.001
+BQw qw 0 V=1.6+1.6*tanh((V(cw)-V(tw))*2000)
+* nominal
+RGn dn an 150
+Dn an cn DN
+Cn cn 0 56u IC=0
+RLn cn 0 1.06Meg
+R79n cn 0 1.5Meg
+BVTn tn 0 V=3.30*1/(100+1)
+BQn qn 0 V=1.65+1.65*tanh((V(cn)-V(tn))*2000)
+* longest
+RGx dx ax 150
+Dx ax cx DN
+Cx cx 0 85u IC=0
+RLx cx 0 10.6Meg
+R79x cx 0 1.515Meg
+BVTx tx 0 V=3.40*0.99/(101+0.99)-0.008-0.0085
+BQx qx 0 V=1.7+1.7*tanh((V(cx)-V(tx))*2000)
+.tran 20m 700 UIC
+.measure tran v0_w FIND v(cw) AT=2.0
+.measure tran v0_n FIND v(cn) AT=2.0
+.measure tran tf_w WHEN v(qw)=1.6 FALL=1
+.measure tran tf_n WHEN v(qn)=1.65 FALL=1
+.measure tran tf_x WHEN v(qx)=1.7 FALL=1
+.measure tran hold_worst PARAM='tf_w-2.011'
+.measure tran hold_nom PARAM='tf_n-2.011'
+.measure tran hold_max PARAM='tf_x-2.011'
+.end

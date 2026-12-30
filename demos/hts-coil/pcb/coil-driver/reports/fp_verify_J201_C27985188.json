@@ -1,0 +1,108 @@
+{
+ "script": "fp_verify",
+ "status": "pass",
+ "board": "HDR-TH_3P-P2.54-V-M.kicad_mod",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "footprint": "HDR-TH_3P-P2.54-V-M",
+ "footprint_file": "lib/aiee.pretty/HDR-TH_3P-P2.54-V-M.kicad_mod",
+ "copper_pads": 3,
+ "total_pads": 3,
+ "measured_pitch_mm": 2.54,
+ "pitch_rows": [
+  {
+   "pads": "1..3 (3 pads)",
+   "pitch_mm": 2.54,
+   "expected_mm": 2.54,
+   "ok": true
+  }
+ ],
+ "measured_pad_size_mm": [
+  1.7,
+  1.7
+ ],
+ "pad_size_by_axis": null,
+ "two_terminal_land": null,
+ "measured_row_spacing_mm": null,
+ "has_courtyard": true,
+ "has_silk": true,
+ "land_pattern": {
+  "package": "HC-PZ254 1x3 RECOMMEND P.C.B LAYOUT",
+  "pad_count": 3,
+  "pitch_mm": 2.54,
+  "drill_mm": 1.02,
+  "courtyard_mm": [
+   7.62,
+   2.5
+  ],
+  "notes": "parts/datasheets/C27985188.pdf p1 (single sheet drawing, rev A) RECOMMEND P.C.B LAYOUT (top view, PCB tolerance +/-0.05): holes dia 1.02 on one row, pitch 2.54; PIN/DIM table for 3 pins: A (hole span) 5.08, B (body length) 7.62 +/-0.3; body 2.50 wide. courtyard_mm is that body outline; the drawing gives no courtyard margin. Vertical header, so wire_entry_local (in-plane) does not apply and is left out. No copper pad size given."
+ },
+ "mechanical": {
+  "pins": [
+   {
+    "pad": "1",
+    "drill": [
+     1.1,
+     1.1
+    ],
+    "lead": [
+     0.64,
+     0.64
+    ],
+    "gap_mm": 0.195
+   },
+   {
+    "pad": "2",
+    "drill": [
+     1.1,
+     1.1
+    ],
+    "lead": [
+     0.64,
+     0.64
+    ],
+    "gap_mm": 0.195
+   },
+   {
+    "pad": "3",
+    "drill": [
+     1.1,
+     1.1
+    ],
+    "lead": [
+     0.64,
+     0.64
+    ],
+    "gap_mm": 0.195
+   }
+  ],
+  "posts": []
+ },
+ "pin1": null,
+ "pad_numbering": null,
+ "ball_map": null,
+ "not_judged": [
+  {
+   "check": "pad_numbering",
+   "why": "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+  }
+ ],
+ "coverage": {
+  "pin1": "judged",
+  "pad_numbering": "not_judged",
+  "pitch": "judged",
+  "pad_size": "not_stated",
+  "land_gap": "not_stated",
+  "ball_map": "not_stated"
+ },
+ "svg": "reports/fp_verify_J201_C27985188.overlay.svg",
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-15T00:19:48+00:00",
+ "input": "lib/aiee.pretty/HDR-TH_3P-P2.54-V-M.kicad_mod",
+ "input_digest": "sexpr_no_uuid:b5602982c1a59878d07ee723b40d221bf92bce6314ff3d9b388cf9f865120e96"
+}

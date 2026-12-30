@@ -1,0 +1,138 @@
+{
+ "script": "fp_verify",
+ "status": "violations",
+ "board": "SOT-23-8_L2.9-W1.6-P0.65-LS2.8-BR.kicad_mod",
+ "counts": {
+  "total": 2,
+  "by_severity": {
+   "error": 1,
+   "warning": 1
+  },
+  "by_source": {
+   "check.fp_verify": 2
+  }
+ },
+ "violations": [
+  {
+   "check": "fp_verify",
+   "severity": "error",
+   "pos": null,
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "SOT-23-8_L2.9-W1.6-P0.65-LS2.8-BR"
+   ],
+   "msg": "pad row spacing 2.460 mm != datasheet 2.6 mm (tol 0.1, centre to centre): the rows may miss the lead feet",
+   "source": "check.fp_verify",
+   "items": [
+    {
+     "msg": "pad row spacing 2.460 mm != datasheet 2.6 mm (tol 0.1, centre to centre): the rows may miss the lead feet",
+     "pos": null
+    }
+   ],
+   "kind": "row_spacing",
+   "expected_mm": 2.6,
+   "measured_mm": [
+    2.46
+   ],
+   "cover": 1.0
+  },
+  {
+   "check": "fp_verify",
+   "severity": "warning",
+   "pos": null,
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "SOT-23-8_L2.9-W1.6-P0.65-LS2.8-BR"
+   ],
+   "msg": "pad size(s) [[0.35, 1.252]] mm != datasheet [0.45, 1.05] mm (tol 0.1; min/max of 1 distinct sizes)",
+   "source": "check.fp_verify",
+   "items": [
+    {
+     "msg": "pad size(s) [[0.35, 1.252]] mm != datasheet [0.45, 1.05] mm (tol 0.1; min/max of 1 distinct sizes)",
+     "pos": null
+    }
+   ],
+   "kind": "pad_size",
+   "expected_mm": [
+    0.45,
+    1.05
+   ],
+   "measured_mm": [
+    [
+     0.35,
+     1.252
+    ]
+   ],
+   "basis": "sorted"
+  }
+ ],
+ "footprint": "SOT-23-8_L2.9-W1.6-P0.65-LS2.8-BR",
+ "footprint_file": "lib/aiee.pretty/SOT-23-8_L2.9-W1.6-P0.65-LS2.8-BR.kicad_mod",
+ "copper_pads": 8,
+ "total_pads": 8,
+ "measured_pitch_mm": 0.65,
+ "pitch_rows": [
+  {
+   "pads": "5..8 (4 pads)",
+   "pitch_mm": 0.65,
+   "expected_mm": 0.65,
+   "ok": true
+  },
+  {
+   "pads": "4..1 (4 pads)",
+   "pitch_mm": 0.65,
+   "expected_mm": 0.65,
+   "ok": true
+  }
+ ],
+ "measured_pad_size_mm": [
+  0.35,
+  1.252
+ ],
+ "pad_size_by_axis": null,
+ "two_terminal_land": null,
+ "measured_row_spacing_mm": [
+  2.46
+ ],
+ "has_courtyard": true,
+ "has_silk": true,
+ "land_pattern": {
+  "package": "DDF0008A",
+  "pad_count": 8,
+  "pitch_mm": 0.65,
+  "pad_size_mm": [
+   1.05,
+   0.45
+  ],
+  "row_spacing_mm": 2.6,
+  "pin1": "1",
+  "pads_source": "p.35 (PDF page 35) DDF0008A EXAMPLE BOARD LAYOUT, LAND PATTERN EXAMPLE: 8X (1.05) x 8X (0.45), 6X (0.65) pitch, (2.6) pad-centre row spacing, R0.05 corners",
+  "notes": "pins 1-4 one row top to bottom, 5-8 the other row bottom to top; non-solder-mask-defined pads shown; courtyard not given"
+ },
+ "mechanical": null,
+ "pin1": null,
+ "pad_numbering": {
+  "from": "direction",
+  "fit": true,
+  "direction": "ccw",
+  "family": "perimeter",
+  "token": "SOT"
+ },
+ "ball_map": null,
+ "coverage": {
+  "pin1": "judged",
+  "pad_numbering": "judged",
+  "pitch": "judged",
+  "pad_size": "judged",
+  "land_gap": "not_stated",
+  "ball_map": "not_stated"
+ },
+ "svg": "reports/fp_verify_U501_C2862588.overlay.svg",
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-15T00:19:49+00:00",
+ "input": "lib/aiee.pretty/SOT-23-8_L2.9-W1.6-P0.65-LS2.8-BR.kicad_mod",
+ "input_digest": "sexpr_no_uuid:f8b598c3d34cd136fdae424a6d8b2812099ea1111ab3f3f642046abba211e1f6"
+}

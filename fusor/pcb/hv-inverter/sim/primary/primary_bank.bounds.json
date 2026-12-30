@@ -1,0 +1,9 @@
+[
+ {"measure": "ratio_100u", "min": 0.95, "max": 1.08, "severity": "error", "msg": "the 100 uF bank shifts the delivered power by under 8 % against a short (rev1's 10 uF shifted it by ~50 %: series resonance at 22 kHz)"},
+ {"measure": "icb_rms_100u", "min": 20, "max": 50, "severity": "error", "msg": "DC-block RMS current within 2 x 28.7 A (C3D1U506KFAA382 rating 57.4 A) with margin"},
+ {"measure": "vcb_pp_100u", "max": 20, "severity": "error", "msg": "AC swing on the bank stays small (rated 600 VDC)"},
+ {"measure": "ilm_dc_cap", "min": -0.2, "max": 0.2, "severity": "error", "msg": "2 % duty imbalance: the bank keeps the magnetizing DC near zero (no core walk)"},
+ {"measure": "ilm_dc_nocap", "min": 5, "severity": "error", "msg": "sanity: without the bank the same imbalance walks the core (tens of amps DC)"},
+ {"measure": "ilm_pk_cap", "max": 5, "severity": "error", "msg": "magnetizing current peak with imbalance stays near its no-fault value"},
+ {"measure": "fres_lo_khz", "max": 15.25, "severity": "error", "msg": "bank-leakage resonance stays below half the bridge frequency even at 2 uH leakage"}
+]

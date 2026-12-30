@@ -1,0 +1,169 @@
+{
+ "script": "check_observability",
+ "status": "violations",
+ "board": "coil-driver.net",
+ "counts": {
+  "total": 1,
+  "by_severity": {
+   "warning": 1
+  },
+  "by_source": {
+   "observability": 1
+  }
+ },
+ "violations": [
+  {
+   "check": "no_console",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U201"
+   ],
+   "msg": "an MCU with no USB-UART bridge and no USB D+/D- on its pins: first flash and Wi-Fi provisioning need a header and an adapter",
+   "source": "observability",
+   "items": [
+    {
+     "msg": "an MCU with no USB-UART bridge and no USB D+/D- on its pins: first flash and Wi-Fi provisioning need a header and an adapter",
+     "pos": null
+    }
+   ]
+  }
+ ],
+ "input": "kicad/coil-driver.net",
+ "summary": {
+  "rails": {
+   "test_point": 11,
+   "self": 1
+  },
+  "status_pins": {},
+  "has_mcu": true
+ },
+ "rails": [
+  {
+   "net": "+12V",
+   "volts": 12.0,
+   "status": "test_point",
+   "paths": [],
+   "test_points": [
+    "TP104"
+   ]
+  },
+  {
+   "net": "+12V_A",
+   "volts": 12.0,
+   "status": "test_point",
+   "paths": [],
+   "test_points": [
+    "TP105"
+   ]
+  },
+  {
+   "net": "/power/LDO5_IN",
+   "volts": 9.3,
+   "status": "test_point",
+   "paths": [],
+   "test_points": [
+    "TP109"
+   ]
+  },
+  {
+   "net": "+5V_A",
+   "volts": 5.0,
+   "status": "test_point",
+   "paths": [],
+   "test_points": [
+    "TP107"
+   ]
+  },
+  {
+   "net": "HEAT_P",
+   "volts": 5.0,
+   "status": "test_point",
+   "paths": [],
+   "test_points": [
+    "TP602"
+   ]
+  },
+  {
+   "net": "VBUS",
+   "volts": 5.0,
+   "status": "test_point",
+   "paths": [],
+   "test_points": [
+    "TP102"
+   ]
+  },
+  {
+   "net": "/safety/REF_THR_3V5",
+   "volts": 3.5,
+   "status": "test_point",
+   "paths": [],
+   "test_points": [
+    "TP503"
+   ]
+  },
+  {
+   "net": "+3V3",
+   "volts": 3.3,
+   "status": "test_point",
+   "paths": [],
+   "test_points": [
+    "TP106"
+   ]
+  },
+  {
+   "net": "+3V3_A",
+   "volts": 3.3,
+   "status": "test_point",
+   "paths": [],
+   "test_points": [
+    "TP108"
+   ]
+  },
+  {
+   "net": "/safety/REF_BUF_2V5",
+   "volts": 2.5,
+   "status": "test_point",
+   "paths": [],
+   "test_points": [
+    "TP502"
+   ]
+  },
+  {
+   "net": "REF_2V5",
+   "volts": 2.5,
+   "status": "self",
+   "paths": [
+    {
+     "via": [],
+     "pin": "U303.7(AIN2)"
+    }
+   ],
+   "test_points": []
+  },
+  {
+   "net": "/safety/REF_1V25",
+   "volts": 1.25,
+   "status": "test_point",
+   "paths": [],
+   "test_points": [
+    "TP501"
+   ]
+  }
+ ],
+ "status_pins": [],
+ "mcus": [
+  "U201"
+ ],
+ "expanders": [],
+ "console": {
+  "usb_uart": [],
+  "native_usb": []
+ },
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-15T03:50:40+00:00",
+ "input_digest": "netlist_canonical:a73bb838898947c64b2fca162d3dcae810f57dfe8ef594dc2797f58006e07d89"
+}

@@ -1,0 +1,47 @@
+id: boost-output-loop-placement
+classes: [power-loop, emi]
+applies:
+  topologies: [boost]
+  packages: []
+  interfaces: []
+  parts: []
+rule:
+  enforced_by: null
+  placement_order: C_OUT and rectifier first, then L, then C_IN, then control parts
+  sw_copper: only inductor pad + rectifier anode + SW pin
+  main_path_traces: wide and short, main current path and power ground
+prose: >
+  Placement for a monolithic (integrated-FET) boost, read from the TPS61085
+  layout example (p19 Fig 22). Top of the IC: the inductor bridges the VIN
+  copper (left) to the SW copper (right); the SW copper is a small island
+  holding only the SW pin, the inductor pad and the Schottky anode. The
+  Schottky runs from that SW island into the VOUT pour; the output cap sits
+  directly below the diode cathode and returns into the GND pour that wraps
+  the PGND side of the IC, closing the output loop in a few mm on one layer.
+  Left side: C_IN and a small IN-pin bypass between the VIN and GND pours.
+  Below the IC: COMP R/C, soft-start cap and FB divider on their own small
+  copper, not in the power pours; dashed traces carry the FB sense from the
+  VOUT pour to the divider and the SS pin route. Text rules on the same page: wide short
+  traces for the main current path and power ground; C_IN, C_OUT and L as
+  close as possible to the IC. The Microchip MCP1661 eval boards (AN2085 p5
+  Fig 5) show the same shape: L1 beside U1, D1 and C2 in the output path
+  next to the SW pad, the divider RT/RB tucked beside U1. Keep the SW
+  island minimal - it is the dV/dt node - and keep sensitive analog off the
+  output-loop side of the board.
+sources:
+  - {file: research/sources/tps61085.pdf, page: 19, note: "Fig 22 TPS61085 Layout Example: inductor from VIN pour to SW pour above the IC; Schottky SW -> VOUT pour; COUT below diode into GND pour beside PGND; CIN + IN bypass on left; COMP/SS/FB parts below the IC on separate copper; text: wide short traces, CIN/COUT/L close to IC"}
+  - {file: research/sources/00002085a.pdf, page: 5, note: "Fig 5 MCP1661 and MCP1663 eval board photos: L1 beside U1, D1 and C2 next to the SW pad and U1, RT/RB divider beside U1; Fig 4 schematic and BOM for the 12 V output"}
+status: active
+origin: research:block-boost-1
+level: topology
+envelope:
+  integration_kind: {in: [integrated-fet]}
+envelope_note: >
+  Bounded by integration: with the FET inside the IC the output loop is IC
+  SW/PGND pins + rectifier + C_OUT, so placing C_OUT between SW and GND of
+  the IC closes it. With an external FET (controller) the loop also runs
+  through the FET and its current-sense resistor and the placement anchor
+  moves off the IC; that case is not covered by these sources.
+maturity: verified
+generalizes: [boost-output-hot-loop]
+verification: {by: "second-reader", date: "2026-12-14", note: "TPS61085 p19 Fig 22 re-read at 400 dpi: L bridges the VIN pour to an SW pour holding only the right L pad, Schottky anode and pin 5; cathode in VOUT pour with COUT below it returning into the GND band that holds pin 4 PGND; CIN and a small cap between VIN and GND pours on the left; COMP R/C, SS cap and FB divider on separate copper below the IC, dashed SS route and dashed FB sense from a VOUT-pour via to the R1 pad. Text: wide short main/power-ground traces, CIN/COUT/L close to IC. AN2085 p5 Fig 5 photo shows L1 beside U1, D1/C2 by SW, RT/RB beside U1. Matches."}

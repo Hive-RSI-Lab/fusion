@@ -1,0 +1,854 @@
+{
+ "script": "datasheet_extract",
+ "status": "extracted",
+ "source_pdf": "parts/datasheets/C6085.pdf",
+ "lcsc": "C6085",
+ "n_pages": 17,
+ "text_chars": 31219,
+ "pages_trimmed": 5,
+ "text_by_page": [
+  {
+   "page": 0,
+   "first_line": "74LVC2G14",
+   "chars": 1369
+  },
+  {
+   "page": 1,
+   "text": "Nexperia 74LVC2G14\nDual inverting Schmitt trigger with 5 V tolerant input\n4.  Ordering information\nTable 1. Ordering information\nPackageType number\nTemperature range Name Description Version\n74LVC2G14GW -40 \u00b0C to +125 \u00b0C TSSOP6 plastic thin shrink small outline package; 6 leads;\nbody width 1.25 mm\nSOT363-2\n74LVC2G14GV -40 \u00b0C to +125 \u00b0C SC-74;\nTSOP6\nplastic surface-mounted package; 6 leads SOT457\n74LVC2G14GM -40 \u00b0C to +125 \u00b0C XSON6 plastic extremely thin small outline package; no leads;\n6 terminals; body 1 \u00d7 1.45 \u00d7 0.5 mm\nSOT886\n74LVC2G14GN -40 \u00b0C to +125 \u00b0C XSON6 extremely thin small outline package; no leads;\n6 terminals; body 0.9 \u00d7 1.0 \u00d7 0.35 mm\nSOT1115\n74LVC2G14GS -40 \u00b0C to +125 \u00b0C XSON6 extremely thin small outline package; no leads;\n6 terminals; body 1.0 \u00d7 1.0 \u00d7 0.35 mm\nSOT1202\n5.  Marking\nTable 2. Marking codes\nType number Marking code [1]\n74LVC2G14GW VK\n74LVC2G14GV V14\n74LVC2G14GM VK\n74LVC2G14GN VK\n74LVC2G14GS VK\n[1] The pin 1 indicator is located on the lower left corner of the device, below the marking code.\n6.  Functional diagram\nmnb082\n1A 1Y1 6\n2A 2Y3 4\nFig. 1. Logic symbol\nmnb083\n1\n3 4\n6\nFig. 2. IEC logic symbol\nmnb084\n2A 2Y\n1A 1Y\nFig. 3. Logic diagram\n74LVC2G14 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 14 \u2014 18 August 2023 2 / 17"
+  },
+  {
+   "page": 2,
+   "text": "Nexperia 74LVC2G14\nDual inverting Schmitt trigger with 5 V tolerant input\n7.  Pinning information\n7.1.  Pinning\nGW package\nSOT363-2 (TSSOP6)\n1A 1Y\nGND\n2A 2Y\naaa-035770\n1\n2\n3\n6\nVCC5\n4\n \nGV package\nSOT457 (SC-74; TSOP6)\n1A 1Y\nGND\n2A 2Y\naaa-035922\n1\n2\n3\n6\nVCC5\n4\n \nGM package\nSOT886 (XSON6)\nGND\naaa-035771\n1A\n2A\nVCC\n1Y\n2Y\nTransparent top view\n2\n3\n1\n5\n4\n6\naaa-035772\nGN package\nSOT1115 (XSON6)\nTransparent top view\n1 61A 1Y\n2 5GND VCC\n3 42A 2Y\n \naaa-035773\nGS package\nSOT1202 (XSON6)\nTransparent top view\n1 61A 1Y\n2 5GND VCC\n3 42A 2Y\n7.2.  Pin description\nTable 3. Pin description\nSymbol Pin Description\n1A 1 data input\nGND 2 ground (0 V)\n2A 3 data input\n2Y 4 data output\nVCC 5 supply voltage\n1Y 6 data output\n8.  Functional description\nTable 4. Function table\nH = HIGH voltage level; L = LOW voltage level.\nInput Output\nnA nY\nL H\nH L\n74LVC2G14 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 14 \u2014 18 August 2023 3 / 17"
+  },
+  {
+   "page": 3,
+   "text": "Nexperia 74LVC2G14\nDual inverting Schmitt trigger with 5 V tolerant input\n9.  Limiting values\nTable 5. Limiting values\nIn accordance with the Absolute Maximum Rating System (IEC 60134). Voltages are referenced to GND (ground = 0 V).\nSymbol Parameter Conditions Min Max Unit\nVCC supply voltage -0.5 +6.5 V\nIIK input clamping current VI < 0 V -50 - mA\nVI input voltage [1] -0.5 +6.5 V\nIOK output clamping current VO > VCC or VO < 0 V - \u00b150 mA\nActive mode [1] -0.5 VCC + 0.5 VVO output voltage\nPower-down mode; VCC = 0 V [1] -0.5 +6.5 V\nIO output current VO = 0 V to VCC - \u00b150 mA\nICC supply current - 100 mA\nIGND ground current -100 - mA\nPtot total power dissipation Tamb = -40 \u00b0C to +125 \u00b0C [2] - 250 mW\nTstg storage temperature -65 +150 \u00b0C\n[1] The input and output voltage ratings may be exceeded if the input and output current ratings are observed.\n[2] For SOT363-2 (TSSOP6) package: Ptot derates linearly with 3.7 mW/K above 83 \u00b0C.\nFor SOT457 (SC-74; TSOP6) package: Ptot derates linearly with 4.1 mW/K above 89 \u00b0C.\nFor SOT886 (XSON6) package: Ptot derates linearly with 3.3 mW/K above 74 \u00b0C.\nFor SOT1115 (XSON6) package: Ptot derates linearly with 3.2 mW/K above 71 \u00b0C.\nFor SOT1202 (XSON6) package: Ptot derates linearly with 3.3 mW/K above 74 \u00b0C.\n10.  Recommended operating conditions\nTable 6. Recommended operating conditions\nSymbol Parameter Conditions Min Typ Max Unit\nVCC supply voltage 1.65 - 5.5 V\nVI input voltage 0 - 5.5 V\nActive mode 0 - VCC VVO output voltage\nPower-down mode; VCC = 0 V 0 - 5.5 V\nTamb ambient temperature -40 - +125 \u00b0C\n11.  Static characteristics\nTable 7. Static characteristics\nAt recommended operating conditions; voltages are referenced to GND (ground = 0 V).\nSymbol Parameter Conditions Min Typ[1] Max Unit\nTamb = -40 \u00b0C to +85 \u00b0C\nVI = VT+ or VT-\nIO = -100 \u03bcA; VCC = 1.65 V to 5.5 V VCC - 0.1 - - V\nIO = -4 mA; VCC = 1.65 V 1.2 - - V\nIO = -8 mA; VCC = 2.3 V 1.9 - - V\nIO = -12 mA; VCC = 2.7 V 2.2 - - V\nIO = -24 mA; VCC = 3.0 V 2.3 - - V\nVOH HIGH-level output\nvoltage\nIO = -32 mA; VCC = 4.5 V 3.8 - - V\n74LVC2G14 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 14 \u2014 18 August 2023 4 / 17"
+  },
+  {
+   "page": 4,
+   "first_line": "Nexperia 74LVC2G14",
+   "chars": 1881
+  },
+  {
+   "page": 5,
+   "first_line": "Nexperia 74LVC2G14",
+   "chars": 1522
+  },
+  {
+   "page": 6,
+   "first_line": "Nexperia 74LVC2G14",
+   "chars": 1407
+  },
+  {
+   "page": 7,
+   "first_line": "Nexperia 74LVC2G14",
+   "chars": 1436
+  },
+  {
+   "page": 8,
+   "text": "Nexperia 74LVC2G14\nDual inverting Schmitt trigger with 5 V tolerant input\n14.  Application information\nThe slow input rise and fall times cause additional power dissipation, which can be calculated using\nthe following formula:\nPadd = fi \u00d7 (tr \u00d7 \u0394ICC(AV) + tf \u00d7 \u0394ICC(AV)) \u00d7 VCC where:\nPadd = additional power dissipation (\u03bcW);\nfi = input frequency (MHz);\ntr = input rise time (ns); 10 % to 90 %;\ntf = input fall time (ns); 90 % to 10 %;\n\u0394ICC(AV) = average additional supply current (\u03bcA).\n\u0394ICC(AV) differs with positive or negative input transitions, as shown in Fig. 9.\nAn example of a relaxation circuit using the 74LVC2G14 is shown in Fig. 10.\n2 3 4 6\n50\n0\n40\n5\n30\n20\n10\nmnb086\n\u0394ICC(AV) \n(mA)\nVCC (V)\n(1)\n(2)\nLinear change of VI between 0.8 V to 2.0 V. All values given are typical unless otherwise specified.\n(1) Positive-going edge.\n(2) Negative-going edge.\nFig. 9. Average ICC as a function of VCC\nmna035 \n \nR\nC\nFor K-factor, see Fig. 11\nFig. 10. Relaxation oscillator\naaa-022055\n0 1 2 3 4 5 6\n0\n0.2\n0.4\n0.6\n0.8\n1\n1.2\nVCC (V)\nK-factorK-factor\nFig. 11. Typical K-factor for relaxation oscillator\n74LVC2G14 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 14 \u2014 18 August 2023 9 / 17"
+  },
+  {
+   "page": 9,
+   "text": "Nexperia 74LVC2G14\nDual inverting Schmitt trigger with 5 V tolerant input\n15.  Package outline\nReferencesOutline\nversion\nEuropean\nprojection Issue date\nIEC JEDEC JEITA\nSOT363-2 SC-88AMO-203\nsot363-2_po\n21-12-15\n21-12-16\nUnit\nmm max\nmin\n1.1 0.1 0.30 0.25 2.2 0.65 1.3\nA\nDimensions (mm are the original dimensions)\nNote\n1. Plastic or metal protrusions of 0.2 mm maximum per side are not included.\nTSSOP6: plastic thin shrink small outline package; 6 leads; body width 1.25 mm SOT363-2\nA1 A2\n1.0\nA3 bp c D(1) E(1) e e1 HE Lp v w\n0.15 0.10.3 0.1\ny\n1.15 1.8 0.2600.8 0.15 0.08 1.80.8 0\u00b0\n1.35 2.4 0.46 8\u00b0\n\u03b8\n0 3 mm\nscale\nw BM\nD\ne e\ne1\nA\nA1\nc\n(6x)\nA3\nA2\nLp\ndetail X\nHE\nE\nv M A\nAB\ny\nX\n1 32\n456\npin 1  index\n\u03b8\nbp\n(6x)\nFig. 12. Package outline SOT363-2 (TSSOP6)\n74LVC2G14 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 14 \u2014 18 August 2023 10 / 17"
+  },
+  {
+   "page": 10,
+   "text": "Nexperia 74LVC2G14\nDual inverting Schmitt trigger with 5 V tolerant input\nReferencesOutline\nversion\nEuropean\nprojection Issue date\nIEC JEDEC JEITA\nSOT457 SC-74\nsot457_po\n06-03-16\n18-11-27\nUnit\nmm\nmax\nnom\nmin\n1.1 0.1 0.26 3.1 1.7\n0.2\nA\nDimensions (mm are the original dimensions)\nPlastic, surface-mounted package (SC-74; TSOP6); 6 leads SOT457\nA1 bp\n0.40\nc D E e HE Lp Q v\n0.2\nw y\n0.10.95\n0.2 0.232.50.9 0.013 0.10 2.7 1.30.25\n0.6 0.333.0\nscale\n0 1 2 mm\nw BMbp\nD\ne\npin 1\nindex\nA\nA1\nLp\nQ\ndetail X\nHE\nE\nv M A\nAB\ny\nc\nX\n1 32\n456\nFig. 13. Package outline SOT457 (SC-74; TSOP6)\n74LVC2G14 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 14 \u2014 18 August 2023 11 / 17"
+  },
+  {
+   "page": 11,
+   "text": "Nexperia 74LVC2G14\nDual inverting Schmitt trigger with 5 V tolerant input\nReferencesOutline\nversion\nEuropean\nprojection Issue date\nIEC JEDEC JEITA\nSOT886 MO-252\nsot886_po\n04-07-22\n12-01-05\nUnit\nmm\nmax\nnom\nmin\n0.5 0.04 1.50\n1.45\n1.40\n1.05\n1.00\n0.95\n0.35\n0.30\n0.27\n0.40\n0.35\n0.32\n0.6\nA(1)\nDimensions (mm are the original dimensions)\nNotes\n1. Including plating thickness.\n2. Can be visible in some manufacturing processes.\nXSON6: plastic extremely thin small outline package; no leads; 6 terminals; body 1 x 1.45 x 0.5 mm SOT886\nA1 b\n0.25\n0.20\n0.17\nD E e e1\n0.5\nL L1\nterminal 1\nindex area\nD\nE\ne1\ne\nA1\nb\nLL1\ne1\n0 1 2 mm\nscale\n1\n6\n2\n5\n3\n4\n6x\n(2)\n4x\n(2)\nA\nFig. 14. Package outline SOT886 (XSON6)\n74LVC2G14 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 14 \u2014 18 August 2023 12 / 17"
+  },
+  {
+   "page": 12,
+   "text": "Nexperia 74LVC2G14\nDual inverting Schmitt trigger with 5 V tolerant input\nReferencesOutline \nversion\nEuropean \nprojection Issue date\nIEC JEDEC JEITA\nSOT1115    \nsot1115_po\n10-04-02 \n10-04-07\nUnit\nmm\nmax \nnom \nmin\n0.35 0.04 0.95 \n0.90 \n0.85\n1.05 \n1.00 \n0.95\n0.55 0.3\n0.40 \n0.35 \n0.32\nA(1)\nDimensions\nNote \n1. Including plating thickness. \n2. Visible depending upon used manufacturing technology.\nXSON6: extremely thin small outline package; no leads; \n6 terminals; body 0.9 x 1.0 x 0.35 mm SOT1115\nA1 b\n0.20 \n0.15 \n0.12\nD E e e1 L\n0.35 \n0.30 \n0.27\nL1\n0 0.5 1 mm\nscale\nterminal 1 \nindex area\nD\nE\n(4\u00d7)(2)\ne1 e1\ne\nLL1\nb\n321\n6 5 4\n(6\u00d7)(2)\nA1 A\nFig. 15. Package outline SOT1115 (XSON6)\n74LVC2G14 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 14 \u2014 18 August 2023 13 / 17"
+  },
+  {
+   "page": 13,
+   "text": "Nexperia 74LVC2G14\nDual inverting Schmitt trigger with 5 V tolerant input\nReferencesOutline \nversion\nEuropean \nprojection Issue date\nIEC JEDEC JEITA\nSOT1202    \nsot1202_po\n10-04-02 \n10-04-06\nUnit\nmm\nmax \nnom \nmin\n0.35 0.04 1.05 \n1.00 \n0.95\n1.05 \n1.00 \n0.95\n0.55 0.35\n0.40 \n0.35 \n0.32\nA(1)\nDimensions\nNote \n1. Including plating thickness. \n2. Visible depending upon used manufacturing technology.\nXSON6: extremely thin small outline package; no leads; \n6 terminals; body 1.0 x 1.0 x 0.35 mm SOT1202\nA1 b\n0.20 \n0.15 \n0.12\nD E e e1 L\n0.35 \n0.30 \n0.27\nL1\n0 0.5 1 mm\nscale\nterminal 1 \nindex area\nD\nE\n(4\u00d7)(2)\ne1 e1\ne\nL\nb\n1 2 3\nL1\n6 5 4\n(6\u00d7)(2)\nAA1\nFig. 16. Package outline SOT1202 (XSON6)\n74LVC2G14 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 14 \u2014 18 August 2023 14 / 17"
+  },
+  {
+   "page": 14,
+   "text": "Nexperia 74LVC2G14\nDual inverting Schmitt trigger with 5 V tolerant input\n16.  Abbreviations\nTable 12. Abbreviations\nAcronym Description\nCDM Charged Device Model\nCMOS Complementary Metal-Oxide Semiconductor\nDUT Device Under Test\nESD ElectroStatic Discharge\nHBM Human Body Model\nTTL Transistor-Transistor Logic\n17.  Revision history\nTable 13. Revision history\nDocument ID Release date Data sheet status Change notice Supersedes\n74LVC2G14 v.14 20230818 Product data sheet - 74LVC2G14 v.13\nModifications: \u2022 Section 2: ESD specification updated according to the latest JEDEC standard.\n74LVC2G14 v.13 20220124 Product data sheet - 74LVC2G14 v.12\nModifications: \u2022 Package SOT363 (SC-88) changed to SOT363-2 (TSSOP6).\n74LVC2G14 v.12 20210611 Product data sheet - 74LVC2G14 v.11\nModifications: \u2022 Type number 74LVC2G14GF (SOT891 / XSON6) removed.\n\u2022 Section 1 updated.\n\u2022 Section 7.2: pin 6 description corrected (Errata).\n\u2022 Section 9: Derating values for Ptot total power dissipation updated.\n\u2022 Fig. 13: Package outline drawing SOT457 (SC-74) updated.\n74LVC2G14 v.11 20180810 Product data sheet - 74LVC2G14 v.10\nModifications: \u2022 The format of this data sheet has been redesigned to comply with the identity\nguidelines of Nexperia.\n\u2022 Legal texts have been adapted to the new company name where appropriate.\n74LVC2G14 v.10 20161215 Product data sheet - 74LVC2G14 v.9\nModifications: \u2022 Table 7: The maximum limits for leakage current and supply current have changed.\n74LVC2G14 v.9 20160315 Product data sheet - 74LVC2G14 v.8\nModifications: \u2022 Fig. 11 added (typical K-factor for relaxation oscillator).\n74LVC2G14 v.8 20140910 Product data sheet - 74LVC2G14 v.7\nModifications: \u2022 Package outline drawing of SOT886 (Fig. 14) modified.\n74LVC2G14 v.7 20111130 Product data sheet - 74LVC2G14 v.6\n74LVC2G14 v.6 20110923 Product data sheet - 74LVC2G14 v.5\n74LVC2G14 v.5 20101029 Product data sheet - 74LVC2G14 v.4\n74LVC2G14 v.4 20070904 Product data sheet - 74LVC2G14 v.3\n74LVC2G14 v.3 20070220 Product data sheet - 74LVC2G14 v.2\n74LVC2G14 v.2 20040908 Product specification - 74LVC2G14 v.1\n74LVC2G14 v.1 20030731 Product specification - -\n74LVC2G14 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 14 \u2014 18 August 2023 15 / 17"
+  },
+  {
+   "page": 15,
+   "text": "Nexperia 74LVC2G14\nDual inverting Schmitt trigger with 5 V tolerant input\n18.  Legal information\nData sheet status\nDocument status\n[1][2]\nProduct\nstatus [3]\nDefinition\nObjective [short]\ndata sheet\nDevelopment This document contains data from\nthe objective specification for\nproduct development.\nPreliminary [short]\ndata sheet\nQualification This document contains data from\nthe preliminary specification.\nProduct [short]\ndata sheet\nProduction This document contains the product\nspecification.\n[1] Please consult the most recently issued document before initiating or\ncompleting a design.\n[2] The term 'short data sheet' is explained in section \"Definitions\".\n[3] The product status of device(s) described in this document may have\nchanged since this document was published and may differ in case of\nmultiple devices. The latest product status information is available on\nthe internet at https://www.nexperia.com.\nDefinitions\nDraft \u2014 The document is a draft version only. The content is still under\ninternal review and subject to formal approval, which may result in\nmodifications or additions. Nexperia does not give any representations or\nwarranties as to the accuracy or completeness of information included herein\nand shall have no liability for the consequences of use of such information.\nShort data sheet \u2014 A short data sheet is an extract from a full data sheet\nwith the same product type number(s) and title. A short data sheet is\nintended for quick reference only and should not be relied upon to contain\ndetailed and full information. For detailed and full information see the relevant\nfull data sheet, which is available on request via the local Nexperia sales\noffice. In case of any inconsistency or conflict with the short data sheet, the\nfull data sheet shall prevail.\nProduct specification \u2014 The information and data provided in a Product\ndata sheet shall define the specification of the product as agreed between\nNexperia and its customer, unless Nexperia and customer have explicitly\nagreed otherwise in writing. In no event however, shall an agreement be\nvalid in which the Nexperia product is deemed to offer functions and qualities\nbeyond those described in the Product data sheet.\nDisclaimers\nLimited warranty and liability \u2014 Information in this document is believed\nto be accurate and reliable. However, Nexperia does not give any\nrepresentations or warranties, expressed or implied, as to the accuracy\nor completeness of such information and shall have no liability for the\nconsequences of use of such information. Nexperia takes no responsibility\nfor the content in this document if provided by an information source outside\nof Nexperia.\nIn no event shall Nexperia be liable for any indirect, incidental, punitive,\nspecial or consequential damages (including - without limitation - lost\nprofits, lost savings, business interruption, costs related to the removal\nor replacement of any products or rework charges) whether or not such\ndamages are based on tort (including negligence), warranty, breach of\ncontract or any other legal theory.\nNotwithstanding any damages that customer might incur for any reason\nwhatsoever, Nexperia\u2019s aggregate and cumulative liability towards customer\nfor the products described herein shall be limited in accordance with the\nTerms and conditions of commercial sale of Nexperia.\nRight to make changes \u2014 Nexperia reserves the right to make changes\nto information published in this document, including without limitation\nspecifications and product descriptions, at any time and without notice. This\ndocument supersedes and replaces all information supplied prior to the\npublication hereof.\nSuitability for use \u2014 Nexperia products are not designed, authorized or\nwarranted to be suitable for use in life support, life-critical or safety-critical\nsystems or equipment, nor in applications where failure or malfunction\nof an Nexperia product can reasonably be expected to result in personal\ninjury, death or severe property or environmental damage. Nexperia and its\nsuppliers accept no liability for inclusion and/or use of Nexperia products in\nsuch equipment or applications and therefore such inclusion and/or use is at\nthe customer\u2019s own risk.\nQuick reference data \u2014 The Quick reference data is an extract of the\nproduct data given in the Limiting values and Characteristics sections of this\ndocument, and as such is not complete, exhaustive or legally binding.\nApplications \u2014 Applications that are described herein for any of these\nproducts are for illustrative purposes only. Nexperia makes no representation\nor warranty that such applications will be suitable for the specified use\nwithout further testing or modification.\nCustomers are responsible for the design and operation of their applications\nand products using Nexperia products, and Nexperia accepts no liability for\nany assistance with applications or customer product design. It is customer\u2019s\nsole responsibility to determine whether the Nexperia product is suitable\nand fit for the customer\u2019s applications and products planned, as well as\nfor the planned application and use of customer\u2019s third party customer(s).\nCustomers should provide appropriate design and operating safeguards to\nminimize the risks associated with their applications and products.\nNexperia does not accept any liability related to any default, damage, costs\nor problem which is based on any weakness or default in the customer\u2019s\napplications or products, or the application or use by customer\u2019s third party\ncustomer(s). Customer is responsible for doing all necessary testing for the\ncustomer\u2019s applications and products using Nexperia products in order to\navoid a default of the applications and the products or of the application or\nuse by customer\u2019s third party customer(s). Nexperia does not accept any\nliability in this respect.\nLimiting values \u2014 Stress above one or more limiting values (as defined in\nthe Absolute Maximum Ratings System of IEC 60134) will cause permanent\ndamage to the device. Limiting values are stress ratings only and (proper)\noperation of the device at these or any other conditions above those\ngiven in the Recommended operating conditions section (if present) or the\nCharacteristics sections of this document is not warranted. Constant or\nrepeated exposure to limiting values will permanently and irreversibly affect\nthe quality and reliability of the device.\nTerms and conditions of commercial sale \u2014 Nexperia products are\nsold subject to the general terms and conditions of commercial sale, as\npublished at http://www.nexperia.com/profile/terms, unless otherwise agreed\nin a valid written individual agreement. In case an individual agreement is\nconcluded only the terms and conditions of the respective agreement shall\napply. Nexperia hereby expressly objects to applying the customer\u2019s general\nterms and conditions with regard to the purchase of Nexperia products by\ncustomer.\nNo offer to sell or license \u2014 Nothing in this document may be interpreted\nor construed as an offer to sell products that is open for acceptance or the\ngrant, conveyance or implication of any license under any copyrights, patents\nor other industrial or intellectual property rights.\nExport control \u2014 This document as well as the item(s) described herein\nmay be subject to export control regulations. Export might require a prior\nauthorization from competent authorities.\nNon-automotive qualified products \u2014 Unless this data sheet expressly\nstates that this specific Nexperia product is automotive qualified, the\nproduct is not suitable for automotive use. It is neither qualified nor tested in\naccordance with automotive testing or application requirements. Nexperia\naccepts no liability for inclusion and/or use of non-automotive qualified\nproducts in automotive equipment or applications.\nIn the event that customer uses the product for design-in and use in\nautomotive applications to automotive specifications and standards,\ncustomer (a) shall use the product without Nexperia\u2019s warranty of the\nproduct for such automotive applications, use and specifications, and (b)\nwhenever customer uses the product for automotive applications beyond\nNexperia\u2019s specifications such use shall be solely at customer\u2019s own risk,\nand (c) customer fully indemnifies Nexperia for any liability, damages or failed\nproduct claims resulting from customer design and use of the product for\nautomotive applications beyond Nexperia\u2019s standard warranty and Nexperia\u2019s\nproduct specifications.\nTranslations \u2014 A non-English (translated) version of a document is for\nreference only. The English version shall prevail in case of any discrepancy\nbetween the translated and English versions.\nTrademarks\nNotice: All referenced brands, product names, service names and\ntrademarks are the property of their respective owners.\n74LVC2G14 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 14 \u2014 18 August 2023 16 / 17"
+  },
+  {
+   "page": 16,
+   "text": "Nexperia 74LVC2G14\nDual inverting Schmitt trigger with 5 V tolerant input\nContents\n1.  General description......................................................1\n2.  Features and benefits .................................................. 1\n3.  Applications.................................................................. 1\n4.  Ordering information....................................................2\n5.  Marking.......................................................................... 2\n6.  Functional diagram.......................................................2\n7.  Pinning information......................................................3\n7.1.  Pinning.........................................................................3\n7.2.  Pin description.............................................................3\n8.  Functional description................................................. 3\n9.  Limiting values............................................................. 4\n10.  Recommended operating conditions........................4\n11.  Static characteristics..................................................4\n12.  Transfer characteristics............................................. 6\n12.1.  Waveforms transfer characteristics............................6\n13.  Dynamic characteristics............................................ 7\n13.1.  Waveforms and test circuit........................................ 8\n14.  Application information............................................. 9\n15.  Package outline........................................................ 10\n16.  Abbreviations............................................................15\n17.  Revision history........................................................15\n18.  Legal information ......................................................16\n\u00a9 Nexperia B.V. 2023. All rights reserved\nFor more information, please visit: http://www.nexperia.com\nFor sales office addresses, please send an email to: salesaddresses@nexperia.com\nDate of release: 18 August 2023\n74LVC2G14 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 14 \u2014 18 August 2023 17 / 17"
+  }
+ ],
+ "schema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hwde datasheet extraction",
+  "type": "object",
+  "required": [
+   "mpn",
+   "pinout"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "mpn": {
+    "type": "string",
+    "minLength": 1
+   },
+   "lcsc": {
+    "type": "string"
+   },
+   "package": {
+    "type": "string"
+   },
+   "description": {
+    "type": "string"
+   },
+   "operating_temp_c": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "minItems": 2,
+    "maxItems": 2
+   },
+   "operating_temp_source": {
+    "type": "string"
+   },
+   "output_voltage": {
+    "type": "number",
+    "exclusiveMinimum": 0
+   },
+   "pinout": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pin",
+      "name",
+      "type"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1
+      },
+      "type": {
+       "type": "string",
+       "enum": [
+        "power_in",
+        "power_out",
+        "ground",
+        "input",
+        "output",
+        "bidirectional",
+        "passive",
+        "analog",
+        "clock",
+        "nc",
+        "open_collector",
+        "tristate",
+        "unspecified"
+       ]
+      },
+      "notes": {
+       "type": "string"
+      },
+      "self_driven": {
+       "type": "boolean"
+      },
+      "internal_v": {
+       "type": "number"
+      },
+      "supply": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "decoupling": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "value": {
+       "type": "string",
+       "minLength": 1
+      },
+      "placement": {
+       "type": "string"
+      },
+      "notes": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "land_pattern": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "pad_count"
+    ],
+    "properties": {
+     "package": {
+      "type": "string"
+     },
+     "pad_count": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "pitch_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "pitches_mm": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "pads",
+        "pitch_mm"
+       ],
+       "properties": {
+        "pads": {
+         "oneOf": [
+          {
+           "type": "string",
+           "minLength": 1
+          },
+          {
+           "type": "array",
+           "minItems": 2,
+           "items": {
+            "type": "string"
+           }
+          }
+         ]
+        },
+        "pitch_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      }
+     },
+     "pads": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "number",
+        "at_mm"
+       ],
+       "properties": {
+        "number": {
+         "type": "string",
+         "minLength": 1
+        },
+        "at_mm": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "size_mm": {
+         "type": "array",
+         "items": {
+          "oneOf": [
+           {
+            "type": "number",
+            "minimum": 0
+           },
+           {
+            "type": "array",
+            "items": {
+             "type": "number",
+             "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "source": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "pads_source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     },
+     "numbering": {
+      "enum": [
+       "ccw_top"
+      ]
+     },
+     "pad_size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "row_spacing_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "gap_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_length_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_width_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "drill_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "annulus_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "courtyard_excess_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "courtyard_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "wire_entry_local": {
+      "type": "string",
+      "enum": [
+       "+X",
+       "-X",
+       "+Y",
+       "-Y"
+      ],
+      "description": "connector wire/cable entry direction in footprint-local coords (KiCad y down)"
+     },
+     "pin1": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]{0,7}$",
+      "description": "pad or ball name that is pin 1 (default '1'; 'A1' on a ball grid, even when that ball is depopulated). A name, not a description: put where pin 1 is in notes"
+     },
+     "notes": {
+      "type": "string"
+     }
+    }
+   },
+   "exposed_pad": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "present": {
+      "type": "boolean"
+     },
+     "connect_to": {
+      "type": "string"
+     },
+     "thermal_vias": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     }
+    },
+    "required": [
+     "present"
+    ]
+   },
+   "mechanical": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "pins": {
+      "type": "array",
+      "description": "THT leads: which pads they go through and their cross-section",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "pads": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "pad numbers (default: every numbered plated hole)"
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "the drawing's recommended finished hole"
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "entry": {
+      "type": "object",
+      "description": "a horizontal connector's mating end, read by check_mating for its mouth direction (#952)",
+      "additionalProperties": false,
+      "required": [
+       "contacts_at"
+      ],
+      "properties": {
+       "contacts_at": {
+        "enum": [
+         "back",
+         "mouth"
+        ],
+        "description": "which end of the housing the contact tails (the signal pads) are at, from the drawing: back (most connectors) or mouth (Molex 104031 inner-lead microSD, many push-push card sockets)"
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "posts": {
+      "type": "array",
+      "description": "locating posts / bosses / snap pegs that need their own (usually unplated) holes",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "count"
+       ],
+       "properties": {
+        "count": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "overhang_mm"
+      ],
+      "description": "where the drawing puts the PCB edge",
+      "properties": {
+       "overhang_mm": {
+        "type": "number",
+        "description": "how far the body's front stands past the PCB edge line (negative: set back behind it)"
+       },
+       "tol_mm": {
+        "type": "number",
+        "minimum": 0
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     }
+    }
+   },
+   "layout_notes": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "abs_max": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "param",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "param": {
+       "type": "string"
+      },
+      "value": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "unit": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_ratings": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "voltage",
+        "current",
+        "power"
+       ]
+      },
+      "level": {
+       "type": "string",
+       "enum": [
+        "abs_max",
+        "recommended"
+       ]
+      },
+      "min": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "max": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "ref": {
+       "type": "string"
+      },
+      "source": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_requirements": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "id",
+      "pin",
+      "to",
+      "kinds",
+      "source"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "minLength": 1
+      },
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "to": {
+       "type": "string",
+       "minLength": 1
+      },
+      "kinds": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string",
+        "enum": [
+         "C",
+         "L",
+         "R"
+        ]
+       }
+      },
+      "value": {
+       "type": "string"
+      },
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      },
+      "when": {
+       "type": "string",
+       "enum": [
+        "connected"
+       ]
+      },
+      "source": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "source_pdf": {
+    "type": "string"
+   },
+   "layout_implications": {
+    "type": "object"
+   }
+  }
+ },
+ "template": {
+  "mpn": "",
+  "lcsc": "",
+  "package": "",
+  "pinout": [
+   {
+    "pin": "1",
+    "name": "",
+    "type": "unspecified"
+   }
+  ],
+  "decoupling": [],
+  "pin_requirements": [],
+  "land_pattern": {
+   "pad_count": 0
+  },
+  "layout_notes": [],
+  "abs_max": []
+ },
+ "note": "Fill the template from text_by_page and the PDF pages, then re-run with --validate. Pages without schema-relevant keywords are stubs {page, first_line, chars} - read those PDF pages directly if needed, or re-run with --full-text. If text_chars is ~0 the PDF is image-only; read the rendered pages directly (--render DIR writes them as PNGs, OCR'd when tesseract is installed). Read the mechanical drawing into `mechanical` (pin and post cross-sections, where the PCB edge falls) for check_connector_fit, and for a side-entry connector which end the contact tails are at (mechanical.entry.contacts_at) for check_mating.",
+ "rendered": {
+  "renderer": "/usr/bin/pdftoppm",
+  "ocr": "/usr/bin/tesseract",
+  "dir": "parts/C6085.pages",
+  "rendered": [
+   {
+    "page": 9,
+    "why": "drawing",
+    "png": "parts/C6085.pages/page-010.png"
+   },
+   {
+    "page": 10,
+    "why": "drawing",
+    "png": "parts/C6085.pages/page-011.png"
+   },
+   {
+    "page": 11,
+    "why": "drawing",
+    "png": "parts/C6085.pages/page-012.png"
+   },
+   {
+    "page": 12,
+    "why": "drawing",
+    "png": "parts/C6085.pages/page-013.png"
+   },
+   {
+    "page": 13,
+    "why": "drawing",
+    "png": "parts/C6085.pages/page-014.png"
+   },
+   {
+    "page": 14,
+    "why": "drawing",
+    "png": "parts/C6085.pages/page-015.png"
+   },
+   {
+    "page": 16,
+    "why": "drawing",
+    "png": "parts/C6085.pages/page-017.png"
+   }
+  ],
+  "pages": [
+   {
+    "page": 9,
+    "why": "drawing",
+    "words": [
+     "package outline",
+     "dimension"
+    ],
+    "render": true
+   },
+   {
+    "page": 10,
+    "why": "drawing",
+    "words": [
+     "package outline",
+     "dimension"
+    ],
+    "render": true
+   },
+   {
+    "page": 11,
+    "why": "drawing",
+    "words": [
+     "package outline",
+     "dimension"
+    ],
+    "render": true
+   },
+   {
+    "page": 12,
+    "why": "drawing",
+    "words": [
+     "package outline",
+     "dimension"
+    ],
+    "render": true
+   },
+   {
+    "page": 13,
+    "why": "drawing",
+    "words": [
+     "package outline",
+     "dimension"
+    ],
+    "render": true
+   },
+   {
+    "page": 14,
+    "why": "drawing",
+    "words": [
+     "package outline",
+     "outline drawing",
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 16,
+    "why": "drawing",
+    "words": [
+     "package outline"
+    ],
+    "render": true
+   }
+  ],
+  "note": "--part 74LVC2G14GW: no drawing page names it, so none was dropped; try the package code the drawing pages use (TI's DBV0005A, say)."
+ }
+}

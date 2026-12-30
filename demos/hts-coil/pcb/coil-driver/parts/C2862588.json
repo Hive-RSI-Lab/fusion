@@ -1,0 +1,200 @@
+{
+  "mpn": "TLV7022DDFR",
+  "lcsc": "C2862588",
+  "package": "SOT-23-THIN-8 (TI DDF0008A, 2.9 x 1.6 mm body, 1.1 mm max height)",
+  "description": "Dual micropower comparator, open-drain outputs, rail-to-rail input (VEE to VCC+0.1 V), internal hysteresis, 1.6-6.5 V supply",
+  "operating_temp_c": [
+    -40,
+    125
+  ],
+  "operating_temp_source": "TI ZHCSGK4E (Nov 2019, Chinese ed. of SLVSDM5) 6.5 Recommended Operating Conditions (Dual): TA -40 to 125 C",
+  "source_pdf": "parts/datasheets/C2862588.pdf",
+  "pinout": [
+    {
+      "pin": "1",
+      "name": "OUTA",
+      "type": "open_collector",
+      "notes": "open-drain output, channel A; may be pulled up above VCC (7 V abs max, independent of VCC); POR holds it Hi-Z while VS ramps"
+    },
+    {
+      "pin": "2",
+      "name": "INA-",
+      "type": "input",
+      "notes": "inverting input, channel A"
+    },
+    {
+      "pin": "3",
+      "name": "INA+",
+      "type": "input",
+      "notes": "noninverting input, channel A"
+    },
+    {
+      "pin": "4",
+      "name": "VEE",
+      "type": "ground",
+      "notes": "negative (lowest) supply or ground for single-supply operation"
+    },
+    {
+      "pin": "5",
+      "name": "INB+",
+      "type": "input",
+      "notes": "noninverting input, channel B"
+    },
+    {
+      "pin": "6",
+      "name": "INB-",
+      "type": "input",
+      "notes": "inverting input, channel B"
+    },
+    {
+      "pin": "7",
+      "name": "OUTB",
+      "type": "open_collector",
+      "notes": "open-drain output, channel B; may be pulled up above VCC (7 V abs max)"
+    },
+    {
+      "pin": "8",
+      "name": "VCC",
+      "type": "power_in",
+      "notes": "positive (highest) supply, 1.6-6.5 V"
+    }
+  ],
+  "decoupling": [
+    {
+      "pins": [
+        "VCC"
+      ],
+      "value": "100nF",
+      "placement": "across VCC-VEE at the pins",
+      "notes": "10.1: 100 nF bypass recommended when supply impedance is high, traces long, supply noisy, or the output drives a long trace / capacitive load"
+    }
+  ],
+  "pin_requirements": [],
+  "land_pattern": {
+    "package": "DDF0008A",
+    "pad_count": 8,
+    "pitch_mm": 0.65,
+    "pad_size_mm": [
+      1.05,
+      0.45
+    ],
+    "row_spacing_mm": 2.6,
+    "pin1": "1",
+    "pads_source": "p.35 (PDF page 35) DDF0008A EXAMPLE BOARD LAYOUT, LAND PATTERN EXAMPLE: 8X (1.05) x 8X (0.45), 6X (0.65) pitch, (2.6) pad-centre row spacing, R0.05 corners",
+    "notes": "pins 1-4 one row top to bottom, 5-8 the other row bottom to top; non-solder-mask-defined pads shown; courtyard not given"
+  },
+  "exposed_pad": {
+    "present": false
+  },
+  "layout_notes": [
+    "Place the 100 nF VCC bypass across VCC/VEE close to the pins (10.1, Fig 47 layout example)",
+    "Open-drain outputs: pull-up to any rail up to 7 V regardless of VCC (abs max); RP >= 650 ohm (6.11 note 1)",
+    "Internal hysteresis 2/9/15 mV (min/typ/max dual); add external positive feedback for more (8.1)",
+    "Inputs fault tolerant 0-5.5 V while VCC ramps or is unpowered, no series R needed in that range (7.4.1)",
+    "POR keeps TLV702x outputs Hi-Z (logic high via pull-up) while VS ramps; output valid tON 20 us typ after VCC > 1.6 V (7.4, 6.11)"
+  ],
+  "abs_max": [
+    {
+      "param": "Supply voltage VS = VCC - VEE",
+      "value": "-0.3~7",
+      "unit": "V"
+    },
+    {
+      "param": "Input pins (IN+, IN-)",
+      "value": "VEE-0.3~7",
+      "unit": "V"
+    },
+    {
+      "param": "Current into input pins (IN+, IN-)",
+      "value": "10",
+      "unit": "mA"
+    },
+    {
+      "param": "Output (OUT) TLV7022",
+      "value": "VEE-0.3~7",
+      "unit": "V"
+    },
+    {
+      "param": "Junction temperature TJ",
+      "value": 150,
+      "unit": "C"
+    },
+    {
+      "param": "Storage temperature Tstg",
+      "value": "-65~150",
+      "unit": "C"
+    }
+  ],
+  "pin_ratings": [
+    {
+      "pins": [
+        "VCC"
+      ],
+      "kind": "voltage",
+      "level": "abs_max",
+      "min": -0.3,
+      "max": 7,
+      "source": "TI ZHCSGK4E (Nov 2019, Chinese ed. of SLVSDM5) p.5 6.2 Abs Max (Dual): Supply voltage VS = VCC - VEE -0.3 to 7 V"
+    },
+    {
+      "pins": [
+        "VCC"
+      ],
+      "kind": "voltage",
+      "level": "recommended",
+      "min": 1.6,
+      "max": 6.5,
+      "source": "TI ZHCSGK4E (Nov 2019, Chinese ed. of SLVSDM5) p.6 6.5 ROC (Dual): supply 1.6 to 6.5 V"
+    },
+    {
+      "pins": [
+        "INA-",
+        "INA+",
+        "INB+",
+        "INB-"
+      ],
+      "kind": "voltage",
+      "level": "abs_max",
+      "min": -0.3,
+      "max": 7,
+      "source": "TI ZHCSGK4E (Nov 2019, Chinese ed. of SLVSDM5) p.5 6.2: Input pins VEE-0.3 to 7 V (VEE = 0 V single-supply; diode-clamped to VEE; below VEE-0.3 limit to 10 mA)"
+    },
+    {
+      "pins": [
+        "INA-",
+        "INA+",
+        "INB+",
+        "INB-"
+      ],
+      "kind": "voltage",
+      "level": "recommended",
+      "min": 0,
+      "max": "VCC+0.1",
+      "source": "TI ZHCSGK4E (Nov 2019, Chinese ed. of SLVSDM5) p.8 6.10 Electrical Characteristics (Dual): VCM VEE to VCC+0.1 V"
+    },
+    {
+      "pins": [
+        "INA-",
+        "INA+",
+        "INB+",
+        "INB-"
+      ],
+      "kind": "current",
+      "level": "abs_max",
+      "min": -0.01,
+      "max": 0.01,
+      "source": "TI ZHCSGK4E (Nov 2019, Chinese ed. of SLVSDM5) p.5 6.2: current into input pins +-10 mA"
+    },
+    {
+      "pins": [
+        "OUTA",
+        "OUTB"
+      ],
+      "kind": "voltage",
+      "level": "abs_max",
+      "min": -0.3,
+      "max": 7,
+      "source": "TI ZHCSGK4E (Nov 2019, Chinese ed. of SLVSDM5) p.5 6.2: Output (OUT) (TLV7022) VEE-0.3 to 7 V"
+    }
+  ]
+}

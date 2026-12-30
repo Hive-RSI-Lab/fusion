@@ -1,0 +1,27 @@
+[
+ {
+  "measure": "hold_worst",
+  "min": 30.0,
+  "severity": "error",
+  "msg": "beacon must hold >= 30 s after BEACON_DRV falls, at worst-case tolerances and end-of-life cap leakage"
+ },
+ {
+  "measure": "hold_nom",
+  "min": 60.0,
+  "max": 400.0,
+  "severity": "warning",
+  "msg": "nominal hold expected around 2-3 min"
+ },
+ {
+  "measure": "hold_max",
+  "max": 650.0,
+  "severity": "warning",
+  "msg": "longest hold (all tolerances long, low leakage) should stay under ~11 min"
+ },
+ {
+  "measure": "v0_w",
+  "min": 2.4,
+  "severity": "warning",
+  "msg": "worst-case charged voltage after a 2 s BEACON_DRV pulse"
+ }
+]

@@ -1,0 +1,124 @@
+{
+ "script": "order_quote",
+ "status": "pass",
+ "board": "controller.kicad_pcb",
+ "estimated": true,
+ "disclaimer": "Estimates from reference/jlc_pricing.yaml - NOT a quote. Confirm at the authoritative quote URL before ordering. Measured live API prices ran 1.9-3.1x HIGHER than this table - treat these figures as a LOWER BOUND.",
+ "authoritative_quote_url": "https://cart.jlcpcb.com/quote",
+ "pricing_verified": "2026-07-24",
+ "currency": "USD",
+ "spec": {
+  "layers": 4,
+  "width_mm": 100.0,
+  "height_mm": 80.0,
+  "area_dm2": 0.8,
+  "thickness_mm": 1.6,
+  "assembly": false,
+  "n_parts": 0,
+  "n_joints": 0,
+  "n_extended_parts": 0
+ },
+ "lead_time": {
+  "pcb_days": {
+   "standard": 3,
+   "expedited": 2
+  },
+  "assembly_additional_days": 0,
+  "note": "Build time only - shipping is separate and region-dependent."
+ },
+ "matrix": [
+  {
+   "qty": 5,
+   "surface_finish": "HASL",
+   "solder_mask_color": "green",
+   "pcb": {
+    "base": 5.0,
+    "base_at_qty": 5,
+    "oversize": 0.0,
+    "options": 0.0,
+    "total": 5.0
+   },
+   "total": 5.0,
+   "unit_cost": 1.0
+  },
+  {
+   "qty": 5,
+   "surface_finish": "ENIG",
+   "solder_mask_color": "green",
+   "pcb": {
+    "base": 5.0,
+    "base_at_qty": 5,
+    "oversize": 0.0,
+    "options": 0.0,
+    "total": 5.0
+   },
+   "total": 5.0,
+   "unit_cost": 1.0
+  },
+  {
+   "qty": 5,
+   "surface_finish": "HASL",
+   "solder_mask_color": "green",
+   "pcb": {
+    "base": 5.0,
+    "base_at_qty": 5,
+    "oversize": 0.0,
+    "options": 0.0,
+    "total": 22.33,
+    "via_fill": 17.33
+   },
+   "total": 22.33,
+   "via_fill": "epoxy",
+   "unit_cost": 4.47
+  },
+  {
+   "qty": 5,
+   "surface_finish": "ENIG",
+   "solder_mask_color": "green",
+   "pcb": {
+    "base": 5.0,
+    "base_at_qty": 5,
+    "oversize": 0.0,
+    "options": 0.0,
+    "total": 22.33,
+    "via_fill": 17.33
+   },
+   "total": 22.33,
+   "via_fill": "epoxy",
+   "unit_cost": 4.47
+  }
+ ],
+ "cheapest": {
+  "qty": 5,
+  "surface_finish": "HASL",
+  "solder_mask_color": "green",
+  "pcb": {
+   "base": 5.0,
+   "base_at_qty": 5,
+   "oversize": 0.0,
+   "options": 0.0,
+   "total": 5.0
+  },
+  "total": 5.0,
+  "unit_cost": 1.0
+ },
+ "calibration": {
+  "observed_underestimate": "1.9-3.1x low vs live API calculate (measured)",
+  "points": [
+   {
+    "board": "pd-trigger",
+    "layers": 2,
+    "date": "2026-07-29",
+    "estimate_pcb": 2.0,
+    "api_price": 6.2
+   },
+   {
+    "board": "lumina-carrier",
+    "layers": 4,
+    "date": "2026-07-30",
+    "estimate_pcb": 9.9,
+    "api_price": 18.4
+   }
+  ]
+ }
+}

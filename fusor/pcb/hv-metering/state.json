@@ -1,0 +1,562 @@
+{
+ "version": 2,
+ "board": "hv-metering",
+ "workspace_schema": 2,
+ "workspace": ".",
+ "created": "2026-12-14T18:00:31",
+ "updated": "2026-12-14T18:56:12",
+ "phase": "P0",
+ "gates": {
+  "erc": {
+   "phase": "P4",
+   "status": "pass",
+   "attempts": 1,
+   "last": {
+    "ts": "2026-12-14T18:31:44",
+    "status": "pass",
+    "failing_count": 0,
+    "total": 0,
+    "inputs": {
+     "sch": "sexpr_no_uuid:82e6ec2895ac25945eb01ccf9e52a49890644759f1338a85e7a0b67a11b8e902",
+     "pro": "json_canonical:3f4a994cbc84d0756ab11ba3a10919a254ddbc7a1c8e4c036f746ae05964236d"
+    }
+   },
+   "history": [
+    {
+     "ts": "2026-12-14T18:31:44",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "sch": "sexpr_no_uuid:82e6ec2895ac25945eb01ccf9e52a49890644759f1338a85e7a0b67a11b8e902",
+      "pro": "json_canonical:3f4a994cbc84d0756ab11ba3a10919a254ddbc7a1c8e4c036f746ae05964236d"
+     }
+    }
+   ]
+  },
+  "sim_due": {
+   "phase": "P4",
+   "status": "pass",
+   "attempts": 2,
+   "last": {
+    "ts": "2026-12-14T18:56:12",
+    "status": "pass",
+    "failing_count": 0,
+    "total": 0,
+    "inputs": {
+     "sch": "sexpr_no_uuid:82e6ec2895ac25945eb01ccf9e52a49890644759f1338a85e7a0b67a11b8e902",
+     "sims": null
+    }
+   },
+   "history": [
+    {
+     "ts": "2026-12-14T18:31:44",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "sch": "sexpr_no_uuid:82e6ec2895ac25945eb01ccf9e52a49890644759f1338a85e7a0b67a11b8e902",
+      "sims": null
+     }
+    },
+    {
+     "ts": "2026-12-14T18:56:12",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "sch": "sexpr_no_uuid:82e6ec2895ac25945eb01ccf9e52a49890644759f1338a85e7a0b67a11b8e902",
+      "sims": null
+     }
+    }
+   ]
+  },
+  "place": {
+   "phase": "P6",
+   "status": "pass",
+   "attempts": 2,
+   "last": {
+    "ts": "2026-12-14T18:47:31",
+    "status": "pass",
+    "failing_count": 0,
+    "total": 0,
+    "inputs": {
+     "pcb": "sexpr_no_uuid:bdcd676da960cb61ae652412496a59948bb067bcae569bbdfe82ed1ae5263cb0",
+     "constraints": "json_canonical:926947dd20ac0e2f000e22468ab917f837407be6f203352e7273dc3893717a33",
+     "decoupling": null,
+     "place_waivers": null
+    }
+   },
+   "history": [
+    {
+     "ts": "2026-12-14T18:37:57",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:884ba8ffdb35baf3144cb85f5a2293c0b31f5e4aeaa74847135d3804b293385d",
+      "constraints": "json_canonical:926947dd20ac0e2f000e22468ab917f837407be6f203352e7273dc3893717a33",
+      "decoupling": null,
+      "place_waivers": null
+     }
+    },
+    {
+     "ts": "2026-12-14T18:47:31",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:bdcd676da960cb61ae652412496a59948bb067bcae569bbdfe82ed1ae5263cb0",
+      "constraints": "json_canonical:926947dd20ac0e2f000e22468ab917f837407be6f203352e7273dc3893717a33",
+      "decoupling": null,
+      "place_waivers": null
+     }
+    }
+   ]
+  },
+  "drc_routed": {
+   "phase": "P7",
+   "status": "pass",
+   "attempts": 2,
+   "last": {
+    "ts": "2026-12-14T18:47:34",
+    "status": "pass",
+    "failing_count": 0,
+    "total": 0,
+    "inputs": {
+     "pcb": "sexpr_no_uuid:bdcd676da960cb61ae652412496a59948bb067bcae569bbdfe82ed1ae5263cb0",
+     "sch": "sexpr_no_uuid:82e6ec2895ac25945eb01ccf9e52a49890644759f1338a85e7a0b67a11b8e902",
+     "pro": "json_canonical:55d134e2df1356f3efee6bd8f77bb9d35e54cf87b117781fdea5be4941b8f205",
+     "dru": "text_eol:2eee3e3c02be9ba128f6981ab153a13c7705178aefefbeac29eea4e640831982"
+    }
+   },
+   "history": [
+    {
+     "ts": "2026-12-14T18:38:00",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:884ba8ffdb35baf3144cb85f5a2293c0b31f5e4aeaa74847135d3804b293385d",
+      "sch": "sexpr_no_uuid:82e6ec2895ac25945eb01ccf9e52a49890644759f1338a85e7a0b67a11b8e902",
+      "pro": "json_canonical:55d134e2df1356f3efee6bd8f77bb9d35e54cf87b117781fdea5be4941b8f205",
+      "dru": "text_eol:2eee3e3c02be9ba128f6981ab153a13c7705178aefefbeac29eea4e640831982"
+     }
+    },
+    {
+     "ts": "2026-12-14T18:47:34",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:bdcd676da960cb61ae652412496a59948bb067bcae569bbdfe82ed1ae5263cb0",
+      "sch": "sexpr_no_uuid:82e6ec2895ac25945eb01ccf9e52a49890644759f1338a85e7a0b67a11b8e902",
+      "pro": "json_canonical:55d134e2df1356f3efee6bd8f77bb9d35e54cf87b117781fdea5be4941b8f205",
+      "dru": "text_eol:2eee3e3c02be9ba128f6981ab153a13c7705178aefefbeac29eea4e640831982"
+     }
+    }
+   ]
+  },
+  "verify": {
+   "phase": "P8",
+   "status": "pass",
+   "attempts": 3,
+   "last": {
+    "ts": "2026-12-14T18:47:37",
+    "status": "pass",
+    "failing_count": 0,
+    "total": 8,
+    "inputs": {
+     "pcb": "sexpr_no_uuid:bdcd676da960cb61ae652412496a59948bb067bcae569bbdfe82ed1ae5263cb0",
+     "constraints": "json_canonical:926947dd20ac0e2f000e22468ab917f837407be6f203352e7273dc3893717a33",
+     "decoupling": null,
+     "waivers": null
+    }
+   },
+   "history": [
+    {
+     "ts": "2026-12-14T18:38:03",
+     "status": "fail",
+     "failing_count": 1,
+     "total": 10,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:884ba8ffdb35baf3144cb85f5a2293c0b31f5e4aeaa74847135d3804b293385d",
+      "constraints": "json_canonical:926947dd20ac0e2f000e22468ab917f837407be6f203352e7273dc3893717a33",
+      "decoupling": null,
+      "waivers": null
+     }
+    },
+    {
+     "ts": "2026-12-14T18:41:17",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 8,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:884ba8ffdb35baf3144cb85f5a2293c0b31f5e4aeaa74847135d3804b293385d",
+      "constraints": "json_canonical:926947dd20ac0e2f000e22468ab917f837407be6f203352e7273dc3893717a33",
+      "decoupling": null,
+      "waivers": null
+     }
+    },
+    {
+     "ts": "2026-12-14T18:47:37",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 8,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:bdcd676da960cb61ae652412496a59948bb067bcae569bbdfe82ed1ae5263cb0",
+      "constraints": "json_canonical:926947dd20ac0e2f000e22468ab917f837407be6f203352e7273dc3893717a33",
+      "decoupling": null,
+      "waivers": null
+     }
+    }
+   ]
+  },
+  "dfm": {
+   "phase": "P9",
+   "status": "pass",
+   "attempts": 3,
+   "last": {
+    "ts": "2026-12-14T18:48:22",
+    "status": "pass",
+    "failing_count": 0,
+    "total": 0,
+    "inputs": {
+     "pcb": "sexpr_no_uuid:bdcd676da960cb61ae652412496a59948bb067bcae569bbdfe82ed1ae5263cb0",
+     "sch": "sexpr_no_uuid:82e6ec2895ac25945eb01ccf9e52a49890644759f1338a85e7a0b67a11b8e902",
+     "parts": null
+    }
+   },
+   "history": [
+    {
+     "ts": "2026-12-14T18:38:14",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:884ba8ffdb35baf3144cb85f5a2293c0b31f5e4aeaa74847135d3804b293385d",
+      "sch": "sexpr_no_uuid:82e6ec2895ac25945eb01ccf9e52a49890644759f1338a85e7a0b67a11b8e902",
+      "parts": null
+     }
+    },
+    {
+     "ts": "2026-12-14T18:47:41",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 30,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:bdcd676da960cb61ae652412496a59948bb067bcae569bbdfe82ed1ae5263cb0",
+      "sch": "sexpr_no_uuid:82e6ec2895ac25945eb01ccf9e52a49890644759f1338a85e7a0b67a11b8e902",
+      "parts": null
+     }
+    },
+    {
+     "ts": "2026-12-14T18:48:22",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:bdcd676da960cb61ae652412496a59948bb067bcae569bbdfe82ed1ae5263cb0",
+      "sch": "sexpr_no_uuid:82e6ec2895ac25945eb01ccf9e52a49890644759f1338a85e7a0b67a11b8e902",
+      "parts": null
+     }
+    }
+   ]
+  }
+ },
+ "human": {},
+ "artifacts": {
+  "sch": {
+   "path": "kicad/hv-metering.kicad_sch",
+   "kind": "sch",
+   "sha256": "sexpr_no_uuid:82e6ec2895ac25945eb01ccf9e52a49890644759f1338a85e7a0b67a11b8e902",
+   "hashed": "2026-12-14T18:56:12"
+  },
+  "pro": {
+   "path": "kicad/hv-metering.kicad_pro",
+   "kind": "pro",
+   "sha256": "json_canonical:55d134e2df1356f3efee6bd8f77bb9d35e54cf87b117781fdea5be4941b8f205",
+   "hashed": "2026-12-14T18:47:34"
+  },
+  "sims": {
+   "path": "kicad/sims",
+   "kind": "sims",
+   "sha256": null,
+   "hashed": "2026-12-14T18:56:12"
+  },
+  "pcb": {
+   "path": "kicad/hv-metering.kicad_pcb",
+   "kind": "pcb",
+   "sha256": "sexpr_no_uuid:bdcd676da960cb61ae652412496a59948bb067bcae569bbdfe82ed1ae5263cb0",
+   "hashed": "2026-12-14T18:48:22"
+  },
+  "constraints": {
+   "path": "kicad/constraints.json",
+   "kind": "constraints",
+   "sha256": "json_canonical:926947dd20ac0e2f000e22468ab917f837407be6f203352e7273dc3893717a33",
+   "hashed": "2026-12-14T18:47:37"
+  },
+  "decoupling": {
+   "path": "kicad/decoupling.json",
+   "kind": "decoupling",
+   "sha256": null,
+   "hashed": "2026-12-14T18:47:37"
+  },
+  "place_waivers": {
+   "path": "reports/place-waivers.json",
+   "kind": "place_waivers",
+   "sha256": null,
+   "hashed": "2026-12-14T18:47:31"
+  },
+  "dru": {
+   "path": "kicad/hv-metering.kicad_dru",
+   "kind": "dru",
+   "sha256": "text_eol:2eee3e3c02be9ba128f6981ab153a13c7705178aefefbeac29eea4e640831982",
+   "hashed": "2026-12-14T18:47:34"
+  },
+  "waivers": {
+   "path": "reports/verify-waivers.json",
+   "kind": "waivers",
+   "sha256": null,
+   "hashed": "2026-12-14T18:47:37"
+  },
+  "parts": {
+   "path": "kicad/parts.json",
+   "kind": "parts",
+   "sha256": null,
+   "hashed": "2026-12-14T18:48:22"
+  }
+ },
+ "open_issues": [],
+ "next_issue_id": 1,
+ "budgets": {
+  "fix_loops": {
+   "erc": 3,
+   "place": 3,
+   "drc_routed": 3,
+   "verify": 3,
+   "dfm": 3
+  },
+  "freerouting_retries": 2,
+  "place_edit_iterations": 8,
+  "research": {
+   "per_run": 6,
+   "depth_per_gap": 4
+  },
+  "cross_stage_spawns": {
+   "P4": 2,
+   "P5": 2,
+   "P6": 2,
+   "P7": 2,
+   "P8": 2,
+   "P9": 2
+  }
+ },
+ "decisions": [
+  {
+   "what": "Outline 320 x 40 mm (spec said about 300 x 40)",
+   "why": "30 x 100M at 9 mm pitch plus the low-end block needs 320 mm to keep HV_IN to LOW >= 250 mm",
+   "phase": "P0",
+   "ts": "2026-12-14T18:54:16"
+  },
+  {
+   "what": "Net names DIV_LO (chain bottom) and MON_HV (J_OUT pin 1)",
+   "why": "Separate the divider node from the 1k-protected cable node",
+   "phase": "P0",
+   "ts": "2026-12-14T18:54:16"
+  },
+  {
+   "what": "J_OUT pin 4 SHIELD tied to EARTH on this board",
+   "why": "Cable shield is grounded at the tank end only; the hv-inverter end leaves it floating",
+   "phase": "P0",
+   "ts": "2026-12-14T18:54:16"
+  },
+  {
+   "what": "No mounting holes at the HV end; the G10 standoff bolts through the HV_IN eyelet",
+   "why": "No other copper or metal may sit within 40 mm of HV_IN",
+   "phase": "P0",
+   "ts": "2026-12-14T18:54:16"
+  },
+  {
+   "what": "MON_I runs on B.Cu through one via",
+   "why": "Clears the COM shunt pads on F.Cu",
+   "phase": "P0",
+   "ts": "2026-12-14T18:54:17"
+  },
+  {
+   "what": "R35 1k before D2, check_esd warnings accepted",
+   "why": "Spec order: the resistor limits TVS current; the threat is the board-side surge, not ESD at J1",
+   "phase": "P0",
+   "ts": "2026-12-14T18:54:17"
+  },
+  {
+   "what": "H1 at x=6 mm, chain from x=15 at 9 mm pitch",
+   "why": "HV_IN to LOW surface path measured 250.47 mm (>= 250 mm)",
+   "phase": "P0",
+   "ts": "2026-12-14T18:54:17"
+  },
+  {
+   "what": "Sims: GDT modelled at 600 V impulse breakdown, not 90 V DC",
+   "why": "Worst case for the protected node during a ns surge",
+   "phase": "P0",
+   "ts": "2026-12-14T18:54:17"
+  }
+ ],
+ "edits": [],
+ "spawns": [],
+ "history": [
+  {
+   "ts": "2026-12-14T18:00:31",
+   "event": "init",
+   "board": "hv-metering",
+   "phase": "P0",
+   "agent": "ad6f1",
+   "utc": "2026-12-14T23:00:31Z",
+   "thread": "12141716d470"
+  },
+  {
+   "ts": "2026-12-14T18:31:44",
+   "event": "gate",
+   "gate": "erc",
+   "status": "pass",
+   "attempt": 1,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T18:31:44",
+   "event": "gate",
+   "gate": "sim_due",
+   "status": "pass",
+   "attempt": 1,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T18:37:57",
+   "event": "gate",
+   "gate": "place",
+   "status": "pass",
+   "attempt": 1,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T18:38:00",
+   "event": "gate",
+   "gate": "drc_routed",
+   "status": "pass",
+   "attempt": 1,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T18:38:03",
+   "event": "gate",
+   "gate": "verify",
+   "status": "fail",
+   "attempt": 1,
+   "failing_count": 1
+  },
+  {
+   "ts": "2026-12-14T18:38:14",
+   "event": "gate",
+   "gate": "dfm",
+   "status": "pass",
+   "attempt": 1,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T18:41:17",
+   "event": "gate",
+   "gate": "verify",
+   "status": "pass",
+   "attempt": 2,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T18:47:31",
+   "event": "gate",
+   "gate": "place",
+   "status": "pass",
+   "attempt": 2,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T18:47:34",
+   "event": "gate",
+   "gate": "drc_routed",
+   "status": "pass",
+   "attempt": 2,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T18:47:37",
+   "event": "gate",
+   "gate": "verify",
+   "status": "pass",
+   "attempt": 3,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T18:47:41",
+   "event": "gate",
+   "gate": "dfm",
+   "status": "pass",
+   "attempt": 2,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T18:48:22",
+   "event": "gate",
+   "gate": "dfm",
+   "status": "pass",
+   "attempt": 3,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T18:54:16",
+   "event": "decision",
+   "what": "Outline 320 x 40 mm (spec said about 300 x 40)"
+  },
+  {
+   "ts": "2026-12-14T18:54:16",
+   "event": "decision",
+   "what": "Net names DIV_LO (chain bottom) and MON_HV (J_OUT pin 1)"
+  },
+  {
+   "ts": "2026-12-14T18:54:16",
+   "event": "decision",
+   "what": "J_OUT pin 4 SHIELD tied to EARTH on this board"
+  },
+  {
+   "ts": "2026-12-14T18:54:16",
+   "event": "decision",
+   "what": "No mounting holes at the HV end; the G10 standoff bolts through the HV_IN eyelet"
+  },
+  {
+   "ts": "2026-12-14T18:54:17",
+   "event": "decision",
+   "what": "MON_I runs on B.Cu through one via"
+  },
+  {
+   "ts": "2026-12-14T18:54:17",
+   "event": "decision",
+   "what": "R35 1k before D2, check_esd warnings accepted"
+  },
+  {
+   "ts": "2026-12-14T18:54:17",
+   "event": "decision",
+   "what": "H1 at x=6 mm, chain from x=15 at 9 mm pitch"
+  },
+  {
+   "ts": "2026-12-14T18:54:17",
+   "event": "decision",
+   "what": "Sims: GDT modelled at 600 V impulse breakdown, not 90 V DC"
+  },
+  {
+   "ts": "2026-12-14T18:56:12",
+   "event": "gate",
+   "gate": "sim_due",
+   "status": "pass",
+   "attempt": 2,
+   "failing_count": 0
+  }
+ ]
+}

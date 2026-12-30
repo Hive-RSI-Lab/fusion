@@ -1,0 +1,85 @@
+{
+ "script": "sim_run",
+ "status": "pass",
+ "board": "sim",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "input": "sim",
+ "engine": {
+  "dll": "~/tools/hive-tools/kicad-10.0.6/lib/libngspice.so",
+  "ngspice_version": 45
+ },
+ "timeout_s": 240.0,
+ "testbenches": [
+  {
+   "name": "arc",
+   "cir": "sim/arc.cir",
+   "bounds": 3,
+   "elapsed_s": 0.441,
+   "measures": {
+    "vcom_max": 48.88251,
+    "vmon_max": 7.707632,
+    "itvs_max": 0.04117346
+   },
+   "status": "pass"
+  },
+  {
+   "name": "divider",
+   "cir": "sim/divider.cir",
+   "bounds": 4,
+   "elapsed_s": 0.39,
+   "measures": {
+    "v60": 2.941134,
+    "v50": 2.450945,
+    "v0": 0.0,
+    "vdivlo60": -0.03923771
+   },
+   "status": "pass"
+  },
+  {
+   "name": "surge",
+   "cir": "sim/surge.cir",
+   "bounds": 4,
+   "elapsed_s": 0.401,
+   "measures": {
+    "vmon_max": 7.96103,
+    "vmon_min": -7.954552,
+    "vcom_max": 599.9997,
+    "vcom_min": -599.9998
+   },
+   "status": "pass"
+  },
+  {
+   "name": "surge_div",
+   "cir": "sim/surge_div.cir",
+   "bounds": 4,
+   "elapsed_s": 0.426,
+   "measures": {
+    "vmon_max": 7.761228,
+    "vmon_min": -2.74255,
+    "vdl_max": 89.36006,
+    "vdl_min": -48.6403
+   },
+   "status": "pass"
+  },
+  {
+   "name": "unplugged",
+   "cir": "sim/unplugged.cir",
+   "bounds": 2,
+   "elapsed_s": 0.415,
+   "measures": {
+    "vunpl60": -1.99993,
+    "vunpl50": -1.666608
+   },
+   "status": "pass"
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-14T23:56:08+00:00",
+ "input_digest": "dir_text:d400f8ecb776a9dade6465be74bf53fc58cc779cbf653f666f69d69b237a7d36"
+}

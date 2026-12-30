@@ -1,0 +1,47 @@
+[
+ {
+  "measure": "t63a",
+  "min": 0.000396,
+  "max": 0.000484,
+  "severity": "error",
+  "msg": "S1 differential time constant 440 us (4.4k x 100n)"
+ },
+ {
+  "measure": "t63b",
+  "min": 0.000396,
+  "max": 0.000484,
+  "severity": "error",
+  "msg": "S2 differential time constant 440 us (4.4k x 100n)"
+ },
+ {
+  "measure": "vfin",
+  "min": 0.9999,
+  "max": 1.0001,
+  "severity": "error",
+  "msg": "no DC gain error from the RC (ideal ADC input, ADS1220 Zin UNVERIFIED)"
+ },
+ {
+  "measure": "t16a",
+  "max": 0.05,
+  "severity": "error",
+  "msg": "settle to 16 bit within one 20 SPS period (50 ms, the ledger assumption)"
+ },
+ {
+  "measure": "t16b",
+  "max": 0.05,
+  "severity": "error",
+  "msg": "settle to 16 bit within one 20 SPS period (50 ms, the ledger assumption)"
+ },
+ {
+  "measure": "t16a",
+  "max": 0.0005,
+  "severity": "warning",
+  "msg": "at the DESIGN.md turbo 2000 SPS (0.5 ms period) the 440 us filter does not settle to 16 bit (about 4.9 ms); ledger assumes 20 SPS"
+ },
+ {
+  "measure": "t1ma",
+  "max": 0.0005,
+  "severity": "warning",
+  "msg": "1 percent settling (about 2 ms) is longer than one 2000 SPS conversion period of 0.5 ms"
+ }
+]

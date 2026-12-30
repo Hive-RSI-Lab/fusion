@@ -1,0 +1,401 @@
+{
+ "version": 2,
+ "board": "hv-ballast",
+ "workspace_schema": 2,
+ "workspace": ".",
+ "created": "2026-12-14T18:00:31",
+ "updated": "2026-12-14T18:57:01",
+ "phase": "P0",
+ "gates": {
+  "erc": {
+   "phase": "P4",
+   "status": "pass",
+   "attempts": 1,
+   "last": {
+    "ts": "2026-12-14T18:10:54",
+    "status": "pass",
+    "failing_count": 0,
+    "total": 0,
+    "inputs": {
+     "sch": "sexpr_no_uuid:37c413c6c5b52f6455460d699062491fa9371f25f2deeb4142ba7c896146ab9a",
+     "pro": "json_canonical:9e1d47437cb927a9c0c3c7d2ee04d384a044ca7cd722fed78247aebc8b5c44ad"
+    }
+   },
+   "history": [
+    {
+     "ts": "2026-12-14T18:10:54",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "sch": "sexpr_no_uuid:37c413c6c5b52f6455460d699062491fa9371f25f2deeb4142ba7c896146ab9a",
+      "pro": "json_canonical:9e1d47437cb927a9c0c3c7d2ee04d384a044ca7cd722fed78247aebc8b5c44ad"
+     }
+    }
+   ]
+  },
+  "sim_due": {
+   "phase": "P4",
+   "status": "pass",
+   "attempts": 1,
+   "last": {
+    "ts": "2026-12-14T18:10:54",
+    "status": "pass",
+    "failing_count": 0,
+    "total": 0,
+    "inputs": {
+     "sch": "sexpr_no_uuid:37c413c6c5b52f6455460d699062491fa9371f25f2deeb4142ba7c896146ab9a",
+     "sims": null
+    }
+   },
+   "history": [
+    {
+     "ts": "2026-12-14T18:10:54",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "sch": "sexpr_no_uuid:37c413c6c5b52f6455460d699062491fa9371f25f2deeb4142ba7c896146ab9a",
+      "sims": null
+     }
+    }
+   ]
+  },
+  "place": {
+   "phase": "P6",
+   "status": "pass",
+   "attempts": 1,
+   "last": {
+    "ts": "2026-12-14T18:13:23",
+    "status": "pass",
+    "failing_count": 0,
+    "total": 0,
+    "inputs": {
+     "pcb": "sexpr_no_uuid:2800daae8614413d586166d6bc9778e0d4e5c0b1e93f85e0139d74ab2d07fd57",
+     "constraints": "json_canonical:be3c75981e01dbe037f745ed814b94777e6ba9d40725877427967139240b6bca",
+     "decoupling": null,
+     "place_waivers": null
+    }
+   },
+   "history": [
+    {
+     "ts": "2026-12-14T18:13:23",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:2800daae8614413d586166d6bc9778e0d4e5c0b1e93f85e0139d74ab2d07fd57",
+      "constraints": "json_canonical:be3c75981e01dbe037f745ed814b94777e6ba9d40725877427967139240b6bca",
+      "decoupling": null,
+      "place_waivers": null
+     }
+    }
+   ]
+  },
+  "drc_routed": {
+   "phase": "P7",
+   "status": "pass",
+   "attempts": 1,
+   "last": {
+    "ts": "2026-12-14T18:14:19",
+    "status": "pass",
+    "failing_count": 0,
+    "total": 0,
+    "inputs": {
+     "pcb": "sexpr_no_uuid:2800daae8614413d586166d6bc9778e0d4e5c0b1e93f85e0139d74ab2d07fd57",
+     "sch": "sexpr_no_uuid:37c413c6c5b52f6455460d699062491fa9371f25f2deeb4142ba7c896146ab9a",
+     "pro": "json_canonical:f20b085623fad0e6ba61231600f3b85648fc994e92f63352099cf5b4fa824ff3",
+     "dru": "text_eol:83385ebaa0a2a529c55a1260695e3a34d5093790492171b4445c793faba3c008"
+    }
+   },
+   "history": [
+    {
+     "ts": "2026-12-14T18:14:19",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:2800daae8614413d586166d6bc9778e0d4e5c0b1e93f85e0139d74ab2d07fd57",
+      "sch": "sexpr_no_uuid:37c413c6c5b52f6455460d699062491fa9371f25f2deeb4142ba7c896146ab9a",
+      "pro": "json_canonical:f20b085623fad0e6ba61231600f3b85648fc994e92f63352099cf5b4fa824ff3",
+      "dru": "text_eol:83385ebaa0a2a529c55a1260695e3a34d5093790492171b4445c793faba3c008"
+     }
+    }
+   ]
+  },
+  "verify": {
+   "phase": "P8",
+   "status": "pass",
+   "attempts": 1,
+   "last": {
+    "ts": "2026-12-14T18:14:30",
+    "status": "pass",
+    "failing_count": 0,
+    "total": 105,
+    "inputs": {
+     "pcb": "sexpr_no_uuid:2800daae8614413d586166d6bc9778e0d4e5c0b1e93f85e0139d74ab2d07fd57",
+     "constraints": "json_canonical:be3c75981e01dbe037f745ed814b94777e6ba9d40725877427967139240b6bca",
+     "decoupling": null,
+     "waivers": null
+    }
+   },
+   "history": [
+    {
+     "ts": "2026-12-14T18:14:30",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 105,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:2800daae8614413d586166d6bc9778e0d4e5c0b1e93f85e0139d74ab2d07fd57",
+      "constraints": "json_canonical:be3c75981e01dbe037f745ed814b94777e6ba9d40725877427967139240b6bca",
+      "decoupling": null,
+      "waivers": null
+     }
+    }
+   ]
+  },
+  "dfm": {
+   "phase": "P9",
+   "status": "pass",
+   "attempts": 2,
+   "last": {
+    "ts": "2026-12-14T18:57:01",
+    "status": "pass",
+    "failing_count": 0,
+    "total": 0,
+    "inputs": {
+     "pcb": "sexpr_no_uuid:2800daae8614413d586166d6bc9778e0d4e5c0b1e93f85e0139d74ab2d07fd57",
+     "sch": "sexpr_no_uuid:37c413c6c5b52f6455460d699062491fa9371f25f2deeb4142ba7c896146ab9a",
+     "parts": null
+    }
+   },
+   "history": [
+    {
+     "ts": "2026-12-14T18:15:02",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:2800daae8614413d586166d6bc9778e0d4e5c0b1e93f85e0139d74ab2d07fd57",
+      "sch": "sexpr_no_uuid:37c413c6c5b52f6455460d699062491fa9371f25f2deeb4142ba7c896146ab9a",
+      "parts": null
+     }
+    },
+    {
+     "ts": "2026-12-14T18:57:01",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 0,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:2800daae8614413d586166d6bc9778e0d4e5c0b1e93f85e0139d74ab2d07fd57",
+      "sch": "sexpr_no_uuid:37c413c6c5b52f6455460d699062491fa9371f25f2deeb4142ba7c896146ab9a",
+      "parts": null
+     }
+    }
+   ]
+  }
+ },
+ "human": {},
+ "artifacts": {
+  "sch": {
+   "path": "kicad/hv-ballast.kicad_sch",
+   "kind": "sch",
+   "sha256": "sexpr_no_uuid:37c413c6c5b52f6455460d699062491fa9371f25f2deeb4142ba7c896146ab9a",
+   "hashed": "2026-12-14T18:57:01"
+  },
+  "pro": {
+   "path": "kicad/hv-ballast.kicad_pro",
+   "kind": "pro",
+   "sha256": "json_canonical:f20b085623fad0e6ba61231600f3b85648fc994e92f63352099cf5b4fa824ff3",
+   "hashed": "2026-12-14T18:14:19"
+  },
+  "sims": {
+   "path": "kicad/sims",
+   "kind": "sims",
+   "sha256": null,
+   "hashed": "2026-12-14T18:10:54"
+  },
+  "pcb": {
+   "path": "kicad/hv-ballast.kicad_pcb",
+   "kind": "pcb",
+   "sha256": "sexpr_no_uuid:2800daae8614413d586166d6bc9778e0d4e5c0b1e93f85e0139d74ab2d07fd57",
+   "hashed": "2026-12-14T18:57:01"
+  },
+  "constraints": {
+   "path": "kicad/constraints.json",
+   "kind": "constraints",
+   "sha256": "json_canonical:be3c75981e01dbe037f745ed814b94777e6ba9d40725877427967139240b6bca",
+   "hashed": "2026-12-14T18:14:30"
+  },
+  "decoupling": {
+   "path": "kicad/decoupling.json",
+   "kind": "decoupling",
+   "sha256": null,
+   "hashed": "2026-12-14T18:14:30"
+  },
+  "place_waivers": {
+   "path": "reports/place-waivers.json",
+   "kind": "place_waivers",
+   "sha256": null,
+   "hashed": "2026-12-14T18:13:23"
+  },
+  "dru": {
+   "path": "kicad/hv-ballast.kicad_dru",
+   "kind": "dru",
+   "sha256": "text_eol:83385ebaa0a2a529c55a1260695e3a34d5093790492171b4445c793faba3c008",
+   "hashed": "2026-12-14T18:14:19"
+  },
+  "waivers": {
+   "path": "reports/verify-waivers.json",
+   "kind": "waivers",
+   "sha256": null,
+   "hashed": "2026-12-14T18:14:30"
+  },
+  "parts": {
+   "path": "kicad/parts.json",
+   "kind": "parts",
+   "sha256": null,
+   "hashed": "2026-12-14T18:57:01"
+  }
+ },
+ "open_issues": [],
+ "next_issue_id": 1,
+ "budgets": {
+  "fix_loops": {
+   "erc": 3,
+   "place": 3,
+   "drc_routed": 3,
+   "verify": 3,
+   "dfm": 3
+  },
+  "freerouting_retries": 2,
+  "place_edit_iterations": 8,
+  "research": {
+   "per_run": 6,
+   "depth_per_gap": 4
+  },
+  "cross_stage_spawns": {
+   "P4": 2,
+   "P5": 2,
+   "P6": 2,
+   "P7": 2,
+   "P8": 2,
+   "P9": 2
+  }
+ },
+ "decisions": [
+  {
+   "what": "One board design used twice in series (qty 2), each 105 x 470R 3W = 49.35 kOhm, 130 x 280 mm",
+   "why": "Tank 60 kV zone is 140 mm wide so boards must be <=130 mm wide; one design twice is preferred; 210 parts at 248.6 V each on an arc",
+   "phase": "P0",
+   "ts": "2026-12-14T18:22:04"
+  },
+  {
+   "what": "21 x 5 serpentine at 12 mm row pitch, 2 mm routed slots between rows with 4 mm bridges at alternate ends, hand-placed straight tracks",
+   "why": "single chain needs no autorouter; slots force surface paths round the row ends",
+   "phase": "P0",
+   "ts": "2026-12-14T18:22:05"
+  },
+  {
+   "what": "Oil HV rules per row-group pair: 0.5 mm/kV clearance, 1 mm/kV creepage, 8 mm floor on creepage",
+   "why": "HV-DESIGN 8 oil limits; rules_gen voltages are IPC-2221 in air",
+   "phase": "P0",
+   "ts": "2026-12-14T18:22:05"
+  },
+  {
+   "what": "Stack the two boards in the same orientation; link lead from board 1 OUT to board 2 IN is insulated HV wire",
+   "why": "same orientation gives a uniform 26 kV between boards; rotating board 2 would put 52 kV across one end",
+   "phase": "P0",
+   "ts": "2026-12-14T18:22:05"
+  }
+ ],
+ "edits": [],
+ "spawns": [],
+ "history": [
+  {
+   "ts": "2026-12-14T18:00:31",
+   "event": "init",
+   "board": "hv-ballast",
+   "phase": "P0",
+   "agent": "ad6f1",
+   "utc": "2026-12-14T23:00:31Z",
+   "thread": "12141716d470"
+  },
+  {
+   "ts": "2026-12-14T18:10:54",
+   "event": "gate",
+   "gate": "erc",
+   "status": "pass",
+   "attempt": 1,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T18:10:54",
+   "event": "gate",
+   "gate": "sim_due",
+   "status": "pass",
+   "attempt": 1,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T18:13:23",
+   "event": "gate",
+   "gate": "place",
+   "status": "pass",
+   "attempt": 1,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T18:14:19",
+   "event": "gate",
+   "gate": "drc_routed",
+   "status": "pass",
+   "attempt": 1,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T18:14:30",
+   "event": "gate",
+   "gate": "verify",
+   "status": "pass",
+   "attempt": 1,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T18:15:02",
+   "event": "gate",
+   "gate": "dfm",
+   "status": "pass",
+   "attempt": 1,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-14T18:22:04",
+   "event": "decision",
+   "what": "One board design used twice in series (qty 2), each 105 x 470R 3W = 49.35 kOhm, 130 x 280 mm"
+  },
+  {
+   "ts": "2026-12-14T18:22:05",
+   "event": "decision",
+   "what": "21 x 5 serpentine at 12 mm row pitch, 2 mm routed slots between rows with 4 mm bridges at alternate ends, hand-placed straight tracks"
+  },
+  {
+   "ts": "2026-12-14T18:22:05",
+   "event": "decision",
+   "what": "Oil HV rules per row-group pair: 0.5 mm/kV clearance, 1 mm/kV creepage, 8 mm floor on creepage"
+  },
+  {
+   "ts": "2026-12-14T18:22:05",
+   "event": "decision",
+   "what": "Stack the two boards in the same orientation; link lead from board 1 OUT to board 2 IN is insulated HV wire"
+  },
+  {
+   "ts": "2026-12-14T18:57:01",
+   "event": "gate",
+   "gate": "dfm",
+   "status": "pass",
+   "attempt": 2,
+   "failing_count": 0
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "script": "check_testpoints",
+ "status": "violations",
+ "board": "controller.kicad_pcb",
+ "counts": {
+  "total": 1,
+  "by_severity": {
+   "warning": 1
+  },
+  "by_source": {
+   "check_testpoints": 1
+  }
+ },
+ "violations": [
+  {
+   "check": "check_testpoints",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/VBUS",
+   "refs": [],
+   "msg": "power net /VBUS has no probe-able access point (no test point, open pad or untented via of 0.5 mm or more on either side): bring-up and test can't reach it. Add a test point",
+   "source": "check_testpoints",
+   "items": [
+    {
+     "msg": "power net /VBUS has no probe-able access point (no test point, open pad or untented via of 0.5 mm or more on either side): bring-up and test can't reach it. Add a test point",
+     "pos": null
+    }
+   ],
+   "kind": "tp_rail_no_access"
+  }
+ ],
+ "checked": [
+  {
+   "tenting_assumed": false,
+   "config": {
+    "probe_mm": 0.5,
+    "fixture_mm": 0.8,
+    "pitch_mm": 1.27,
+    "body_mm": 1.0,
+    "body_h_ratio": 0.3,
+    "edge_mm": 3.0,
+    "max_via_drill_mm": 0.5
+   },
+   "nets": 120,
+   "nets_scope": "all nets with 2+ pads",
+   "coverage_pct": {
+    "flying_top": 52.5,
+    "flying_bottom": 25.0,
+    "flying_either": 64.2,
+    "fixture_top": 0.0,
+    "fixture_bottom": 10.8
+   },
+   "nets_no_access": [
+    "/BEACON_DRV",
+    "/BEACON_G",
+    "/BEACON_HOLD",
+    "/BEACON_OR",
+    "/BH_A",
+    "/BH_INP",
+    "/BH_REF",
+    "/BOOT",
+    "/CB3",
+    "/CC1",
+    "/CC2",
+    "/CMP_INP",
+    "/CMP_REF",
+    "/EN_D",
+    "/EN_HS",
+    "/ESP_EN",
+    "/FB3",
+    "/GM_CL",
+    "/HS_D",
+    "/HV_ACTIVE",
+    "/HV_EN_REQ",
+    "/HV_GATE",
+    "/HV_GATE_G",
+    "/HV_MON_ADC",
+    "/HV_ON_CMP",
+    "/I_MON_ADC",
+    "/K1_EN_DIV",
+    "/LS_D",
+    "/NEU_CL",
+    "/NEU_PULSE",
+    "/P1_MID",
+    "/P2_MID",
+    "/PUMP_G",
+    "/PUMP_ON",
+    "/USB_DN",
+    "/USB_DP",
+    "/VAC_P1",
+    "/VAC_P2",
+    "/VALVE_G",
+    "/VALVE_PWM",
+    "/VBUS",
+    "/WARN_G",
+    "/WDOG_Q"
+   ],
+   "power_nets_no_access": [
+    "/VBUS"
+   ],
+   "access_points": {
+    "total": 612,
+    "flying_ok": 200,
+    "fixture_ok": 31,
+    "by_kind": {
+     "smd": 546,
+     "thru_hole": 66
+    },
+    "pads_open": 612,
+    "pads_covered": 66,
+    "vias_tented": 984,
+    "vias_big_drill": 0,
+    "vias_under_body": 0
+   },
+   "testpoints": [],
+   "tag_connect": [],
+   "bodies": {
+    "fab": 0,
+    "model": 213,
+    "unknown": 0
+   },
+   "body_unknown": [],
+   "height_unknown": []
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T07:19:54+00:00",
+ "input": "kicad/controller.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:96a54585ea8123d3d4c0fcec52e85e29e2d9881ab1a6ddf1cd34df36178d0198"
+}

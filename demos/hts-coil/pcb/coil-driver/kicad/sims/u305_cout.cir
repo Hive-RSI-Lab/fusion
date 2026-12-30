@@ -1,0 +1,44 @@
+* u305_cout: REF3325AIDBZ (2.5 V ref on +5V_A) output-capacitor window and load.
+* source netlist: kicad/coil-driver.net (U305 pin 1 IN = +5V_A with C307 1 uF, pin 2 OUT = REF_2V5, pin 3 GND)
+* rename map (sim_run --fragment): REF_2V5 -> REF_2V5, +5V_A -> P5V_A, GND -> 0
+* covers: U305 C307 C308 R310
+* design intent: REF3325 datasheet (TI SBOS392G p.6, p.11) needs the TOTAL
+*   capacitive load on the output between 0.1 uF and 10 uF. The only capacitor
+*   on REF_2V5 is C308 1 uF X5R 50 V 0603 (netlist: REF_2V5 = C308, R310, U301.5,
+*   U302.5, U303.7/9, U304.9, U305.2, U505.3/5, none of the ICs adds a cap here).
+*   Bench corners: low = 1 uF x 0.9 (X5R at 2.5 V bias, ASSUMED, UNVERIFIED) x
+*   0.8 (tolerance), high = 1 uF x 1.0 x 1.2; the window must hold at both, and
+*   the loop phase margin >= 45 deg at the LOW-capacitance corner. Load: 1 mA,
+*   the ledger worst case (GPIO8 mis-set as a low output through R310 10 k is
+*   250 uA; INA333 REF, ADS1220 REFP0 and OPA2333 inputs add well under 1 mA,
+*   UNVERIFIED), against a +/-30 mA source/sink rating and 110/160 mV dropout at
+*   +/-5 mA with IN at 4.9 V minimum (+5V_A) and abs-max 5.5 V.
+* model provenance: generic agent-authored, NOT a datasheet model. One gm
+*   stage gmA 1 S with an internal pole at 1 MHz, calibrated so that the phase
+*   margin falls to about 45 deg near the datasheet's 0.1 uF lower limit
+*   (ASSUMED, UNVERIFIED; the datasheet gives no loop plot). The datasheet load
+*   regulation (20 ppm/mA max over -40..125 C) is NOT reproduced by this
+*   small-signal stage. ESR 5 mOhm, ESL 1 nH.
+.options rshunt=1e9
+.param kcap=0.9 ktol=0.8 gma=1
+.param ceff={1u*kcap*ktol}
+.param ceff_hi={1u*1.0*1.2}
+Vref nref 0 DC 2.5
+Eea e1 0 nref fb 1
+Rp e1 e2 159.2
+Cp e2 0 1n
+Gpass 0 REF_2V5 e2 0 {gma}
+Iload REF_2V5 0 DC 1m
+C308 REF_2V5 a308 {ceff}
+R308 a308 b308 5m
+L308 b308 0 1n
+Lbrk REF_2V5 fb 1G
+Cinj fbi fb 1G
+Vac fbi 0 DC 0 AC 1
+.ac dec 50 100 100Meg
+.meas ac ugf WHEN vdb(ref_2v5)=0 FALL=1
+.meas ac pmr FIND vp(ref_2v5) WHEN vdb(ref_2v5)=0 FALL=1
+.meas ac pm param='pmr*180/3.14159265'
+.meas ac cout_lo_uf param='ceff*1e6'
+.meas ac cout_hi_uf param='ceff_hi*1e6'
+.end

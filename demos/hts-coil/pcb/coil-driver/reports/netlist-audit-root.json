@@ -1,0 +1,594 @@
+{
+ "script": "netlist_audit",
+ "status": "pass",
+ "board": "coil-driver.net",
+ "counts": {
+  "total": 22,
+  "by_severity": {
+   "warning": 21,
+   "info": 1
+  },
+  "by_source": {
+   "audit.netlist": 22
+  }
+ },
+ "violations": [
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/USB_DP",
+   "refs": [],
+   "msg": "diff_pairs[0] ('/USB_DP', '/USB_DN') does not follow a differential suffix convention (_P/_N, DP/DM, D+/D-)",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "diff_pairs[0] ('/USB_DP', '/USB_DN') does not follow a differential suffix convention (_P/_N, DP/DM, D+/D-)",
+     "pos": null
+    }
+   ],
+   "kind": "diffpair_naming"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/COIL_P",
+   "refs": [],
+   "msg": "diff_pairs[3] ('/COIL_P', '/COIL_CT') does not follow a differential suffix convention (_P/_N, DP/DM, D+/D-)",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "diff_pairs[3] ('/COIL_P', '/COIL_CT') does not follow a differential suffix convention (_P/_N, DP/DM, D+/D-)",
+     "pos": null
+    }
+   ],
+   "kind": "diffpair_naming"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/COIL_CT",
+   "refs": [],
+   "msg": "diff_pairs[4] ('/COIL_CT', '/COIL_N') does not follow a differential suffix convention (_P/_N, DP/DM, D+/D-)",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "diff_pairs[4] ('/COIL_CT', '/COIL_N') does not follow a differential suffix convention (_P/_N, DP/DM, D+/D-)",
+     "pos": null
+    }
+   ],
+   "kind": "diffpair_naming"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/Q1G",
+   "refs": [],
+   "msg": "diff_pairs[5] ('/Q1G', '/Q1S') does not follow a differential suffix convention (_P/_N, DP/DM, D+/D-)",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "diff_pairs[5] ('/Q1G', '/Q1S') does not follow a differential suffix convention (_P/_N, DP/DM, D+/D-)",
+     "pos": null
+    }
+   ],
+   "kind": "diffpair_naming"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/Q2G",
+   "refs": [],
+   "msg": "diff_pairs[6] ('/Q2G', '/Q2S') does not follow a differential suffix convention (_P/_N, DP/DM, D+/D-)",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "diff_pairs[6] ('/Q2G', '/Q2S') does not follow a differential suffix convention (_P/_N, DP/DM, D+/D-)",
+     "pos": null
+    }
+   ],
+   "kind": "diffpair_naming"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/USB_DP",
+   "refs": [],
+   "msg": "net '/USB_DP' looks differential but partner '/USB_DM' does not exist",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "net '/USB_DP' looks differential but partner '/USB_DM' does not exist",
+     "pos": null
+    }
+   ],
+   "kind": "diffpair_unpaired"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/safety/COILHI_P",
+   "refs": [],
+   "msg": "net '/safety/COILHI_P' looks differential but partner '/safety/COILHI_N' does not exist",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "net '/safety/COILHI_P' looks differential but partner '/safety/COILHI_N' does not exist",
+     "pos": null
+    }
+   ],
+   "kind": "diffpair_unpaired"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/safety/COILLO_P",
+   "refs": [],
+   "msg": "net '/safety/COILLO_P' looks differential but partner '/safety/COILLO_N' does not exist",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "net '/safety/COILLO_P' looks differential but partner '/safety/COILLO_N' does not exist",
+     "pos": null
+    }
+   ],
+   "kind": "diffpair_unpaired"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/safety/NOPEN_P",
+   "refs": [],
+   "msg": "net '/safety/NOPEN_P' looks differential but partner '/safety/NOPEN_N' does not exist",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "net '/safety/NOPEN_P' looks differential but partner '/safety/NOPEN_N' does not exist",
+     "pos": null
+    }
+   ],
+   "kind": "diffpair_unpaired"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/safety/OC1_P",
+   "refs": [],
+   "msg": "net '/safety/OC1_P' looks differential but partner '/safety/OC1_N' does not exist",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "net '/safety/OC1_P' looks differential but partner '/safety/OC1_N' does not exist",
+     "pos": null
+    }
+   ],
+   "kind": "diffpair_unpaired"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/safety/OC2_P",
+   "refs": [],
+   "msg": "net '/safety/OC2_P' looks differential but partner '/safety/OC2_N' does not exist",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "net '/safety/OC2_P' looks differential but partner '/safety/OC2_N' does not exist",
+     "pos": null
+    }
+   ],
+   "kind": "diffpair_unpaired"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/safety/OT_P",
+   "refs": [],
+   "msg": "net '/safety/OT_P' looks differential but partner '/safety/OT_N' does not exist",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "net '/safety/OT_P' looks differential but partner '/safety/OT_N' does not exist",
+     "pos": null
+    }
+   ],
+   "kind": "diffpair_unpaired"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/safety/POR_OK_N",
+   "refs": [],
+   "msg": "net '/safety/POR_OK_N' looks differential but partner '/safety/POR_OK_P' does not exist",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "net '/safety/POR_OK_N' looks differential but partner '/safety/POR_OK_P' does not exist",
+     "pos": null
+    }
+   ],
+   "kind": "diffpair_unpaired"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/safety/SPZ_P",
+   "refs": [],
+   "msg": "net '/safety/SPZ_P' looks differential but partner '/safety/SPZ_N' does not exist",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "net '/safety/SPZ_P' looks differential but partner '/safety/SPZ_N' does not exist",
+     "pos": null
+    }
+   ],
+   "kind": "diffpair_unpaired"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/safety/SWS_P",
+   "refs": [],
+   "msg": "net '/safety/SWS_P' looks differential but partner '/safety/SWS_N' does not exist",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "net '/safety/SWS_P' looks differential but partner '/safety/SWS_N' does not exist",
+     "pos": null
+    }
+   ],
+   "kind": "diffpair_unpaired"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/safety/WDOG_OK_N",
+   "refs": [],
+   "msg": "net '/safety/WDOG_OK_N' looks differential but partner '/safety/WDOG_OK_P' does not exist",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "net '/safety/WDOG_OK_N' looks differential but partner '/safety/WDOG_OK_P' does not exist",
+     "pos": null
+    }
+   ],
+   "kind": "diffpair_unpaired"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "HEAT_P",
+   "refs": [],
+   "msg": "net 'HEAT_P' looks differential but partner 'HEAT_N' does not exist",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "net 'HEAT_P' looks differential but partner 'HEAT_N' does not exist",
+     "pos": null
+    }
+   ],
+   "kind": "diffpair_unpaired"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "D301"
+   ],
+   "msg": "D301 ('BAV99', aiee:SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR) is drawn with aiee:BAV99,215, whose pins disagree with KiCad's stock Diode:BAV99 (Package_TO_SOT_SMD:SOT-23): A on 1/3 here, 2 in the stock symbol. A pin map from another package variant or another part puts these signals on the wrong pads; check them against the datasheet's pin table for this package",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "D301 ('BAV99', aiee:SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR) is drawn with aiee:BAV99,215, whose pins disagree with KiCad's stock Diode:BAV99 (Package_TO_SOT_SMD:SOT-23): A on 1/3 here, 2 in the stock symbol. A pin map from another package variant or another part puts these signals on the wrong pads; check them against the datasheet's pin table for this package",
+     "pos": null
+    }
+   ],
+   "kind": "symbol_pinmap",
+   "symbol": "aiee:BAV99,215",
+   "pins": [
+    {
+     "name": "A",
+     "placed": [
+      "1",
+      "3"
+     ],
+     "stock": [
+      "2"
+     ]
+    }
+   ],
+   "stock": "Diode:BAV99"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "D302"
+   ],
+   "msg": "D302 ('BAV99', aiee:SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR) is drawn with aiee:BAV99,215, whose pins disagree with KiCad's stock Diode:BAV99 (Package_TO_SOT_SMD:SOT-23): A on 1/3 here, 2 in the stock symbol. A pin map from another package variant or another part puts these signals on the wrong pads; check them against the datasheet's pin table for this package",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "D302 ('BAV99', aiee:SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR) is drawn with aiee:BAV99,215, whose pins disagree with KiCad's stock Diode:BAV99 (Package_TO_SOT_SMD:SOT-23): A on 1/3 here, 2 in the stock symbol. A pin map from another package variant or another part puts these signals on the wrong pads; check them against the datasheet's pin table for this package",
+     "pos": null
+    }
+   ],
+   "kind": "symbol_pinmap",
+   "symbol": "aiee:BAV99,215",
+   "pins": [
+    {
+     "name": "A",
+     "placed": [
+      "1",
+      "3"
+     ],
+     "stock": [
+      "2"
+     ]
+    }
+   ],
+   "stock": "Diode:BAV99"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "D303"
+   ],
+   "msg": "D303 ('BAV99', aiee:SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR) is drawn with aiee:BAV99,215, whose pins disagree with KiCad's stock Diode:BAV99 (Package_TO_SOT_SMD:SOT-23): A on 1/3 here, 2 in the stock symbol. A pin map from another package variant or another part puts these signals on the wrong pads; check them against the datasheet's pin table for this package",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "D303 ('BAV99', aiee:SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR) is drawn with aiee:BAV99,215, whose pins disagree with KiCad's stock Diode:BAV99 (Package_TO_SOT_SMD:SOT-23): A on 1/3 here, 2 in the stock symbol. A pin map from another package variant or another part puts these signals on the wrong pads; check them against the datasheet's pin table for this package",
+     "pos": null
+    }
+   ],
+   "kind": "symbol_pinmap",
+   "symbol": "aiee:BAV99,215",
+   "pins": [
+    {
+     "name": "A",
+     "placed": [
+      "1",
+      "3"
+     ],
+     "stock": [
+      "2"
+     ]
+    }
+   ],
+   "stock": "Diode:BAV99"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "D604"
+   ],
+   "msg": "D604 ('BAV99', aiee:SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR) is drawn with aiee:BAV99,215, whose pins disagree with KiCad's stock Diode:BAV99 (Package_TO_SOT_SMD:SOT-23): A on 1/3 here, 2 in the stock symbol. A pin map from another package variant or another part puts these signals on the wrong pads; check them against the datasheet's pin table for this package",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "D604 ('BAV99', aiee:SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR) is drawn with aiee:BAV99,215, whose pins disagree with KiCad's stock Diode:BAV99 (Package_TO_SOT_SMD:SOT-23): A on 1/3 here, 2 in the stock symbol. A pin map from another package variant or another part puts these signals on the wrong pads; check them against the datasheet's pin table for this package",
+     "pos": null
+    }
+   ],
+   "kind": "symbol_pinmap",
+   "symbol": "aiee:BAV99,215",
+   "pins": [
+    {
+     "name": "A",
+     "placed": [
+      "1",
+      "3"
+     ],
+     "stock": [
+      "2"
+     ]
+    }
+   ],
+   "stock": "Diode:BAV99"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "info",
+   "pos": null,
+   "layer": null,
+   "net": "unconnected-(U509-~{MR}-Pad3)",
+   "refs": [
+    "U509"
+   ],
+   "msg": "U509 (TPS3106K33) pin 3 MR is not connected: an active-low reset held low, or left with no defined level, keeps the part in reset or resets it at random (unless the datasheet gives the pin an internal pull-up (then open is fine)) [pin-name convention]",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "U509 (TPS3106K33) pin 3 MR is not connected: an active-low reset held low, or left with no defined level, keeps the part in reset or resets it at random (unless the datasheet gives the pin an internal pull-up (then open is fine)) [pin-name convention]",
+     "pos": null
+    }
+   ],
+   "kind": "pin_open",
+   "pin": "MR",
+   "pin_number": "3",
+   "contract": "reset_low",
+   "at": [
+    "U509.3"
+   ]
+  }
+ ],
+ "mode": "audit",
+ "nets": 185,
+ "components": 290,
+ "unconnected_pins": 14,
+ "constraint_nets_checked": 24,
+ "constraint_refs_checked": 21,
+ "pins_expected": 802,
+ "pins_connected": 802,
+ "decoupling_associations": 0,
+ "power": [
+  {
+   "net": "VBUS",
+   "nodes": 15,
+   "power_in": 5,
+   "power_out": 0
+  },
+  {
+   "net": "+3V3",
+   "nodes": 48,
+   "power_in": 11,
+   "power_out": 1
+  },
+  {
+   "net": "+12V",
+   "nodes": 15,
+   "power_in": 1,
+   "power_out": 0
+  },
+  {
+   "net": "+12V_A",
+   "nodes": 5,
+   "power_in": 1,
+   "power_out": 0
+  },
+  {
+   "net": "+5V_A",
+   "nodes": 29,
+   "power_in": 11,
+   "power_out": 1
+  },
+  {
+   "net": "+3V3_A",
+   "nodes": 9,
+   "power_in": 1,
+   "power_out": 1
+  },
+  {
+   "net": "HEAT_P",
+   "nodes": 5,
+   "power_in": 0,
+   "power_out": 0,
+   "passive_fed_via": [
+    "D601",
+    "F601"
+   ]
+  },
+  {
+   "net": "/power/BST_SW",
+   "nodes": 3,
+   "power_in": 0,
+   "power_out": 0,
+   "passive_fed_via": [
+    "D101",
+    "L101"
+   ]
+  },
+  {
+   "net": "/power/LDO5_IN",
+   "nodes": 4,
+   "power_in": 1,
+   "power_out": 0
+  }
+ ],
+ "common_mode_inputs_checked": 0,
+ "amp_inputs_dc_checked": 12,
+ "polarized_caps_checked": 0,
+ "min_gain_loops_checked": 0,
+ "pin_state_parts_checked": 1,
+ "mcu_pwm_groups_checked": 0,
+ "mcu_pwm_pairs_checked": 0,
+ "mcu_input_only_parts_checked": 0,
+ "i2c_buses_checked": 0,
+ "i2c_devices_placed": 0,
+ "bus_lines_checked": 2,
+ "pulls_vs_leakage_checked": 11,
+ "reset_contention_found": 0,
+ "io_drive_pins_checked": 0,
+ "power_good_pins_checked": 0,
+ "power_path_fets_checked": 0,
+ "power_switches_checked": 3,
+ "power_switches_not_judged": {
+  "gate tied to a rail or not traced": 4,
+  "tied gate or P-FET on the low side": 1
+ },
+ "battery_protectors_checked": 0,
+ "unverified_findings": 1,
+ "offboard_inputs_checked": 2,
+ "symbol_sizes_checked": 0,
+ "symbol_pinmaps_checked": 22,
+ "symbol_pinmaps_by_table": 0,
+ "channel_parts_checked": 1,
+ "mcu_i2c_parts_checked": 0,
+ "offboard_inputs_judged": 0,
+ "pin_role_parts_checked": 24,
+ "protector_cell_sides_checked": 0,
+ "debug_mcus_checked": 0,
+ "source_limits_checked": 2,
+ "switched_loads_checked": 0,
+ "polarity_pins_checked": 7,
+ "latch_enables_checked": 0,
+ "latch_drive_checked": 0,
+ "drive_levels_checked": 0,
+ "io_domain_pairs_checked": 24,
+ "bus_groups_checked": 0,
+ "uart_parts_checked": 0,
+ "uart_flow_pairs_checked": 0,
+ "transceivers_checked": 0,
+ "connector_pairs_checked": 0,
+ "bus_orders_checked": 0,
+ "pin_contracts_checked": 65,
+ "supply_pins_judged": 0,
+ "i2s_converters_checked": 0,
+ "line_inputs_checked": 0,
+ "not_judged": [
+  "rail_over on +3V3_A: U105 (XC6206P332MR-G) is rated 200 mA; the loads with a datasheet row ask 0 mA, and 2 load(s) have no current row (J604 (J_HALL), U401 (MCP4725A0T-E/CH))"
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-15T04:21:09+00:00",
+ "input": "kicad/coil-driver.net",
+ "input_digest": "netlist_canonical:87ec28e6a37f51f69f752771c157fc92f4d785bc4ca1966cefa368f79ee4619b"
+}

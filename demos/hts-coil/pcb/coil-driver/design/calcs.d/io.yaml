@@ -1,0 +1,176 @@
+schema: eng-ledger/1
+subject: coil-driver io sheet
+entries:
+- id: io-heater-ptc
+  req: 'F601 on VBUS -> HEAT_P: one 10 ohm heater at the USB VBUS maximum 5.25 V
+    draws 0.525 A; the PTC must hold that at 40 C ambient (pulses limited to 2 s
+    by firmware)'
+  calc: fuse
+  args:
+    rating: '@F601'
+    iload: 0.525
+    t_amb: 40
+    kind: ptc
+  sets:
+    F601: 0.75A
+  decision: accept
+  result:
+    i_allowed_a: 0.54375
+    headroom: 0.0357143
+- id: io-heater-gate
+  req: Q601 AO3400A gate from HEATER_EN1 (GPIO39) through R603 with R604 pull-down
+    (heater off while the ESP is in reset); at the ESP VOH minimum 2.64 V the gate
+    must still reach the 2.5 V at which the AO3400A Rds(on) is rated
+  calc: divider
+  args:
+    vin: 2.64
+    r_top: '@R603'
+    r_bot: '@R604'
+    r_tol: 0.01
+  sets:
+    R603: '100'
+    R604: 100k
+  limits:
+  - key: vout_min_v
+    min: 2.5
+    why: AO3400A Rds(on) is specified at Vgs = 2.5 V
+  decision: accept
+  result:
+    vout_v: 2.63736
+    vout_min_v: 2.63731
+    vout_max_v: 2.63741
+    i_a: 2.63736e-05
+    r_thevenin_ohm: 99.9001
+  margin:
+    vout_min_v: 0.0549
+- id: io-fan-hold
+  req: 'Q602 fan low-side gate hold R607 / C602: hold the gate on through the low
+    part of a 25 kHz (40 us) 4-wire PWM period, yet let the low side drop within
+    a fraction of a <= 100 Hz chop period (3-wire fans)'
+  calc: rc
+  args:
+    r: '@R607'
+    c: '@C602'
+    f: 100
+  sets:
+    R607: 100k
+    C602: 10n
+  limits:
+  - key: tau_s
+    min: 0.0004
+    why: 10x the 40 us period at 25 kHz, so the gate droops under 10 % per period
+  - key: tau_s
+    max: 0.002
+    why: at most a fifth of a 10 ms period at 100 Hz, so chopping still switches
+      the fan's ground
+  decision: accept
+  result:
+    tau_s: 0.001
+    fc_hz: 159.155
+    gain: 0.846733
+    gain_db: -1.44507
+  margin:
+    tau_s: 0.5
+- id: io-fan-charge
+  req: 'Fast charge of C602 through R606 and D603 (BAT54A) from FAN_PWM: at a 95
+    % fan duty FAN_PWM is high only 2 us per 25 kHz period, so one time constant
+    must fit in that pulse'
+  calc: rc
+  args:
+    r: '@R606'
+    c: '@C602'
+  sets:
+    R606: '100'
+    C602: 10n
+  limits:
+  - key: tau_s
+    max: 2.0e-06
+    why: the 2 us FAN_PWM high pulse at 95 % fan duty, 25 kHz
+  decision: accept
+  result:
+    tau_s: 1.0e-06
+    fc_hz: 159155.0
+  margin:
+    tau_s: 0.5
+- id: io-fan-gate-level
+  req: 'Q602 gate level when FAN_PWM is high: ESP VOH min 2.64 V less the BAT54
+    forward drop (0.4 V at about 1 mA) through R606 into the R607 bleed must stay
+    above the AO3400A threshold with margin'
+  calc: divider
+  args:
+    vin: 2.24
+    r_top: '@R606'
+    r_bot: '@R607'
+    r_tol: 0.01
+  sets:
+    R606: '100'
+    R607: 100k
+  limits:
+  - key: vout_min_v
+    min: 2.0
+    why: AO3400A Vgs(th) max 1.45 V; 2 V leaves the fan's 0.3 A well inside its
+      Rds(on) curve
+  decision: accept
+  result:
+    vout_v: 2.23776
+    vout_min_v: 2.23772
+    vout_max_v: 2.23781
+    i_a: 2.23776e-05
+    r_thevenin_ohm: 99.9001
+  margin:
+    vout_min_v: 0.1189
+- id: io-vbat-div
+  req: 'VBAT_MON: cell+ sense up to 3.65 V scaled by 0.75 to stay under 3.1 V at
+    the ESP32-S3 ADC (GPIO7)'
+  calc: divider
+  args:
+    vin: 3.65
+    r_top: '@R601'
+    r_bot: '@R602'
+    r_tol: 0.01
+  sets:
+    R601: 100k
+    R602: 300k
+  limits:
+  - key: vout_max_v
+    max: 3.1
+    why: ESP32-S3 ADC 12 dB range
+  decision: accept
+  result:
+    vout_v: 2.7375
+    vout_min_v: 2.72374
+    vout_max_v: 2.75112
+    i_a: 9.125e-06
+    r_thevenin_ohm: 75000.0
+  margin:
+    vout_max_v: 0.1125
+- id: io-vbat-filter
+  req: 'C601 on VBAT_MON: a charge reservoir for the ESP SAR sample capacitor from
+    the 75k divider Thevenin resistance; the cell voltage moves over seconds, so
+    a settle within 50 ms is ample'
+  calc: rc
+  args:
+    r: 75k
+    c: '@C601'
+  sets:
+    C601: 100n
+  limits:
+  - key: tau_s
+    min: 0.001
+    why: C601 >= 1000x the few-pF sample cap, so a conversion moves VBAT_MON < 0.1
+      %
+  - key: tau_s
+    max: 0.05
+    why: firmware reads VBAT at most every 0.5 s; 10 tau must fit
+  decision: accept
+  result:
+    tau_s: 0.0075
+    fc_hz: 21.2207
+  margin:
+    tau_s: 0.85
+- id: io-pullups
+  fixed:
+    R605: 10k
+  why: R605 fan tach 10k pull-up to +3V3 (4-wire fan tach is open collector; 10k
+    is the usual board pull-up, 0.33 mA sink). The FAN_PWM 10k pull-up of the blocks.md
+    MCU pin note is R203 on the mcu sheet, not duplicated here

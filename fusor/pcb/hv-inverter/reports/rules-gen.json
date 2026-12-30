@@ -1,0 +1,434 @@
+{
+  "script": "rules_gen",
+  "status": "pass",
+  "capability_class": "2layer_2oz",
+  "stackup": "JLC2313_1.6",
+  "copper_oz": 2.0,
+  "material": "fr4",
+  "rule_count": 40,
+  "rule_names": [
+    "aiee_track_width_floor",
+    "aiee_clearance_floor",
+    "aiee_via_drill_floor",
+    "aiee_via_diameter_floor",
+    "aiee_annular_floor",
+    "aiee_edge_clearance_floor",
+    "aiee_hole_to_hole_floor",
+    "aiee_silk_width_floor",
+    "aiee_fpwaive_hole_clearance_USB_C_SMD_MC_311D",
+    "aiee_fpwaive_hole_clearance_USB_C_GCT_USB4105",
+    "aiee_pwr_width_48V",
+    "aiee_pwr_width_BUS",
+    "aiee_pwr_width_BK_SW",
+    "aiee_pwr_width_BK_CS",
+    "aiee_pwr_width_PRI_A",
+    "aiee_pwr_width_PRI_B",
+    "aiee_pwr_width_PRI_AC",
+    "aiee_pwr_width_BR_RTN",
+    "aiee_pwr_width_12V",
+    "aiee_pwr_width_5V",
+    "aiee_pwr_width_AUX_SW",
+    "aiee_sw_novia_BK_SW",
+    "aiee_sw_layer_BK_SW",
+    "aiee_sw_novia_AUX_SW",
+    "aiee_sw_layer_AUX_SW",
+    "aiee_hv_40v_BUS",
+    "aiee_hv_40v_PRI_A",
+    "aiee_hv_40v_PRI_B",
+    "aiee_hv_52v_A_HG",
+    "aiee_hv_52v_A_HO",
+    "aiee_hv_52v_A_VB",
+    "aiee_hv_52v_B_HG",
+    "aiee_hv_52v_B_HO",
+    "aiee_hv_52v_B_VB",
+    "aiee_hv_60v_48V",
+    "aiee_hv_60v_BK_SW",
+    "aiee_hv_60v_PRI_AC",
+    "aiee_hv_72v_BK_HB",
+    "aiee_hv_72v_BK_HO",
+    "aiee_pkg_rating_U11"
+  ],
+  "renamed_rules": [],
+  "kept_rules": [],
+  "power": [
+    {
+      "net": "+48V",
+      "current_a": 21.0,
+      "dt_c": 30.0,
+      "plane_fed": true,
+      "tap_current_a": 1.0,
+      "trunk_width_mm": 6.2211,
+      "plane_declared": true,
+      "min_width_mm": 0.1542,
+      "netclass": "HV_0p6mm",
+      "class_width_mm": 0.2
+    },
+    {
+      "net": "/BUS",
+      "current_a": 28.0,
+      "dt_c": 30.0,
+      "plane_fed": true,
+      "tap_current_a": 0.5,
+      "trunk_width_mm": 8.7393,
+      "plane_declared": true,
+      "min_width_mm": 0.0771,
+      "netclass": "HV_0p6mm",
+      "class_width_mm": 0.2
+    },
+    {
+      "net": "/BK_SW",
+      "current_a": 30.0,
+      "dt_c": 30.0,
+      "plane_fed": true,
+      "tap_current_a": 1.0,
+      "trunk_width_mm": 9.4587,
+      "plane_declared": true,
+      "min_width_mm": 0.1542,
+      "netclass": "HV_0p6mm",
+      "class_width_mm": 0.2
+    },
+    {
+      "net": "/BK_CS",
+      "current_a": 14.0,
+      "dt_c": 30.0,
+      "plane_fed": true,
+      "tap_current_a": 0.2,
+      "trunk_width_mm": 3.703,
+      "plane_declared": true,
+      "min_width_mm": 0.0308,
+      "netclass": "Default",
+      "class_width_mm": 0.2
+    },
+    {
+      "net": "/PRI_A",
+      "current_a": 28.0,
+      "dt_c": 30.0,
+      "plane_fed": true,
+      "tap_current_a": 0.5,
+      "trunk_width_mm": 8.7393,
+      "plane_declared": true,
+      "min_width_mm": 0.0771,
+      "netclass": "HV_0p6mm",
+      "class_width_mm": 0.2
+    },
+    {
+      "net": "/PRI_B",
+      "current_a": 28.0,
+      "dt_c": 30.0,
+      "plane_fed": true,
+      "tap_current_a": 0.5,
+      "trunk_width_mm": 8.7393,
+      "plane_declared": true,
+      "min_width_mm": 0.0771,
+      "netclass": "HV_0p6mm",
+      "class_width_mm": 0.2
+    },
+    {
+      "net": "/PRI_AC",
+      "current_a": 28.0,
+      "dt_c": 30.0,
+      "plane_fed": true,
+      "tap_current_a": 0.5,
+      "trunk_width_mm": 8.7393,
+      "plane_declared": true,
+      "min_width_mm": 0.0771,
+      "netclass": "HV_0p6mm",
+      "class_width_mm": 0.2
+    },
+    {
+      "net": "/BR_RTN",
+      "current_a": 28.0,
+      "dt_c": 30.0,
+      "plane_fed": true,
+      "tap_current_a": 0.2,
+      "trunk_width_mm": 8.7393,
+      "plane_declared": true,
+      "min_width_mm": 0.0308,
+      "netclass": "Default",
+      "class_width_mm": 0.2
+    },
+    {
+      "net": "+12V",
+      "current_a": 0.4,
+      "dt_c": 10.0,
+      "min_width_mm": 0.1,
+      "netclass": "Default",
+      "class_width_mm": 0.2
+    },
+    {
+      "net": "+5V",
+      "current_a": 0.1,
+      "dt_c": 10.0,
+      "min_width_mm": 0.025,
+      "netclass": "Default",
+      "class_width_mm": 0.2
+    },
+    {
+      "net": "/AUX_SW",
+      "current_a": 0.5,
+      "dt_c": 10.0,
+      "declared_min_width_mm": 0.5,
+      "min_width_mm": 0.5,
+      "netclass": "Pwr_0p5mm",
+      "class_width_mm": 0.5
+    }
+  ],
+  "diff_pairs": [],
+  "impedance": [],
+  "stripline_layers": {},
+  "hv_rules": [
+    {
+      "net": "/BUS",
+      "voltage": 40.0,
+      "clearance_mm": 0.6,
+      "coating": "none",
+      "rule": "aiee_hv_40v_BUS"
+    },
+    {
+      "net": "/PRI_A",
+      "voltage": 40.0,
+      "clearance_mm": 0.6,
+      "coating": "none",
+      "rule": "aiee_hv_40v_PRI_A"
+    },
+    {
+      "net": "/PRI_B",
+      "voltage": 40.0,
+      "clearance_mm": 0.6,
+      "coating": "none",
+      "rule": "aiee_hv_40v_PRI_B"
+    },
+    {
+      "net": "/A_HG",
+      "voltage": 52.0,
+      "clearance_mm": 0.6,
+      "coating": "none",
+      "rule": "aiee_hv_52v_A_HG"
+    },
+    {
+      "net": "/A_HO",
+      "voltage": 52.0,
+      "clearance_mm": 0.6,
+      "coating": "none",
+      "rule": "aiee_hv_52v_A_HO"
+    },
+    {
+      "net": "/A_VB",
+      "voltage": 52.0,
+      "clearance_mm": 0.6,
+      "coating": "none",
+      "rule": "aiee_hv_52v_A_VB"
+    },
+    {
+      "net": "/B_HG",
+      "voltage": 52.0,
+      "clearance_mm": 0.6,
+      "coating": "none",
+      "rule": "aiee_hv_52v_B_HG"
+    },
+    {
+      "net": "/B_HO",
+      "voltage": 52.0,
+      "clearance_mm": 0.6,
+      "coating": "none",
+      "rule": "aiee_hv_52v_B_HO"
+    },
+    {
+      "net": "/B_VB",
+      "voltage": 52.0,
+      "clearance_mm": 0.6,
+      "coating": "none",
+      "rule": "aiee_hv_52v_B_VB"
+    },
+    {
+      "net": "+48V",
+      "voltage": 60.0,
+      "clearance_mm": 0.6,
+      "coating": "none",
+      "rule": "aiee_hv_60v_48V"
+    },
+    {
+      "net": "/BK_SW",
+      "voltage": 60.0,
+      "clearance_mm": 0.6,
+      "coating": "none",
+      "rule": "aiee_hv_60v_BK_SW"
+    },
+    {
+      "net": "/PRI_AC",
+      "voltage": 60.0,
+      "clearance_mm": 0.6,
+      "coating": "none",
+      "rule": "aiee_hv_60v_PRI_AC"
+    },
+    {
+      "net": "/BK_HB",
+      "voltage": 72.0,
+      "clearance_mm": 0.6,
+      "coating": "none",
+      "rule": "aiee_hv_72v_BK_HB"
+    },
+    {
+      "net": "/BK_HO",
+      "voltage": 72.0,
+      "clearance_mm": 0.6,
+      "coating": "none",
+      "rule": "aiee_hv_72v_BK_HO"
+    }
+  ],
+  "footprint_waivers": [
+    {
+      "name": "aiee_fpwaive_hole_clearance_USB_C_SMD_MC_311D",
+      "footprint": "*:USB-C-SMD_MC-311D",
+      "min_mm": 0.18,
+      "issue": 813
+    },
+    {
+      "name": "aiee_fpwaive_hole_clearance_USB_C_GCT_USB4105",
+      "footprint": "*:USB_C_GCT_USB4105*",
+      "min_mm": 0.19,
+      "issue": null
+    }
+  ],
+  "isolation_rules": [],
+  "package_rules": [
+    {
+      "ref": "U11",
+      "clearance_mm": 0.2,
+      "why": "LM5116 (TI, 100 V rated) has 0.65 mm pitch HTSSOP-20 pins: VIN, HB, HO, SW sit next to low-voltage pins by design; the part's own rating covers its pin gap (0.307 mm), as for the LM5069 example in rules_gen",
+      "rule": "aiee_pkg_rating_U11",
+      "layer": "F.Cu"
+    }
+  ],
+  "necks": [],
+  "sense_widths": [],
+  "switch_nodes": [
+    {
+      "net": "/BK_SW",
+      "ref": "U11",
+      "layer": "F.Cu",
+      "width_mm": 0.1542,
+      "keep_away": [],
+      "keep_away_mm": null
+    },
+    {
+      "net": "/AUX_SW",
+      "ref": "U1",
+      "layer": "F.Cu",
+      "width_mm": 0.5,
+      "keep_away": [],
+      "keep_away_mm": null
+    }
+  ],
+  "class_clearance_rules": [],
+  "zone_clearance_overridden": [
+    {
+      "net": "+48V",
+      "name": "PLANE_+48V",
+      "layers": [
+        "F.Cu"
+      ],
+      "clearance_mm": 0.5
+    },
+    {
+      "net": "GND",
+      "name": "PATCH_GND",
+      "layers": [
+        "F.Cu"
+      ],
+      "clearance_mm": 0.2
+    },
+    {
+      "net": "/BK_CS",
+      "name": "PLANE_/BK_CS",
+      "layers": [
+        "F.Cu"
+      ],
+      "clearance_mm": 0.5
+    },
+    {
+      "net": "/BK_SW",
+      "name": "PLANE_/BK_SW",
+      "layers": [
+        "F.Cu"
+      ],
+      "clearance_mm": 0.5
+    },
+    {
+      "net": "GND",
+      "name": "PATCH_GND",
+      "layers": [
+        "F.Cu"
+      ],
+      "clearance_mm": 0.2
+    },
+    {
+      "net": "/BUS",
+      "name": "PLANE_/BUS",
+      "layers": [
+        "F.Cu"
+      ],
+      "clearance_mm": 0.5
+    },
+    {
+      "net": "/PRI_AC",
+      "name": "PLANE_/PRI_AC",
+      "layers": [
+        "F.Cu"
+      ],
+      "clearance_mm": 0.5
+    },
+    {
+      "net": "/BR_RTN",
+      "name": "PLANE_/BR_RTN",
+      "layers": [
+        "F.Cu"
+      ],
+      "clearance_mm": 0.5
+    },
+    {
+      "net": "/PRI_B",
+      "name": "PLANE_/PRI_B",
+      "layers": [
+        "F.Cu"
+      ],
+      "clearance_mm": 0.5
+    },
+    {
+      "net": "/PRI_A",
+      "name": "PLANE_/PRI_A",
+      "layers": [
+        "F.Cu"
+      ],
+      "clearance_mm": 0.5
+    },
+    {
+      "net": "GND",
+      "name": "PLANE_GND",
+      "layers": [
+        "B.Cu"
+      ],
+      "clearance_mm": 0.5
+    },
+    {
+      "net": "/PRI_B",
+      "name": "PLANE_/PRI_B",
+      "layers": [
+        "B.Cu"
+      ],
+      "clearance_mm": 0.5
+    }
+  ],
+  "warnings": [],
+  "pcb": "kicad/hv-inverter.kicad_pcb",
+  "classes": [
+    "Pwr_0p5mm",
+    "HV_0p6mm"
+  ],
+  "class_clearances": {
+    "Pwr_0p5mm": 0.16,
+    "HV_0p6mm": 0.6
+  },
+  "out_dru": "kicad/hv-inverter.kicad_dru",
+  "pro": "kicad/hv-inverter.kicad_pro"
+}

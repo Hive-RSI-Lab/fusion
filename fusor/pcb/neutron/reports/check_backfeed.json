@@ -1,0 +1,53 @@
+{
+ "script": "check_backfeed",
+ "status": "pass",
+ "board": "neutron.kicad_pcb",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "checked": [
+  {
+   "domains": {
+    "/+12": {
+     "nets": [
+      "/+12",
+      "/+12A"
+     ],
+     "volts": 16.0
+    },
+    "/+12_IN": {
+     "nets": [
+      "/+12_IN"
+     ],
+     "volts": 16.0
+    },
+    "/+3V3": {
+     "nets": [
+      "/+3V3"
+     ],
+     "volts": 3.3
+    },
+    "/+5V": {
+     "nets": [
+      "/+5V"
+     ],
+     "volts": 5.0
+    }
+   },
+   "small_backfeed": [],
+   "checked": 0,
+   "nothing_to_judge": "no two rails whose sources are known can be on and off apart",
+   "not_judged": [],
+   "netlist": "neutron.net"
+  }
+ ],
+ "nothing_to_judge": "no two rails whose sources are known can be on and off apart",
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T08:15:54+00:00",
+ "input": "kicad/neutron.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:806b0026aaf8a07d13ddab685dda8143adea681dad3fde8fbc72916b0a02e61b"
+}

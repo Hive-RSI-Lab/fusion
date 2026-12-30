@@ -1,0 +1,9 @@
+[
+ {"measure": "vcath_kv", "min": 45.0, "severity": "error", "msg": "brief: -50 kV class at 20 mA; at 9.5 kV secondary peak the cathode must still see >= 45 kV (regulation then raises drive)"},
+ {"measure": "iload_ma", "min": 17.0, "severity": "error", "msg": "load about 20 mA"},
+ {"measure": "ripple_pp_kv", "max": 2.5, "severity": "error", "msg": "HV-DESIGN.md: ripple <= 5 % of 50 kV at 20 mA (hand calc 1.48 kV)"},
+ {"measure": "vc1_max_kv", "max": 21.0, "severity": "error", "msg": "UHV-6A 30 kV: keep <= 70 % (first cap sees Vs only, so ~9.5 kV)"},
+ {"measure": "vc6_max_kv", "max": 21.0, "severity": "error", "msg": "UHV-6A 30 kV rating, <= 70 % derated"},
+ {"measure": "vd6_rev_kv", "max": 21.0, "severity": "error", "msg": "2CL2030H 30 kV VRRM, <= 70 % derated"},
+ {"measure": "vd1_rev_kv", "max": 21.0, "severity": "error", "msg": "2CL2030H 30 kV VRRM, <= 70 % derated"}
+]

@@ -1,0 +1,127 @@
+* neutron: He-3/BF3 bias supply at 1 kV (HV SET trimmer = 1508 k).
+* covers: U3, Q1, U4, ISENSE1, C13, R7
+* Switching model of boost 1: UC3843 peak-current mode at 52 kHz (latch set
+* by the clock, reset when ISENSE > (COMP-1.4 V)/3, 1 V clamp; internal
+* error amp on the OVP divider 3 x 4.7M / 91k = 390 V, 10n COMP-FB, 0.8 mA
+* source), 1 mH, STD3NK80ZT4 as a 4 Ohm switch with 40 pF and its body diode
+* (it clamps the DCM ring on SW at -0.7 V, which feeds the ladder), 10 Ohm sense
+* with 1k/470p, US1M into 10n 630 V.  Five-stage Cockcroft-Walton (1 nF
+* 1 kV, US1M) gives HVRAW = 6 x VB.  Regulation: 16 x 75M (one 1.2G here)
+* to TAP1, 1.5M + trimmer to GND; MCP6002 A compares TAP1 with REF
+* (VREF/2 = 2.5 V) through a 4.7M / 10n PI and pulls COMP down through a
+* 1N4148.  Independent bleeder 5 x 20M 3 kV (100M) HVRAW->GND.
+* Ripple filter 10M/1n, 10M/1n (3 kV parts), 2 x 100M to ANODE;
+* the tube is 100 pF of tube and cable with 100 GOhm leakage, and the
+* 3.3 nF PP film CPL cap goes to the CSA virtual ground (2.2k MELF).
+* The transient anode ripple is below the solver tolerance (reltol 1e-4 is
+* about 0.1-0.2 V on these nodes); the anode ripple bound is in bias_ripple.cir
+* (AC analysis), not here.
+* Starts from .ic at the loop steady state (VB, COMP, EA read from a first run); a real power-up overshoots and settles in about 0.1-0.2 s through the 1.2 G divider.
+.options rshunt=1e14 reltol=1e-4 vntol=1e-6 abstol=1e-12 method=gear
+.param RVSET=1.5075e+06
+V12 n12 0 DC 12
+VVREF nvref 0 DC 5
+V5 n5 0 DC 5
+* --- UC3843
+VCLK nclk 0 PULSE(0 1 0 10n 10n 0.4u 19.23u)
+BVTH nvth 0 V=min(max((V(ncomp)-1.4)/3,0),1)
+BQ 0 nq I=2m*0.5*(1+tanh(40*(V(nclk)-0.5)))*(1-V(nq)) - 20m*0.5*(1+tanh(400*(V(nis)-V(nvth)+5m)))*V(nq)
+CQ nq 0 1p
+RQ nq 0 1e9
+BGATE ngate 0 V=12*0.5*(1+tanh(40*(V(nq)-0.5)))*(1-0.5*(1+tanh(40*(V(nclk)-0.5))))
+BEA 0 ncomp I=min(0.8m,max(-10m,0.1*(2.5-V(nfb))))
+RCO ncomp 0 10Meg
+DCLH ncomp nclh DSIG
+VCLH nclh 0 DC 6
+CCOMP ncomp nfb 10n
+* --- power stage
+L1 n12 nsw 1m
+SQ nsw ncs ngate 0 SWQ
+.model SWQ SW(Ron=4 Roff=1e9 Vt=6 Vh=1)
+CDS nsw 0 40p
+DBODY ncs nsw DBODY
+.model DBODY D(IS=1e-9 N=1.5 RS=0.05 TT=100n CJO=1p)
+RSENSE ncs 0 10
+RIS ncs nis 1k
+CIS nis 0 470p
+DB nsw nvb DUS1M
+CVB nvb 0 10n
+ROV nvb nfb 14.1Meg
+ROVLO nfb 0 91k
+* --- Cockcroft-Walton
+CA1 ncwa1 nsw 1n
+CB1 ncwb1 nvb 1n
+DX1 nvb ncwa1 DUS1M
+DY1 ncwa1 ncwb1 DUS1M
+CA2 ncwa2 ncwa1 1n
+CB2 ncwb2 ncwb1 1n
+DX2 ncwb1 ncwa2 DUS1M
+DY2 ncwa2 ncwb2 DUS1M
+CA3 ncwa3 ncwa2 1n
+CB3 ncwb3 ncwb2 1n
+DX3 ncwb2 ncwa3 DUS1M
+DY3 ncwa3 ncwb3 DUS1M
+CA4 ncwa4 ncwa3 1n
+CB4 ncwb4 ncwb3 1n
+DX4 ncwb3 ncwa4 DUS1M
+DY4 ncwa4 ncwb4 DUS1M
+CA5 ncwa5 ncwa4 1n
+CB5 nhvraw ncwb4 1n
+DX5 ncwb4 ncwa5 DUS1M
+DY5 ncwa5 nhvraw DUS1M
+* --- regulation
+RDIV nhvraw ntap 1200Meg
+RBL nhvraw 0 100Meg
+RB ntap nrb 1.5Meg
+RV nrb 0 {RVSET}
+RREF1 nvref nref 10k
+RREF2 nref 0 10k
+CREF nref 0 100n
+XEA nref ntap nea n5 0 MCP
+RPI nea npi 4.7Meg
+CPI npi ntap 10n
+DOR ncomp nea DSIG
+* --- ripple filter, anode feed, tube, CSA coupling
+RF1 nhvraw nhvf1 10Meg
+CF1 nhvf1 0 1n
+RF2 nhvf1 nhvf2 10Meg
+CF2 nhvf2 0 1n
+RL1 nhvf2 nhvl 100Meg
+RL2 nhvl nanode 100Meg
+CTUBE nanode 0 100p
+RTUBE nanode 0 100G
+CCPL nanode ncpl 3.3n
+RIN ncpl 0 2.2k
+.model DUS1M D(IS=1e-10 N=1.7 RS=0.3 CJO=10p TT=50n BV=1100)
+.model DSIG D(IS=2.5n N=1.75 RS=1 CJO=2p)
+.subckt MCP inp inn out vcc vee
+G1 0 nint inp inn 1m
+R1 nint nmid 100Meg
+C1 nint nmid 159p
+DHI nint nhi DSIG
+VHI nhi nmid DC 2.6
+DLO nlo nint DSIG
+VLO nmid nlo DC 2.6
+BMID nmid 0 V=(V(vcc)+V(vee))/2
+BO nout 0 V=min(max(V(nint),V(vee)+0.02),V(vcc)-0.02)
+RO nout out 50
+.ends
+.ic V(nvb)=178.0 V(nsw)=12 V(ncwb1)=342.4 V(ncwb2)=506.8 V(ncwb3)=671.2 V(ncwb4)=835.6 V(ncwa1)=190.0 V(ncwa2)=354.4 V(ncwa3)=518.8 V(ncwa4)=683.2 V(ncwa5)=847.6 V(nhvraw)=1000.0 V(nhvf1)=1000.0 V(nhvf2)=1000.0 V(nanode)=998.0 V(nhvl)=999.0 V(nfb)=1.141 V(ncomp)=2.63 V(nea)=2.06 V(ntap)=2.5 V(npi)=2.06 V(nref)=2.5 V(nvref)=5 V(n5)=5 V(n12)=12 V(ncpl)=0
+.tran 0.2u 60m 0 0.5u uic
+.measure tran hv_mean AVG v(nhvraw) FROM=50m TO=60m
+.measure tran hv_mean_early AVG v(nhvraw) FROM=40m TO=50m
+.measure tran hv_drift PARAM='hv_mean-hv_mean_early'
+.measure tran hv_pp PP v(nhvraw) FROM=56m TO=60m
+.measure tran hvf2_mean AVG v(nhvf2) FROM=50m TO=60m
+.measure tran anode_mean AVG v(nanode) FROM=50m TO=60m
+.measure tran anode_pp PP v(nanode) FROM=59.8m TO=60m
+.measure tran hvf2_pp PP v(nhvf2) FROM=56m TO=60m
+.measure tran vb_mean AVG v(nvb) FROM=50m TO=60m
+.measure tran vb_max MAX v(nvb) FROM=1m TO=60m
+.measure tran comp_mean AVG v(ncomp) FROM=50m TO=60m
+.measure tran ea_mean AVG v(nea) FROM=50m TO=60m
+.measure tran tap_mean AVG v(ntap) FROM=50m TO=60m
+.measure tran ref_mean AVG v(nref) FROM=50m TO=60m
+.measure tran iin_mean AVG i(V12) FROM=50m TO=60m
+.measure tran pin_mw PARAM='-iin_mean*12*1000'
+.end

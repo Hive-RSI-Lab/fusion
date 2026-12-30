@@ -1,0 +1,8 @@
+[
+ {"measure": "v_amc_in_3v0", "min": 1.98, "max": 2.02, "severity": "error", "msg": "3.0 V at J_HV3 must give 2.0 V at the AMC1311 input (its linear range is 0-2 V)"},
+ {"measure": "v_gpio_0v0", "max": 0.03, "severity": "error", "msg": "0 V HV_MON must read ~0 at GPIO1"},
+ {"measure": "v_gpio_1v5", "min": 1.48, "max": 1.52, "severity": "error", "msg": "end-to-end gain must be 1.0 (2/3 x 1 x 1.5)"},
+ {"measure": "v_gpio_3v0", "min": 2.97, "max": 3.03, "severity": "error", "msg": "3.0 V (60 kV) must read 3.0 V at GPIO1, inside the 12 dB ADC range"},
+ {"measure": "v_gpio_3v3", "max": 3.32, "severity": "error", "msg": "over-range input must not push the ADC pin above the 3.3 V rail"},
+ {"measure": "hv_on_trip", "min": 0.07, "max": 0.13, "severity": "error", "msg": "beacon comparator must trip at HV_MON ~0.1 V (~2 kV)"}
+]

@@ -1,0 +1,9 @@
+[
+ {"measure": "i_elec_each", "max": 2.2, "severity": "error", "msg": "each 470 uF electrolytic under 90 % of its 2.46 A ripple rating"},
+ {"measure": "i_poly_each", "max": 2.8, "severity": "error", "msg": "each 100 uF polymer under 90 % of its 3.1 A ripple rating"},
+ {"measure": "i_cer_each", "max": 3.5, "severity": "error", "msg": "each 2.2 uF 1210 X7R under 3.5 A RMS"},
+ {"measure": "bus_pp", "max": 0.5, "severity": "error", "msg": "bulk-bank ripple under 0.5 V p-p at full load"},
+ {"measure": "bus_spike", "max": 45, "severity": "error", "msg": "commutation spike stays well under the 100 V FET rating"},
+ {"measure": "icb_rms", "max": 50, "severity": "error", "msg": "DC-block RMS within 2 x 28.7 A with margin"},
+ {"measure": "ish_pk", "max": 50, "severity": "error", "msg": "bridge peak current stays under the 50 A OCP trip at full load"}
+]

@@ -1,0 +1,936 @@
+{
+ "script": "datasheet_extract",
+ "status": "extracted",
+ "source_pdf": "parts/datasheets/C129324.pdf",
+ "lcsc": "C129324",
+ "n_pages": 32,
+ "text_chars": 60767,
+ "pages_trimmed": 11,
+ "text_by_page": [
+  {
+   "page": 0,
+   "text": "TPS3106K33DBV\nVDD\nRSTVDD\nRSTSENSE\nGND\nSENSE\nR1\nR2\nGND\nVCORE VIO\nRESET\nR3 DSP\n3.3 V\n1.6 V\nGND\nMR\nProduct\nFolder\nSample &\nBuy\nT echnical\nDocuments\nTools &\nSoftware\nSupport &\nCommunity\nAn IMPORTANT NOTICE at the end of this data sheet addresses availability, warranty, changes, use in safety-critical applications,\nintellectual property matters and other important disclaimers. PRODUCTION DATA.\nTPS3103, TPS3106, TPS3110\nSLVS363G \u2013 AUGUST 2001 \u2013 REVISED SEPTEMBER 2016\nTPS31xx\nUltralowSupply-CurrentVoltageMonitorWithOptionalWatchdog\n1\n1 Features\n1\u2022 Precision Supply Voltage Supervision Range:\n0.9 V, 1.2 V, 1.5 V, 1.6 V, 2 V, and 3.3 V\n\u2022 High Trip-Point Accuracy: 0.75%\n\u2022 Supply Current of 1.2 \u03bcA (Typical)\n\u2022 RESET Defined With Input Voltages as Low as\n0.4 V\n\u2022 Power-On Reset Generator With a Delay Time of\n130 ms\n\u2022 Push/Pull or Open-Drain RESET Outputs\n\u2022 Package Temperature Range: \u201340\u00b0C to 125\u00b0C\n2 Applications\n\u2022 Applications Using Low-Power DSPs,\nMicrocontrollers, or Microprocessors\n\u2022 Portable and Battery-Powered Equipment\n\u2022 Intelligent Instruments\n\u2022 Wireless Communication Systems\n\u2022 Industrial Equipment\n\u2022 Notebook and Desktop Computers\nTypical Application Schematic\n3 Description\nThe TPS310x and TPS311x families of supervisory\ncircuits provide circuit initialization and timing\nsupervision, primarily for DSP and processor-based\nsystems.\nDuring power-on, RESET is asserted low when the\nsupply voltage (VDD) becomes higher than 0.4 V.\nThereafter, the supervisory circuit monitors VDD and\nkeeps the RESET output low as long as VDD remains\nbelow the threshold voltage (VIT\u2013). To ensure proper\nsystem reset, after VDD surpasses the threshold\nvoltage, an internal timer delays the transition of the\nRESET signal from low to high for the specified time.\nWhen VDD drops below VIT\u2013, the output transitions low\nagain.\nAll the devices of this family have a fixed-sense\nthreshold voltage (VIT\u2013) set by an internal voltage\ndivider.\nThe TPS3103 and TPS3106 devices have an active-\nlow, open-drain RESET output and either an\nintegrated power-fail input (PFI) or SENSE input with\ncorresponding outputs for monitoring other voltages.\nThe TPS3110 has an active-low push/pull RESET\nand a watchdog timer to monitor the operation of\nmicroprocessors. All three devices have a manual\nreset pin that can be used to force the outputs low\nregardless of the sensed voltages.\nThe product spectrum is designed for supply voltages\nof 0.9 V up to 3.6 V. The circuits are available in 6-pin\nSOT-23 packages. The TPS31xx family is\ncharacterized for operation over a temperature range\nof \u201340\u00b0C to 125\u00b0C.\nDevice Information(1)\nPART NUMBER PACKAGE BODY SIZE (NOM)\nTPS3103xxx\nSOT-23 (6) 2.90 mm \u00d7 1.60 mmTPS3106xxx\nTPS3110xxx\n(1) For all available packages, see the orderable addendum at\nthe end of the data sheet."
+  },
+  {
+   "page": 1,
+   "text": "2\nTPS3103, TPS3106, TPS3110\nSLVS363G \u2013 AUGUST 2001 \u2013 REVISED SEPTEMBER 2016 www.ti.com\nProduct Folder Links: TPS3103 TPS3106 TPS3110\nSubmit Documentation Feedback Copyright \u00a9 2001\u20132016, Texas Instruments Incorporated\nTable of Contents\n1 Features .................................................................. 1\n2 Applications ........................................................... 1\n3 Description ............................................................. 1\n4 Revision History..................................................... 2\n5 Available Options................................................... 4\n6 Pin Configuration and Functions ......................... 4\n7 Specifications......................................................... 5\n7.1 Absolute Maximum Ratings ...................................... 5\n7.2 ESD Ratings ............................................................ 5\n7.3 Recommended Operating Conditions....................... 5\n7.4 Thermal Information .................................................. 6\n7.5 Electrical Characteristics........................................... 6\n7.6 Timing Requirements ................................................ 8\n7.7 Switching Characteristics .......................................... 8\n7.8 Typical Characteristics ............................................ 11\n8 Detailed Description ............................................ 13\n8.1 Overview ................................................................. 13\n8.2 Functional Block Diagrams ..................................... 13\n8.3 Feature Description................................................. 15\n8.4 Device Functional Modes........................................ 17\n9 Application and Implementation ........................ 18\n9.1 Application Information............................................ 18\n9.2 Typical Application .................................................. 18\n10 Power Supply Recommendations ..................... 20\n11 Layout................................................................... 20\n11.1 Layout Guidelines ................................................. 20\n11.2 Layout Example .................................................... 20\n12 Device and Documentation Support ................. 21\n12.1 Device Support .................................................... 21\n12.2 Related Links ........................................................ 21\n12.3 Receiving Notification of Documentation Updates 21\n12.4 Community Resources.......................................... 22\n12.5 Trademarks ........................................................... 22\n12.6 Electrostatic Discharge Caution ............................ 22\n12.7 Glossary ................................................................ 22\n13 Mechanical, Packaging, and Orderable\nInformation ........................................................... 22\n4 Revision History\nChanges from Revision F (November 2015) to Revision G Page\n\u2022 Changed Package Temperature Range Features bullet to extend to 125\u00b0C ........................................................................ 1\n\u2022 Changed supply voltage and temperature range in last paragraph of Description section ................................................... 1\n\u2022 Changed maximum specifications in Supply voltage, All other pins, and Operating temperature parameters in\nAbsolute Maximum Ratings table ........................................................................................................................................... 5\n\u2022 Changed maximum specifications in VDD, PFI, and TJ parameters of Recommended Operating Conditions table .............. 5\n\u2022 Added TA = \u201340\u00b0C to 125\u00b0C rows to VIT\u2013 parameter of Electrical Characteristics table ........................................................ 6\n\u2022 Added second row to VIT\u2013(S) parameter of Electrical Characteristics table............................................................................. 6\n\u2022 Changed IDD parameter of Electrical Characteristics table..................................................................................................... 7\n\u2022 Changed Typical Characteristics curves TPS3110E09 Supply Current vs Supply Voltage, TPS3110E09 Low-Level\nOutput Voltage vs Low-Level Output Current, TPS3110E09 Low-Level Output Voltage vs Low-Level Output Current,\nTPS3110E09 High-Level Output Voltage vs High-Level Output Current, and TPS3110K33 High-Level Output\nVoltage vs High-Level Output Current ................................................................................................................................. 11\n\u2022 Changed Normalized Threshold Voltage vs Free-Air Temperature curve ........................................................................... 12\n\u2022 Changed supply voltage range in first sentence of Overview section ................................................................................. 13\n\u2022 Changed supply voltage range in description of Application Information section ............................................................... 18\n\u2022 Changed Normalized Threshold Voltage vs Free-Air Temperature figure ........................................................................... 19\n\u2022 Changed supply voltage range in first sentence of Power Supply Recommendations section ........................................... 20\nChanges from Revision E (September 2007) to Revision F Page\n\u2022 Added ESD Ratings table, Feature Description section, Device Functional Modes, Application and Implementation\nsection, Power Supply Recommendations section, Layout section, Device and Documentation Support section, and\nMechanical, Packaging, and Orderable Information section ................................................................................................. 1\n\u2022 Changed title of document ..................................................................................................................................................... 1\n\u2022 Deleted Features bullet for SOT23-6 package ...................................................................................................................... 1\n\u2022 Changed front-page figure...................................................................................................................................................... 1\n\u2022 Changed second paragraph of Description section .............................................................................................................. 1"
+  },
+  {
+   "page": 2,
+   "text": "3\nTPS3103, TPS3106, TPS3110\nwww.ti.com SLVS363G \u2013 AUGUST 2001 \u2013 REVISED SEPTEMBER 2016\nProduct Folder Links: TPS3103 TPS3106 TPS3110\nSubmit Documentation FeedbackCopyright \u00a9 2001\u20132016, Texas Instruments Incorporated\n\u2022 Changed fourth paragraph of Description section.................................................................................................................. 1\n\u2022 Changed Pin Configuration and Functions section; updated table format ............................................................................ 4\n\u2022 Changed \"free-air temperature\" to \"junction temperature\" in Absolute Maximum Ratings condition statement .................... 5\n\u2022 Deleted clamp current from Absolute Maximum Ratings table; changed to current .............................................................. 5\n\u2022 Deleted soldering temperature specification from Absolute Maximum Ratings table ............................................................ 5\n\u2022 Changed \"free-air temperature\" to \"junction temperature\" in Recommended Operating Conditions condition\nstatement ............................................................................................................................................................................... 5\n\u2022 Added Thermal Information table; deleted Dissipation Ratings table..................................................................................... 6\n\u2022 Changed \"free-air temperature\" to \"junction temperature\" in Electrical Characteristics condition statement ....................... 6\n\u2022 Changed \"free-air temperature\" to \"junction temperature\" in Electrical Characteristics condition statement ....................... 7\n\u2022 Changed Switching Characteristics table ............................................................................................................................... 8\n\u2022 Changed Figure 1 title and timing drawing ............................................................................................................................ 8\n\u2022 Changed Figure 2 title ............................................................................................................................................................ 9\n\u2022 Changed Figure 3................................................................................................................................................................... 9\n\u2022 Changed Figure 4................................................................................................................................................................. 10"
+  },
+  {
+   "page": 3,
+   "text": "RESET\nGND\nMR\nVDD\nSENSE\nWDI\n3\n2\n4\n61\n5\nRESET\nGND\nMR\nVDD\nPFI\nPFO\n3\n2\n4\n61\n5\nRSTVDD\nGND\nMR\nVDD\nSENSE\nRSTSENSE\n3\n2\n4\n61\n5\n4\nTPS3103, TPS3106, TPS3110\nSLVS363G \u2013 AUGUST 2001 \u2013 REVISED SEPTEMBER 2016 www.ti.com\nProduct Folder Links: TPS3103 TPS3106 TPS3110\nSubmit Documentation Feedback Copyright \u00a9 2001\u20132016, Texas Instruments Incorporated\n5 Available Options\nDEVICE RESET OUTPUT RSTSENSE, RSTVDD OUTPUT SENSE INPUT WDI INPUT PFO OUTPUT\nTPS3103 Open-drain Open-drain\nTPS3106 Open-drain \u2713\nTPS3110 Push-pull \u2713 \u2713\n6 Pin Configuration and Functions\nTPS3103 DBV Package\n6-Pin SOT-23\nTop View\nTPS3106 DBV Package\n6-Pin SOT-23\nTop View\nTPS3110 DBV Package\n6-Pin SOT-23\nTop View\nPin Functions\nPIN\nI/O DESCRIPTION\nNAME TPS3103 TPS3106 TPS3110\nGND 2 2 2 \u2014 GND\nMR 3 3 3 I\nManual-reset input. Pull low to force a reset. RESET remains low as long as\nMR is low and for the time-out period after MR goes high. Leave\nunconnected or connect to VDD when unused.\nPFI 4 \u2014 \u2014 I Power-fail input compares to 0.551 V with no additional delay. Connect to\nVDD if not used.\nPFO 5 \u2014 \u2014 O Power-fail output. Goes high when voltage at PFI rises above 0.551 V.\nRESET 1 \u2014 1 O Active-low reset output. Either push-pull or open-drain output stage.\nRSTSENSE \u2014 5 \u2014 O Active-low reset output. Logic level at RSTSENSE only depends on the\nvoltage at SENSE and the status of MR.\nRSTVDD \u2014 1 \u2014 O Active-low reset output. Logic level at RSTVDD only depends on the voltage\nat VDD and the status of MR.\nSENSE \u2014 4 4 I A reset is asserted if the voltage at SENSE is lower than 0.551 V. Connect\nto VDD if unused.\nVDD 6 6 6 I Supply voltage. Powers the device and monitors its own voltage.\nWDI \u2014 \u2014 5 I\nWatchdog timer input. If WDI remains high or low longer than the time-out\nperiod, then reset is triggered. The timer clears when reset is asserted or\nwhen WDI sees a rising edge or a falling edge."
+  },
+  {
+   "page": 4,
+   "text": "5\nTPS3103, TPS3106, TPS3110\nwww.ti.com SLVS363G \u2013 AUGUST 2001 \u2013 REVISED SEPTEMBER 2016\nProduct Folder Links: TPS3103 TPS3106 TPS3110\nSubmit Documentation FeedbackCopyright \u00a9 2001\u20132016, Texas Instruments Incorporated\n(1) Stresses beyond those listed under Absolute Maximum Ratings may cause permanent damage to the device. These are stress ratings\nonly, which do not imply functional operation of the device at these or any other conditions beyond those indicated under Recommended\nOperating Conditions. Exposure to absolute-maximum-rated conditions for extended periods may affect device reliability.\n(2) All voltage values are with respect to GND. For reliable operation, the device must not be operated at 3.6 V for more than t = 1000h\ncontinuously.\n(3) Output is clamped for push-pull outputs by the back gate diodes internal to the IC. No clamp exists for the open-drain outputs.\n7 Specifications\n7.1 Absolute Maximum Ratings\nover operating junction temperature range (unless otherwise noted) (1)\nMIN MAX UNIT\nSupply voltage (2) VDD \u20130.3 4 V\nMR Pin, RESET (push-pull) VMR, VRESET (push-pull) \u20130.3 VDD + 0.3 V\nAll other pins (2) \u20130.3 4 V\nMaximum low output current IOL \u20135 5 mA\nMaximum high output current IOH \u20135 5 mA\nInput current IIK (VSENSE < 0 V or VSENSE > VDD) \u201310 10 mA\nOutput current IOK (VO < 0 V or VO > VDD) (3) \u201310 10 mA\nContinuous total power dissipation See Thermal Information\nTemperature\nOperating, TJ \u201340 125 \u00b0C\nStorage, Tstg \u201365 150 \u00b0C\n(1) JEDEC document JEP155 states that 500-V HBM allows safe manufacturing with a standard ESD control process.\n(2) JEDEC document JEP157 states that 250-V CDM allows safe manufacturing with a standard ESD control process.\n7.2 ESD Ratings\nVALUE UNIT\nV(ESD) Electrostatic discharge\nHuman body model (HBM), per ANSI/ESDA/JEDEC JS-001, all pins (1) \u00b12000\nVCharged device model (CDM), per JEDEC specification JESD22-C101,\nall pins (2) \u00b1500\n(1) For proper operation of SENSE, PFI, and WDI functions: VDD \u2265 0.8 V.\n7.3 Recommended Operating Conditions\nover operating junction temperature range, unless otherwise noted.\nMIN NOM MAX UNIT\nVDD\n(1) Supply voltage 0.9 3.6 V\nVSENSE SENSE voltage 0 VDD V\nWDI High-level input voltage VIH at MR 0.7 \u00d7 VDD V\nWDI Low-level input voltage VIL at MR 0.3 \u00d7 VDD V\nWDI Input transition rise and fall rate at \u0394t/\u0394V at MR 100 ns/V\nMR MR voltage 0 VDD V\nPFI PFI voltage 0 3.6 V\nTJ Operating temperature \u201340 125 \u00b0C"
+  },
+  {
+   "page": 5,
+   "text": "6\nTPS3103, TPS3106, TPS3110\nSLVS363G \u2013 AUGUST 2001 \u2013 REVISED SEPTEMBER 2016 www.ti.com\nProduct Folder Links: TPS3103 TPS3106 TPS3110\nSubmit Documentation Feedback Copyright \u00a9 2001\u20132016, Texas Instruments Incorporated\n(1) For more information about traditional and new thermal metrics, see the Semiconductor and IC Package Thermal Metrics application\nreport, SPRA953.\n7.4 Thermal Information\nTHERMAL METRIC (1)\nTPS31xx\nUNITDBV (SOT-23)\n6 PINS\nR\u03b8JA Junction-to-ambient thermal resistance 183.2 \u00b0C/W\nR\u03b8JC(top) Junction-to-case (top) thermal resistance 123.3 \u00b0C/W\nR\u03b8JB Junction-to-board thermal resistance 29.4 \u00b0C/W\n\u03c8JT Junction-to-top characterization parameter 20.5 \u00b0C/W\n\u03c8JB Junction-to-board characterization parameter 29 \u00b0C/W\n(1) To ensure the best stability of the threshold voltage, a bypass capacitor (ceramic, 0.1 \u03bcF) should be placed close to the supply\nterminals.\n7.5 Electrical Characteristics\nover operating junction temperature range (unless otherwise noted).\nPARAMETER TEST CONDITIONS MIN TYP MAX UNIT\nVOH High-level output voltage\nVDD = 3.3 V, IOH = \u20133 mA\n0.8 \u00d7 VDD\nV\nVDD = 1.8 V, IOH = \u20132 mA\nVDD = 1.5 V, IOH = \u20131 mA\nVDD = 0.9 V, IOH = \u20130.4 mA\nVDD = 0.5 V, IOH = \u20135 \u03bcA 0.7 \u00d7 VDD\nVOL Low-level output voltage\nVDD = 3.3 V, IOL = 3 mA\n0.3 V\nVDD = 1.5 V, IOL = 2 mA\nVDD = 1.2 V, IOL = 1 mA\nVDD = 0.9 V, IOL = 500 \u03bcA\nVOL Low-level output voltage RESET only VDD = 0.4 V, IOL = 5 \u03bcA 0.1 V\nVIT\u2013\nNegative-going input\nthreshold voltage (1)\nTPS31xxE09\nTA = 25\u00b0C\n0.854 0.86 0.866\nV\nTPS31xxE12 1.133 1.142 1.151\nTPS31xxE15 1.423 1.434 1.445\nTPS31xxE16 1.512 1.523 1.534\nTPS31xxH20 1.829 1.843 1.857\nTPS31xxK33 2.919 2.941 2.963\nTPS31xxE09\nTA = \u201340\u00b0C to 125\u00b0C\n0.817 0.903\nTPS31xxE12 1.084 1.199\nTPS31xxE15 1.362 1.505\nTPS31xxK33 2.823 3.058\nVIT\u2013(S)\nNegative-going input\nthreshold voltage (1) SENSE, PFI\nVDD \u2265 0.8 V, TA = 25\u00b0C 0.542 0.551 0.559\nVVDD \u2265 0.8 V, TA = \u201340\u00b0C to\n125\u00b0C 0.5 0.58\nVHYS Hysteresis at VDD input\n0.8 V \u2264 VIT\u2013 < 1.5 V 20\nmV1.6 V \u2264 VIT\u2013 < 2.4 V 30\n2.5 V \u2264 VIT\u2013 < 3.3 V 50\nT(K)\nTemperature coefficient of VIT\u2212, PFI,\nSENSE TA = \u201340\u00b0C to 85\u00b0C \u20130.012 \u20130.019 %/K\nVHYS(S) Hysteresis at SENSE, PFI input VDD \u2265 0.8 V 15 mV\nIIH High-level input current\nMR MR = VDD, VDD = 3.3 V \u201325 25\nnASENSE, PFI,\nWDI\nSENSE, PFI, WDI = VDD,\nVDD = 3.3 V \u201325 25"
+  },
+  {
+   "page": 6,
+   "first_line": "7",
+   "chars": 1219
+  },
+  {
+   "page": 7,
+   "first_line": "tD tD tD tD",
+   "chars": 1794
+  },
+  {
+   "page": 8,
+   "first_line": "VDD",
+   "chars": 576
+  },
+  {
+   "page": 9,
+   "first_line": "VDD",
+   "chars": 415
+  },
+  {
+   "page": 10,
+   "first_line": "IOH (mA)",
+   "chars": 1874
+  },
+  {
+   "page": 11,
+   "first_line": "TA (qC)",
+   "chars": 425
+  },
+  {
+   "page": 12,
+   "text": "_\n+\n_\n+\nReset Logic\nand Timer\n0.551 V\nVDD\nMR\nPFI\nGND\nRESET\nPFO\nTPS3103\n13\nTPS3103, TPS3106, TPS3110\nwww.ti.com SLVS363G \u2013 AUGUST 2001 \u2013 REVISED SEPTEMBER 2016\nProduct Folder Links: TPS3103 TPS3106 TPS3110\nSubmit Documentation FeedbackCopyright \u00a9 2001\u20132016, Texas Instruments Incorporated\n8 Detailed Description\n8.1 Overview\nThe TPS310x and TPS311x families of supervisory circuits operate from supply voltages from 0.9 V to 3.6 V and\nprovide circuit initialization and timing supervision for DSP- and processor-based systems. During power-on,\nRESET is asserted when the supply voltage (VDD) exceeds 0.4 V. The devices monitor VDD and keep the RESET\noutput low as long as VDD remains below the threshold voltage (VIT\u2013). To ensure proper system reset, after VDD\nsurpasses the threshold voltage plus the hysteresis (VIT\u2013 + VHYS) an internal timer delays the transition of the\nRESET signal from low to high for the specified time. The delay time starts after VDD has risen above (VIT\u2013 +\nVHYS). When VDD drops below VIT\u2013, the output becomes active again.\nAll the devices of this family have a fixed-VDD threshold voltage (VIT\u2013) set by an internal voltage divider. The\nTPS3103 and TPS3106 devices both have an active-low, open-drain RESET output. The TPS3103 device has\nan integrated power-fail input (PFI) and corresponding power-fail output (PFO) that can be used for low-battery\ndetection or for monitoring a power supply other than the input supply. The TPS3106 device has a SENSE input\nwith a corresponding output (RSTSENSE) for monitoring voltages other than the input supply. The TPS3110\ndevice has an active-low push/pull RESET and a watchdog timer that is used for monitoring the operation of\nmicroprocessors. All three devices have manual reset pin (MR) that can be used to force the outputs low\nregardless of the sensed voltages.\n8.2 Functional Block Diagrams\nFigure 12. TPS3103 Functional Block Diagram"
+  },
+  {
+   "page": 13,
+   "text": "_\n+\n_\n+ Reset Logic\nand Timer\n0.551 V\nVDD\nMR\nSENSE\nGND\nRESET\nWatchdog\nLogic and\nControl\nWDI\nTPS3110\n_\n+\n_\n+\nReset Logic\nand Timer\n0.551 V\nVDD\nMR\nSENSE\nGND\nRSTVDD\nReset Logic\nand Timer\nRSTSENSE\nTPS3106\n14\nTPS3103, TPS3106, TPS3110\nSLVS363G \u2013 AUGUST 2001 \u2013 REVISED SEPTEMBER 2016 www.ti.com\nProduct Folder Links: TPS3103 TPS3106 TPS3110\nSubmit Documentation Feedback Copyright \u00a9 2001\u20132016, Texas Instruments Incorporated\nFunctional Block Diagrams (continued)\nFigure 13. TPS3106 Functional Block Diagram\nFigure 14. TPS3110 Functional Block Diagram"
+  },
+  {
+   "page": 14,
+   "text": "15\nTPS3103, TPS3106, TPS3110\nwww.ti.com SLVS363G \u2013 AUGUST 2001 \u2013 REVISED SEPTEMBER 2016\nProduct Folder Links: TPS3103 TPS3106 TPS3110\nSubmit Documentation FeedbackCopyright \u00a9 2001\u20132016, Texas Instruments Incorporated\n8.3 Feature Description\n8.3.1 Watchdog\nThe TPS3110 device integrates a watchdog timer that must be periodically triggered by a positive or negative\ntransition of WDI. When the supervising system fails to retrigger the watchdog circuit within the time-out interval,\nRESET becomes active for the time period (tD). This event also reinitializes the watchdog timer.\n8.3.2 Manual Reset (MR)\nMany \u03bcC-based products require manual-reset capability, allowing an operator or logic circuitry to initiate a reset.\nLogic low at MR asserts reset. Reset remains asserted while MR is low and for a time period (tD) after MR\nreturns high. The input has an internal 100-k\u2126 pullup resistor, so it can be left open if it is unused.\nConnect a normally open momentary switch from MR to GND to create a manual reset function. External\ndebounce is not required. If MR is driven from long cables or if the device is used in noisy environments,\nconnecting a 0.1-\u03bcF capacitor from MR to GND provides additional noise immunity.\nIf there is a possibility of transient or DC conditions causing MR to rise above VDD, a diode should be used to\nlimit MR to a diode drop above VDD.\n8.3.3 PFI, PFO\nThe TPS3103 has an integrated power-fail (PFI) comparator with a separate open-drain (PFO) output. The PFI\nand PFO can be used for low-battery detection, power-fail warning, or for monitoring a power supply other than\nthe main supply, and has no effect on RESET.\nAn additional comparator is provided to monitor voltages other than the nominal supply voltage. The power-fail\ninput (PFI) will be compared with an internal voltage reference of 0.551 V. If the input voltage falls below the\npower-fail threshold (VIT \u2013 (S)), the power-fail output (PFO) goes low. If it goes above 0.551 V plus approximately\n15-mV hysteresis, the output returns to high. By connecting two external resistors, it is possible to supervise any\nvoltage above 0.551 V. The sum of both resistors should be approximately 1 M\u2126, to minimize power\nconsumption and to assure that the current into the PFI pin can be neglected, compared with the current through\nthe resistor network. The tolerance of the external resistors should be not more than 1% to ensure minimal\nvariation of sensed voltage. If the power-fail comparator is unused, connect PFI to GND and leave PFO\nunconnected. For proper operation of the PFI-comparator, the supply voltage (VDD) must be higher than 0.8 V.\n8.3.4 SENSE\nThe voltage at the SENSE input is compared with a reference voltage of 0.551 V. If the voltage at SENSE falls\nbelow the sense-threshold (VIT \u2212 (S)), reset is asserted. On the TPS3106 device, a dedicated RSTSENSE output\nis available. On the TPS3110 device, the logic signal from SENSE is OR-wired with the logic signal from VDD or\nMR. An internal timer delays the return of the output to the inactive state, once the voltage at SENSE goes\nabove 0.551 V plus about 15 mV of hysteresis. For proper operation of the SENSE-comparator, the supply\nvoltage must be higher than 0.8 V."
+  },
+  {
+   "page": 15,
+   "first_line": "TPS3110K33",
+   "chars": 702
+  },
+  {
+   "page": 16,
+   "text": "17\nTPS3103, TPS3106, TPS3110\nwww.ti.com SLVS363G \u2013 AUGUST 2001 \u2013 REVISED SEPTEMBER 2016\nProduct Folder Links: TPS3103 TPS3106 TPS3110\nSubmit Documentation FeedbackCopyright \u00a9 2001\u20132016, Texas Instruments Incorporated\n(1) X = Don\u2019t care.\n8.4 Device Functional Modes\nTable 1. TPS3103 Function Table\nMR V(PFI) > 0.551 V VDD > VIT\u2013 RESET PFO\nL 0 X (1) L L\nL 1 X L H\nH 0 0 L L\nH 0 1 H L\nH 1 0 L H\nH 1 1 H H\n(1) X = Don\u2019t care.\nTable 2. TPS3106 Function Table\nMR V(SENSE) > 0.551 V VDD > VIT\u2013 RSTVDD RSTSENSE\nL X (1) X L L\nH 0 0 L L\nH 0 1 H L\nH 1 0 L H\nH 1 1 H H\n(1) Function of watchdog timer not shown.\n(2) X = Don\u2019t care.\nTable 3. TPS3110 Function Table (1)\nMR V(SENSE) > 0.551 V VDD > VIT\u2013 RESET\nL X (2) X L\nH 0 0 L\nH 0 1 L\nH 1 0 L\nH 1 1 H"
+  },
+  {
+   "page": 17,
+   "text": "TPS3106E09DBV\nSENSE\nGND\nR1\nR2\nVDD\nRSTVDD\nRSTSENSE\nR3\n2\u25a1Cell\nNiMH\nReset\u25a1Output\nMR\n18\nTPS3103, TPS3106, TPS3110\nSLVS363G \u2013 AUGUST 2001 \u2013 REVISED SEPTEMBER 2016 www.ti.com\nProduct Folder Links: TPS3103 TPS3106 TPS3110\nSubmit Documentation Feedback Copyright \u00a9 2001\u20132016, Texas Instruments Incorporated\n9 Application and Implementation\nNOTE\nInformation in the following applications sections is not part of the TI component\nspecification, and TI does not warrant its accuracy or completeness. TI\u2019s customers are\nresponsible for determining suitability of components for their purposes. Customers should\nvalidate and test their design implementation to confirm system functionality.\n9.1 Application Information\nThe TPS310x and TPS311x families are supervisory circuits made to monitor the input supply and other external\nvoltages greater than 0.551 V. These devices are made to operate from and monitor input supplies ranging from\n0.9 V to 3.6 V, and all versions have a manual reset pin. The TPS3103 and TPS3106 both have an active-low,\nopen-drain RESET output. The TPS3103 device has an integrated power-fail input (PFI) and corresponding\npower-fail output (PFO) that can be used for low-battery detection or for monitoring a power supply other than\nthe input supply and has a short delay time for more immediate triggering of the output. The TPS3106 device has\na SENSE input with a corresponding output (RSTSENSE) for monitoring voltages other than the input supply and\na longer delay time than the TPS3103 device to minimize accidental triggering of the output. The TPS3110\ndevice has an active-low push/pull RESET and a watchdog timer that is used for monitoring the operation of\nmicroprocessors.\n9.2 Typical Application\nFigure 17. Battery Monitoring With 3-\u03bcA Supply Current for Device and Resistor Divider\n9.2.1 Design Requirements\nIn some applications it is necessary to minimize the quiescent current even during the reset period. This is\nespecially true when the voltage of a battery is supervised and the RESET is used to shut down the system or\nfor an early warning. In this case the reset condition will last for a longer period of time. The current drawn from\nthe battery should almost be zero, especially when the battery is discharged.\nFor this kind of application, either the TPS3103 or TPS3106 device is a good fit. To minimize current\nconsumption, select a version where the threshold voltage is lower than the voltage monitored at VDD. The\nTPS3106 device has two reset outputs. One output (RSTVDD) is triggered from the voltage monitored at VDD.\nThe other output (RSTSENSE) is triggered from the voltage monitored at SENSE. In the application shown in\nFigure 17, the TPS3106E09 device is used to monitor the input voltage of two NiCd or NiMH cells. The threshold\nvoltage [V(TH) = 0.86 V] was chosen as low as possible to ensure that the supply voltage is always higher than\nthe threshold voltage at VDD. The voltage of the battery is monitored using the SENSE input."
+  },
+  {
+   "page": 18,
+   "first_line": "TA (qC)",
+   "chars": 889
+  },
+  {
+   "page": 19,
+   "text": "Monitored\nVoltage\nRP1\nPullup\nVoltage\n1\n2\n3 4\n5\n6\nMR\n Signal\nRP2\nPullup\nVoltage\nRSTSENSE\nFlag\nRSTVDD\n Flag\nR1\nR2\nTPS3106\nCVDD\n20\nTPS3103, TPS3106, TPS3110\nSLVS363G \u2013 AUGUST 2001 \u2013 REVISED SEPTEMBER 2016 www.ti.com\nProduct Folder Links: TPS3103 TPS3106 TPS3110\nSubmit Documentation Feedback Copyright \u00a9 2001\u20132016, Texas Instruments Incorporated\n10 Power Supply Recommendations\nThese devices are designed to operate from an input supply with a voltage range between 0.9 V and 3.6 V.\nThough not required, it is good analog design practice to place a 0.1-\u03bcF ceramic capacitor close to the VCC pin if\nthe input supply is noisy.\n11 Layout\n11.1 Layout Guidelines\nFollow these guidelines to lay out the printed-circuit-board (PCB) that is used for the TPS310x and TPS3110x\nfamily of devices.\n\u2022 Place the VDD decoupling capacitor close to the device.\n\u2022 Avoid using long traces for the VCC supply node. The VCC capacitor (CVDD), along with parasitic inductance\nfrom the supply to the capacitor, can form an LC tank and create ringing with peak voltages above the\nmaximum VDD voltage.\n11.2 Layout Example\nFigure 19. Example Layout (DBV Package)"
+  },
+  {
+   "page": 20,
+   "first_line": "21",
+   "chars": 2143
+  },
+  {
+   "page": 21,
+   "first_line": "22",
+   "chars": 1964
+  },
+  {
+   "page": 22,
+   "text": "PACKAGE OPTION ADDENDUM\nwww.ti.com 15-Apr-2017\nAddendum-Page 1\nPACKAGING INFORMATION\nOrderable Device Status\n(1)\nPackage Type Package\nDrawing\nPins Package\nQty\nEco Plan\n(2)\nLead/Ball Finish\n(6)\nMSL Peak Temp\n(3)\nOp Temp (\u00b0C) Device Marking\n(4/5)\nSamples\nTPS3103E12DBVR ACTIVE SOT-23 DBV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PFWI\nTPS3103E12DBVRG4 ACTIVE SOT-23 DBV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PFWI\nTPS3103E12DBVT ACTIVE SOT-23 DBV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PFWI\nTPS3103E12DBVTG4 ACTIVE SOT-23 DBV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PFWI\nTPS3103E15DBVR ACTIVE SOT-23 DBV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PFXI\nTPS3103E15DBVRG4 ACTIVE SOT-23 DBV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PFXI\nTPS3103E15DBVT ACTIVE SOT-23 DBV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PFXI\nTPS3103E15DBVTG4 ACTIVE SOT-23 DBV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PFXI\nTPS3103H20DBVR ACTIVE SOT-23 DBV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PFYI\nTPS3103H20DBVRG4 ACTIVE SOT-23 DBV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PFYI\nTPS3103H20DBVT ACTIVE SOT-23 DBV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PFYI\nTPS3103H20DBVTG4 ACTIVE SOT-23 DBV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PFYI\nTPS3103K33DBVR ACTIVE SOT-23 DBV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PGRI\nTPS3103K33DBVRG4 ACTIVE SOT-23 DBV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PGRI\nTPS3103K33DBVT ACTIVE SOT-23 DBV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PGRI\nTPS3103K33DBVTG4 ACTIVE SOT-23 DBV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PGRI\nTPS3106E09DBVR ACTIVE SOT-23 DBV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PFZI\n"
+  },
+  {
+   "page": 23,
+   "text": "PACKAGE OPTION ADDENDUM\nwww.ti.com 15-Apr-2017\nAddendum-Page 2\nOrderable Device Status\n(1)\nPackage Type Package\nDrawing\nPins Package\nQty\nEco Plan\n(2)\nLead/Ball Finish\n(6)\nMSL Peak Temp\n(3)\nOp Temp (\u00b0C) Device Marking\n(4/5)\nSamples\nTPS3106E09DBVRG4 ACTIVE SOT-23 DBV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PFZI\nTPS3106E09DBVT ACTIVE SOT-23 DBV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PFZI\nTPS3106E09DBVTG4 ACTIVE SOT-23 DBV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PFZI\nTPS3106E16DBVR ACTIVE SOT-23 DBV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PGSI\nTPS3106E16DBVRG4 ACTIVE SOT-23 DBV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PGSI\nTPS3106E16DBVT ACTIVE SOT-23 DBV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PGSI\nTPS3106E16DBVTG4 ACTIVE SOT-23 DBV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PGSI\nTPS3106K33DBVR ACTIVE SOT-23 DBV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PGBI\nTPS3106K33DBVRG4 ACTIVE SOT-23 DBV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PGBI\nTPS3106K33DBVT ACTIVE SOT-23 DBV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PGBI\nTPS3106K33DBVTG4 ACTIVE SOT-23 DBV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PGBI\nTPS3110E09DBVR ACTIVE SOT-23 DBV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PGII\nTPS3110E12DBVR ACTIVE SOT-23 DBV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PGJI\nTPS3110E12DBVT ACTIVE SOT-23 DBV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PGJI\nTPS3110E15DBVR ACTIVE SOT-23 DBV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PGKI\nTPS3110E15DBVRG4 ACTIVE SOT-23 DBV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PGKI\nTPS3110E15DBVT ACTIVE SOT-23 DBV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PGKI\nTPS3110E15DBVTG4 ACTIVE SOT-23 DBV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PGKI\n"
+  },
+  {
+   "page": 24,
+   "text": "PACKAGE OPTION ADDENDUM\nwww.ti.com 15-Apr-2017\nAddendum-Page 3\nOrderable Device Status\n(1)\nPackage Type Package\nDrawing\nPins Package\nQty\nEco Plan\n(2)\nLead/Ball Finish\n(6)\nMSL Peak Temp\n(3)\nOp Temp (\u00b0C) Device Marking\n(4/5)\nSamples\nTPS3110K33DBVR ACTIVE SOT-23 DBV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PGLI\nTPS3110K33DBVRG4 ACTIVE SOT-23 DBV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PGLI\nTPS3110K33DBVT ACTIVE SOT-23 DBV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PGLI\nTPS3110K33DBVTG4 ACTIVE SOT-23 DBV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 85 PGLI\n \n(1) The marketing status values are defined as follows:\nACTIVE: Product device recommended for new designs.\nLIFEBUY: TI has announced that the device will be discontinued, and a lifetime-buy period is in effect.\nNRND: Not recommended for new designs. Device is in production to support existing customers, but TI does not recommend using this part in a new design.\nPREVIEW: Device has been announced but is not in production. Samples may or may not be available.\nOBSOLETE: TI has discontinued the production of the device.\n \n(2) Eco Plan - The planned eco-friendly classification: Pb-Free (RoHS), Pb-Free (RoHS Exempt), or Green (RoHS & no Sb/Br) - please check http://www.ti.com/productcontent for the latest availability\ninformation and additional product content details.\nTBD:  The Pb-Free/Green conversion plan has not been defined.\nPb-Free (RoHS): TI's terms \"Lead-Free\" or \"Pb-Free\" mean semiconductor products that are compatible with the current RoHS requirements for all 6 substances,  including the requirement that\nlead not exceed 0.1% by weight in homogeneous materials. Where designed to be soldered at high temperatures, TI Pb-Free products are suitable for use in specified lead-free processes.\nPb-Free (RoHS Exempt): This component has a RoHS exemption for either 1) lead-based flip-chip solder bumps used between the die and package, or 2) lead-based  die adhesive used between\nthe die and leadframe. The component is otherwise considered Pb-Free (RoHS compatible) as defined above.\nGreen (RoHS & no Sb/Br): TI defines \"Green\" to mean Pb-Free (RoHS compatible), and free of Bromine (Br)  and Antimony (Sb) based flame retardants (Br or Sb do not exceed 0.1% by weight\nin homogeneous material)\n \n(3) MSL, Peak Temp. - The Moisture Sensitivity Level rating according to the JEDEC industry standard classifications, and peak solder temperature.\n \n(4) There may be additional marking, which relates to the logo, the lot trace code information, or the environmental category on the device.\n \n(5) Multiple Device Markings will be inside parentheses. Only one Device Marking contained in parentheses and separated by a \"~\" will appear on a device. If a line is indented then it is a continuation\nof the previous line and the two combined represent the entire Device Marking for that device.\n \n(6) Lead/Ball Finish - Orderable Devices may have multiple material finish options. Finish options are separated by a vertical ruled line. Lead/Ball Finish values may wrap to two lines if the finish\nvalue exceeds the maximum column width.\n \nImportant Information and Disclaimer:The information provided on this page represents TI's knowledge and belief as of the date that it is provided. TI bases its knowledge and belief on information\nprovided by third parties, and makes no representation or warranty as to the accuracy of such information. Efforts are underway to better integrate information from third parties. TI has taken and"
+  },
+  {
+   "page": 25,
+   "first_line": "PACKAGE OPTION ADDENDUM",
+   "chars": 774
+  },
+  {
+   "page": 26,
+   "text": "TAPE AND REEL INFORMATION\n*All dimensions are nominal\nDevice Package\nType\nPackage\nDrawing\nPins SPQ Reel\nDiameter\n(mm)\nReel\nWidth\nW1 (mm)\nA0\n(mm)\nB0\n(mm)\nK0\n(mm)\nP1\n(mm)\nW\n(mm)\nPin1\nQuadrant\nTPS3103E12DBVR SOT-23 DBV 6 3000 179.0 8.4 3.2 3.2 1.4 4.0 8.0 Q3\nTPS3103E12DBVR SOT-23 DBV 6 3000 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS3103E12DBVT SOT-23 DBV 6 250 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS3103E12DBVT SOT-23 DBV 6 250 179.0 8.4 3.2 3.2 1.4 4.0 8.0 Q3\nTPS3103E15DBVR SOT-23 DBV 6 3000 179.0 8.4 3.2 3.2 1.4 4.0 8.0 Q3\nTPS3103E15DBVT SOT-23 DBV 6 250 179.0 8.4 3.2 3.2 1.4 4.0 8.0 Q3\nTPS3103H20DBVR SOT-23 DBV 6 3000 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS3103H20DBVR SOT-23 DBV 6 3000 179.0 8.4 3.2 3.2 1.4 4.0 8.0 Q3\nTPS3103H20DBVT SOT-23 DBV 6 250 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS3103H20DBVT SOT-23 DBV 6 250 179.0 8.4 3.2 3.2 1.4 4.0 8.0 Q3\nTPS3103K33DBVR SOT-23 DBV 6 3000 179.0 8.4 3.2 3.2 1.4 4.0 8.0 Q3\nTPS3103K33DBVT SOT-23 DBV 6 250 179.0 8.4 3.2 3.2 1.4 4.0 8.0 Q3\nTPS3106E09DBVR SOT-23 DBV 6 3000 180.0 9.0 3.15 3.2 1.4 4.0 8.0 Q3\nTPS3106E09DBVT SOT-23 DBV 6 250 180.0 9.0 3.15 3.2 1.4 4.0 8.0 Q3\nTPS3106E16DBVR SOT-23 DBV 6 3000 180.0 9.0 3.15 3.2 1.4 4.0 8.0 Q3\nTPS3106E16DBVT SOT-23 DBV 6 250 180.0 9.0 3.15 3.2 1.4 4.0 8.0 Q3\nTPS3106K33DBVR SOT-23 DBV 6 3000 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS3106K33DBVT SOT-23 DBV 6 250 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nPACKAGE MATERIALS INFORMATION\nwww.ti.com 3-Aug-2017\nPack Materials-Page 1"
+  },
+  {
+   "page": 27,
+   "text": "Device Package\nType\nPackage\nDrawing\nPins SPQ Reel\nDiameter\n(mm)\nReel\nWidth\nW1 (mm)\nA0\n(mm)\nB0\n(mm)\nK0\n(mm)\nP1\n(mm)\nW\n(mm)\nPin1\nQuadrant\nTPS3110E09DBVR SOT-23 DBV 6 3000 180.0 9.0 3.15 3.2 1.4 4.0 8.0 Q3\nTPS3110E12DBVR SOT-23 DBV 6 3000 180.0 9.0 3.15 3.2 1.4 4.0 8.0 Q3\nTPS3110E12DBVT SOT-23 DBV 6 250 180.0 9.0 3.15 3.2 1.4 4.0 8.0 Q3\nTPS3110E15DBVR SOT-23 DBV 6 3000 180.0 9.0 3.15 3.2 1.4 4.0 8.0 Q3\nTPS3110E15DBVT SOT-23 DBV 6 250 180.0 9.0 3.15 3.2 1.4 4.0 8.0 Q3\nTPS3110K33DBVR SOT-23 DBV 6 3000 180.0 9.0 3.15 3.2 1.4 4.0 8.0 Q3\nTPS3110K33DBVT SOT-23 DBV 6 250 180.0 9.0 3.15 3.2 1.4 4.0 8.0 Q3\n*All dimensions are nominal\nDevice Package Type Package Drawing Pins SPQ Length (mm) Width (mm) Height (mm)\nTPS3103E12DBVR SOT-23 DBV 6 3000 203.0 203.0 35.0\nTPS3103E12DBVR SOT-23 DBV 6 3000 180.0 180.0 18.0\nTPS3103E12DBVT SOT-23 DBV 6 250 180.0 180.0 18.0\nTPS3103E12DBVT SOT-23 DBV 6 250 203.0 203.0 35.0\nTPS3103E15DBVR SOT-23 DBV 6 3000 203.0 203.0 35.0\nTPS3103E15DBVT SOT-23 DBV 6 250 203.0 203.0 35.0\nTPS3103H20DBVR SOT-23 DBV 6 3000 180.0 180.0 18.0\nTPS3103H20DBVR SOT-23 DBV 6 3000 203.0 203.0 35.0\nTPS3103H20DBVT SOT-23 DBV 6 250 180.0 180.0 18.0\nTPS3103H20DBVT SOT-23 DBV 6 250 203.0 203.0 35.0\nPACKAGE MATERIALS INFORMATION\nwww.ti.com 3-Aug-2017\nPack Materials-Page 2"
+  },
+  {
+   "page": 28,
+   "text": "Device Package Type Package Drawing Pins SPQ Length (mm) Width (mm) Height (mm)\nTPS3103K33DBVR SOT-23 DBV 6 3000 203.0 203.0 35.0\nTPS3103K33DBVT SOT-23 DBV 6 250 203.0 203.0 35.0\nTPS3106E09DBVR SOT-23 DBV 6 3000 182.0 182.0 20.0\nTPS3106E09DBVT SOT-23 DBV 6 250 182.0 182.0 20.0\nTPS3106E16DBVR SOT-23 DBV 6 3000 182.0 182.0 20.0\nTPS3106E16DBVT SOT-23 DBV 6 250 182.0 182.0 20.0\nTPS3106K33DBVR SOT-23 DBV 6 3000 180.0 180.0 18.0\nTPS3106K33DBVT SOT-23 DBV 6 250 180.0 180.0 18.0\nTPS3110E09DBVR SOT-23 DBV 6 3000 182.0 182.0 20.0\nTPS3110E12DBVR SOT-23 DBV 6 3000 182.0 182.0 20.0\nTPS3110E12DBVT SOT-23 DBV 6 250 182.0 182.0 20.0\nTPS3110E15DBVR SOT-23 DBV 6 3000 182.0 182.0 20.0\nTPS3110E15DBVT SOT-23 DBV 6 250 182.0 182.0 20.0\nTPS3110K33DBVR SOT-23 DBV 6 3000 182.0 182.0 20.0\nTPS3110K33DBVT SOT-23 DBV 6 250 182.0 182.0 20.0\nPACKAGE MATERIALS INFORMATION\nwww.ti.com 3-Aug-2017\nPack Materials-Page 3"
+  },
+  {
+   "page": 29,
+   "text": "MECHANICAL DATA\n\nDBV (R\u2014PDSO-G6)\n\nPLASTIC SMALL\u2014OUTLINE\n\nPACKAGE\n\n+ ULU\n\nPin 1 UO oO OL\nIndex Area 1 3\n(See Detail)\n\n3,05\n2,75\nr\u2014 1,45 MAX\n* [i i\u2018(\u2018(a(\u00e9sd\n\nI\n\nPin 1\nIndex Area\n\n2\nN\nS\n\no\n\nc=\njt#\u2014\u2014_\u20183\n\n1\n\nOPTIONAL ORIENTATION\n\nLor\n\n3\nDETAIL:\nMARKING\n\n0.5\n0,00\n\n4\nii\n\nSeating Plane Y / ) \\\nJ\n\n4073253-5/N\n\n12/14\n\nNOTES:\n\nA\nB.\nCc.\nD.\nA\n\nAll linear dimensions are in millimeters.\n\nThis drawing is subject to change without notice.\nBody dimensions do not include mold flash or protrusion. Mold flash and protrusion shall not exceed 0.15 per side.\nLeads 1,2,3 may be wider than leads 4,5,6 for package orientation.\n\nFalls within JEDEC MO-178 Variation AB, except minimum lead width.\n\n4 TEXAS\n\nINSTRUMENTS\n\nwww.ti.com\n",
+   "ocr": true
+  },
+  {
+   "page": 30,
+   "text": "LAND PATTERN DATA\n\nPLASTIC SMALL OUTLINE\n\nDBV (R-PDSO-G6)\nExample Board Layout Stencil Openings\nBased on a stencil thickness\nof 127mm (.005inch).\nT\n\neo ;\nZO *\n, \\\n\n[ \\\n\n\u2014|\u2014 J\u2014{-__ }_P- e tt \u2014f-\u2014}-_}-\u2014}--p--} te\n\nJ\u2122--\u2014--\n\n|\n\n'\n\n\u2014\n\ni os,\na [ 7 ONY\n, ' \\\n/ | \u2014_\u2014\\\u2014 Solder Mask Opening\n' \\\n\\ Tt Pac Geometry\n/\n\n\\ /\n\n~ All Around va\n\n\u2014\u2014 a\n\u2014 4 B/\n\nNOTES:\n\nAll linear dimensions are in millimeters.\n\nThis drawing is subject to change without notice.\n\nCustomers should place a note on the circuit board fabrication drawing not to alter the center solder mask defined pad.\n\nPublication IPC-7351 is recommended for alternate designs.\n\nLaser cutting apertures with trapezoidal walls and also rounding corners will offer better paste release. Customers should\nExample stencil design based on a 50% volumetric\n\ncontact their board assembly site for stencil design recommendations\nmetal load solder paste. Refer to IPC\u20147525 for other stencil recommendations.\n\nTEXAS\nINSTRUMENTS\n\nwww.ti.com\n\n%\n",
+   "ocr": true
+  },
+  {
+   "page": 31,
+   "text": "IMPORTANT NOTICE\nTexas Instruments Incorporated (TI) reserves the right to make corrections, enhancements, improvements and other changes to its\nsemiconductor products and services per JESD46, latest issue, and to discontinue any product or service per JESD48, latest issue. Buyers\nshould obtain the latest relevant information before placing orders and should verify that such information is current and complete.\nTI\u2019s published terms of sale for semiconductor products (http://www.ti.com/sc/docs/stdterms.htm) apply to the sale of packaged integrated\ncircuit products that TI has qualified and released to market. Additional terms may apply to the use or sale of other types of TI products and\nservices.\nReproduction of significant portions of TI information in TI data sheets is permissible only if reproduction is without alteration and is\naccompanied by all associated warranties, conditions, limitations, and notices. TI is not responsible or liable for such reproduced\ndocumentation. Information of third parties may be subject to additional restrictions. Resale of TI products or services with statements\ndifferent from or beyond the parameters stated by TI for that product or service voids all express and any implied warranties for the\nassociated TI product or service and is an unfair and deceptive business practice. TI is not responsible or liable for any such statements.\nBuyers and others who are developing systems that incorporate TI products (collectively, \u201cDesigners\u201d) understand and agree that Designers\nremain responsible for using their independent analysis, evaluation and judgment in designing their applications and that Designers have\nfull and exclusive responsibility to assure the safety of Designers' applications and compliance of their applications (and of all TI products\nused in or for Designers\u2019applications) with all applicable regulations, laws and other applicable requirements. Designer represents that, with\nrespect to their applications, Designer has all the necessary expertise to create and implement safeguards that (1) anticipate dangerous\nconsequences of failures, (2) monitor failures and their consequences, and (3) lessen the likelihood of failures that might cause harm and\ntake appropriate actions. Designer agrees that prior to using or distributing any applications that include TI products, Designer will\nthoroughly test such applications and the functionality of such TI products as used in such applications.\nTI\u2019s provision of technical, application or other design advice, quality characterization, reliability data or other services or information,\nincluding, but not limited to, reference designs and materials relating to evaluation modules, (collectively, \u201cTI Resources\u201d) are intended to\nassist designers who are developing applications that incorporate TI products; by downloading, accessing or using TI Resources in any\nway, Designer (individually or, if Designer is acting on behalf of a company, Designer\u2019s company) agrees to use any particular TI Resource\nsolely for this purpose and subject to the terms of this Notice.\nTI\u2019s provision of TI Resources does not expand or otherwise alter TI\u2019s applicable published warranties or warranty disclaimers for TI\nproducts, and no additional obligations or liabilities arise from TI providing such TI Resources. TI reserves the right to make corrections,\nenhancements, improvements and other changes to its TI Resources. TI has not conducted any testing other than that specifically\ndescribed in the published documentation for a particular TI Resource.\nDesigner is authorized to use, copy and modify any individual TI Resource only in connection with the development of applications that\ninclude the TI product(s) identified in such TI Resource. NO OTHER LICENSE, EXPRESS OR IMPLIED, BY ESTOPPEL OR OTHERWISE\nTO ANY OTHER TI INTELLECTUAL PROPERTY RIGHT, AND NO LICENSE TO ANY TECHNOLOGY OR INTELLECTUAL PROPERTY\nRIGHT OF TI OR ANY THIRD PARTY IS GRANTED HEREIN, including but not limited to any patent right, copyright, mask work right, or\nother intellectual property right relating to any combination, machine, or process in which TI products or services are used. Information\nregarding or referencing third-party products or services does not constitute a license to use such products or services, or a warranty or\nendorsement thereof. Use of TI Resources may require a license from a third party under the patents or other intellectual property of the\nthird party, or a license from TI under the patents or other intellectual property of TI.\nTI RESOURCES ARE PROVIDED \u201cAS IS\u201dAND WITH ALL FAULTS. TI DISCLAIMS ALL OTHER WARRANTIES OR\nREPRESENTATIONS, EXPRESS OR IMPLIED, REGARDING RESOURCES OR USE THEREOF, INCLUDING BUT NOT LIMITED TO\nACCURACY OR COMPLETENESS, TITLE, ANY EPIDEMIC FAILURE WARRANTY AND ANY IMPLIED WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT OF ANY THIRD PARTY INTELLECTUAL\nPROPERTY RIGHTS. TI SHALL NOT BE LIABLE FOR AND SHALL NOT DEFEND OR INDEMNIFY DESIGNER AGAINST ANY CLAIM,\nINCLUDING BUT NOT LIMITED TO ANY INFRINGEMENT CLAIM THAT RELATES TO OR IS BASED ON ANY COMBINATION OF\nPRODUCTS EVEN IF DESCRIBED IN TI RESOURCES OR OTHERWISE. IN NO EVENT SHALL TI BE LIABLE FOR ANY ACTUAL,\nDIRECT, SPECIAL, COLLATERAL, INDIRECT, PUNITIVE, INCIDENTAL, CONSEQUENTIAL OR EXEMPLARY DAMAGES IN\nCONNECTION WITH OR ARISING OUT OF TI RESOURCES OR USE THEREOF, AND REGARDLESS OF WHETHER TI HAS BEEN\nADVISED OF THE POSSIBILITY OF SUCH DAMAGES.\nUnless TI has explicitly designated an individual product as meeting the requirements of a particular industry standard (e.g., ISO/TS 16949\nand ISO 26262), TI is not responsible for any failure to meet such industry standard requirements.\nWhere TI specifically promotes products as facilitating functional safety or as compliant with industry functional safety standards, such\nproducts are intended to help enable customers to design and create their own applications that meet applicable functional safety standards\nand requirements. Using products in an application does not by itself establish any safety features in the application. Designers must\nensure compliance with safety-related requirements and standards applicable to their applications. Designer may not use any TI products in\nlife-critical medical equipment unless authorized officers of the parties have executed a special contract specifically governing such use.\nLife-critical medical equipment is medical equipment where failure of such equipment would cause serious bodily injury or death (e.g., life\nsupport, pacemakers, defibrillators, heart pumps, neurostimulators, and implantables). Such equipment includes, without limitation, all\nmedical devices identified by the U.S. Food and Drug Administration as Class III devices and equivalent classifications outside the U.S.\nTI may expressly designate certain products as completing a particular qualification (e.g., Q100, Military Grade, or Enhanced Product).\nDesigners agree that it has the necessary expertise to select the product with the appropriate qualification designation for their applications\nand that proper product selection is at Designers\u2019own risk. Designers are solely responsible for compliance with all legal and regulatory\nrequirements in connection with such selection.\nDesigner will fully indemnify TI and its representatives against any damages, costs, losses, and/or liabilities arising out of Designer\u2019s non-\ncompliance with the terms and provisions of this Notice.\nMailing Address: Texas Instruments, Post Office Box 655303, Dallas, Texas 75265\nCopyright \u00a9 2017, Texas Instruments Incorporated"
+  }
+ ],
+ "schema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hwde datasheet extraction",
+  "type": "object",
+  "required": [
+   "mpn",
+   "pinout"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "mpn": {
+    "type": "string",
+    "minLength": 1
+   },
+   "lcsc": {
+    "type": "string"
+   },
+   "package": {
+    "type": "string"
+   },
+   "description": {
+    "type": "string"
+   },
+   "operating_temp_c": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "minItems": 2,
+    "maxItems": 2
+   },
+   "operating_temp_source": {
+    "type": "string"
+   },
+   "output_voltage": {
+    "type": "number",
+    "exclusiveMinimum": 0
+   },
+   "pinout": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pin",
+      "name",
+      "type"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1
+      },
+      "type": {
+       "type": "string",
+       "enum": [
+        "power_in",
+        "power_out",
+        "ground",
+        "input",
+        "output",
+        "bidirectional",
+        "passive",
+        "analog",
+        "clock",
+        "nc",
+        "open_collector",
+        "tristate",
+        "unspecified"
+       ]
+      },
+      "notes": {
+       "type": "string"
+      },
+      "self_driven": {
+       "type": "boolean"
+      },
+      "internal_v": {
+       "type": "number"
+      },
+      "supply": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "decoupling": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "value": {
+       "type": "string",
+       "minLength": 1
+      },
+      "placement": {
+       "type": "string"
+      },
+      "notes": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "land_pattern": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "pad_count"
+    ],
+    "properties": {
+     "package": {
+      "type": "string"
+     },
+     "pad_count": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "pitch_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "pitches_mm": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "pads",
+        "pitch_mm"
+       ],
+       "properties": {
+        "pads": {
+         "oneOf": [
+          {
+           "type": "string",
+           "minLength": 1
+          },
+          {
+           "type": "array",
+           "minItems": 2,
+           "items": {
+            "type": "string"
+           }
+          }
+         ]
+        },
+        "pitch_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      }
+     },
+     "pads": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "number",
+        "at_mm"
+       ],
+       "properties": {
+        "number": {
+         "type": "string",
+         "minLength": 1
+        },
+        "at_mm": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "size_mm": {
+         "type": "array",
+         "items": {
+          "oneOf": [
+           {
+            "type": "number",
+            "minimum": 0
+           },
+           {
+            "type": "array",
+            "items": {
+             "type": "number",
+             "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "source": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "pads_source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     },
+     "numbering": {
+      "enum": [
+       "ccw_top"
+      ]
+     },
+     "pad_size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "row_spacing_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "gap_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_length_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_width_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "drill_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "annulus_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "courtyard_excess_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "courtyard_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "wire_entry_local": {
+      "type": "string",
+      "enum": [
+       "+X",
+       "-X",
+       "+Y",
+       "-Y"
+      ],
+      "description": "connector wire/cable entry direction in footprint-local coords (KiCad y down)"
+     },
+     "pin1": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]{0,7}$",
+      "description": "pad or ball name that is pin 1 (default '1'; 'A1' on a ball grid, even when that ball is depopulated). A name, not a description: put where pin 1 is in notes"
+     },
+     "notes": {
+      "type": "string"
+     }
+    }
+   },
+   "exposed_pad": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "present": {
+      "type": "boolean"
+     },
+     "connect_to": {
+      "type": "string"
+     },
+     "thermal_vias": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     }
+    },
+    "required": [
+     "present"
+    ]
+   },
+   "mechanical": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "pins": {
+      "type": "array",
+      "description": "THT leads: which pads they go through and their cross-section",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "pads": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "pad numbers (default: every numbered plated hole)"
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "the drawing's recommended finished hole"
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "entry": {
+      "type": "object",
+      "description": "a horizontal connector's mating end, read by check_mating for its mouth direction (#952)",
+      "additionalProperties": false,
+      "required": [
+       "contacts_at"
+      ],
+      "properties": {
+       "contacts_at": {
+        "enum": [
+         "back",
+         "mouth"
+        ],
+        "description": "which end of the housing the contact tails (the signal pads) are at, from the drawing: back (most connectors) or mouth (Molex 104031 inner-lead microSD, many push-push card sockets)"
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "posts": {
+      "type": "array",
+      "description": "locating posts / bosses / snap pegs that need their own (usually unplated) holes",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "count"
+       ],
+       "properties": {
+        "count": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "overhang_mm"
+      ],
+      "description": "where the drawing puts the PCB edge",
+      "properties": {
+       "overhang_mm": {
+        "type": "number",
+        "description": "how far the body's front stands past the PCB edge line (negative: set back behind it)"
+       },
+       "tol_mm": {
+        "type": "number",
+        "minimum": 0
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     }
+    }
+   },
+   "layout_notes": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "abs_max": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "param",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "param": {
+       "type": "string"
+      },
+      "value": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "unit": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_ratings": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "voltage",
+        "current",
+        "power"
+       ]
+      },
+      "level": {
+       "type": "string",
+       "enum": [
+        "abs_max",
+        "recommended"
+       ]
+      },
+      "min": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "max": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "ref": {
+       "type": "string"
+      },
+      "source": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_requirements": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "id",
+      "pin",
+      "to",
+      "kinds",
+      "source"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "minLength": 1
+      },
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "to": {
+       "type": "string",
+       "minLength": 1
+      },
+      "kinds": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string",
+        "enum": [
+         "C",
+         "L",
+         "R"
+        ]
+       }
+      },
+      "value": {
+       "type": "string"
+      },
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      },
+      "when": {
+       "type": "string",
+       "enum": [
+        "connected"
+       ]
+      },
+      "source": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "source_pdf": {
+    "type": "string"
+   },
+   "layout_implications": {
+    "type": "object"
+   }
+  }
+ },
+ "template": {
+  "mpn": "",
+  "lcsc": "",
+  "package": "",
+  "pinout": [
+   {
+    "pin": "1",
+    "name": "",
+    "type": "unspecified"
+   }
+  ],
+  "decoupling": [],
+  "pin_requirements": [],
+  "land_pattern": {
+   "pad_count": 0
+  },
+  "layout_notes": [],
+  "abs_max": []
+ },
+ "note": "Fill the template from text_by_page and the PDF pages, then re-run with --validate. Pages without schema-relevant keywords are stubs {page, first_line, chars} - read those PDF pages directly if needed, or re-run with --full-text. If text_chars is ~0 the PDF is image-only; read the rendered pages directly (--render DIR writes them as PNGs, OCR'd when tesseract is installed). Read the mechanical drawing into `mechanical` (pin and post cross-sections, where the PCB edge falls) for check_connector_fit, and for a side-entry connector which end the contact tails are at (mechanical.entry.contacts_at) for check_mating.",
+ "rendered": {
+  "renderer": "/usr/bin/pdftoppm",
+  "ocr": "/usr/bin/tesseract",
+  "dir": "parts/C129324.pages",
+  "rendered": [
+   {
+    "page": 22,
+    "why": "keyword",
+    "png": "parts/C129324.pages/page-023.png"
+   },
+   {
+    "page": 23,
+    "why": "keyword",
+    "png": "parts/C129324.pages/page-024.png"
+   },
+   {
+    "page": 24,
+    "why": "keyword",
+    "png": "parts/C129324.pages/page-025.png"
+   },
+   {
+    "page": 26,
+    "why": "keyword",
+    "png": "parts/C129324.pages/page-027.png"
+   },
+   {
+    "page": 27,
+    "why": "keyword",
+    "png": "parts/C129324.pages/page-028.png"
+   },
+   {
+    "page": 28,
+    "why": "keyword",
+    "png": "parts/C129324.pages/page-029.png"
+   },
+   {
+    "page": 29,
+    "why": "image_only",
+    "png": "parts/C129324.pages/page-030.png",
+    "ocr_chars": 710
+   },
+   {
+    "page": 30,
+    "why": "image_only",
+    "png": "parts/C129324.pages/page-031.png",
+    "ocr_chars": 979
+   }
+  ],
+  "pages": [
+   {
+    "page": 2,
+    "why": "keyword",
+    "words": [
+     "drawing"
+    ],
+    "render": false
+   },
+   {
+    "page": 22,
+    "why": "keyword",
+    "words": [
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 23,
+    "why": "keyword",
+    "words": [
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 24,
+    "why": "keyword",
+    "words": [
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 26,
+    "why": "keyword",
+    "words": [
+     "dimension",
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 27,
+    "why": "keyword",
+    "words": [
+     "dimension",
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 28,
+    "why": "keyword",
+    "words": [
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 29,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 30,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   }
+  ],
+  "note": "No page names a land pattern or a package drawing: found the 7 pages with a general word (panel, hole, dimension, mounting, drawing, footprint). --part DBV: rendered only the 6 pages naming it, of 7."
+ }
+}

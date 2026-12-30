@@ -1,0 +1,102 @@
+{
+  "script": "gate",
+  "gate": "place",
+  "phase": "P6",
+  "tool": "place",
+  "input": "kicad/coil-driver.kicad_pcb",
+  "input_digest": "sexpr_no_uuid:e1a06070210dea896d374e566e3a1580d2ee62b32732fabe84bc2f70d238dfaa",
+  "status": "pass",
+  "criteria": {
+    "fail_severities": [
+      "error"
+    ],
+    "max_count": 0
+  },
+  "counts": {
+    "total": 1,
+    "by_severity": {
+      "warning": 1
+    },
+    "by_source": {
+      "check.place": 1
+    }
+  },
+  "failing_count": 0,
+  "failing": [],
+  "warnings_count": 1,
+  "warnings": [
+    {
+      "check": "place",
+      "severity": "warning",
+      "pos": [
+        97.25,
+        103.75
+      ],
+      "layer": null,
+      "net": null,
+      "refs": [
+        "NT601"
+      ],
+      "msg": "NT601 has no courtyard - pad bbox +0.25 mm used",
+      "source": "check.place",
+      "items": [
+        {
+          "msg": "NT601 has no courtyard - pad bbox +0.25 mm used",
+          "pos": [
+            97.25,
+            103.75
+          ]
+        }
+      ],
+      "kind": "courtyard_missing"
+    }
+  ],
+  "coverage": {
+    "strict": false,
+    "required": [
+      "courtyard",
+      "outline",
+      "edges",
+      "keepouts",
+      "decoupler_distance",
+      "mating",
+      "ball_via_sites"
+    ],
+    "ran": [
+      "courtyard",
+      "outline",
+      "edges",
+      "keepouts",
+      "decoupler_distance",
+      "mating",
+      "ball_via_sites"
+    ],
+    "passed": [
+      "courtyard",
+      "outline",
+      "edges",
+      "keepouts",
+      "decoupler_distance",
+      "mating",
+      "ball_via_sites"
+    ],
+    "failed": [],
+    "waived": [],
+    "not_applicable": {},
+    "skipped_error": {}
+  },
+  "record_result": {
+    "ok": true,
+    "recorded": true,
+    "workspace": ".",
+    "gate": "place",
+    "status": "pass",
+    "attempts": 3,
+    "inputs": {
+      "pcb": "sexpr_no_uuid:e1a06070210dea896d374e566e3a1580d2ee62b32732fabe84bc2f70d238dfaa",
+      "constraints": "json_canonical:18230d536cea4e59016cdae7b416f627dfb707dee7cda7cd1c723c9b1081da9b",
+      "decoupling": "json_canonical:3bb8fd9a000b623b51042c70a5d6f2c055bb9fd8e8f3b7a17eb5502f4cf8df33",
+      "place_waivers": null
+    }
+  }
+}

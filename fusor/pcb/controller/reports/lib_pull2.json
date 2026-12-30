@@ -1,0 +1,200 @@
+{
+ "script": "lib_pull",
+ "status": "pass",
+ "deferred": [],
+ "resume": null,
+ "lib_name": "aiee",
+ "parts_file": null,
+ "paced_s": 0.0,
+ "retried": 0,
+ "symbol_lib": "~/projects/fusion/fusor/pcb/controller/lib/aiee.kicad_sym",
+ "footprint_lib": "~/projects/fusion/fusor/pcb/controller/lib/aiee.pretty",
+ "results": [
+  {
+   "lcsc": "C14889",
+   "status": "pulled",
+   "symbol": "0603WAF1073T5E",
+   "symbol_verified": true,
+   "footprint_verified": true,
+   "symbol_lib": "~/projects/fusion/fusor/pcb/controller/lib/aiee.kicad_sym",
+   "footprint_lib": "~/projects/fusion/fusor/pcb/controller/lib/aiee.pretty",
+   "footprints": [
+    {
+     "name": "R0603",
+     "file": "~/projects/fusion/fusor/pcb/controller/lib/aiee.pretty/R0603.kicad_mod",
+     "copper_pads": 2,
+     "courtyard": true,
+     "silk": true
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "lcsc": "C23058",
+   "status": "pulled",
+   "symbol": "0603WAF4532T5E",
+   "symbol_verified": true,
+   "footprint_verified": true,
+   "symbol_lib": "~/projects/fusion/fusor/pcb/controller/lib/aiee.kicad_sym",
+   "footprint_lib": "~/projects/fusion/fusor/pcb/controller/lib/aiee.pretty",
+   "footprints": [
+    {
+     "name": "R0603",
+     "file": "~/projects/fusion/fusor/pcb/controller/lib/aiee.pretty/R0603.kicad_mod",
+     "copper_pads": 2,
+     "courtyard": true,
+     "silk": true
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "lcsc": "C24645",
+   "status": "pulled",
+   "symbol": "HF115F_024-1HS3",
+   "symbol_verified": true,
+   "footprint_verified": true,
+   "symbol_lib": "~/projects/fusion/fusor/pcb/controller/lib/aiee.kicad_sym",
+   "footprint_lib": "~/projects/fusion/fusor/pcb/controller/lib/aiee.pretty",
+   "footprints": [
+    {
+     "name": "RELAY-TH_HF115F-XXX-1HS3",
+     "file": "~/projects/fusion/fusor/pcb/controller/lib/aiee.pretty/RELAY-TH_HF115F-XXX-1HS3.kicad_mod",
+     "copper_pads": 6,
+     "courtyard": true,
+     "silk": true
+    }
+   ],
+   "warnings": []
+  }
+ ],
+ "symbol_dedup": {
+  "removed": 0,
+  "names": []
+ },
+ "registered": {
+  "fp": "present",
+  "sym": "present"
+ },
+ "model_fit": {
+  "footprints": 2,
+  "changed": 0,
+  "fixed": [],
+  "left": [],
+  "errors": {}
+ },
+ "autofix": {
+  "footprints": 2,
+  "changed": 1,
+  "actions": 4,
+  "residue": 0,
+  "flags": [],
+  "results": [
+   {
+    "footprint": "RELAY-TH_HF115F-XXX-1HS3",
+    "file": "~/projects/fusion/fusor/pcb/controller/lib/aiee.pretty/RELAY-TH_HF115F-XXX-1HS3.kicad_mod",
+    "changed": true,
+    "actions": [
+     {
+      "rule": "A",
+      "action": "promote_silk_width",
+      "kind": "fp_circle",
+      "from_mm": 0.06,
+      "to_mm": 0.15,
+      "gap_mm": 2.3508
+     },
+     {
+      "rule": "B",
+      "action": "narrow_silk_stroke",
+      "kind": "fp_line",
+      "from_mm": 0.25,
+      "to_mm": 0.15,
+      "gap_mm": 0.1039,
+      "new_gap_mm": 0.1539
+     },
+     {
+      "rule": "B",
+      "action": "narrow_silk_stroke",
+      "kind": "fp_line",
+      "from_mm": 0.25,
+      "to_mm": 0.15,
+      "gap_mm": 0.1039,
+      "new_gap_mm": 0.1539
+     },
+     {
+      "rule": "B",
+      "action": "narrow_silk_stroke",
+      "kind": "fp_line",
+      "from_mm": 0.25,
+      "to_mm": 0.15,
+      "gap_mm": 0.1039,
+      "new_gap_mm": 0.1539
+     }
+    ],
+    "residue": 0,
+    "flags": [],
+    "before": {
+     "worst_gap_mm": 0.1039,
+     "unprintable_silk": 1,
+     "under_gap_silk": 3,
+     "plated_pegs": 0
+    },
+    "after": {
+     "worst_gap_mm": 0.1539,
+     "unprintable_silk": 0,
+     "under_gap_silk": 0,
+     "plated_pegs": 0
+    }
+   }
+  ]
+ },
+ "refdes_norm": {
+  "footprints": 44,
+  "changed": 1,
+  "unchanged": 43,
+  "skipped": 0,
+  "results": [
+   {
+    "footprint": "RELAY-TH_HF115F-XXX-1HS3",
+    "status": "changed",
+    "from": [
+     0.0,
+     -7.78
+    ],
+    "to": [
+     0.0,
+     -7.175
+    ],
+    "pad_top": -4.98,
+    "silk_top": -6.35,
+    "clear_of": -6.35,
+    "inked_half_h": 0.575
+   }
+  ]
+ },
+ "pin_types": {
+  "changed": 10,
+  "symbols": [
+   "0603WAF1073T5E",
+   "0603WAF4532T5E",
+   "HF115F_024-1HS3"
+  ],
+  "extracts_matched": [],
+  "power_in": []
+ },
+ "multi_unit": [],
+ "model_paths": {
+  "rewritten": 1,
+  "footprints": {
+   "RELAY-TH_HF115F-XXX-1HS3.kicad_mod": [
+    "${KIPRJMOD}/../lib/aiee.3dshapes/RELAY-TH_HF115F-XXX-1HS3.wrl"
+   ]
+  }
+ },
+ "models_restored": {
+  "restored": [],
+  "still_missing": []
+ },
+ "load_check": null,
+ "drc_check": null
+}

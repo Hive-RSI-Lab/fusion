@@ -1,0 +1,136 @@
+{
+ "script": "fp_verify",
+ "status": "violations",
+ "board": "TSSOP-16_L5.0-W4.4-P0.65-LS6.4-BL.kicad_mod",
+ "counts": {
+  "total": 2,
+  "by_severity": {
+   "error": 1,
+   "warning": 1
+  },
+  "by_source": {
+   "check.fp_verify": 2
+  }
+ },
+ "violations": [
+  {
+   "check": "fp_verify",
+   "severity": "error",
+   "pos": null,
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "TSSOP-16_L5.0-W4.4-P0.65-LS6.4-BL"
+   ],
+   "msg": "pad row spacing 5.740 mm != datasheet 5.6 mm (tol 0.1, centre to centre): the rows may miss the lead feet",
+   "source": "check.fp_verify",
+   "items": [
+    {
+     "msg": "pad row spacing 5.740 mm != datasheet 5.6 mm (tol 0.1, centre to centre): the rows may miss the lead feet",
+     "pos": null
+    }
+   ],
+   "kind": "row_spacing",
+   "expected_mm": 5.6,
+   "measured_mm": [
+    5.74
+   ],
+   "cover": 0.997
+  },
+  {
+   "check": "fp_verify",
+   "severity": "warning",
+   "pos": null,
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "TSSOP-16_L5.0-W4.4-P0.65-LS6.4-BL"
+   ],
+   "msg": "pad size(s) [[0.343, 1.731]] mm != datasheet [0.35, 1.6] mm (tol 0.1; min/max of 1 distinct sizes)",
+   "source": "check.fp_verify",
+   "items": [
+    {
+     "msg": "pad size(s) [[0.343, 1.731]] mm != datasheet [0.35, 1.6] mm (tol 0.1; min/max of 1 distinct sizes)",
+     "pos": null
+    }
+   ],
+   "kind": "pad_size",
+   "expected_mm": [
+    0.35,
+    1.6
+   ],
+   "measured_mm": [
+    [
+     0.343,
+     1.731
+    ]
+   ],
+   "basis": "sorted"
+  }
+ ],
+ "footprint": "TSSOP-16_L5.0-W4.4-P0.65-LS6.4-BL",
+ "footprint_file": "lib/aiee.pretty/TSSOP-16_L5.0-W4.4-P0.65-LS6.4-BL.kicad_mod",
+ "copper_pads": 16,
+ "total_pads": 16,
+ "measured_pitch_mm": 0.65,
+ "pitch_rows": [
+  {
+   "pads": "16..9 (8 pads)",
+   "pitch_mm": 0.65,
+   "expected_mm": 0.65,
+   "ok": true
+  },
+  {
+   "pads": "1..8 (8 pads)",
+   "pitch_mm": 0.65,
+   "expected_mm": 0.65,
+   "ok": true
+  }
+ ],
+ "measured_pad_size_mm": [
+  0.343,
+  1.731
+ ],
+ "pad_size_by_axis": null,
+ "two_terminal_land": null,
+ "measured_row_spacing_mm": [
+  5.74
+ ],
+ "has_courtyard": true,
+ "has_silk": true,
+ "land_pattern": {
+  "package": "TSSOP-16 (PW, R-PDSO-G16, JEDEC MO-153)",
+  "pad_count": 16,
+  "pitch_mm": 0.65,
+  "pad_size_mm": [
+   0.35,
+   1.6
+  ],
+  "row_spacing_mm": 5.6,
+  "pin1": "1",
+  "numbering": "ccw_top",
+  "pads_source": "TI SBAS501B (May 2013, rev Feb 2015) p.67 LAND PATTERN DATA PW (R-PDSO-G16), drawing 4211284-3/F 12/12, Example Board Layout",
+  "notes": "Example board layout: 16 pads 0.35 wide x 1.60 long, pitch 14x0.65, row centres 5.60 (pad centre line to centre line), non-solder-mask-defined with mask opening 0.07 all around; stencil openings 0.30 x 1.55 (p.67). IPC-7351 recommended for alternate designs (note C). Package (p.66, 4040064-4/G): body 4.90-5.10 x 4.30-4.50, span 6.20-6.60, lead width 0.19-0.30, foot 0.50-0.75, height 1.20 max, standoff 0.05-0.15; pin 1 at the dot, pins 1-8 one side, 9-16 opposite. No courtyard stated."
+ },
+ "mechanical": null,
+ "pin1": null,
+ "pad_numbering": {
+  "from": "numbering",
+  "fit": true
+ },
+ "ball_map": null,
+ "coverage": {
+  "pin1": "judged",
+  "pad_numbering": "judged",
+  "pitch": "judged",
+  "pad_size": "judged",
+  "land_gap": "not_stated",
+  "ball_map": "not_stated"
+ },
+ "svg": "reports/fp_verify_U303_C48263.overlay.svg",
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-15T00:19:48+00:00",
+ "input": "lib/aiee.pretty/TSSOP-16_L5.0-W4.4-P0.65-LS6.4-BL.kicad_mod",
+ "input_digest": "sexpr_no_uuid:a5fd73dc8672836eb448bc1b45b36606042f8f563974f6fc2bba4fb747260246"
+}

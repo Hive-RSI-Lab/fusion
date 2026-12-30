@@ -1,0 +1,300 @@
+{
+ "mpn": "MT3608",
+ "lcsc": "C84817",
+ "package": "SOT23-6",
+ "description": "2 A, 1.2 MHz current-mode non-synchronous step-up converter, integrated 80 mohm switch, adjustable output to 28 V, FB 0.6 V",
+ "operating_temp_c": [
+  -40,
+  85
+ ],
+ "operating_temp_source": "Aerosemi MT3608 Rev1.1 p.2 Absolute Maximum Ratings: Operating Temperature Range -40 C to 85 C",
+ "pinout": [
+  {
+   "pin": "1",
+   "name": "SW",
+   "type": "output",
+   "notes": "Aerosemi MT3608 Rev1.1 p.2: power switch output, drain of the internal MOSFET; connect inductor and output rectifier; swings GND to 28 V"
+  },
+  {
+   "pin": "2",
+   "name": "GND",
+   "type": "ground",
+   "notes": "Aerosemi MT3608 Rev1.1 p.2: ground pin"
+  },
+  {
+   "pin": "3",
+   "name": "FB",
+   "type": "input",
+   "notes": "Aerosemi MT3608 Rev1.1 p.2: feedback input, 0.6 V; connect a resistor divider. VOUT = 0.6 x (1 + R1/R2) (p.6)"
+  },
+  {
+   "pin": "4",
+   "name": "EN",
+   "type": "input",
+   "notes": "Aerosemi MT3608 Rev1.1 p.2: high turns the converter on, low off; when not used connect to the input supply. VIH 1.5 V min, VIL 0.4 V max (p.3). No internal pull stated."
+  },
+  {
+   "pin": "5",
+   "name": "VIN",
+   "type": "power_in",
+   "notes": "Aerosemi MT3608 Rev1.1 p.2: input supply pin, must be locally bypassed"
+  },
+  {
+   "pin": "6",
+   "name": "NC",
+   "type": "nc",
+   "notes": "Aerosemi MT3608 Rev1.1 p.2: no connect"
+  }
+ ],
+ "decoupling": [
+  {
+   "pins": [
+    "5"
+   ],
+   "value": "22uF ceramic X5R/X7R VIN to GND",
+   "placement": "close to the IC, ground side to the ground plane",
+   "notes": "Aerosemi MT3608 Rev1.1 p.6 Capacitor Selection: 'Input and output ceramic capacitors of 22uF are recommended'; p.1 Fig 1 CIN 22uF"
+  },
+  {
+   "pins": [
+    "1"
+   ],
+   "value": "22uF ceramic X5R/X7R on VOUT (after the Schottky) to GND",
+   "placement": "close to the IC and the diode, ground side to the ground plane",
+   "notes": "Aerosemi MT3608 Rev1.1 p.6; p.1 Fig 1 COUT 22uF. VOUT is not an IC pin: the output cap sits on the diode cathode net, listed here against SW for the power stage"
+  }
+ ],
+ "pin_requirements": [
+  {
+   "id": "L",
+   "pin": "SW",
+   "to": "VIN",
+   "kinds": [
+    "L"
+   ],
+   "value": "4.7uH",
+   "min": 4.7e-06,
+   "max": 2.2e-05,
+   "source": "Aerosemi MT3608 Rev1.1 p.6 Inductor Selection: 'The recommended values of inductor are 4.7 to 22uH'; p.1 Fig 1 L 4.7uH between VIN and SW"
+  },
+  {
+   "id": "CIN",
+   "pin": "VIN",
+   "to": "GND",
+   "kinds": [
+    "C"
+   ],
+   "value": "22uF",
+   "source": "Aerosemi MT3608 Rev1.1 p.6 Capacitor Selection: 'Input and output ceramic capacitors of 22uF are recommended'; p.1 Fig 1 CIN 22uF"
+  },
+  {
+   "id": "R2",
+   "pin": "FB",
+   "to": "GND",
+   "kinds": [
+    "R"
+   ],
+   "source": "Aerosemi MT3608 Rev1.1 p.6 Setting the Output Voltage: VOUT = VREF x (1 + R1/R2), divider R1 (VOUT to FB) and R2 (FB to GND); p.1 Fig 1 R2 15k 1%, R1 110k 1% for 5 V"
+  }
+ ],
+ "land_pattern": {
+  "package": "SOT23-6",
+  "pad_count": 6,
+  "pitch_mm": 0.95,
+  "pad_size_mm": [
+   0.6,
+   1.2
+  ],
+  "row_spacing_mm": 2.6,
+  "numbering": "ccw_top",
+  "pin1": "1",
+  "pads": [
+   {
+    "number": "1",
+    "at_mm": [
+     -0.95,
+     1.3
+    ],
+    "size_mm": [
+     0.6,
+     1.2
+    ]
+   },
+   {
+    "number": "2",
+    "at_mm": [
+     0.0,
+     1.3
+    ],
+    "size_mm": [
+     0.6,
+     1.2
+    ]
+   },
+   {
+    "number": "3",
+    "at_mm": [
+     0.95,
+     1.3
+    ],
+    "size_mm": [
+     0.6,
+     1.2
+    ]
+   },
+   {
+    "number": "4",
+    "at_mm": [
+     0.95,
+     -1.3
+    ],
+    "size_mm": [
+     0.6,
+     1.2
+    ]
+   },
+   {
+    "number": "5",
+    "at_mm": [
+     0.0,
+     -1.3
+    ],
+    "size_mm": [
+     0.6,
+     1.2
+    ]
+   },
+   {
+    "number": "6",
+    "at_mm": [
+     -0.95,
+     -1.3
+    ],
+    "size_mm": [
+     0.6,
+     1.2
+    ]
+   }
+  ],
+  "pads_source": "Aerosemi MT3608 Rev1.1 p.7 Package Description, RECOMMENDED SOLDER PAD LAYOUT: pads 0.60 TYP x 1.20 TYP, pitch 0.95 BSC, rows 2.60 TYP centre to centre; pin 1 bottom left of the top view, numbering counter-clockwise (p.2 top view)",
+  "notes": "Body 2.80-3.00 x 1.50-1.70, span over leads 2.60-3.00, height 1.45 max, lead width 0.30-0.50 (p.7). Courtyard not given."
+ },
+ "exposed_pad": {
+  "present": false
+ },
+ "layout_notes": [
+  "Input and output capacitors close to the IC, grounded straight to the ground plane (p.6 Layout Consideration).",
+  "GND pin to a strong ground plane for heat sinking and noise (p.6).",
+  "Main current traces short and wide (p.6).",
+  "SW node swings at 1.2 MHz: keep its copper area small (p.6).",
+  "Feedback divider as close as possible to the IC, away from noisy parts; R1 top end reaches VOUT by a via (p.6 Fig 3).",
+  "Fig 3 suggested layout: COUT, D and L placed around pins 1/2 with the SW-L-D loop marked as short as possible; CIN at VIN (p.6).",
+  "Schottky rectifier: reverse voltage above VOUT, current rating per ID(RMS) = sqrt(IOUT x IPEAK) (p.6).",
+  "Thermal: theta JA 250 C/W, theta JC 130 C/W, power dissipation 0.6 W; thermal shutdown 155 C typ (p.2, p.3)."
+ ],
+ "abs_max": [
+  {
+   "param": "VIN, EN voltages",
+   "value": "-0.3~26",
+   "unit": "V"
+  },
+  {
+   "param": "FB voltage",
+   "value": "-0.3~6",
+   "unit": "V"
+  },
+  {
+   "param": "SW voltage",
+   "value": "-0.3~30",
+   "unit": "V"
+  },
+  {
+   "param": "Power dissipation",
+   "value": 0.6,
+   "unit": "W"
+  },
+  {
+   "param": "Junction temperature",
+   "value": 160,
+   "unit": "C"
+  },
+  {
+   "param": "Operating temperature range",
+   "value": "-40~85",
+   "unit": "C"
+  },
+  {
+   "param": "Storage temperature range",
+   "value": "-65~150",
+   "unit": "C"
+  },
+  {
+   "param": "Lead temperature (soldering, 10 s)",
+   "value": 300,
+   "unit": "C"
+  },
+  {
+   "param": "ESD HBM",
+   "value": 2000,
+   "unit": "V"
+  },
+  {
+   "param": "ESD MM",
+   "value": 200,
+   "unit": "V"
+  }
+ ],
+ "pin_ratings": [
+  {
+   "pins": [
+    "VIN",
+    "EN"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "min": -0.3,
+   "max": 26,
+   "source": "Aerosemi MT3608 Rev1.1 p.2 Absolute Maximum Ratings"
+  },
+  {
+   "pins": [
+    "FB"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "min": -0.3,
+   "max": 6,
+   "source": "Aerosemi MT3608 Rev1.1 p.2 Absolute Maximum Ratings"
+  },
+  {
+   "pins": [
+    "SW"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "min": -0.3,
+   "max": 30,
+   "source": "Aerosemi MT3608 Rev1.1 p.2 Absolute Maximum Ratings"
+  },
+  {
+   "pins": [
+    "VIN"
+   ],
+   "kind": "voltage",
+   "level": "recommended",
+   "min": 2,
+   "max": 24,
+   "source": "Aerosemi MT3608 Rev1.1 p.3 Operating Input Voltage"
+  },
+  {
+   "pins": [
+    "SW"
+   ],
+   "kind": "voltage",
+   "level": "recommended",
+   "max": 28,
+   "source": "Aerosemi MT3608 Rev1.1 p.2 pin description: 'SW can swing between GND and 28V'"
+  }
+ ],
+ "source_pdf": "parts/datasheets/C84817.pdf"
+}

@@ -1,0 +1,71 @@
+{
+ "mpn": "470531000",
+ "lcsc": "C240840",
+ "package": "THT vertical header with friction lock, 1x4P, P=2.54mm",
+ "description": "Molex KK 254 vertical header with friction lock, 4 circuits (47053-1000), the 4-pin PC fan header",
+ "source_pdf": "parts/datasheets/C240840.pdf",
+ "pinout": [
+  {
+   "pin": "1",
+   "name": "1",
+   "type": "passive",
+   "notes": "contact position"
+  },
+  {
+   "pin": "2",
+   "name": "2",
+   "type": "passive",
+   "notes": "contact position"
+  },
+  {
+   "pin": "3",
+   "name": "3",
+   "type": "passive",
+   "notes": "contact position"
+  },
+  {
+   "pin": "4",
+   "name": "4",
+   "type": "passive",
+   "notes": "contact position"
+  }
+ ],
+ "pin_ratings": [
+  {
+   "pins": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "max": 500,
+   "source": "C240840.pdf (Molex part 470531000 data sheet, generated 2026-03-23) electrical table: Voltage - Maximum 500V"
+  },
+  {
+   "pins": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "kind": "current",
+   "level": "abs_max",
+   "max": 4,
+   "source": "C240840.pdf (Molex part 470531000 data sheet, generated 2026-03-23) electrical table: Current - Maximum per Contact 4.0A"
+  }
+ ],
+ "abs_max": [
+  {
+   "param": "Voltage - Maximum",
+   "value": 500,
+   "unit": "V"
+  },
+  {
+   "param": "Current - Maximum per Contact",
+   "value": 4,
+   "unit": "A"
+  }
+ ]
+}

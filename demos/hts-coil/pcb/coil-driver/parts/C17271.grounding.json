@@ -1,0 +1,904 @@
+{
+ "script": "datasheet_extract",
+ "status": "extracted",
+ "source_pdf": "parts/datasheets/C17271.pdf",
+ "lcsc": "C17271",
+ "n_pages": 28,
+ "text_chars": 36946,
+ "pages_trimmed": 18,
+ "text_by_page": [
+  {
+   "page": 0,
+   "first_line": "145",
+   "chars": 1983
+  },
+  {
+   "page": 1,
+   "text": "OPA2188\nZHCS372B \u2013AUGUST 2011\u2013REVISED SEPTEMBER 2012 www.ti.com.cn\nThis integrated circuit can be damaged by ESD. Texas Instruments recommends that all integrated circuits be handled with\nappropriate precautions. Failure to observe proper handling and installation procedures can cause damage.\nESD damage can range from subtle performance degradation to complete device failure. Precision integrated circuits may be more\nsusceptible to damage because very small parametric changes could cause the device not to meet its published specifications.\nPACKAGE INFORMATION(1)\nSPECIFIED\nPACKAGE- PACKAGE TEMPERATURE PACKAGE ORDERING TRANSPORT MEDIA,\nPRODUCT LEAD DESIGNATOR RANGE MARKING NUMBER QUANTITY\nOPA2188AID Rails, 100\nSO-8 D \u201340\u00b0C to +105\u00b0C 2188\nOPA2188AIDR Tape and Reel, 2500\nOPA2188\nOPA2188AIDGKT Tape and Reel, 250\nMSOP-8 DGK \u201340\u00b0C to +105\u00b0C 2188\nOPA2188AIDGKR Tape and Reel, 2500\n(1) For the most current package and ordering information, see the Package Option Addendum at the end of this document, or visit the\ndevice product folder at www.ti.com.\nABSOLUTE MAXIMUM RATINGS(1)\nVALUE UNIT\nSupply voltage \u00b120, 40 (single supply) V\nVoltage (V\u2013) \u2013 0.5 to (V+) + 0.5 VSignal input\nterminals(2)\nCurrent \u00b110 mA\nOutput short-circuit(3) Continuous\nOperating, TA \u201355 to +125 \u00b0C\nTemperature range Storage, Tstg \u201365 to +150 \u00b0C\nJunction, TJ +150 \u00b0C\nElectrostatic Human body model (HBM) 1.5 kV\ndischarge (ESD)\nCharged device model (CDM) 1 kVratings\n(1) Stresses above these ratings may cause permanent damage. Exposure to absolute maximum conditions for extended periods may\ndegrade device reliability. These are stress ratings only and functional operation of the device at these or any other conditions beyond\nthose specified is not implied.\n(2) Input terminals are diode-clamped to the power-supply rails. Input signals that can swing more than 0.5 V beyond the supply rails should\nbe current-limited to 10 mA or less.\n(3) Short-circuit to ground, one amplifier per package.\n2 Copyright \u00a9 2011\u20132012, Texas Instruments Incorporated"
+  },
+  {
+   "page": 2,
+   "first_line": "OPA2188",
+   "chars": 1934
+  },
+  {
+   "page": 3,
+   "first_line": "OPA2188",
+   "chars": 883
+  },
+  {
+   "page": 4,
+   "first_line": "OPA2188",
+   "chars": 1904
+  },
+  {
+   "page": 5,
+   "text": "1\n2\n3\n4\n8\n7\n6\n5\nV+\nOUT\u25a1B\n/c45IN\u25a1B\n+IN\u25a1B\nOUT\u25a1A\n/c45IN\u25a1A\n+IN\u25a1A\nV/c45\nA\nB\nOPA2188\nZHCS372B \u2013AUGUST 2011\u2013REVISED SEPTEMBER 2012 www.ti.com.cn\nELECTRICAL CHARACTERISTICS:\nLow-Voltage Operation, VS = \u00b12 V to < \u00b14 V (VS = +4 V to < +8 V) (continued)\nAt TA = +25\u00b0C, RL = 10 k\u03a9 connected to VS / 2, and VCOM = VOUT = VS / 2, unless otherwise noted.\nOPA2188\nPARAMETER CONDITIONS MIN TYP MAX UNIT\nOUTPUT\nNo load 6 15 mV\nVoltage output swing from rail RL = 10 k\u03a9 220 250 mV\nRL = 10 k\u03a9, TA = \u201340\u00b0C to +105\u00b0C 310 350 mV\nISC Short-circuit current \u00b118 mA\nRO Open-loop output resistance f = 1 MHz, IO = 0 120 \u03a9\nCLOAD Capacitive load drive 1 nF\nPOWER SUPPLY\nVS Operating voltage range 4 to 36 (\u00b12 to \u00b118) V\nVS = \u00b12 V to VS = \u00b14 V 385 440 \u03bcA\nIQ Quiescent current (per amplifier)\nIO = 0 mA, TA = \u201340\u00b0C to +105\u00b0C 525 \u03bcA\nTEMPERATURE RANGE\nSpecified \u201340 +105 \u00b0C\nTemperature range Operating \u201340 +125 \u00b0C\nStorage \u201365 +150 \u00b0C\nTHERMAL INFORMATION: OPA2188\nOPA2188ID OPA2188IDGK\nTHERMAL METRIC(1) D DGK UNITS\n8 PINS 8 PINS\n\u03b8JA Junction-to-ambient thermal resistance 111.0 159.3\n\u03b8JCtop Junction-to-case (top) thermal resistance 54.9 37.4\n\u03b8JB Junction-to-board thermal resistance 51.7 48.5\n\u00b0C/W\n\u03c8JT Junction-to-top characterization parameter 9.3 1.2\n\u03c8JB Junction-to-board characterization parameter 51.1 77.1\n\u03b8JCbot Junction-to-case (bottom) thermal resistance n/a n/a\n(1) \u6709\u5173\u4f20\u7edf\u548c\u65b0\u7684\u70ed \u5ea6\u91cf\u7684\u66f4\u591a\u4fe1\u606f\uff0c\u8bf7\u53c2\u9605IC \u5c01\u88c5\u70ed\u5ea6\u91cf\u5e94\u7528\u62a5\u544a\uff0c SPRA953\u3002\nPIN CONFIGURATION\nD, DGK PACKAGES\nSO-8, MSOP-8\n(TOP VIEW)\n6 Copyright \u00a9 2011\u20132012, Texas Instruments Incorporated"
+  },
+  {
+   "page": 6,
+   "first_line": "OPA2188",
+   "chars": 1725
+  },
+  {
+   "page": 7,
+   "first_line": "15",
+   "chars": 1508
+  },
+  {
+   "page": 8,
+   "first_line": "40",
+   "chars": 1610
+  },
+  {
+   "page": 9,
+   "first_line": "0.5",
+   "chars": 1515
+  },
+  {
+   "page": 10,
+   "first_line": "10k",
+   "chars": 1409
+  },
+  {
+   "page": 11,
+   "first_line": "20\u25a1mV/div",
+   "chars": 1264
+  },
+  {
+   "page": 12,
+   "first_line": "30",
+   "chars": 1334
+  },
+  {
+   "page": 13,
+   "first_line": "/c4560",
+   "chars": 601
+  },
+  {
+   "page": 14,
+   "text": "160\n140\n120\n100\n80\n60\n40\n20\n0\nEMIRR\u25a1IN+\u25a1(dB)\n10M 10G\nFrequency\u25a1(Hz)\n100M 1G\nOPA2188\nwww.ti.com.cn ZHCS372B \u2013AUGUST 2011\u2013REVISED SEPTEMBER 2012\nAPPLICATION INFORMATION\nThe OPA2188 operational amplifier combines precision offset and drift with excellent overall performance,\nmaking the device ideal for many precision applications. The precision offset drift of only 0.085 \u00b5V per degree\nCelsius provides stability over the entire temperature range. In addition, the device offers excellent overall\nperformance with high CMRR, PSRR, and AOL. As with all amplifiers, applications with noisy or high-impedance\npower supplies require decoupling capacitors close to the device pins. In most cases, 0.1-\u00b5F capacitors are\nadequate.\nOPERATING CHARACTERISTICS\nThe OPA2188 is specified for operation from 4 V to 36 V (\u00b12 V to \u00b118 V). Many of the specifications apply from\n\u201340\u00b0C to +105\u00b0C. Parameters that can exhibit significant variance with regard to operating voltage or\ntemperature are presented in the Typical Characteristics.\nEMI REJECTION\nThe OPA2188 uses integrated electromagnetic interference (EMI) filtering to reduce the effects of EMI\ninterference from sources such as wireless communications and densely populated boards with a mix of analog\nsignal chain and digital components. EMI immunity can be improved with circuit design techniques; the OPAx188\nbenefits from these design improvements. Texas Instruments has developed the ability to accurately measure\nand quantify the immunity of an operational amplifier over a broad frequency spectrum extending from 10 MHz to\n6 GHz. Figure 39 shows the results of this testing on the OPA2188. Detailed information can also be found in the\nApplication Report EMI Rejection Ratio of Operational Amplifiers (SBOA128), available for download from the TI\nwebsite.\nFigure 39. EMIRR Testing\nCopyright \u00a9 2011\u20132012, Texas Instruments Incorporated 15"
+  },
+  {
+   "page": 15,
+   "text": "40\n35\n30\n25\n20\n15\n10\n5\n0\nOvershoot (%)\n0 100 200 300 400 500 600 700 800 900 1000\nCapacitive Load (pF)\n+18 V\n/c45 18 V\nROUT\nCL\nDevice\nRL\nG = +1\nR = 0 /c87OUT\nR = 25 /c87OUT\nR = 50 /c87OUT\nR = k /c87L 10\n40\n35\n30\n25\n20\n15\n10\n5\n0\nOvershoot (%)\n0 100 200 300 400 500 600 700 800 900 1000\nCapacitive Load (pF)\nDevice\nR =I 10 k/c87\nROUT\nCL\nRF = 10 k/c87\n+18 V\n/c45 18 V\nG = 1/c45\nR = 0 /c87OUT\nR = 25 /c87OUT\nR = 50 /c87OUT\nR = 10 k /c87L\nTime\u25a1(100 s/div)/c109\n5\u25a1V/div\n+18\u25a1V\n/c45 18\u25a1V\n37\u25a1VPP\nSine\u25a1Wave\n( 18.5\u25a1V)/c177\nDevice\nVIN\nVOUT\nOPA2188\nZHCS372B \u2013AUGUST 2011\u2013REVISED SEPTEMBER 2012 www.ti.com.cn\nGENERAL LAYOUT GUIDELINES\nFor best operational performance of the device, good printed circuit board (PCB) layout practices are\nrecommended. Low-loss, 0.1-\u00b5F bypass capacitors should be connected between each supply pin and ground,\nplaced as close to the device as possible. A single bypass capacitor from V+ to ground is applicable to single-\nsupply applications.\nPHASE-REVERSAL PROTECTION\nThe OPA2188 has an internal phase-reversal protection. Many op amps exhibit a phase reversal when the input\nis driven beyond its linear common-mode range. This condition is most often encountered in noninverting circuits\nwhen the input is driven beyond the specified common-mode voltage range, causing the output to reverse into\nthe opposite rail. The OPA2188 input prevents phase reversal with excessive common-mode voltage. Instead,\nthe output limits into the appropriate rail. This performance is shown in Figure 40.\nFigure 40. No Phase Reversal\nCAPACITIVE LOAD AND STABILITY\nThe dynamic characteristics of the OPA2188 have been optimized for a range of common operating conditions.\nThe combination of low closed-loop gain and high capacitive loads decreases the phase margin of the amplifier\nand can lead to gain peaking or oscillations. As a result, heavier capacitive loads must be isolated from the\noutput. The simplest way to achieve this isolation is to add a small resistor (for example, ROUT equal to 50 \u03a9) in\nseries with the output. Figure 41 and Figure 42 illustrate graphs of small-signal overshoot versus capacitive load\nfor several values of ROUT. Also, refer to the Applications Report, Feedback Plots Define Op Amp AC\nPerformance (SBOA015), available for download from the TI website, for details of analysis techniques and\napplication circuits.\nFigure 41. Small-Signal Overshoot versus Figure 42. Small-Signal Overshoot versus\nCapacitive Load (100-mV Output Step) Capacitive Load (100-mV Output Step)\n16 Copyright \u00a9 2011\u20132012, Texas Instruments Incorporated"
+  },
+  {
+   "page": 16,
+   "text": "5 k/c87 Device\n10 mA max\nV+\nVIN\nVOUT\nIOVERLOAD\nOPA2188\nwww.ti.com.cn ZHCS372B \u2013AUGUST 2011\u2013REVISED SEPTEMBER 2012\nELECTRICAL OVERSTRESS\nDesigners often ask questions about the capability of an operational amplifier to withstand electrical overstress.\nThese questions tend to focus on the device inputs, but may involve the supply voltage pins or even the output\npin. Each of these different pin functions have electrical stress limits determined by the voltage breakdown\ncharacteristics of the particular semiconductor fabrication process and specific circuits connected to the pin.\nAdditionally, internal electrostatic discharge (ESD) protection is built into these circuits to protect them from\naccidental ESD events both before and during product assembly.\nThese ESD protection diodes also provide in-circuit, input overdrive protection, as long as the current is limited to\n10 mA as stated in the Absolute Maximum Ratings. Figure 43 shows how a series input resistor may be added to\nthe driven input to limit the input current. The added resistor contributes thermal noise at the amplifier input and\nits value should be kept to a minimum in noise-sensitive applications.\nFigure 43. Input Current Protection\nAn ESD event produces a short duration, high-voltage pulse that is transformed into a short duration, high-\ncurrent pulse as it discharges through a semiconductor device. The ESD protection circuits are designed to\nprovide a current path around the operational amplifier core to prevent it from being damaged. The energy\nabsorbed by the protection circuitry is then dissipated as heat.\nWhen the operational amplifier connects into a circuit, the ESD protection components are intended to remain\ninactive and not become involved in the application circuit operation. However, circumstances may arise where\nan applied voltage exceeds the operating voltage range of a given pin. Should this condition occur, there is a risk\nthat some of the internal ESD protection circuits may be biased on, and conduct current. Any such current flow\noccurs through ESD cells and rarely involves the absorption device.\nIf there is an uncertainty about the ability of the supply to absorb this current, external zener diodes may be\nadded to the supply pins. The zener voltage must be selected such that the diode does not turn on during normal\noperation.\nHowever, its zener voltage should be low enough so that the zener diode conducts if the supply pin begins to\nrise above the safe operating supply voltage level.\nCopyright \u00a9 2011\u20132012, Texas Instruments Incorporated 17"
+  },
+  {
+   "page": 17,
+   "first_line": "1/2",
+   "chars": 801
+  },
+  {
+   "page": 18,
+   "first_line": "OPA2188",
+   "chars": 452
+  },
+  {
+   "page": 19,
+   "text": "PACKAGE OPTION ADDENDUM\nwww.ti.com 18-Oct-2013\nAddendum-Page 1\nPACKAGING INFORMATION\nOrderable Device Status\n(1)\nPackage Type Package\nDrawing\nPins Package\nQty\nEco Plan\n(2)\nLead/Ball Finish\n(6)\nMSL Peak Temp\n(3)\nOp Temp (\u00b0C) Device Marking\n(4/5)\nSamples\nOPA2188AID ACTIVE SOIC D 8 75 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 105 (2188 ~ OPA2188)\nOPA2188AIDGKR ACTIVE VSSOP DGK 8 2500 Green (RoHS\n& no Sb/Br)\nCU NIPDAU |\nCU NIPDAUAG\nLevel-2-260C-1 YEAR -40 to 105 2188\nOPA2188AIDGKT ACTIVE VSSOP DGK 8 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU |\nCU NIPDAUAG\nLevel-2-260C-1 YEAR -40 to 105 2188\nOPA2188AIDR ACTIVE SOIC D 8 2500 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 105 (2188 ~ OPA2188)\n \n(1) The marketing status values are defined as follows:\nACTIVE: Product device recommended for new designs.\nLIFEBUY: TI has announced that the device will be discontinued, and a lifetime-buy period is in effect.\nNRND: Not recommended for new designs. Device is in production to support existing customers, but TI does not recommend using this part in a new design.\nPREVIEW: Device has been announced but is not in production. Samples may or may not be available.\nOBSOLETE: TI has discontinued the production of the device.\n \n(2) Eco Plan - The planned eco-friendly classification: Pb-Free (RoHS), Pb-Free (RoHS Exempt), or Green (RoHS & no Sb/Br) - please check http://www.ti.com/productcontent for the latest availability\ninformation and additional product content details.\nTBD:  The Pb-Free/Green conversion plan has not been defined.\nPb-Free (RoHS): TI's terms \"Lead-Free\" or \"Pb-Free\" mean semiconductor products that are compatible with the current RoHS requirements for all 6 substances,  including the requirement that\nlead not exceed 0.1% by weight in homogeneous materials. Where designed to be soldered at high temperatures, TI Pb-Free products are suitable for use in specified lead-free processes.\nPb-Free (RoHS Exempt): This component has a RoHS exemption for either 1) lead-based flip-chip solder bumps used between the die and package, or 2) lead-based  die adhesive used between\nthe die and leadframe. The component is otherwise considered Pb-Free (RoHS compatible) as defined above.\nGreen (RoHS & no Sb/Br): TI defines \"Green\" to mean Pb-Free (RoHS compatible), and free of Bromine (Br)  and Antimony (Sb) based flame retardants (Br or Sb do not exceed 0.1% by weight\nin homogeneous material)\n \n(3) MSL, Peak Temp. - The Moisture Sensitivity Level rating according to the JEDEC industry standard classifications, and peak solder temperature.\n \n(4) There may be additional marking, which relates to the logo, the lot trace code information, or the environmental category on the device.\n \n(5) Multiple Device Markings will be inside parentheses. Only one Device Marking contained in parentheses and separated by a \"~\" will appear on a device. If a line is indented then it is a continuation\nof the previous line and the two combined represent the entire Device Marking for that device.\n \n(6) Lead/Ball Finish - Orderable Devices may have multiple material finish options. Finish options are separated by a vertical ruled line. Lead/Ball Finish values may wrap to two lines if the finish\nvalue exceeds the maximum column width.\n "
+  },
+  {
+   "page": 20,
+   "first_line": "PACKAGE OPTION ADDENDUM",
+   "chars": 988
+  },
+  {
+   "page": 21,
+   "text": "TAPE AND REEL INFORMATION\n*All dimensions are nominal\nDevice Package\nType\nPackage\nDrawing\nPins SPQ Reel\nDiameter\n(mm)\nReel\nWidth\nW1 (mm)\nA0\n(mm)\nB0\n(mm)\nK0\n(mm)\nP1\n(mm)\nW\n(mm)\nPin1\nQuadrant\nOPA2188AIDGKR VSSOP DGK 8 2500 330.0 12.4 5.3 3.4 1.4 8.0 12.0 Q1\nOPA2188AIDGKR VSSOP DGK 8 2500 330.0 12.4 5.3 3.4 1.4 8.0 12.0 Q1\nOPA2188AIDGKT VSSOP DGK 8 250 177.8 12.4 5.3 3.4 1.4 8.0 12.0 Q1\nOPA2188AIDGKT VSSOP DGK 8 250 330.0 12.4 5.3 3.4 1.4 8.0 12.0 Q1\nOPA2188AIDR SOIC D 8 2500 330.0 12.4 6.4 5.2 2.1 8.0 12.0 Q1\nPACKAGE MATERIALS INFORMATION\nwww.ti.com 27-Aug-2013\nPack Materials-Page 1"
+  },
+  {
+   "page": 22,
+   "text": "*All dimensions are nominal\nDevice Package Type Package Drawing Pins SPQ Length (mm) Width (mm) Height (mm)\nOPA2188AIDGKR VSSOP DGK 8 2500 366.0 364.0 50.0\nOPA2188AIDGKR VSSOP DGK 8 2500 358.0 335.0 35.0\nOPA2188AIDGKT VSSOP DGK 8 250 223.0 270.0 35.0\nOPA2188AIDGKT VSSOP DGK 8 250 366.0 364.0 50.0\nOPA2188AIDR SOIC D 8 2500 367.0 367.0 35.0\nPACKAGE MATERIALS INFORMATION\nwww.ti.com 27-Aug-2013\nPack Materials-Page 2"
+  },
+  {
+   "page": 23,
+   "first_line": "MECHANICAL DATA",
+   "chars": 616
+  },
+  {
+   "page": 24,
+   "text": "LAND PATTERN DATA\n\nDGK (S\u2014PDSO-G8)\n\nPLASTIC SMALL OUTLINE PACKAGE\n\nExample Board Layout\n\n|\n|\n| (5) 7\n|\n|\n|\nPKG H\n\u00abTT (4,4)\n|\n|\n[ 1 H 4|\u2014-\u2014-\u2014-\u2014\n7 \\ 1\n! NSE |\n| PKG\n} \u00a2\n7\n| Example\n, Non Soldermask Defined Pad\n> ae\n\nExample\nSolder Mask Opening\n\nV [= (0,45) - (See Note E)\n\n(1,45)\n\n| |r Geometry\n\n(See Note C)\n\n| 1\n\nIF (0,05) /\nN All Around ,\n~ WA\n~LL\n\nExample Stencil Openings\nBased on a stencil thickness\nof 127mm (.005inch).\n\n(See Note D)\n\n8X(0,45) =| kK, |-- (0.65) TYP.\n\nell\n8X(1,45)\na\n\nlid\n|\n|\n|\n|\n\nme)\neA --\nro)\n\n4221236/A 11/13\n\nNOTES:\n\nRefer to IPC\u20147525 for other stencil recommendations.\n\nA. All linear dimensions are in millimeters.\n\nB. This drawing is subject to change without notice.\n\nC. Publication IPC\u20147351 is recommended for alternate designs.\n\nD. Laser cutting apertures with trapezoidal walls and also rounding corners will offer better paste release. Customers should\ncontact their board assembly site for stencil design recommendations.\n\nE.\n\nCustomers should contact their board fabrication site for solder mask tolerances between and around signal pads.\n\n43 Texas\nINSTRUMENTS\n\nwww.ti.com\n\n",
+   "ocr": true
+  },
+  {
+   "page": 25,
+   "first_line": "MECHANICAL DATA",
+   "chars": 507
+  },
+  {
+   "page": 26,
+   "text": "LAND PATTERN DATA\n\nPLASTIC SMALL OUTLINE\n\nD (R-PDSO-G8)\nExample Board Layout Stenflote yes\n(Note C)\n\u2014=| -*\u20148x0,55\n\u2014=| p= 6x1,27\n| [~\u20146\" ,27\nee 6x1.50 TTPO\n5,40 5,40\naN\nrete EHH\n| N27\ni\n|\n|\nj Example\n1 Non Soldermask Defined Pad Example\nPad Geometry\n(See Note C)\nH i Example\n| 1 _ Solder Mask Opening\n\\ j (See Note E)\n0,07 !\n, All Around /\n\\, A\n\\ L\nee - =-\n4211283-2/E 08/12\nNOTES: A. All linear dimensions are in millimeters.\nB. This drawing is subject to change without notice.\nC. Publication IPC\u20147351 is recommended for alternate designs.\nD. Laser cutting apertures with trapezoidal walls and also rounding corners will offer better paste release. Customers should\ncontact their board assembly site for stencil design recommendations. Refer to IPC-7525 for other stencil recommendations.\nE. Customers should contact their board fabrication site for solder mask tolerances between and around signal pads.\n\nWB Texas\nINSTRUMENTS\n\nwww.ti.com\n",
+   "ocr": true
+  },
+  {
+   "page": 27,
+   "first_line": "\u91cd\u91cd\u8981\u8981\u58f0\u58f0\u660e\u660e",
+   "chars": 2231
+  }
+ ],
+ "schema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hwde datasheet extraction",
+  "type": "object",
+  "required": [
+   "mpn",
+   "pinout"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "mpn": {
+    "type": "string",
+    "minLength": 1
+   },
+   "lcsc": {
+    "type": "string"
+   },
+   "package": {
+    "type": "string"
+   },
+   "description": {
+    "type": "string"
+   },
+   "operating_temp_c": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "minItems": 2,
+    "maxItems": 2
+   },
+   "operating_temp_source": {
+    "type": "string"
+   },
+   "output_voltage": {
+    "type": "number",
+    "exclusiveMinimum": 0
+   },
+   "pinout": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pin",
+      "name",
+      "type"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1
+      },
+      "type": {
+       "type": "string",
+       "enum": [
+        "power_in",
+        "power_out",
+        "ground",
+        "input",
+        "output",
+        "bidirectional",
+        "passive",
+        "analog",
+        "clock",
+        "nc",
+        "open_collector",
+        "tristate",
+        "unspecified"
+       ]
+      },
+      "notes": {
+       "type": "string"
+      },
+      "self_driven": {
+       "type": "boolean"
+      },
+      "internal_v": {
+       "type": "number"
+      },
+      "supply": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "decoupling": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "value": {
+       "type": "string",
+       "minLength": 1
+      },
+      "placement": {
+       "type": "string"
+      },
+      "notes": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "land_pattern": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "pad_count"
+    ],
+    "properties": {
+     "package": {
+      "type": "string"
+     },
+     "pad_count": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "pitch_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "pitches_mm": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "pads",
+        "pitch_mm"
+       ],
+       "properties": {
+        "pads": {
+         "oneOf": [
+          {
+           "type": "string",
+           "minLength": 1
+          },
+          {
+           "type": "array",
+           "minItems": 2,
+           "items": {
+            "type": "string"
+           }
+          }
+         ]
+        },
+        "pitch_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      }
+     },
+     "pads": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "number",
+        "at_mm"
+       ],
+       "properties": {
+        "number": {
+         "type": "string",
+         "minLength": 1
+        },
+        "at_mm": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "size_mm": {
+         "type": "array",
+         "items": {
+          "oneOf": [
+           {
+            "type": "number",
+            "minimum": 0
+           },
+           {
+            "type": "array",
+            "items": {
+             "type": "number",
+             "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "source": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "pads_source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     },
+     "numbering": {
+      "enum": [
+       "ccw_top"
+      ]
+     },
+     "pad_size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "row_spacing_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "gap_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_length_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_width_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "drill_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "annulus_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "courtyard_excess_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "courtyard_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "wire_entry_local": {
+      "type": "string",
+      "enum": [
+       "+X",
+       "-X",
+       "+Y",
+       "-Y"
+      ],
+      "description": "connector wire/cable entry direction in footprint-local coords (KiCad y down)"
+     },
+     "pin1": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]{0,7}$",
+      "description": "pad or ball name that is pin 1 (default '1'; 'A1' on a ball grid, even when that ball is depopulated). A name, not a description: put where pin 1 is in notes"
+     },
+     "notes": {
+      "type": "string"
+     }
+    }
+   },
+   "exposed_pad": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "present": {
+      "type": "boolean"
+     },
+     "connect_to": {
+      "type": "string"
+     },
+     "thermal_vias": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     }
+    },
+    "required": [
+     "present"
+    ]
+   },
+   "mechanical": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "pins": {
+      "type": "array",
+      "description": "THT leads: which pads they go through and their cross-section",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "pads": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "pad numbers (default: every numbered plated hole)"
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "the drawing's recommended finished hole"
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "entry": {
+      "type": "object",
+      "description": "a horizontal connector's mating end, read by check_mating for its mouth direction (#952)",
+      "additionalProperties": false,
+      "required": [
+       "contacts_at"
+      ],
+      "properties": {
+       "contacts_at": {
+        "enum": [
+         "back",
+         "mouth"
+        ],
+        "description": "which end of the housing the contact tails (the signal pads) are at, from the drawing: back (most connectors) or mouth (Molex 104031 inner-lead microSD, many push-push card sockets)"
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "posts": {
+      "type": "array",
+      "description": "locating posts / bosses / snap pegs that need their own (usually unplated) holes",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "count"
+       ],
+       "properties": {
+        "count": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "overhang_mm"
+      ],
+      "description": "where the drawing puts the PCB edge",
+      "properties": {
+       "overhang_mm": {
+        "type": "number",
+        "description": "how far the body's front stands past the PCB edge line (negative: set back behind it)"
+       },
+       "tol_mm": {
+        "type": "number",
+        "minimum": 0
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     }
+    }
+   },
+   "layout_notes": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "abs_max": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "param",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "param": {
+       "type": "string"
+      },
+      "value": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "unit": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_ratings": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "voltage",
+        "current",
+        "power"
+       ]
+      },
+      "level": {
+       "type": "string",
+       "enum": [
+        "abs_max",
+        "recommended"
+       ]
+      },
+      "min": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "max": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "ref": {
+       "type": "string"
+      },
+      "source": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_requirements": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "id",
+      "pin",
+      "to",
+      "kinds",
+      "source"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "minLength": 1
+      },
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "to": {
+       "type": "string",
+       "minLength": 1
+      },
+      "kinds": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string",
+        "enum": [
+         "C",
+         "L",
+         "R"
+        ]
+       }
+      },
+      "value": {
+       "type": "string"
+      },
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      },
+      "when": {
+       "type": "string",
+       "enum": [
+        "connected"
+       ]
+      },
+      "source": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "source_pdf": {
+    "type": "string"
+   },
+   "layout_implications": {
+    "type": "object"
+   }
+  }
+ },
+ "template": {
+  "mpn": "",
+  "lcsc": "",
+  "package": "",
+  "pinout": [
+   {
+    "pin": "1",
+    "name": "",
+    "type": "unspecified"
+   }
+  ],
+  "decoupling": [],
+  "pin_requirements": [],
+  "land_pattern": {
+   "pad_count": 0
+  },
+  "layout_notes": [],
+  "abs_max": []
+ },
+ "note": "Fill the template from text_by_page and the PDF pages, then re-run with --validate. Pages without schema-relevant keywords are stubs {page, first_line, chars} - read those PDF pages directly if needed, or re-run with --full-text. If text_chars is ~0 the PDF is image-only; read the rendered pages directly (--render DIR writes them as PNGs, OCR'd when tesseract is installed). Read the mechanical drawing into `mechanical` (pin and post cross-sections, where the PCB edge falls) for check_connector_fit, and for a side-entry connector which end the contact tails are at (mechanical.entry.contacts_at) for check_mating.",
+ "rendered": {
+  "renderer": "/usr/bin/pdftoppm",
+  "ocr": "/usr/bin/tesseract",
+  "dir": "parts/C17271.pages",
+  "rendered": [
+   {
+    "page": 19,
+    "why": "keyword",
+    "png": "parts/C17271.pages/page-020.png"
+   },
+   {
+    "page": 21,
+    "why": "keyword",
+    "png": "parts/C17271.pages/page-022.png"
+   },
+   {
+    "page": 22,
+    "why": "keyword",
+    "png": "parts/C17271.pages/page-023.png"
+   },
+   {
+    "page": 23,
+    "why": "image_only",
+    "png": "parts/C17271.pages/page-024.png",
+    "ocr_chars": 616
+   },
+   {
+    "page": 24,
+    "why": "image_only",
+    "png": "parts/C17271.pages/page-025.png",
+    "ocr_chars": 1108
+   },
+   {
+    "page": 25,
+    "why": "image_only",
+    "png": "parts/C17271.pages/page-026.png",
+    "ocr_chars": 507
+   },
+   {
+    "page": 26,
+    "why": "image_only",
+    "png": "parts/C17271.pages/page-027.png",
+    "ocr_chars": 940
+   }
+  ],
+  "pages": [
+   {
+    "page": 19,
+    "why": "keyword",
+    "words": [
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 21,
+    "why": "keyword",
+    "words": [
+     "dimension",
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 22,
+    "why": "keyword",
+    "words": [
+     "dimension",
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 23,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 24,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 25,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 26,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   }
+  ],
+  "note": "No page names a land pattern or a package drawing: found the 3 pages with a general word (panel, hole, dimension, mounting, drawing, footprint). --part OPA2188AIDR: rendered only the 3 pages naming it, of 3."
+ }
+}

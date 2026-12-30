@@ -1,0 +1,1105 @@
+{
+ "script": "datasheet_extract",
+ "status": "extracted",
+ "source_pdf": "parts/datasheets/C48263.pdf",
+ "lcsc": "C48263",
+ "n_pages": 71,
+ "text_chars": 166605,
+ "pages_trimmed": 33,
+ "text_by_page": [
+  {
+   "page": 0,
+   "text": "3.3 V\n3.3 V\nThermocouple\n0.1 /c50F\n3.3 V\n0.1 /c50F\nLow Drift \nOscillator\nReference \nMux\nPrecision \nTemp Sensor\nAIN0\nAIN1\nAIN2\nAIN3\nSCLK\nCS\nAVDD\nAVSS\nDOUT/DRDY\nDIN\nADS1220\nDRDY\nDGND\nREFP0 REFN0\nInternal \nReference\nCLK\n10 /c1dA to\n1.5 mA\nMux\nDVDD\nPGA 24-bit\n/cfb/c08/c03ADC\nDigital Filter \nand \nSPI \nInterface\nIsothermal \nBlock\nProduct\nFolder\nSample &\nBuy\nT echnical\nDocuments\nTools &\nSoftware\nSupport &\nCommunity\nReference\nDesign\nADS1220\nSBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015\nADS1220Low-Power,Low-Noise,24-Bit,ADCforSmall-SignalSensors\n1 Features 3 Description\nThe ADS1220 is a precision, 24-bit, analog-to-digital\n1\u2022 Low Current Consumption:\nconverter (ADC) that offers many integrated featuresAs Low as 120 \u03bcA (typ) in Duty-Cycle Mode to reduce system cost and component count in\u2022 Wide Supply Range: 2.3 V to 5.5 V applications measuring small sensor signals. The\n\u2022 Programmable Gain: 1 V/V to 128 V/V device features two differential or four single-ended\ninputs through a flexible input multiplexer (MUX), a\u2022 Programmable Data Rates: Up to 2 kSPS\nlow-noise, programmable gain amplifier (PGA), two\u2022 Up to 20-Bits Effective Resolution programmable excitation current sources, a voltage\n\u2022 Simultaneous 50-Hz and 60-Hz Rejection at reference, an oscillator, a low-side switch, and a\n20 SPS with Single-Cycle Settling Digital Filter precision temperature sensor.\n\u2022 Two Differential or Four Single-Ended Inputs The device can perform conversions at data rates up\n\u2022 Dual Matched Programmable Current Sources: to 2000 samples-per-second (SPS) with single-cycle\nsettling. At 20 SPS, the digital filter offers10 \u03bcA to 1.5 mA\nsimultaneous 50-Hz and 60-Hz rejection for noisy\u2022 Internal 2.048-V Reference: 5 ppm/\u00b0C (typ) Drift industrial applications. The internal PGA offers gains\u2022 Internal 2% Accurate Oscillator up to 128 V/V. This PGA makes the ADS1220 ideally-\n\u2022 Internal Temperature Sensor: suited for applications measuring small sensor\nsignals, such as resistance temperature detectors0.5\u00b0C (typ) Accuracy\n(RTDs), thermocouples, thermistors, and resistive\u2022 SPI\u2122 -Compatible Interface (Mode 1) bridge sensors. The device supports measurements\u2022 Package: 3.5-mm \u00d7 3.5-mm \u00d7 0.9-mm VQFN of pseudo- or fully-differential signals when using the\nPGA. Alternatively, the device can be configured to\n2 Applications bypass the internal PGA while still providing high\ninput impedance and gains up to 4 V/V, allowing for\u2022 Temperature Sensor Measurements:\nsingle-ended measurements.\u2013 Thermistors\nPower consumption is as low as 120 \u00b5A when\u2013 Thermocouples operating in duty-cycle mode with the PGA disabled.\u2013 Resistance Temperature Detectors (RTDs): The ADS1220 is offered in a leadless VQFN-16 or a2-, 3-, or 4-Wire Types TSSOP-16 package and is specified over a\ntemperature range of \u201340\u00b0C to +125\u00b0C.\u2022 Resistive Bridge Sensor Measurements:\n\u2013 Pressure Sensors Device Information(1)\n\u2013 Strain Gauges PART NUMBER PACKAGE BODY SIZE (NOM)\n\u2013 Weigh Scales VQFN (16) 3.50 mm \u00d7 3.50 mm\nADS1220\u2022 Portable Instrumentation TSSOP (16) 5.00 mm \u00d7 4.40 mm\n\u2022 Factory Automation and Process Control (1) For all available packages, see the orderable addendum at\nthe end of the data sheet.\nK-Type Thermocouple Measurement\n1\nAn IMPORTANT NOTICE at the end of this data sheet addresses availability, warranty, changes, use in safety-critical applications,\nintellectual property matters and other important disclaimers. UNLESS OTHERWISE NOTED, this document contains PRODUCTION\nDATA."
+  },
+  {
+   "page": 1,
+   "text": "ADS1220\nSBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015 www.ti.com\nTable of Contents\n8.3 Feature Description................................................. 191 Features .................................................................. 1\n8.4 Device Functional Modes........................................ 312 Applications ........................................................... 1\n8.5 Programming........................................................... 333 Description ............................................................. 1\n8.6 Register Map........................................................... 384 Revision History..................................................... 2\n9 Application and Implementation ........................ 435 Pin Configuration and Functions ......................... 3\n9.1 Application Information............................................ 436 Specifications......................................................... 4 9.2 Typical Applications ................................................ 486.1 Absolute Maximum Ratings ...................................... 4\n10 Power-Supply Recommendations ..................... 586.2 ESD Ratings.............................................................. 4\n10.1 Power-Supply Sequencing.................................... 586.3 Recommended Operating Conditions....................... 5\n10.2 Power-Supply Decoupling..................................... 586.4 Thermal Information .................................................. 5\n11 Layout................................................................... 596.5 Electrical Characteristics........................................... 6\n11.1 Layout Guidelines ................................................. 596.6 SPI Timing Requirements ......................................... 8\n11.2 Layout Example .................................................... 606.7 SPI Switching Characteristics ................................... 8\n12 Device and Documentation Support ................. 616.8 Typical Characteristics .............................................. 9\n12.1 Documentation Support ........................................ 617 Parameter Measurement Information ................ 15\n12.2 Trademarks ........................................................... 617.1 Noise Performance ................................................. 15\n12.3 Electrostatic Discharge Caution ............................ 618 Detailed Description ............................................ 18\n12.4 Glossary ................................................................ 618.1 Overview ................................................................. 18\n13 Mechanical, Packaging, and Orderable8.2 Functional Block Diagram ....................................... 18\nInformation ........................................................... 61\n4 Revision History\nNOTE: Page numbers for previous revisions may differ from page numbers in the current version.\nChanges from Revision A (July 2013) to Revision B Page\n\u2022 Added TI Design, Device Information, ESD Ratings, Recommended Operating Conditions, and Switching\nCharacteristics tables and Application and Implementation, Power Supply Recommendations, Layout, Device and\nDocumentation Support, and Mechanical, Packaging, and Orderable Information sections ................................................. 1\n\u2022 Changed document title, QFN to VQFN throughout document, Features, Applications, Description, Pin Configuration\nand Functions, Parameter Measurement Information, Feature Description, Device Functional Modes, Programming,\nand Register Map sections, and front-page figure ................................................................................................................. 1\n\u2022 Deleted Product Family table ................................................................................................................................................ 3\n\u2022 Changed format of Absolute Maximum Ratings table, added minimum junction temperature specification, changed\ninput current parameter name, and removed momentary input current specification ............................................................ 4\n\u2022 Changed Analog Inputs and Voltage Reference Inputs sections (specification values were not changed) and added\nInternal Oscillator section to Electrical Characteristics table.................................................................................................. 6\n\u2022 Changed System Performance section: changed VIO parameter name and added PGA disabled row to Offset drift,\nGain error, and Gain drift parameters in System Performance section of Electrical Characteristics table............................ 6\n\u2022 Changed Internal Voltage Reference section: changed Reference drift parameter maximum specification and added\nLong-term drift parameter in Electrical Characteristics table.................................................................................................. 6\n\u2022 Deleted Clock Sources section and changed Temperature Sensor and Power Supply sections (specification values\nwere not changed) in Electrical Characteristics table............................................................................................................. 7\n\u2022 Changed Digital Inputs/Outputs section, VIL parameter minimum specification in Electrical Characteristics table ............... 7\n\u2022 Changed SPI Timing Requirements and Figure 1 (specification values were not changed), added SPI Switching\nCharacteristics and Figure 2 .................................................................................................................................................. 8\n\u2022 Changed format of Typical Characteristics section (actual curves did not change) .............................................................. 9\nChanges from Original (May 2013) to Revision A Page\n\u2022 Changed document status to Mixed Status; pre-RTM changes made throughout ................................................................ 1\n2 Submit Documentation Feedback Copyright \u00a9 2013\u20132015, Texas Instruments Incorporated\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 2,
+   "text": "16 15 14 13\n12\n11\n10\n9\n1\n2\n3\n4\n5 6 7 8\nCLK\nDGND\nAVSS\nAIN3/REFN1\nAIN2\nREFN0\nREFP0\nAIN1\nAIN0/REFP1\nAVDD\nDVDD\nDRDY\nDOUT/DRDY\nDIN\nSCLK\nCS\nThermal Pad\nDOUT/DRDY\n16\n15\n14\n13\n12\n11\n10\n9\n1\n2\n3\n4\n5\n6\n7\n8\nCLK\nDGND\nAVSS\nAIN3/REFN1\nAIN2\nREFN0 REFP0\nAIN1\nAIN0/REFP1\nAVDD\nDVDD\nDRDY\nDOUT/DRDY\nDINSCLK\nCS\nADS1220\nwww.ti.com SBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015\n5 Pin Configuration and Functions\nRVA Package PW Package\nVQFN-16 TSSOP-16\n(Top View) (Top View)\nPin Functions\nPIN\nNO. ANALOG OR DIGITAL\nNAME RVA PW INPUT/OUTPUT DESCRIPTION\nAnalog input 0, positive reference input 1.AIN0/REFP1 9 11 Analog input Leave unconnected or tie to AVDD if not used.\nAnalog input 1.AIN1 8 10 Analog input Leave unconnected or tie to AVDD if not used.\nAnalog input 2.AIN2 5 7 Analog input Leave unconnected or tie to AVDD if not used.\nAnalog input 3, negative reference input 1.\nAIN3/REFN1 4 6 Analog input Internal low-side power switch connected between AIN3/REFN1 and AVSS.\nLeave unconnected or tie to AVDD if not used.\nAVDD 10 12 Analog Positive analog power supply\nAVSS 3 5 Analog Negative analog power supply\nCLK 1 3 Digital input External clock source pin. Connect to DGND if not used.\nCS 16 2 Digital input Chip select; active low. Connect to DGND if not used.\nDGND 2 4 Digital Digital ground\nDIN 14 16 Digital input Serial data input\nDOUT/DRDY 13 15 Digital output Serial data output combined with data ready; active low\nData ready, active low.DRDY 12 14 Digital output Leave unconnected or tie to DVDD using a weak pull-up resistor if not used.\nDVDD 11 13 Digital Positive digital power supply\nNegative reference input 0.REFN0 6 8 Analog input Leave unconnected or tie to AVDD if not used.\nPositive reference input 0.REFP0 7 9 Analog input Leave unconnected or tie to AVDD if not used.\nSCLK 15 1 Digital input Serial clock input\nThermal pad \u2014 \u2014 Thermal power pad. Do not connect or only connect to AVSS.\nCopyright \u00a9 2013\u20132015, Texas Instruments Incorporated Submit Documentation Feedback 3\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 3,
+   "text": "ADS1220\nSBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015 www.ti.com\n6 Specifications\n6.1 Absolute Maximum Ratings (1)\nMIN MAX UNIT\nAVDD to AVSS \u20130.3 7 V\nDVDD to DGND \u20130.3 7 V\nAVSS to DGND \u20132.8 0.3 V\nAnalog input voltage AIN0/REFP1, AIN1, AIN2, AIN3/REFN1, REFP0, REFN0 AVSS \u2013 0.3 AVDD + 0.3 V\nDigital input voltage CS, SCLK, DIN, DOUT/DRDY, DRDY, CLK DGND \u2013 0.3 DVDD + 0.3 V\nInput current, continuous, any pin except power supply pins \u201310 10 mA\nJunction temperature, TJ \u201340 150 \u00b0C\nStorage temperature, Tstg \u201360 150 \u00b0C\n(1) Stresses beyond those listed under Absolute Maximum Ratings may cause permanent damage to the device. These are stress ratings\nonly, which do not imply functional operation of the device at these or any other conditions beyond those indicated under Recommended\nOperating Conditions. Exposure to absolute-maximum-rated conditions for extended periods may affect device reliability.\n6.2 ESD Ratings\nVALUE UNIT\nHuman-body model (HBM), \u00b12000per ANSI/ESDA/JEDEC JS-001 (1)\nV(ESD) Electrostatic discharge V\nCharged-device model (CDM), \u00b1500per JEDEC specification JESD22-C101 (2)\n(1) JEDEC document JEP155 states that 500-V HBM allows safe manufacturing with a standard ESD control process.\n(2) JEDEC document JEP157 states that 250-V CDM allows safe manufacturing with a standard ESD control process.\n4 Submit Documentation Feedback Copyright \u00a9 2013\u20132015, Texas Instruments Incorporated\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 4,
+   "text": "ADS1220\nwww.ti.com SBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015\n6.3 Recommended Operating Conditions\nover operating ambient temperature range (unless otherwise noted)\nMIN NOM MAX UNIT\nPOWER SUPPLY\nAVDD to AVSS 2.3 5.5 V\nUnipolar analog power supply\nAVSS to DGND \u20130.1 0 0.1 V\nAVDD to DGND 2.3 2.5 2.75 V\nBipolar analog power supply\nAVSS to DGND \u20132.75 \u20132.5 \u20132.3 V\nDigital power supply DVDD to DGND 2.3 5.5 V\nANALOG INPUTS (1)\nVIN Differential input voltage VIN = V(AINP) \u2013 V(AINN)\n(2) \u2013Vref / Gain Vref / Gain V\nPGA disabled, gain = 1 to 4 AVSS \u2013 0.1 AVDD + 0.1 V\nV(AINx) Absolute input voltage\nPGA enabled, gain = 1 to 128 See the Low-Noise PGA section\nPGA disabled, gain = 1 to 4 AVSS \u2013 0.1 AVDD + 0.1 V\nVCM Common-mode input voltage\nPGA enabled, gain = 1 to 128 See the Low-Noise PGA section\nVOLTAGE REFERENCE INPUTS (3)\nVref Differential reference input voltage Vref = V(REFPx) \u2013 V(REFNx) 0.75 2.5 AVDD V\nV(REFNx) Absolute negative reference voltage AVSS \u2013 0.1 V(REFPx) \u2013 0.75 V\nV(REFPx) Absolute positive reference voltage V(REFNx) + 0.75 AVDD + 0.1 V\nEXTERNAL CLOCK SOURCE\nf(CLK) External clock frequency 0.5 4.096 4.5 MHz\nDuty cycle 40% 60%\nDIGITAL INPUTS\nInput voltage DGND DVDD V\nTEMPERATURE RANGE\nTA Operating ambient temperature \u201340 125 \u00b0C\n(1) AINP and AINN denote the positive and negative inputs of the PGA. AINx denotes one of the four available analog inputs.\nPGA disabled means the low-noise PGA is powered down and bypassed. Gains of 1, 2, and 4 are still possible in this case.\nSee the Bypassing the PGA section for more information.\n(2) Excluding the effects of offset and gain error.\nLimited to \u00b1[(AVDD \u2013 AVSS) \u2013 0.4 V] / Gain, when the PGA is enabled.\n(3) REFPx and REFNx denote one of two available differential reference input pairs.\n6.4 Thermal Information\nADS1220\nTHERMAL METRIC (1) VQFN (RVA) TSSOP (PW) UNIT\n16 PINS 16 PINS\nR\u03b8JA Junction-to-ambient thermal resistance 43.4 99.5\nR\u03b8JC(top) Junction-to-case (top) thermal resistance 47.3 35.2\nR\u03b8JB Junction-to-board thermal resistance 18.4 44.3\n\u00b0C/W\n\u03c8JT Junction-to-top characterization parameter 0.6 2.4\n\u03c8JB Junction-to-board characterization parameter 18.4 43.8\nR\u03b8JC(bot) Junction-to-case (bottom) thermal resistance 2.0 n/a\n(1) For more information about traditional and new thermal metrics, see the IC Package Thermal Metrics application report, SPRA953.\nCopyright \u00a9 2013\u20132015, Texas Instruments Incorporated Submit Documentation Feedback 5\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 5,
+   "text": "ADS1220\nSBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015 www.ti.com\n6.5 Electrical Characteristics\nMinimum and maximum specifications apply from TA = \u201340\u00b0C to +125\u00b0C. Typical specifications are at TA = 25\u00b0C.\nAll specifications are at AVDD = 3.3 V, AVSS = 0 V, DVDD = 3.3 V, PGA enabled, DR = 20 SPS, and external Vref = 2.5 V\n(unless otherwise noted). (1)\nPARAMETER TEST CONDITIONS MIN TYP MAX UNIT\nANALOG INPUTS\nAbsolute input current See the Typical Characteristics\nDifferential input current See the Typical Characteristics\nSYSTEM PERFORMANCE\nResolution (no missing codes) 24 Bits\nNormal mode 20, 45, 90, 175, 330, 600, 1000 SPS\nDR Data rate Duty-cycle mode 5, 11.25, 22.5, 44, 82.5, 150, 250 SPS\nTurbo mode 40, 90, 180, 350, 660, 1200, 2000 SPS\nNoise (input-referred) See the Noise Performance section\nINL Integral nonlinearity Gain = 1 to 128, VCM = 0.5 AVDD, best fit (2) -15 \u00b16 15 ppmFSR\nPGA disabled, gain = 1 to 4, differential inputs \u00b14 \u00b5V\nVIO Input offset voltage Gain = 1, differential inputs, TA = 25\u00b0C \u201330 \u00b14 30 \u00b5V\nGain = 2 to 128, differential inputs \u00b14 \u00b5V\nPGA disabled, gain = 1 to 4 0.25 \u00b5V/\u00b0C\nOffset drift Gain = 1 to 128, TA = \u201340\u00b0C to +85\u00b0C (2) 0.08 0.3 \u00b5V/\u00b0C\nGain = 1 to 128 0.25 \u00b5V/\u00b0C\nOffset match Match between any two inputs \u00b120 \u00b5V\nPGA disabled, gain = 1 to 4 \u00b10.015%\nGain error\nGain = 1 to 128, TA = 25\u00b0C \u20130.1% \u00b10.015% 0.1%\nPGA disabled, gain = 1 to 4 1 ppm/\u00b0C\nGain drift\nGain = 1 to 128 (2) 1 4 ppm/\u00b0C\n50 Hz \u00b13%, DR = 20 SPS, external CLK, 105 dB50/60 bit = 10\n60 Hz \u00b13%, DR = 20 SPS, external CLK,NMRR Normal-mode rejection ratio (2) 105 dB50/60 bit = 11\n50 Hz or 60 Hz \u00b13%, DR = 20 SPS, 90 dBexternal CLK, 50/60 bit = 01\nAt dc, gain = 1 90 105 dB\nCMRR Common-mode rejection ratio f(CM) = 50 Hz, DR = 2000 SPS (2) 95 115 dB\nf(CM) = 60 Hz, DR = 2000 SPS (2) 95 115 dB\nAVDD at dc, VCM = 0.5 AVDD, gain = 1 80 105 dB\nPSRR Power-supply rejection ratio\nDVDD at dc, VCM = 0.5 AVDD, gain = 1 (2) 100 115 dB\nINTERNAL VOLTAGE REFERENCE\nInitial accuracy TA = 25\u00b0C 2.045 2.048 2.051 V\nReference drift (2) 5 30 ppm/\u00b0C\nLong-term drift 1000 hours 110 ppm\nVOLTAGE REFERENCE INPUTS\nReference input current REFP0 = Vref, REFN0 = AVSS \u00b110 nA\nINTERNAL OSCILLATOR\nInternal oscillator accuracy Normal mode \u20132% \u00b11% 2%\n(1) PGA disabled means the low-noise PGA is powered down and bypassed. Gains of 1, 2, and 4 are still possible in this case.\nSee the Bypassing the PGA section for more information.\n(2) Minimum and maximum values are ensured by design and characterization data.\n6 Submit Documentation Feedback Copyright \u00a9 2013\u20132015, Texas Instruments Incorporated\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 6,
+   "first_line": "ADS1220",
+   "chars": 2589
+  },
+  {
+   "page": 7,
+   "first_line": "Hi-ZHi-Z",
+   "chars": 2025
+  },
+  {
+   "page": 8,
+   "first_line": "/cb115",
+   "chars": 1632
+  },
+  {
+   "page": 9,
+   "first_line": "/cb11.00",
+   "chars": 1682
+  },
+  {
+   "page": 10,
+   "first_line": "/cb160",
+   "chars": 2006
+  },
+  {
+   "page": 11,
+   "first_line": "/cb160",
+   "chars": 2012
+  },
+  {
+   "page": 12,
+   "first_line": "0",
+   "chars": 1569
+  },
+  {
+   "page": 13,
+   "first_line": "0",
+   "chars": 1268
+  },
+  {
+   "page": 14,
+   "first_line": "ADS1220",
+   "chars": 4157
+  },
+  {
+   "page": 15,
+   "first_line": "ADS1220",
+   "chars": 3084
+  },
+  {
+   "page": 16,
+   "first_line": "ADS1220",
+   "chars": 1178
+  },
+  {
+   "page": 17,
+   "text": "AINP\nAINN\nLow Drift \nOscillator\nReference \nMux\nPrecision \nTemp Sensor\nAIN0/REFP1\nAIN1\nAIN2\nAIN3/REFN1\nSCLK\nCS\nAVDD\nAVSS\nDOUT/DRDY\nDIN\nDevice\nDRDY\nDGND\nREFP0 REFN0\nInternal \nReference\nCLK\n10 /c1dA to\n1.5 mA\nMux\nDVDD\nPGA 24-bit\n/cfb/c08/c03ADC\nDigital Filter \nand \nSPI \nInterface\nADS1220\nSBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015 www.ti.com\n8 Detailed Description\n8.1 Overview\nThe ADS1220 is a small, low-power, 24-bit, \u0394\u03a3 ADC that offers many integrated features to reduce system cost\nand component count in applications measuring small sensor signals.\nIn addition to the \u0394\u03a3 ADC core and single-cycle settling digital filter, the device offers a low-noise, high input\nimpedance, programmable gain amplifier (PGA), an internal voltage reference, and a clock oscillator. The device\nalso integrates a highly linear and accurate temperature sensor as well as two matched programmable current\nsources (IDACs) for sensor excitation. All of these features are intended to reduce the required external circuitry\nin typical sensor applications and improve overall system performance. An additional low-side power switch\neases the design of low-power bridge sensor applications. The device is fully configured through four registers\nand controlled by six commands through a mode 1 SPI-compatible interface. The Functional Block Diagram\nsection shows the device functional block diagram.\nThe ADS1220 ADC measures a differential signal, VIN, which is the difference in voltage between nodes AINP\nand AINN. The converter core consists of a differential, switched-capacitor, \u0394\u03a3 modulator followed by a digital\nfilter. The digital filter receives a high-speed bitstream from the modulator and outputs a code proportional to the\ninput voltage. This architecture results in a very strong attenuation of any common-mode signal.\nThe device has two available conversion modes: single-shot and continuous conversion mode. In single-shot\nmode, the ADC performs one conversion of the input signal upon request and stores the value in an internal data\nbuffer. The device then enters a low-power state to save power. Single-shot mode is intended to provide\nsignificant power savings in systems that require only periodic conversions, or when there are long idle periods\nbetween conversions. In continuous conversion mode, the ADC automatically begins a conversion of the input\nsignal as soon as the previous conversion is completed. New data are available at the programmed data rate.\nData can be read at any time without concern of data corruption and always reflect the most recently completed\nconversion.\n8.2 Functional Block Diagram\n18 Submit Documentation Feedback Copyright \u00a9 2013\u20132015, Texas Instruments Incorporated\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 18,
+   "text": "AVDD\nBurnout Current Source (10 \u00b5A)\nAVSS\nBurnout Current Source (10 \u00b5A)\nTo ADC\nAINP\nAINN\nAIN0/REFP1\nAIN1\nAVSS\nAVDD AVSS\nAVDD AVSS\nAIN2\nAIN3/REFN1\nAVDD AVSS\nAVDD AVSS\nREFP0\nREFN0\nAVDD AVSS\nAVDD AVSS\nAVDD AVDD\nIDAC1 IDAC2\nSystem Monitors\n(V(REFPx) /cb1 V(REFNx)) / 4\n(AVDD /cb1 AVSS) / 4\n(AVDD + AVSS) / 2\nPGA\nADS1220\nwww.ti.com SBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015\n8.3 Feature Description\n8.3.1 Multiplexer\nThe device contains a very flexible input multiplexer, as shown in Figure 38. Either four single-ended signals, two\ndifferential signals, or a combination of two single-ended signals and one differential signal can be measured.\nThe multiplexer is configured by four bits (MUX[3:0]) in the configuration register. When single-ended signals are\nmeasured, the negative ADC input (AINN) is internally connected to AVSS by a switch within the multiplexer. For\nsystem-monitoring purposes, the analog supply (AVDD \u2013 AVSS) / 4 or the currently-selected external reference\nvoltage (V(REFPx) \u2013 V(REFNx)) / 4 can be selected as inputs to the ADC. The multiplexer also offers the possibility to\nroute any of the two programmable current sources to any analog input (AINx) or to any dedicated reference pin\n(REFP0, REFN0).\nFigure 38. Analog Input Multiplexer\nElectrostatic discharge (ESD) diodes to AVDD and AVSS protect the inputs. To prevent the ESD diodes from\nturning on, the absolute voltage on any input must stay within the range provided by Equation 4:\nAVSS \u2013 0.3 V < V(AINx) < AVDD + 0.3 V (4)\nIf the voltages on the input pins have any potential to violate these conditions, external Schottky clamp diodes or\nseries resistors may be required to limit the input current to safe values (see the Absolute Maximum Ratings\ntable). Overdriving an unused input on the device may affect conversions taking place on other input pins. If any\noverdrive on unused inputs is possible, TI recommends clamping the signal with external Schottky diodes.\nCopyright \u00a9 2013\u20132015, Texas Instruments Incorporated Submit Documentation Feedback 19\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 19,
+   "first_line": "AINP",
+   "chars": 1489
+  },
+  {
+   "page": 20,
+   "first_line": "AINP",
+   "chars": 2446
+  },
+  {
+   "page": 21,
+   "first_line": "V(AINP) = 1.05 V",
+   "chars": 2224
+  },
+  {
+   "page": 22,
+   "text": "0 V\n1.0 V\nAINP\nAINN\n100 mVVCM\n0 V\n1.0 V\nAINP\nAINN\n100 mVVCM\nADS1220\nwww.ti.com SBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015\nIn contrast, the signal of an RTD is of a pseudo-differential nature (if implemented as shown in the RTD\nMeasurement section), where the negative input is held at a constant voltage other than 0 V and only the voltage\non the positive input changes. When a pseudo-differential signal must be measured, the negative input in this\nexample must be biased at a voltage between 0.95 V and 2.25 V. The positive input can then swing up to\nVIN (MAX) = 100 mV above the negative input. Note that in this case the common-mode voltage changes at the\nsame time the voltage on the positive input changes. That is, while the input signal swings between 0 V \u2264 VIN \u2264\nVIN (MAX), the common-mode voltage swings between V(AINN) \u2264 VCM \u2264 V(AINN) + \u00bd VIN (MAX). Satisfying the\ncommon-mode voltage requirements for the maximum input voltage VIN (MAX) ensures the requirements are met\nthroughout the entire signal range.\nFigure 44 and Figure 45 show examples of both fully-differential and pseudo-differential signals, respectively.\nFigure 44. Fully-Differential Input Signal Figure 45. Pseudo-Differential Input Signal\nNOTE\nRemember, common-mode voltage requirements with PGA enabled (Equation 13 to\nEquation 15) are as follows:\n\u2022 VCM (MIN) \u2265 AVSS + \u00bc (AVDD \u2013 AVSS)\n\u2022 VCM (MIN) \u2265 AVSS + 0.2 V + \u00bd Gain \u00b7 VIN (MAX)\n\u2022 VCM (MAX) \u2264 AVDD \u2013 0.2 V \u2013 \u00bd Gain \u00b7 VIN (MAX)\n8.3.2.2 Bypassing the PGA\nAt gains of 1, 2, and 4, the device can be configured to disable and bypass the low-noise PGA. Disabling the\nPGA lowers the overall power consumption and also removes the restrictions of Equation 13 through\nEquation 15 for the common-mode input voltage range, VCM. The usable absolute and common-mode input\nvoltage range is (AVSS \u2013 0.1 V \u2264 V(AINx), VCM \u2264 AVDD + 0.1 V) when the PGA is disabled. In order to measure\nsingle-ended signals that are referenced to AVSS (AINP = VIN, AINN = AVSS), the PGA must be bypassed.\nThe PGA is disabled by setting the PGA_BYPASS bit in the configuration register. When the PGA is disabled,\nthe device uses a buffered switched-capacitor stage to obtain gains 1, 2, and 4. An internal buffer in front of the\nswitched-capacitor stage ensures that the effect on the input loading resulting from the capacitor charging and\ndischarging is minimal. Refer to Figure 21 to Figure 26 for the typical values of absolute input currents (current\nflowing into or out of each input) and differential input currents (difference in absolute current between positive\nand negative input) when the PGA is disabled.\nFor signal sources with high output impedance, external buffering may still be necessary. Note that active buffers\nintroduce noise and also introduce offset and gain errors. Consider all of these factors in high-accuracy\napplications.\nCopyright \u00a9 2013\u20132015, Texas Instruments Incorporated Submit Documentation Feedback 23\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 23,
+   "first_line": "/cb1200",
+   "chars": 2646
+  },
+  {
+   "page": 24,
+   "first_line": "/cb180",
+   "chars": 1303
+  },
+  {
+   "page": 25,
+   "first_line": "/cb180",
+   "chars": 1077
+  },
+  {
+   "page": 26,
+   "first_line": "ADS1220",
+   "chars": 2731
+  },
+  {
+   "page": 27,
+   "text": "ADS1220\nSBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015 www.ti.com\n8.3.6 Voltage Reference\nThe device offers an integrated low-drift, 2.048-V reference. For applications that require a different reference\nvoltage value or a ratiometric measurement approach, the device offers two differential reference input pairs\n(REFP0, REFN0 and REFP1, REFN1). In addition, the analog supply (AVDD) can be used as a reference.\nThe reference source is selected by two bits (VREF[1:0]) in the configuration register. By default, the internal\nreference is selected. The internal voltage reference requires less than 25 \u00b5s to fully settle after power-up, when\ncoming out of power-down mode, or when switching from an external reference source to the internal reference.\nThe differential reference inputs allow freedom in the reference common-mode voltage. REFP0 and REFN0 are\ndedicated reference inputs whereas REFP1 and REFN1 are shared with inputs AIN0 and AIN3, respectively. All\nreference inputs are internally buffered to increase input impedance. Therefore, additional reference buffers are\nusually not required when using an external reference. When used in ratiometric applications, the reference\ninputs do not load the external circuitry. Note that the analog supply current increases when using an external\nreference because the reference buffers are enabled.\nIn most cases the conversion result is directly proportional to the stability of the reference source. Any noise and\ndrift of the voltage reference is reflected in the conversion result.\n8.3.7 Clock Source\nThe device system clock can either be provided by the internal low-drift oscillator or by an external clock source\non the CLK input. Connect the CLK pin to DGND before power-up or reset to activate the internal oscillator.\nConnecting an external clock to the CLK pin at any time deactivates the internal oscillator after two rising edges\non the CLK pin are detected. The device then operates on the external clock. After the ADS1220 switches to the\nexternal clock, the device can only be switched back to the internal oscillator by cycling the power supplies or by\nsending a RESET command.\n8.3.8 Excitation Current Sources\nThe device provides two matched programmable excitation current sources (IDACs) for RTD applications. The\noutput current of the current sources can be programmed to 10 \u03bcA, 50 \u03bcA, 100 \u03bcA, 250 \u03bcA, 500 \u03bcA, 1000 \u03bcA, or\n1500 \u03bcA using the respective bits (IDAC[2:0]) in the configuration register. Each current source can be connected\nto any of the analog inputs (AINx) as well as to any of the dedicated reference inputs (REFP0 and REFN0). Both\ncurrent sources can also be connected to the same pin. Routing of the IDACs is configured by bits (I1MUX[2:0],\nI2MUX[2:0]) in the configuration register. Care must be taken not to exceed the compliance voltage of the IDACs.\nIn other words, limit the voltage on the pin where the IDAC is routed to \u2264 (AVDD \u2013 0.9 V), otherwise the specified\naccuracy of the IDAC current is not met. For three-wire RTD applications, the matched current sources can be\nused to cancel errors caused by sensor lead resistance (see the 3-Wire RTD Measurement section for more\ndetails).\nThe IDACs require up to 200 \u00b5s to start up after the IDAC current is programmed to the respective value using\nbits IDAC[2:0]. If configuration registers 2 and 3 are not written during the same WREG command, TI\nrecommends to first set the IDAC current to the respective value using bits IDAC[2:0] and thereafter select the\nrouting for each IDAC (I1MUX[2:0], I2MUX[2:0]).\nIn single-shot mode, the IDACs remain active between any two conversions if the IDAC[2:0] bits are set to a\nvalue other than 000. However, the IDACs are powered down whenever the POWERDOWN command is issued.\nNote that the analog supply current increases when enabling the IDACs (that is, when the IDAC[2:0] bits are set\nto a value other than 000). The IDAC circuit needs this bias current to operate even when the IDACs are not\nrouted to any pin (I1MUX[2:0] = I2MUX[2:0] = 000). In addition, the selected output current is drawn from the\nanalog supply when I1MUX[2:0] or I2MUX[2:0] are set to a value other than 000.\n8.3.9 Low-Side Power Switch\nA low-side power switch with low on-resistance connected between the analog input AIN3/REFN1 and AVSS is\nintegrated in the device as well. This power switch can be used to reduce system power consumption in bridge\nsensor applications by powering down the bridge circuit between conversions. When the respective bit (PSW) in\nthe configuration register is set, the switch automatically closes when the START/SYNC command is sent and\nopens when the POWERDOWN command is issued. Note that the switch stays closed between conversions in\nsingle-shot mode in case the PSW bit is set to 1. The switch can be opened at any time by setting the PSW bit to\n0. By default, the switch is always open.\n28 Submit Documentation Feedback Copyright \u00a9 2013\u20132015, Texas Instruments Incorporated\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 28,
+   "text": "ADS1220\nwww.ti.com SBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015\n8.3.10 Sensor Detection\nTo help detect a possible sensor malfunction, the device provides internal 10-\u00b5A, burn-out current sources.\nWhen enabled by setting the respective bit (BCS) in the configuration register, one current source sources\ncurrent to the positive analog input (AINP) currently selected while the other current source sinks current form the\nselected negative analog input (AINN).\nIn case of an open circuit in the sensor, these burn-out current sources pull the positive input towards AVDD and\nthe negative input towards AVSS, resulting in a full-scale reading. A full-scale reading may also indicate that the\nsensor is overloaded or that the reference voltage is absent. A near-zero reading may indicate a shorted sensor.\nNote that the absolute value of the burn-out current sources typically varies by \u00b110% and the internal multiplexer\nadds a small series resistance. Therefore, distinguishing a shorted sensor condition from a normal reading can\nbe difficult, especially if an RC filter is used at the inputs. In other words, even if the sensor is shorted, the\nvoltage drop across the external filter resistance and the residual resistance of the multiplexer causes the output\nto read a value higher than zero.\nKeep in mind that ADC readings of a functional sensor may be corrupted when the burn-out current sources are\nenabled. TI recommends disabling the burn-out current sources when preforming the precision measurement,\nand only enabling them to test for sensor fault conditions.\n8.3.11 System Monitor\nThe device provides some means for monitoring the analog power supply and the external voltage reference. To\nselect a monitoring voltage, the internal multiplexer (MUX[3:0]) must be configured accordingly in the\nconfiguration register. The device automatically bypasses the PGA and sets the gain to 1, irrespective of the\nconfiguration register settings while the monitoring feature is used. Note that the system monitor function only\nprovides a coarse result and is not meant to be a precision measurement.\nWhen measuring the analog power supply (MUX[3:0] = 1101), the resulting conversion is approximately (AVDD \u2013\nAVSS) / 4. The device uses the internal 2.048-V reference for the measurement regardless of what reference\nsource is selected in the configuration register (VREF[1:0]).\nWhen monitoring one of the two possible external reference voltage sources (MUX[3:0] = 1100), the result is\napproximately (V(REFPx) \u2013 V(REFNx)) / 4. REFPx and REFNx denote the external reference input pair selected in\nthe configuration register (VREF[1:0]). The device automatically uses the internal reference for the measurement.\n8.3.12 Offset Calibration\nThe internal multiplexer offers the option to short both PGA inputs (AINP and AINN) to mid-supply (AVDD +\nAVSS) / 2. This option can be used to measure and calibrate the device offset voltage by storing the result of the\nshorted input voltage reading in a microcontroller and consequently subtracting the result from each following\nreading. TI recommends taking multiple readings with the inputs shorted and averaging the result to reduce the\neffect of noise.\nCopyright \u00a9 2013\u20132015, Texas Instruments Incorporated Submit Documentation Feedback 29\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 29,
+   "first_line": "ADS1220",
+   "chars": 2716
+  },
+  {
+   "page": 30,
+   "text": "ADS1220\nwww.ti.com SBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015\n8.4 Device Functional Modes\n8.4.1 Power-Up and Reset\nWhen the device powers up, a reset is performed. The reset process takes approximately 50 \u00b5s. After this\npower-up reset time, all internal circuitry (including the voltage reference) are stable and communication with the\ndevice is possible. As part of the reset process, the device sets all bits in the configuration registers to the\nrespective default settings. By default, the device is set to single-shot mode. After power-up, the device performs\na single conversion using the default register settings and then enters a low-power state. When the conversion is\ncomplete, the DRDY pin transitions from high to low. The high-to-low transition of the DRDY pin can be used to\nsignal that the ADS1220 is operational and ready to use. The power-up behavior is intended to prevent systems\nwith tight power-supply requirements from encountering a current surge during power-up.\n8.4.2 Conversion Modes\nThe device can be operated in one of two conversion modes that can be selected by the CM bit in the\nconfiguration register. These conversion modes are single-shot and continuous conversion mode.\n8.4.2.1 Single-Shot Mode\nIn single-shot mode, the device only performs a conversion when a START/SYNC command is issued. The\ndevice consequently performs one single conversion and returns to a low-power state afterwards. The internal\noscillator and all analog circuitry (except for the excitation current sources) are turned off while the device waits\nin this low-power state until the next conversion is started. In addition, every write access to any configuration\nregister also starts a new conversion. Writing to any configuration register while a conversion is ongoing\nfunctions as a new START/SYNC command that stops the current conversion and restarts a single new\nconversion. Each conversion is fully settled (assuming the analog input signal settles to its final value before the\nconversion starts) because the device digital filter settles within a single cycle.\n8.4.2.2 Continuous Conversion Mode\nIn continuous conversion mode, the device continuously performs conversions. When a conversion completes,\nthe device places the result in the output buffer and immediately begins another conversion.\nIn order to start continuous conversion mode, the CM bit must be set to 1 followed by a START/SYNC command.\nThe first conversion starts 210 \u00b7 t(CLK) (normal mode, duty-cycle mode) or 114 \u00b7 t(CLK) (turbo mode) after the last\nSCLK falling edge of the START/SYNC command. Writing to any configuration register during an ongoing\nconversion restarts the current conversion. TI recommends always sending a START/SYNC command\nimmediately after the CM bit is set to 1.\nCopyright \u00a9 2013\u20132015, Texas Instruments Incorporated Submit Documentation Feedback 31\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 31,
+   "text": "ADS1220\nSBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015 www.ti.com\nDevice Functional Modes (continued)\n8.4.3 Operating Modes\nIn addition to the different conversion modes, the device can also be operated in different operating modes that\ncan be selected to trade-off power consumption, noise performance, and output data rate. These modes are:\nnormal mode, duty-cycle mode, turbo mode, and power-down mode.\n8.4.3.1 Normal Mode\nNormal mode is the default mode of operation after power-up. In this mode, the internal modulator of the \u0394\u03a3 ADC\nruns at a modulator clock frequency of f(MOD) = f(CLK) / 16, where the system clock (f(CLK)) is either provided by the\ninternal oscillator or the external clock source. The modulator frequency is 256 kHz when using the internal\noscillator. Normal mode offers output data rate options ranging from 20 SPS to 1 kSPS with the internal\noscillator. The data rate is selected by the DR[2:0] bits in the configuration register. In case an external clock\nsource with a clock frequency other than 4.096 MHz is used, the data rates scale accordingly. For example,\nusing an external clock with f(CLK) = 2.048 MHz yields data rates ranging from 10 SPS to 500 SPS.\n8.4.3.2 Duty-Cycle Mode\nThe noise performance of a \u0394\u03a3 ADC generally improves when lowering the output data rate because more\nsamples of the internal modulator can be averaged to yield one conversion result. In applications where power\nconsumption is critical, the improved noise performance at low data rates may not be required. For these\napplications, the device supports an automatic duty-cycle mode that can yield significant power savings by\nperiodically entering a low-power state between conversions. In principle, the device runs in normal mode with a\nduty cycle of 25%. This functionality means the device performs one conversion in the same manner as when\nrunning in normal mode but then automatically enters a low power-state for three consecutive conversion cycles.\nThe noise performance in duty-cycle mode is therefore comparable to the noise performance in normal mode at\nfour times the data rate. Data rates in duty-cycle mode range from 5 SPS to 250 SPS with the internal oscillator.\n8.4.3.3 Turbo Mode\nApplications that require higher data rates up to 2 kSPS can operate the device in turbo mode. In this mode, the\ninternal modulator runs at a higher frequency of f(MOD) = f(CLK) / 8. f(MOD) equals 512 kHz when the internal\noscillator or an external 4.096-MHz clock is used. Note that the device power consumption increases because\nthe modulator runs at a higher frequency. Running the ADS1220 in turbo mode at a comparable output data rate\nas in normal mode yields better noise performance. For example, the input-referred noise at 90 SPS in turbo\nmode is lower than the input-referred noise at 90 SPS in normal mode.\n8.4.3.4 Power-Down Mode\nWhen the POWERDOWN command is issued, the device enters power-down mode after completing the current\nconversion. In this mode, all analog circuitry (including the voltage reference and both IDACs) are powered\ndown, the low-side power switch is opened, and the device typically only uses 400 nA of current. While in power-\ndown mode, the device holds the configuration register settings and responds to commands, but does not\nperform any data conversions.\nIssuing a START/SYNC command wakes up the device and either starts a single conversion or starts continuous\nconversion mode, depending on the conversion mode selected by the CM bit. Note that writing to any\nconfiguration register wakes up the device as well, but only starts a single conversion regardless of the selected\nconversion mode (CM).\n32 Submit Documentation Feedback Copyright \u00a9 2013\u20132015, Texas Instruments Incorporated\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 32,
+   "text": "ADS1220\nwww.ti.com SBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015\n8.5 Programming\n8.5.1 Serial Interface\nThe SPI-compatible serial interface of the device is used to read conversion data, read and write the device\nconfiguration registers, and control device operation. Only SPI mode 1 (CPOL = 0, CPHA = 1) is supported. The\ninterface consists of five control lines (CS, SCLK, DIN, DOUT/DRDY, and DRDY) but can be used with only four\nor even three control signals as well. The dedicated data-ready signal (DRDY) can be configured to be shared\nwith DOUT/DRDY. If the serial bus is not shared with any other device, CS can be tied low permanently so that\nonly signals SCLK, DIN, and DOUT/DRDY are required to communicate with the device.\n8.5.1.1 Chip Select (CS)\nChip select (CS) is an active-low input that selects the device for SPI communication. This feature is useful when\nmultiple devices share the same serial bus. CS must remain low for the duration of the serial communication.\nWhen CS is taken high, the serial interface is reset, SCLK is ignored, and DOUT/DRDY enters a high-impedance\nstate; as such, DOUT/DRDY cannot indicate when data are ready. In situations where multiple devices are\npresent on the bus, the dedicated DRDY pin can provide an uninterrupted monitor of the conversion status. If the\nserial bus is not shared with another peripheral, CS can be tied low.\n8.5.1.2 Serial Clock (SCLK)\nThe serial clock (SCLK) features a Schmitt-triggered input and is used to clock data into and out of the device on\nthe DIN and DOUT/DRDY pins, respectively. Even though the input has hysteresis, TI recommends keeping the\nSCLK signal as clean as possible to prevent glitches from accidentally shifting the data. When the serial interface\nis idle, hold SCLK low.\n8.5.1.3 Data Ready (DRDY)\nDRDY indicates when a new conversion result is ready for retrieval. When DRDY falls low, new conversion data\nare ready. DRDY transitions back high on the next SCLK rising edge. When no data are read during continuous\nconversion mode, DRDY remains low but pulses high for a duration of 2 \u00b7 t(MOD) prior to the next DRDY falling\nedge. The DRDY pin is always actively driven, even when CS is high.\n8.5.1.4 Data Input (DIN)\nThe data input pin (DIN) is used along with SCLK to send data (commands and register data) to the device. The\ndevice latches data on DIN on the SCLK falling edge. The device never drives the DIN pin.\n8.5.1.5 Data Output and Data Ready (DOUT/DRDY)\nDOUT/DRDY serves a dual-purpose function. This pin is used with SCLK to read conversion and register data\nfrom the device. Data on DOUT/DRDY are shifted out on the SCLK rising edge. DOUT/DRDY goes to a high-\nimpedance state when CS is high.\nIn addition, the DOUT/DRDY pin can also be configured as a data-ready indicator by setting the DRDYM bit high\nin the configuration register. DOUT/DRDY then transitions low at the same time that the DRDY pin goes low to\nindicate new conversion data are available. Both signals can be used to detect if new data are ready. However,\nbecause DOUT/DRDY is disabled when CS is high, the recommended method of monitoring the end of a\nconversion when multiple devices are present on the SPI bus is to use the dedicated DRDY pin.\n8.5.1.6 SPI Timeout\nThe ADS1220 offers an SPI timeout feature that can be used to recover communication when a serial interface\ntransmission is interrupted. This feature is especially useful in applications where CS is permanently tied low and\nis not used to frame a communication sequence. Whenever a complete command is not sent within 13955 \u00b7\nt(MOD) (normal mode, duty-cycle mode) or 27910 \u00b7 t(MOD) (turbo mode), the serial interface resets and the next\nSCLK pulse starts a new communication cycle. See the Modulator section for details on the modulator frequency\n(f(MOD) = 1 / t(MOD)) in the different operating modes. For the RREG and WREG commands, a complete command\nincludes the command byte itself plus the register bytes that are read or written.\nCopyright \u00a9 2013\u20132015, Texas Instruments Incorporated Submit Documentation Feedback 33\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 33,
+   "text": "7FFFFFh\nOutput Code\n/c45 FS /c188 0 /c188 FS\nInput Voltage VIN\n7FFFFEh\n000001h\n/c188\n000000h\n800000h\nFFFFFFh\n800001h\n/c188\n/c45 FS\n2 /c45 1\n23\n223\nFS\n2 /c45 1\n23\n223\nADS1220\nSBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015 www.ti.com\nProgramming (continued)\n8.5.2 Data Format\nThe device provides 24 bits of data in binary twos complement format. The size of one code (LSB) is calculated\nusing Equation 16.\n1 LSB = (2 \u00b7 Vref / Gain) / 224 = +FS / 223 (16)\nA positive full-scale input [VIN \u2265 (+FS \u2013 1 LSB) = (Vref / Gain \u2013 1 LSB)] produces an output code of 7FFFFFh and\na negative full-scale input (VIN \u2264 \u2013FS = \u2013Vref / Gain) produces an output code of 800000h. The output clips at\nthese codes for signals that exceed full-scale.\nTable 13 summarizes the ideal output codes for different input signals.\nTable 13. Ideal Output Code versus Input Signal\nINPUT SIGNAL, VIN\n(AINP \u2013 AINN) IDEAL OUTPUT CODE (1)\n\u2265 FS (223 \u2013 1) / 223 7FFFFFh\nFS / 223 000001h\n0 000000h\n\u2013FS / 223 FFFFFFh\n\u2264 \u2013FS 800000h\n(1) Excludes the effects of noise, INL, offset, and gain errors.\nMapping of the analog input signal to the output codes is shown in Figure 60.\nFigure 60. Code Transition Diagram\n34 Submit Documentation Feedback Copyright \u00a9 2013\u20132015, Texas Instruments Incorporated\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 34,
+   "text": "ADS1220\nwww.ti.com SBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015\n8.5.3 Commands\nThe device offers six different commands to control device operation, as shown in Table 14. Four commands are\nstand-alone instructions (RESET, START/SYNC, POWERDOWN, and RDATA). The commands to read (RREG)\nand write (WREG) configuration register data from and to the device require additional information as part of the\ninstruction.\nTable 14. Command Definitions\nCOMMAND DESCRIPTION COMMAND BYTE (1)\nRESET Reset the device 0000 011x\nSTART/SYNC Start or restart conversions 0000 100x\nPOWERDOWN Enter power-down mode 0000 001x\nRDATA Read data by command 0001 xxxx\nRREG Read nn registers starting at address rr 0010 rrnn\nWREG Write nn registers starting at address rr 0100 rrnn\n(1) Operands: rr = configuration register (00 to 11), nn = number of bytes \u2013 1 (00 to 11), and x = don't care.\n8.5.3.1 RESET (0000 011x)\nResets the device to the default values. Wait at least (50 \u00b5s + 32 \u00b7 t(CLK)) after the RESET command is sent\nbefore sending any other command.\n8.5.3.2 START/SYNC (0000 100x)\nIn single-shot mode, the START/SYNC command is used to start a single conversion, or (when sent during an\nongoing conversion) to reset the digital filter, and then restarts a single new conversion. When the device is set\nto continuous conversion mode, the START/SYNC command must be issued one time to start converting\ncontinuously. Sending the START/SYNC command while converting in continuous conversion mode resets the\ndigital filter and restarts continuous conversions.\n8.5.3.3 POWERDOWN (0000 001x)\nThe POWERDOWN command places the device into power-down mode. This command shuts down all internal\nanalog components, opens the low-side switch, turns off both IDACs, but holds all register values. In case the\nPOWERDOWN command is issued while a conversion is ongoing, the conversion completes before the\nADS1220 enters power-down mode. As soon as a START/SYNC command is issued, all analog components\nreturn to their previous states.\n8.5.3.4 RDATA (0001 xxxx)\nThe RDATA command loads the output shift register with the most recent conversion result. This command can\nbe used when DOUT/DRDY or DRDY are not monitored to indicate that a new conversion result is available. If a\nconversion finishes in the middle of the RDATA command byte, the state of the DRDY pin at the end of the read\noperation signals whether the old or the new result is loaded. If the old result is loaded, DRDY stays low,\nindicating that the new result is not read out. The new conversion result loads when DRDY is high.\n8.5.3.5 RREG (0010 rrnn)\nThe RREG command reads the number of bytes specified by nn (number of bytes to be read \u2013 1) from the\ndevice configuration register, starting at register address rr. The command is completed after nn + 1 bytes are\nclocked out after the RREG command byte. For example, the command to read three bytes (nn = 10) starting at\nconfiguration register 1 (rr = 01) is 0010 0110.\n8.5.3.6 WREG (0100 rrnn)\nThe WREG command writes the number of bytes specified by nn (number of bytes to be written \u2013 1) to the\ndevice configuration register, starting at register address rr. The command is completed after nn + 1 bytes are\nclocked in after the WREG command byte. For example, the command to write two bytes (nn = 01) starting at\nconfiguration register 0 (rr = 00) is 0100 0001. The configuration registers are updated on the last SCLK falling\nedge.\nCopyright \u00a9 2013\u20132015, Texas Instruments Incorporated Submit Documentation Feedback 35\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 35,
+   "text": "CS\nSCLK\nDOUT/DRDY\nDIN\nHi-Z\n1 9 17\nDATA MSB DATA DATA LSB\nDRDY\nSTART/SYNC\n1\n/ca7/c03/ca7/c03/ca7/c03/ca7/c03/ca7/c03\n/ca7/c03/ca7/c03/ca7/c03/ca7/c03/ca7/c03/ca7/c03\n/ca7/c03/ca7/c03 Next Data Ready\nCS\nSCLK\nDOUT/DRDY\nDIN\nHi-Z\n1 9 17\nDATA MSB DATA DATA LSB\nDRDY Next Data Ready\n/ca7/c03/ca7/c03/ca7/c03/ca7/c03/ca7/c03\n/ca7/c03/ca7/c03/ca7/c03/ca7/c03\n2\u00b7 t(MOD)\n/ca7/c03/ca7/c03\n/ca7/c03 /ca7/c03\nCS\nSCLK\nDOUT/DRDY\nDIN\nHi-Z\n1 9 17\nDATA MSB DATA DATA LSB\nDRDY Next Data Ready\n/ca7/c03/ca7/c03/ca7/c03/ca7/c03/ca7/c03/ca7/c03/ca7/c03\n/ca7/c03/ca7/c03/ca7/c03/ca7/c03/ca7/c03/ca7/c03\n2\u00b7 t(MOD)\nADS1220\nSBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015 www.ti.com\n8.5.4 Reading Data\nOutput pins DRDY and DOUT/DRDY (if the DRDYM bit is set high in the configuration register) transition low\nwhen new data are ready for retrieval. The conversion data are written to an internal data buffer. Data can be\nread directly from this buffer on DOUT/DRDY when DRDY falls low without concern of data corruption. An\nRDATA command does not have to be sent. Data are shifted out on the SCLK rising edges, MSB first, and\nconsist of three bytes of data.\nFigure 61 to Figure 63 show the timing diagrams for reading conversion data in continuous conversion mode and\nsingle-shot mode when not using the RDATA command.\nFigure 61. Continuous Conversion Mode (DRDYM = 0)\nFigure 62. Continuous Conversion Mode (DRDYM = 1)\nFigure 63. Single-Shot Mode (DRDYM = 0)\nData can also by read at any time without synchronizing to the DRDY signal using the RDATA command. When\nan RDATA command is issued, the conversion result currently stored in the data buffer is shifted out on\nDOUT/DRDY on the following SCLK rising edges. Data can be read continuously with the RDATA command as\nan alternative to monitoring DRDY or DOUT/DRDY. The DRDY pin can be polled after the LSB is clocked out to\ndetermine if a new conversion result was loaded. If a new conversion completes during the read operation but\ndata from the previous conversion are read, then DRDY is low. Otherwise, if the most recent result is read,\nDRDY is high. Figure 64 and Figure 65 illustrate the behavior for both cases.\n36 Submit Documentation Feedback Copyright \u00a9 2013\u20132015, Texas Instruments Incorporated\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 36,
+   "first_line": "CS",
+   "chars": 2492
+  },
+  {
+   "page": 37,
+   "text": "CS\nSCLK\nDOUT/DRDY\nDIN\nHi-Z\n1 9 17\nDATA MSB DATA\nDRDY Next Data Ready\n/ca7/c03/ca7/c03/ca7/c03/ca7/c03/ca7/c03/ca7/c03\n/ca7/c03/ca7/c03/ca7/c03/ca7/c03\n25\n/ca7/c03DATA LSB\nADS1220\nSBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015 www.ti.com\n8.5.6 Interfacing with Multiple Devices\nWhen connecting multiple ADS1220 devices to a single SPI bus, SCLK, DIN, and DOUT/DRDY can be safely\nshared by using a dedicated chip-select (CS) line for each SPI-enabled device. When CS transitions high for the\nrespective device, DOUT/DRDY enters a 3-state mode. Therefore, DOUT/DRDY cannot be used to indicate\nwhen new data are available if CS is high, regardless of the DRDYM bit setting in the configuration register. Only\nthe dedicated DRDY pin indicates that new data are available, because the DRDY pin is actively driven even\nwhen CS is high.\nIn some cases the DRDY pin cannot be interfaced to the microcontroller. This scenario can occur if there are\ninsufficient GPIO channels available on the microcontroller or if the serial interface must be galvanically isolated\nand thus the amount of channels must be limited. Therefore, in order to evaluate when a new conversion of one\nof the devices is ready, the microcontroller can periodically drop CS to the respective device and poll the state of\nthe DOUT/DRDY pin. When CS goes low, the DOUT/DRDY pin immediately drives either high or low, provided\nthat the DRDYM bit is configured to 1. If the DOUT/DRDY line drives low, when CS is taken low, new data are\ncurrently available. If the DOUT/DRDY line drives high, no new data are available. This procedure requires that\nDOUT/DRDY is high after reading each conversion result and before taking CS high. To make sure DOUT/DRDY\nis taken high, send 8 additional SCLKs with DIN held low after each data read operation. DOUT/DRDY reads\nhigh during the eight SCLKs after the conversion result is read, as shown in Figure 67. Alternatively, valid data\ncan be retrieved from the device at any time without concern of data corruption by using the RDATA command.\nFigure 67. Example of Taking DOUT/DRDY High After Reading a Conversion Result\n8.6 Register Map\n8.6.1 Configuration Registers\nThe device has four 8-bit configuration registers that are accessible through the serial interface using the RREG\nand WREG commands. The configuration registers control how the device operates and can be changed at any\ntime without causing data corruption. After power-up or reset, all registers are set to the default values (which are\nall 0). All registers retain their values during power-down mode. Table 15 shows the register map of the\nconfiguration registers.\nTable 15. Configuration Register Map\nREGISTER BIT 7 BIT 6 BIT 5 BIT 4 BIT 3 BIT 2 BIT 1 BIT 0(Hex)\n00h MUX[3:0] GAIN[2:0] PGA_BYPASS\n01h DR[2:0] MODE[1:0] CM TS BCS\n02h VREF[1:0] 50/60[1:0] PSW IDAC[2:0]\n03h I1MUX[2:0] I2MUX[2:0] DRDYM RESERVED\n38 Submit Documentation Feedback Copyright \u00a9 2013\u20132015, Texas Instruments Incorporated\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 38,
+   "text": "ADS1220\nwww.ti.com SBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015\n8.6.1.1 Configuration Register 0 (offset = 00h) [reset = 00h]\nFigure 68. Configuration Register 0\n7 6 5 4 3 2 1 0\nMUX[3:0] GAIN[2:0] PGA_BYPASS\nR/W-0h R/W-0h R/W-0h\nLEGEND: R/W = Read/Write; -n = value after reset\nTable 16. Configuration Register 0 Field Descriptions\nBit Field Type Reset Description\nInput multiplexer configuration\nThese bits configure the input multiplexer.\nFor settings where AINN = AVSS, the PGA must be disabled (PGA_BYPASS = 1)\nand only gains 1, 2, and 4 can be used.\n0000 : AINP = AIN0, AINN = AIN1 (default)\n0001 : AINP = AIN0, AINN = AIN2\n0010 : AINP = AIN0, AINN = AIN3\n0011 : AINP = AIN1, AINN = AIN2\n0100 : AINP = AIN1, AINN = AIN3\n0101 : AINP = AIN2, AINN = AIN37:4 MUX[3:0] R/W 0h 0110 : AINP = AIN1, AINN = AIN0\n0111 : AINP = AIN3, AINN = AIN2\n1000 : AINP = AIN0, AINN = AVSS\n1001 : AINP = AIN1, AINN = AVSS\n1010 : AINP = AIN2, AINN = AVSS\n1011 : AINP = AIN3, AINN = AVSS\n1100 : (V(REFPx) \u2013 V(REFNx)) / 4 monitor (PGA bypassed)\n1101 : (AVDD \u2013 AVSS) / 4 monitor (PGA bypassed)\n1110 : AINP and AINN shorted to (AVDD + AVSS) / 2\n1111 : Reserved\nGain configuration\nThese bits configure the device gain.\nGains 1, 2, and 4 can be used without the PGA. In this case, gain is obtained by\na switched-capacitor structure.\n000 : Gain = 1 (default)\n001 : Gain = 23:1 GAIN[2:0] R/W 0h 010 : Gain = 4\n011 : Gain = 8\n100 : Gain = 16\n101 : Gain = 32\n110 : Gain = 64\n111 : Gain = 128\nDisables and bypasses the internal low-noise PGA\nDisabling the PGA reduces overall power consumption and allows the common-\nmode voltage range (VCM) to span from AVSS \u2013 0.1 V to AVDD + 0.1 V.\nThe PGA can only be disabled for gains 1, 2, and 4.0 PGA_BYPASS R/W 0h The PGA is always enabled for gain settings 8 to 128, regardless of the\nPGA_BYPASS setting.\n0 : PGA enabled (default)\n1 : PGA disabled and bypassed\nCopyright \u00a9 2013\u20132015, Texas Instruments Incorporated Submit Documentation Feedback 39\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 39,
+   "first_line": "ADS1220",
+   "chars": 2317
+  },
+  {
+   "page": 40,
+   "first_line": "ADS1220",
+   "chars": 1746
+  },
+  {
+   "page": 41,
+   "text": "ADS1220\nSBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015 www.ti.com\n8.6.1.4 Configuration Register 3 (offset = 03h) [reset = 00h]\nFigure 71. Configuration Register 3\n7 6 5 4 3 2 1 0\nI1MUX[2:0] I2MUX[2:0] DRDYM RESERVED\nR/W-0h R/W-0h R/W-0h R/W-0h\nLEGEND: R/W = Read/Write; -n = value after reset\nTable 20. Configuration Register 3 Field Descriptions\nBit Field Type Reset Description\nIDAC1 routing configuration\nThese bits select the channel where IDAC1 is routed to.\n000 : IDAC1 disabled (default)\n001 : IDAC1 connected to AIN0/REFP1\n010 : IDAC1 connected to AIN17:5 I1MUX[2:0] R/W 0h 011 : IDAC1 connected to AIN2\n100 : IDAC1 connected to AIN3/REFN1\n101 : IDAC1 connected to REFP0\n110 : IDAC1 connected to REFN0\n111 : Reserved\nIDAC2 routing configuration\nThese bits select the channel where IDAC2 is routed to.\n000 : IDAC2 disabled (default)\n001 : IDAC2 connected to AIN0/REFP1\n010 : IDAC2 connected to AIN14:2 I2MUX[2:0] R/W 0h 011 : IDAC2 connected to AIN2\n100 : IDAC2 connected to AIN3/REFN1\n101 : IDAC2 connected to REFP0\n110 : IDAC2 connected to REFN0\n111 : Reserved\nDRDY mode\nThis bit controls the behavior of the DOUT/DRDY pin when new data are ready.1 DRDYM R/W 0h 0 : Only the dedicated DRDY pin is used to indicate when data are ready (default)\n1 : Data ready is indicated simultaneously on DOUT/DRDY and DRDY\nReserved0 RESERVED R/W 0h Always write 0\n42 Submit Documentation Feedback Copyright \u00a9 2013\u20132015, Texas Instruments Incorporated\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 42,
+   "text": "0.1 /c50F\nGPIO\nSCLK\nDOUT\nDIN\n3.3 V\n47 /c4f\n47 /c4f\n47 /c4f\nGPIO/IRQ\nMicrocontroller with SPI Interface\n0.1 /c50F\n3.3 V\nDVDD\nDVSS\n47 /c4f\n47 /c4f\n16\n15\n14\n13\n12\n11\n10\n9\n1\n2\n3\n4\n5\n6\n7\n8\nDevice\nCLK\nDGND\nAVSS\nAIN3/REFN1\nAIN2\nREFN0 REFP0\nAIN1\nAIN0/REFP1\nAVDD\nDVDD\nDRDY\nDOUT/DRDY\nDINSCLK\nCS\n0.1 /c50F\n3.3 V\nADS1220\nwww.ti.com SBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015\n9 Application and Implementation\nNOTE\nInformation in the following applications sections is not part of the TI component\nspecification, and TI does not warrant its accuracy or completeness. TI\u2019s customers are\nresponsible for determining suitability of components for their purposes. Customers should\nvalidate and test their design implementation to confirm system functionality.\n9.1 Application Information\nThe ADS1220 is a precision, 24-bit, \u0394\u03a3 ADC that offers many integrated features to ease the measurement of\nthe most common sensor types including various types of temperature and bridge sensors. Primary\nconsiderations when designing an application with the ADS1220 include analog input filtering, establishing an\nappropriate external reference for ratiometric measurements, and setting the common-mode input voltage for the\ninternal PGA. Connecting and configuring the serial interface appropriately is another concern. These\nconsiderations are discussed in the following sections.\n9.1.1 Serial Interface Connections\nThe principle serial interface connections for the ADS1220 are shown in Figure 72.\nFigure 72. Serial Interface Connections\nMost microcontroller SPI peripherals can operate with the ADS1220. The interface operates in SPI mode 1\nwhere CPOL = 0 and CPHA = 1. In SPI mode 1, SCLK idles low and data are launched or changed only on\nSCLK rising edges; data are latched or read by the master and slave on SCLK falling edges. Details of the SPI\ncommunication protocol employed by the device can be found in the SPI Timing Requirements section.\nTI recommends placing 47-\u03a9 resistors in series with all digital input and output pins (CS, SCLK, DIN,\nDOUT/DRDY, and DRDY). This resistance smooths sharp transitions, suppresses overshoot, and offers some\novervoltage protection. Care must be taken to meet all SPI timing requirements because the additional resistors\ninteract with the bus capacitances present on the digital signal lines.\nCopyright \u00a9 2013\u20132015, Texas Instruments Incorporated Submit Documentation Feedback 43\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 43,
+   "first_line": "Magnitude",
+   "chars": 1769
+  },
+  {
+   "page": 44,
+   "text": "ADS1220\nwww.ti.com SBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015\nApplication Information (continued)\nMany sensor signals are inherently bandlimited; for example, the output of a thermocouple has a limited rate of\nchange. In this case the sensor signal does not alias back into the pass-band when using a \u0394\u03a3 ADC. However,\nany noise pick-up along the sensor wiring or the application circuitry can potentially alias into the pass-band.\nPower line-cycle frequency and harmonics are one common noise source. External noise can also be generated\nfrom electromagnetic interference (EMI) or radio frequency interference (RFI) sources, such as nearby motors\nand cellular phones. Another noise source typically exists on the printed circuit board (PCB) itself in the form of\nclocks and other digital signals. Analog input filtering helps remove unwanted signals from affecting the\nmeasurement result.\nA first-order resistor-capacitor (RC) filter is (in most cases) sufficient to either totally eliminate aliasing, or to\nreduce the effect of aliasing to a level within the noise floor of the sensor. Ideally, any signal beyond f(MOD) / 2 is\nattenuated to a level below the noise floor of the ADC. The digital filter of the ADS1220 attenuates signals to a\ncertain degree, as illustrated in the filter response plots in the Digital Filter section. In addition, noise components\nare usually smaller in magnitude than the actual sensor signal. Therefore, using a first-order RC filter with a\ncutoff frequency set at the output data rate or 10x higher is generally a good starting point for a system design.\nInternal to the device, prior to the PGA inputs, is an EMI filter; see Figure 39. The cutoff frequency of this filter is\napproximately 31.8 MHz, which helps reject high-frequency interferences.\n9.1.3 External Reference and Ratiometric Measurements\nThe full-scale range of the ADS1220 is defined by the reference voltage and the PGA gain (FSR = \u00b1Vref / Gain).\nAn external reference can be used instead of the integrated 2.048-V reference to adapt the FSR to the specific\nsystem needs. An external reference must be used if VIN > 2.048 V. For example, an external 5-V reference and\nan AVDD = 5 V are required in order to measure a single-ended signal that can swing between\n0 V and 5 V.\nThe reference inputs of the device also allow the implementation of ratiometric measurements. In a ratiometric\nmeasurement the same excitation source that is used to excite the sensor is also used to establish the reference\nfor the ADC. As an example, a simple form of a ratiometric measurement uses the same current source to excite\nboth the resistive sensor element (such as an RTD) and another resistive reference element that is in series with\nthe element being measured. The voltage that develops across the reference element is used as the reference\nsource for the ADC. Because current noise and drift are common to both the sensor measurement and the\nreference, these components cancel out in the ADC transfer function. The output code is only a ratio of the\nsensor element and the value of the reference resistor. The value of the excitation current source itself is not part\nof the ADC transfer function.\n9.1.4 Establishing a Proper Common-Mode Input Voltage\nThe ADS1220 can be used to measure various types of input signal configurations: single-ended, pseudo-\ndifferential, and fully-differential signals (which can be either unipolar or bipolar). However, configuring the device\nproperly for the respective signal type is important.\nSignals where the negative analog input is fixed and referenced to analog ground (V(AINN) = 0 V) are commonly\ncalled single-ended signals. The common-mode voltage of a single-ended signal consequently varies between\n0 V and VIN / 2. If the PGA is disabled and bypassed, the common-mode input voltage of the ADS1220 can be\nas low as 100 mV below AVSS and as large as 100 mV above AVDD. Therefore, the PGA_BYPASS bit must be\nset in order to measure single-ended signals when a unipolar analog supply is used (AVSS = 0 V). Gains of 1, 2,\nand 4 are still possible in this configuration. Measuring a 0-mA to 20-mA or 4-mA to 20-mA signal across a load\nresistor of 100 \u03a9 referenced to GND is a typical example. The ADS1220 can directly measure the signal across\nthe load resistor using a unipolar supply, the internal 2.048-V reference, and gain = 1 when the PGA is\nbypassed.\nIf gains larger than 4 are needed to measure a single-ended signal, the PGA must be enabled. In this case, a\nbipolar supply is required for the ADS1220 to meet the common-mode voltage requirement of the PGA.\nSignals where the negative analog input (AINN) is fixed at a voltage other the 0 V are referred to as pseudo-\ndifferential signals. The common-mode voltage of a pseudo-differential signal varies between V(AINN) and V(AINN) +\nVIN / 2.\nFully-differential signals in contrast are defined as signals having a constant common-mode voltage where the\npositive and negative analog inputs swing 180\u00b0 out-of-phase but have the same amplitude.\nCopyright \u00a9 2013\u20132015, Texas Instruments Incorporated Submit Documentation Feedback 45\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 45,
+   "text": "ADS1220\nSBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015 www.ti.com\nApplication Information (continued)\nThe ADS1220 can measure pseudo-differential and fully-differential signals both with the PGA enabled or\nbypassed. However, the PGA must be enabled in order to use gains greater than 4. The common-mode voltage\nof the input signal must meet the input-common mode voltage restrictions of the PGA (as explained in the PGA\nCommon-Mode Voltage Requirements section) when the PGA is enabled. Setting the common-mode voltage at\nor near (AVSS + AVDD) / 2 in most cases satisfies the PGA common-mode voltage requirements.\nSignals where both the positive and negative inputs are always \u2265 0 V are called unipolar signals. These signals\ncan in general be measured with the ADS1220 using a unipolar analog supply (AVSS = 0 V). As mentioned\npreviously, the PGA must be bypassed in order to measure single-ended, unipolar signals when using a unipolar\nsupply.\nA signal is called bipolar when either the positive or negative input can swing below 0 V. A bipolar analog supply\n(such as AVDD = 2.5 V, AVSS = \u20132.5 V) is required in order to measure bipolar signals with the ADS1220. A\ntypical application task is measuring a single-ended, bipolar \u00b110 V signal where AINN is fixed at 0 V while AINP\nswings between \u201310 V and 10 V. The ADS1220 cannot directly measure this signal because the 10 V exceeds\nthe analog power-supply limits. However, one possible solution is to use a bipolar analog supply (AVDD = 2.5 V,\nAVSS = \u20132.5 V), gain = 1, and a resistor divider in front of the ADS1220. The resistor divider must divide the\nvoltage down to \u2264 \u00b12.048 V to be able to measure it using the internal 2.048-V reference.\n46 Submit Documentation Feedback Copyright \u00a9 2013\u20132015, Texas Instruments Incorporated\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 46,
+   "text": "ADS1220\nwww.ti.com SBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015\nApplication Information (continued)\n9.1.5 Pseudo Code Example\nThe following list shows a pseudo code sequence with the required steps to set up the device and the\nmicrocontroller that interfaces to the ADC in order to take subsequent readings from the ADS1220 in continuous\nconversion mode. The dedicated DRDY pin is used to indicate availability of new conversion data. The default\nconfiguration register settings are changed to gain = 16, continuous conversion mode, and simultaneous 50-Hz\nand 60-Hz rejection.\nPower-up;\nDelay to allow power supplies to settle and power-up reset to complete; minimum of 50 \u00b5s;\nConfigure the SPI interface of the microcontroller to SPI mode 1 (CPOL = 0, CPHA = 1);\nIf the CS pin is not tied low permanently, configure the microcontroller GPIO connected to CS as an output;\nConfigure the microcontroller GPIO connected to the DRDY pin as a falling edge triggered interrupt input;\nSet CS to the device low;\nDelay for a minimum of td(CSSC);\nSend the RESET command (06h) to make sure the device is properly reset after power-up;\nDelay for a minimum of 50 \u00b5s + 32 \u00b7 t(CLK);\nWrite the respective register configuration with the WREG command (43h, 08h, 04h, 10h, and 00h);\nAs an optional sanity check, read back all configuration registers with the RREG command (23h);\nSend the START/SYNC command (08h) to start converting in continuous conversion mode;\nDelay for a minimum of td(SCCS);\nClear CS to high (resets the serial interface);\nLoop\n{\nWait for DRDY to transition low;\nTake CS low;\nDelay for a minimum of td(CSSC);\nSend 24 SCLK rising edges to read out conversion data on DOUT/DRDY;\nDelay for for a minimum of td(SCCS);\nClear CS to high;\n}\nTake CS low;\nDelay for a minimum of td(CSSC);\nSend the POWERDOWN command (02h) to stop conversions and put the device in power-down mode;\nDelay for a minimum of td(SCCS);\nClear CS to high;\nTI recommends running an offset calibration before performing any measurements or when changing the gain of\nthe PGA. The internal offset of the device can, for example, be measured by shorting the inputs to mid-supply\n(MUX[3:1] = 1110). The microcontroller then takes multiple readings from the device with the inputs shorted and\nstores the average value in the microcontroller memory. When measuring the sensor signal, the microcontroller\nthen subtracts the stored offset value from each device reading to obtain an offset compensated result. Note that\nthe offset can be either positive or negative in value.\nCopyright \u00a9 2013\u20132015, Texas Instruments Incorporated Submit Documentation Feedback 47\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 47,
+   "text": "3.3 V\n3.3 V\nThermocouple\n0.1 /c50F\n3.3 V\n0.1 /c50F\nCDIF\nCCM1\nCCM2\nRF2\nRF1\nRB2\nRB1\nLow Drift \nOscillator\nReference \nMux\nPrecision \nTemp Sensor\nAIN0\nAIN1\nAIN2\nAIN3\nSCLK\nCS\nAVDD\nAVSS\nDOUT/DRDY\nDIN\nDevice\nDRDY\nDGND\nREFP0 REFN0\nInternal \nReference\nCLK\n10 /c1dA to\n1.5 mA\nMux\nDVDD\nPGA 24-bit\n/cfb/c08/c03ADC\nDigital Filter \nand \nSPI \nInterface\nIsothermal \nBlock\nADS1220\nSBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015 www.ti.com\n9.2 Typical Applications\n9.2.1 K-Type Thermocouple Measurement (\u2013200\u00b0C to +1250\u00b0C)\nFigure 74 shows the basic connections of a thermocouple measurement system when using the internal high-\nprecision temperature sensor for cold-junction compensation. Apart from the thermocouple itself, the only\nexternal circuitry required are two biasing resistors, a simple low-pass, antialiasing filter, and the power-supply\ndecoupling capacitors.\nFigure 74. Thermocouple Measurement\n9.2.1.1 Design Requirements\nTable 21. Design Requirements\nDESIGN PARAMETER VALUE\nSupply voltage 3.3 V\nReference voltage Internal 2.048-V reference\nUpdate rate \u226510 readings per second\nThermocouple type K\nTemperature measurement range \u2013200\u00b0C to +1250\u00b0C\nMeasurement accuracy at TA = 25\u00b0C (1) \u00b10.2\u00b0C\n(1) Not accounting for error of the thermocouple and cold-junction temperature measurement;\noffset calibration at T(TC) = T(CJ) = 25\u00b0C; no gain calibration.\n9.2.1.2 Detailed Design Procedure\nThe biasing resistors RB1 and RB2 are used to set the common-mode voltage of the thermocouple to within the\nspecified common-mode voltage range of the PGA (in this example, to mid-supply AVDD / 2). If the application\nrequires the thermocouple to be biased to GND, either a bipolar supply (for example, AVDD = 2.5 V and AVSS =\n\u20132.5 V) must be used for the device to meet the common-mode voltage requirement of the PGA, or the PGA\nmust be bypassed. When choosing the values of the biasing resistors, care must be taken so that the biasing\ncurrent does not degrade measurement accuracy. The biasing current flows through the thermocouple and can\ncause self-heating and additional voltage drops across the thermocouple leads. Typical values for the biasing\nresistors range from 1 M\u03a9 to 50 M\u03a9.\nIn addition to biasing the thermocouple, RB1 and RB2 are also useful for detecting an open thermocouple lead.\nWhen one of the thermocouple leads fails open, the biasing resistors pull the analog inputs (AIN0 and AIN1) to\nAVDD and AVSS, respectively. The ADC consequently reads a full-scale value, which is outside the normal\nmeasurement range of the thermocouple voltage, to indicate this failure condition.\n48 Submit Documentation Feedback Copyright \u00a9 2013\u20132015, Texas Instruments Incorporated\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 48,
+   "text": "ADS1220\nwww.ti.com SBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015\nAlthough the device digital filter attenuates high-frequency components of noise, TI recommends providing a first-\norder, passive RC filter at the inputs to further improve performance. The differential RC filter formed by RF1, RF2,\nand the differential capacitor CDIF offers a cutoff frequency that is calculated using Equation 17.\nfC = 1 / [2\u03c0 \u00b7 (RF1 + RF2) \u00b7 CDIF] (17)\nTwo common-mode filter capacitors (CM1 and CM2) are also added to offer attenuation of high-frequency,\ncommon-mode noise components. TI recommends that the differential capacitor CDIF be at least an order of\nmagnitude (10x) larger than the common-mode capacitors (CM1 and CM2) because mismatches in the common-\nmode capacitors can convert common-mode noise into differential noise.\nThe filter resistors RF1 and RF2 also serve as current-limiting resistors. These resistors limit the current into the\nanalog inputs (AIN0 and AIN1) of the device to safe levels if an overvoltage on the inputs occur. Care must be\ntaken when choosing the filter resistor values because the input currents flowing into and out of the device cause\na voltage drop across the resistors. This voltage drop shows up as an additional offset error at the ADC inputs.\nTI recommends limiting the filter resistor values to below 1 k\u03a9.\nThe filter component values used in this design are: RF1 = RF2 = 1 k\u03a9, CDIF = 100 nF, and CCM1 = CCM2 = 10 nF.\nThe highest measurement resolution is achieved when matching the largest potential input signal to the FSR of\nthe ADC by choosing the highest possible gain. From the design requirement, the maximum thermocouple\nvoltage occurs at T(TC) = 1250\u00b0C and is V(TC) = 50.644 mV as defined in the tables published by the National\nInstitute of Standards and Technology (NIST) using a cold-junction temperature of T(CJ) = 0\u00b0C. A thermocouple\nproduces an output voltage that is proportional to the temperature difference between the thermocouple tip and\nthe cold junction. If the cold junction is at a temperature below 0\u00b0C, the thermocouple produces a voltage larger\nthan 50.644 mV. The isothermal block area is constrained by the operating temperature range of the device.\nTherefore, the isothermal block temperature is limited to \u201340\u00b0C. A K-type thermocouple at T(TC) = 1250\u00b0C\nproduces an output voltage of V(TC) = 50.644 mV \u2013 (\u20131.527 mV) = 52.171 mV when referenced to a cold-junction\ntemperature of T(CJ) = \u201340\u00b0C. The maximum gain that can be applied when using the internal 2.048-V reference\nis then calculated as (2.048 V / 52.171 mV) = 39.3. The next smaller PGA gain setting the device offers is 32.\nThe device integrates a high-precision temperature sensor that can be used to measure the temperature of the\ncold junction. To measure the internal temperature of the ADS1220, the device must be set to internal\ntemperature sensor mode by setting the TS bit to 1 in the configuration register. For best performance, careful\nboard layout is critical to achieve good thermal conductivity between the cold junction and the device package.\nHowever, the device does not perform automatic cold-junction compensation of the thermocouple. This\ncompensation must be done in the microcontroller that interfaces to the device. The microcontroller requests one\nor multiple readings of the thermocouple voltage from the device and then sets the device to internal temperature\nsensor mode (TS = 1) to acquire the temperature of the cold junction. An algorithm similar to the following must\nbe implemented on the microcontroller to compensate for the cold-junction temperature:\n1. Measure the thermocouple voltage, V(TC), between AIN0 and AIN1.\n2. Measure the temperature of the cold junction, T(CJ), using the temperature sensor mode of the ADS1220.\n3. Convert the cold-junction temperature into an equivalent thermoelectric voltage, V(CJ), using the tables or\nequations provided by NIST.\n4. Add V(TC) and V(CJ) and translate the summation back into a thermocouple temperature using the NIST tables\nor equations again.\nIn some applications, the integrated temperature sensor of the ADS1220 cannot be used (for example, if the\naccuracy is not high enough or if the device cannot be placed close enough to the cold junction). The additional\nanalog input channels of the device can be used in this case to measure the cold-junction temperature with a\nthermistor, RTD, or an analog temperature sensor.\nTo get an approximation of the achievable temperature resolution, the rms-Noise of the ADS1220 at Gain = 32\nand DR = 20 SPS (0.23 \u00b5Vrms) is divided by the average sensitivity of a K-type thermocouple (41 \u00b5V/\u00b0C), as\nshown in Equation 18.\nTemperature Resolution = 0.23 \u00b5V / 41 \u00b5V/\u00b0C = 0.006\u00b0C (18)\nCopyright \u00a9 2013\u20132015, Texas Instruments Incorporated Submit Documentation Feedback 49\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 49,
+   "first_line": "Thermocouple Voltage (mV)",
+   "chars": 1704
+  },
+  {
+   "page": 50,
+   "first_line": "AIN0",
+   "chars": 2692
+  },
+  {
+   "page": 51,
+   "first_line": "ADS1220",
+   "chars": 4669
+  },
+  {
+   "page": 52,
+   "first_line": "ADS1220",
+   "chars": 3924
+  },
+  {
+   "page": 53,
+   "first_line": "AIN0",
+   "chars": 2388
+  },
+  {
+   "page": 54,
+   "text": "RTD Value (/c3a)\nMeasurement Error (/c3a)\n0 50 100 150 200 250 300 350 400\n-0.1\n-0.05\n0\n0.05\n0.1\nD003\nTemperature (\u00b0 C)\nMeasurement Error (\u00b0 C)\n-200 0 200 400 600 800 1000\n-0.2\n-0.1\n0\n0.1\n0.2\nD004\nADS1220\nwww.ti.com SBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015\nNote that because only one IDAC is used and flows through the reference resistor, RREF, the transfer function of\na 2- and 4-wire RTD measurement differs compared to the one of a 3-wire RTD measurement by a factor of 2,\nas shown in Equation 40.\nCode \u221d (RRTD (at Temperature) \u00b7 Gain) / RREF (40)\nIn addition, the common-mode and reference voltage is reduced compared to the 3-wire RTD configuration.\nTherefore, some further modifications may be required in case the 3-wire RTD design is used to measure 2- and\n4-wire RTDs as well. If the decreased common-mode voltage does not meet the VCM (MIN) requirements of the\nPGA anymore, either increase the value of RREF by switching in a larger resistor or, alternatively, increase the\nexcitation current while decreasing the gain at the same time.\n9.2.2.3 Application Curves\nFigure 80 and Figure 81 show the measurement results. The measurements are taken at TA = 25\u00b0C. A system\noffset calibration is performed using a reference resistor of 100 \u03a9. No gain calibration is implemented. The data\nin Figure 80 are taken using precision resistors instead of a 3-wire Pt100. The respective temperature\nmeasurement error in Figure 81 is calculated from the data in Figure 80 using the NIST tables.\nThe design meets the required temperature measurement accuracy given in Table 23. Note that the\nmeasurement error shown in Figure 81 does not include the error of the RTD itself.\nFigure 80. Resistance Measurement Error vs RRTD Figure 81. Temperature Measurement Error vs T(RTD)\nCopyright \u00a9 2013\u20132015, Texas Instruments Incorporated Submit Documentation Feedback 55\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 55,
+   "first_line": "5.0 V",
+   "chars": 2797
+  },
+  {
+   "page": 56,
+   "first_line": "ADS1220",
+   "chars": 1433
+  },
+  {
+   "page": 57,
+   "text": "0.1 /c50F\n3.3 V\n16\n15\n14\n13\n12\n11\n10\n9\n1\n2\n3\n4\n5\n6\n7\n8\nDevice\nCLK\nDGND\nAVSS\nAIN3/REFN1\nAIN2\nREFN0 REFP0\nAIN1\nAIN0/REFP1\nAVDD\nDVDD\nDRDY\nDOUT/DRDY\nDINSCLK\nCS\n0.1 /c50F\n3.3 V\n0.1 /c50F\n2.5 V\n16\n15\n14\n13\n12\n11\n10\n9\n1\n2\n3\n4\n5\n6\n7\n8\nDevice\nCLK\nDGND\nAVSS\nAIN3/REFN1\nAIN2\nREFN0 REFP0\nAIN1\nAIN0/REFP1\nAVDD\nDVDD\nDRDY\nDOUT/DRDY\nDINSCLK\nCS\n0.1 /c50F\n3.3 V\n0.1 /c50F\n-2.5 V\nADS1220\nSBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015 www.ti.com\n10 Power-Supply Recommendations\nThe device requires two power supplies: analog (AVDD, AVSS) and digital (DVDD, DGND). The analog power\nsupply can be bipolar (for example, AVDD = 2.5 V, AVSS = \u20132.5 V) or unipolar (for example, AVDD = 3.3 V,\nAVSS = 0 V) and is independent of the digital power supply. The digital supply sets the digital I/O levels.\n10.1 Power-Supply Sequencing\nThe power supplies can be sequenced in any order but in no case must any analog or digital inputs exceed the\nrespective analog or digital power-supply voltage limits. Wait approximately 50 \u00b5s after all power supplies are\nstabilized before communicating with the device to allow the power-up reset process to complete.\n10.2 Power-Supply Decoupling\nGood power-supply decoupling is important to achieve optimum performance. AVDD, AVSS (when using a\nbipolar supply) and DVDD must be decoupled with at least a 0.1-\u00b5F capacitor, as shown in Figure 83 and\nFigure 84. Place the bypass capacitors as close to the power-supply pins of the device as possible using low-\nimpedance connections. TI recommends using multi-layer ceramic chip capacitors (MLCCs) that offer low\nequivalent series resistance (ESR) and inductance (ESL) characteristics for power-supply decoupling purposes.\nFor very sensitive systems, or for systems in harsh noise environments, avoiding the use of vias for connecting\nthe capacitors to the device pins may offer superior noise immunity. The use of multiple vias in parallel lowers\nthe overall inductance and is beneficial for connections to ground planes. TI recommends connecting analog and\ndigital ground together as close to the device as possible.\nFigure 83. Unipolar Analog Power Supply Figure 84. Bipolar Analog Power Supply\n58 Submit Documentation Feedback Copyright \u00a9 2013\u20132015, Texas Instruments Incorporated\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 58,
+   "text": "Device Microcontroller Interface\nTranceiver\nSignal\nConditioning\n(RC filters\nand\namplifiers)\nSupply\nGeneration\nConnector\nor Antenna\nGround fill or\nGround plane\nGround fill or\nGround plane\nOptional: SplitGround Cut\nGround fill or\nGround plane\nGround fill or\nGround plane Optional: SplitGround Cut\nADS1220\nwww.ti.com SBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015\n11 Layout\n11.1 Layout Guidelines\nTI recommends employing best design practices when laying out a printed circuit board (PCB) for both analog\nand digital components. This recommendation generally means that the layout separates analog components\n[such as ADCs, amplifiers, references, digital-to-analog converters (DACs), and analog MUXs] from digital\ncomponents [such as microcontrollers, complex programmable logic devices (CPLDs), field-programmable gate\narrays (FPGAs), radio frequency (RF) transceivers, universal serial bus (USB) transceivers, and switching\nregulators]. An example of good component placement is shown in Figure 85. Although Figure 85 provides a\ngood example of component placement, the best placement for each application is unique to the geometries,\ncomponents, and PCB fabrication capabilities employed. That is, there is no single layout that is perfect for every\ndesign and careful consideration must always be used when designing with any analog component.\nFigure 85. System Component Placement\nThe use of split analog and digital ground planes is not necessary for improved noise performance (although for\nthermal isolation this option is a worthwhile consideration). However, the use of a solid ground plane or ground\nfill in PCB areas with no components is essential for optimum performance. If the system being used employs a\nsplit digital and analog ground plane, TI generally recommends that the ground planes be connected together as\nclose to the device as possible. A two-layer board is possible using common grounds for both analog and digital\ngrounds. Additional layers can be added to simplify PCB trace routing. Ground fill may also reduce EMI and RFI\nissues.\nTI also strongly recommends that digital components, especially RF portions, be kept as far as practically\npossible from analog circuitry in a given system. Additionally, minimize the distance that digital control traces run\nthrough analog areas and avoid placing these traces near sensitive analog components. Digital return currents\nusually flow through a ground path that is as close to the digital path as possible. If a solid ground connection to\na plane is not available, these currents may find paths back to the source that interfere with analog performance.\nThe implications that layout has on the temperature-sensing functions are much more significant than for ADC\nfunctions.\nSupply pins must be bypassed to ground with a low-ESR ceramic capacitor. The optimum placement of the\nbypass capacitors is as close as possible to the supply pins. If AVSS is connected to a negative supply, then\nconnect an additional bypass capacitor from AVSS to AGND as well. The ground-side connections of the bypass\ncapacitors must be low-impedance connections for optimum performance. The supply current flows through the\nbypass capacitor terminal first and then to the supply pin to make the bypassing most effective.\nAnalog inputs with differential connections must have a capacitor placed differentially across the inputs. Best\ninput combinations for differential measurements are AIN0, AIN1 and AIN2, AIN3. The differential capacitors\nmust be of high quality. The best ceramic chip capacitors are C0G (NPO), which have stable properties and low\nnoise characteristics. Thermally isolate a copper region around the thermocouple input connections to create a\nthermally-stable cold junction. Obtaining acceptable performance with alternate layout schemes is possible as\nlong as the above guidelines are followed.\nCopyright \u00a9 2013\u20132015, Texas Instruments Incorporated Submit Documentation Feedback 59\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 59,
+   "text": "  9: REFP0\n  1: SCLK\n  8: REFN0\n  7: AIN2\n  6: AIN3\n  5: AVSS\n  4: DGND\n  3: CLK\n  2: CS\n 11: AIN0\n 10: AIN1\n 12: AVDD\n 13: DVDD\n 14: DRDY\n 15: DOUT\n 16: DIN\nREFN0\nREFP0\nDOUT\nDRDY\nAIN1\nAIN0\nAVDD\nDVDD\nAIN2\nAIN3\nDIN\nSCLK\nCS\nVias connect to either the bottom layer or\nan internal plane. The bottom layer or\ninternal plane are dedicated GND planes\n(GND = DGND = AVSS).\nADS1220\nSBAS501B \u2013 MAY 2013 \u2013 REVISED FEBRUARY 2015 www.ti.com\n11.2 Layout Example\nFigure 86. Layout Example\n60 Submit Documentation Feedback Copyright \u00a9 2013\u20132015, Texas Instruments Incorporated\nProduct Folder Links: ADS1220"
+  },
+  {
+   "page": 60,
+   "first_line": "ADS1220",
+   "chars": 1508
+  },
+  {
+   "page": 61,
+   "text": "PACKAGE OPTION ADDENDUM\nwww.ti.com 30-Oct-2014\nAddendum-Page 1\nPACKAGING INFORMATION\nOrderable Device Status\n(1)\nPackage Type Package\nDrawing\nPins Package\nQty\nEco Plan\n(2)\nLead/Ball Finish\n(6)\nMSL Peak Temp\n(3)\nOp Temp (\u00b0C) Device Marking\n(4/5)\nSamples\nADS1220IPW ACTIVE TSSOP PW 16 90 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 ADS1220\nADS1220IPWR ACTIVE TSSOP PW 16 2500 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 ADS1220\nADS1220IRVAR ACTIVE VQFN RVA 16 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 1220\nADS1220IRVAT ACTIVE VQFN RVA 16 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 1220\n \n(1) The marketing status values are defined as follows:\nACTIVE: Product device recommended for new designs.\nLIFEBUY: TI has announced that the device will be discontinued, and a lifetime-buy period is in effect.\nNRND: Not recommended for new designs. Device is in production to support existing customers, but TI does not recommend using this part in a new design.\nPREVIEW: Device has been announced but is not in production. Samples may or may not be available.\nOBSOLETE: TI has discontinued the production of the device.\n \n(2) Eco Plan - The planned eco-friendly classification: Pb-Free (RoHS), Pb-Free (RoHS Exempt), or Green (RoHS & no Sb/Br) - please check http://www.ti.com/productcontent for the latest availability\ninformation and additional product content details.\nTBD:  The Pb-Free/Green conversion plan has not been defined.\nPb-Free (RoHS): TI's terms \"Lead-Free\" or \"Pb-Free\" mean semiconductor products that are compatible with the current RoHS requirements for all 6 substances,  including the requirement that\nlead not exceed 0.1% by weight in homogeneous materials. Where designed to be soldered at high temperatures, TI Pb-Free products are suitable for use in specified lead-free processes.\nPb-Free (RoHS Exempt): This component has a RoHS exemption for either 1) lead-based flip-chip solder bumps used between the die and package, or 2) lead-based  die adhesive used between\nthe die and leadframe. The component is otherwise considered Pb-Free (RoHS compatible) as defined above.\nGreen (RoHS & no Sb/Br): TI defines \"Green\" to mean Pb-Free (RoHS compatible), and free of Bromine (Br)  and Antimony (Sb) based flame retardants (Br or Sb do not exceed 0.1% by weight\nin homogeneous material)\n \n(3) MSL, Peak Temp. - The Moisture Sensitivity Level rating according to the JEDEC industry standard classifications, and peak solder temperature.\n \n(4) There may be additional marking, which relates to the logo, the lot trace code information, or the environmental category on the device.\n \n(5) Multiple Device Markings will be inside parentheses. Only one Device Marking contained in parentheses and separated by a \"~\" will appear on a device. If a line is indented then it is a continuation\nof the previous line and the two combined represent the entire Device Marking for that device.\n \n(6) Lead/Ball Finish - Orderable Devices may have multiple material finish options. Finish options are separated by a vertical ruled line. Lead/Ball Finish values may wrap to two lines if the finish\nvalue exceeds the maximum column width.\n "
+  },
+  {
+   "page": 62,
+   "first_line": "PACKAGE OPTION ADDENDUM",
+   "chars": 988
+  },
+  {
+   "page": 63,
+   "text": "TAPE AND REEL INFORMATION\n*All dimensions are nominal\nDevice Package\nType\nPackage\nDrawing\nPins SPQ Reel\nDiameter\n(mm)\nReel\nWidth\nW1 (mm)\nA0\n(mm)\nB0\n(mm)\nK0\n(mm)\nP1\n(mm)\nW\n(mm)\nPin1\nQuadrant\nADS1220IPWR TSSOP PW 16 2500 330.0 12.4 6.9 5.6 1.6 8.0 12.0 Q1\nADS1220IRVAR VQFN RVA 16 3000 330.0 12.4 3.75 3.75 1.15 8.0 12.0 Q1\nADS1220IRVAT VQFN RVA 16 250 180.0 12.4 3.75 3.75 1.15 8.0 12.0 Q1\nPACKAGE MATERIALS INFORMATION\nwww.ti.com 30-Oct-2014\nPack Materials-Page 1"
+  },
+  {
+   "page": 64,
+   "text": "*All dimensions are nominal\nDevice Package Type Package Drawing Pins SPQ Length (mm) Width (mm) Height (mm)\nADS1220IPWR TSSOP PW 16 2500 367.0 367.0 35.0\nADS1220IRVAR VQFN RVA 16 3000 367.0 367.0 35.0\nADS1220IRVAT VQFN RVA 16 250 210.0 185.0 35.0\nPACKAGE MATERIALS INFORMATION\nwww.ti.com 30-Oct-2014\nPack Materials-Page 2"
+  },
+  {
+   "page": 65,
+   "first_line": "MECHANICAL DATA",
+   "chars": 540
+  },
+  {
+   "page": 66,
+   "text": "LAND PATTERN DATA\n\nPW (R-PDSO-G16) PLASTIC SMALL OUTLINE\n\nExample Board Layout\n\nStencil Openings\n(Note C) (Note D)\n16x0,30\nH=\u201414x0,65 | [7 140, 65\n\u201cHA HHL ons ONE\n5,60 5,60\nCHRAAARE AAGAAOOE\nc\n\u2018 NLL\u201d\n|\n|\n| Example\n|\n\nNon Soldermask Defined Pad\n\nExample\nPad Geometry\na a (See Note C)\nvA\n/\nfo o4\n; 1.60 \\ Example\n| ; __ TT Solder Mask Opening\nH H See Note E\nLu ( )\n\\ \u2014-l-\u2014_ 0,07 /\n\\ All Around /\n\\ Wi\n~e- =\n4211284-3/F 12/12\nNOTES: A. All linear dimensions are in millimeters.\nB. This drawing is subject to change without notice.\nC. Publication IPC\u20147351 is recommended for alternate designs.\nD. Laser cutting apertures with trapezoidal walls and also rounding corners will offer better paste release. Customers should\ncontact their board assembly site for stencil design recommendations. Refer to IPC\u20147525 for other stencil recommendations\nE.\n\nCustomers should contact their board fabrication site for solder mask tolerances between and around signal pads.\n\nTEXAS\nINSTRUMENTS\n\nwww.ti.com\n\n%\n",
+   "ocr": true
+  },
+  {
+   "page": 67,
+   "text": "MECHANICAL DATA\n\nRVA (S-PVQFN-=N16) PLASTIC QUAD FLATPACK NO-LEAD\n>>\n12 9 le\n\u2014\u2014*\n13 8\n16 5\n|\n\n\u00a2\n\nen 4209676/C 05/11\n\nA. All linear dimensions are in millimeters. Dimensioning and tolerancing per ASME Y14.5M\u20141994.\nB. This drawing is subject to change without notice.\n\nC. QFN (Quad Flatpack No-Lead) package configuration.\nD\nE\n\nNOTES:\n\nThe package thermal pad must be soldered to the board for thermal and mechanical performance.\nSee the additional figure in the Product Data Sheet for details regarding the exposed thermal pad features and dimensions.\n\n4 Texas\nINSTRUMENTS\n\nwww.ti.com\n",
+   "ocr": true
+  },
+  {
+   "page": 68,
+   "text": "THERMAL PAD MECHANICAL DATA\n\nRVA (S\u2014PVQFN\u2014N16) PLASTIC QUAD FLATPACK NO\u2014LEAD\n\nTHERMAL INFORMATION\n\nThis package incorporates an exposed thermal pad that is designed to be attached directly to an external\n\nheatsink. The thermal pad must be soldered directly to the printed circuit board (PCB). After soldering, the\n\nPCB can be used as a heatsink. In addition, through the use of thermal vias, the thermal pad can be attached\ndirectly to the appropriate copper plane shown in the electrical schematic for the device, or alternatively, can be\nattached to a special heatsink structure designed into the PCB. This design optimizes the heat transfer from the\nintegrated circuit (IC).\n\nFor information on the Quad Flatpack No\u2014Lead (QFN) package and its advantages, refer to Application Report,\nQFN/SON PCB Attachment, Texas Instruments Literature No. SLUA271. This document is available at www.ti.com.\n\nThe exposed thermal pad dimensions for this package are shown in the following illustration.\n\nJ UIUU\n\nUUIUU\nanalana\n\n13\n\nBottom View\n\nExposed Thermal Pad Dimensions\n\n4209715/B 05/11\n\nNOTE: All linear dimensions are in millimeters\n\n43 Texas\nINSTRUMENTS\n\nwww.ti.com\n",
+   "ocr": true
+  },
+  {
+   "page": 69,
+   "text": "LAND PATTERN DATA\n\nRVA (S\u2014PVQFN-\u2014N16) PLASTIC QUAD FLATPACK NO-\u2014LEAD\n\nExample Stencil Design\n0.125mm Stencil Thickness\nExample Board Layout (Note E)\n_ 4,30 _ \u2014 _\n4\nNote D\n=a\n!\n63% solder coverage by printed\narea on center thermal pad\nNon Solder Mask Example Via Layout Design\nDefined Pad may vary depending on constraints\nExample (Note D, F)\nSolder Mask Opening \u2014e 100\n(Note F) 1 |\nO | ot\n| oy\nExample |\nPad Geometry 400,30\n(Note C)\n\nNOTES:\n\nAll linear dimensions are in millimeters.\n\nThis drawing is subject to change without notice.\n\nPublication IPC-7351 is recommended for alternate designs.\n\nThis package is designed to be soldered to a thermal pad on the board. Refer to Application Note, Quad Flat\u2014Pack\nQFN/SON PCB Attachment, Texas Instruments Literature No. SLUA271, and also the Product Data Sheets\n\nfor specific thermal information, via requirements, and recommended board layout.\n\nThese documents are available at www.ti.com <http: //www.ti.com>.\n\nLaser cutting apertures with trapezoidal walls and also rounding corners will offer better paste release. Customers should\ncontact their board assembly site for stencil design recommendations. Refer to IPC 7525 for stencil design considerations.\nCustomers should contact their board fabrication site for minimum solder mask web tolerances between signal pads.\n\n43 Texas\nINSTRUMENTS\n\nwww.ti.com\n",
+   "ocr": true
+  },
+  {
+   "page": 70,
+   "text": "IMPORTANT NOTICE\nTexas Instruments Incorporated and its subsidiaries (TI) reserve the right to make corrections, enhancements, improvements and other\nchanges to its semiconductor products and services per JESD46, latest issue, and to discontinue any product or service per JESD48, latest\nissue. Buyers should obtain the latest relevant information before placing orders and should verify that such information is current and\ncomplete. All semiconductor products (also referred to herein as \u201ccomponents\u201d) are sold subject to TI\u2019s terms and conditions of sale\nsupplied at the time of order acknowledgment.\nTI warrants performance of its components to the specifications applicable at the time of sale, in accordance with the warranty in TI\u2019s terms\nand conditions of sale of semiconductor products. Testing and other quality control techniques are used to the extent TI deems necessary\nto support this warranty. Except where mandated by applicable law, testing of all parameters of each component is not necessarily\nperformed.\nTI assumes no liability for applications assistance or the design of Buyers\u2019products. Buyers are responsible for their products and\napplications using TI components. To minimize the risks associated with Buyers\u2019products and applications, Buyers should provide\nadequate design and operating safeguards.\nTI does not warrant or represent that any license, either express or implied, is granted under any patent right, copyright, mask work right, or\nother intellectual property right relating to any combination, machine, or process in which TI components or services are used. Information\npublished by TI regarding third-party products or services does not constitute a license to use such products or services or a warranty or\nendorsement thereof. Use of such information may require a license from a third party under the patents or other intellectual property of the\nthird party, or a license from TI under the patents or other intellectual property of TI.\nReproduction of significant portions of TI information in TI data books or data sheets is permissible only if reproduction is without alteration\nand is accompanied by all associated warranties, conditions, limitations, and notices. TI is not responsible or liable for such altered\ndocumentation. Information of third parties may be subject to additional restrictions.\nResale of TI components or services with statements different from or beyond the parameters stated by TI for that component or service\nvoids all express and any implied warranties for the associated TI component or service and is an unfair and deceptive business practice.\nTI is not responsible or liable for any such statements.\nBuyer acknowledges and agrees that it is solely responsible for compliance with all legal, regulatory and safety-related requirements\nconcerning its products, and any use of TI components in its applications, notwithstanding any applications-related information or support\nthat may be provided by TI. Buyer represents and agrees that it has all the necessary expertise to create and implement safeguards which\nanticipate dangerous consequences of failures, monitor failures and their consequences, lessen the likelihood of failures that might cause\nharm and take appropriate remedial actions. Buyer will fully indemnify TI and its representatives against any damages arising out of the use\nof any TI components in safety-critical applications.\nIn some cases, TI components may be promoted specifically to facilitate safety-related applications. With such components, TI\u2019s goal is to\nhelp enable customers to design and create their own end-product solutions that meet applicable functional safety standards and\nrequirements. Nonetheless, such components are subject to these terms.\nNo TI components are authorized for use in FDA Class III (or similar life-critical medical equipment) unless authorized officers of the parties\nhave executed a special agreement specifically governing such use.\nOnly those TI components which TI has specifically designated as military grade or \u201cenhanced plastic\u201d are designed and intended for use in\nmilitary/aerospace applications or environments. Buyer acknowledges and agrees that any military or aerospace use of TI components\nwhich have not been so designated is solely at the Buyer's risk, and that Buyer is solely responsible for compliance with all legal and\nregulatory requirements in connection with such use.\nTI has specifically designated certain components as meeting ISO/TS16949 requirements, mainly for automotive use. In any case of use of\nnon-designated products, TI will not be responsible for any failure to meet ISO/TS16949.\nProducts Applications\nAudio www.ti.com/audio Automotive and Transportation www.ti.com/automotive\nAmplifiers amplifier.ti.com Communications and Telecom www.ti.com/communications\nData Converters dataconverter.ti.com Computers and Peripherals www.ti.com/computers\nDLP\u00ae Products www.dlp.com Consumer Electronics www.ti.com/consumer-apps\nDSP dsp.ti.com Energy and Lighting www.ti.com/energy\nClocks and Timers www.ti.com/clocks Industrial www.ti.com/industrial\nInterface interface.ti.com Medical www.ti.com/medical\nLogic logic.ti.com Security www.ti.com/security\nPower Mgmt power.ti.com Space, Avionics and Defense www.ti.com/space-avionics-defense\nMicrocontrollers microcontroller.ti.com Video and Imaging www.ti.com/video\nRFID www.ti-rfid.com\nOMAP Applications Processors www.ti.com/omap TI E2E Community e2e.ti.com\nWireless Connectivity www.ti.com/wirelessconnectivity\nMailing Address: Texas Instruments, Post Office Box 655303, Dallas, Texas 75265\nCopyright \u00a9 2015, Texas Instruments Incorporated"
+  }
+ ],
+ "schema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hwde datasheet extraction",
+  "type": "object",
+  "required": [
+   "mpn",
+   "pinout"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "mpn": {
+    "type": "string",
+    "minLength": 1
+   },
+   "lcsc": {
+    "type": "string"
+   },
+   "package": {
+    "type": "string"
+   },
+   "description": {
+    "type": "string"
+   },
+   "operating_temp_c": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "minItems": 2,
+    "maxItems": 2
+   },
+   "operating_temp_source": {
+    "type": "string"
+   },
+   "output_voltage": {
+    "type": "number",
+    "exclusiveMinimum": 0
+   },
+   "pinout": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pin",
+      "name",
+      "type"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1
+      },
+      "type": {
+       "type": "string",
+       "enum": [
+        "power_in",
+        "power_out",
+        "ground",
+        "input",
+        "output",
+        "bidirectional",
+        "passive",
+        "analog",
+        "clock",
+        "nc",
+        "open_collector",
+        "tristate",
+        "unspecified"
+       ]
+      },
+      "notes": {
+       "type": "string"
+      },
+      "self_driven": {
+       "type": "boolean"
+      },
+      "internal_v": {
+       "type": "number"
+      },
+      "supply": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "decoupling": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "value": {
+       "type": "string",
+       "minLength": 1
+      },
+      "placement": {
+       "type": "string"
+      },
+      "notes": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "land_pattern": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "pad_count"
+    ],
+    "properties": {
+     "package": {
+      "type": "string"
+     },
+     "pad_count": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "pitch_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "pitches_mm": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "pads",
+        "pitch_mm"
+       ],
+       "properties": {
+        "pads": {
+         "oneOf": [
+          {
+           "type": "string",
+           "minLength": 1
+          },
+          {
+           "type": "array",
+           "minItems": 2,
+           "items": {
+            "type": "string"
+           }
+          }
+         ]
+        },
+        "pitch_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      }
+     },
+     "pads": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "number",
+        "at_mm"
+       ],
+       "properties": {
+        "number": {
+         "type": "string",
+         "minLength": 1
+        },
+        "at_mm": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "size_mm": {
+         "type": "array",
+         "items": {
+          "oneOf": [
+           {
+            "type": "number",
+            "minimum": 0
+           },
+           {
+            "type": "array",
+            "items": {
+             "type": "number",
+             "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "source": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "pads_source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     },
+     "numbering": {
+      "enum": [
+       "ccw_top"
+      ]
+     },
+     "pad_size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "row_spacing_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "gap_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_length_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_width_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "drill_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "annulus_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "courtyard_excess_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "courtyard_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "wire_entry_local": {
+      "type": "string",
+      "enum": [
+       "+X",
+       "-X",
+       "+Y",
+       "-Y"
+      ],
+      "description": "connector wire/cable entry direction in footprint-local coords (KiCad y down)"
+     },
+     "pin1": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]{0,7}$",
+      "description": "pad or ball name that is pin 1 (default '1'; 'A1' on a ball grid, even when that ball is depopulated). A name, not a description: put where pin 1 is in notes"
+     },
+     "notes": {
+      "type": "string"
+     }
+    }
+   },
+   "exposed_pad": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "present": {
+      "type": "boolean"
+     },
+     "connect_to": {
+      "type": "string"
+     },
+     "thermal_vias": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     }
+    },
+    "required": [
+     "present"
+    ]
+   },
+   "mechanical": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "pins": {
+      "type": "array",
+      "description": "THT leads: which pads they go through and their cross-section",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "pads": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "pad numbers (default: every numbered plated hole)"
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "the drawing's recommended finished hole"
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "entry": {
+      "type": "object",
+      "description": "a horizontal connector's mating end, read by check_mating for its mouth direction (#952)",
+      "additionalProperties": false,
+      "required": [
+       "contacts_at"
+      ],
+      "properties": {
+       "contacts_at": {
+        "enum": [
+         "back",
+         "mouth"
+        ],
+        "description": "which end of the housing the contact tails (the signal pads) are at, from the drawing: back (most connectors) or mouth (Molex 104031 inner-lead microSD, many push-push card sockets)"
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "posts": {
+      "type": "array",
+      "description": "locating posts / bosses / snap pegs that need their own (usually unplated) holes",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "count"
+       ],
+       "properties": {
+        "count": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "overhang_mm"
+      ],
+      "description": "where the drawing puts the PCB edge",
+      "properties": {
+       "overhang_mm": {
+        "type": "number",
+        "description": "how far the body's front stands past the PCB edge line (negative: set back behind it)"
+       },
+       "tol_mm": {
+        "type": "number",
+        "minimum": 0
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     }
+    }
+   },
+   "layout_notes": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "abs_max": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "param",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "param": {
+       "type": "string"
+      },
+      "value": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "unit": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_ratings": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "voltage",
+        "current",
+        "power"
+       ]
+      },
+      "level": {
+       "type": "string",
+       "enum": [
+        "abs_max",
+        "recommended"
+       ]
+      },
+      "min": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "max": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "ref": {
+       "type": "string"
+      },
+      "source": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_requirements": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "id",
+      "pin",
+      "to",
+      "kinds",
+      "source"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "minLength": 1
+      },
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "to": {
+       "type": "string",
+       "minLength": 1
+      },
+      "kinds": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string",
+        "enum": [
+         "C",
+         "L",
+         "R"
+        ]
+       }
+      },
+      "value": {
+       "type": "string"
+      },
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      },
+      "when": {
+       "type": "string",
+       "enum": [
+        "connected"
+       ]
+      },
+      "source": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "source_pdf": {
+    "type": "string"
+   },
+   "layout_implications": {
+    "type": "object"
+   }
+  }
+ },
+ "template": {
+  "mpn": "",
+  "lcsc": "",
+  "package": "",
+  "pinout": [
+   {
+    "pin": "1",
+    "name": "",
+    "type": "unspecified"
+   }
+  ],
+  "decoupling": [],
+  "pin_requirements": [],
+  "land_pattern": {
+   "pad_count": 0
+  },
+  "layout_notes": [],
+  "abs_max": []
+ },
+ "note": "Fill the template from text_by_page and the PDF pages, then re-run with --validate. Pages without schema-relevant keywords are stubs {page, first_line, chars} - read those PDF pages directly if needed, or re-run with --full-text. If text_chars is ~0 the PDF is image-only; read the rendered pages directly (--render DIR writes them as PNGs, OCR'd when tesseract is installed). Read the mechanical drawing into `mechanical` (pin and post cross-sections, where the PCB edge falls) for check_connector_fit, and for a side-entry connector which end the contact tails are at (mechanical.entry.contacts_at) for check_mating.",
+ "rendered": {
+  "renderer": "/usr/bin/pdftoppm",
+  "ocr": "/usr/bin/tesseract",
+  "dir": "parts/C48263.pages",
+  "rendered": [
+   {
+    "page": 61,
+    "why": "keyword",
+    "png": "parts/C48263.pages/page-062.png"
+   },
+   {
+    "page": 63,
+    "why": "keyword",
+    "png": "parts/C48263.pages/page-064.png"
+   },
+   {
+    "page": 64,
+    "why": "keyword",
+    "png": "parts/C48263.pages/page-065.png"
+   },
+   {
+    "page": 65,
+    "why": "image_only",
+    "png": "parts/C48263.pages/page-066.png",
+    "ocr_chars": 540
+   },
+   {
+    "page": 66,
+    "why": "image_only",
+    "png": "parts/C48263.pages/page-067.png",
+    "ocr_chars": 989
+   },
+   {
+    "page": 67,
+    "why": "image_only",
+    "png": "parts/C48263.pages/page-068.png",
+    "ocr_chars": 584
+   },
+   {
+    "page": 68,
+    "why": "image_only",
+    "png": "parts/C48263.pages/page-069.png",
+    "ocr_chars": 1160
+   },
+   {
+    "page": 69,
+    "why": "image_only",
+    "png": "parts/C48263.pages/page-070.png",
+    "ocr_chars": 1353
+   }
+  ],
+  "pages": [
+   {
+    "page": 61,
+    "why": "keyword",
+    "words": [
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 63,
+    "why": "keyword",
+    "words": [
+     "dimension",
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 64,
+    "why": "keyword",
+    "words": [
+     "dimension",
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 65,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 66,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 67,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 68,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 69,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   }
+  ],
+  "note": "No page names a land pattern or a package drawing: found the 3 pages with a general word (panel, hole, dimension, mounting, drawing, footprint). --part PW: rendered only the 3 pages naming it, of 3."
+ }
+}

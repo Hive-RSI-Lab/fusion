@@ -1,0 +1,921 @@
+{
+ "script": "datasheet_extract",
+ "status": "extracted",
+ "source_pdf": "parts/datasheets/C2913198.pdf",
+ "lcsc": "C2913198",
+ "n_pages": 37,
+ "text_chars": 30137,
+ "pages_trimmed": 0,
+ "text_by_page": [
+  {
+   "page": 0,
+   "text": "ESP32-S3-WROOM-1\nESP32-S3-WROOM-1U\n\u0d80\n2.4 GHz Wi-Fi (802.11 b/g/n) + Bluetooth \u00ae 5 (LE) \u0b06\u1246\n\u0b3d\u11c2 ESP32-S3 \u0f22\u0a19\u0f89\u0bcb\u0111Xtensa\u00ae\u078232 \u0eca LX7 \u0529\u09d8\u0c16\nFlash \u124b\u0576\u0956\u0fca 16 MB\u0111PSRAM \u124b\u0576\u0956\u0fca 16 MB\n\u061f36\u06f1GPIO\u0e93\u0d21\n\u03f0\u111b PCB\u0c16\nESP32-S3-WROOM-1\n ESP32-S3-WROOM-1U\n\u03f1\u0427 1.3\n\u082f\n\u03f1\u0c83 \u00a9 2023\nwww.espressif.com"
+  },
+  {
+   "page": 1,
+   "text": "1\u0d8d\n1\u0d8d\n\u0daa\u0afc\u011f\n\u011f\nhttps://www.espressif.com/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_cn.pdf\n1.1 \u0e2b\u0f9f\nCPU\u0bcb\u0d08\u0569\u0525\u0c16\n\u2022 \u0b3d\u11c2 ESP32-S3 \u0f22\u0a19\u0f89\u0bcb\u0111Xtensa\u00ae\u078232 \u0eca\nLX7 \u0eb1\u0529\u09d8\u0c16 (\u110e\u0dd8\u0586\u10ed)\u0111\u11a6\u04fb\n\u0572 240 MHz\u0d48\u11d2\u0bd4\u0a71\n\u2022 384 KB ROM\n\u2022 512 KB SRAM\n\u2022 16 KB RTC SRAM\n\u2022 \u124b\u0576 16 MB PSRAM\nWi-Fi\n\u2022 802.11 b/g/n\n\u2022 802.11n\u0572 150 Mbps\n\u2022\u0786TX/RX A-MPDU, TX/RX A-MSDU)\n\u2022 0.4 \u00b5s\u06ef\u0857\u07b9\n\u2022\u0eb6\u011f2412 ~ 2484 MHz\n\u09a1\u0fe9\n\u2022\u09a1\u0fe9(BluetoothLE) \u011fBluetooth5 aBluetooth\nmesh\n\u2022 \u0dce\u0a71\u11a6\u04fb125Kbps a500Kbps a1Mbps a2Mbps\n\u2022\u046c\u0994\u115a (Advertising Extensions)\n\u2022\u046c (Multiple Advertisement Sets)\n\u2022\u0fca\u1134 (Channel Selection Algorithm #2)\n\u2022 Wi-Fi\u0e3f\u0f4c\n\u0e93\u0d21\n\u2022 GPIOaSPIaLCDaCamera\u0967aUARTaI2CaI2Sa\n\u0d94\u0c16aLED PWMa\u0c86\u0dce USB\n2.0 OTGaUSB Serial/JTAG \u0965\u11c5\u0c16aMCPWMa\nSDIO\u0967aGDMAaTWAI\u00ae\u0cb8ISO\n11898-1\u010e aADC\u05e7\n\u0710\n\u0daa\u0afc\u011f\n*\u0f57\u0f25\u0f90\u0f0f\u0111\u0c68\u0495\u0949\nuESP32-S3\u0d80vb\n\u0871\n\u202240 MHz\u1192\n\u2022 \u124b\u0576 16 MB Quad SPI flash\n\u0e3f\u0f4c\u0fca\u0f98\n\u2022 \u03f0\u111b PCB \u0e3f\u0f4c (ESP32-S3-WROOM-1)\n\u2022\u0e93\u0486\u0e3f\u0f4c\n(ESP32-S3-WROOM-1U)\n\u0871\n\u2022\u0fe2/\u0fe2\u011f3.0 ~ 3.6 V\n\u2022\u011f\n\u2013 65 \u00b0C\u03f1\u0b06\u1246\u011f \u26b640 ~ 65 \u00b0C\n\u2013 85 \u00b0C\u03f1\u0b06\u1246\u011f \u26b640 ~ 85 \u00b0C\n\u2013 105 \u00b0C\u03f1\u0b06\u1246\u011f \u26b640 ~ 105 \u00b0C\n\u0caa\u11a3\n\u2022 RF\u086e\u11a3\u0d80\n\u2022\u040c\u0caa\u11a3\u011fRoHS/REACH\n\u04a9\u0d6b\n\u2022 HTOL/HTSL/uHAST/TCT/ESD\n\u082f2\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 2,
+   "text": "1\u0d8d\n1.2 \u0aed\u0d8d\nESP32-S3-WROOM-1\u0784ESP32-S3-WROOM-1U \u0d5e\u0a06\u097b\u0e59\u10a8\u0f98Wi-Fi+\u09a1\u0fe9MCU \u0b06\u1246\u0111 \u0571\u111bESP32-S3\n\u0529\u09d8\u0b3f\u09ef\u0111\u0d61\u10a8\u10bfAIoT \u0a35\u10d7\na \u11c6\u0b3f\u0965\u11c5\u0aeb\u03f0a \u11c6\nb\nESP32-S3-WROOM-1 \u0490\u10a8 PCB \u03f0\u111b\u0e3f\u0f4c\u0111ESP32-S3-WROOM-1U\u0e93\u0486\u0e3f\u0f4cb\u0a06\u097b\u0b06\u1246\u0928\u10b5\n\u04561\u07842b \u0c03\u11cf\u0111ESP32-S3-WROOM-1-H4\u0784ESP32-S3-WROOM-1U-H4\u07cc\n\u0eb9\u26b640 ~105 \u00b0C\u0111 \u0b3d\u11c2ESP32-S3R8\u0784ESP32-S3R16V\u0eb9\u26b640 ~65 \u00b0C\u05a5\u077c\n\u0928\u0eb9\u26b640 ~ 85 \u00b0C\u0613R8\u0784R16V \u0f22\u0a19\u0b06\u1246 (\u0b3d\u11c2 Octal SPI PSRAM)\u0111\u0ccf\u0937\u0c13 PSRAM\nECC\u059e\u06da85 \u00b0C\u0111\u058c\u0d5e PSRAM\u0d12 1/16b\n\u0456 1: ESP32-S3-WROOM-1\u04311\n\u06076 \u0b06\u1246\u0504\u056a7\n\u057d\u0a922 Flash3, 4 PSRAM5\n(\u00b0C) (mm)\nESP32-S3-WROOM-1-N4 4 MB (Quad SPI) - \u26b640 ~ 85\n18.0\n\u00d7\n25.5\n\u00d7\n3.1\nESP32-S3-WROOM-1-N8 8 MB (Quad SPI) - \u26b640 ~ 85\nESP32-S3-WROOM-1-N16 16 MB (Quad SPI) - \u26b640 ~ 85\nESP32-S3-WROOM-1-H4 4 MB (Quad SPI) - \u26b640 ~ 105\nESP32-S3-WROOM-1-N4R2 4 MB (Quad SPI) 2 MB (Quad SPI) \u26b640 ~ 85\nESP32-S3-WROOM-1-N8R2 8 MB (Quad SPI) 2 MB (Quad SPI) \u26b640 ~ 85\nESP32-S3-WROOM-1-N16R2 16 MB (Quad SPI) 2 MB (Quad SPI) \u26b640 ~ 85\nESP32-S3-WROOM-1-N4R8 4 MB (Quad SPI) 8 MB (Octal SPI) \u26b640 ~ 65\nESP32-S3-WROOM-1-N8R8 8 MB (Quad SPI) 8 MB (Octal SPI) \u26b640 ~ 65\nESP32-S3-WROOM-1-N16R8 16 MB (Quad SPI) 8 MB (Octal SPI) \u26b640 ~ 65\nESP32-S3-WROOM-1-N16R16V8 16 MB (Quad SPI) 16 MB (Octal SPI) \u26b640 ~ 65\n1\u11ff\u0d64\u0b3d\u0cb8\u10d0\u0456 2 \u1042\u11c1b\n\u0456 2: ESP32-S3-WROOM-1U\u0431\n\u06076 \u0b06\u1246\u0504\u056a7\n\u057d\u0a922 Flash3, 4 PSRAM5\n(\u00b0C) (mm)\nESP32-S3-WROOM-1U-N4 4 MB (Quad SPI) - \u26b640 ~ 85\n18.0\n\u00d7\n19.2\n\u00d7\n3.2\nESP32-S3-WROOM-1U-N8 8 MB (Quad SPI) - \u26b640 ~ 85\nESP32-S3-WROOM-1U-N16 16 MB (Quad SPI) - \u26b640 ~ 85\nESP32-S3-WROOM-1U-H4 4 MB (Quad SPI) - \u26b640 ~ 105\nESP32-S3-WROOM-1U-N4R2 4 MB (Quad SPI) 2 MB (Quad SPI) \u26b640 ~ 85\nESP32-S3-WROOM-1U-N8R2 8 MB (Quad SPI) 2 MB (Quad SPI) \u26b640 ~ 85\nESP32-S3-WROOM-1U-N16R2 16 MB (Quad SPI) 2 MB (Quad SPI) \u26b640 ~ 85\nESP32-S3-WROOM-1U-N4R8 4 MB (Quad SPI) 8 MB (Octal SPI) \u26b640 ~ 65\nESP32-S3-WROOM-1U-N8R8 8 MB (Quad SPI) 8 MB (Octal SPI) \u26b640 ~ 65\nESP32-S3-WROOM-1U-N16R8 16 MB (Quad SPI) 8 MB (Octal SPI) \u26b640 ~ 65\nESP32-S3-WROOM-1U-N16R16V8 16 MB (Quad SPI) 16 MB (Octal SPI) \u26b640 ~ 65\n\u082f3\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 3,
+   "text": "1\u0d8d\n2\u11c5 ESP32-S3-WROOM-1-H4aESP32-S3-WROOM-1U-H4\u0807ESP32-S3-WROOM-1U-\nN16R16V \u0b06\u1246\u0111\u0c68 \u09f3\u0f22\u0ee1\u0accb\n3 \u0b0f\u0caa\u0c66\u0983\u0f2f\u0111\u0b06\u1246SPI flash\u124b\u0576\u0d48\u11d2\u0bd4\u0a71\u0eb980 MHz\u0b3fb\u0cc2\u0fb3\u0d50\u10a8120\nMHz\u05a5flash\u0fb3\u1031 flash\u0b3f\u0111\u0c68 \u09f3\u0f22\u0ee1\u0accb\n4 Flash \u11a6\u04fb\u011f\n- \u11c0\u0d12 10 \u0ea3\u0551\u0449\u04f1/\u0488\u0522\u11db\u0bf9\n- \u11c0\u0d12 20\u0857\n5\u05a5PSRAMb\n6b\n7\u08ab7.1 \u0b06\u1246\u0504\u056ab\n8\u08c7ESP32-S3-WROOM-1-N16R16V\u0784ESP32-S3-WROOM-1U-N16R16V\u05a5VDD_SPI\u0fe2\u0eb9\n1.8 Vb\n\u0d5eESP32-S3 \u0f22\u0a19* \u0f89\u0bcbbESP32-S3 \u0f22\u0a19\u0f89\u0bcb\u0571\u111bXtensa\u00ae 32\u0ecaLX7\u08da\n\u0572240 MHzbCPU\u0807\u07c4\n\u04d1\u051b\u1690\u11b4b\nESP32-S3\u0967\u011fSPIaLCDaCamera\u0967aUARTaI2CaI2S\u0d94\n\u0c16aLED PWMaUSB Serial/JTAG\u0965\u11c5\u0c16aMCPWMaSDIO hostaGDMAaTWAI\u00ae\u0cb8ISO 11898-1\u010e a\nADC\u0572 45\u06f1GPIOb\u054e\u0e93\u0111ESP32-S3\u0c86\u0dce USB\n2.0 On-The-Go (OTG)\u0967\u10a8\u10bf USB \u0e59\u0f90b\n\u0daa\u0afc\u011f\n*\u10bf ESP32-S3\u0f90\u0f0f\u0c68\u0495\u0949 uESP32-S3\u0d80vb\n1.3 \u108b\u10a8\n\u2022\u077b\u06ff\u05aeIoT\u0f4c\u0c16\n\u2022\u077b\u06ff\u05aeIoT\u0a63\u0c16\n\u2022 \u0d1c\u0f5e\u0e68\u0d6a\u0bd4\u0a40\u052e\u0d7b\n\u2022 OTT\u0787/\u0d21\u0421\n\u2022 USB \u0d21\u0421\n\u2022 \u10d4\u107b\u0d4d\u0459\n\u2022 \u0e6d\u0f5e\u0d4d\u0459\n\u2022 Mesh \u0ea9\u0a8e\n\u2022\u07c4\u05ee\n\u2022\u0a4c\u10d3\n\u2022\u07c4\u05ee\n\u2022\u0b6a\u103c\n\u2022 \u107b\u0bd4\u0d21\u0421\n\u2022\u0942/\u1044\u0a0f/\u07b9\n\u2022Wi-Fi \u0e97\u090e\n\u2022\u1230\u04c1\u0bd6\n\u2022 \u0a2c\u0d72 & \u0494\u1082\n\u082f4\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 4,
+   "text": "\u0b22\u0a63\n\u0b22\u0a63\n1\u0d8d 2\n1.1 \u0e2b\u0f9f 2\n1.2 \u0aed\u0d8d 3\n1.3 \u108b\u10a8 4\n2\u0b3f\u097f\u0e6d 9\n3\u106c 10\n3.1\u0483\u0905 10\n3.2\u106c 10\n3.3 Strapping\u0896\u073513\n3.3.1\u0b06\u0d54\u0965\u11c5 14\n3.3.2 VDD_SPI\u0fe2\u0965\u11c5 14\n3.3.3 ROM \u0cb0\u11bd\u0575\u1086\u0965\u11c5 15\n3.3.4 JTAG\u10f7\u0965\u11c5 15\n4\u0c17\u0e2b\u0f9f 16\n4.1\u11b4 16\n4.2\u087116\n4.3\u0c17\u0e2b\u0f9f (3.3 V, 25 \u00b0C) 16\n4.4\u0e2b\u0f9f 17\n4.4.1 Active\u05a5RF\u077b\u06ff17\n4.4.2\u077b\u06ff\u05a517\n4.5 Wi-Fi \u0d1d\u0bd4 19\n4.5.1 Wi-Fi \u0d1d\u0bd4\u0453\u1219 19\n4.5.2 Wi-Fi\u0d1d\u0c16 (TX)\u06ec\u073f19\n4.5.3 Wi-Fi\u0d6c\u0c16 (RX)\u06ec\u073f20\n4.6\u09a1\u0fe9\u0d1d\u0bd4 21\n4.6.1\u0d1d\u0c16 (TX)\u06ec\u073f21\n4.6.2\u0d6c\u0c16 (RX)\u06ec\u073f23\n5 \u0b06\u1246\u10f0\u09d8\u0e6d 26\n6\u10f0\u09d8\u0e6d 28\n7\u0784PCB\u120d\u0e6d\u0f99 29\n7.1 \u0b06\u1246\u0504\u056a 29\n7.2\u0869PCB\u120d\u0e6d 30\n7.3\u0c16\u0504\u056a 32\n8 \u04c1\u0bd6\u0529\u09d8 33\n8.1\u087133\n8.2\u05c8\u0662\u05c8\u08e1ESD) 33\n\u082f5\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 5,
+   "text": "8.3 mA ee\n8.3.1 ALINE HH Be\n8.4 aK RB\n\n9 HIS SCPAGE\n\nAEA LPS\n\n6\n\nSQA SCPE\n\n33\n33\n34\n35\n\n36\n\nESP32-S3-WROOM-1 & WROOM-1U 42 7cHL AG v1.3\n",
+   "ocr": true
+  },
+  {
+   "page": 6,
+   "text": "\u06ec\n\u06ec\n1 ESP32-S3-WROOM-1\u0431 3\n2 ESP32-S3-WROOM-1U\u0431 3\n3\u106c 11\n4 Strapping\u0b0f\u0caa\u0ba5\u11c2 13\n5 Strapping\u0d48\u0fbd\u0495\u0d94\u0daa\u0afc 13\n6\u0b06\u0d54\u0965\u11c5 14\n7 VDD_SPI\u0fe2\u0965\u11c5 15\n8 JTAG\u10f7\u0965\u11c5 15\n9\u11b4 16\n10\u087116\n11\u0c17\u0e2b\u0f9f (3.3 V, 25 \u00b0C) 16\n12\u077b\u06ff17\n13 Modem-sleep\u077b\u06ff\u05a518\n14\u077b\u06ff\u05a518\n15 Wi-Fi \u0d1d\u0bd4\u0453\u1219 19\n16\u0784EVM\u0786\u0698802.11\u0a71 19\n17\u0d1d EVM \u04a9\u0d6b 19\n18\u060720\n19\u0bdc 21\n20\u105d\u11c5 21\n21\u09a1\u0fe9\u0bd4\u0a71 21\n22\u0d1d\u0c16\u0e2b\u0f9f -\u09a1\u0fe9 1 Mbps 21\n23\u0d1d\u0c16\u0e2b\u0f9f -\u09a1\u0fe9 2 Mbps 22\n24\u0d1d\u0c16\u0e2b\u0f9f -\u09a1\u0fe9 125 Kbps 22\n25\u0d1d\u0c16\u0e2b\u0f9f -\u09a1\u0fe9 500 Kbps 23\n26\u0d6c\u0c16\u0e2b\u0f9f -\u09a1\u0fe9 1 Mbps 23\n27\u0d6c\u0c16\u0e2b\u0f9f -\u09a1\u0fe9 2 Mbps 24\n28\u0d6c\u0c16\u0e2b\u0f9f -\u09a1\u0fe9 125 Kbps 24\n29\u0d6c\u0c16\u0e2b\u0f9f -\u09a1\u0fe9 500 Kbps 25\n\u082f7\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 7,
+   "text": "\u04ac\u0e6d\n\u04ac\u0e6d\n1 ESP32-S3-WROOM-1\u0b3f\u097f\u0e6d 9\n2 ESP32-S3-WROOM-1U\u0b3f\u097f\u0e6d 9\n3\u0d6a\u0e6d\u010e 10\n4 Strapping\u0d48\u0fbd\u0495\u0d94\u0e6d 14\n5 ESP32-S3-WROOM-1 \u10f0\u09d8\u0e6d 26\n6 ESP32-S3-WROOM-1U \u10f0\u09d8\u0e6d 27\n7\u10f0\u09d8\u0e6d 28\n8 ESP32-S3-WROOM-1 \u0b06\u1246\u0504\u056a 29\n9 ESP32-S3-WROOM-1U \u0b06\u1246\u0504\u056a 29\n10 ESP32-S3-WROOM-1\u0869PCB\u120d\u0e6d 30\n11 ESP32-S3-WROOM-1U\u0869PCB\u120d\u0e6d 31\n12\u0c16\u0504\u056a\u0e6d 32\n13\u0c77\u0f4c 33\n\u082f8\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 8,
+   "text": "2\u0b3f\u097f\u0e6d\n2\u0b3f\u097f\u0e6d\nESP32-S3ESP32-S3R2ESP32-S3R8ESP32-S3R16VRF Matching40 MHzCrystal3V3ESP32-S3-WROOM-1UENGPIOsAntenna\nRF Matching40 MHzCrystal3V3ESP32-S3-WROOM-1ENGPIOsAntennaQSPI FlashSPICS0SPICLKSPIDSPIQSPIHDSPIWPVDD_SPI\nQSPI FlashSPICS0SPICLKSPIDSPIQSPIHDSPIWPVDD_SPIPSRAM(opt.)(QSPI/OSPI)\nPSRAM(opt.)(QSPI/OSPI)ESP32-S3ESP32-S3R2ESP32-S3R8ESP32-S3R16V\n\u0e6d 1: ESP32-S3-WROOM-1\u0b3f\u097f\u0e6d\nESP32-S3ESP32-S3R2ESP32-S3R8ESP32-S3R16VRF Matching40 MHzCrystal3V3ESP32-S3-WROOM-1UENGPIOsAntenna\nRF Matching40 MHzCrystal3V3ESP32-S3-WROOM-1ENGPIOsAntennaQSPI FlashSPICS0SPICLKSPIDSPIQSPIHDSPIWPVDD_SPI\nQSPI FlashSPICS0SPICLKSPIDSPIQSPIHDSPIWPVDD_SPIPSRAM(opt.)(QSPI/OSPI)\nPSRAM(opt.)(QSPI/OSPI)ESP32-S3ESP32-S3R2ESP32-S3R8ESP32-S3R16V\n\u0e6d 2: ESP32-S3-WROOM-1U\u0b3f\u097f\u0e6d\n\u082f9\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 9,
+   "text": "3\u106c\n3\u106c\n3.1\u0483\u0905\n\u0483\u0905\u0c68\u0495\u0949\u0e6d 7.1 \u0b06\u1246\u0504\u056ab\n\u11ff\u1069\u0111ESP32-S3-WROOM-1U\u0483\u0905\u10d0ESP32-S3-WROOM-1\u11b8\u0483\u0f4c\u0c75(KeepoutZone) b\nGND3V3ENIO4IO5IO6IO7IO20\n4039383736353433323130292827\nGNDIO1IO2TXD0RXD0IO42IO41IO40IO39IO38IO37IO36IO35IO0\n41GND\nKeepout Zone\nGNDGNDGNDGNDGNDGNDGNDGND181920IO10IO11IO12212223IO13IO14IO21151617IO3IO46IO9242526IO47IO48IO45\n1234567891011121314IO15IO16IO17IO18IO8IO19\n\u0e6d 3:\u0d6a\u0e6d\u010e\n3.2\u106c\n\u10b5 41\u0456 3\u106cb\n\u0ba5\u0c68\u0495\u0949 uESP32-S3\u0d80vb\n\u082f10\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 10,
+   "text": "3\u106c\n\u0456 3:\u106c\n\u0b00\u04eb\u077c\u09cb\u0f98 a\u0b3f\nGND 1 P\u05b9\u08a4\n3V3 2 P\u05c8\u0702\nEN 3 I\n\u0bdc\u011f\u0f89\u0bcb\u0d50\u0b3f\u0120\n\u043e\u0120\n\u11ff\u1069\u0482\u0b3f\u0c9e EN\u0962b\nIO4 4 I/O/T RTC_GPIO4, GPIO4, TOUCH4, ADC1_CH3\nIO5 5 I/O/T RTC_GPIO5, GPIO5, TOUCH5, ADC1_CH4\nIO6 6 I/O/T RTC_GPIO6, GPIO6, TOUCH6, ADC1_CH5\nIO7 7 I/O/T RTC_GPIO7, GPIO7, TOUCH7, ADC1_CH6\nIO15 8 I/O/T RTC_GPIO15, GPIO15, U0RTS, ADC2_CH4, XTAL_32K_P\nIO16 9 I/O/T RTC_GPIO16, GPIO16, U0CTS, ADC2_CH5, XTAL_32K_N\nIO17 10 I/O/T RTC_GPIO17, GPIO17, U1TXD, ADC2_CH6\nIO18 11 I/O/T RTC_GPIO18, GPIO18, U1RXD, ADC2_CH7, CLK_OUT3\nIO8 12 I/O/T RTC_GPIO8, GPIO8, TOUCH8, ADC1_CH7, SUBSPICS1\nIO19 13 I/O/T RTC_GPIO19, GPIO19, U1RTS, ADC2_CH8, CLK_OUT2,USB_D-\nIO20 14 I/O/T RTC_GPIO20, GPIO20, U1CTS, ADC2_CH9, CLK_OUT1,USB_D+\nIO3 15 I/O/T RTC_GPIO3, GPIO3, TOUCH3, ADC1_CH2\nIO46 16 I/O/T GPIO46\nIO9 17 I/O/T RTC_GPIO9, GPIO9, TOUCH9, ADC1_CH8, FSPIHD, SUBSPIHD\nIO10 18 I/O/T RTC_GPIO10, GPIO10, TOUCH10, ADC1_CH9, FSPICS0, FSPIIO4,\nSUBSPICS0\nIO11 19 I/O/T RTC_GPIO11, GPIO11, TOUCH11, ADC2_CH0, FSPID, FSPIIO5,\nSUBSPID\nIO12 20 I/O/T RTC_GPIO12, GPIO12, TOUCH12, ADC2_CH1, FSPICLK, FSPIIO6,\nSUBSPICLK\nIO13 21 I/O/T RTC_GPIO13, GPIO13, TOUCH13, ADC2_CH2, FSPIQ, FSPIIO7,\nSUBSPIQ\nIO14 22 I/O/T RTC_GPIO14, GPIO14, TOUCH14, ADC2_CH3, FSPIWP, FSPIDQS,\nSUBSPIWP\nIO21 23 I/O/T RTC_GPIO21, GPIO21\nIO47 c 24 I/O/T SPICLK_P_DIFF, GPIO47, SUBSPICLK_P_DIFF\nIO48 c 25 I/O/T SPICLK_N_DIFF, GPIO48, SUBSPICLK_N_DIFF\nIO45 26 I/O/T GPIO45\nIO0 27 I/O/T RTC_GPIO0, GPIO0\nIO35 b 28 I/O/T SPIIO6, GPIO35, FSPID, SUBSPID\nIO36 b 29 I/O/T SPIIO7, GPIO36, FSPICLK, SUBSPICLK\nIO37 b 30 I/O/T SPIDQS, GPIO37, FSPIQ, SUBSPIQ\nIO38 31 I/O/T GPIO38, FSPIWP, SUBSPIWP\nIO39 32 I/O/T MTCK, GPIO39, CLK_OUT3, SUBSPICS1\nIO40 33 I/O/T MTDO, GPIO40, CLK_OUT2\nIO41 34 I/O/T MTDI, GPIO41, CLK_OUT1\n\u0f2f\u103a\n\u082f11\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 11,
+   "text": "3\u106c\n\u0456 3 \u2013\u0d08\u103a\n\u0b00\u04eb\u077c\u09cb\u0f98 a\u0b3f\nIO42 35 I/O/T MTMS, GPIO42\nRXD0 36 I/O/T U0RXD, GPIO44, CLK_OUT2\nTXD0 37 I/O/T U0TXD, GPIO43, CLK_OUT1\nIO2 38 I/O/T RTC_GPIO2, GPIO2, TOUCH2, ADC1_CH1\nIO1 39 I/O/T RTC_GPIO1, GPIO1, TOUCH1, ADC1_CH0\nGND 40 P\u05b9\u08a4\nEPAD 41 P\u05b9\u08a4\na P\u10f7\u0120I\u011f\u0d7b\u0cc6\u0120O\u011f\u0d7b\u051b\u0120T\u0896\u073528 \u223c30\u05a5\n\u0b3f\u10ae eFuseb\nb\u04eeOctalSPIPSRAM\u0b3d\u11c2\u0f89\u0bcb\u0eb9ESP32-S3R8\u0807ESP32-S3R16V\u0896\u0735IO35a\nIO36aIO37\u05a5Octal SPI PSRAM\u0b3fb\nc \u111d\u0b3d\u11c2\u0f89\u0bcb\u0eb9 ESP32-S3R16V\u0b06\u1246\u11cf\u0111\u10ae\u10bf ESP32-S3R16V\u05a5VDD_SPI\u0fe2\u1058\u0d21\u11c2\u0eb9\n1.8 V\u0111\u0dee\u105b\u0111\u0482\u0e5d\u10bf\u0c03\u0df0GPIO\u0111VDD_SPI\u05a5GPIO47\u0784GPIO48\u0fe2\u1039\u0eb91.8 Vb\n\u082f12\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 12,
+   "text": "3\u106c\n3.3 Strapping\u0896\u0735\n\u0daa\u0afc\u011f\n\u105b\u0f2f\u0b3d\u0cb8\u114b\u1231 uESP32-S3\u0d80v>\u08abStrapping\u0896\u0735\u05a5Strapping\u0731\n\u08ab5 \u0b06\u1246\u10f0\u09d8\u0e6db\n\u0b06\u0d54aflashb\u1183\u0f74\u0495\u0d94\n\u0756strapping\u0111strapping\u0bf4\u0e59 IO\u0b3f\u0f4d\u0e5db\n\u0eca\u0d48\u0111strapping\u0eca\u0d48\u0965\u11c5\u105b\u0f2f\u0495\u0d94\u011f\n\u2022\u0b06\u0d54 \u2013 GPIO0\u0784GPIO46\n\u2022 VDD_SPI\u0fe2 \u2013 GPIO45\n\u2022 ROM \u057d\u0a92\u0cb0\u11bd\u0575\u1086 \u2013 GPIO46\n\u2022 JTAG\u10f7 \u2013 GPIO3\nGPIO0aGPIO45\u0784GPIO46\u0cd0\u0d08\u0998/\u0754strapping\u08a4\n\u05e7strapping\u0b0f\u0caa\u11b4b\n\u0456 4: Strapping\u0b0f\u0caa\u0ba5\u11c2\nStrapping\u0896\u0735\u0b0f\u0caa\u0ba5\u11c2 \u11b4\nGPIO0 \u0d08\u0998 1\nGPIO3\u0962 \u2013\nGPIO45 \u0f2f\u0998 0\nGPIO46 \u0f2f\u0998 0\n\u044dstrapping\u0e93\u0486\u0f2f\u0998/\u0754ESP32-S3\u080fMCU\u0556\u0d21\u0421\u0111strapping\n\u080fMCU \u0965\u11c5b\n\u0dee\u10b5 strapping\u0eca\u0d48\u0111\u0ded\u0569\u0c16\u0490\u1022\u0469\u0569\u0525\u0f4d\u108b strapping\u05d5\nb\u1079\u054e\u0111strapping\u0c7c\u0111\u0469\u0956\u111d\u0f89\n\u1254\u0eb9\u0bf4\u0e59 IO\u0d50\u10a8b\nStrapping\u0d48\u0fbd\u0495\u0d94\u0407\u0993\u0857\u0784\u0857\u0456 5\u0e6d 4b\n\u0456 5: Strapping\u0d48\u0fbd\u0495\u0d94\u0daa\u0afc\n\u0495\u0d94 \u0daa\u0afc \u124b\u0f6c\u11b4 (ms)\ntSU\n\u0857\u06daCHIP_PU\u05a5\n\u08570\ntH\n\u0857\u0827CHIP_PUastrapping\u044d\u0eb9\u0bf4\u0e59 IO\u0896\u0735\n\u0c7c strapping\u08573\n\u082f13\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 13,
+   "text": "3\u106c\nStrapping pin\nVIL_nRST\nVIH\ntSU tH\nCHIP_PU\n\u0e6d 4: Strapping\u0d48\u0fbd\u0495\u0d94\u0e6d\n3.3.1\u0b06\u0d54\u0965\u11c5\n\u0111GPIO0\u0784GPIO46\u0456 6\u0b06\u0d54\u0965\u11c5b\n\u0456 6:\u0b06\u0d54\u0965\u11c5\n\u0b06\u0d54 GPIO0 GPIO46\n\u0b0f\u0caa\u0ba5\u11b4 1 (\u0d08\u0998) 0 (\u0f2f\u0998)\nSPI Boot\u010d\u0b0f\u0caa\u010e 1 \u0ca9\u1069\u11b4\nJoint Download Boot1 0 0\n1 JointDownloadBoot\u0d54\u011f\n\u2022USB Download Boot\u011f\n\u2013USB-Serial-JTAG Download Boot\n\u2013USB-OTG Download Boot\n\u2022UART Download Boot\n\u111d SPI Boot\u0b06\u0d54\u0f2f\u0111ROM\u0556 SPI flash\u0f22\u0e64b\n\u111d Joint Download Boot\u0756USB\u0807UART0\u0f2f\u111b\u11c0 flash\u0871\n\u0f2f\u111b\u11c0 SRAM \u0469\u110e\u0f9b SRAM\u04f1\u0fbdb\n\u0522\u0a14SPIBoot\u0784JointDownloadBoot \u0b06\u0d54\u0111ESP32-S3\u11a6\u04fbSPIDownloadBoot\u086euESP32-S3\u0d8c\u0495\u0949\u0d6d\u04a8v\n>\u08ab\u0f89\u0bcb Boot \u0965\u11c5b\n3.3.2 VDD_SPI\u0fe2\u0965\u11c5\n\u0d54\u0111\u090e\u0e38\u0c7c\u0925\u10bf EFUSE_VDD_SPI_FORCE\u11b4b\n\u082f14\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 14,
+   "text": "3\u106c\n\u0456 7: VDD_SPI\u0fe2\u0965\u11c5\nEFUSE_VDD_SPI_FORCE GPIO45 eFuse 1\u0fe2 VDD_SPI\u10f7 2\n0 0\u0a7b 3.3 V VDD3P3_RTC\u0756RSP I\u05c8\u0702\n1 1.8 V Flash \u0ed7\u0fe2\u0c16\n1\u0a7b 0 1.8 V Flash \u0ed7\u0fe2\u0c16\n1 3.3 V VDD3P3_RTC\u0756RSP I\u05c8\u0702\n1 eFuse\u011fEFUSE_VDD_SPI_TIEH\n2 \u0c68\u0495\u0949 uESP32-S3\u0d80v >\u08ab\u09d8\n3.3.3 ROM \u0cb0\u11bd\u0575\u1086\u0965\u11c5\n\u04f1\u11cf\u0111ROM \u057d\u0a92\u0cb0\u11bd\u0956\u0575\u1086\u11c0\u011f\n\u2022\u010d\u0b0f\u0caa\u010eUART\u0784USB \u0531\u0967/JTAG \u0965\u11c5\u0c16b\n\u2022 USB \u0531\u0967/JTAG \u0965\u11c5\u0c16b\n\u2022 UARTb\n\u0784eFuse\u043eUART\u0784USB \u0531\u0967/JTAG\u05a5ROM\u0b3fb\u0f57\u0f25\u0f90\u0f0f\u0c68\n\u0495\u0949 uESP32-S3\u0d8c\u0495\u0949\u0d6d\u04a8v >\u08ab\u0f89\u0bcb Boot \u0965\u11c5b\n3.3.4 JTAG\u10f7\u0965\u11c5\n\u0111GPIO3 \u0956\u10a8\u10bf\u0965\u11c5 JTAG\u1245\u0111strapping\u11b4\u0441\u0fb6\u10ae\u0482\n\u0a5e\u0965\u11c5b\n\u0cc2\u04568 \u0dee\u0d55\u0111GPIO3 \u10d0EFUSE_DIS_PAD_JTAGaEFUSE_DIS_USB_JTAG\u0784EFUSE_STRAP_JTAG_SEL\u0e5d\u0965\n\u11c5 JTAG\u10f7b\n\u0456 8: JTAG\u10f7\u0965\u11c5\neFuse 1 a eFuse 2 b eFuse 3 c GPIO3 JTAG\u10f7\n0 0\n0\u0a7b USB \u0531\u0967/JTAG \u0965\u11c5\u0c16\n1 0 JTAG\u0896\u0735MTDIaMTCKaMTMS\u0784MTDO\n1 USB \u0531\u0967/JTAG \u0965\u11c5\u0c16\n0 1\u0a7b\u0a7b JTAG\u0896\u0735MTDIaMTCKaMTMS\u0784MTDO\n1 0\u0a7b\u0a7b USB \u0531\u0967/JTAG \u0965\u11c5\u0c16\n1 1\u0a7b\u0a7b JTAG\u043e\na eFuse 1\u011fEFUSE_DIS_PAD_JTAG\nb eFuse 2\u011fEFUSE_DIS_USB_JTAG\nc eFuse 3\u011fEFUSE_STRAP_JTAG_SEL\n\u082f15\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 15,
+   "text": "4\u0c17\u0e2b\u0f9f\n4\u0c17\u0e2b\u0f9f\n4.1\u11b4\n\u04d1\u051b\u0456 9\u11b4\u0f2f\u04d1\n\u051b\u0456 10\u0871\u0956\u094c\n\u0f9fb\n\u0456 9:\u11b4\n\u077c\u0698\u0495\u0d94 \u124b\u0f6c\u11b4 \u124b\u0576\u11b4 \u0586\u0eca\nVDD33\u0fe2 \u26b60.3 3.6 V\nTST ORE\u0607\u26b640 105 \u00b0C\n4.2\u0871\n\u0456 10:\u0871\n\u077c\u0698\u0495\u0d94 \u124b\u0f6c\u11b4\u0f98\u11b4 \u124b\u0576\u11b4 \u0586\u0eca\nVDD33\u0fe2 3.0 3.3 3.6 V\nIV DD\u0a40 0.5 \u2014 \u2014 A\nTA\u0607\n65 \u00b0C\u03f1\n\u26b640 \u2014\n65\n\u00b0C85 \u00b0C\u03f1 85\n105 \u00b0C\u03f1 105\n4.3\u0c17\u0e2b\u0f9f (3.3 V , 25 \u00b0C)\n\u0456 11:\u0c17\u0e2b\u0f9f (3.3 V , 25 \u00b0C)\n\u077c\u0698\u0495\u0d94 \u124b\u0f6c\u11b4\u0f98\u11b4 \u124b\u0576\u11b4 \u0586\u0eca\nCIN\u0cb8 \u2014 2 \u2014 pF\nVIH\u0fe2 0.75 \u00d7 VDD1 \u2014 VDD1+ 0.3 V\nVIL\u0fe2 \u26b60.3 \u2014 0.25 \u00d7 VDD1 V\nIIH\u0a40 \u2014 \u2014 50 nA\nIIL\u0a40 \u2014 \u2014 50 nA\nVOH2\u0fe2 0.8 \u00d7 VDD1 \u2014 \u2014 V\nVOL2\u0fe2 \u2014 \u2014 0.1 \u00d7 VDD1 V\nIOH\n\u0a40 (VDD1= 3.3 V, VOH >= 2.64 V,\nPAD_DRIVER = 3) \u2014 40 \u2014 mA\nIOL\n\u0a40 (VDD1= 3.3 V, VOL = 0.495 V,\nPAD_DRIVER = 3) \u2014 28 \u2014 mA\nRP U\u1245 \u2014 45 \u2014 k\u2126\nRP D\u1245 \u2014 45 \u2014 k\u2126\nVIH_nRST\u0fe2\u010dEN\u0eb6\u010e 0.75 \u00d7 VDD1 \u2014 VDD1+ 0.3 V\n\u082f16\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 16,
+   "text": "4\u0c17\u0e2b\u0f9f\n\u0456 11 \u2013\u0d08\u103a\n\u077c\u0698\u0495\u0d94 \u124b\u0f6c\u11b4\u0f98\u11b4 \u124b\u0576\u11b4 \u0586\u0eca\nVIL_nRST\u0fe2\u010dEN\u0eb6\u010e \u26b60.3 \u2014 0.25 \u00d7 VDD1 V\n1 VDD \u0d5e I/O\u10f7b\n2 VOH\u0784VOL\u04a9\u0a08\u11b4b\n4.4\u0e2b\u0f9f\n4.4.1 Active\u05a5RF\u077b\u06ff\n\u086e\nuESP32-S3\u0d80v\u05a5\u09d8b\n\u0456 12:\u077b\u06ff\n\u1254\u0b06\u0d54 \u0aed\u0d8d\u11b4 (mA)\nActive\u1254\u010e\nTX\n802.11b, 1 Mbps, @20.5 dBm 355\n802.11g, 54 Mbps, @18 dBm 297\n802.11n, HT20, MCS7, @17.5 dBm 286\n802.11n, HT40, MCS7, @17 dBm 285\nRX 802.11b/g/n, HT20 95\n802.11n, HT40 97\n1\u10bf 3.3 V\u10f7a25 \u00b0C\u0111\u111dRF\u063f\n\u10bf 100%b\n2 \u04a9\u0a08 RX\u043e\u1211\u0dff\u0111CPU \u0529\u10bf\u0962\u0f3d\u1211\u0dffb\n\u0daa\u0afc\u011f\n\u105b\u0f2f\u0b3d\u0cb8\u114b\u1231 uESP32-S3\u0d80v\u05a5\u077b\u06ff\u05a5b\n4.4.2\u077b\u06ff\u05a5\n\u120d\u0b3d\u10b5 PSRAM\u10bf\u0f2f\u0456\u0d94\u090cb\n\u082f17\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 17,
+   "text": "4\u0c17\u0e2b\u0f9f\n\u0456 13: Modem-sleep\u077b\u06ff\u05a5\n\u1254\u0b06\u0d54\n\u0bd4\u0a71\n(MHz) \u0daa\u0afc\n\u0f98\u11b41\n(mA)\n\u0f98\u11b42\n(mA)\nModem-sleep3\n40\nWAITI\u0928\u0962\u0f3d\u010e 13.2 18.8\n\u11b3\u0f9b 32\u0962\u0f3d 16.2 21.8\n\u11b3\u0f9b 32\u0ed9\u11b7\u0a37 18.7 24.4\n\u11b3\u0f9b 128\u0962\u0f3d 19.9 25.4\n\u11b3\u0f9b 128\u0ed9\u11b7\u0a37 23.0 28.8\n80\nWAITI 22.0 36.1\n\u11b3\u0f9b 32\u0962\u0f3d 28.4 42.6\n\u11b3\u0f9b 32\u0ed9\u11b7\u0a37 33.1 47.3\n\u11b3\u0f9b 128\u0962\u0f3d 35.1 49.6\n\u11b3\u0f9b 128\u0ed9\u11b7\u0a37 41.8 56.3\n160\nWAITI 27.6 42.3\n\u11b3\u0f9b 32\u0962\u0f3d 39.9 54.6\n\u11b3\u0f9b 32\u0ed9\u11b7\u0a37 49.6 64.1\n\u11b3\u0f9b 128\u0962\u0f3d 54.4 69.2\n\u11b3\u0f9b 128\u0ed9\u11b7\u0a37 66.7 81.1\n240\nWAITI 32.9 47.6\n\u11b3\u0f9b 32\u0962\u0f3d 51.2 65.9\n\u11b3\u0f9b 32\u0ed9\u11b7\u0a37 66.2 81.3\n\u11b3\u0f9b 128\u0962\u0f3d 72.4 87.9\n\u11b3\u0f9b 128\u0ed9\u11b7\u0a37 91.7 107.9\n1 \u0dee\u10b5\u0e93\u0d21\u0d48\u11d2\u043e\u0f98\u11b4b\n2 \u0dee\u10b5\u0e93\u0d21\u0d48\u11d2\u0575\u0937\u10b5\u0dee\u04b5\u1073b\n3 Modem-sleep \u0b06\u0d54\u0f2f\u0111Wi-Fi\u0ed9flashb\u0ccfflash \u0dce\u0a71\u0eb980 Mbit/s\u0111\nSPI \u0da0\u0f4c\u0b06\u0d54\u0f2f flash\u0eb9 10 mAb\n\u0456 14:\u077b\u06ff\u05a5\n\u1254\u0b06\u0d54 \u0daa\u0afc\u0f98\u11b4 (\u00b5A)\nLight-sleep1 VDD_SPI\u0784Wi-Fi\u0111\u0dee\u10b5GPIO\u1245\u1211\u0dff 240\nDeep-sleep RTC\u0784RTC\u05c88\nRTC\u0111RTC\u05c8\u05d57\n\u043e CHIP_PU\u043e 1\n1 Light-sleep \u0b06\u0d54\u0f2f\u0111SPI\u120d\u0b3d\u10b5 PSRAM\u05a5\n\u05a5PSRAM\u011f8 MB Octal PSRAM (3.3 V)\u0eb9 140 \u00b5A\u01208 MB\nOctal PSRAM (1.8 V)\u0eb9 200 \u00b5A\u01202 MB Quad PSRAM\u0eb9 40 \u00b5Ab\n\u082f18\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 18,
+   "text": "4\u0c17\u0e2b\u0f9f\n4.5 Wi-Fi \u0d1d\u0bd4\n4.5.1 Wi-Fi \u0d1d\u0bd4\u0453\u1219\n\u0456 15: Wi-Fi \u0d1d\u0bd4\u0453\u1219\n\u0b00\u04eb \u0aed\u0d8d\n\u0eb6 1 2412 ~ 2484 MHz\nWi-Fi \u0f78\u1070 IEEE 802.11b/g/n\n\u0d94\u090c\u0dce\u0a71 20 MHz\n11b: 1, 2, 5.5, 11 Mbps\n11g: 6, 9, 12, 18, 24, 36, 48, 54 Mbps\n11n: MCS0-7, 72.2 Mbps (Max)\n40 MHz 11n: MCS0-7, 150 Mbps (Max)\n\u0e3f\u0f4c\u09cb\u0f98 PCB\u0c16 2\n1\u0eb6\n2\u0b06\u1246\u0d7b\u051b\u1245\u0946\u0eb9 50 \uffff\u11ff\u0d7b\u051b\u1245\u0946b\n4.5.2 Wi-Fi\u0d1d\u0c16 (TX)\u06ec\u073f\n\u045616\u0784EVM\u0786\u0698802.11 \u0453\u1219\u0d48\n\u0a71b\n\u0456 16:\u0784EVM\u0786\u0698802.11\u0a71\n\u124b\u0f6c\u11b4\u0f98\u11b4 \u124b\u0576\u11b4\u0dce\u0a71 (dBm) (dBm) (dBm)\n802.11b, 1 Mbps \u2014 20.5 \u2014\n802.11b, 11 Mbps \u2014 20.5 \u2014\n802.11g, 6 Mbps \u2014 20.0 \u2014\n802.11g, 54 Mbps \u2014 18.0 \u2014\n802.11n, HT20, MCS 0 \u2014 19.0 \u2014\n802.11n, HT20, MCS 7 \u2014 17.5 \u2014\n802.11n, HT40, MCS 0 \u2014 18.5 \u2014\n802.11n, HT40, MCS 7 \u2014 17.0 \u2014\n\u0456 17:\u0d1d EVM \u04a9\u0d6b\n\u124b\u0f6c\u11b4\u0f98\u11b4 \u0453\u1219\u0f4b\u11b4\u0dce\u0a71 (dB) (dB) (dB)\n802.11b, 1 Mbps, @20.5 dBm \u2014 \u26b624.5 \u26b610\n802.11b, 11 Mbps, @20.5 dBm \u2014 \u26b624.5 \u26b610\n802.11g, 6 Mbps, @20 dBm \u2014 \u26b623.0 \u26b65\n802.11g, 54 Mbps, @18 dBm \u2014 \u26b629.5 \u26b625\n802.11n, HT20, MCS 0, @19 dBm \u2014 \u26b624.0 \u26b65\n802.11n, HT20, MCS 7, @17.5 dBm \u2014 \u26b630.5 \u26b627\n802.11n, HT40, MCS 0, @18.5 dBm \u2014 \u26b625.0 \u26b65\n\u0f2f\u103a\n\u082f19\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 19,
+   "text": "4\u0c17\u0e2b\u0f9f\n\u0456 17 \u2013\u0d08\u103a\n\u124b\u0f6c\u11b4\u0f98\u11b4 \u0453\u1219\u0f4b\u11b4\u0dce\u0a71 (dB) (dB) (dB)\n802.11n, HT40, MCS 7, @17 dBm \u2014 \u26b630.0 \u26b627\n4.5.3 Wi-Fi\u0d6c\u0c16 (RX)\u06ec\u073f\n\u0456 18:\u0607\n\u124b\u0f6c\u11b4\u0f98\u11b4 \u124b\u0576\u11b4\u0dce\u0a71 (dBm) (dBm) (dBm)\n802.11b, 1 Mbps \u2014 \u26b698.2 \u2014\n802.11b, 2 Mbps \u2014 \u26b695.6 \u2014\n802.11b, 5.5 Mbps \u2014 \u26b692.8 \u2014\n802.11b, 11 Mbps \u2014 \u26b688.5 \u2014\n802.11g, 6 Mbps \u2014 \u26b693.0 \u2014\n802.11g, 9 Mbps \u2014 \u26b692.0 \u2014\n802.11g, 12 Mbps \u2014 \u26b690.8 \u2014\n802.11g, 18 Mbps \u2014 \u26b688.5 \u2014\n802.11g, 24 Mbps \u2014 \u26b685.5 \u2014\n802.11g, 36 Mbps \u2014 \u26b682.2 \u2014\n802.11g, 48 Mbps \u2014 \u26b678.0 \u2014\n802.11g, 54 Mbps \u2014 \u26b676.2 \u2014\n802.11n, HT20, MCS 0 \u2014 \u26b693.0 \u2014\n802.11n, HT20, MCS 1 \u2014 \u26b690.6 \u2014\n802.11n, HT20, MCS 2 \u2014 \u26b688.4 \u2014\n802.11n, HT20, MCS 3 \u2014 \u26b684.8 \u2014\n802.11n, HT20, MCS 4 \u2014 \u26b681.6 \u2014\n802.11n, HT20, MCS 5 \u2014 \u26b677.4 \u2014\n802.11n, HT20, MCS 6 \u2014 \u26b675.6 \u2014\n802.11n, HT20, MCS 7 \u2014 \u26b674.2 \u2014\n802.11n, HT40, MCS 0 \u2014 \u26b690.0 \u2014\n802.11n, HT40, MCS 1 \u2014 \u26b687.5 \u2014\n802.11n, HT40, MCS 2 \u2014 \u26b685.0 \u2014\n802.11n, HT40, MCS 3 \u2014 \u26b682.0 \u2014\n802.11n, HT40, MCS 4 \u2014 \u26b678.5 \u2014\n802.11n, HT40, MCS 5 \u2014 \u26b674.4 \u2014\n802.11n, HT40, MCS 6 \u2014 \u26b672.5 \u2014\n802.11n, HT40, MCS 7 \u2014 \u26b671.2 \u2014\n\u082f20\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 20,
+   "text": "4\u0c17\u0e2b\u0f9f\n\u0456 19:\u0bdc\n\u124b\u0f6c\u11b4\u0f98\u11b4 \u124b\u0576\u11b4\u0dce\u0a71 (dBm) (dBm) (dBm)\n802.11b, 1 Mbps \u2014 5 \u2014\n802.11b, 11 Mbps \u2014 5 \u2014\n802.11g, 6 Mbps \u2014 5 \u2014\n802.11g, 54 Mbps \u2014 0 \u2014\n802.11n, HT20, MCS 0 \u2014 5 \u2014\n802.11n, HT20, MCS 7 \u2014 0 \u2014\n802.11n, HT40, MCS 0 \u2014 5 \u2014\n802.11n, HT40, MCS 7 \u2014 0 \u2014\n\u0456 20:\u105d\u11c5\n\u124b\u0f6c\u11b4\u0f98\u11b4 \u124b\u0576\u11b4\u0dce\u0a71 (dB) (dB) (dB)\n802.11b, 1 Mbps \u2014 35 \u2014\n802.11b, 11 Mbps \u2014 35 \u2014\n802.11g, 6 Mbps \u2014 31 \u2014\n802.11g, 54 Mbps \u2014 14 \u2014\n802.11n, HT20, MCS 0 \u2014 31 \u2014\n802.11n, HT20, MCS 7 \u2014 13 \u2014\n802.11n, HT40, MCS 0 \u2014 19 \u2014\n802.11n, HT40, MCS 7 \u2014 8 \u2014\n4.6\u09a1\u0fe9\u0d1d\u0bd4\n\u0456 21:\u09a1\u0fe9\u0bd4\u0a71\n\u124b\u0f6c\u11b4\u0f98\u11b4 \u124b\u0576\u11b4\n\u0495\u0d94 (MHz) (MHz) (MHz)\n\u11cf\u0f8f\u0bd4\u0a71 2402 \u2014 2480\n4.6.1\u0d1d\u0c16 (TX)\u06ec\u073f\n\u0456 22:\u0d1d\u0c16\u0e2b\u0f9f -\u09a1\u0fe9 1 Mbps\n\u0495\u0d94 \u0aed\u0d8d \u124b\u0f6c\u11b4\u0f98\u11b4 \u124b\u0576\u11b4 \u0586\u0eca\n\u0a71\u0eb6 \u26b624.00 0 20.00 dBm\n\u1139\u106d\u0965\u11c5\u0484\u04c9 \u2014 3.00 \u2014 dB\n\u0bce\u104d\n|fn|n=0, 1, 2, ..k \u124b\u0576\u11b4 \u2014 2.50 \u2014 kHz\n|f0 \u2212 fn| \u124b\u0576\u11b4 \u2014 2.00 \u2014 kHz\n|fn \u2212 fn\u22125| \u124b\u0576\u11b4 \u2014 1.40 \u2014 kHz\n\u0f2f\u103a\n\u082f21\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 21,
+   "text": "4\u0c17\u0e2b\u0f9f\n\u0456 22 \u2013\u0d08\u103a\n\u0495\u0d94 \u0aed\u0d8d \u124b\u0f6c\u11b4\u0f98\u11b4 \u124b\u0576\u11b4 \u0586\u0eca\n|f1 \u2212 f0| \u2014 1.00 \u2014 kHz\n\u11c5\u0e2b\u0f9f\n\u2206 f 1avg \u2014 249.00 \u2014 kHz\n\u2206 f 2max \u124b\u0f6c\u11b4\n\u010d\u11c0\u0d12 99.9%\u05a5\u2206 f 2max\u010e \u2014 198.00 \u2014 kHz\n\u2206 f 2avg/\u2206 f 1avg \u2014 0.86 \u2014 \u2014\n\u0d1d\n\u00b1 2 MHz\u0bca\u104d \u2014 \u26b637.00 \u2014 dBm\n\u00b1 3 MHz\u0bca\u104d \u2014 \u26b642.00 \u2014 dBm\n> \u00b1 3 MHz\u0bca\u104d \u2014 \u26b644.00 \u2014 dBm\n\u0456 23:\u0d1d\u0c16\u0e2b\u0f9f -\u09a1\u0fe9 2 Mbps\n\u0495\u0d94 \u0aed\u0d8d \u124b\u0f6c\u11b4\u0f98\u11b4 \u124b\u0576\u11b4 \u0586\u0eca\n\u0a71\u0eb6 \u26b624.00 0 20.00 dBm\n\u1139\u106d\u0965\u11c5\u0484\u04c9 \u2014 3.00 \u2014 dB\n\u0bce\u104d\n|fn|n=0, 1, 2, ..k \u124b\u0576\u11b4 \u2014 2.50 \u2014 kHz\n|f0 \u2212 fn| \u124b\u0576\u11b4 \u2014 2.00 \u2014 kHz\n|fn \u2212 fn\u22125| \u124b\u0576\u11b4 \u2014 1.40 \u2014 kHz\n|f1 \u2212 f0| \u2014 1.00 \u2014 kHz\n\u11c5\u0e2b\u0f9f\n\u2206 f 1avg \u2014 499.00 \u2014 kHz\n\u2206 f 2max \u124b\u0f6c\u11b4\n\u010d\u11c0\u0d12 99.9%\u05a5\u2206 f 2max\u010e \u2014 416.00 \u2014 kHz\n\u2206 f 2avg/\u2206 f 1avg \u2014 0.89 \u2014 \u2014\n\u0d1d\n\u00b1 4 MHz\u0bca\u104d \u2014 \u26b642.00 \u2014 dBm\n\u00b1 5 MHz\u0bca\u104d \u2014 \u26b644.00 \u2014 dBm\n> \u00b1 5 MHz\u0bca\u104d \u2014 \u26b647.00 \u2014 dBm\n\u0456 24:\u0d1d\u0c16\u0e2b\u0f9f -\u09a1\u0fe9 125 Kbps\n\u0495\u0d94 \u0aed\u0d8d \u124b\u0f6c\u11b4\u0f98\u11b4 \u124b\u0576\u11b4 \u0586\u0eca\n\u0a71\u0eb6 \u26b624.00 0 20.00 dBm\n\u1139\u106d\u0965\u11c5\u0484\u04c9 \u2014 3.00 \u2014 dB\n\u0bce\u104d\n|fn|n=0, 1, 2, ..k \u124b\u0576\u11b4 \u2014 0.80 \u2014 kHz\n|f0 \u2212 fn| \u124b\u0576\u11b4 \u2014 1.00 \u2014 kHz\n|fn \u2212 fn\u22123| \u2014 0.30 \u2014 kHz\n|f0 \u2212 f3| \u2014 1.00 \u2014 kHz\n\u11c5\u0e2b\u0f9f\n\u2206 f 1avg \u2014 248.00 \u2014 kHz\n\u2206 f 1max \u124b\u0f6c\u11b4\n\u010d\u11c0\u0d12 99.9%\u05a5\u2206 f 1max\u010e \u2014 222.00 \u2014 kHz\n\u0d1d\n\u00b1 2 MHz\u0bca\u104d \u2014 \u26b637.00 \u2014 dBm\n\u00b1 3 MHz\u0bca\u104d \u2014 \u26b642.00 \u2014 dBm\n> \u00b1 3 MHz\u0bca\u104d \u2014 \u26b644.00 \u2014 dBm\n\u082f22\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 22,
+   "text": "4\u0c17\u0e2b\u0f9f\n\u0456 25:\u0d1d\u0c16\u0e2b\u0f9f -\u09a1\u0fe9 500 Kbps\n\u0495\u0d94 \u0aed\u0d8d \u124b\u0f6c\u11b4\u0f98\u11b4 \u124b\u0576\u11b4 \u0586\u0eca\n\u0a71\u0eb6 \u26b624.00 0 20.00 dBm\n\u1139\u106d\u0965\u11c5\u0484\u04c9 \u2014 3.00 \u2014 dB\n\u0bce\u104d\n|fn|n=0, 1, 2, ..k \u124b\u0576\u11b4 \u2014 0.80 \u2014 kHz\n|f0 \u2212 fn| \u124b\u0576\u11b4 \u2014 1.00 \u2014 kHz\n|fn \u2212 fn\u22123| \u2014 0.85 \u2014 kHz\n|f0 \u2212 f3| \u2014 0.34 \u2014 kHz\n\u11c5\u0e2b\u0f9f\n\u2206 f 2avg \u2014 213.00 \u2014 kHz\n\u2206 f 2max \u124b\u0f6c\u11b4\n\u010d\u11c0\u0d12 99.9%\u05a5\u2206 f 2max\u010e \u2014 196.00 \u2014 kHz\n\u0d1d\n\u00b1 2 MHz\u0bca\u104d \u2014 \u26b637.00 \u2014 dBm\n\u00b1 3 MHz\u0bca\u104d \u2014 \u26b642.00 \u2014 dBm\n> \u00b1 3 MHz\u0bca\u104d \u2014 \u26b644.00 \u2014 dBm\n4.6.2\u0d6c\u0c16 (RX)\u06ec\u073f\n\u0456 26:\u0d6c\u0c16\u0e2b\u0f9f -\u09a1\u0fe9 1 Mbps\n\u0495\u0d94 \u0aed\u0d8d \u124b\u0f6c\u11b4\u0f98\u11b4 \u124b\u0576\u11b4 \u0586\u0eca\n\u060730.8% PER \u2014 \u2014 \u26b696.5 \u2014 dBm\n\u077c30.8% PER \u2014 \u2014 8 \u2014 dBm\n\u105d\u11c5\u0431 C/I F = F0 MHz \u2014 8 \u2014 dB\n\u0fca\u1134\u0f9f\u105d\u11c5\u0431 C/I\nF = F0 + 1 MHz \u2014 4 \u2014 dB\nF = F0 \u2013 1 MHz \u2014 4 \u2014 dB\nF = F0 + 2 MHz \u2014 \u26b623 \u2014 dB\nF = F0 \u2013 2 MHz \u2014 \u26b623 \u2014 dB\nF = F0 + 3 MHz \u2014 \u26b634 \u2014 dB\nF = F0 \u2013 3 MHz \u2014 \u26b634 \u2014 dB\nF > F0 + 3 MHz \u2014 \u26b636 \u2014 dB\nF > F0 \u2013 3 MHz \u2014 \u26b637 \u2014 dB\n\u0f5e\u0bd4\u0a71 \u2014 \u2014 \u26b636 \u2014 dB\n\u0ca0 F = Fimage + 1 MHz \u2014 \u26b639 \u2014 dB\nF = Fimage \u2013 1 MHz \u2014 \u26b634 \u2014 dB\n\u057b\u0e93\u1245\u0cd6\n30 MHz~ 2000 MHz \u2014 \u26b612 \u2014 dBm\n2003 MHz~ 2399 MHz \u2014 \u26b618 \u2014 dBm\n2484 MHz~ 2997 MHz \u2014 \u26b616 \u2014 dBm\n3000 MHz~ 12.75 GHz \u2014 \u26b610 \u2014 dBm\n\u05d8\u07ba\u2014 \u2014\u26b629 \u2014 dBm\n\u082f23\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 23,
+   "text": "4\u0c17\u0e2b\u0f9f\n\u0456 27:\u0d6c\u0c16\u0e2b\u0f9f -\u09a1\u0fe9 2 Mbps\n\u0495\u0d94 \u0aed\u0d8d \u124b\u0f6c\u11b4\u0f98\u11b4 \u124b\u0576\u11b4 \u0586\u0eca\n\u060730.8% PER \u2014 \u2014 \u26b692 \u2014 dBm\n\u077c30.8% PER \u2014 \u2014 3 \u2014 dBm\n\u0ca0 C/I F = F0 MHz \u2014 8 \u2014 dB\n\u0fca\u1134\u0f9f\u105d\u11c5\u0431 C/I\nF = F0 + 2 MHz \u2014 4 \u2014 dB\nF = F0 \u2013 2 MHz \u2014 4 \u2014 dB\nF = F0 + 4 MHz \u2014 \u26b627 \u2014 dB\nF = F0 \u2013 4 MHz \u2014 \u26b627 \u2014 dB\nF = F0 + 6 MHz \u2014 \u26b638 \u2014 dB\nF = F0 \u2013 6 MHz \u2014 \u26b638 \u2014 dB\nF > F0 + 6 MHz \u2014 \u26b641 \u2014 dB\nF > F0 \u2013 6 MHz \u2014 \u26b641 \u2014 dB\n\u0f5e\u0bd4\u0a71 \u2014 \u2014 \u26b627 \u2014 dB\n\u0ca0 F = Fimage + 2 MHz \u2014 \u26b638 \u2014 dB\nF = Fimage \u2013 2 MHz \u2014 4 \u2014 dB\n\u057b\u0e93\u1245\u0cd6\n30 MHz~ 2000 MHz \u2014 \u26b615 \u2014 dBm\n2003 MHz~ 2399 MHz \u2014 \u26b621 \u2014 dBm\n2484 MHz~ 2997 MHz \u2014 \u26b621 \u2014 dBm\n3000 MHz~ 12.75 GHz \u2014 \u26b69 \u2014 dBm\n\u05d8\u07ba\u2014 \u2014\u26b629 \u2014 dBm\n\u0456 28:\u0d6c\u0c16\u0e2b\u0f9f -\u09a1\u0fe9 125 Kbps\n\u0495\u0d94 \u0aed\u0d8d \u124b\u0f6c\u11b4\u0f98\u11b4 \u124b\u0576\u11b4 \u0586\u0eca\n\u060730.8% PER \u2014 \u2014 \u26b6103.5 \u2014 dBm\n\u077c30.8% PER \u2014 \u2014 8 \u2014 dBm\n\u105d\u11c5\u0431 C/I F = F0 MHz \u2014 4 \u2014 dB\n\u0fca\u1134\u0f9f\u105d\u11c5\u0431 C/I\nF = F0 + 1 MHz \u2014 1 \u2014 dB\nF = F0 \u2013 1 MHz \u2014 2 \u2014 dB\nF = F0 + 2 MHz \u2014 \u26b626 \u2014 dB\nF = F0 \u2013 2 MHz \u2014 \u26b626 \u2014 dB\nF = F0 + 3 MHz \u2014 \u26b636 \u2014 dB\nF = F0 \u2013 3 MHz \u2014 \u26b639 \u2014 dB\nF > F0 + 3 MHz \u2014 \u26b642 \u2014 dB\nF > F0 \u2013 3 MHz \u2014 \u26b643 \u2014 dB\n\u0f5e\u0bd4\u0a71 \u2014 \u2014 \u26b642 \u2014 dB\n\u0ca0 F = Fimage + 1 MHz \u2014 \u26b643 \u2014 dB\nF = Fimage \u2013 1 MHz \u2014 \u26b636 \u2014 dB\n\u082f24\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 24,
+   "text": "4\u0c17\u0e2b\u0f9f\n\u0456 29:\u0d6c\u0c16\u0e2b\u0f9f -\u09a1\u0fe9 500 Kbps\n\u0495\u0d94 \u0aed\u0d8d \u124b\u0f6c\u11b4\u0f98\u11b4 \u124b\u0576\u11b4 \u0586\u0eca\n\u060730.8% PER \u2014 \u2014 \u26b6100 \u2014 dBm\n\u077c30.8% PER \u2014 \u2014 8 \u2014 dBm\n\u105d\u11c5\u0431 C/I F = F0 MHz \u2014 4 \u2014 dB\n\u0fca\u1134\u0f9f\u105d\u11c5\u0431 C/I\nF = F0 + 1 MHz \u2014 1 \u2014 dB\nF = F0 \u2013 1 MHz \u2014 0 \u2014 dB\nF = F0 + 2 MHz \u2014 \u26b624 \u2014 dB\nF = F0 \u2013 2 MHz \u2014 \u26b624 \u2014 dB\nF = F0 + 3 MHz \u2014 \u26b637 \u2014 dB\nF = F0 \u2013 3 MHz \u2014 \u26b639 \u2014 dB\nF > F0 + 3 MHz \u2014 \u26b638 \u2014 dB\nF > F0 \u2013 3 MHz \u2014 \u26b642 \u2014 dB\n\u0f5e\u0bd4\u0a71 \u2014 \u2014 \u26b638 \u2014 dB\n\u0ca0 F = Fimage + 1 MHz \u2014 \u26b642 \u2014 dB\nF = Fimage \u2013 1 MHz \u2014 \u26b637 \u2014 dB\n\u082f25\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 25,
+   "text": "5 \u0b06\u1246\u10f0\u09d8\u0e6d5 \u0b06\u1246\u10f0\u09d8\u0e6d\n\u0a5e\u0e6db\n5\n5\n4\n4\n3\n3\n2\n2\n1\n1\nD D\nC C\nB B\nA A\nThe values of L3, C5, C11, L2 and C12\nvary with the actual PCB board.\nThe values of C1 and C4 vary with\nthe selection of the crystal.\nThe value of R4 varies with the\nactual PCB board. R4 could be a\nresistor or inductor, the initial\nvalue is suggested to be 24 nH.\nESP32-S3-WROOM-1(pin-out)\nESP32-S3R2\nESP32-S3\nNC: No component.\nESP32-S3R8\n50 ohm Impedance Control\nESP32-S3R16V\nSPICLK\nSPICS0\nSPIHD\nSPID\nSPIWP\nSPIQ\nSPICS0\nLNA_INRF_ANT\nGPIO39\nGPIO41\nGPIO42\nU0RXD\nGPIO46\nGPIO45\nU0TXD\nSPICLK\nGPIO48\nSPID\nSPIQ\nSPIWP\nSPIHD\nGPIO21\nGPIO20\nGPIO19\nGPIO18\nGPIO17\nGPIO16\nGPIO15\nGPIO14\nGPIO13\nGPIO12\nGPIO11\nGPIO10\nGPIO9\nGPIO8\nGPIO7\nGPIO6\nGPIO5\nGPIO4\nGPIO3\nGPIO2\nGPIO1\nGPIO0\nCHIP_PU\nGPIO38\nGPIO37\nGPIO36\nGPIO35\nGPIO47\nGPIO40\nCHIP_PU\nGPIO4\nGPIO5\nGPIO6\nGPIO7\nGPIO15\nGPIO16\nGPIO17\nGPIO18\nGPIO3\nGPIO46\nGPIO9\nGPIO10\nGPIO11\nGPIO12\nGPIO13\nGPIO14\nGPIO21\nGPIO47\nGPIO48\nGPIO45\nGPIO0\nGPIO35\nGPIO36\nGPIO37\nGPIO38\nGPIO39\nGPIO40\nGPIO41\nGPIO42\nU0RXD\nU0TXD\nGPIO2\nGPIO1\nGPIO8\nGPIO19\nGPIO20\nVDD_SPI\nGND GND GND\nVDD33\nGND GND GND\nGNDGND\nVDD33\nGND\nGND\nVDD33\nGND\nVDD33\nGNDGND\nGND\nVDD_SPI\nGND\nGND\nVDD33\nGND\nGNDGND\nGND\nGND\nGND\nVDD33\nGND\nVDD33\nTitle\nSize Page Name Rev\nDate: Sheet\no f\nConfidential and Proprietary<02_ESP32-S3-WROOM-1> V1.4\n<ESP32-S3-WROOM-1>\nA4\n2 2Tuesday, November 21, 2023\nTitle\nSize Page Name Rev\nDate: Sheet\no f\nConfidential and Proprietary<02_ESP32-S3-WROOM-1> V1.4\n<ESP32-S3-WROOM-1>\nA4\n2 2Tuesday, November 21, 2023\nTitle\nSize Page Name Rev\nDate: Sheet\no f\nConfidential and Proprietary<02_ESP32-S3-WROOM-1> V1.4\n<ESP32-S3-WROOM-1>\nA4\n2 2Tuesday, November 21, 2023\nR16 0\nU3 ESP32-S3-WROOM-1\nGND1\n3V32\nEN3\nIO44\nIO55\nIO66\nIO77\nIO158\nIO169\nIO1710\nIO1811\nIO1913\nIO2014\nIO812\nGND 40\nIO1 39\nIO2 38\nTXD0 37\nRXD0 36\nIO42 35\nIO41 34\nIO40 33\nIO39 32\nIO38 31\nIO37 30\nIO36 29\nIO35 28\nIO0 27\nIO4616\nIO917\nIO1018\nIO1119\nIO1220\nIO1321\nIO1422\nIO2123\nIO4724\nIO4825\nIO315\nIO4526\nEPAD 41\nC11\nTBD\nC13\n0.1uF\nC12\nTBD\nC4\nTBD R3 499\nC15\n0.1uF\nC14\n1uF\nR13 0\nC3\n1uF\nC9\n0.1uF\nU1\nVDDA 56\nLNA_IN1\nVDD3P32\nVDD3P33\nGPIO05\nGPIO16\nGPIO27\nGPIO38\nGPIO49\nGPIO510\nGPIO611\nGPIO712\nGPIO1015\nGPIO1116\nGPIO1217\nGPIO1318\nGPIO1419\nXTAL_32K_P21 VDD3P3_RTC20\nXTAL_32K_N22\nGPIO1723\nGPIO1824\nGPIO1925\nGPIO2026\nVDD_SPI 29\nSPIWP 31SPICS0 32\nSPIQ 34SPID 35\nSPICLK 33\nSPICLK_N 36\nGND 57\nSPICLK_P 37GPIO33 38\nGPIO38 43\nGPIO46 52XTAL_N 53XTAL_P 54\nMTMS 48\nMTDO 45\nU0TXD 49\nVDD3P3_CPU 46\nCHIP_PU4\nVDDA 55\nMTDI 47\nGPIO813\nGPIO914\nGPIO2127\nSPICS128\nSPIHD 30\nGPIO34 39GPIO35 40GPIO36 41\nU0RXD 50GPIO45 51\nGPIO37 42\nMTCK 44\nL1 2.0nH(0.1nH)\nC6\n10uF\nR15 0\nY1\n40MHz(\u00b110ppm)\nXIN1\nGND2 XOUT 3\nGND 4\nC10\n0.1uF\nU2 FLASH\nVDD 8GND4\n/CS1\nCLK6\n/HOLD7 /WP 3\nDO 2\nDI 5\nR1\n10K(NC)\nC7\n1uF\nL2 TBD\nD1\nESD\nANT1\nPCB_ANT\n1\n2\nC1\nTBD\nR4 0\nC5\nTBD\nR10 0\nC2\n10nF\nL3\nTBD\nC8\n0.1uF\nR14 0\n\u0e6d 5: ESP32-S3-WROOM-1 \u10f0\u09d8\u0e6d\n\u082f26\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 26,
+   "text": "5 \u0b06\u1246\u10f0\u09d8\u0e6d\n5\n5\n4\n4\n3\n3\n2\n2\n1\n1\nD D\nC C\nB B\nA A\nThe values of C11, L2 and C12\nvary with the actual PCB board.\nThe values of C1 and C4 vary with\nthe selection of the crystal.\nThe value of R4 varies with the\nactual PCB board. R4 could be a\nresistor or inductor, the initial\nvalue is suggested to be 24 nH.\nESP32-S3-WROOM-1U(pin-out)\nESP32-S3R2\nESP32-S3\nNC: No component.\nESP32-S3R8\n50 ohm Impedance Control\nESP32-S3R16V\nSPICLK\nSPICS0\nSPIHD\nSPID\nSPIWP\nSPIQ\nSPICS0\nLNA_INRF_ANT\nGPIO39\nGPIO41\nGPIO42\nU0RXD\nGPIO46\nGPIO45\nU0TXD\nSPICLK\nGPIO48\nSPID\nSPIQ\nSPIWP\nSPIHD\nGPIO21\nGPIO20\nGPIO19\nGPIO18\nGPIO17\nGPIO16\nGPIO15\nGPIO14\nGPIO13\nGPIO12\nGPIO11\nGPIO10\nGPIO9\nGPIO8\nGPIO7\nGPIO6\nGPIO5\nGPIO4\nGPIO3\nGPIO2\nGPIO1\nGPIO0\nCHIP_PU\nGPIO38\nGPIO37\nGPIO36\nGPIO35\nGPIO47\nGPIO40\nCHIP_PU\nGPIO4\nGPIO5\nGPIO6\nGPIO7\nGPIO15\nGPIO16\nGPIO17\nGPIO18\nGPIO3\nGPIO46\nGPIO9\nGPIO10\nGPIO11\nGPIO12\nGPIO13\nGPIO14\nGPIO21\nGPIO47\nGPIO48\nGPIO45\nGPIO0\nGPIO35\nGPIO36\nGPIO37\nGPIO38\nGPIO39\nGPIO40\nGPIO41\nGPIO42\nU0RXD\nU0TXD\nGPIO2\nGPIO1\nGPIO8\nGPIO19\nGPIO20\nVDD_SPI\nVDD33\nGND GND\nVDD33\nGND GND GND\nGNDGND\nVDD33\nGND\nGND\nVDD33\nGND\nVDD33\nGNDGND\nGND\nVDD_SPI\nGND\nGND\nVDD33\nGND\nGNDGND\nGND\nGND\nGND\nGND\nVDD33\nTitle\nSize Page Name Rev\nDate: Sheet\no f\nConfidential and Proprietary<02_ESP32-S3-WROOM-1U> V1.5\n<ESP32-S3-WROOM-1U>\nA4\n2 2Tuesday, November 21, 2023\nTitle\nSize Page Name Rev\nDate: Sheet\no f\nConfidential and Proprietary<02_ESP32-S3-WROOM-1U> V1.5\n<ESP32-S3-WROOM-1U>\nA4\n2 2Tuesday, November 21, 2023\nTitle\nSize Page Name Rev\nDate: Sheet\no f\nConfidential and Proprietary<02_ESP32-S3-WROOM-1U> V1.5\n<ESP32-S3-WROOM-1U>\nA4\n2 2Tuesday, November 21, 2023\nC11\nTBD\nU3 ESP32-S3-WROOM-1U\nGND1\n3V32\nEN3\nIO44\nIO55\nIO66\nIO77\nIO158\nIO169\nIO1710\nIO1811\nIO1913\nIO2014\nIO812\nGND 40\nIO1 39\nIO2 38\nTXD0 37\nRXD0 36\nIO42 35\nIO41 34\nIO40 33\nIO39 32\nIO38 31\nIO37 30\nIO36 29\nIO35 28\nIO0 27\nIO4616\nIO917\nIO1018\nIO1119\nIO1220\nIO1321\nIO1422\nIO2123\nIO4724\nIO4825\nIO315\nIO4526\nEPAD 41\nR16 0\nC12\nTBD\nANT1\nCONN\n1\n2\n3\nC13\n0.1uF\nC4\nTBD\nD1\nESD\nC15\n0.1uF\nR3 499\nR13 0\nC14\n1uF\nU1\nVDDA 56\nLNA_IN1\nVDD3P32\nVDD3P33\nGPIO05\nGPIO16\nGPIO27\nGPIO38\nGPIO49\nGPIO510\nGPIO611\nGPIO712\nGPIO1015\nGPIO1116\nGPIO1217\nGPIO1318\nGPIO1419\nXTAL_32K_P21 VDD3P3_RTC20\nXTAL_32K_N22\nGPIO1723\nGPIO1824\nGPIO1925\nGPIO2026\nVDD_SPI 29\nSPIWP 31SPICS0 32\nSPIQ 34SPID 35\nSPICLK 33\nSPICLK_N 36\nGND 57\nSPICLK_P 37GPIO33 38\nGPIO38 43\nGPIO46 52XTAL_N 53XTAL_P 54\nMTMS 48\nMTDO 45\nU0TXD 49\nVDD3P3_CPU 46\nCHIP_PU4\nVDDA 55\nMTDI 47\nGPIO813\nGPIO914\nGPIO2127\nSPICS128\nSPIHD 30\nGPIO34 39GPIO35 40GPIO36 41\nU0RXD 50GPIO45 51\nGPIO37 42\nMTCK 44\nC9\n0.1uF\nC3\n1uF\nR15 0\nC6\n10uF\nL1 2.0nH(0.1nH)\nR1\n10K(NC)\nU2 FLASH\nVDD 8GND4\n/CS1\nCLK6\n/HOLD7 /WP 3\nDO 2\nDI 5\nC10\n0.1uF\nY1\n40MHz(\u00b110ppm)\nXIN1\nGND2 XOUT 3\nGND 4\nL2 TBD\nC7\n1uF\nC1\nTBD\nR10 0\nR4 0\nC2\n10nF\nR14 0\nC8\n0.1uF\n\u0e6d 6: ESP32-S3-WROOM-1U \u10f0\u09d8\u0e6d\n\u111d\u0b3d\u11c2 PSRAM\u0756eFuse\u087cVDD_SPI\u0eb9 3.3 V\u08071.8 V\u05a5VDD_SPI\u0fe2\u0482\u0d73 GPIO45\u0bdc\u1095\u0f59\u0120\u058c\u111d\u0d50\u10a8\u0c03\u0df0\u0b06\n\u087c\u07f6GPIO45b\n\u082f27\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 27,
+   "text": "6\u10f0\u09d8\u0e6d\n6\u10f0\u09d8\u0e6d\n\u0eca\u03bf\u0b66aJTAG\u0967aUART\u0a5e\u0e6db\n5\n5\n4\n4\n3\n3\n2\n2\n1\n1\nD D\nC C\nB B\nA A\nNC: No component.\nX1: ESR = Max. 70 K\u020d\nFor ESP32-S3-WROOM-1-N16R16V and ESP32-S3-WROOM-1U-N16R1 6V, IO47/IO48 operates in the 1.8V voltage domain.\nEN\nIO42 TMS\nIO41 TDI\nIO37\nIO36\nIO38\nIO40 TDO\nIO39 TCK\nTXD0\nRXD0\nIO35\nIO48\nIO47\nIO12\nIO13\nIO3\nIO6\nIO7\nIO9\nIO10\nIO11\nIO15\nIO16\nIO14\nIO21\nIO17\nIO18\nUSB_D-\nUSB_D+\nIO1\nIO2\nIO45\nIO4\nIO5\nIO0\nEN\nIO19\nIO20\nIO46\nIO8\nGND\nGND GND\nVDD33 GND GND\nGND\nGND\nGND\nVDD33\nGNDGND\nGND\nGND\nC3\n0.1uF\nJP4\nBoot Option\n11 22\nSW1\nC4 12pF(NC)\nU1\nESP32-S3-WROOM-1/ESP32-S3-WROOM-1U\nGND1\n3V32\nEN3\nIO44\nIO55\nIO66\nIO77\nIO158\nIO169\nIO1710\nIO1811\nIO1913\nIO2014\nIO812\nGND 40\nIO1 39\nIO2 38\nTXD0 37\nRXD0 36\nIO42 35\nIO41 34\nIO40 33\nIO39 32\nIO38 31\nIO37 30\nIO36 29\nIO35 28\nIO0 27\nIO4616\nIO917\nIO1018\nIO1119\nIO1220\nIO1321\nIO1422\nIO2123\nIO4724\nIO4825\nIO315\nIO4526\nEPAD 41\nR7 0\nR4 0\nC2 TBD\nX1\n32.768KHz(NC)\n12\nR2 NC\nR5 0(NC)\nR1 TBD\nC5\nTBD\nR3 0(NC)\nJP1\nUART\n11\n22\n33\n44\nC1\n22uF\nC8 0.1uF\nR6 0\nJP3\nUSB OTG\n1 1\n2 2\nJP2\nJTAG\n11\n22\n33\n44\nC7 12pF(NC)\nC6\nTBD\n\u0e6d 7:\u10f0\u09d8\u0e6d\n\u2022 EPAD\u05a5GND\u087cEPAD\u059e\u08a4\u076f\nb\n\u2022 \u0eb9\u0c92\u040cESP32-S3\u119e\u04c8\u0111EN\u0846RC\u0a5ebRC\u1070\u0eb9R = 10 k\u2126\u0111\nC = 1\u00b5F\u119cbESP32-S3\u05a5\n\u0eca\u0d48\u0fbd\u0e6d\u0956\u0495\u0949 uESP32-S3\u0d80v >\u08ab\u10f7b\n\u082f28\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 28,
+   "text": "7\u0784PCB\u120d\u0e6d\u0f99\n7\u0784PCB\u120d\u0e6d\u0f99\n7.1 \u0b06\u1246\u0504\u056a\n25.5\u00b10.21.51.2716.5140 x 0.9\n40 x 0.93.1\u00b10.15Top ViewSide ViewBottom View18\u00b10.215.817.640 x 0.4511.050.840 x 0.850.53.740 x \u00d80.556 0.9\u00d80.5Unit: mm13.971.272.015ESP32-S3-WROOM-1U Dimensions1.51.2716.5140 x 0.9Top ViewBottom View18\u00b10.240 x 0.4540 x 0.850.53.710.7515.6517.50.9Side View40 x 0.9\n19.2\u00b10.240 x \u00d80.550.81.081.12.463 1.273.2\u00b10.15Unit: mm13.972.015\n13.1\u00d80.57.510.290.93.70.93.710.297.5\n\u0e6d 8: ESP32-S3-WROOM-1 \u0b06\u1246\u0504\u056a\n25.5\u00b10.21.51.2716.5140 x 0.9\n40 x 0.93.1\u00b10.15Top ViewSide ViewBottom View18\u00b10.215.817.640 x 0.4511.050.840 x 0.850.53.740 x \u00d80.556 0.9\u00d80.5Unit: mm13.971.272.015ESP32-S3-WROOM-1U Dimensions1.51.2716.5140 x 0.9Top ViewBottom View18\u00b10.240 x 0.4540 x 0.850.53.710.7515.6517.50.9Side View40 x 0.9\n19.2\u00b10.240 x \u00d80.550.81.081.12.463 1.273.2\u00b10.15Unit: mm13.972.015\n13.1\u00d80.57.510.290.93.70.93.710.297.5\n\u0e6d 9: ESP32-S3-WROOM-1U \u0b06\u1246\u0504\u056a\n\u0daa\u0afc\u011f\n\u0f90\u0f0f\u0111\u0c68\u0495\u1107 u\u09c1\u1d88\u0b06\u1246\u0407\u120d\u0f90\u0f0fvb\n\u082f29\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 29,
+   "text": "7\u0784PCB\u120d\u0e6d\u0f99\n7.2\u0869PCB\u120d\u0e6d\n\u0b5d\u0495\u0949\u011f\n\u2022\u0869PCB\u120d\u0e6d\u0111 \u0453\u10b5PCB\u0e6d10 ESP32-S3-WROOM-1\u0869PCB\u120d\u0e6d\u0784\n\u0e6d 11 ESP32-S3-WROOM-1U\u0869PCB\u120d\u0e6db\n\u2022\u0869PCB\u0111\u10a8\u10bf\u04a9\u0a08\u0e6d 10\u078411\u0504\u056ab\u0b5d\u0956\u10a8 Autodesk Viewer \u04b0\u0941\nESP32-S3-WROOM-1\u0784ESP32-S3-WROOM-1Ub\n\u2022 ESP32-S3-WROOM-1\u05a53D\u05a53D \u0b06\u0f98\u0eb9.STEP\u0846\u07f6txt\n\u1217\u010e b\nAntenna Area11526401825.540 x1.540 x0.91.53.70.90.93.77.51.2760.5ESP32-S3-WROOM-1U Land Pattern11518261.519.240 x1.51.2740 x0.9400.50.53.73.70.90.97.50.5\nUnit: mmCopperVia for thermal pad\nUnit: mmCopperVia for thermal pad7.4910.29\n0.50.52.0152.0151.2717.510.2916.51\n1.272.0152.01517.516.511.19\n\u0e6d 10: ESP32-S3-WROOM-1\u0869PCB\u120d\u0e6d\n\u082f30\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 30,
+   "text": "7\u0784PCB\u120d\u0e6d\u0f99\nAntenna Area11526401825.540 x1.540 x0.91.53.70.90.93.77.51.2760.5ESP32-S3-WROOM-1U Land Pattern11518261.519.240 x1.51.2740 x0.9400.50.53.73.70.90.97.50.5\nUnit: mmCopperVia for thermal pad\nUnit: mmCopperVia for thermal pad7.4910.29\n0.50.52.0152.0151.2717.510.2916.51\n1.272.0152.01517.516.511.19\n\u0e6d 11: ESP32-S3-WROOM-1U\u0869PCB\u120d\u0e6d\n\u082f31\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 31,
+   "text": "7 AR} A PCB Bp A\n\n7.3 SBR aR\n\nESP32-S3-WROOM-1U RJA 12 sep RAE RTA AR TATE BERS , LEBER AEA :\n\n\u00a9 JH (Hirose) ) U.FL Aoi HE Bea\ne |-PEX fy MHF | #2Ree\n\u00a9 22H (Amphenol) J AMC HE Bent\n\n1254015\n\n0.3540.15\n\ny_\n\nUnit: mm\n\n92.00+0.05\n\n2.60#0.15\n\u2014\n\n0.60+0.10\n\nt\n\n> b\n\nia\n\nSe\n__0.50+0.05\n\n0.25+0.10\n\nY\npony] | azz\nMMMM | LEE\n\nSECTION A-A\n(3.10)\n\n0.2e5+0.10\n\n3.0040.15\n\nSHELL\n\nCOPPER ALLOY/Au PLATED OVER Ni\n\nCONTACT\n\nCOPPER ALLOY/Au PLATED OVER Ni\n\nHOUSING\n\nHIGHT TEMP. PLASTIC UL94V\u2014O/WHITE\n\nKES) Kc)\n\nPART NAME|Q\u2019TY|\n\nMATERIAL /FINISH\n\nPl 12:\n\nREE BAS\n\nSPREE TE\n\n32\nJAA SOPT EE SL\n\nESP32-S3-WROOM-1 & WROOM-1U 42 7cHL AG v1.3\n",
+   "ocr": true
+  },
+  {
+   "page": 32,
+   "text": "8 \u04c1\u0bd6\u0529\u09d8\n8 \u04c1\u0bd6\u0529\u09d8\n8.1\u0871\n\u04d6\u057f (MBB)\u04c1\u0bd6\u108b\u0525\u0569\u111d < 40 \u00b0C/90%RH\u11cfb\n\u0829\u05a9\u0607\u06cbMSL \u0eb9 3b\n\u0111 \u111d25\u00b15\u00b0C a60%RH \u0f2f\u0111 \u0441\u0fb6\u111d168\u0551\u0d08\u0f4cb\n8.2\u05c8\u0662\u05c8\u08e1ESD)\n\u2022\u0b06\u0d54 (HBM)\u011f\u00b12000 V\n\u2022\u0b06\u0d54 (CDM)\u011f\u00b1500 V\n8.3 \u0a56\u0ed1\u0c77\u0f4c\n8.3.1\u0c77\u0f4c\nb\n\u1184\u0d33\u0df8\u1cf5\n> 30s\n\u0704\n\u0df8\u1cf5 (s)\n1 ~ 3\u2103/s\n\u0ab6\ua9ca\u10c5\u0b36 \n235 ~ 250\u2103\n-1 ~ -5\u2103/s\n\u0704\u0729\u066f\u0704\n150 ~ 200\u2103        60 ~ 120s\n\u10c5\u0b36 (\u2103)\n0\n25\n200\n250\n100\n217\n50\n50 1500 200100 250\n\u0704 \u2014 \u10c5\u0b36\u049325 ~ 150\u2103  \u0df8\u1cf5\u049360 ~ 90s  \u10c5\u0dd1\u1232\u04931 ~ 3\u2103/s\n\u0704 \u2014 \u10c5\u0b36\u0493150 ~ 200\u2103  \u0df8\u1cf5\u049360 ~ 120s  \n\u0704 \u2014 \u10c5\u0b36\u0493>217\u2103  \u0df8\u1cf5\u049360 ~ 90s\u0494\u0ab6\ua9ca\u10c5\u0b36\u0493235 ~ 250\u2103  \u0df8\u1cf5\u049330 ~ 70s\n\u0704\u0729\u066f \u2014 \u10c5\u0b36\u0493\u0ab6\ua9ca\u10c5\u0b36 ~ 180\u2103  \u1d33\u10c5\u0dd1\u1232\u0003-1 ~ -5\u2103/s\n\u1184\u0dcf \u2014 \u1c02\u0deb\u1c4c\u1184\u0dcf (SAC305)\n\u0704 \n!217\u2103  60 ~ 90s\n\u0e6d 13:\u0c77\u0f4c\n\u082f33\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 33,
+   "text": "8.4 HI\n\nTETHER eA SR Be PI LS PS BELG HS HTD PB HN PT fe AL\nPABA na ter AE Tae, Sp Cire Hebe BE 8 A ok, MEM EBICIE Tee PE AER\n\nTREE RHE 34 ESP32-S3-WROOM-1 & WROOM-1U #4 RARE V1.3\n",
+   "ocr": true
+  },
+  {
+   "page": 34,
+   "text": "9\u1227\u10f7\n9\u1227\u10f7\n\u0596\n\u2022uESP32-S3\u0d80v \u2013\u0702ESP32-S3b\n\u2022 uESP32-S3\u0d8c\u0495\u0949\u0d6d\u04a8v \u2013\u0702ESP32-S3\u0f57\u0f25\u0d50\u10a8\u0daa\u0afcb\n\u2022 uESP32-S3\u11b7\u0b32v \u2013\u10bf ESP32-S3b\n\u2022 uESP32-S3 \u0f22\u0a19\u0f89\u0bcb\u093e\u0f02\u0456v \u2013 \u0aed\u0d8d ESP32-S3\u1058\u11a9\u0570\u0f02b\n\u2022 \u11a3\u0d80\nhttps://espressif.com/zh-hans/support/documents/certificates\n\u2022 ESP32-S3 \u04c1\u0bd6/\u0e59\u11a9 (PCN)\nhttps://espressif.com/zh-hans/support/documents/pcns?keys=ESP32-S3\n\u2022 ESP32-S3\u06e1\u0704\u2013 \u03bd\u0c86abug\u0f90\u0f0f\nhttps://espressif.com/zh-hans/support/documents/advisories?keys=ESP32-S3\n\u2022\u1107\u0e59\u11a9\nhttps://espressif.com/zh-hans/support/download/documents\n\u1180\u0d20\u0c75\n\u2022 uESP32-S3 ESP-IDF \u0449\u04f1\u11b7\u0b32v \u2013 ESP-IDF\u11cf\u0f8fb\n\u2022 ESP-IDF\u0823GitHub\u084f\nhttps://github.com/espressif\n\u2022 ESP32 \u0a82\u0e06 \u2013\u04f1\u0d3d (E2E)b\nhttps://esp32.com/\n\u2022 The ESP Journal \u2013\u1254\u0ddb\u0433b\nhttps://blog.espressif.com/\n\u2022 SDK\u1006\u0d55aApp\u090eaAT\u0f2f\u111b\u1227\u10f7\nhttps://espressif.com/zh-hans/support/download/sdks-demos\n\u04c1\u0bd6\n\u2022 ESP32-S3 \u0f22\u0a19\u0f89\u0bcb \u2013 ESP32-S3 \u0c86\u0f22\u0a19\u0f89\u0bcbb\nhttps://espressif.com/zh-hans/products/socs?id=ESP32-S3\n\u2022 ESP32-S3 \u0f22\u0a19\u0b06\u1246 \u2013 ESP32-S3 \u0c86\u0f22\u0a19\u0b06\u1246b\nhttps://espressif.com/zh-hans/products/modules?id=ESP32-S3\n\u2022 ESP32-S3\u03f0 \u2013 ESP32-S3\u03f0b\nhttps://espressif.com/zh-hans/products/devkits?id=ESP32-S3\n\u2022 ESP Product Selector\u090e\u010e\u2013\u04c1\u0bd6b\nhttps://products.espressif.com/#/product-selector?language=zh\n\u09f3\u0f22\u0ee1\u0acc\n\u2022\u0a5e\u10f0\u09d8\u0e6d & PCB\u1070\nhttps://espressif.com/zh-hans/contact-us/sales-questions\n\u082f35\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 35,
+   "text": "\u09e5\u0d4e\n\u09e5\u0d4e\n\u0cb0\u0bf9 \u03f1\u0427\u0483\u0daa\u0afc\n2023-11-24 v1.3\n\u2022\u077cESP32-S3-WROOM-1-N16R16V\u0784ESP32-S3-WROOM-\n1U-N16R16V\u0f90\u0f0f\n\u2022\u0f8d\u0456 2 ESP32-S3-WROOM-1U\u0431\u0456\u11ff\n\u2022\u08ab3.3.1\u0b06\u0d54\u0965\u11c5\n\u2022\u08ab5 \u0b06\u1246\u10f0\u09d8\u0e6d\u0b06\u1246\u10f0\u09d8\u0e6d\n\u2022\u08ab7.1 \u0b06\u1246\u0504\u056a\u0b06\u1246\u0504\u056a\u0e6d\n\u2022\u05ee\u06bf\n2023-03-07 v1.2\n\u2022\u08ab3.3 Strapping\u0896\u0735\n\u2022\u08ab4.4\u0e2b\u0f9f\n\u2022\u08ab4.6.1\u0d1d\u0c16 (TX)\u06ec\u073f\u124b\u0f6c\n\u11b4\n\u2022\u08ab6\u10f0\u09d8\u0e6d\u0aed\u0d8d\n\u2022\u08ab7.2\u0869PCB\u120d\u0e6d\u0aed\u0d8d\n\u2022\u08ab9\u1227\u10f7\n\u2022\u05ee\u06bf\n2022-07-22 v1.1 \u2022\u0f8d\u0456 1\u07842\n\u2022\u05ee\u06bf\n2022-04-21 v1.0\n\u2022\u09a1\u0fe9\u0d1d\u0bd4\u0d94\u090c\n\u2022\u0f8d\u0456 14\u0d94\u090c\n\u2022\u04a9\u0d6b\u0f90\u0f0f\n\u2022\u08ab3.3\n2021-10-29 v0.6\u0f89\u0bcb\u03f1\u0427 revision 1\n2021-07-19 v0.5.1\u0f89\u0bcb\u03f1\u0427 revision 0\n\u082f36\n\u086e\nESP32-S3-WROOM-1 & WROOM-1U\u0d80 v1.3"
+  },
+  {
+   "page": 36,
+   "text": "RIOR OVAL\n\nASMP, GSA URL teak, MAR, AUN FTA.\nASCAMAES NTRS, SAS AA SRK\u201d felt, AER RM\nLA EMITE. FUSCHECE(T ARIE.\nFREED MASSON Ae AP PRE, LGA AE. A Re a, AN\nBEBE AT TW BEGESR URS TBR ah He (he 9 AAT RE.\n\n@ BE TNIT AR SOP SE A RAL Ti A ATARI RIE, CLAS ALAS SC PY ft SP BU AE\n\nAYALA PAL WIAT A GE 0 AS SORE CARAS IE IS a BL De DS EAT PAL\nVERT, AEN VE ATR ENTE AT\n\nWi-Fi IGG psa Wi-Fi BTA. ike A bpabAt Bluetooth SIG AHEMTT HT.\nwww.espressif.com SOA PRENSA Rie Ps. HT AEA os IS Be, RRB.\nWSL \u00a9 2023 RBA EME (Lie) IBATRA. TRTATALA.\n\n",
+   "ocr": true
+  }
+ ],
+ "schema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hwde datasheet extraction",
+  "type": "object",
+  "required": [
+   "mpn",
+   "pinout"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "mpn": {
+    "type": "string",
+    "minLength": 1
+   },
+   "lcsc": {
+    "type": "string"
+   },
+   "package": {
+    "type": "string"
+   },
+   "description": {
+    "type": "string"
+   },
+   "operating_temp_c": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "minItems": 2,
+    "maxItems": 2
+   },
+   "operating_temp_source": {
+    "type": "string"
+   },
+   "output_voltage": {
+    "type": "number",
+    "exclusiveMinimum": 0
+   },
+   "pinout": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pin",
+      "name",
+      "type"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1
+      },
+      "type": {
+       "type": "string",
+       "enum": [
+        "power_in",
+        "power_out",
+        "ground",
+        "input",
+        "output",
+        "bidirectional",
+        "passive",
+        "analog",
+        "clock",
+        "nc",
+        "open_collector",
+        "tristate",
+        "unspecified"
+       ]
+      },
+      "notes": {
+       "type": "string"
+      },
+      "self_driven": {
+       "type": "boolean"
+      },
+      "internal_v": {
+       "type": "number"
+      },
+      "supply": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "decoupling": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "value": {
+       "type": "string",
+       "minLength": 1
+      },
+      "placement": {
+       "type": "string"
+      },
+      "notes": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "land_pattern": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "pad_count"
+    ],
+    "properties": {
+     "package": {
+      "type": "string"
+     },
+     "pad_count": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "pitch_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "pitches_mm": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "pads",
+        "pitch_mm"
+       ],
+       "properties": {
+        "pads": {
+         "oneOf": [
+          {
+           "type": "string",
+           "minLength": 1
+          },
+          {
+           "type": "array",
+           "minItems": 2,
+           "items": {
+            "type": "string"
+           }
+          }
+         ]
+        },
+        "pitch_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      }
+     },
+     "pads": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "number",
+        "at_mm"
+       ],
+       "properties": {
+        "number": {
+         "type": "string",
+         "minLength": 1
+        },
+        "at_mm": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "size_mm": {
+         "type": "array",
+         "items": {
+          "oneOf": [
+           {
+            "type": "number",
+            "minimum": 0
+           },
+           {
+            "type": "array",
+            "items": {
+             "type": "number",
+             "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "source": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "pads_source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     },
+     "numbering": {
+      "enum": [
+       "ccw_top"
+      ]
+     },
+     "pad_size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "row_spacing_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "gap_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_length_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_width_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "drill_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "annulus_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "courtyard_excess_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "courtyard_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "wire_entry_local": {
+      "type": "string",
+      "enum": [
+       "+X",
+       "-X",
+       "+Y",
+       "-Y"
+      ],
+      "description": "connector wire/cable entry direction in footprint-local coords (KiCad y down)"
+     },
+     "pin1": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]{0,7}$",
+      "description": "pad or ball name that is pin 1 (default '1'; 'A1' on a ball grid, even when that ball is depopulated). A name, not a description: put where pin 1 is in notes"
+     },
+     "notes": {
+      "type": "string"
+     }
+    }
+   },
+   "exposed_pad": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "present": {
+      "type": "boolean"
+     },
+     "connect_to": {
+      "type": "string"
+     },
+     "thermal_vias": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     }
+    },
+    "required": [
+     "present"
+    ]
+   },
+   "mechanical": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "pins": {
+      "type": "array",
+      "description": "THT leads: which pads they go through and their cross-section",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "pads": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "pad numbers (default: every numbered plated hole)"
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "the drawing's recommended finished hole"
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "entry": {
+      "type": "object",
+      "description": "a horizontal connector's mating end, read by check_mating for its mouth direction (#952)",
+      "additionalProperties": false,
+      "required": [
+       "contacts_at"
+      ],
+      "properties": {
+       "contacts_at": {
+        "enum": [
+         "back",
+         "mouth"
+        ],
+        "description": "which end of the housing the contact tails (the signal pads) are at, from the drawing: back (most connectors) or mouth (Molex 104031 inner-lead microSD, many push-push card sockets)"
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "posts": {
+      "type": "array",
+      "description": "locating posts / bosses / snap pegs that need their own (usually unplated) holes",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "count"
+       ],
+       "properties": {
+        "count": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "overhang_mm"
+      ],
+      "description": "where the drawing puts the PCB edge",
+      "properties": {
+       "overhang_mm": {
+        "type": "number",
+        "description": "how far the body's front stands past the PCB edge line (negative: set back behind it)"
+       },
+       "tol_mm": {
+        "type": "number",
+        "minimum": 0
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     }
+    }
+   },
+   "layout_notes": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "abs_max": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "param",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "param": {
+       "type": "string"
+      },
+      "value": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "unit": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_ratings": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "voltage",
+        "current",
+        "power"
+       ]
+      },
+      "level": {
+       "type": "string",
+       "enum": [
+        "abs_max",
+        "recommended"
+       ]
+      },
+      "min": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "max": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "ref": {
+       "type": "string"
+      },
+      "source": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_requirements": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "id",
+      "pin",
+      "to",
+      "kinds",
+      "source"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "minLength": 1
+      },
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "to": {
+       "type": "string",
+       "minLength": 1
+      },
+      "kinds": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string",
+        "enum": [
+         "C",
+         "L",
+         "R"
+        ]
+       }
+      },
+      "value": {
+       "type": "string"
+      },
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      },
+      "when": {
+       "type": "string",
+       "enum": [
+        "connected"
+       ]
+      },
+      "source": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "source_pdf": {
+    "type": "string"
+   },
+   "layout_implications": {
+    "type": "object"
+   }
+  }
+ },
+ "template": {
+  "mpn": "",
+  "lcsc": "",
+  "package": "",
+  "pinout": [
+   {
+    "pin": "1",
+    "name": "",
+    "type": "unspecified"
+   }
+  ],
+  "decoupling": [],
+  "pin_requirements": [],
+  "land_pattern": {
+   "pad_count": 0
+  },
+  "layout_notes": [],
+  "abs_max": []
+ },
+ "note": "Fill the template from text_by_page and the PDF pages, then re-run with --validate. Pages without schema-relevant keywords are stubs {page, first_line, chars} - read those PDF pages directly if needed, or re-run with --full-text. If text_chars is ~0 the PDF is image-only; read the rendered pages directly (--render DIR writes them as PNGs, OCR'd when tesseract is installed). Read the mechanical drawing into `mechanical` (pin and post cross-sections, where the PCB edge falls) for check_connector_fit, and for a side-entry connector which end the contact tails are at (mechanical.entry.contacts_at) for check_mating.",
+ "rendered": {
+  "renderer": "/usr/bin/pdftoppm",
+  "ocr": "/usr/bin/tesseract",
+  "dir": "parts/C2913198.pages",
+  "rendered": [
+   {
+    "page": 5,
+    "why": "image_only",
+    "png": "parts/C2913198.pages/page-006.png",
+    "ocr_chars": 136
+   },
+   {
+    "page": 28,
+    "why": "keyword",
+    "png": "parts/C2913198.pages/page-029.png"
+   },
+   {
+    "page": 29,
+    "why": "drawing",
+    "png": "parts/C2913198.pages/page-030.png"
+   },
+   {
+    "page": 30,
+    "why": "drawing",
+    "png": "parts/C2913198.pages/page-031.png"
+   },
+   {
+    "page": 31,
+    "why": "image_only",
+    "png": "parts/C2913198.pages/page-032.png",
+    "ocr_chars": 619
+   },
+   {
+    "page": 33,
+    "why": "image_only",
+    "png": "parts/C2913198.pages/page-034.png",
+    "ocr_chars": 180
+   },
+   {
+    "page": 36,
+    "why": "image_only",
+    "png": "parts/C2913198.pages/page-037.png",
+    "ocr_chars": 526
+   }
+  ],
+  "pages": [
+   {
+    "page": 5,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 28,
+    "why": "keyword",
+    "words": [
+     "dimension"
+    ],
+    "render": true
+   },
+   {
+    "page": 29,
+    "why": "drawing",
+    "words": [
+     "land pattern"
+    ],
+    "render": true
+   },
+   {
+    "page": 30,
+    "why": "drawing",
+    "words": [
+     "land pattern"
+    ],
+    "render": true
+   },
+   {
+    "page": 31,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 33,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 36,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   }
+  ]
+ }
+}

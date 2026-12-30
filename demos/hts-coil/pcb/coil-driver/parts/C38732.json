@@ -1,0 +1,75 @@
+{
+  "mpn": "OPA2333AIDR",
+  "lcsc": "C38732",
+  "package": "SOIC-8 (TI D, R-PDSO-G8)",
+  "description": "TI OPA2333 dual 1.8-5.5 V micropower zero-drift CMOS op amp, rail-to-rail in/out, 10 uV max VOS, 0.05 uV/C max drift, 350 kHz GBW, 17 uA/amp (SBOS351D)",
+  "source_pdf": "parts/datasheets/C38732.pdf (TI SBOS351D, March 2006, revised November 2013)",
+  "operating_temp_c": [-40, 125],
+  "operating_temp_source": "PDF p.3 Electrical Characteristics TEMPERATURE: specified range -40 to +125 C (operating range -40 to +150 C); p.17 package addendum Op Temp -40 to 125 for OPA2333AIDR",
+  "pinout": [
+    {"pin": "1", "name": "OUT A", "type": "output"},
+    {"pin": "2", "name": "-IN A", "type": "input"},
+    {"pin": "3", "name": "+IN A", "type": "input"},
+    {"pin": "4", "name": "V-", "type": "ground", "notes": "negative supply; GND on a single supply (this board: single +3V3 / +5V_A)"},
+    {"pin": "5", "name": "+IN B", "type": "input"},
+    {"pin": "6", "name": "-IN B", "type": "input"},
+    {"pin": "7", "name": "OUT B", "type": "output"},
+    {"pin": "8", "name": "V+", "type": "power_in", "notes": "positive supply, 1.8-5.5 V (+-0.9 to +-2.75 V)"}
+  ],
+  "decoupling": [
+    {
+      "pins": ["V+"],
+      "value": "100nF",
+      "placement": "closely across the supply pins (V+ pin 8 to V- pin 4)",
+      "notes": "PDF p.15 Layout Guidelines: 'Place a 0.1-uF capacitor closely across the supply pins.' No bulk value stated."
+    }
+  ],
+  "pin_requirements": [
+    {
+      "id": "CBYP",
+      "pin": "V+",
+      "to": "V-",
+      "kinds": ["C"],
+      "value": "100n",
+      "source": "TI SBOS351D p.15 General Layout Guidelines: 'Place a 0.1-uF capacitor closely across the supply pins.'"
+    }
+  ],
+  "land_pattern": {
+    "package": "SOIC-8 (D, R-PDSO-G8)",
+    "pad_count": 8,
+    "pitch_mm": 1.27,
+    "pad_size_mm": [0.6, 1.55],
+    "row_spacing_mm": 5.4,
+    "pin1": "1",
+    "numbering": "ccw_top",
+    "notes": "PDF p.32 Land Pattern Data D (R-PDSO-G8) 4211283-2/E: example board layout pads 0.60 x 1.55 (long axis across the rows), 6x1.27 pitch, 5.40 row centre-to-centre, non-solder-mask-defined with 0.07 mask clearance all around. Stencil openings 8x0.55 x 1.50, same pitch/row. Body (p.31, 4040047-3/M): 4.80-5.00 long x 3.80-4.00 wide, 5.80-6.20 over leads, 1.75 max height, leads 0.31-0.51 wide, JEDEC MS-012 AA. Pin 1 at the index corner (p.5 top-view dot). No courtyard stated."
+  },
+  "exposed_pad": {"present": false},
+  "layout_notes": [
+    "0.1 uF capacitor closely across the supply pins; short traces; ground plane with SMD parts close to the pins (p.15).",
+    "Avoid temperature gradients at the inputs: thermoelectric (Seebeck) junctions of dissimilar metals give 0.1 uV/C or more; make them equal on both input terminals (p.10).",
+    "Use low thermoelectric-coefficient conditions; thermally isolate from power supplies and other heat sources; shield the op amp and input circuitry from air currents such as fans (p.10).",
+    "Inputs are diode-clamped to the rails: an input that can go more than 0.3 V beyond a rail needs a series resistor limiting current to 10 mA (p.2 note 2, p.10 Fig. 18).",
+    "About 100 us after power-up to reach specified VOS (auto-zero every 8 us) (p.11).",
+    "Output can be pulled to/below V- with ~20 k (down to 10 k) to an extra negative supply if 0 V output accuracy is needed (p.11 Fig. 19)."
+  ],
+  "abs_max": [
+    {"param": "Supply voltage (V+ to V-)", "value": 7, "unit": "V"},
+    {"param": "Signal input terminals voltage", "value": "(V-)-0.3 to (V+)+0.3", "unit": "V"},
+    {"param": "Signal input terminals current", "value": "+-10", "unit": "mA"},
+    {"param": "Output short-circuit (to ground, one amplifier per package)", "value": "Continuous"},
+    {"param": "Operating temperature TA", "value": "-40 to +150", "unit": "C"},
+    {"param": "Storage temperature", "value": "-65 to +150", "unit": "C"},
+    {"param": "Junction temperature", "value": 150, "unit": "C"},
+    {"param": "ESD HBM", "value": 4000, "unit": "V"},
+    {"param": "ESD CDM", "value": 1000, "unit": "V"},
+    {"param": "ESD MM", "value": 400, "unit": "V"}
+  ],
+  "pin_ratings": [
+    {"pins": ["V+"], "kind": "voltage", "level": "abs_max", "max": 7, "ref": "V-", "source": "PDF p.2 Absolute Maximum Ratings: Supply voltage +7 V"},
+    {"pins": ["V+"], "kind": "voltage", "level": "recommended", "min": 1.8, "max": 5.5, "ref": "V-", "source": "PDF p.3 Electrical Characteristics: VS specified voltage range 1.8 to 5.5 V; p.10 Operating Voltage"},
+    {"pins": ["+IN A", "-IN A", "+IN B", "-IN B"], "kind": "voltage", "level": "abs_max", "min": "(V-)-0.3", "max": "(V+)+0.3", "source": "PDF p.2 Absolute Maximum Ratings: signal input terminals -0.3 to (V+)+0.3 V (note 2: diode-clamped to the rails)"},
+    {"pins": ["+IN A", "-IN A", "+IN B", "-IN B"], "kind": "current", "level": "abs_max", "min": -0.01, "max": 0.01, "source": "PDF p.2 Absolute Maximum Ratings: signal input terminals current +-10 mA"},
+    {"pins": ["+IN A", "-IN A", "+IN B", "-IN B"], "kind": "voltage", "level": "recommended", "min": "(V-)-0.1", "max": "(V+)+0.1", "source": "PDF p.3 Electrical Characteristics: VCM common-mode range (V-)-0.1 to (V+)+0.1 V"}
+  ]
+}

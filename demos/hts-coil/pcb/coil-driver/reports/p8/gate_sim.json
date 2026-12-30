@@ -1,0 +1,184 @@
+{
+  "script": "gate",
+  "gate": "sim",
+  "phase": "P8",
+  "tool": "sim",
+  "input": "kicad/sims",
+  "input_digest": "dir_text:a2bc0252efeb47675a63c92d53e7c5aa81e55b6a0b554d9e6f6fc3a01d4f9b3b",
+  "status": "pass",
+  "criteria": {
+    "fail_severities": [
+      "error"
+    ],
+    "max_count": 0
+  },
+  "counts": {
+    "total": 6,
+    "by_severity": {
+      "warning": 6
+    },
+    "by_source": {
+      "sim.ngspice": 6
+    }
+  },
+  "failing_count": 0,
+  "failing": [],
+  "warnings_count": 6,
+  "warnings": [
+    {
+      "check": "sim",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [],
+      "msg": "u105_cout.cir: c115_uf = 0.68 outside >= 1 - U105 C115 alone (derated) vs the 1 uF datasheet test CL: relies on C402 if below",
+      "source": "sim.ngspice",
+      "items": [
+        {
+          "msg": "u105_cout.cir: c115_uf = 0.68 outside >= 1 - U105 C115 alone (derated) vs the 1 uF datasheet test CL: relies on C402 if below",
+          "pos": null
+        }
+      ],
+      "kind": "sim_bound_fail",
+      "measure": "c115_uf",
+      "testbench": "u105_cout.cir",
+      "bound": {
+        "min": 1.0,
+        "max": null
+      },
+      "value": 0.68
+    },
+    {
+      "check": "sim",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [],
+      "msg": "u303_cs.cir: trel = 1.19866e-07 outside <= 5e-08 - if firmware tri-states CS while it is low (instead of driving it high), the rise to VIH is pull-up limited (R338 10k x about 7 pF) and misses the 50 ns tw(CSH) timing",
+      "source": "sim.ngspice",
+      "items": [
+        {
+          "msg": "u303_cs.cir: trel = 1.19866e-07 outside <= 5e-08 - if firmware tri-states CS while it is low (instead of driving it high), the rise to VIH is pull-up limited (R338 10k x about 7 pF) and misses the 50 ns tw(CSH) timing",
+          "pos": null
+        }
+      ],
+      "kind": "sim_bound_fail",
+      "measure": "trel",
+      "testbench": "u303_cs.cir",
+      "bound": {
+        "min": null,
+        "max": 5e-08
+      },
+      "value": 1.198659e-07
+    },
+    {
+      "check": "sim",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [],
+      "msg": "u304_dc.cir: va_hi = 5.68549 outside <= 5.3 - pin reaches above AVDD+0.3 V at a 12 V fault (diode drop on 2.2k); fine only if the abs max is the 10 mA current limit, not a hard voltage limit (datasheet reading UNVERIFIED)",
+      "source": "sim.ngspice",
+      "items": [
+        {
+          "msg": "u304_dc.cir: va_hi = 5.68549 outside <= 5.3 - pin reaches above AVDD+0.3 V at a 12 V fault (diode drop on 2.2k); fine only if the abs max is the 10 mA current limit, not a hard voltage limit (datasheet reading UNVERIFIED)",
+          "pos": null
+        }
+      ],
+      "kind": "sim_bound_fail",
+      "measure": "va_hi",
+      "testbench": "u304_dc.cir",
+      "bound": {
+        "min": null,
+        "max": 5.3
+      },
+      "value": 5.685486
+    },
+    {
+      "check": "sim",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [],
+      "msg": "u304_dc.cir: va_lo = -0.610513 outside >= -0.3 - pin goes below AVSS-0.3 V at -1 V common mode; fine only if the abs max is the 10 mA current limit (UNVERIFIED)",
+      "source": "sim.ngspice",
+      "items": [
+        {
+          "msg": "u304_dc.cir: va_lo = -0.610513 outside >= -0.3 - pin goes below AVSS-0.3 V at -1 V common mode; fine only if the abs max is the 10 mA current limit (UNVERIFIED)",
+          "pos": null
+        }
+      ],
+      "kind": "sim_bound_fail",
+      "measure": "va_lo",
+      "testbench": "u304_dc.cir",
+      "bound": {
+        "min": -0.3,
+        "max": null
+      },
+      "value": -0.6105126
+    },
+    {
+      "check": "sim",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [],
+      "msg": "u304_rc.cir: t16a = 0.004957 outside <= 0.0005 - at the DESIGN.md turbo 2000 SPS (0.5 ms period) the 440 us filter does not settle to 16 bit (about 4.9 ms); ledger assumes 20 SPS",
+      "source": "sim.ngspice",
+      "items": [
+        {
+          "msg": "u304_rc.cir: t16a = 0.004957 outside <= 0.0005 - at the DESIGN.md turbo 2000 SPS (0.5 ms period) the 440 us filter does not settle to 16 bit (about 4.9 ms); ledger assumes 20 SPS",
+          "pos": null
+        }
+      ],
+      "kind": "sim_bound_fail",
+      "measure": "t16a",
+      "testbench": "u304_rc.cir",
+      "bound": {
+        "min": null,
+        "max": 0.0005
+      },
+      "value": 0.004957002
+    },
+    {
+      "check": "sim",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [],
+      "msg": "u304_rc.cir: t1ma = 0.00202635 outside <= 0.0005 - 1 percent settling (about 2 ms) is longer than one 2000 SPS conversion period of 0.5 ms",
+      "source": "sim.ngspice",
+      "items": [
+        {
+          "msg": "u304_rc.cir: t1ma = 0.00202635 outside <= 0.0005 - 1 percent settling (about 2 ms) is longer than one 2000 SPS conversion period of 0.5 ms",
+          "pos": null
+        }
+      ],
+      "kind": "sim_bound_fail",
+      "measure": "t1ma",
+      "testbench": "u304_rc.cir",
+      "bound": {
+        "min": null,
+        "max": 0.0005
+      },
+      "value": 0.002026347
+    }
+  ],
+  "record_result": {
+    "ok": true,
+    "recorded": true,
+    "workspace": ".",
+    "gate": "sim",
+    "status": "pass",
+    "attempts": 1,
+    "inputs": {
+      "sims": "dir_text:a2bc0252efeb47675a63c92d53e7c5aa81e55b6a0b554d9e6f6fc3a01d4f9b3b"
+    }
+  }
+}

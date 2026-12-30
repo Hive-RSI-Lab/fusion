@@ -1,0 +1,235 @@
+{
+ "script": "check_isolation",
+ "status": "violations",
+ "board": "controller.kicad_pcb",
+ "counts": {
+  "total": 1,
+  "by_severity": {
+   "warning": 1
+  },
+  "by_source": {
+   "check_isolation": 1
+  }
+ },
+ "violations": [
+  {
+   "check": "check_isolation",
+   "severity": "warning",
+   "pos": [
+    125.0,
+    151.44
+   ],
+   "layer": null,
+   "net": "+3V3",
+   "refs": [
+    "U9"
+   ],
+   "msg": "U9's own pins are 7.099 mm apart across barrier field, under its 8.000 mm: the part may be rated for it, but the lands on this board are not",
+   "source": "check_isolation",
+   "items": [
+    {
+     "msg": "U9's own pins are 7.099 mm apart across barrier field, under its 8.000 mm: the part may be rated for it, but the lands on this board are not",
+     "pos": [
+      125.0,
+      151.44
+     ]
+    }
+   ],
+   "kind": "iso_part_pin_gap",
+   "barrier": "field",
+   "spacing_mm": 7.099,
+   "required_mm": 8.0
+  }
+ ],
+ "checked": [
+  {
+   "judged": true,
+   "barriers": [
+    {
+     "name": "field",
+     "between": [
+      "LOGIC",
+      "FIELD"
+     ],
+     "standard": "iec60664-1",
+     "grade": "basic",
+     "required": {
+      "clearance": {
+       "mm": 4.0,
+       "basis": "the board's min_clearance_mm, over IEC 60664-1 Table F.2 Case A at 1.5 kV",
+       "altitude_factor": 1.0,
+       "verified": true
+      },
+      "creepage": {
+       "mm": 8.0,
+       "basis": "the board's min_creepage_mm, over IEC 60664-1 Table F.4 at 50 V rms",
+       "verified": true,
+       "interpolated": false
+      },
+      "inner": {
+       "mm": 0.025,
+       "declared": false,
+       "verified": false,
+       "basis": "printed-wiring PD1 column as a cemented joint (rule from memory; declare inner_min_mm)"
+      },
+      "solid": null,
+      "groove_x_mm": 1.0,
+      "impulse_v": 1500.0
+     },
+     "layers": [
+      {
+       "layer": "F.Cu",
+       "kind": "outer",
+       "clearance_mm": 9.275,
+       "creepage_mm": 11.1853,
+       "path": [
+        [
+         111.3,
+         120.2625
+        ],
+        [
+         111.3,
+         131.4478
+        ]
+       ]
+      },
+      {
+       "layer": "In1.Cu",
+       "kind": "inner",
+       "gap_mm": 9.6
+      },
+      {
+       "layer": "In2.Cu",
+       "kind": "inner",
+       "gap_mm": 9.6
+      },
+      {
+       "layer": "B.Cu",
+       "kind": "outer",
+       "clearance_mm": 10.1971,
+       "creepage_mm": 12.6552,
+       "path": [
+        [
+         129.946,
+         128.0
+        ],
+        [
+         124.25,
+         128.0
+        ],
+        [
+         119.5484,
+         133.1308
+        ]
+       ]
+      },
+      {
+       "kind": "through_laminate",
+       "layers": [
+        "F.Cu",
+        "In1.Cu"
+       ],
+       "through_mm": 9.4282,
+       "height_mm": 0.2444,
+       "plan_gap_mm": 9.425,
+       "rule": "none for this grade: prove it by test"
+      }
+     ],
+     "parts": [
+      {
+       "ref": "U10",
+       "barrier": "field",
+       "rated": true,
+       "pin_gap_mm": 8.0,
+       "nets": [
+        "/+12V_F",
+        "/EN_GATE_F",
+        "/OPTO_A",
+        "/OPTO_K"
+       ],
+       "covers": true
+      },
+      {
+       "ref": "U19",
+       "barrier": "field",
+       "rated": true,
+       "pin_gap_mm": 8.0,
+       "nets": [
+        "/GND_F",
+        "/HS_A",
+        "/HS_G",
+        "GND"
+       ],
+       "covers": true
+      },
+      {
+       "ref": "U6",
+       "barrier": "field",
+       "rated": true,
+       "pin_gap_mm": 9.1,
+       "nets": [
+        "+3V3",
+        "/+5V_F",
+        "/GND_F",
+        "/HV_DIV",
+        "/HV_VN",
+        "/HV_VP",
+        "GND"
+       ],
+       "covers": true
+      },
+      {
+       "ref": "U7",
+       "barrier": "field",
+       "rated": true,
+       "pin_gap_mm": 9.1,
+       "nets": [
+        "+3V3",
+        "/+5V_F",
+        "/GND_F",
+        "/I_DIV",
+        "/I_VN",
+        "/I_VP",
+        "GND"
+       ],
+       "covers": true
+      },
+      {
+       "ref": "U9",
+       "barrier": "field",
+       "rated": true,
+       "pin_gap_mm": 7.099,
+       "nets": [
+        "+3V3",
+        "/+5V_F",
+        "/EN_RB_F",
+        "/EN_READBACK",
+        "/FAULT_L",
+        "/FAULT_N_F",
+        "/GND_F",
+        "/HV_SET_F0",
+        "/HV_SET_L",
+        "/I_LIM_F0",
+        "/I_LIM_L",
+        "GND"
+       ],
+       "covers": true
+      }
+     ],
+     "holes_with_credit": 4,
+     "holes_ignored": 2,
+     "mask_credit": false
+    }
+   ],
+   "domains_without_copper": [],
+   "spanning_without_barrier": [],
+   "pairs_without_barrier": [],
+   "nets_undeclared": []
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T07:22:37+00:00",
+ "input": "kicad/controller.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:96a54585ea8123d3d4c0fcec52e85e29e2d9881ab1a6ddf1cd34df36178d0198"
+}

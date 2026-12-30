@@ -1,0 +1,2759 @@
+{
+ "script": "check_route_style",
+ "status": "violations",
+ "board": "hv-inverter.kicad_pcb",
+ "counts": {
+  "total": 65,
+  "by_severity": {
+   "error": 16,
+   "warning": 49
+  },
+  "by_source": {
+   "check_route_style": 65
+  }
+ },
+ "violations": [
+  {
+   "check": "check_route_style",
+   "severity": "error",
+   "pos": [
+    45.95,
+    61.775
+   ],
+   "layer": "F.Cu",
+   "net": "+12V",
+   "refs": [],
+   "msg": "5 segment(s) off the 45-degree grid on +12V F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "heading 358.9 deg",
+     "pos": [
+      45.95,
+      61.775
+     ],
+     "uuid": "d6d3ff4d-0016-44c3-85a9-28d87978d8ce"
+    },
+    {
+     "msg": "heading 274.8 deg",
+     "pos": [
+      57.1,
+      43.95
+     ],
+     "uuid": "9e093c3f-07a9-406b-9184-4996aafe8ae2"
+    },
+    {
+     "msg": "heading 324.5 deg",
+     "pos": [
+      57.39,
+      41.85
+     ],
+     "uuid": "e26f662b-e433-41ba-a3c7-28e979cdcc22"
+    },
+    {
+     "msg": "heading 85.3 deg",
+     "pos": [
+      85.2,
+      51.975
+     ],
+     "uuid": "c8276fb6-0fdf-4950-bfaa-6b570282d4cb"
+    },
+    {
+     "msg": "heading 353.3 deg",
+     "pos": [
+      116.275,
+      57.15
+     ],
+     "uuid": "873ea8a7-68e1-4882-918e-24d42cd5a2e6"
+    }
+   ],
+   "kind": "route_style",
+   "style": "angle"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    35.746,
+    63.0344
+   ],
+   "layer": "F.Cu",
+   "net": "+12V",
+   "refs": [],
+   "msg": "20 needless jog(s): a sidestep smaller than the track clears nothing on +12V F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.069 mm",
+     "pos": [
+      35.746,
+      63.0344
+     ],
+     "uuid": "30cc5a5e-7547-4df4-8405-b3c03e6d7ab3"
+    },
+    {
+     "msg": "sidestep 0.200 mm",
+     "pos": [
+      38.1,
+      108.3
+     ],
+     "uuid": "cb1e30b6-4a79-4286-a649-b61bd7938739"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      38.95,
+      108.45
+     ],
+     "uuid": "c8346a78-ea5f-4067-b46c-7c0dc73585aa"
+    },
+    {
+     "msg": "sidestep 0.141 mm",
+     "pos": [
+      39.1,
+      108.5
+     ],
+     "uuid": "08d7356c-6dcf-4201-9211-1e40bbb23232"
+    },
+    {
+     "msg": "sidestep 0.200 mm",
+     "pos": [
+      44.3,
+      109.0
+     ],
+     "uuid": "a452ffd6-6c8a-4b6d-9921-3d945309c2ef"
+    },
+    {
+     "msg": "sidestep 0.144 mm",
+     "pos": [
+      81.9344,
+      98.9781
+     ],
+     "uuid": "880ae32b-5ab3-4138-a7b3-7d35716a47dc"
+    },
+    {
+     "msg": "sidestep 0.035 mm",
+     "pos": [
+      89.825,
+      42.7
+     ],
+     "uuid": "271331a4-82eb-4844-b928-a83365be8e3b"
+    },
+    {
+     "msg": "sidestep 0.035 mm",
+     "pos": [
+      89.925,
+      42.75
+     ],
+     "uuid": "0dd4b71a-379c-4642-b46d-3d7aa91d5246"
+    },
+    {
+     "msg": "sidestep 0.200 mm",
+     "pos": [
+      90.95,
+      42.9
+     ],
+     "uuid": "7de918c2-c3c7-412f-ac93-ad5ec33d1c05"
+    },
+    {
+     "msg": "sidestep 0.115 mm",
+     "pos": [
+      96.596,
+      87.4574
+     ],
+     "uuid": "fa527dd9-57ef-440f-a3c2-bbbe134a669b"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      111.45,
+      53.95
+     ],
+     "uuid": "8d93f200-64b5-4ffb-a6a6-ffc24ed1698c"
+    },
+    {
+     "msg": "sidestep 0.141 mm",
+     "pos": [
+      111.5,
+      54.1
+     ],
+     "uuid": "043fb7f6-c194-4194-bd01-0d48fc08eb8f"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      111.95,
+      54.6
+     ],
+     "uuid": "8f338ffd-09e7-4fd5-a844-3f36e6f40606"
+    },
+    {
+     "msg": "sidestep 0.050 mm",
+     "pos": [
+      112.825,
+      41.775
+     ],
+     "uuid": "9cfc1ca2-fef6-4eab-9d82-62c99d5cdab5"
+    },
+    {
+     "msg": "sidestep 0.035 mm",
+     "pos": [
+      112.875,
+      41.75
+     ],
+     "uuid": "40820119-fbb7-42cf-bf1b-55733451d676"
+    },
+    {
+     "msg": "sidestep 0.035 mm",
+     "pos": [
+      112.975,
+      41.7
+     ],
+     "uuid": "4c52d96e-022f-4f5d-97a8-5a314fc549fb"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      113.3,
+      41.45
+     ],
+     "uuid": "11bb71ba-3a00-4d2f-9636-97caa86f9570"
+    },
+    {
+     "msg": "sidestep 0.150 mm",
+     "pos": [
+      113.425,
+      41.375
+     ],
+     "uuid": "d3046ed7-f55f-40fc-b04b-f783d1d04cc8"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      113.45,
+      56.0
+     ],
+     "uuid": "47defda9-585a-41ef-92f6-3d231fa37737"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      114.45,
+      56.9
+     ],
+     "uuid": "0d242f50-816f-4e98-9c69-32a6d683e9e7"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    40.85,
+    50.95
+   ],
+   "layer": "F.Cu",
+   "net": "+48V",
+   "refs": [],
+   "msg": "9 needless jog(s): a sidestep smaller than the track clears nothing on +48V F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      40.85,
+      50.95
+     ],
+     "uuid": "400560e0-1c4d-4cc3-a071-ca3740d9c3e0"
+    },
+    {
+     "msg": "sidestep 0.200 mm",
+     "pos": [
+      51.1,
+      53.4
+     ],
+     "uuid": "765faa44-6697-4a6d-ad33-10f1044994c4"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      51.2,
+      53.55
+     ],
+     "uuid": "13b4bfe0-d2d7-4973-a719-212c03b37595"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      51.35,
+      53.7
+     ],
+     "uuid": "59c64a03-216d-493c-b626-40b23b33da57"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      51.45,
+      53.75
+     ],
+     "uuid": "a0da2915-08f0-4e02-aad0-8c7d0b46253e"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      52.55,
+      49.85
+     ],
+     "uuid": "3021b81d-2815-4215-a378-2c3235c0c74c"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      52.6,
+      49.75
+     ],
+     "uuid": "f7a04f59-cccb-46a1-a3f8-bcf6201d1191"
+    },
+    {
+     "msg": "sidestep 0.200 mm",
+     "pos": [
+      52.7,
+      49.6
+     ],
+     "uuid": "2fd60a94-a17b-430f-ab73-be01dfe0cb80"
+    },
+    {
+     "msg": "sidestep 0.141 mm",
+     "pos": [
+      52.8,
+      49.4
+     ],
+     "uuid": "c3d9faea-421e-486c-9ead-91acf12252c3"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    56.35,
+    103.75
+   ],
+   "layer": "F.Cu",
+   "net": "+5V",
+   "refs": [],
+   "msg": "5 needless jog(s): a sidestep smaller than the track clears nothing on +5V F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      56.35,
+      103.75
+     ],
+     "uuid": "1fc959ec-a9cf-487f-97f3-7ea70271ac04"
+    },
+    {
+     "msg": "sidestep 0.141 mm",
+     "pos": [
+      56.5,
+      103.7
+     ],
+     "uuid": "ad1e82c6-df83-4b83-a24f-798a2f40e6de"
+    },
+    {
+     "msg": "sidestep 0.200 mm",
+     "pos": [
+      56.7,
+      103.6
+     ],
+     "uuid": "82eb5da4-2efe-4d24-9f0a-6ef7d211b537"
+    },
+    {
+     "msg": "sidestep 0.088 mm",
+     "pos": [
+      68.3346,
+      98.3941
+     ],
+     "uuid": "575c0ae9-1273-4b10-b56d-8894e4ba866c"
+    },
+    {
+     "msg": "sidestep 0.150 mm",
+     "pos": [
+      76.4633,
+      96.3633
+     ],
+     "uuid": "b9474645-ea62-4af1-b1e9-47ee0c0595d1"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "error",
+   "pos": [
+    35.715,
+    57.035
+   ],
+   "layer": "F.Cu",
+   "net": "/AUX_BST",
+   "refs": [],
+   "msg": "1 segment(s) off the 45-degree grid on /AUX_BST F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "heading 86.2 deg",
+     "pos": [
+      35.715,
+      57.035
+     ],
+     "uuid": "26803414-774b-41fc-92f3-e80ccbb4ef2b"
+    }
+   ],
+   "kind": "route_style",
+   "style": "angle"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "error",
+   "pos": [
+    35.95,
+    61.625
+   ],
+   "layer": "F.Cu",
+   "net": "/AUX_RIP",
+   "refs": [],
+   "msg": "1 segment(s) off the 45-degree grid on /AUX_RIP F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "heading 1.5 deg",
+     "pos": [
+      35.95,
+      61.625
+     ],
+     "uuid": "7d910785-8e7e-4805-a7cb-0f5b41dd7aa2"
+    }
+   ],
+   "kind": "route_style",
+   "style": "angle"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "error",
+   "pos": [
+    33.025,
+    47.5
+   ],
+   "layer": "F.Cu",
+   "net": "/AUX_RON",
+   "refs": [],
+   "msg": "1 segment(s) off the 45-degree grid on /AUX_RON F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "heading 53.1 deg",
+     "pos": [
+      33.025,
+      47.5
+     ],
+     "uuid": "acacd23b-5526-49d1-b097-51f807f2bdeb"
+    }
+   ],
+   "kind": "route_style",
+   "style": "angle"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "error",
+   "pos": [
+    37.05,
+    57.8
+   ],
+   "layer": "F.Cu",
+   "net": "/AUX_SW",
+   "refs": [],
+   "msg": "1 segment(s) off the 45-degree grid on /AUX_SW F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "heading 73.3 deg",
+     "pos": [
+      37.05,
+      57.8
+     ],
+     "uuid": "bc756fed-cfdd-4b52-9ea3-bb60891b7185"
+    }
+   ],
+   "kind": "route_style",
+   "style": "angle"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "error",
+   "pos": [
+    34.335,
+    57.085
+   ],
+   "layer": "F.Cu",
+   "net": "/AUX_VCC",
+   "refs": [],
+   "msg": "1 segment(s) off the 45-degree grid on /AUX_VCC F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "heading 91.5 deg",
+     "pos": [
+      34.335,
+      57.085
+     ],
+     "uuid": "76d85281-1cf1-415c-af22-856920dd096f"
+    }
+   ],
+   "kind": "route_style",
+   "style": "angle"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    123.1,
+    38.05
+   ],
+   "layer": "F.Cu",
+   "net": "/A_HG",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /A_HG F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      123.1,
+      38.05
+     ],
+     "uuid": "03e38aa9-ce02-45e6-a524-a8731d082d69"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    117.35,
+    38.55
+   ],
+   "layer": "F.Cu",
+   "net": "/A_HO",
+   "refs": [],
+   "msg": "4 needless jog(s): a sidestep smaller than the track clears nothing on /A_HO F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      117.35,
+      38.55
+     ],
+     "uuid": "597b914c-66d4-416d-b129-e027e02c02d0"
+    },
+    {
+     "msg": "sidestep 0.141 mm",
+     "pos": [
+      117.4,
+      41.6
+     ],
+     "uuid": "89207c0b-0943-4b4f-956f-6d2beb5e1957"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      117.45,
+      39.05
+     ],
+     "uuid": "b3a1d20d-1ab4-4929-ac94-5b5eeb05d327"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      117.45,
+      41.45
+     ],
+     "uuid": "c785edf4-d22a-4ddc-9b20-fe722326c782"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "error",
+   "pos": [
+    116.84,
+    52.8
+   ],
+   "layer": "F.Cu",
+   "net": "/A_VB",
+   "refs": [],
+   "msg": "1 segment(s) off the 45-degree grid on /A_VB F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "heading 344.3 deg",
+     "pos": [
+      116.84,
+      52.8
+     ],
+     "uuid": "08f0dbfa-96fe-43f9-86ae-8609bb01490e"
+    }
+   ],
+   "kind": "route_style",
+   "style": "angle"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    115.3,
+    51.5
+   ],
+   "layer": "F.Cu",
+   "net": "/A_VB",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /A_VB F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.200 mm",
+     "pos": [
+      115.3,
+      51.5
+     ],
+     "uuid": "7445fafc-ed6a-485f-a764-3bc0ebc52270"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "error",
+   "pos": [
+    59.69,
+    43.225
+   ],
+   "layer": "F.Cu",
+   "net": "/BK_CSG",
+   "refs": [],
+   "msg": "2 segment(s) off the 45-degree grid on /BK_CSG F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "heading 279.1 deg",
+     "pos": [
+      59.69,
+      43.225
+     ],
+     "uuid": "8e7f78d3-4ab7-4394-94f7-6d639e021ce6"
+    },
+    {
+     "msg": "heading 105.9 deg",
+     "pos": [
+      68.9,
+      46.85
+     ],
+     "uuid": "3c9ce944-b19a-434d-9722-b6de1ad50ff5"
+    }
+   ],
+   "kind": "route_style",
+   "style": "angle"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "error",
+   "pos": [
+    63.05,
+    52.625
+   ],
+   "layer": "F.Cu",
+   "net": "/BK_FB",
+   "refs": [],
+   "msg": "4 segment(s) off the 45-degree grid on /BK_FB F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "heading 26.6 deg",
+     "pos": [
+      63.05,
+      52.625
+     ],
+     "uuid": "187c1357-33d4-43c0-8d94-e777237427a4"
+    },
+    {
+     "msg": "heading 94.3 deg",
+     "pos": [
+      63.225,
+      55.4
+     ],
+     "uuid": "f3ec6901-4cec-4ef5-bbad-fe0b65fcdaa4"
+    },
+    {
+     "msg": "heading 86.6 deg",
+     "pos": [
+      63.25,
+      53.55
+     ],
+     "uuid": "a1fd924a-5ef4-47a6-8b9e-6165d85f0a0d"
+    },
+    {
+     "msg": "heading 71.6 deg",
+     "pos": [
+      63.425,
+      57.225
+     ],
+     "uuid": "6889cfc8-600e-4041-b7f3-f3f955e2b55c"
+    }
+   ],
+   "kind": "route_style",
+   "style": "angle"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "error",
+   "pos": [
+    51.3,
+    40.25
+   ],
+   "layer": "F.Cu",
+   "net": "/BK_HB",
+   "refs": [],
+   "msg": "1 segment(s) off the 45-degree grid on /BK_HB F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "heading 175.9 deg",
+     "pos": [
+      51.3,
+      40.25
+     ],
+     "uuid": "b82d6d07-0fbe-4184-ae6a-5e12bd0ed137"
+    }
+   ],
+   "kind": "route_style",
+   "style": "angle"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    45.15,
+    39.75
+   ],
+   "layer": "F.Cu",
+   "net": "/BK_HG",
+   "refs": [],
+   "msg": "15 needless jog(s): a sidestep smaller than the track clears nothing on /BK_HG F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      45.15,
+      39.75
+     ],
+     "uuid": "55be0383-fa1f-4b65-95ac-e2abd0ed48f8"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      45.15,
+      41.25
+     ],
+     "uuid": "5bcbc5de-5779-4c5d-857c-138898932e5f"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      45.2,
+      39.65
+     ],
+     "uuid": "cc1a87ab-6d61-4ced-a997-6ba44bac5432"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      45.2,
+      41.35
+     ],
+     "uuid": "c1c8d971-fd05-4e5b-b131-1d226541ec9b"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      45.35,
+      39.5
+     ],
+     "uuid": "b6a7680a-9787-45f1-b231-aec994ac1502"
+    },
+    {
+     "msg": "sidestep 0.200 mm",
+     "pos": [
+      45.5,
+      39.4
+     ],
+     "uuid": "c90f9d3c-4a47-4fb2-b2e0-9eafaa33c4a0"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      45.6,
+      41.85
+     ],
+     "uuid": "f99ca791-0809-42a9-9edd-637ddd0ae9a3"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      45.65,
+      41.95
+     ],
+     "uuid": "e9af1547-de34-40c0-86ea-97fab7ab5cb4"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      45.7,
+      42.05
+     ],
+     "uuid": "3c1acca9-9302-47a9-8ded-ccb6417d6b6f"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      46.05,
+      42.4
+     ],
+     "uuid": "7d6b236c-099a-49bc-9305-6b2bf6c05938"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      46.55,
+      42.8
+     ],
+     "uuid": "9444d9e8-bb3e-425e-9909-12edd505f56f"
+    },
+    {
+     "msg": "sidestep 0.141 mm",
+     "pos": [
+      46.7,
+      43.0
+     ],
+     "uuid": "1110f56a-9143-496a-8e67-ed005a1910a2"
+    },
+    {
+     "msg": "sidestep 0.200 mm",
+     "pos": [
+      47.0,
+      39.4
+     ],
+     "uuid": "cf68fe63-e356-4f23-b91c-907c08dfa5b9"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      47.15,
+      39.5
+     ],
+     "uuid": "035d48cb-5585-4409-9bbc-845b175272f9"
+    },
+    {
+     "msg": "sidestep 0.200 mm",
+     "pos": [
+      47.4,
+      44.5
+     ],
+     "uuid": "84ea5357-faad-4d02-a84e-b0f70c18b33b"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    47.6,
+    42.65
+   ],
+   "layer": "B.Cu",
+   "net": "/BK_HO",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /BK_HO B.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      47.6,
+      42.65
+     ],
+     "uuid": "475641c3-1a86-498b-8ad1-dbcc422e7a23"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    55.5,
+    45.15
+   ],
+   "layer": "F.Cu",
+   "net": "/BK_HO",
+   "refs": [],
+   "msg": "2 needless jog(s): a sidestep smaller than the track clears nothing on /BK_HO F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      55.5,
+      45.15
+     ],
+     "uuid": "c5490553-7903-48ce-b70c-4a26c691c5ed"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      55.55,
+      45.05
+     ],
+     "uuid": "a5a1b5ff-31b5-449c-9c56-51c0ebd386f0"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    64.2,
+    40.75
+   ],
+   "layer": "F.Cu",
+   "net": "/BK_LG",
+   "refs": [],
+   "msg": "2 needless jog(s): a sidestep smaller than the track clears nothing on /BK_LG F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      64.2,
+      40.75
+     ],
+     "uuid": "e0a008c4-d46c-4408-845e-8c51afa107f5"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      64.25,
+      40.85
+     ],
+     "uuid": "37678b28-f1bc-4375-bbf6-702922c1ab11"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    59.3,
+    41.9
+   ],
+   "layer": "F.Cu",
+   "net": "/BK_LO",
+   "refs": [],
+   "msg": "2 needless jog(s): a sidestep smaller than the track clears nothing on /BK_LO F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.200 mm",
+     "pos": [
+      59.3,
+      41.9
+     ],
+     "uuid": "c0eac405-1211-46c5-84ab-1c88ba4ef9cd"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      60.4,
+      39.95
+     ],
+     "uuid": "9d5cf04b-dab3-46d9-b8d8-e550e4905f51"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "error",
+   "pos": [
+    64.75,
+    53.575
+   ],
+   "layer": "F.Cu",
+   "net": "/BK_RC",
+   "refs": [],
+   "msg": "1 segment(s) off the 45-degree grid on /BK_RC F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "heading 93.5 deg",
+     "pos": [
+      64.75,
+      53.575
+     ],
+     "uuid": "636c7d76-367d-45bc-8c26-f8fc1debf963"
+    }
+   ],
+   "kind": "route_style",
+   "style": "angle"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "error",
+   "pos": [
+    60.45,
+    52.75
+   ],
+   "layer": "F.Cu",
+   "net": "/BK_SS",
+   "refs": [],
+   "msg": "1 segment(s) off the 45-degree grid on /BK_SS F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "heading 161.6 deg",
+     "pos": [
+      60.45,
+      52.75
+     ],
+     "uuid": "e6392ea2-e4b2-4895-bc0d-e9fdb294f7fd"
+    }
+   ],
+   "kind": "route_style",
+   "style": "angle"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    51.75,
+    42.05
+   ],
+   "layer": "F.Cu",
+   "net": "/BK_SW",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /BK_SW F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      51.75,
+      42.05
+     ],
+     "uuid": "2d315c19-a1b9-465f-b309-f6bdefb56d19"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    52.2,
+    54.65
+   ],
+   "layer": "B.Cu",
+   "net": "/BK_VCC",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /BK_VCC B.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      52.2,
+      54.65
+     ],
+     "uuid": "eba2158b-5a83-4231-85de-a039f15727fd"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "error",
+   "pos": [
+    51.4,
+    44.55
+   ],
+   "layer": "F.Cu",
+   "net": "/BK_VCC",
+   "refs": [],
+   "msg": "2 segment(s) off the 45-degree grid on /BK_VCC F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "heading 169.4 deg",
+     "pos": [
+      51.4,
+      44.55
+     ],
+     "uuid": "4d921488-9086-43e7-a9fa-cbb650ccb624"
+    },
+    {
+     "msg": "heading 273.4 deg",
+     "pos": [
+      57.735,
+      43.81
+     ],
+     "uuid": "7378e61c-9af6-428e-a933-6296c3d1763b"
+    }
+   ],
+   "kind": "route_style",
+   "style": "angle"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    48.35,
+    48.15
+   ],
+   "layer": "F.Cu",
+   "net": "/BK_VCC",
+   "refs": [],
+   "msg": "2 needless jog(s): a sidestep smaller than the track clears nothing on /BK_VCC F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      48.35,
+      48.15
+     ],
+     "uuid": "25ae58bd-d372-42a8-b140-eb3290fdfaa0"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      48.4,
+      48.05
+     ],
+     "uuid": "0fca19ea-bf5f-4722-830e-99ed0b63e89d"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    79.5117,
+    81.1
+   ],
+   "layer": "F.Cu",
+   "net": "/BOVP_TH",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /BOVP_TH F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.200 mm",
+     "pos": [
+      79.5117,
+      81.1
+     ],
+     "uuid": "e5f852d0-22cc-49db-9938-bc18e2a13b0a"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    86.4,
+    55.2
+   ],
+   "layer": "F.Cu",
+   "net": "/BR_RTN",
+   "refs": [],
+   "msg": "9 needless jog(s): a sidestep smaller than the track clears nothing on /BR_RTN F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.141 mm",
+     "pos": [
+      86.4,
+      55.2
+     ],
+     "uuid": "c2b0e43e-b15f-409e-a99c-ce5a719a926e"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      94.1,
+      55.65
+     ],
+     "uuid": "afe89e9e-d201-49b0-8416-9018de8b4db3"
+    },
+    {
+     "msg": "sidestep 0.200 mm",
+     "pos": [
+      94.2,
+      55.8
+     ],
+     "uuid": "4a6f5532-ff6a-4c30-9689-86e20d8f0fc6"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      100.25,
+      61.05
+     ],
+     "uuid": "17bed1b7-6b06-43bd-85dc-5b60cf9afe64"
+    },
+    {
+     "msg": "sidestep 0.212 mm",
+     "pos": [
+      100.45,
+      61.0
+     ],
+     "uuid": "af044f1b-eb98-4abf-87af-09f8eb8a0ba4"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      100.65,
+      60.95
+     ],
+     "uuid": "e5d3ea18-2776-48de-9aad-effe628c37b5"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      100.75,
+      60.9
+     ],
+     "uuid": "f48ab559-c047-43c5-82e1-1568713540f8"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      109.55,
+      52.45
+     ],
+     "uuid": "62c88d09-5494-4eb1-861f-1ddbe39e95bd"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      109.6,
+      52.55
+     ],
+     "uuid": "68ed19c2-51c4-4fc8-82d7-9725fd80f71c"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    65.35,
+    59.15
+   ],
+   "layer": "F.Cu",
+   "net": "/BUS",
+   "refs": [],
+   "msg": "10 needless jog(s): a sidestep smaller than the track clears nothing on /BUS F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      65.35,
+      59.15
+     ],
+     "uuid": "acbf559c-a10e-4ade-bf6a-a2bb29f7fd66"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      65.45,
+      59.1
+     ],
+     "uuid": "32f714cc-e548-4948-971a-9ac6a4a8820e"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      66.0,
+      58.55
+     ],
+     "uuid": "e26da4dd-824b-4b08-9f27-1d84eb44e665"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      67.2,
+      55.55
+     ],
+     "uuid": "da9d0d51-31df-4e37-bd94-6fd17810f3e2"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      67.2,
+      57.25
+     ],
+     "uuid": "761e4222-c9a1-4aa3-9dd8-93785936aed5"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      67.25,
+      55.65
+     ],
+     "uuid": "bb3306b3-63b0-4c4b-aaff-b908f566dcb7"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      67.25,
+      57.15
+     ],
+     "uuid": "b787da5e-7b8f-4ae0-91ad-163dbe9e009b"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      68.75,
+      60.3
+     ],
+     "uuid": "65592dc2-bd8a-484a-9dc9-3f38f4d3b49a"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      72.85,
+      50.45
+     ],
+     "uuid": "44e3b089-e29f-4a25-acae-9b0f742cf548"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      79.35,
+      36.1
+     ],
+     "uuid": "eaad8ad5-115d-4181-9a67-abc3b2b98370"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    75.8103,
+    76.475
+   ],
+   "layer": "F.Cu",
+   "net": "/BUSDIV",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /BUSDIV F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.150 mm",
+     "pos": [
+      75.8103,
+      76.475
+     ],
+     "uuid": "4a9b8bdf-89c4-4efd-aa7a-8951100022e6"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    98.85,
+    37.7
+   ],
+   "layer": "F.Cu",
+   "net": "/B_HG",
+   "refs": [],
+   "msg": "6 needless jog(s): a sidestep smaller than the track clears nothing on /B_HG F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      98.85,
+      37.7
+     ],
+     "uuid": "bd7c0569-fcee-4a13-b962-3a94dd1ab0e2"
+    },
+    {
+     "msg": "sidestep 0.200 mm",
+     "pos": [
+      99.0,
+      37.8
+     ],
+     "uuid": "62aa7a42-23cd-4933-9326-cee5d2068db8"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      99.15,
+      37.9
+     ],
+     "uuid": "895aaf22-7143-4a3f-8dbc-0ecb1e70fa6d"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      99.3,
+      38.05
+     ],
+     "uuid": "a28a2777-fcd4-477e-9ff7-10641c2c0ff9"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      99.35,
+      38.15
+     ],
+     "uuid": "a1159b84-90fb-4434-812c-84965fffbce1"
+    },
+    {
+     "msg": "sidestep 0.141 mm",
+     "pos": [
+      99.4,
+      38.3
+     ],
+     "uuid": "4ec88afb-353d-4d67-a057-f010f6eae9c5"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    94.05,
+    54.15
+   ],
+   "layer": "F.Cu",
+   "net": "/B_LG",
+   "refs": [],
+   "msg": "2 needless jog(s): a sidestep smaller than the track clears nothing on /B_LG F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      94.05,
+      54.15
+     ],
+     "uuid": "966b4e27-199e-4420-b764-423e0e5e19a5"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      94.1,
+      54.25
+     ],
+     "uuid": "555a3e6b-2a45-464e-aa81-68489e63874d"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "error",
+   "pos": [
+    82.35,
+    53.2
+   ],
+   "layer": "F.Cu",
+   "net": "/B_LO",
+   "refs": [],
+   "msg": "1 segment(s) off the 45-degree grid on /B_LO F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "heading 116.6 deg",
+     "pos": [
+      82.35,
+      53.2
+     ],
+     "uuid": "12aca868-e47a-414c-bfd9-a0d247c3dbb4"
+    }
+   ],
+   "kind": "route_style",
+   "style": "angle"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "error",
+   "pos": [
+    90.65,
+    52.95
+   ],
+   "layer": "F.Cu",
+   "net": "/B_VB",
+   "refs": [],
+   "msg": "2 segment(s) off the 45-degree grid on /B_VB F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "heading 53.6 deg",
+     "pos": [
+      90.65,
+      52.95
+     ],
+     "uuid": "a630fa3e-6a21-4fa0-9bb9-15f5b4f0ca0b"
+    },
+    {
+     "msg": "heading 132.9 deg",
+     "pos": [
+      90.665,
+      57.3
+     ],
+     "uuid": "37905429-0fea-4c2d-a499-8e884e06d4af"
+    }
+   ],
+   "kind": "route_style",
+   "style": "angle"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    98.0603,
+    81.175
+   ],
+   "layer": "F.Cu",
+   "net": "/HOC_TH",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /HOC_TH F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.050 mm",
+     "pos": [
+      98.0603,
+      81.175
+     ],
+     "uuid": "24b14380-19f9-47f0-8c2c-8b3bffb04cca"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    55.05,
+    104.55
+   ],
+   "layer": "F.Cu",
+   "net": "/HV_EN_N",
+   "refs": [],
+   "msg": "8 needless jog(s): a sidestep smaller than the track clears nothing on /HV_EN_N F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      55.05,
+      104.55
+     ],
+     "uuid": "6737a657-77b9-486e-ac3d-b8b361c72f51"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      55.1,
+      104.65
+     ],
+     "uuid": "9add2ce2-ad73-4cad-ac07-22116ecb0cfa"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      55.25,
+      104.8
+     ],
+     "uuid": "f9f518c7-d6f9-4cf2-81b8-19d0ecf897f7"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      55.35,
+      104.85
+     ],
+     "uuid": "903f624c-80c0-419f-98b2-e4c34b53a5cc"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      56.25,
+      104.85
+     ],
+     "uuid": "1ecb8c13-f69a-4a84-ac6b-d988978b28ce"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      56.35,
+      104.8
+     ],
+     "uuid": "a4df7760-c8d0-4ba2-84cd-fbcde90e08a3"
+    },
+    {
+     "msg": "sidestep 0.050 mm",
+     "pos": [
+      59.125,
+      103.8187
+     ],
+     "uuid": "5bc0093c-b8ae-4d7a-90d2-98affa2c5d71"
+    },
+    {
+     "msg": "sidestep 0.212 mm",
+     "pos": [
+      59.2058,
+      106.6175
+     ],
+     "uuid": "3715bd9a-1187-4332-ad6d-f87eeab59bef"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    48.4192,
+    93.7662
+   ],
+   "layer": "F.Cu",
+   "net": "/IL_F",
+   "refs": [],
+   "msg": "2 needless jog(s): a sidestep smaller than the track clears nothing on /IL_F F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.238 mm",
+     "pos": [
+      48.4192,
+      93.7662
+     ],
+     "uuid": "10be1642-9422-423a-86c3-473ab92c6eda"
+    },
+    {
+     "msg": "sidestep 0.200 mm",
+     "pos": [
+      49.3,
+      90.0883
+     ],
+     "uuid": "de9789cf-a685-4d7e-bc74-2c90e9c51259"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    49.516,
+    86.1693
+   ],
+   "layer": "F.Cu",
+   "net": "/I_SP",
+   "refs": [],
+   "msg": "2 needless jog(s): a sidestep smaller than the track clears nothing on /I_SP F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.232 mm",
+     "pos": [
+      49.516,
+      86.1693
+     ],
+     "uuid": "054a2df4-1810-4e1f-9122-69818650bae3"
+    },
+    {
+     "msg": "sidestep 0.050 mm",
+     "pos": [
+      50.4633,
+      86.975
+     ],
+     "uuid": "67601529-667e-4e08-96e5-eed7651775ba"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    59.0,
+    78.3
+   ],
+   "layer": "F.Cu",
+   "net": "/KV_OUT",
+   "refs": [],
+   "msg": "2 needless jog(s): a sidestep smaller than the track clears nothing on /KV_OUT F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.200 mm",
+     "pos": [
+      59.0,
+      78.3
+     ],
+     "uuid": "aefd3ef4-828d-4c60-be95-aa6ce29327e2"
+    },
+    {
+     "msg": "sidestep 0.212 mm",
+     "pos": [
+      59.25,
+      78.4
+     ],
+     "uuid": "b8d1473e-ea7f-4f1a-aff6-ced8d4ace6ea"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    62.6,
+    82.35
+   ],
+   "layer": "B.Cu",
+   "net": "/N",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /N B.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      62.6,
+      82.35
+     ],
+     "uuid": "0d735d8d-1c1d-41e1-a396-da0328f4e291"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    59.3,
+    75.8
+   ],
+   "layer": "F.Cu",
+   "net": "/N",
+   "refs": [],
+   "msg": "5 needless jog(s): a sidestep smaller than the track clears nothing on /N F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.200 mm",
+     "pos": [
+      59.3,
+      75.8
+     ],
+     "uuid": "f7d3ae25-554b-429d-a200-fb40bd1c92b1"
+    },
+    {
+     "msg": "sidestep 0.200 mm",
+     "pos": [
+      59.5,
+      76.9
+     ],
+     "uuid": "4c250ae0-c7c4-4662-9f50-36a8202beccd"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      59.6,
+      77.05
+     ],
+     "uuid": "87152808-f2fb-447a-82a8-21d6bcff4745"
+    },
+    {
+     "msg": "sidestep 0.200 mm",
+     "pos": [
+      60.5,
+      77.5
+     ],
+     "uuid": "3aa6b455-2f91-4777-9c15-0e4bb09bb07f"
+    },
+    {
+     "msg": "sidestep 0.050 mm",
+     "pos": [
+      62.575,
+      76.0813
+     ],
+     "uuid": "1c3526c2-09d5-42ff-92a3-0422a084e38a"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    108.7367,
+    86.075
+   ],
+   "layer": "F.Cu",
+   "net": "/OCP_F",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /OCP_F F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.050 mm",
+     "pos": [
+      108.7367,
+      86.075
+     ],
+     "uuid": "7457db39-8bd3-45a7-91b6-77aee133d3b3"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    106.85,
+    61.95
+   ],
+   "layer": "B.Cu",
+   "net": "/OCP_K",
+   "refs": [],
+   "msg": "7 needless jog(s): a sidestep smaller than the track clears nothing on /OCP_K B.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      106.85,
+      61.95
+     ],
+     "uuid": "373e0531-17f8-4038-9228-0e2a671b88e1"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      106.85,
+      62.45
+     ],
+     "uuid": "b6675bd0-3909-4754-99ad-ea4cf0e8f839"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      106.9,
+      62.55
+     ],
+     "uuid": "d5599e66-db08-41c1-91bb-f8d9d17c0905"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      106.95,
+      55.65
+     ],
+     "uuid": "fcf84714-e717-4db6-a8a5-c92c0e65305b"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      107.0,
+      55.55
+     ],
+     "uuid": "dc96525b-c6ac-463a-ad6f-a6c501b3350e"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      107.15,
+      55.4
+     ],
+     "uuid": "e93eff88-59d0-4525-8c45-994eaeae8a0a"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      107.25,
+      55.35
+     ],
+     "uuid": "6d8f4e52-3962-4f49-9db2-019d949a75d2"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    110.3,
+    57.8
+   ],
+   "layer": "F.Cu",
+   "net": "/OCP_K",
+   "refs": [],
+   "msg": "2 needless jog(s): a sidestep smaller than the track clears nothing on /OCP_K F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.141 mm",
+     "pos": [
+      110.3,
+      57.8
+     ],
+     "uuid": "271cd8be-00b2-4ae0-a70a-7af929c2d652"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      113.95,
+      58.05
+     ],
+     "uuid": "620bc73e-2e3d-4e42-9f68-e58a0bdee70c"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    106.375,
+    82.9397
+   ],
+   "layer": "F.Cu",
+   "net": "/OCP_TH",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /OCP_TH F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.050 mm",
+     "pos": [
+      106.375,
+      82.9397
+     ],
+     "uuid": "62e53eaf-64b7-4253-b4f4-38937aee2e43"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    73.1187,
+    89.425
+   ],
+   "layer": "F.Cu",
+   "net": "/OVP_TH",
+   "refs": [],
+   "msg": "2 needless jog(s): a sidestep smaller than the track clears nothing on /OVP_TH F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.050 mm",
+     "pos": [
+      73.1187,
+      89.425
+     ],
+     "uuid": "4b8fd9ea-7ddb-4901-928a-1b84984fe12c"
+    },
+    {
+     "msg": "sidestep 0.050 mm",
+     "pos": [
+      74.9367,
+      89.425
+     ],
+     "uuid": "8ec851ed-2047-4a18-8369-18816b47bdfc"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    113.7,
+    51.6
+   ],
+   "layer": "F.Cu",
+   "net": "/PRI_A",
+   "refs": [],
+   "msg": "4 needless jog(s): a sidestep smaller than the track clears nothing on /PRI_A F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.200 mm",
+     "pos": [
+      113.7,
+      51.6
+     ],
+     "uuid": "a89392a5-1a9b-4157-8eaa-20501758a159"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      122.65,
+      40.15
+     ],
+     "uuid": "6f37a238-787f-4a1d-8f95-e7bad0d00ce3"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      122.7,
+      40.25
+     ],
+     "uuid": "37f2348f-cdd1-462b-ab63-23a314a0c283"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      122.95,
+      40.5
+     ],
+     "uuid": "4ae3a710-aa4e-410e-b356-558d58fcf2de"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    129.75,
+    61.6
+   ],
+   "layer": "F.Cu",
+   "net": "/PRI_A_SN",
+   "refs": [],
+   "msg": "6 needless jog(s): a sidestep smaller than the track clears nothing on /PRI_A_SN F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      129.75,
+      61.6
+     ],
+     "uuid": "bd1db624-8386-4918-9baf-bae34ea305aa"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      129.85,
+      61.55
+     ],
+     "uuid": "78db0e2a-41fc-4b09-8ee9-205c2bd7376a"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      129.95,
+      61.5
+     ],
+     "uuid": "744efe77-8baa-42c4-8fed-e9329894522d"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      130.05,
+      61.45
+     ],
+     "uuid": "2c0d07b8-5e9e-4d5d-997a-a73c7af73360"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      132.0,
+      59.45
+     ],
+     "uuid": "13a18723-8a71-45ab-9f61-082ee8e8446c"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      132.05,
+      59.35
+     ],
+     "uuid": "1146679c-2835-499b-a85e-e379e838c435"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    88.7,
+    52.6
+   ],
+   "layer": "F.Cu",
+   "net": "/PRI_B",
+   "refs": [],
+   "msg": "4 needless jog(s): a sidestep smaller than the track clears nothing on /PRI_B F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.200 mm",
+     "pos": [
+      88.7,
+      52.6
+     ],
+     "uuid": "6d6cff76-c96e-417f-9b86-8bbb82d49916"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      89.1,
+      49.45
+     ],
+     "uuid": "9d5165be-bfb2-4ede-bf9f-0e82a7b03b34"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      89.55,
+      49.0
+     ],
+     "uuid": "df6a6ec2-01ad-4ced-baca-fff1cf222179"
+    },
+    {
+     "msg": "sidestep 0.200 mm",
+     "pos": [
+      89.7,
+      48.9
+     ],
+     "uuid": "b8b1e69e-c522-4104-813a-86c28b75589f"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    105.75,
+    62.6
+   ],
+   "layer": "F.Cu",
+   "net": "/PRI_B_SN",
+   "refs": [],
+   "msg": "5 needless jog(s): a sidestep smaller than the track clears nothing on /PRI_B_SN F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      105.75,
+      62.6
+     ],
+     "uuid": "4a931931-1694-425d-8b3d-3b4304545d05"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      105.85,
+      62.55
+     ],
+     "uuid": "04cc9187-e78c-40f5-8479-050fe007a7a2"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      105.95,
+      62.5
+     ],
+     "uuid": "e5f55cc9-7fcf-4c10-80f6-c62ddc9697a0"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      106.05,
+      62.45
+     ],
+     "uuid": "fa92f4c1-1ec0-46d0-a6ec-e105fac0c578"
+    },
+    {
+     "msg": "sidestep 0.200 mm",
+     "pos": [
+      106.9,
+      62.3
+     ],
+     "uuid": "457fe592-5d53-487e-ba1a-c6aa2ff743c0"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    64.685,
+    94.5533
+   ],
+   "layer": "F.Cu",
+   "net": "/Q_N",
+   "refs": [],
+   "msg": "8 needless jog(s): a sidestep smaller than the track clears nothing on /Q_N F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.170 mm",
+     "pos": [
+      64.685,
+      94.5533
+     ],
+     "uuid": "d2967389-df74-4ec9-9dee-93e8f87d8794"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      64.85,
+      92.65
+     ],
+     "uuid": "4ccab025-43c2-476c-8c44-65d8cd268f07"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      64.9,
+      92.75
+     ],
+     "uuid": "7f24e203-ab76-4803-935b-7f40d0eda701"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      65.25,
+      93.1
+     ],
+     "uuid": "8cb50350-dc69-49d2-b9dc-d27e484f2752"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      65.35,
+      93.15
+     ],
+     "uuid": "e4aeb91a-cae9-44d2-8780-5666113af220"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      65.65,
+      93.15
+     ],
+     "uuid": "cb646e34-7bd3-4502-bf62-bf80f582132f"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      65.75,
+      93.1
+     ],
+     "uuid": "4f77f81d-8d9d-4427-98a7-80356bfbbbf4"
+    },
+    {
+     "msg": "sidestep 0.212 mm",
+     "pos": [
+      66.1,
+      92.65
+     ],
+     "uuid": "0d9e1f5a-080b-47ae-a98b-f08aef579371"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    63.8075,
+    73.25
+   ],
+   "layer": "F.Cu",
+   "net": "/REF",
+   "refs": [],
+   "msg": "2 needless jog(s): a sidestep smaller than the track clears nothing on /REF F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.129 mm",
+     "pos": [
+      63.8075,
+      73.25
+     ],
+     "uuid": "9084cde3-a51a-474e-888b-8c5a12065b05"
+    },
+    {
+     "msg": "sidestep 0.040 mm",
+     "pos": [
+      126.7653,
+      88.18
+     ],
+     "uuid": "d16aa103-f265-4837-955d-9dc044b2f554"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    68.45,
+    94.85
+   ],
+   "layer": "F.Cu",
+   "net": "/SD_E",
+   "refs": [],
+   "msg": "4 needless jog(s): a sidestep smaller than the track clears nothing on /SD_E F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      68.45,
+      94.85
+     ],
+     "uuid": "90799e9d-4dea-458f-afda-1c4703e7fe0c"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      68.5,
+      94.75
+     ],
+     "uuid": "99927c6e-489f-4e74-bae0-d99c68011848"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      74.0,
+      109.55
+     ],
+     "uuid": "686c137e-33e4-483e-a986-8b3eb7ec2966"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      74.05,
+      109.65
+     ],
+     "uuid": "8dbd7000-8c5f-4355-b4c8-3a94f703654e"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    82.2,
+    57.1799
+   ],
+   "layer": "F.Cu",
+   "net": "/SG_B",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /SG_B F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.124 mm",
+     "pos": [
+      82.2,
+      57.1799
+     ],
+     "uuid": "8cc7bfda-1926-4df0-92e3-9afcaf4e548d"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    59.2367,
+    80.3609
+   ],
+   "layer": "F.Cu",
+   "net": "/SHUT",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /SHUT F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.081 mm",
+     "pos": [
+      59.2367,
+      80.3609
+     ],
+     "uuid": "6ec07f63-9d0d-48d6-8e53-8645f9738f16"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    44.075,
+    96.5867
+   ],
+   "layer": "F.Cu",
+   "net": "/SP_IN",
+   "refs": [],
+   "msg": "2 needless jog(s): a sidestep smaller than the track clears nothing on /SP_IN F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.050 mm",
+     "pos": [
+      44.075,
+      96.5867
+     ],
+     "uuid": "6af343e5-4b0f-43a4-9a11-b2a329e438c8"
+    },
+    {
+     "msg": "sidestep 0.050 mm",
+     "pos": [
+      44.075,
+      100.8603
+     ],
+     "uuid": "e71f4b27-eb27-47aa-aa10-699cec220079"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    44.1774,
+    103.7921
+   ],
+   "layer": "F.Cu",
+   "net": "/SP_PWM",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /SP_PWM F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.155 mm",
+     "pos": [
+      44.1774,
+      103.7921
+     ],
+     "uuid": "318141e2-b1ee-43f1-ae23-03c6513a7091"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    88.625,
+    98.5633
+   ],
+   "layer": "F.Cu",
+   "net": "/TIA_O",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /TIA_O F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.050 mm",
+     "pos": [
+      88.625,
+      98.5633
+     ],
+     "uuid": "29e7e3fa-d6d6-4598-9bb3-4161f0df2a8e"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    90.075,
+    98.2687
+   ],
+   "layer": "F.Cu",
+   "net": "/TIA_X",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /TIA_X F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.150 mm",
+     "pos": [
+      90.075,
+      98.2687
+     ],
+     "uuid": "63e2eb52-771f-48dc-924e-35ea05703eee"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    71.5271,
+    97.8058
+   ],
+   "layer": "F.Cu",
+   "net": "/TRIP",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /TRIP F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.212 mm",
+     "pos": [
+      71.5271,
+      97.8058
+     ],
+     "uuid": "e24da4ec-45e7-4c9b-a1b1-d85e0f65eccd"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    72.4188,
+    92.5381
+   ],
+   "layer": "F.Cu",
+   "net": "/TRIP_N",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /TRIP_N F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.167 mm",
+     "pos": [
+      72.4188,
+      92.5381
+     ],
+     "uuid": "ca7cd15a-d7fd-41e1-8963-79ca0f9c262c"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    83.4187,
+    97.575
+   ],
+   "layer": "F.Cu",
+   "net": "/UV_S",
+   "refs": [],
+   "msg": "2 needless jog(s): a sidestep smaller than the track clears nothing on /UV_S F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.050 mm",
+     "pos": [
+      83.4187,
+      97.575
+     ],
+     "uuid": "92c4ce4f-c48c-4c3c-bc5c-71d0778581ab"
+    },
+    {
+     "msg": "sidestep 0.120 mm",
+     "pos": [
+      84.69,
+      95.8067
+     ],
+     "uuid": "70aadcfe-93b5-4ef6-bf39-9584550fc1e8"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    48.8633,
+    78.825
+   ],
+   "layer": "F.Cu",
+   "net": "/V_SP",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /V_SP F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.050 mm",
+     "pos": [
+      48.8633,
+      78.825
+     ],
+     "uuid": "40323963-1449-4a18-ab61-25f523118faa"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "error",
+   "pos": [
+    35.85,
+    52.4
+   ],
+   "layer": "F.Cu",
+   "net": "GND",
+   "refs": [],
+   "msg": "4 segment(s) off the 45-degree grid on GND F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "heading 164.1 deg",
+     "pos": [
+      35.85,
+      52.4
+     ],
+     "uuid": "48feced7-e0e2-4df1-8230-945f35049097"
+    },
+    {
+     "msg": "heading 248.7 deg",
+     "pos": [
+      38.31,
+      45.75
+     ],
+     "uuid": "313d9358-7367-4846-aef9-b985d752950a"
+    },
+    {
+     "msg": "heading 292.7 deg",
+     "pos": [
+      39.16,
+      45.75
+     ],
+     "uuid": "ded27425-b45c-411a-b1d4-318bffb5d910"
+    },
+    {
+     "msg": "heading 197.7 deg",
+     "pos": [
+      85.925,
+      38.5
+     ],
+     "uuid": "64a6a4f7-ac17-4c25-b4cd-9657390408b5"
+    }
+   ],
+   "kind": "route_style",
+   "style": "angle"
+  }
+ ],
+ "style": {
+  "segments": 1622,
+  "arcs": 0,
+  "off_angle": 29,
+  "jogs": 174,
+  "flagged": 203,
+  "score": 0.875
+ },
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T12:23:24+00:00",
+ "input": "kicad/hv-inverter.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:285ddff800d7ae41e023fc6ccf146bbad427e421e8d5bf176f8c59bc478b029e"
+}

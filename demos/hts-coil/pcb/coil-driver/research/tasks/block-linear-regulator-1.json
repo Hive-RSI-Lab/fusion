@@ -1,0 +1,118 @@
+{
+ "id": "block-linear-regulator-1",
+ "slot": "block:B2",
+ "kind": "block",
+ "token": "linear-regulator",
+ "phase": "P2",
+ "status": "closed",
+ "outcome": "verified",
+ "opened": "2026-12-14T18:12:01",
+ "closed": "2026-12-14T18:37:06",
+ "coverage_report": "log/coverage-P2.json",
+ "gap": {
+  "slot": "block:B2",
+  "kind": "block",
+  "topology": "linear-regulator",
+  "operating_point": {
+   "vin_v": 5.0,
+   "vout_v": 3.3,
+   "iout_a": 0.4,
+   "pdiss_w": 0.78,
+   "board_layers": 4,
+   "source_kind": "usb",
+   "cooling_kind": "natural-convection",
+   "cout_stability_kind": "ceramic-stable",
+   "tab_net_kind": "vout",
+   "variant_kind": "fixed"
+  },
+  "missing": [
+   {
+    "class": "decoupling",
+    "min_level": "topology"
+   }
+  ],
+  "reasons": [
+   "no record satisfies the class at this operating point and maturity floor"
+  ],
+  "related_records": [
+   "linear-regulator-1117-output-cap-esr-window",
+   "linear-regulator-copper-is-the-heatsink",
+   "linear-regulator-esr-zero-compensation"
+  ],
+  "principle_parents": [
+   "inamp-supply-decoupling-and-local-ground",
+   "mcu-decoupler-is-the-local-source",
+   "mcu-supply-pin-pair-decoupling",
+   "precision-buffer-pin-decoupling-and-input-routing"
+  ],
+  "task": "research block 'linear-regulator': populate decoupling (application delta only - principle parents exist)"
+ },
+ "checklist_needed": false,
+ "caps": {
+  "depth_per_gap": 4,
+  "attempt_factor": 3
+ },
+ "sources": [
+  {
+   "n": 1,
+   "url": "https://www.ti.com/lit/ds/symlink/tlv1117lv.pdf",
+   "final_url": "https://www.ti.com/lit/ds/symlink/tlv1117lv.pdf",
+   "host": "www.ti.com",
+   "domain": "ti.com",
+   "domain_kind": "vendor",
+   "tier": "vendor-layout",
+   "declared_tier": "vendor-layout",
+   "about": "TLV1117LV",
+   "file": "research/sources/tlv1117lv.pdf",
+   "sha256": "84091b2a9521014cf80b72dca4cf6edf4dba2773d4aaec0d5716dbd1ff412bb8",
+   "bytes": 1052119,
+   "content_type": "application/pdf",
+   "pages": 25,
+   "fetched": "2026-12-14T18:13:16",
+   "via": "http",
+   "note": "ceramic-stable 1 A SOT-223 LDO with 1117 pinout (tab VOUT): cap requirements + layout section",
+   "deduplicated": false,
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "url": "https://www.st.com/resource/en/datasheet/ldl1117.pdf",
+   "final_url": "https://www.st.com/resource/en/datasheet/ldl1117.pdf",
+   "host": "www.st.com",
+   "domain": "st.com",
+   "domain_kind": "vendor",
+   "tier": "cross-vendor",
+   "declared_tier": "cross-vendor",
+   "about": "LDL1117",
+   "file": "research/sources/ldl1117.pdf",
+   "sha256": "ffbb9e03f7f6d0c4e9d33df10fadef5204022bf6208d93f95e516e69badb62b1",
+   "bytes": 2747031,
+   "content_type": "application/pdf",
+   "pages": 23,
+   "fetched": "2026-12-14T18:14:02",
+   "via": "http",
+   "note": "second vendor: ceramic-stable 1.2 A SOT-223 LDO, tab VOUT, 18 V VIN - input/output capacitor requirements",
+   "deduplicated": false,
+   "fallback": null
+  }
+ ],
+ "attempts": [],
+ "verdicts": {
+  "linear-regulator-ceramic-stable-io-caps": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Re-read LDL1117 p12 at 400 dpi: Fig 20 (VOUT 5 V) stable 1-22 uF, ESR floor ~0.02 at 1-2.2 uF dipping to ~0.012 at 22 uF, ceiling ~10 ohm; Fig 21 (VOUT 1.2 V) 3.3-22 uF, floor ~0.02 at 3.3 uF to ~0.012 at 22 uF, ceiling ~6 ohm. Record now takes both plots, 3.3 uF / 0.02-6 ohm as the stricter pair, labeled author reading, no 3.3 V plot claimed. p7: X5R/X7R, 1 uF min input at the IN pin to clean analog ground, Fig 20/21 region over temperature, 1 uF in / 4.7 uF out suggested; p5 VIN 20 V abs max. TLV1117LV p1, p4 (6 V abs max), p13 (1 uF ceramic, 0 ohm ESR stable, >0.5 uF effective), p14 (no electrolytic, 0.1 uF if source >2 ohm, COUT ground to GND pin, ESR degrades PSRR), p15 Fig 8-4 match.",
+   "ts": "2026-12-14T18:36:50"
+  }
+ },
+ "queue_entry": "2026-12-14-research-task-block-linear-regulator-1-1",
+ "updated": "2026-12-14T18:37:06",
+ "accepted_drafts": null,
+ "summary": {
+  "verified": 1,
+  "refuted": 0,
+  "checklists": 0,
+  "sources": 2
+ }
+}

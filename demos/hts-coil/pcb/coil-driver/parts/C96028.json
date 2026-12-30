@@ -1,0 +1,266 @@
+{
+ "mpn": "TPS70950DBVR",
+ "lcsc": "C96028",
+ "package": "SOT-23-5 (DBV, R-PDSO-G5)",
+ "description": "150 mA, 30 V input, 1 uA IQ low-dropout linear regulator, fixed 5.0 V output, enable pin that may float",
+ "operating_temp_c": [
+  -40,
+  125
+ ],
+ "operating_temp_source": "TI TPS709 SBVS186G p.5 6.3 Recommended Operating Conditions: TJ -40 to 125 C",
+ "output_voltage": 5.0,
+ "pinout": [
+  {
+   "pin": "1",
+   "name": "IN",
+   "type": "power_in",
+   "notes": "TI TPS709 SBVS186G p.4 Pin Functions (DBV TPS709): unregulated input"
+  },
+  {
+   "pin": "2",
+   "name": "GND",
+   "type": "ground",
+   "notes": "TI TPS709 SBVS186G p.4 Pin Functions: ground"
+  },
+  {
+   "pin": "3",
+   "name": "EN",
+   "type": "input",
+   "notes": "TI TPS709 SBVS186G p.4 Pin Functions: drive high to enable, low for shutdown; 'This pin can be left floating to enable the device. The maximum voltage must remain below 6.5 V.' EN high threshold 0.9 V min (p.6). Abs max 7 V (p.5), so EN must NOT be tied to an IN above 6.5 V."
+  },
+  {
+   "pin": "4",
+   "name": "NC",
+   "type": "passive",
+   "notes": "TI TPS709 SBVS186G p.4 Pin Functions: no internal connection"
+  },
+  {
+   "pin": "5",
+   "name": "OUT",
+   "type": "power_out",
+   "notes": "TI TPS709 SBVS186G p.4 Pin Functions: regulated output; connect a 2.2-uF or greater ceramic capacitor to ground for stability"
+  }
+ ],
+ "decoupling": [
+  {
+   "pins": [
+    "1"
+   ],
+   "value": "0.1uF to 2.2uF ceramic (not required for stability; required if line transients > 10 V)",
+   "placement": "as close to IN as possible",
+   "notes": "TI TPS709 SBVS186G p.14 8.1.1 Input and Output Capacitor; p.17 10.1 Layout Guidelines"
+  },
+  {
+   "pins": [
+    "5"
+   ],
+   "value": "effective >= 1.5uF for VOUT >= 1.5 V (2.2uF ceramic per pin table), effective <= 47uF total, ESR 0 to 0.2 ohm; X5R/X7R",
+   "placement": "as close to OUT as possible, ground return directly to the GND pin",
+   "notes": "TI TPS709 SBVS186G p.14 8.1.1; p.4 Pin Functions OUT; p.17 10.1"
+  }
+ ],
+ "pin_requirements": [
+  {
+   "id": "CIN",
+   "pin": "IN",
+   "to": "GND",
+   "kinds": [
+    "C"
+   ],
+   "value": "1uF",
+   "min": 1e-07,
+   "source": "TI TPS709 SBVS186G p.14 8.1.1: 'good analog design practice is to connect a 0.1-uF to 2.2-uF capacitor from IN to GND'"
+  },
+  {
+   "id": "COUT",
+   "pin": "OUT",
+   "to": "GND",
+   "kinds": [
+    "C"
+   ],
+   "value": "2.2uF",
+   "min": 2.2e-06,
+   "source": "TI TPS709 SBVS186G p.4 Pin Functions OUT: 'Connect a small 2.2-uF or greater ceramic capacitor'; p.14 8.1.1 effective >= 1.5 uF (VOUT >= 1.5 V), <= 47 uF, ESR 0-0.2 ohm"
+  }
+ ],
+ "land_pattern": {
+  "package": "SOT-23-5 (DBV, R-PDSO-G5)",
+  "pad_count": 5,
+  "pitch_mm": 0.95,
+  "pad_size_mm": [
+   0.6,
+   1.05
+  ],
+  "row_spacing_mm": 2.7,
+  "numbering": "ccw_top",
+  "pin1": "1",
+  "pads": [
+   {
+    "number": "1",
+    "at_mm": [
+     -0.95,
+     1.35
+    ],
+    "size_mm": [
+     0.6,
+     1.05
+    ]
+   },
+   {
+    "number": "2",
+    "at_mm": [
+     0.0,
+     1.35
+    ],
+    "size_mm": [
+     0.6,
+     1.05
+    ]
+   },
+   {
+    "number": "3",
+    "at_mm": [
+     0.95,
+     1.35
+    ],
+    "size_mm": [
+     0.6,
+     1.05
+    ]
+   },
+   {
+    "number": "4",
+    "at_mm": [
+     0.95,
+     -1.35
+    ],
+    "size_mm": [
+     0.6,
+     1.05
+    ]
+   },
+   {
+    "number": "5",
+    "at_mm": [
+     -0.95,
+     -1.35
+    ],
+    "size_mm": [
+     0.6,
+     1.05
+    ]
+   }
+  ],
+  "pads_source": "TI TPS709 SBVS186G p.33 DBV (R-PDSO-G5) LAND PATTERN DATA 4209593-3/C, Example Board Layout: pads 0.6 x 1.05, pitch 0.95, pins 1-3 span 1.90, rows 2.7 centre to centre, solder mask opening 0.07 all around. Drawing rotated 90 deg so the pin 1-3 row lies along x at +y; pin 1 at -x, numbering ccw seen from top (p.32 drawing: 5 over 1, 4 over 3).",
+  "notes": "Package outline p.32 (4073253-4/N): body 2.75-3.05 x 1.45-1.75, span over leads 2.60-3.00, lead width 0.30-0.50, foot 0.30-0.60, height 1.45 max, JEDEC MO-178 AA. Courtyard not given. The library footprint (EasyEDA SOT-23-5 LS2.8) may differ slightly from this TI example; fp_verify compares."
+ },
+ "exposed_pad": {
+  "present": false
+ },
+ "layout_notes": [
+  "Place input and output capacitors as close to the pins as possible (p.17 10.1).",
+  "For PSRR and noise, separate VIN and VOUT ground areas joined only at the GND pin; COUT ground straight to the GND pin (p.17 10.1).",
+  "Thermal: theta JA 212.1 C/W (DBV, p.5 6.4); PDISS = (VIN - VOUT) x IOUT (p.16 Eq 1); keep TJ <= 125 C (p.17 10.1.1).",
+  "Thermal shutdown about 165 C, recovers about 145 C (p.17 10.1.1).",
+  "EN may float to enable; never drive EN above 6.5 V (p.4)."
+ ],
+ "abs_max": [
+  {
+   "param": "VIN input voltage",
+   "value": "-0.3~32",
+   "unit": "V"
+  },
+  {
+   "param": "VEN enable voltage",
+   "value": "-0.3~7",
+   "unit": "V"
+  },
+  {
+   "param": "VOUT output voltage",
+   "value": "-0.3~7",
+   "unit": "V"
+  },
+  {
+   "param": "Operating junction temperature",
+   "value": "-55~150",
+   "unit": "C"
+  },
+  {
+   "param": "Package thermal impedance theta JA (DBV)",
+   "value": 212.1,
+   "unit": "C/W"
+  },
+  {
+   "param": "ESD HBM",
+   "value": 2000,
+   "unit": "V"
+  },
+  {
+   "param": "ESD CDM",
+   "value": 500,
+   "unit": "V"
+  }
+ ],
+ "pin_ratings": [
+  {
+   "pins": [
+    "IN"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "min": -0.3,
+   "max": 32,
+   "source": "TI TPS709 SBVS186G p.5 6.1 Absolute Maximum Ratings"
+  },
+  {
+   "pins": [
+    "EN"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "min": -0.3,
+   "max": 7,
+   "source": "TI TPS709 SBVS186G p.5 6.1 Absolute Maximum Ratings"
+  },
+  {
+   "pins": [
+    "OUT"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "min": -0.3,
+   "max": 7,
+   "source": "TI TPS709 SBVS186G p.5 6.1 Absolute Maximum Ratings"
+  },
+  {
+   "pins": [
+    "IN"
+   ],
+   "kind": "voltage",
+   "level": "recommended",
+   "min": 2.7,
+   "max": 30,
+   "source": "TI TPS709 SBVS186G p.5 6.3 Recommended Operating Conditions"
+  },
+  {
+   "pins": [
+    "EN"
+   ],
+   "kind": "voltage",
+   "level": "recommended",
+   "min": 0,
+   "max": 6.5,
+   "source": "TI TPS709 SBVS186G p.5 6.3 Recommended Operating Conditions"
+  },
+  {
+   "pins": [
+    "OUT"
+   ],
+   "kind": "current",
+   "level": "recommended",
+   "max": 0.15,
+   "source": "TI TPS709 SBVS186G p.1 description (150-mA LDO); p.6 Electrical Characteristics load regulation specified for 100 uA <= IOUT <= 150 mA; 6.3 has no IOUT row"
+  }
+ ],
+ "source_pdf": "parts/datasheets/C96028.pdf"
+}

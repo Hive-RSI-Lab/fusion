@@ -1,0 +1,30 @@
+{
+ "violations": [
+  {
+   "check": "schematic-review",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/DAC_VOUT",
+   "refs": ["U401", "U504", "R539", "R540", "U506"],
+   "msg": "MCP4725 offset error is up to 0.75 % FSR = 24.75 mV at code 000h (VDD 3.3 V), while the SP_ZERO trip point (REF_SPZ 24.27-25.25 mV minus TLV7022 offset up to 8 mV) can be as low as about 16.3 mV, so a worst-case unit never asserts SP_ZERO and RESET can never arm it (fail-safe, but a yield/bring-up risk); the ledger safety-sp-zero names the DAC zero-code output but does not quantify it - add the 24.75 mV term and raise REF_SPZ to about 35-40 mV (R540 about 1.43-1.6k), or gate bring-up on DAC_VOUT < 16 mV at code 0.",
+   "source": "review.schematic",
+   "kind": "permissive-threshold-below-source-offset",
+   "fault_class": "new",
+   "class_mode": "Zero-detect threshold set inside the source DAC's own zero-code error band"
+  },
+  {
+   "check": "schematic-review",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/power/LDO5_IN",
+   "refs": ["D102", "R107", "R103", "R105", "R106", "U104"],
+   "msg": "With R103 open the D102 OVP clamps +12V at up to 16.7 V; LP2985 (16 V abs max) sees 16.7 V - 50 ohm x I(+5V_A), and the ledger pwr-boost-ovp justifies this with the 40 mA budget, but the real +5V_A load (INA333 x2, ADS1220 AVDD x2, REF3325, OPA2333, TLV7022 x4, U105 + MCP4725 + Hall) is a few mA without the Hall sensor and about 6-10 mA with it, both under the 14 mA needed, so LDO5_IN reaches about 16.0-16.6 V in the very fault the clamp is for; use a 5 V LDO rated for 20 V or more on VIN, or a clamp at LDO5_IN, and correct the ledger to use the minimum load.",
+   "source": "review.schematic",
+   "kind": "ovp-clamp-above-downstream-abs-max",
+   "fault_class": "new",
+   "class_mode": "Fault clamp margin computed at the maximum load budget instead of the minimum load"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+* u304_dc: ADS1220 U304 shunt inputs, abs max under a common-mode fault on S1 (and S2), -1 V to 12 V.
+* covers: U304 R311 R312 R313 R314
+* source netlist: kicad/coil-driver.net via sim_run --fragment
+* rename map: /S1_P -> SP1, /S1_N -> SN1, /analog_front/ADC2_AIN0/1 -> AIN0/AIN1, +5V_A -> AVDD (U304 pin 12),
+*   GND -> 0 (AVSS pin 5)
+* model provenance: U304 inputs = generic ESD diodes to AVDD and AVSS (IS=1e-14, RS=1 ohm, N=1). The real
+*   ADS1220 ESD structure is not in the datasheet; UNVERIFIED. Datasheet abs max (SBAS501B): AVSS-0.3 to AVDD+0.3 V,
+*   10 mA continuous per pin. AVDD is 5 V (U304 pin 12 on +5V_A, DVDD 3.3 V).
+* Both shunt legs are swept together (common mode). Currents are read in 0 V sources Vi0/Vi1 at the pin.
+*   Case A: AVDD up (5 V, source can sink here, a real rail may rise: UNVERIFIED). Case B: AVDD dead (0 V),
+*   worst case for pin current; the 5 V rail is tied to 0 through Vdead.
+* only ONE analysis per deck runs in this runner.
+.options rshunt=1e9
+.model dg D(IS=1e-14 N=1 RS=1)
+Vcm CM 0 0
+Rp CM P 2.2k
+Rn CM N 2.2k
+Vi0 P PA 0
+Vi1 N NA 0
+* case A
+Vavdd AVDD 0 5
+Da1 PA AVDD dg
+Da2 0 PA dg
+Da3 NA AVDD dg
+Da4 0 NA dg
+* case B (dead AVDD)
+Rq CM PB 2.2k
+Vib PB PBA 0
+Vdead AVDDX 0 0
+Db1 PBA AVDDX dg
+Db2 0 PBA dg
+.dc Vcm -1 12.05 0.05
+.measure dc ia_hi max i(Vi0)
+.measure dc ia_lo min i(Vi0)
+.measure dc ib_hi max i(Vib)
+.measure dc va_hi max v(PA)
+.measure dc va_lo min v(PA)
+.end

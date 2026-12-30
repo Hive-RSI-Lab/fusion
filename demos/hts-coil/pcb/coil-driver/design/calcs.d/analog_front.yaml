@@ -1,0 +1,576 @@
+schema: eng-ledger/1
+subject: coil-driver analog_front sheet
+entries:
+- id: af-ina1-gain
+  req: 'U301 INA333 (full coil, COIL_P - COIL_N) G = 1 + 100k/RG = 100 with R301
+    1.01k 0.1 %. REF pin from REF_2V5 (REF3325 output, a low-impedance source, not
+    a divider). Tap common mode about 3.2 V on +5V_A: INA333 CM limit is about V+
+    - 0.1 V = 4.9 V at Vout = REF, so about 1.7 V of CM margin (P4 sim candidate).
+    INA333 bandwidth at G = 100 is 3.5 kHz (modelled as 350 kHz / 100); the window
+    comparators need >= 1 kHz'
+  calc: opamp
+  args:
+    rf: 100k
+    rg: '@R301'
+    gbw: 350k
+    f_need: 1k
+  sets:
+    R301: 1.01k
+  limits:
+  - key: gain
+    min: 99
+    max: 101
+    why: G = 100 +/- 1 % keeps the INA1_OUT scale the firmware and the coil window
+      thresholds assume
+  result:
+    gain: 100.01
+    noise_gain: 100.01
+    bw_hz: 3499.65
+    bw_headroom: 2.49965
+  margin:
+    gain: 0.0098
+  decision: accept
+- id: af-ina2-gain
+  req: U302 INA333 (half coil, COIL_CT - COIL_N) G = 100 with R302 1.01k 0.1 %,
+    REF from REF_2V5; same CM margin as U301 (about 3.2 V CM vs about 4.9 V limit)
+  calc: opamp
+  args:
+    rf: 100k
+    rg: '@R302'
+    gbw: 350k
+    f_need: 1k
+  sets:
+    R302: 1.01k
+  limits:
+  - key: gain
+    min: 99
+    max: 101
+    why: both coil halves must share one scale so the window comparators and the
+      firmware can compare them
+  result:
+    gain: 100.01
+    noise_gain: 100.01
+    bw_hz: 3499.65
+    bw_headroom: 2.49965
+  margin:
+    gain: 0.0098
+  decision: accept
+- id: af-tap-p
+  req: 'R303 10k in series with COIL_P ahead of the D301 BAV99 clamp to +5V_A/GND:
+    a tap faulted to the highest board rail (+12V) injects (12 - 5.7)/10k into +5V_A
+    through the clamp; the 10k also sets the INA333 input fault current'
+  calc: led_r
+  args:
+    vs: 12
+    vf: 5.7
+    i: 0.001
+    r: '@R303'
+    rating_w: 0.1
+  sets:
+    R303: 10k
+  limits:
+  - key: i_a
+    max: 0.001
+    why: keep the clamp current well under the INA333 10 mA input abs-max and small
+      against the 40 mA +5V_A load, which absorbs it (the LDO cannot sink)
+  result:
+    r_for_i_ohm: 6300.0
+    i_a: 0.00063
+    p_r_w: 0.003969
+    i_err: -0.37
+    p_headroom: 24.1953
+  margin:
+    i_a: 0.37
+  decision: accept
+- id: af-tap-ct
+  req: R304 10k in series with COIL_CT ahead of the D302 BAV99 clamp, same fault
+    case as R303
+  calc: led_r
+  args:
+    vs: 12
+    vf: 5.7
+    i: 0.001
+    r: '@R304'
+    rating_w: 0.1
+  sets:
+    R304: 10k
+  limits:
+  - key: i_a
+    max: 0.001
+    why: same clamp-current bound as R303
+  result:
+    r_for_i_ohm: 6300.0
+    i_a: 0.00063
+    p_r_w: 0.003969
+    i_err: -0.37
+    p_headroom: 24.1953
+  margin:
+    i_a: 0.37
+  decision: accept
+- id: af-tap-n
+  req: R305 10k in series with COIL_N ahead of the D303 BAV99 clamp, same fault
+    case as R303
+  calc: led_r
+  args:
+    vs: 12
+    vf: 5.7
+    i: 0.001
+    r: '@R305'
+    rating_w: 0.1
+  sets:
+    R305: 10k
+  limits:
+  - key: i_a
+    max: 0.001
+    why: same clamp-current bound as R303
+  result:
+    r_for_i_ohm: 6300.0
+    i_a: 0.00063
+    p_r_w: 0.003969
+    i_err: -0.37
+    p_headroom: 24.1953
+  margin:
+    i_a: 0.37
+  decision: accept
+- id: af-coil-fast
+  req: 'COIL_FAST (GPIO1): INA1_OUT 0-5 V scaled by R306 10k / R307 15k to <= 3.1
+    V for the ESP ADC at 12 dB'
+  calc: divider
+  args:
+    vin: 5.0
+    r_top: '@R306'
+    r_bot: '@R307'
+    r_tol: 0.01
+  sets:
+    R306: 10k
+    R307: 15k
+  limits:
+  - key: vout_max_v
+    max: 3.1
+    why: ESP32-S3 ADC at 12 dB reads to about 3.1 V
+  result:
+    vout_v: 3.0
+    vout_min_v: 2.97595
+    vout_max_v: 3.02395
+    i_a: 0.0002
+    r_thevenin_ohm: 6000.0
+  margin:
+    vout_max_v: 0.0245
+  decision: accept
+- id: af-coil-fast-aa
+  req: COIL_FAST anti-alias, the 6k Thevenin of R306/R307 (af-coil-fast r_thevenin_ohm)
+    into C313 10 nF at the ESP pin, ESP sampled at 20 kHz
+  calc: antialias
+  args:
+    r: 6k
+    c: '@C313'
+    fs: 20k
+    bits: 12
+    t_acq: 2u
+  sets:
+    C313: 10n
+  limits:
+  - key: fc_hz
+    max: 5000
+    why: keep the corner under half the 10 kHz Nyquist so the RC does real anti-alias
+      work
+  decision: override
+  override_keys:
+  - settle_headroom
+  reason: 'The 10 nF hold cap at the ESP pin is about 5000x the SAR sample cap (~2
+    pF), so the sample is charge-shared from the cap, not settled through the 6k:
+    the error is 2p/10n = 2e-4 (0.8 LSB at 12 bit). COIL_FAST is a trend and trip-capture
+    channel; the hardware window comparator, not this ADC path, does the coil trip.'
+  result:
+    fc_hz: 2652.58
+    nyquist_hz: 10000.0
+    atten_nyquist_db: -11.8219
+    fc_over_nyquist: 0.265258
+    t_settle_s: 0.000540655
+    settle_headroom: -0.996301
+  margin:
+    fc_hz: 0.4695
+- id: af-hall-div
+  req: 'HALL: DRV5055A2 output (HALL_RAW, at most about 3.1 V near its 3.3 V rail)
+    scaled 0.75 by R308 10k / R309 30k so +42 mT stays under the ADS1220 2.5 V external
+    REF (U303 AIN3, PGA bypass) and the ESP GPIO5 range'
+  calc: divider
+  args:
+    vin: 3.1
+    r_top: '@R308'
+    r_bot: '@R309'
+    r_tol: 0.01
+  sets:
+    R308: 10k
+    R309: 30k
+  limits:
+  - key: vout_max_v
+    max: 2.45
+    why: ADS1220 PGA-bypass full scale is VREF = 2.5 V
+  result:
+    vout_v: 2.325
+    vout_min_v: 2.31332
+    vout_max_v: 2.33657
+    i_a: 7.75e-05
+    r_thevenin_ohm: 7500.0
+  margin:
+    vout_max_v: 0.0463
+  decision: accept
+- id: af-vref-mon
+  req: 'VREF_MON (GPIO8): REF_2V5 through R310 10k. ESP ADC leakage (< 50 nA) drops
+    under 0.5 mV across it (firmware window 2.45-2.55 V); if GPIO8 is ever driven
+    low by mistake the REF sees 2.5 V / R310'
+  calc: led_r
+  args:
+    vs: 2.5
+    vf: 0.0
+    i: 0.00025
+    r: '@R310'
+  sets:
+    R310: 10k
+  limits:
+  - key: i_a
+    max: 0.001
+    why: a GPIO8 mis-set as a low output must load REF_2V5 by at most 1 mA, so the
+      INA REF pins, the ADS1220 REFP0 inputs and the safety thresholds keep their
+      2.5 V
+  result:
+    r_for_i_ohm: 10000.0
+    i_a: 0.00025
+    p_r_w: 0.000625
+    i_err: 0.0
+  margin:
+    i_a: 0.75
+  decision: accept
+- id: af-adc2-s1p
+  req: 'ADS1220 #2 (U304) AIN0 input filter: R311 2.2k from S1_P, C314 100 nF across
+    AIN0-AIN1 (shared with R312). Per-leg RC here; the differential tau is 2 R C
+    = 440 us, corner fc_hz/2 = 362 Hz'
+  calc: rc
+  args:
+    r: '@R311'
+    c: '@C314'
+    fraction: 0.99999994
+  sets:
+    R311: 2.2k
+    C314: 100n
+  limits:
+  - key: t_s
+    max: 0.005
+    why: the pair settles to 24 bit (1 - 2^-24) in 2 x t_s; 2 x t_s <= 10 ms is
+      a fifth of one 20 SPS conversion
+  - key: fc_hz
+    max: 5000
+    why: differential corner fc_hz/2 <= 2.5 kHz, about 100x under the 256 kHz modulator
+      clock, so the RC filters the modulator images
+  result:
+    tau_s: 0.00022
+    fc_hz: 723.43
+    t_s: 0.00365836
+  margin:
+    t_s: 0.2683
+    fc_hz: 0.8553
+  decision: accept
+- id: af-adc2-s1n
+  req: 'ADS1220 #2 AIN1 input filter: R312 2.2k from S1_N into the same C314'
+  calc: rc
+  args:
+    r: '@R312'
+    c: '@C314'
+    fraction: 0.99999994
+  sets:
+    R312: 2.2k
+    C314: 100n
+  limits:
+  - key: t_s
+    max: 0.005
+    why: same 24-bit settle bound as af-adc2-s1p
+  - key: fc_hz
+    max: 5000
+    why: same corner bound as af-adc2-s1p
+  result:
+    tau_s: 0.00022
+    fc_hz: 723.43
+    t_s: 0.00365836
+  margin:
+    t_s: 0.2683
+    fc_hz: 0.8553
+  decision: accept
+- id: af-adc2-s2p
+  req: 'ADS1220 #2 AIN2 input filter: R313 2.2k from S2_P, C315 100 nF across AIN2-AIN3
+    (shared with R314); differential corner fc_hz/2 = 362 Hz'
+  calc: rc
+  args:
+    r: '@R313'
+    c: '@C315'
+    fraction: 0.99999994
+  sets:
+    R313: 2.2k
+    C315: 100n
+  limits:
+  - key: t_s
+    max: 0.005
+    why: same 24-bit settle bound as af-adc2-s1p
+  - key: fc_hz
+    max: 5000
+    why: same corner bound as af-adc2-s1p
+  result:
+    tau_s: 0.00022
+    fc_hz: 723.43
+    t_s: 0.00365836
+  margin:
+    t_s: 0.2683
+    fc_hz: 0.8553
+  decision: accept
+- id: af-adc2-s2n
+  req: 'ADS1220 #2 AIN3 input filter: R314 2.2k from S2_N into the same C315'
+  calc: rc
+  args:
+    r: '@R314'
+    c: '@C315'
+    fraction: 0.99999994
+  sets:
+    R314: 2.2k
+    C315: 100n
+  limits:
+  - key: t_s
+    max: 0.005
+    why: same 24-bit settle bound as af-adc2-s1p
+  - key: fc_hz
+    max: 5000
+    why: same corner bound as af-adc2-s1p
+  result:
+    tau_s: 0.00022
+    fc_hz: 723.43
+    t_s: 0.00365836
+  margin:
+    t_s: 0.2683
+    fc_hz: 0.8553
+  decision: accept
+- id: af-x40-1
+  req: 'U306A x40 difference amp on +3V3, channel 1: S1_N -> R315 4.99k -> -IN,
+    R316 200k -IN to OUT (0.1 %). OUT = 40.08 x (S1_P - S1_N). OC at 72 mV (48 A)
+    gives 2.886 V; >= 1 kHz bandwidth (ledger shunt-x40 / opamp-x40)'
+  calc: opamp
+  args:
+    rf: '@R316'
+    rg: '@R315'
+    inverting: true
+    gbw: 350k
+    vin_pk: 0.072
+    vout_swing: 3.25
+    f_need: 1k
+    slew: 0.16
+  sets:
+    R315: 4.99k
+    R316: 200k
+  limits:
+  - key: swing_headroom_v
+    min: 0.3
+    why: keep >= 0.3 V between the 2.88 V OC level and the 3.25 V output swing so
+      the comparator always crosses
+  result:
+    gain: -40.0802
+    noise_gain: 41.0802
+    bw_hz: 8519.93
+    bw_headroom: 7.51993
+    vout_pk_v: 2.88577
+    swing_headroom_v: 0.364228
+    fpbw_hz: 0.00882426
+  margin:
+    swing_headroom_v: 0.2141
+  decision: accept
+- id: af-x40-1-pos
+  req: 'U306A + network, channel 1: S1_P -> R317 4.99k -> +IN, R318 200k +IN to
+    GND. Its ratio R318/R317 must equal R316/R315 for the difference amp to reject
+    the shunt common mode'
+  calc: opamp
+  args:
+    rf: '@R318'
+    rg: '@R317'
+    inverting: true
+  sets:
+    R317: 4.99k
+    R318: 200k
+  limits:
+  - key: gain
+    min: -40.16
+    max: -40.0
+    why: ratio within 0.2 % of the - network's 40.08 (0.1 % parts), so CMRR stays
+      near 54 dB and the OC level does not shift
+  result:
+    gain: -40.0802
+    noise_gain: 41.0802
+  margin:
+    gain: 0.002
+  decision: accept
+- id: af-x40-2
+  req: 'U306B x40 difference amp on +3V3, channel 2: S2_N -> R319 4.99k -> -IN,
+    R320 200k -IN to OUT (0.1 %); same as channel 1'
+  calc: opamp
+  args:
+    rf: '@R320'
+    rg: '@R319'
+    inverting: true
+    gbw: 350k
+    vin_pk: 0.072
+    vout_swing: 3.25
+    f_need: 1k
+    slew: 0.16
+  sets:
+    R319: 4.99k
+    R320: 200k
+  limits:
+  - key: swing_headroom_v
+    min: 0.3
+    why: keep >= 0.3 V between the 2.88 V OC level and the 3.25 V output swing so
+      the comparator always crosses
+  result:
+    gain: -40.0802
+    noise_gain: 41.0802
+    bw_hz: 8519.93
+    bw_headroom: 7.51993
+    vout_pk_v: 2.88577
+    swing_headroom_v: 0.364228
+    fpbw_hz: 0.00882426
+  margin:
+    swing_headroom_v: 0.2141
+  decision: accept
+- id: af-x40-2-pos
+  req: 'U306B + network, channel 2: S2_P -> R321 4.99k -> +IN, R322 200k +IN to
+    GND; ratio must equal R320/R319'
+  calc: opamp
+  args:
+    rf: '@R322'
+    rg: '@R321'
+    inverting: true
+  sets:
+    R321: 4.99k
+    R322: 200k
+  limits:
+  - key: gain
+    min: -40.16
+    max: -40.0
+    why: ratio within 0.2 % of the - network's 40.08, as af-x40-1-pos
+  result:
+    gain: -40.0802
+    noise_gain: 41.0802
+  margin:
+    gain: 0.002
+  decision: accept
+- id: af-i1-mon
+  req: 'I1_MON (GPIO2): x40 channel 1 output through R323 1k, C316 10 nF at the
+    ESP pin (charge-shared hold cap, about 5000x the ESP sample cap)'
+  calc: rc
+  args:
+    r: '@R323'
+    c: '@C316'
+    f: 1000
+  sets:
+    R323: 1k
+    C316: 10n
+  limits:
+  - key: gain
+    min: 0.98
+    why: I1_MON must track the >= 1 kHz shunt band to within 2 %
+  result:
+    tau_s: 1.0e-05
+    fc_hz: 15915.5
+    gain: 0.998032
+    gain_db: -0.0171115
+  margin:
+    gain: 0.0184
+  decision: accept
+- id: af-i2-mon
+  req: 'I2_MON (GPIO4): x40 channel 2 output through R324 1k, C317 10 nF at the
+    ESP pin'
+  calc: rc
+  args:
+    r: '@R324'
+    c: '@C317'
+    f: 1000
+  sets:
+    R324: 1k
+    C317: 10n
+  limits:
+  - key: gain
+    min: 0.98
+    why: I2_MON must track the >= 1 kHz shunt band to within 2 %
+  result:
+    tau_s: 1.0e-05
+    fc_hz: 15915.5
+    gain: 0.998032
+    gain_db: -0.0171115
+  margin:
+    gain: 0.0184
+  decision: accept
+- id: af-x40-supply
+  req: 'U306 x40 amps on +3V3 through an RC branch (power_tree.md): R337 10 ohm
+    from +3V3 to the local net X40_V+, C318 1 uF from X40_V+ to GND (plus C309 100
+    nF at pin 8). OPA2333 supply current 2 x 17 uA gives 0.34 mV across R337, so
+    the 0.36 V output-swing headroom of af-x40-1/2 is unchanged'
+  calc: rc
+  args:
+    r: '@R337'
+    c: '@C318'
+    f: 100000
+  sets:
+    R337: '10'
+    C318: 1u
+  limits:
+  - key: fc_hz
+    max: 20000
+    why: corner under 20 kHz so ESP WiFi/USB and switching steps on +3V3 are attenuated
+      before the x40 supply pin (OPA2333 PSRR falls above 1 kHz)
+  decision: accept
+  result:
+    tau_s: 1.0e-05
+    fc_hz: 15915.5
+    gain: 0.157177
+    gain_db: -16.0722
+  margin:
+    fc_hz: 0.2042
+- id: af-rref
+  fixed:
+    R325: '400'
+  why: 'MAX31865 RREF for a PT100: the datasheet uses RREF = 4 x R0 = 400 ohm, 0.1
+    % (PAT0603E4000BST1, chosen in the parts phase). The ADC reads RTD/RREF, which
+    stays under 1 up to 390 ohm (850 C), so the whole PT100 range fits'
+- id: af-rtd-ci
+  fixed:
+    C312: 100n
+  why: MAX31865 datasheet typical application circuit, 100 nF across RTDIN+/RTDIN-
+    (input filter; the fault-detect timing in the datasheet assumes it)
+- id: af-ref-caps
+  fixed:
+    C307: 1u
+    C308: 1u
+  why: 'REF3325 datasheet: CIN 1 uF on IN (C307); total COUT on the output net 0.1-10
+    uF for stability, 1 uF used (C308; nothing else on REF_2V5 on this sheet is
+    a capacitor)'
+- id: af-cs-pullups
+  fixed:
+    R338: 10k
+    R339: 10k
+    R340: 10k
+  why: 'CS pull-ups to +3V3 on the device side of each chip select (R338 ADC1_CS
+    at U303, R339 ADC2_CS at U304, R340 CS_RTD at U307). The ESP32 GPIOs (IO10,
+    IO35, IO14; none is a strapping pin) float through reset and boot, so without
+    a pull the ADCs and the MAX31865 could see SPI traffic as selected. 10k on 3.3
+    V is 0.33 mA while CS is driven low, and an RC of about 1 us with 100 pF of pin
+    and trace, far below the SPI CS setup times'
+- id: af-spi-series
+  fixed:
+    R326: '47'
+    R327: '47'
+    R328: '47'
+    R329: '47'
+    R330: '47'
+    R331: '47'
+    R332: '47'
+    R333: '47'
+    R334: '47'
+    R335: '47'
+  why: 'ADS1220 datasheet layout/application guidance: about 47 ohm series on each
+    digital line (SCLK, DIN, DOUT/DRDY, CS, DRDY) at the ADC to damp ringing and
+    keep edge noise out of the converter; R326-R330 on U303, R331-R335 on U304'

@@ -1,0 +1,244 @@
+{
+ "mpn": "REF3325AIDBZR",
+ "lcsc": "C69039",
+ "package": "SOT-23-3 (TI DBZ0003A)",
+ "description": "2.5 V series (band-gap) voltage reference, REF33xx family. Initial accuracy +/-0.15 %, drift 30 ppm/C max (-40 to 125 C), noise 70 uVpp 0.1-10 Hz, IQ 3.9 uA typ / 5 uA max, sources and sinks up to +/-30 mA (p.5-7). VIN from VOUT+0.2 V (2.7 V) to 5.5 V; dropout 110 typ / 160 max mV at +/-5 mA (p.5-6). Output capacitive load 0.1 uF min to 10 uF max for stability (p.6 'Capacitive load 0.1 ... 10 uF'; p.11 sec 9.1 'The total capacitive load at the output must be between 0.1 uF to 10 uF'); turn-on settling 2 ms to 0.1 % with CL = 1 uF (p.6). Input bypass 1-10 uF recommended (p.11, p.12, p.19). No enable, trim or NC pins on DBZ.",
+ "output_voltage": 2.5,
+ "operating_temp_c": [
+  -40,
+  125
+ ],
+ "operating_temp_source": "TI SBOS392G (Aug 2007, rev Dec 2016) p.7 Electrical Characteristics TEMPERATURE 'Specified range -40 125'; operating range -50 to 150 C",
+ "source_pdf": "parts/datasheets/C69039.pdf",
+ "pinout": [
+  {
+   "pin": "1",
+   "name": "IN",
+   "type": "power_in",
+   "notes": "input supply voltage (p.4 Pin Functions); VOUT+0.2 to 5.5 V (p.5)"
+  },
+  {
+   "pin": "2",
+   "name": "OUT",
+   "type": "power_out",
+   "notes": "output voltage 2.5 V; 0.1-10 uF total load capacitance required (p.4, p.6, p.11)"
+  },
+  {
+   "pin": "3",
+   "name": "GND",
+   "type": "ground",
+   "notes": "ground (p.4 Pin Functions)"
+  }
+ ],
+ "decoupling": [
+  {
+   "pins": [
+    "1"
+   ],
+   "value": "1uF low-ESR ceramic IN to GND (1-10 uF range)",
+   "placement": "as close to the device as possible",
+   "notes": "TI SBOS392G (Aug 2007, rev Dec 2016) p.11 sec 9.1 'A supply bypass capacitor ranging between 1 uF to 10 uF is recommended'; Fig 17 CBYPASS 1uF to 10uF (recommended); p.19 sec 12.1 'Connect a low-ESR, 1-uF ceramic capacitor at the IN pin for bypass'"
+  },
+  {
+   "pins": [
+    "2"
+   ],
+   "value": "0.1uF to 10uF ceramic OUT to GND (total load capacitance)",
+   "placement": "as close to the device as possible",
+   "notes": "TI SBOS392G (Aug 2007, rev Dec 2016) p.6 Capacitive load 0.1 min 10 max uF; p.11 Fig 17 CL 0.1uF to 10uF; p.19 sec 12.1 'a 0.1-uF to 10-uF ceramic capacitor at the OUT pin for stability'"
+  }
+ ],
+ "pin_requirements": [
+  {
+   "id": "CIN",
+   "pin": "IN",
+   "to": "GND",
+   "kinds": [
+    "C"
+   ],
+   "value": "1uF",
+   "min": 1e-06,
+   "max": 1e-05,
+   "source": "TI SBOS392G (Aug 2007, rev Dec 2016) p.11 sec 9.1 'A supply bypass capacitor ranging between 1 uF to 10 uF is recommended'; p.12 sec 9.4 same; p.19 sec 12.1 'low-ESR, 1-uF ceramic capacitor at the IN pin for bypass'"
+  },
+  {
+   "id": "COUT",
+   "pin": "OUT",
+   "to": "GND",
+   "kinds": [
+    "C"
+   ],
+   "value": "1uF",
+   "min": 1e-07,
+   "max": 1e-05,
+   "source": "TI SBOS392G (Aug 2007, rev Dec 2016) p.6 Electrical Characteristics 'Capacitive load 0.1 10 uF'; p.11 sec 9.1 'The total capacitive load at the output must be between 0.1 uF to 10 uF to ensure output stability'; p.6 turn-on settling specified 'with CL = 1 uF'"
+  }
+ ],
+ "land_pattern": {
+  "package": "SOT-23-3 (DBZ0003A, JEDEC TO-236)",
+  "pad_count": 3,
+  "pitch_mm": 1.9,
+  "pitches_mm": [
+   {
+    "pads": [
+     "1",
+     "2"
+    ],
+    "pitch_mm": 1.9
+   }
+  ],
+  "pad_size_mm": [
+   0.6,
+   1.3
+  ],
+  "row_spacing_mm": 2.1,
+  "pin1": "1",
+  "pads": [
+   {
+    "number": "1",
+    "at_mm": [
+     -1.05,
+     -0.95
+    ],
+    "size_mm": [
+     1.3,
+     0.6
+    ]
+   },
+   {
+    "number": "2",
+    "at_mm": [
+     -1.05,
+     0.95
+    ],
+    "size_mm": [
+     1.3,
+     0.6
+    ]
+   },
+   {
+    "number": "3",
+    "at_mm": [
+     1.05,
+     0.0
+    ],
+    "size_mm": [
+     1.3,
+     0.6
+    ]
+   }
+  ],
+  "pads_source": "TI SBOS392G (Aug 2007, rev Dec 2016) p.31 EXAMPLE BOARD LAYOUT DBZ0003A, drawing 4214838/C 04/2017, LAND PATTERN EXAMPLE (top view): 3X (1.3) x 3X (0.6) pads, 2X (0.95) from the SYMM line, (2.1) pad centre to centre; pin numbers p.4 Pin Functions (IN 1, OUT 2, GND 3)",
+  "notes": "Land pattern example p.31: three pads 1.3 long (x) x 0.6 wide (y), corner radius (R0.05); pads 1 and 2 in one column 1.9 apart (2X 0.95 about the symmetry line), pad 3 alone opposite on the symmetry line; column centres 2.1 apart. Pad positions assume the PKG centre line midway between the columns (as drawn). Non-solder-mask-defined preferred, mask opening 0.07 max all around; SMD alternative 0.07 min. Stencil p.32: same 1.3 x 0.6 apertures for a 0.125 mm stencil. Package outline p.30: body 2.80-3.04 x 1.20-1.40, span 2.10-2.64, lead 0.3-0.5 wide, e 0.95 / e1 1.9, height 1.12 max. No courtyard stated."
+ },
+ "exposed_pad": {
+  "present": false
+ },
+ "layout_notes": [
+  "Low-ESR 1 uF ceramic at IN for bypass, 0.1-10 uF ceramic at OUT for stability, both as close to the device as possible (p.19 sec 12.1).",
+  "The 0.1-10 uF limit is the TOTAL capacitive load on OUT (p.11 sec 9.1): count every cap on the reference net (ADC REFP filter caps, buffer input caps), not only the one at the pin.",
+  "Solid ground plane for heat spreading and EMI; place external parts close to avoid parasitic (Seebeck) errors (p.19).",
+  "Keep the trace from the reference to the ADC reference/bias pins short; do not run sensitive analog traces parallel to digital traces, cross only at right angles (p.19).",
+  "Layout example Fig 25 (p.19): OUT cap and IN cap next to the part, GND via to plane, via to input power.",
+  "A fast drop of IN with a capacitive load can back-drive OUT into the part; no damage if that voltage is 5 V or less (p.18 sec 11). Output abs max 5 V (p.5)."
+ ],
+ "abs_max": [
+  {
+   "param": "Input voltage (IN)",
+   "value": 7.5,
+   "unit": "V"
+  },
+  {
+   "param": "Output voltage (OUT)",
+   "value": 5,
+   "unit": "V"
+  },
+  {
+   "param": "Output short-circuit current ISC",
+   "value": 180,
+   "unit": "mA"
+  },
+  {
+   "param": "Operating temperature",
+   "value": "-50 to 150",
+   "unit": "C"
+  },
+  {
+   "param": "Junction temperature",
+   "value": 150,
+   "unit": "C"
+  },
+  {
+   "param": "Storage temperature",
+   "value": "-65 to 150",
+   "unit": "C"
+  },
+  {
+   "param": "ESD HBM",
+   "value": 4000,
+   "unit": "V"
+  },
+  {
+   "param": "ESD CDM",
+   "value": 1000,
+   "unit": "V"
+  },
+  {
+   "param": "ESD MM",
+   "value": 200,
+   "unit": "V"
+  }
+ ],
+ "pin_ratings": [
+  {
+   "pins": [
+    "IN"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "max": 7.5,
+   "ref": "GND",
+   "source": "TI SBOS392G (Aug 2007, rev Dec 2016) p.5 sec 7.1 Absolute Maximum Ratings 'Input voltage 7.5'"
+  },
+  {
+   "pins": [
+    "OUT"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "max": 5,
+   "ref": "GND",
+   "source": "TI SBOS392G (Aug 2007, rev Dec 2016) p.5 sec 7.1 'Output voltage 5'"
+  },
+  {
+   "pins": [
+    "OUT"
+   ],
+   "kind": "current",
+   "level": "abs_max",
+   "max": 0.18,
+   "source": "TI SBOS392G (Aug 2007, rev Dec 2016) p.5 sec 7.1 'Output short-circuit, ISC 180 mA'"
+  },
+  {
+   "pins": [
+    "IN"
+   ],
+   "kind": "voltage",
+   "level": "recommended",
+   "min": "OUT+0.2",
+   "max": 5.5,
+   "ref": "GND",
+   "source": "TI SBOS392G (Aug 2007, rev Dec 2016) p.5 sec 7.3 'VIN Supply input voltage VOUT + 0.2 ... 5.5 V'"
+  },
+  {
+   "pins": [
+    "OUT"
+   ],
+   "kind": "current",
+   "level": "recommended",
+   "min": -0.03,
+   "max": 0.03,
+   "source": "TI SBOS392G (Aug 2007, rev Dec 2016) p.5 sec 7.3 'IOUT Output current range -30 30 mA'"
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+{
+  "script": "gate",
+  "gate": "place",
+  "phase": "P6",
+  "tool": "place",
+  "input": "kicad/hv-inverter.kicad_pcb",
+  "input_digest": "sexpr_no_uuid:ca99a0aa7d33cd3e16b2a88524016e1b9d2f74aad604d6257871cbb64b2600da",
+  "status": "pass",
+  "criteria": {
+    "fail_severities": [
+      "error"
+    ],
+    "max_count": 0
+  },
+  "counts": {
+    "total": 5,
+    "by_severity": {
+      "warning": 5
+    },
+    "by_source": {
+      "matinglib": 5
+    }
+  },
+  "failing_count": 0,
+  "failing": [],
+  "warnings_count": 5,
+  "warnings": [
+    {
+      "check": "place",
+      "severity": "warning",
+      "pos": [
+        8.0,
+        20.0
+      ],
+      "layer": null,
+      "net": null,
+      "refs": [
+        "J1"
+      ],
+      "msg": "J1 (MountingHole_5.3mm_M5_Pad_Via) sits 2.45 mm from the board edge but no connector_mating.yaml family knows it, so nothing shows its mating face points off the board - check its drawing and turn it now if it faces in; the release gate fails on it until a family row, a placement.mates entry or a waiver covers it",
+      "source": "matinglib",
+      "items": [
+        {
+          "msg": "J1 (MountingHole_5.3mm_M5_Pad_Via) sits 2.45 mm from the board edge but no connector_mating.yaml family knows it, so nothing shows its mating face points off the board - check its drawing and turn it now if it faces in; the release gate fails on it until a family row, a placement.mates entry or a waiver covers it",
+          "pos": [
+            8.0,
+            20.0
+          ]
+        }
+      ],
+      "kind": "mating_edge_unjudged",
+      "footprint": "MountingHole_5.3mm_M5_Pad_Via",
+      "edge_gap_mm": 2.45
+    },
+    {
+      "check": "place",
+      "severity": "warning",
+      "pos": [
+        8.0,
+        46.0
+      ],
+      "layer": null,
+      "net": null,
+      "refs": [
+        "J2"
+      ],
+      "msg": "J2 (MountingHole_5.3mm_M5_Pad_Via) sits 2.45 mm from the board edge but no connector_mating.yaml family knows it, so nothing shows its mating face points off the board - check its drawing and turn it now if it faces in; the release gate fails on it until a family row, a placement.mates entry or a waiver covers it",
+      "source": "matinglib",
+      "items": [
+        {
+          "msg": "J2 (MountingHole_5.3mm_M5_Pad_Via) sits 2.45 mm from the board edge but no connector_mating.yaml family knows it, so nothing shows its mating face points off the board - check its drawing and turn it now if it faces in; the release gate fails on it until a family row, a placement.mates entry or a waiver covers it",
+          "pos": [
+            8.0,
+            46.0
+          ]
+        }
+      ],
+      "kind": "mating_edge_unjudged",
+      "footprint": "MountingHole_5.3mm_M5_Pad_Via",
+      "edge_gap_mm": 2.45
+    },
+    {
+      "check": "place",
+      "severity": "warning",
+      "pos": [
+        153.0,
+        57.0
+      ],
+      "layer": null,
+      "net": null,
+      "refs": [
+        "J3"
+      ],
+      "msg": "J3 (MountingHole_5.3mm_M5_Pad_Via) sits 1.45 mm from the board edge but no connector_mating.yaml family knows it, so nothing shows its mating face points off the board - check its drawing and turn it now if it faces in; the release gate fails on it until a family row, a placement.mates entry or a waiver covers it",
+      "source": "matinglib",
+      "items": [
+        {
+          "msg": "J3 (MountingHole_5.3mm_M5_Pad_Via) sits 1.45 mm from the board edge but no connector_mating.yaml family knows it, so nothing shows its mating face points off the board - check its drawing and turn it now if it faces in; the release gate fails on it until a family row, a placement.mates entry or a waiver covers it",
+          "pos": [
+            153.0,
+            57.0
+          ]
+        }
+      ],
+      "kind": "mating_edge_unjudged",
+      "footprint": "MountingHole_5.3mm_M5_Pad_Via",
+      "edge_gap_mm": 1.45
+    },
+    {
+      "check": "place",
+      "severity": "warning",
+      "pos": [
+        153.0,
+        75.0
+      ],
+      "layer": null,
+      "net": null,
+      "refs": [
+        "J4"
+      ],
+      "msg": "J4 (MountingHole_5.3mm_M5_Pad_Via) sits 1.45 mm from the board edge but no connector_mating.yaml family knows it, so nothing shows its mating face points off the board - check its drawing and turn it now if it faces in; the release gate fails on it until a family row, a placement.mates entry or a waiver covers it",
+      "source": "matinglib",
+      "items": [
+        {
+          "msg": "J4 (MountingHole_5.3mm_M5_Pad_Via) sits 1.45 mm from the board edge but no connector_mating.yaml family knows it, so nothing shows its mating face points off the board - check its drawing and turn it now if it faces in; the release gate fails on it until a family row, a placement.mates entry or a waiver covers it",
+          "pos": [
+            153.0,
+            75.0
+          ]
+        }
+      ],
+      "kind": "mating_edge_unjudged",
+      "footprint": "MountingHole_5.3mm_M5_Pad_Via",
+      "edge_gap_mm": 1.45
+    },
+    {
+      "check": "place",
+      "severity": "warning",
+      "pos": [
+        95.1572,
+        115.4071
+      ],
+      "layer": null,
+      "net": null,
+      "refs": [
+        "J6"
+      ],
+      "msg": "J6 (CONN-TH_4P-P5.08_KF142V-5.08-4P) sits 0.0 mm from the board edge but no connector_mating.yaml family knows it, so nothing shows its mating face points off the board - check its drawing and turn it now if it faces in; the release gate fails on it until a family row, a placement.mates entry or a waiver covers it",
+      "source": "matinglib",
+      "items": [
+        {
+          "msg": "J6 (CONN-TH_4P-P5.08_KF142V-5.08-4P) sits 0.0 mm from the board edge but no connector_mating.yaml family knows it, so nothing shows its mating face points off the board - check its drawing and turn it now if it faces in; the release gate fails on it until a family row, a placement.mates entry or a waiver covers it",
+          "pos": [
+            95.1572,
+            115.4071
+          ]
+        }
+      ],
+      "kind": "mating_edge_unjudged",
+      "footprint": "CONN-TH_4P-P5.08_KF142V-5.08-4P",
+      "edge_gap_mm": 0.0
+    }
+  ],
+  "coverage": {
+    "strict": false,
+    "required": [
+      "courtyard",
+      "outline",
+      "edges",
+      "keepouts",
+      "decoupler_distance",
+      "mating",
+      "ball_via_sites"
+    ],
+    "ran": [
+      "courtyard",
+      "outline",
+      "edges",
+      "keepouts",
+      "decoupler_distance",
+      "mating",
+      "ball_via_sites"
+    ],
+    "passed": [
+      "courtyard",
+      "outline",
+      "edges",
+      "keepouts",
+      "decoupler_distance",
+      "mating",
+      "ball_via_sites"
+    ],
+    "failed": [],
+    "waived": [],
+    "not_applicable": {},
+    "skipped_error": {}
+  },
+  "record_result": {
+    "ok": true,
+    "recorded": true,
+    "workspace": "~/.cache/h2-tmp/ad6f1A/stage/hv-inverter",
+    "gate": "place",
+    "status": "pass",
+    "attempts": 7,
+    "inputs": {
+      "pcb": "sexpr_no_uuid:ca99a0aa7d33cd3e16b2a88524016e1b9d2f74aad604d6257871cbb64b2600da",
+      "constraints": "json_canonical:61253243626fd7d145242400cac26133aa2fb997ed24aa67aedfbedde72824e3",
+      "decoupling": "json_canonical:3afaba1c85b7e89b142a97502113607105cd4a6f7355421ae7e3d016237b0b2c",
+      "place_waivers": null
+    }
+  }
+}

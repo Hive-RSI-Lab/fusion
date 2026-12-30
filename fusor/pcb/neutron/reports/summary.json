@@ -1,0 +1,1806 @@
+{
+ "script": "verify_all",
+ "board": "neutron.kicad_pcb",
+ "status": "violations",
+ "counts": {
+  "total": 31,
+  "by_severity": {
+   "warning": 20,
+   "error": 7,
+   "info": 4
+  },
+  "by_source": {
+   "check_route_style": 12,
+   "check_body_clash": 1,
+   "check_esd": 5,
+   "check_model_fit": 3,
+   "check_testpoints": 2,
+   "check.fp_verify": 1,
+   "mlcc_dcbias": 4,
+   "audit.netlist": 3
+  },
+  "by_check": {
+   "check_return_path": 0,
+   "check_current": 0,
+   "check_decoupling": 0,
+   "check_diffpair": 0,
+   "check_creepage": 0,
+   "check_thermal": 0,
+   "check_silk": 0,
+   "check_route_style": 12,
+   "check_mating": 0,
+   "check_pdn": 0,
+   "check_ratings": 0,
+   "check_antenna": 0,
+   "check_backfeed": 0,
+   "check_body_clash": 1,
+   "check_bom_sync": 0,
+   "check_calcs": 0,
+   "check_cap_load": 0,
+   "check_connector_fit": 0,
+   "check_converter": 0,
+   "check_courtyard": 0,
+   "check_ddr_timing": 0,
+   "check_ep_paste": 0,
+   "check_esd": 5,
+   "check_fp_attr": 0,
+   "check_fp_geometry": 0,
+   "check_fp_package": 0,
+   "check_fw": 0,
+   "check_isolation": 0,
+   "check_kelvin": 0,
+   "check_ldo_esr": 0,
+   "check_length_groups": 0,
+   "check_mate_pins": 0,
+   "check_model_fit": 3,
+   "check_model_paths": 0,
+   "check_mounting": 0,
+   "check_net_tie": 0,
+   "check_pinouts": 0,
+   "check_power_path": 0,
+   "check_rail_budget": 0,
+   "check_reset_drive": 0,
+   "check_rf_match": 0,
+   "check_si": 0,
+   "check_stackup": 0,
+   "check_straps": 0,
+   "check_surge": 0,
+   "check_testpoints": 2,
+   "check_transformer": 0,
+   "check_usb_phy": 0,
+   "check_via_stubs": 0,
+   "check_vias": 0,
+   "check_wicking": 0,
+   "fp_verify": 1,
+   "mlcc_dcbias": 4,
+   "netlist_audit": 3
+  }
+ },
+ "checks": {
+  "check_return_path": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_return_path.json",
+   "reason": "no high_speed entries in constraints"
+  },
+  "check_current": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_current.json"
+  },
+  "check_decoupling": {
+   "status": "skipped",
+   "counts": {
+    "total": 0
+   },
+   "report": null,
+   "reason": "no decoupling"
+  },
+  "check_diffpair": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_diffpair.json",
+   "reason": "no routed differential pair"
+  },
+  "check_creepage": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_creepage.json",
+   "reason": "no two nets with copper on one layer are declared more than 30 V apart"
+  },
+  "check_thermal": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_thermal.json",
+   "reason": "no thermal or ripple entries in constraints, and no power IC reference/thermal_parts.yaml knows"
+  },
+  "check_silk": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_silk.json"
+  },
+  "check_route_style": {
+   "status": "violations",
+   "counts": {
+    "total": 12,
+    "by_severity": {
+     "warning": 12
+    },
+    "by_source": {
+     "check_route_style": 12
+    }
+   },
+   "report": "reports/check_route_style.json"
+  },
+  "check_mating": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_mating.json"
+  },
+  "check_pdn": {
+   "status": "skipped",
+   "counts": {
+    "total": 0
+   },
+   "report": null,
+   "reason": "no decoupling"
+  },
+  "check_ratings": {
+   "status": "skipped",
+   "counts": {
+    "total": 0
+   },
+   "report": null,
+   "reason": "no parts"
+  },
+  "check_antenna": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_antenna.json",
+   "reason": "no module reference/rf_modules.yaml knows, and no pcb_antennas row"
+  },
+  "check_backfeed": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_backfeed.json",
+   "reason": "no two rails whose sources are known can be on and off apart"
+  },
+  "check_body_clash": {
+   "status": "violations",
+   "counts": {
+    "total": 1,
+    "by_severity": {
+     "warning": 1
+    },
+    "by_source": {
+     "check_body_clash": 1
+    }
+   },
+   "report": "reports/check_body_clash.json"
+  },
+  "check_bom_sync": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_bom_sync.json"
+  },
+  "check_calcs": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_calcs.json",
+   "reason": "no design ledger at kicad/design, and 125 parts need a calc: write design/calcs.yaml (eng/README.md) for every value a calc sets"
+  },
+  "check_cap_load": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_cap_load.json"
+  },
+  "check_connector_fit": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_connector_fit.json",
+   "reason": "5 connector(s) on the board, none with an extraction or a stock lead to check against"
+  },
+  "check_converter": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_converter.json",
+   "reason": "no inductor on a switch node driven by one switcher IC"
+  },
+  "check_courtyard": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_courtyard.json"
+  },
+  "check_ddr_timing": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_ddr_timing.json",
+   "reason": "no ddr block in constraints"
+  },
+  "check_ep_paste": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_ep_paste.json"
+  },
+  "check_esd": {
+   "status": "violations",
+   "counts": {
+    "total": 5,
+    "by_severity": {
+     "warning": 1,
+     "error": 4
+    },
+    "by_source": {
+     "check_esd": 5
+    }
+   },
+   "report": "reports/check_esd.json"
+  },
+  "check_fp_attr": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_fp_attr.json"
+  },
+  "check_fp_geometry": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_fp_geometry.json"
+  },
+  "check_fp_package": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_fp_package.json"
+  },
+  "check_fw": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_fw.json",
+   "reason": "no ESP32 on the board (no part's value, footprint or symbol names one)"
+  },
+  "check_isolation": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_isolation.json",
+   "reason": "no isolation block in constraints"
+  },
+  "check_kelvin": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_kelvin.json",
+   "reason": "no shunt read by an amplifier and no sense_pads declared on this board"
+  },
+  "check_ldo_esr": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_ldo_esr.json",
+   "reason": "no ESR-compensated regulator from reference/ldo_output_cap.yaml"
+  },
+  "check_length_groups": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_length_groups.json",
+   "reason": "no length_groups in constraints"
+  },
+  "check_mate_pins": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_mate_pins.json",
+   "reason": "no mating_pairs compared, no identical unkeyed connectors and no standard header on B.Cu"
+  },
+  "check_model_fit": {
+   "status": "violations",
+   "counts": {
+    "total": 3,
+    "by_severity": {
+     "error": 3
+    },
+    "by_source": {
+     "check_model_fit": 3
+    }
+   },
+   "report": "reports/check_model_fit.json"
+  },
+  "check_model_paths": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_model_paths.json"
+  },
+  "check_mounting": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_mounting.json"
+  },
+  "check_net_tie": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_net_tie.json",
+   "reason": "no net tie (net_tie_pad_groups) with two of a group's pads on the board"
+  },
+  "check_pinouts": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_pinouts.json",
+   "reason": "no connector the pinout table knows (JTAG or SWD header, Tag-Connect, Pmod, Qwiic, Arduino or Raspberry Pi header, 3.5 mm jack, XT30, barrel jack of stated polarity, or one named in constraints.json pinouts)"
+  },
+  "check_power_path": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_power_path.json"
+  },
+  "check_rail_budget": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_rail_budget.json",
+   "reason": "no load with a minimum supply on a rail from a source with a low-limit record"
+  },
+  "check_reset_drive": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_reset_drive.json",
+   "reason": "no MCU on the board"
+  },
+  "check_rf_match": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_rf_match.json",
+   "reason": "no rf_match in constraints"
+  },
+  "check_si": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_si.json",
+   "reason": "no net matches a signal class by name or si.nets"
+  },
+  "check_stackup": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_stackup.json"
+  },
+  "check_straps": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_straps.json",
+   "reason": "no MCU on the board"
+  },
+  "check_surge": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_surge.json",
+   "reason": "no surge.ports in constraints"
+  },
+  "check_testpoints": {
+   "status": "violations",
+   "counts": {
+    "total": 2,
+    "by_severity": {
+     "warning": 2
+    },
+    "by_source": {
+     "check_testpoints": 2
+    }
+   },
+   "report": "reports/check_testpoints.json"
+  },
+  "check_transformer": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_transformer.json",
+   "reason": "no transformer with a row in reference/transformers.yaml"
+  },
+  "check_usb_phy": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_usb_phy.json",
+   "reason": "no connector with USB-named pins"
+  },
+  "check_via_stubs": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_via_stubs.json",
+   "reason": "no high_speed, diff_pairs, rf or backdrill nets in constraints"
+  },
+  "check_vias": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_vias.json"
+  },
+  "check_wicking": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/check_wicking.json"
+  },
+  "fp_verify": {
+   "status": "pass",
+   "counts": {
+    "total": 1,
+    "by_severity": {
+     "warning": 1
+    },
+    "by_source": {
+     "check.fp_verify": 1
+    }
+   },
+   "report": "reports/fp_verify.json"
+  },
+  "mlcc_dcbias": {
+   "status": "violations",
+   "counts": {
+    "total": 4,
+    "by_severity": {
+     "info": 4
+    },
+    "by_source": {
+     "mlcc_dcbias": 4
+    }
+   },
+   "report": "reports/mlcc_dcbias.json"
+  },
+  "netlist_audit": {
+   "status": "pass",
+   "counts": {
+    "total": 3,
+    "by_severity": {
+     "warning": 3
+    },
+    "by_source": {
+     "audit.netlist": 3
+    }
+   },
+   "report": "reports/netlist_audit.json"
+  }
+ },
+ "coverage": {
+  "strict": false,
+  "required": [
+   "check_return_path",
+   "check_current",
+   "check_decoupling",
+   "check_diffpair",
+   "check_creepage",
+   "check_thermal",
+   "check_silk",
+   "check_route_style",
+   "check_mating",
+   "check_pdn",
+   "check_ratings",
+   "check_antenna",
+   "check_backfeed",
+   "check_body_clash",
+   "check_bom_sync",
+   "check_calcs",
+   "check_cap_load",
+   "check_connector_fit",
+   "check_converter",
+   "check_courtyard",
+   "check_ddr_timing",
+   "check_ep_paste",
+   "check_esd",
+   "check_fp_attr",
+   "check_fp_geometry",
+   "check_fp_package",
+   "check_fw",
+   "check_isolation",
+   "check_kelvin",
+   "check_ldo_esr",
+   "check_length_groups",
+   "check_mate_pins",
+   "check_model_fit",
+   "check_model_paths",
+   "check_mounting",
+   "check_net_tie",
+   "check_pinouts",
+   "check_power_path",
+   "check_rail_budget",
+   "check_reset_drive",
+   "check_rf_match",
+   "check_si",
+   "check_stackup",
+   "check_straps",
+   "check_surge",
+   "check_testpoints",
+   "check_transformer",
+   "check_usb_phy",
+   "check_via_stubs",
+   "check_vias",
+   "check_wicking",
+   "fp_verify",
+   "mlcc_dcbias",
+   "netlist_audit"
+  ],
+  "ran": [
+   "check_return_path",
+   "check_current",
+   "check_diffpair",
+   "check_creepage",
+   "check_thermal",
+   "check_silk",
+   "check_route_style",
+   "check_mating",
+   "check_antenna",
+   "check_backfeed",
+   "check_body_clash",
+   "check_bom_sync",
+   "check_calcs",
+   "check_cap_load",
+   "check_connector_fit",
+   "check_converter",
+   "check_courtyard",
+   "check_ddr_timing",
+   "check_ep_paste",
+   "check_esd",
+   "check_fp_attr",
+   "check_fp_geometry",
+   "check_fp_package",
+   "check_fw",
+   "check_isolation",
+   "check_kelvin",
+   "check_ldo_esr",
+   "check_length_groups",
+   "check_mate_pins",
+   "check_model_fit",
+   "check_model_paths",
+   "check_mounting",
+   "check_net_tie",
+   "check_pinouts",
+   "check_power_path",
+   "check_rail_budget",
+   "check_reset_drive",
+   "check_rf_match",
+   "check_si",
+   "check_stackup",
+   "check_straps",
+   "check_surge",
+   "check_testpoints",
+   "check_transformer",
+   "check_usb_phy",
+   "check_via_stubs",
+   "check_vias",
+   "check_wicking",
+   "fp_verify",
+   "mlcc_dcbias",
+   "netlist_audit"
+  ],
+  "passed": [
+   "check_current",
+   "check_silk",
+   "check_route_style",
+   "check_mating",
+   "check_body_clash",
+   "check_bom_sync",
+   "check_cap_load",
+   "check_courtyard",
+   "check_ep_paste",
+   "check_fp_attr",
+   "check_fp_geometry",
+   "check_fp_package",
+   "check_model_paths",
+   "check_mounting",
+   "check_power_path",
+   "check_stackup",
+   "check_testpoints",
+   "check_vias",
+   "check_wicking",
+   "fp_verify",
+   "mlcc_dcbias",
+   "netlist_audit"
+  ],
+  "failed": [
+   "check_esd",
+   "check_model_fit"
+  ],
+  "waived": [],
+  "not_applicable": {},
+  "skipped_error": {
+   "check_decoupling": "no decoupling",
+   "check_pdn": "no decoupling",
+   "check_ratings": "no parts"
+  },
+  "nothing_to_judge": {
+   "check_return_path": "no high_speed entries in constraints",
+   "check_diffpair": "no routed differential pair",
+   "check_creepage": "no two nets with copper on one layer are declared more than 30 V apart",
+   "check_thermal": "no thermal or ripple entries in constraints, and no power IC reference/thermal_parts.yaml knows",
+   "check_antenna": "no module reference/rf_modules.yaml knows, and no pcb_antennas row",
+   "check_backfeed": "no two rails whose sources are known can be on and off apart",
+   "check_calcs": "no design ledger at kicad/design, and 125 parts need a calc: write design/calcs.yaml (eng/README.md) for every value a calc sets",
+   "check_connector_fit": "5 connector(s) on the board, none with an extraction or a stock lead to check against",
+   "check_converter": "no inductor on a switch node driven by one switcher IC",
+   "check_ddr_timing": "no ddr block in constraints",
+   "check_fw": "no ESP32 on the board (no part's value, footprint or symbol names one)",
+   "check_isolation": "no isolation block in constraints",
+   "check_kelvin": "no shunt read by an amplifier and no sense_pads declared on this board",
+   "check_ldo_esr": "no ESR-compensated regulator from reference/ldo_output_cap.yaml",
+   "check_length_groups": "no length_groups in constraints",
+   "check_mate_pins": "no mating_pairs compared, no identical unkeyed connectors and no standard header on B.Cu",
+   "check_net_tie": "no net tie (net_tie_pad_groups) with two of a group's pads on the board",
+   "check_pinouts": "no connector the pinout table knows (JTAG or SWD header, Tag-Connect, Pmod, Qwiic, Arduino or Raspberry Pi header, 3.5 mm jack, XT30, barrel jack of stated polarity, or one named in constraints.json pinouts)",
+   "check_rail_budget": "no load with a minimum supply on a rail from a source with a low-limit record",
+   "check_reset_drive": "no MCU on the board",
+   "check_rf_match": "no rf_match in constraints",
+   "check_si": "no net matches a signal class by name or si.nets",
+   "check_straps": "no MCU on the board",
+   "check_surge": "no surge.ports in constraints",
+   "check_transformer": "no transformer with a row in reference/transformers.yaml",
+   "check_usb_phy": "no connector with USB-named pins",
+   "check_via_stubs": "no high_speed, diff_pairs, rf or backdrill nets in constraints"
+  },
+  "not_judged": {
+   "check_creepage": [
+    "/+12A: a supply with no stated voltage, read as 0 V",
+    "/VREF1: a supply with no stated voltage, read as 0 V",
+    "/VREF2: a supply with no stated voltage, read as 0 V"
+   ],
+   "check_mating": [
+    "J2 (TestPoint_THTPad_D4.0mm_Drill2.0mm)",
+    "J3 (TestPoint_THTPad_D4.0mm_Drill2.0mm)",
+    "J4 (TestPoint_THTPad_D4.0mm_Drill2.0mm)",
+    "J5 (TestPoint_THTPad_D4.0mm_Drill2.0mm)"
+   ],
+   "check_body_clash": [
+    "C31",
+    "J2",
+    "J3",
+    "J4",
+    "J5"
+   ],
+   "check_bom_sync": [
+    "packages: no package on record for C100042, C107088, C137772, C1636, C169373, C17903, C1941, C2073729, C2095568, C22107, C22967, C23140, C23242, C23265, C23345, C2765412, C2779503, C2930153, C2933710, C4172, C5673, C76989, C784255, C91367, C91701, C9807; --live asks JLC"
+   ],
+   "check_connector_fit": [
+    "J1: no extraction",
+    "J2: no extraction",
+    "J3: no extraction",
+    "J4: no extraction",
+    "J5: no extraction"
+   ],
+   "check_fp_geometry": {
+    "its LCSC model is not cached (not fetched yet, or EasyEDA has none: fp_geometry_coverage --fill-cache)": [
+     "C31",
+     "C53"
+    ],
+    "a connector: LCSC's models number connectors by their own convention": [
+     "J1"
+    ]
+   },
+   "check_fp_package": {
+    "no record of the code (--live asks JLC)": 136
+   },
+   "check_mate_pins": [
+    "J2, J3, J4, J5 (TestPoint_THTPad_D4.0mm_Drill2.0mm): no connector family knows this footprint, so a plug in the wrong one was not judged"
+   ],
+   "mlcc_dcbias": [
+    "/+3V3: fed by U2, no effective-capacitance floor stated (constraints power[].min_cout or the regulator's pin_requirements row)",
+    "/+5V: fed by U1, no effective-capacitance floor stated (constraints power[].min_cout or the regulator's pin_requirements row)"
+   ],
+   "netlist_audit": [
+    "rail_over on /+3V3: U2 (XC6206 3.3V) is rated 200 mA; the loads with a datasheet row ask 0 mA, and 2 load(s) have no current row (U7 (74LVC1G123), U8 (74LVC1G123))"
+   ]
+  }
+ },
+ "violations": [
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    87.8413,
+    145.165
+   ],
+   "layer": "F.Cu",
+   "net": "/+3V3",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /+3V3 F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.150 mm",
+     "pos": [
+      87.8413,
+      145.165
+     ],
+     "uuid": "949d8116-678e-467e-996f-915286973281"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    58.2756,
+    109.2607
+   ],
+   "layer": "F.Cu",
+   "net": "/+5V",
+   "refs": [],
+   "msg": "3 needless jog(s): a sidestep smaller than the track clears nothing on /+5V F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.201 mm",
+     "pos": [
+      58.2756,
+      109.2607
+     ],
+     "uuid": "d80f511e-0371-4ea1-9502-6580cf3ffb29"
+    },
+    {
+     "msg": "sidestep 0.150 mm",
+     "pos": [
+      85.3472,
+      99.575
+     ],
+     "uuid": "7419f2a5-97c8-41f8-a253-4671a360e676"
+    },
+    {
+     "msg": "sidestep 0.034 mm",
+     "pos": [
+      128.7762,
+      114.5431
+     ],
+     "uuid": "c7ae737f-dc7a-4960-b77b-bff6fc958211"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    170.2749,
+    121.9236
+   ],
+   "layer": "F.Cu",
+   "net": "/CMP1",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /CMP1 F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.205 mm",
+     "pos": [
+      170.2749,
+      121.9236
+     ],
+     "uuid": "8a6ec69b-f0ce-477c-949f-6b06e9470d8c"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    169.3807,
+    126.9785
+   ],
+   "layer": "F.Cu",
+   "net": "/CMP2",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /CMP2 F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.134 mm",
+     "pos": [
+      169.3807,
+      126.9785
+     ],
+     "uuid": "1fa600be-b5ba-4019-a762-06bad4be4a67"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    30.647,
+    106.2053
+   ],
+   "layer": "F.Cu",
+   "net": "/CS2",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /CS2 F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.211 mm",
+     "pos": [
+      30.647,
+      106.2053
+     ],
+     "uuid": "e3d76dfe-52c2-41c5-b747-9d3ae36464a5"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    191.7,
+    116.1
+   ],
+   "layer": "F.Cu",
+   "net": "/CSA_OUT",
+   "refs": [],
+   "msg": "6 needless jog(s): a sidestep smaller than the track clears nothing on /CSA_OUT F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.200 mm",
+     "pos": [
+      191.7,
+      116.1
+     ],
+     "uuid": "2cc2edc0-8536-4761-9708-5d63fb451f2a"
+    },
+    {
+     "msg": "sidestep 0.141 mm",
+     "pos": [
+      191.9,
+      116.0
+     ],
+     "uuid": "d8031644-2680-41f7-b0c1-36a3b1cc53d0"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      194.5,
+      114.35
+     ],
+     "uuid": "a1d6c89f-eb69-4d82-9139-7a725aa09ccf"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      194.55,
+      114.25
+     ],
+     "uuid": "feaa56a9-41aa-4bd4-b848-e0ab4a12ef36"
+    },
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      194.65,
+      113.15
+     ],
+     "uuid": "8127bb4d-ed6d-41ea-8e71-d13515f01fd1"
+    },
+    {
+     "msg": "sidestep 0.071 mm",
+     "pos": [
+      195.8,
+      111.25
+     ],
+     "uuid": "47769cea-a1a8-4141-867a-ee24ff3358c1"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    132.5132,
+    113.8501
+   ],
+   "layer": "F.Cu",
+   "net": "/EA1_OUT",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /EA1_OUT F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.140 mm",
+     "pos": [
+      132.5132,
+      113.8501
+     ],
+     "uuid": "4cb2624d-3a68-4fb9-8339-99779a94f17c"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    47.683,
+    105.5307
+   ],
+   "layer": "F.Cu",
+   "net": "/FB2",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /FB2 F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.239 mm",
+     "pos": [
+      47.683,
+      105.5307
+     ],
+     "uuid": "52146089-4cb1-45ec-82c7-8e2a2a7d871c"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    110.95,
+    97.35
+   ],
+   "layer": "B.Cu",
+   "net": "/GND",
+   "refs": [],
+   "msg": "2 needless jog(s): a sidestep smaller than the track clears nothing on /GND B.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.100 mm",
+     "pos": [
+      110.95,
+      97.35
+     ],
+     "uuid": "cc429a00-4db5-4400-aa2e-baf1de67fd68"
+    },
+    {
+     "msg": "sidestep 0.141 mm",
+     "pos": [
+      111.1,
+      97.4
+     ],
+     "uuid": "bb6806ed-f909-41ef-abde-da52311c79b1"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    35.492,
+    106.2143
+   ],
+   "layer": "F.Cu",
+   "net": "/GND",
+   "refs": [],
+   "msg": "6 needless jog(s): a sidestep smaller than the track clears nothing on /GND F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.229 mm",
+     "pos": [
+      35.492,
+      106.2143
+     ],
+     "uuid": "0ac8bf48-bc12-4a86-8ef6-73e48a2faf48"
+    },
+    {
+     "msg": "sidestep 0.001 mm",
+     "pos": [
+      53.6108,
+      99.6518
+     ],
+     "uuid": "af391077-b5d1-481e-897d-4e01992df153"
+    },
+    {
+     "msg": "sidestep 0.094 mm",
+     "pos": [
+      60.2506,
+      110.0868
+     ],
+     "uuid": "d5bd4e14-73d7-46c5-8d10-fb360b9c91fe"
+    },
+    {
+     "msg": "sidestep 0.229 mm",
+     "pos": [
+      117.3021,
+      112.0943
+     ],
+     "uuid": "f1c4f972-fa7e-489f-8546-a06710069ca9"
+    },
+    {
+     "msg": "sidestep 0.248 mm",
+     "pos": [
+      121.8878,
+      114.9959
+     ],
+     "uuid": "e83cca12-1ccb-4afa-9e89-004ce678211a"
+    },
+    {
+     "msg": "sidestep 0.110 mm",
+     "pos": [
+      128.993,
+      115.123
+     ],
+     "uuid": "efbdd461-3d99-41d8-89d0-2ed5f79a4b51"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    119.04,
+    110.7263
+   ],
+   "layer": "F.Cu",
+   "net": "/ISENSE1",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /ISENSE1 F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.250 mm",
+     "pos": [
+      119.04,
+      110.7263
+     ],
+     "uuid": "1b78a05e-3838-4721-aa36-844f6d0efadb"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    131.8506,
+    114.472
+   ],
+   "layer": "F.Cu",
+   "net": "/PI1",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /PI1 F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.027 mm",
+     "pos": [
+      131.8506,
+      114.472
+     ],
+     "uuid": "b86b8b21-9827-44cc-98b9-57b3771b0ef9"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_body_clash",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "J2",
+    "J3",
+    "J4",
+    "J5"
+   ],
+   "msg": "J2 J3 J4 J5: no readable 3D model, so these connectors' bodies were checked against nothing, and a connector is where a body clash costs most. Fix: add the models",
+   "source": "check_body_clash",
+   "items": [
+    {
+     "msg": "J2 J3 J4 J5: no readable 3D model, so these connectors' bodies were checked against nothing, and a connector is where a body clash costs most. Fix: add the models",
+     "pos": null
+    }
+   ],
+   "kind": "body_unjudged"
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    68.23,
+    144.905
+   ],
+   "layer": null,
+   "net": "/+12_IN",
+   "refs": [
+    "D1",
+    "D2",
+    "J1"
+   ],
+   "msg": "J1 pin 1 (/+12_IN): the clamp D2 sits behind D1 (blocking diode), so the strike crosses them first (the usual order for a reverse-polarity input; a bidirectional TVS or a second clamp at the connector takes it there)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J1 pin 1 (/+12_IN): the clamp D2 sits behind D1 (blocking diode), so the strike crosses them first (the usual order for a reverse-polarity input; a bidirectional TVS or a second clamp at the connector takes it there)",
+     "pos": [
+      68.23,
+      144.905
+     ]
+    }
+   ],
+   "kind": "esd_behind_series"
+  },
+  {
+   "check": "check_esd",
+   "severity": "error",
+   "pos": [
+    63.23,
+    144.905
+   ],
+   "layer": null,
+   "net": "/NEUTRON_PULSE",
+   "refs": [
+    "J1"
+   ],
+   "msg": "J1 pin 3 (/NEUTRON_PULSE) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J1 pin 3 (/NEUTRON_PULSE) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      63.23,
+      144.905
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": false
+  },
+  {
+   "check": "check_esd",
+   "severity": "error",
+   "pos": [
+    60.73,
+    144.905
+   ],
+   "layer": null,
+   "net": "/GM_PULSE",
+   "refs": [
+    "J1"
+   ],
+   "msg": "J1 pin 4 (/GM_PULSE) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J1 pin 4 (/GM_PULSE) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      60.73,
+      144.905
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": false
+  },
+  {
+   "check": "check_esd",
+   "severity": "error",
+   "pos": [
+    196.48,
+    69.905
+   ],
+   "layer": null,
+   "net": "/ANODE",
+   "refs": [
+    "J2"
+   ],
+   "msg": "J2 pin 1 (/ANODE) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J2 pin 1 (/ANODE) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      196.48,
+      69.905
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": false
+  },
+  {
+   "check": "check_esd",
+   "severity": "error",
+   "pos": [
+    84.48,
+    71.905
+   ],
+   "layer": null,
+   "net": "/GM_ANODE",
+   "refs": [
+    "J4"
+   ],
+   "msg": "J4 pin 1 (/GM_ANODE) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J4 pin 1 (/GM_ANODE) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      84.48,
+      71.905
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": false
+  },
+  {
+   "check": "check_model_fit",
+   "severity": "error",
+   "pos": [
+    166.48,
+    89.405
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "C29"
+   ],
+   "msg": "C29: 3D model CAP-TH_L9.0-W3.5-H8.5-P7.5.wrl: the model's leads and pins cover 0.00 pads' worth of its 2 pads (0 met) as placed; slid 2.25 mm (dx -2.25, dy +0.00) they cover 1.00 (1 met). Fix: set the footprint's (model ...) to (offset (xyz -2.25 0 0)) (rotate (xyz 0 0 0)) in its library and update the board from it",
+   "source": "check_model_fit",
+   "items": [
+    {
+     "msg": "C29: 3D model CAP-TH_L9.0-W3.5-H8.5-P7.5.wrl: the model's leads and pins cover 0.00 pads' worth of its 2 pads (0 met) as placed; slid 2.25 mm (dx -2.25, dy +0.00) they cover 1.00 (1 met). Fix: set the footprint's (model ...) to (offset (xyz -2.25 0 0)) (rotate (xyz 0 0 0)) in its library and update the board from it",
+     "pos": [
+      166.48,
+      89.405
+     ]
+    }
+   ],
+   "kind": "model_offset",
+   "model_path": "${KIPRJMOD}/../lib/aiee.3dshapes/CAP-TH_L9.0-W3.5-H8.5-P7.5.wrl",
+   "fix": "set the footprint's (model ...) to (offset (xyz -2.25 0 0)) (rotate (xyz 0 0 0)) in its library and update the board from it",
+   "met": 0,
+   "met_fit": 1,
+   "pads": 2,
+   "cover": 0.0,
+   "cover_fit": 1.0,
+   "unmet_pads": [
+    "1",
+    "2"
+   ],
+   "shift_mm": [
+    -2.25,
+    0.0
+   ],
+   "turn_deg": 0,
+   "fit": {
+    "offset": [
+     -2.25,
+     0.0,
+     0.0
+    ],
+    "rotate": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "check": "check_model_fit",
+   "severity": "error",
+   "pos": [
+    84.48,
+    89.405
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "C39"
+   ],
+   "msg": "C39: 3D model CAP-TH_L5.5-W6.0-P7.50-D0.6.wrl: the model's leads and pins cover 0.00 pads' worth of its 2 pads (0 met) as placed; slid 2.25 mm (dx -2.25, dy +0.00) they cover 1.00 (1 met). Fix: set the footprint's (model ...) to (offset (xyz -2.25 0 0)) (rotate (xyz 0 0 0)) in its library and update the board from it",
+   "source": "check_model_fit",
+   "items": [
+    {
+     "msg": "C39: 3D model CAP-TH_L5.5-W6.0-P7.50-D0.6.wrl: the model's leads and pins cover 0.00 pads' worth of its 2 pads (0 met) as placed; slid 2.25 mm (dx -2.25, dy +0.00) they cover 1.00 (1 met). Fix: set the footprint's (model ...) to (offset (xyz -2.25 0 0)) (rotate (xyz 0 0 0)) in its library and update the board from it",
+     "pos": [
+      84.48,
+      89.405
+     ]
+    }
+   ],
+   "kind": "model_offset",
+   "model_path": "${KIPRJMOD}/../lib/aiee.3dshapes/CAP-TH_L5.5-W6.0-P7.50-D0.6.wrl",
+   "fix": "set the footprint's (model ...) to (offset (xyz -2.25 0 0)) (rotate (xyz 0 0 0)) in its library and update the board from it",
+   "met": 0,
+   "met_fit": 1,
+   "pads": 2,
+   "cover": 0.0,
+   "cover_fit": 1.0,
+   "unmet_pads": [
+    "1",
+    "2"
+   ],
+   "shift_mm": [
+    -2.25,
+    0.0
+   ],
+   "turn_deg": 0,
+   "fit": {
+    "offset": [
+     -2.25,
+     0.0,
+     0.0
+    ],
+    "rotate": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "check": "check_model_fit",
+   "severity": "error",
+   "pos": [
+    177.48,
+    89.405
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "C30"
+   ],
+   "msg": "C30: 3D model CAP-TH_L9.0-W3.5-H8.5-P7.5.wrl: the model's leads and pins cover 0.00 pads' worth of its 2 pads (0 met) as placed; slid 2.25 mm (dx -2.25, dy +0.00) they cover 1.00 (1 met). Fix: set the footprint's (model ...) to (offset (xyz -2.25 0 0)) (rotate (xyz 0 0 0)) in its library and update the board from it",
+   "source": "check_model_fit",
+   "items": [
+    {
+     "msg": "C30: 3D model CAP-TH_L9.0-W3.5-H8.5-P7.5.wrl: the model's leads and pins cover 0.00 pads' worth of its 2 pads (0 met) as placed; slid 2.25 mm (dx -2.25, dy +0.00) they cover 1.00 (1 met). Fix: set the footprint's (model ...) to (offset (xyz -2.25 0 0)) (rotate (xyz 0 0 0)) in its library and update the board from it",
+     "pos": [
+      177.48,
+      89.405
+     ]
+    }
+   ],
+   "kind": "model_offset",
+   "model_path": "${KIPRJMOD}/../lib/aiee.3dshapes/CAP-TH_L9.0-W3.5-H8.5-P7.5.wrl",
+   "fix": "set the footprint's (model ...) to (offset (xyz -2.25 0 0)) (rotate (xyz 0 0 0)) in its library and update the board from it",
+   "met": 0,
+   "met_fit": 1,
+   "pads": 2,
+   "cover": 0.0,
+   "cover_fit": 1.0,
+   "unmet_pads": [
+    "1",
+    "2"
+   ],
+   "shift_mm": [
+    -2.25,
+    0.0
+   ],
+   "turn_deg": 0,
+   "fit": {
+    "offset": [
+     -2.25,
+     0.0,
+     0.0
+    ],
+    "rotate": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "check": "check_testpoints",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/+3V3",
+   "refs": [],
+   "msg": "power net /+3V3 has no probe-able access point (no test point, open pad or untented via of 0.5 mm or more on either side): bring-up and test can't reach it. Add a test point",
+   "source": "check_testpoints",
+   "items": [
+    {
+     "msg": "power net /+3V3 has no probe-able access point (no test point, open pad or untented via of 0.5 mm or more on either side): bring-up and test can't reach it. Add a test point",
+     "pos": null
+    }
+   ],
+   "kind": "tp_rail_no_access"
+  },
+  {
+   "check": "check_testpoints",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/+5V",
+   "refs": [],
+   "msg": "power net /+5V has no probe-able access point (no test point, open pad or untented via of 0.5 mm or more on either side): bring-up and test can't reach it. Add a test point",
+   "source": "check_testpoints",
+   "items": [
+    {
+     "msg": "power net /+5V has no probe-able access point (no test point, open pad or untented via of 0.5 mm or more on either side): bring-up and test can't reach it. Add a test point",
+     "pos": null
+    }
+   ],
+   "kind": "tp_rail_no_access"
+  },
+  {
+   "check": "fp_verify",
+   "severity": "warning",
+   "pos": [
+    119.365,
+    140.2
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "U1"
+   ],
+   "msg": "pads numbered clockwise seen from the top (round the outline: 2, 1, 3): top-view numbers run counter-clockwise from pin 1, so this looks numbered from the datasheet's bottom view; if the part really numbers clockwise (Bosch's LGA-8), say so in its record: land_pattern.numbering: cw_top",
+   "source": "check.fp_verify",
+   "items": [
+    {
+     "msg": "pads numbered clockwise seen from the top (round the outline: 2, 1, 3): top-view numbers run counter-clockwise from pin 1, so this looks numbered from the datasheet's bottom view; if the part really numbers clockwise (Bosch's LGA-8), say so in its record: land_pattern.numbering: cw_top",
+     "pos": [
+      1.36,
+      1.5
+     ]
+    }
+   ],
+   "kind": "pad_numbering_direction",
+   "pads": [
+    "2",
+    "1",
+    "3"
+   ],
+   "direction": "cw",
+   "expected": "ccw",
+   "footprint": "aiee:SOT-89-3_L4.5-W2.5-P1.50-LS4.2-BR",
+   "side": "top"
+  },
+  {
+   "check": "mlcc_dcbias",
+   "severity": "info",
+   "pos": null,
+   "layer": null,
+   "net": "/+12",
+   "refs": [
+    "C2"
+   ],
+   "msg": "C2 (10u 25V, 1206 X5R assumed) at 16 V keeps about 46%: 4.61 uF typical, 3.36 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+   "source": "mlcc_dcbias",
+   "items": [
+    {
+     "msg": "C2 (10u 25V, 1206 X5R assumed) at 16 V keeps about 46%: 4.61 uF typical, 3.36 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+     "pos": null
+    }
+   ],
+   "kind": "cap_dc_bias_low",
+   "c_nom": 9.999999999999999e-06,
+   "c_eff": 4.609396548615442e-06,
+   "c_eff_low": 3.3597369035879128e-06,
+   "vdc": 16.0
+  },
+  {
+   "check": "mlcc_dcbias",
+   "severity": "info",
+   "pos": null,
+   "layer": null,
+   "net": "/+12",
+   "refs": [
+    "C3"
+   ],
+   "msg": "C3 (1u, 0603 X5R assumed) at 16 V keeps about 40%: 403 nF typical, 286 nF low (generic curve) (generic 50 % screen, no floor judged here)",
+   "source": "mlcc_dcbias",
+   "items": [
+    {
+     "msg": "C3 (1u, 0603 X5R assumed) at 16 V keeps about 40%: 403 nF typical, 286 nF low (generic curve) (generic 50 % screen, no floor judged here)",
+     "pos": null
+    }
+   ],
+   "kind": "cap_dc_bias_low",
+   "c_nom": 1e-06,
+   "c_eff": 4.033412887828164e-07,
+   "c_eff_low": 2.857142857142858e-07,
+   "vdc": 16.0
+  },
+  {
+   "check": "mlcc_dcbias",
+   "severity": "info",
+   "pos": null,
+   "layer": null,
+   "net": "/+12",
+   "refs": [
+    "C9"
+   ],
+   "msg": "C9 (10u 25V, 1206 X5R assumed) at 16 V keeps about 46%: 4.61 uF typical, 3.36 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+   "source": "mlcc_dcbias",
+   "items": [
+    {
+     "msg": "C9 (10u 25V, 1206 X5R assumed) at 16 V keeps about 46%: 4.61 uF typical, 3.36 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+     "pos": null
+    }
+   ],
+   "kind": "cap_dc_bias_low",
+   "c_nom": 9.999999999999999e-06,
+   "c_eff": 4.609396548615442e-06,
+   "c_eff_low": 3.3597369035879128e-06,
+   "vdc": 16.0
+  },
+  {
+   "check": "mlcc_dcbias",
+   "severity": "info",
+   "pos": null,
+   "layer": null,
+   "net": "/+12",
+   "refs": [
+    "C45"
+   ],
+   "msg": "C45 (10u 25V, 1206 X5R assumed) at 16 V keeps about 46%: 4.61 uF typical, 3.36 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+   "source": "mlcc_dcbias",
+   "items": [
+    {
+     "msg": "C45 (10u 25V, 1206 X5R assumed) at 16 V keeps about 46%: 4.61 uF typical, 3.36 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+     "pos": null
+    }
+   ],
+   "kind": "cap_dc_bias_low",
+   "c_nom": 9.999999999999999e-06,
+   "c_eff": 4.609396548615442e-06,
+   "c_eff_low": 3.3597369035879128e-06,
+   "vdc": 16.0
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/+3V3",
+   "refs": [
+    "U7",
+    "U8"
+   ],
+   "msg": "net '/+3V3' feeds power_in pins (U7.8, U8.8) but is not declared in constraints power[]/voltages[]",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "net '/+3V3' feeds power_in pins (U7.8, U8.8) but is not declared in constraints power[]/voltages[]",
+     "pos": null
+    }
+   ],
+   "kind": "power_undeclared"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/+5V",
+   "refs": [
+    "U10",
+    "U4"
+   ],
+   "msg": "net '/+5V' feeds power_in pins (U10.5, U4.5) but is not declared in constraints power[]/voltages[]",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "net '/+5V' feeds power_in pins (U10.5, U4.5) but is not declared in constraints power[]/voltages[]",
+     "pos": null
+    }
+   ],
+   "kind": "power_undeclared"
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/GND",
+   "refs": [
+    "U5"
+   ],
+   "msg": "U5 (TLC2272A) has a pin whose role doesn't fit its net: VDD-GND (pin 4, a supply pin) on '/GND'. A ground pin on a supply rail or a supply pin on ground shorts the rail through the part or leaves it unpowered; check the symbol's pin map and the wiring against the datasheet",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "U5 (TLC2272A) has a pin whose role doesn't fit its net: VDD-GND (pin 4, a supply pin) on '/GND'. A ground pin on a supply rail or a supply pin on ground shorts the rail through the part or leaves it unpowered; check the symbol's pin map and the wiring against the datasheet",
+     "pos": null
+    }
+   ],
+   "kind": "pin_role_net",
+   "pins": [
+    {
+     "pin": "4",
+     "function": "VDD-GND",
+     "role": "supply",
+     "net": "/GND"
+    }
+   ]
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T08:16:03+00:00",
+ "input": "kicad/neutron.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:806b0026aaf8a07d13ddab685dda8143adea681dad3fde8fbc72916b0a02e61b",
+ "netlist": {
+  "source": "given",
+  "path": "kicad/neutron.net"
+ }
+}

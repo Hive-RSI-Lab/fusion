@@ -1,0 +1,148 @@
+* u403_drive: UCC27517 (U403) Q3 gate drive, arm then trip (tran).
+* source netlist: kicad/coil-driver.net, loop sheet. U403.1 VDD = +12V,
+*   U403.2 GND, U403.3 IN+ = /ARMED, U403.4 IN- = GND, U403.5 OUT = /loop/Q3_DRV.
+*   /ARMED = U506.5 (74LVC1G74 Q), R417.1, R545.1, Q404.1. /loop/Q3_DRV =
+*   R418.1. /Q3G = R418.2, R419.1, R530.1, J603.3. /safety/SWS_DIV = R530.2,
+*   R531.1, R532.1. /safety/ARM_LED = R545.2, D510.1.
+* rename map (sim_run --fragment): +12V -> P12V, /ARMED -> N_ARMED,
+*   /loop/Q3_DRV -> N_LOOP_Q3_DRV, /Q3G -> N_Q3G, /safety/SWS_DIV ->
+*   N_SAFETY_SWS_DIV, /safety/ARM_LED -> N_SAFETY_ARM_LED, GND -> 0.
+*   Suffix _a / _b = bench instance. q3gi/q3gx/q3s/q3d are off-board Q3 nodes.
+* covers: U403 R417 R418 R419 C404 C405
+* design intent (design/calcs.d/loop.yaml loop-q3-drive, blocks.md): ARMED
+*   high turns Q3 on through R418 10 ohm; a trip (latch Q low) turns Q3 off.
+*   Calc: t_sw 417 ns, i_peak 0.96 A, peak <= 2 A (half the 4 A rating).
+*   This bench checks: turn-off time ARMED edge -> Q3 VGS below 2.5 V
+*   (VGS(th) min of IXTH80N075L2) under 1 us; peak OUT current under 2 A;
+*   no shoot-through (pull-up current during turn-off under 10 mA); no
+*   re-turn-on of Q3 by drain dv/dt through Cgd (VGS stays under 1 V);
+*   VDD droop at the pin.
+*   a: Q3 as the brief's ~10 nF gate. b: Qg 200 nC ASSUMED (calc) as 18 nF
+*   Cgs + 2 nF Cgd, with a slow 5 us ARMED fall (chatter check: the 1.0 V
+*   input hysteresis must give one clean transition).
+*   Q3 source held at 0.2 V above GND (largest VGS, slowest turn-off of the
+*   0.2-3.4 V range in loop.yaml).
+* model provenance: UCC27517 behavioural, agent-authored, numbers from
+*   parts/datasheets/C99395.pdf p6-7 (checked): VIN_H 2.2 V typ, VIN_L 1.2 V
+*   typ (1.0 V hyst); ROL 1.0 ohm max (used: slowest turn-off); ROH 5 ohm typ,
+*   but the hybrid pull-up sources 4 A peak at 12 V, so the pull-up uses 1.5
+*   ohm (largest peak current, UNVERIFIED effective value); tD 23 ns max.
+*   The output stage is a break-before-make pair: pull-down conducts for an
+*   internal state above 0.6, pull-up below 0.4. UVLO not modelled.
+*   74LVC1G74 output 25 ohm (UNVERIFIED). D510 LED generic (IS 1e-20 N 1.8).
+*   Q404 2N7002 gate 30 pF (UNVERIFIED). Cable J603 -> Q3 200 nH (UNVERIFIED),
+*   Q3 internal Rg 1.5 ohm (UNVERIFIED). Q3 drain dv/dt: a fixed 0 -> 5 V
+*   ramp in 100 ns starting just after VGS passes 2.5 V (crude, faster and
+*   larger than expected for a 3.2 V cell; UNVERIFIED); vgs_post_x is the
+*   max VGS after that, so a dv/dt re-turn-on shows there.
+* calibration (agent runs on copies, reverted): board values t_off_a 249 ns,
+*   t_off_b 425 ns, peak OUT 0.76 / -0.83 A, ish ~12 nA. Seed: output stage
+*   thresholds overlapped (lo=0.7 hi=0.3): ish_a 4.75 A (trips). No second
+*   OUT crossing of 6 V on the slow edge (checked with fall=2/rise=2: none).
+.options savecurrents
+.subckt UCC vdd in out gnd ov lo=0.4 hi=0.6
+Cin in gnd 2p
+Rin in gnd 10meg
+Vref ref1 gnd DC 1
+Rl ref1 nl 1k
+Sin nl gnd in gnd SWIN
+Rd nl nd 1k
+Cd nd gnd 33p
+* pull-down conducts for nd > hi, pull-up for nd < lo (break-before-make)
+Vpu vdd vddi DC 0
+Bpu vddi out I=v(vddi,out)/1.5*max(0,min(1,(lo-v(nd))*10))
+Vpd out outn DC 0
+Bpd outn gnd I=v(outn,gnd)/1.0*max(0,min(1,(v(nd)-hi)*10))
+Rq vdd gnd 40k
+* ov = min(pull-up, pull-down current): > 0 only when both conduct
+Bov ov gnd V=min(i(Vpu),i(Vpd))
+.model SWIN SW(RON=1 ROFF=1e9 VT=1.7 VH=0.5)
+.ends
+*
+* supply: +12V boost output, 0.2 ohm source
+VP12 p12s 0 DC 12
+RP12 p12s p12 0.2
+* C404 100 nF and C405 1 uF at U403 VDD
+C404 p12 0 100n
+C405 p12 0 1u
+*
+* ---------- instance a: fast latch edge, 10 nF Q3 gate ----------
+* latch Q: arm at 10 us, trip at 40 us
+VLATa lata 0 PULSE(0 3.3 10u 2n 2n 30u 100u)
+RLATa lata n_armed_a 25
+R417a n_armed_a 0 10k
+CQ404a n_armed_a 0 30p
+R545a n_armed_a n_safety_arm_led_a 330
+D510a n_safety_arm_led_a 0 DLED
+XU403a p12 n_armed_a dro_a 0 ov_a UCC
+* OUT current ammeter (U403 pin 5 -> R418)
+VIOa dro_a n_loop_q3_drv_a DC 0
+R418a n_loop_q3_drv_a n_q3g_a 10
+R419a n_q3g_a 0 10k
+R530a n_q3g_a n_safety_sws_div_a 30k
+R531a n_safety_sws_div_a 0 10k
+LCABa n_q3g_a q3gi_a 200n
+RGa q3gi_a q3gx_a 1.5
+CGSa q3gx_a q3s_a 10n
+CGDa q3gx_a q3d_a 0.5n
+VQ3Sa q3s_a 0 DC 0.2
+* Q3 VGS probe
+BVGSa vgs_a 0 V=v(q3gx_a)-v(q3s_a)
+VQ3Da q3d_a 0 PWL(0 0 40.3u 0 40.4u 5)
+*
+* ---------- instance b: slow latch edge, Qg 200 nC Q3 gate ----------
+VLATb latb 0 PWL(0 0 10u 0 10.002u 3.3 40u 3.3 45u 0)
+RLATb latb n_armed_b 25
+R417b n_armed_b 0 10k
+CQ404b n_armed_b 0 30p
+R545b n_armed_b n_safety_arm_led_b 330
+D510b n_safety_arm_led_b 0 DLED
+XU403b p12b n_armed_b dro_b 0 ov_b UCC
+VIOb dro_b n_loop_q3_drv_b DC 0
+VP12b p12bs 0 DC 12
+RP12b p12bs p12b 0.2
+C404b p12b 0 100n
+C405b p12b 0 1u
+R418b n_loop_q3_drv_b n_q3g_b 10
+R419b n_q3g_b 0 10k
+R530b n_q3g_b n_safety_sws_div_b 30k
+R531b n_safety_sws_div_b 0 10k
+LCABb n_q3g_b q3gi_b 200n
+RGb q3gi_b q3gx_b 1.5
+CGSb q3gx_b q3s_b 18n
+CGDb q3gx_b q3d_b 2n
+VQ3Sb q3s_b 0 DC 0.2
+* Q3 VGS probe
+BVGSb vgs_b 0 V=v(q3gx_b)-v(q3s_b)
+* drain ramp starts just after b's VGS passes 2.5 V (43.62 us)
+VQ3Db q3d_b 0 PWL(0 0 43.65u 0 43.75u 5)
+.model DLED D(IS=1e-20 N=1.8)
+*
+.tran 1n 70u 0 1n
+* a: turn-on and turn-off
+.meas tran a_arm when v(n_armed_a)=1.65 rise=1
+.meas tran a_on when v(vgs_a)=10 rise=1
+.meas tran t_on_a param='a_on-a_arm'
+.meas tran a_trip when v(n_armed_a)=1.65 fall=1
+.meas tran a_off when v(vgs_a)=2.5 fall=1
+.meas tran t_off_a param='a_off-a_trip'
+.meas tran ipk_src_a max i(vioa) from=9u to=39u
+.meas tran ipk_snk_a min i(vioa) from=39u to=70u
+.meas tran ish_a max v(ov_a) from=1u to=70u
+.meas tran vgs_post_a max v(vgs_a) from=40.5u to=70u
+.meas tran vdd_min_a min v(p12) from=9u to=70u
+.meas tran vgs_on_a find v(vgs_a) at=39u
+.meas tran v_armed_hi find v(n_armed_a) at=39u
+* b: Qg 200 nC, slow trip edge
+.meas tran b_trip when v(n_armed_b)=1.2 fall=1
+.meas tran b_off when v(vgs_b)=2.5 fall=1
+.meas tran t_off_b param='b_off-b_trip'
+.meas tran b_arm when v(n_armed_b)=1.65 rise=1
+.meas tran b_on when v(vgs_b)=10 rise=1
+.meas tran t_on_b param='b_on-b_arm'
+.meas tran ipk_src_b max i(viob) from=9u to=39u
+.meas tran ipk_snk_b min i(viob) from=40u to=70u
+.meas tran ish_b max v(ov_b) from=1u to=70u
+.meas tran vgs_post_b max v(vgs_b) from=43.9u to=70u
+.meas tran vdd_min_b min v(p12b) from=9u to=70u
+.end

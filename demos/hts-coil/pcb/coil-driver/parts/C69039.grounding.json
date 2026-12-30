@@ -1,0 +1,972 @@
+{
+ "script": "datasheet_extract",
+ "status": "extracted",
+ "source_pdf": "parts/datasheets/C69039.pdf",
+ "lcsc": "C69039",
+ "n_pages": 37,
+ "text_chars": 65485,
+ "pages_trimmed": 10,
+ "text_by_page": [
+  {
+   "page": 0,
+   "first_line": "200",
+   "chars": 2191
+  },
+  {
+   "page": 1,
+   "text": "2\nREF3312, REF3318, REF3320, REF3325, REF3330, REF3333\nSBOS392G \u2013 AUGUST 2007 \u2013 REVISED DECEMBER 2016 www.ti.com\nProduct Folder Links: REF3312 REF3318 REF3320 REF3325 REF3330 REF3333\nSubmit Documentation Feedback Copyright \u00a9 2007\u20132016, Texas Instruments Incorporated\nTable of Contents\n1 Features .................................................................. 1\n2 Applications ........................................................... 1\n3 Description ............................................................. 1\n4 Revision History..................................................... 2\n5 Device Comparison ............................................... 4\n6 Pin Configuration and Functions ......................... 4\n7 Specifications......................................................... 5\n7.1 Absolute Maximum Ratings ...................................... 5\n7.2 ESD Ratings.............................................................. 5\n7.3 Recommended Operating Conditions....................... 5\n7.4 Thermal Information .................................................. 5\n7.5 Electrical Characteristics........................................... 6\n7.6 Typical Characteristics .............................................. 8\n8 Parameter Measurement Information ................ 10\n8.1 Thermal Hysteresis ................................................. 10\n9 Detailed Description ............................................ 11\n9.1 Overview ................................................................. 11\n9.2 Functional Block Diagram ....................................... 11\n9.3 Feature Description................................................. 11\n9.4 Device Functional Modes........................................ 12\n10 Applications and Implementation...................... 13\n10.1 Application Information.......................................... 13\n10.2 Typical Applications .............................................. 13\n11 Power-Supply Recommendations ..................... 18\n12 Layout................................................................... 19\n12.1 Layout Guidelines ................................................. 19\n12.2 Layout Example .................................................... 19\n13 Device and Documentation Support ................. 20\n13.1 Documentation Support ........................................ 20\n13.2 Related Links ........................................................ 20\n13.3 Receiving Notification of Documentation Updates 20\n13.4 Community Resources.......................................... 20\n13.5 Trademarks ........................................................... 20\n13.6 Electrostatic Discharge Caution ............................ 20\n13.7 Glossary ................................................................ 21\n14 Mechanical, Packaging, and Orderable\nInformation ........................................................... 21\n4 Revision History\nNOTE: Page numbers for previous revisions may differ from page numbers in the current version.\nChanges from Revision F (November 2016) to Revision G Page\n\u2022 Added Long-term stability parameter and associated footnote to REF33xx section of Electrical Characteristics table ........ 6\nChanges from Revision E (October 2014) to Revision F Page\n\u2022 Changed minimum supply voltage value in second paragraph of Description section ......................................................... 1\n\u2022 Changed Device Information table ........................................................................................................................................ 1\n\u2022 Changed ESD Ratings table: changed title and format, moved Tstg parameter to Absolute Maximum Ratings table .......... 5\n\u2022 Changed supply voltage value in footnote of Recommended Operating Conditions table .................................................... 5\n\u2022 Changed supply voltage value in footnote 1 of Electrical Characteristics table .................................................................... 6\n\u2022 Changed minimum supply voltage value in Device Functional Modes section ................................................................... 12\n\u2022 Changed minimum supply voltage value in Power-Supply Recommendations section ...................................................... 18\nChanges from Revision D (June 2014) to Revision E Page\n\u2022 Added REF3325 UQFN package to data sheet ..................................................................................................................... 1\n\u2022 Added note to Applications and Implementation section...................................................................................................... 13\nChanges from Revision C (March 2014) to Revision D Page\n\u2022 Added note to Recommended Operating Conditions............................................................................................................. 5\n\u2022 Moved Thermal Hysteresis section to Parameter Measurement Information section.......................................................... 10\n\u2022 Changed Applications and Implementation section to latest standard; added new sections .............................................. 13"
+  },
+  {
+   "page": 2,
+   "text": "3\nREF3312, REF3318, REF3320, REF3325, REF3330, REF3333\nwww.ti.com SBOS392G \u2013 AUGUST 2007 \u2013 REVISED DECEMBER 2016\nProduct Folder Links: REF3312 REF3318 REF3320 REF3325 REF3330 REF3333\nSubmit Documentation FeedbackCopyright \u00a9 2007\u20132016, Texas Instruments Incorporated\nChanges from Revision B (February 2014) to Revision C Page\n\u2022 Changed Recommended Operating Conditions supply input voltage range maximum value from 55 to 5.5........................ 5\nChanges from Revision A (September 2007) to Revision B Page\n\u2022 Changed document format to meet latest data sheet standards; added new sections and moved existing sections........... 1\n\u2022 Moved package figures from front page to Pin Configuration and Functions ........................................................................ 1\n\u2022 Added new figures to front page ........................................................................................................................................... 1\n\u2022 Deleted Ordering Information table; see Package Option Addendum for most current ordering information........................ 4\n\u2022 Added RSE pin configuration ................................................................................................................................................. 4\n\u2022 Added Thermal Information table ........................................................................................................................................... 5\n\u2022 Deleted Thermal Resistance parameter in Electrical Characteristics; see new Thermal Information table........................... 7"
+  },
+  {
+   "page": 3,
+   "text": "NC\nNC\nIN\n6\n5\n4\nNC\nNC\nNC\n1\n2\n3\n8\n7\nOUT\nGND\n1IN\n2OUT\n3 GND\n4\nREF3312, REF3318, REF3320, REF3325, REF3330, REF3333\nSBOS392G \u2013 AUGUST 2007 \u2013 REVISED DECEMBER 2016 www.ti.com\nProduct Folder Links: REF3312 REF3318 REF3320 REF3325 REF3330 REF3333\nSubmit Documentation Feedback Copyright \u00a9 2007\u20132016, Texas Instruments Incorporated\n5 Device Comparison\nPRODUCT DESCRIPTION\nREF3312 1.25 V\nREF3318 1.8 V\nREF3320 2.048 V\nREF3325 2.5 V\nREF3330 3.0 V\nREF3333 3.3 V\n6 Pin Configuration and Functions\nREF3312, REF3318, REF3320, REF3325, REF3330, REF3333\nDBZ Package and DCK Package\nSOT-23-3, SC70-3\n(Top View)\nREF3312, REF3318, REF3320, REF3325, REF3330, REF3333\nRSE Package\nUQFN-8\n(Top View)\nPin Functions\nPIN\nDESCRIPTIONNAME DBZ, DCK RSE\nGND 3 4 Ground\nIN 1 5 Input supply voltage\nNC \u2014 1, 2, 3, 6, 7 Not connected\nOUT 2 8 Output voltage"
+  },
+  {
+   "page": 4,
+   "text": "5\nREF3312, REF3318, REF3320, REF3325, REF3330, REF3333\nwww.ti.com SBOS392G \u2013 AUGUST 2007 \u2013 REVISED DECEMBER 2016\nProduct Folder Links: REF3312 REF3318 REF3320 REF3325 REF3330 REF3333\nSubmit Documentation FeedbackCopyright \u00a9 2007\u20132016, Texas Instruments Incorporated\n(1) Stresses beyond those listed under Absolute Maximum Ratings may cause permanent damage to the device. These are stress ratings\nonly, which do not imply functional operation of the device at these or any other conditions beyond those indicated under Recommended\nOperating Conditions. Exposure to absolute-maximum-rated conditions for extended periods may affect device reliability.\n(2) See the Power-Supply Recommendations section of this data sheet.\n7 Specifications\n7.1 Absolute Maximum Ratings\nover operating free-air temperature range (unless otherwise noted). (1)\nMIN MAX UNIT\nVoltage\nInput voltage 7.5\nV\nOutput voltage 5\nCurrent Output short-circuit, ISC (2) 180 mA\nTemperature\nOperating \u201350 150\n\u00b0CJunction, TJ 150\nStorage, Tstg \u201365 150\n(1) JEDEC document JEP155 states that 500-V HBM allows safe manufacturing with a standard ESD control process.\n(2) JEDEC document JEP157 states that 250-V CDM allows safe manufacturing with a standard ESD control process.\n7.2 ESD Ratings\nVALUE UNIT\nV(ESD) Electrostatic discharge\nHuman body model (HBM), per ANSI/ESDA/JEDEC JS-001 (1) \u00b14000\nVCharged device model (CDM), per JEDEC specification JESD22-C101 (2) \u00b11000\nMachine model (MM) \u00b1200\n(1) The minimum supply voltage for the REF3312 is 1.7 V.\n7.3 Recommended Operating Conditions\nover operating free-air temperature range (unless otherwise noted).\nMIN NOM MAX UNIT\nVIN Supply input voltage (1) VOUT + 0.2 5.5 V\nIOUT Output current range \u201330 30 mA\n(1) For more information about traditional and new thermal metrics, see the Semiconductor and IC Package Thermal Metrics application\nreport.\n7.4 Thermal Information\nTHERMAL METRIC (1)\nREF33xx REF3325,\nREF3330\nUNITDCK (SC70) DBZ (SOT-23) RSE (UQFN)\n3 PINS 3 PINS 8 PINS\nR\u03b8JA Junction-to-ambient thermal resistance 279.7 313.1 61.2 \u00b0C/W\nR\u03b8JC(top) Junction-to-case (top) thermal resistance 136.3 144.0 32.6 \u00b0C/W\nR\u03b8JB Junction-to-board thermal resistance 56.9 109.3 16.0 \u00b0C/W\n\u03c8JT Junction-to-top characterization parameter 11.0 18.2 1.3 \u00b0C/W\n\u03c8JB Junction-to-board characterization parameter 56.1 107.9 16.0 \u00b0C/W\nR\u03b8JC(bot) Junction-to-case (bottom) thermal resistance N/A N/A N/A \u00b0C/W"
+  },
+  {
+   "page": 5,
+   "first_line": "6",
+   "chars": 2128
+  },
+  {
+   "page": 6,
+   "first_line": "7",
+   "chars": 662
+  },
+  {
+   "page": 7,
+   "first_line": "7",
+   "chars": 1385
+  },
+  {
+   "page": 8,
+   "first_line": "20 V/div",
+   "chars": 1177
+  },
+  {
+   "page": 9,
+   "first_line": "PRE POST 6",
+   "chars": 1547
+  },
+  {
+   "page": 10,
+   "text": "1V/div\nTime\u25a1(400 s/div)/c109\nVIN 0.1 F/c109\n1 F/c109\n10 F/c109\nVIN\nREF33xx\nGND\nVOUT\n1.2VBandgap\nREF33xx\nVIN\nVOUT VOUT\nVIN\nCBYPASS\n1 F\u25a1to\u25a110 F\n(recommended)\n/c109 /c109\nCL\n0.1 F\u25a1to\u25a110 F/c109 /c109\nGND\n11\nREF3312, REF3318, REF3320, REF3325, REF3330, REF3333\nwww.ti.com SBOS392G \u2013 AUGUST 2007 \u2013 REVISED DECEMBER 2016\nProduct Folder Links: REF3312 REF3318 REF3320 REF3325 REF3330 REF3333\nSubmit Documentation FeedbackCopyright \u00a9 2007\u20132016, Texas Instruments Incorporated\n9 Detailed Description\n9.1 Overview\nThe REF33xx is a family of low-power, precision band-gap voltage references that are specifically designed for\nextremely low dropout, excellent initial voltage accuracy with a high output current. A simplified block diagram of\nthe REF33xx is shown in the Functional Block Diagram section. Figure 17 shows the typical connections for the\nREF33xx. A supply bypass capacitor ranging between 1 \u03bcF to 10 \u03bcF is recommended. The total capacitive load\nat the output must be between 0.1 \u03bcF to 10 \u03bcF to ensure output stability.\nFigure 17. Basic Connections\n9.2 Functional Block Diagram\n9.3 Feature Description\n9.3.1 Start-Up Time\nThe REF33xx features an advanced start-up circuit. Start-up time is almost independent of load (with a 0.1-\u03bcF to\n10-\u03bcF load). Upon startup, the current boost circuit forces the output voltage. When the preset voltage is\nreached, the REF33xx switches to the second stage of output circuitry to precisely set the output voltage.\nFigure 18 shows the start-up time of the REF3325 for three different capacitive loads. In all three cases, the\noutput voltage settles within 2 ms.\nFigure 18. Start-Up Time"
+  },
+  {
+   "page": 11,
+   "text": "J A D JAT T P R T \u000e \u0098\n6OUTMAX OUTMIN\nOUT\nV VDrift 10 (ppm)V Temperature Range\n/c230 /c246 /c45/c61 /c215 /c231 /c247 /c215/c232 /c248\n12\nREF3312, REF3318, REF3320, REF3325, REF3330, REF3333\nSBOS392G \u2013 AUGUST 2007 \u2013 REVISED DECEMBER 2016 www.ti.com\nProduct Folder Links: REF3312 REF3318 REF3320 REF3325 REF3330 REF3333\nSubmit Documentation Feedback Copyright \u00a9 2007\u20132016, Texas Instruments Incorporated\nFeature Description (continued)\n9.3.2 Low Temperature Drift\nThe REF33xx is designed for minimal drift error, defined as the change in output voltage over temperature. The\ndrift is calculated using the box method, as described in Equation 2:\n(2)\n9.3.3 Power Dissipation\nThe REF33xx family is specified to deliver current loads of \u00b15 mA over the specified input voltage range. The\ntemperature of the device increases according to Equation 3:\nwhere\n\u2022 TJ = junction temperature (\u00b0C).\n\u2022 TA = ambient temperature (\u00b0C).\n\u2022 PD = power dissipation (W) = VIN \u00d7 IQ + (VIN \u2013 VOUT) IOUT.\n\u2022 R\u03b8JA = Junction-to-ambient thermal resistance (\u00b0C/W). (3)\nThe REF33xx junction temperature must not exceed the absolute maximum rating of 150\u00b0C.\n9.3.4 Noise Performance\nTypical 0.1-Hz to 10-Hz voltage noise for each member of the REF33xx family is specified in the Electrical\nCharacteristics table. The noise voltage increases with output voltage and operating temperature. Use additional\nfiltering to improve output noise levels. Give special attention to ensure that the output impedance does not\ndegrade output voltage accuracy.\n9.4 Device Functional Modes\nThe REF33xx is powered on when the voltage on the IN pin is greater than VOUT + 0.2 V, except for the\nREF3312, where the minimum supply voltage is 1.7 V. The maximum input voltage for the REF33xx is 5.5 V.\nUse a supply bypass capacitor ranging between 1 \u03bcF to 10 \u03bcF. The total capacitive load at the output must be\nbetween 0.1 \u03bcF to 10 \u03bcF to ensure output stability."
+  },
+  {
+   "page": 12,
+   "text": "VIN\nREF3312\nR1\n100 k\r\nR3\n20 k\r\nC1\n0.15 \u0085F\nR4\n100 k\r\nR5\n10 k\r\nSD_16\n\b\u00fb-ADC\nR8\n1 k\r\nR2\n20 k\r\nIN OUT\n+1.25 V\n_\n\u00b15 V\n+1.25 V\nREF3330\nIN OUT\n3.0 V3.3 V\n+3.0 V\nR6\n47 k\r 0.625 V\n+\nC2\n47 \u0085F\n+3.0 V\n3.3 V\nVOUT\nIN+\nIN\u00b1\nVREF\nMSP430F2013 LaunchPad\nJ1.2/A1+\nJ1.3/A1\u00b1\nJ1.5/VREF\nOPA317+\n\u00b1\nR7\n47 k\r\n+\n13\nREF3312, REF3318, REF3320, REF3325, REF3330, REF3333\nwww.ti.com SBOS392G \u2013 AUGUST 2007 \u2013 REVISED DECEMBER 2016\nProduct Folder Links: REF3312 REF3318 REF3320 REF3325 REF3330 REF3333\nSubmit Documentation FeedbackCopyright \u00a9 2007\u20132016, Texas Instruments Incorporated\n10 Applications and Implementation\nNOTE\nInformation in the following applications sections is not part of the TI component\nspecification, and TI does not warrant its accuracy or completeness. TI\u2019s customers are\nresponsible for determining suitability of components for their purposes. Customers should\nvalidate and test their design implementation to confirm system functionality.\n10.1 Application Information\nThe REF33xx is a family of low-power, precision band-gap voltage references that are specifically designed for\nextremely low dropout, excellent initial voltage accuracy with a high output current. The extremely small size of\nthe SC70-3, SOT-23-3, and UQFN-8 make these references very attractive for space-constrained applications.\nThe following section describes one common application.\n10.2 Typical Applications\n10.2.1 REF3312 in a Bipolar Signal-Chain Configuration\nThe circuit in Figure 19 consists of a low-power reference and conditioning circuit. This circuit attenuates and\nlevel-shifts a bipolar input voltage within the proper input range of a single-supply, low-power, 16-bit \u0394\u03a3 analog-\nto-digital converter (ADC), such as the one inside the MSP430 (or other similar single-supply ADCs). Precision\nreference circuits are used to level-shift the input signal, provide the ADC reference voltage, and create a well-\nregulated supply voltage for the low-power analog circuitry. A low-power, zero-drift op amp circuit is used to\nattenuate and level-shift the input signal.\nFigure 19. Bipolar Signal-Chain Configuration"
+  },
+  {
+   "page": 13,
+   "text": "\u000b \f \u000b \f ||3 2 3 REF\nDIFF REF IN\n2 3 1\nR R R VV A1+ A1 V V R R R 2\n\u00a7 \u00b7 \u00a7 \u00b7  \u0010 \u0010  \u000e \u0010 \u00a8 \u00b8 \u00a8 \u00b8 \u000e \u00a9 \u00b9 \u00a9 \u00b9 \n2\n2 2 2 2\n5\n2 2 2\nR R R RR R R 2 R 2\n\u00a7 \u00b7 \u0098   \u00a8 \u00b8 \u000e \u0098 \u00a9 \u00b9 \n3REF\nREF\n2 3 \nRVA1 V 2 R R\n\u00a7 \u00b7 \u000e   \u00a8 \u00b8 \u000e\u00a9 \u00b9 \n7 REF\nREF\n6 7 \nR V A1 V R R 2\n\u00a7 \u00b7 \u0010   \u00a8 \u00b8 \u000e\u00a9 \u00b9 \n||3 2 3\nREF IN\n2 3 1\nR R RA1 V V R R R\n\u00a7 \u00b7 \u00a7 \u00b7 \u000e  \u000e\u00a8 \u00b8 \u00a8 \u00b8 \u000e \u00a9 \u00b9 \u00a9 \u00b9 \n14\nREF3312, REF3318, REF3320, REF3325, REF3330, REF3333\nSBOS392G \u2013 AUGUST 2007 \u2013 REVISED DECEMBER 2016 www.ti.com\nProduct Folder Links: REF3312 REF3318 REF3320 REF3325 REF3330 REF3333\nSubmit Documentation Feedback Copyright \u00a9 2007\u20132016, Texas Instruments Incorporated\nTypical Applications (continued)\n10.2.1.1 Design Requirements\nThe design requirements are as follows:\n\u2022 Supply voltage: 3.3 V\n\u2022 Maximum input voltage: \u00b16 V\n\u2022 Specified input voltage: \u00b15 V\n\u2022 ADC reference voltage: 1.25 V\n10.2.1.2 Detailed Design Procedure\nFigure 19 depicts a simplified schematic for this design showing the MSP430 ADC inputs and full input\nconditioning circuitry. The ADC is configured for a bipolar measurement where final conversion result is the\ndifferential voltage, VDIFF, between the positive and negative ADC inputs, A1+ and A1\u2013. The bipolar, ground-\nreferenced input signal must be level-shifted and attenuated by the op amp so that the output is biased to VREF /\n2 and has a differential voltage that is within the \u00b1VREF / 2 input range of the ADC. The transfer function for the\nop-amp circuit simplifies to Equation 4.\nwhere\n\u2022 R1 = R4\n\u2022 R5 = R2 || R3 (4)\nThe voltage applied to the negative ADC input, A1\u2013, is based on the resistor divider formed by R6 and R7 and is\nset to VREF / 2 by setting R6 equal to R7, as shown in Equation 5.\n(5)\n10.2.1.2.1 Op Amp Level-Shift Design\nThe ratio of R2, R3, and the VREF voltage determines the voltage on the output of the op amp when the\ndifferential input is 0 V. Select the components so that VOUT is equal to the VREF / 2 voltage when VIN is equal to\n0 V, as shown in Equation 6.\nwhere\n\u2022 VIN = 0 V\n\u2022 R2 = R3 (6)\nSolve for the value of R5 by setting R3 equal to R2 in Equation 4, as shown in Equation 7:\n(7)\n10.2.1.2.2 Differential Input Attenuator Design\nVDIFF is the difference between the two inputs, as shown in Equation 8:\n(8)"
+  },
+  {
+   "page": 14,
+   "text": "_3dB A1\n6\n2\n1f R2 C 2S\n\u0010 \u0010  \u00a7 \u00b7 \u0098 \u0098 \u0098\u00a8 \u00b8 \n\u00a9 \u00b9 \n3dB_A1+\n8 1 \n1f 2 R CS\u0010  \u0098 \u0098 \u0098\n2\nDIFF_MAX IN_MAX\n1\nRV V 2 R \n\u00a7 \u00b7  \u00a8 \u00b8 \u0098\u00a9 \u00b9 \n||2 3 \nDIFF_MAX IN_MAX\n1\nR R A1+ V V R\n\u00a7 \u00b7   \u00a8 \u00b8 \n\u00a9 \u00b9 \n||2 3 \nDIFF IN\n1\nR R V V R\n\u00a7 \u00b7  \u00a8 \u00b8 \n\u00a9 \u00b9 \n3 7\nREF REF REF\n2 3 6 7\nR R 1V V VR R R R 2\n\u00a7 \u00b7 \u00a7 \u00b7   \u00a8 \u00b8 \u00a8 \u00b8\u000e \u000e \u00a9 \u00b9 \u00a9 \u00b9\n15\nREF3312, REF3318, REF3320, REF3325, REF3330, REF3333\nwww.ti.com SBOS392G \u2013 AUGUST 2007 \u2013 REVISED DECEMBER 2016\nProduct Folder Links: REF3312 REF3318 REF3320 REF3325 REF3330 REF3333\nSubmit Documentation FeedbackCopyright \u00a9 2007\u20132016, Texas Instruments Incorporated\nTypical Applications (continued)\n(1) Over recommended ranges of supply voltage and operating free-air temperature (unless otherwise noted).\nWhen the ratio of R3 and R2 equals the ratio of R7 and R6, Equation 8 simplifies to Equation 10.\nThat is, if:\n(9)\nThen:\n(10)\nDetermine the ratio of R1, R2, and R3 by setting A1+ equal to the maximum VDIFF for a full-scale positive or\nnegative input voltage, VIN_MAX, as shown in Equation 11:\n(11)\nR2 equals R3; therefore, Equation 11 simplifies to R2 / 2, resulting in Equation 12:\n(12)\n10.2.1.2.3 Input Filtering\nBoth inputs feature first-order, low-pass, antialiasing filters that limit the bandwidth and noise of the input signals\napplied to the ADC. The A1+ filter is formed by R8 and C1 and the equation for the \u20133-dB cutoff frequency is\nshown in Equation 13:\n(13)\nThe A1\u2013 input filter is formed by C2 and the parallel combination of the R6 and R7 resistors, as shown in\nEquation 14:\n(14)\n10.2.1.2.4 Component Selection\n10.2.1.2.4.1 Voltage References\nThe REF33xx series of precision low-power voltage references pair well with the low power consumption of the\nMSP430, while achieving the target accuracy goals. The 16-bit converter in the MSP430F2013 accepts an\nexternal reference voltage from 1 V to 1.5 V with a typical reference input of 1.25 V, as shown in Table 1.\nTable 1. SD16_A, External Reference Input (MSP430F20x3) (1)\nPARAMETER TEST CONDITIONS MIN TYP MAX UNIT\nVREF(I) Input voltage range VCC = 3 V, SD16REFON = 0 1 1.25 1.5 V\nIREF(I) Input current VCC = 3 V, SD16REFON = 0 50 nA\nThe REF3312 provides the desired 1.25-V reference voltage for the MSP430 ADC. The accuracy of the\nREF3312 output, shown in the Electrical Characteristics, directly affects the accuracy of the entire system and\nmust be less than the desired unadjusted error goals. The REF3312 maximum \u00b10.15% initial accuracy\nspecification is equal to the unadjusted error design goal of 0.15%, indicating that most of the error budget in this\ndesign must be devoted to the reference accuracy."
+  },
+  {
+   "page": 15,
+   "first_line": "1",
+   "chars": 3436
+  },
+  {
+   "page": 16,
+   "text": "\u00b110 \n0 \n10 \n20 \n30 \n40 \n\u00b16 \u00b15 \u00b14 \u00b13 \u00b12 \u00b11 0 1 2 3 4 5 6 \nCalibrated Output Error (\u001dV) \nInput Voltage (V) C01\n0.00 \n0.25 \n0.50 \n0.75 \n1.00 \n1.25 \n\u00b16 \u00b15 \u00b14 \u00b13 \u00b12 \u00b11 0 1 2 3 4 5 6 \nOutput Voltage (V) \nInput Voltage (V) C01\n\u00b1150 \n\u00b1125 \n\u00b1100 \n\u00b175 \n\u00b150 \n\u00b125 \n0 \n25 \n50 \n\u00b16 \u00b15 \u00b14 \u00b13 \u00b12 \u00b11 0 1 2 3 4 5 6 \nOutput Voltage Error (\u00b5V) \nInput Voltage (V) C01\n_3dB A1\n6\n2\n1f 0.144 Hz R2 C 2S\n\u0010 \u0010   \u00a7 \u00b7 \u0098 \u0098 \u0098\u00a8 \u00b8 \n\u00a9 \u00b9 \n17\nREF3312, REF3318, REF3320, REF3325, REF3330, REF3333\nwww.ti.com SBOS392G \u2013 AUGUST 2007 \u2013 REVISED DECEMBER 2016\nProduct Folder Links: REF3312 REF3318 REF3320 REF3325 REF3330 REF3333\nSubmit Documentation FeedbackCopyright \u00a9 2007\u20132016, Texas Instruments Incorporated\n(18)\nIn applications that cannot tolerate such a low-frequency cutoff, and therefore a long start-up time, buffer the A1\u2013\ninput with another OPA317 to properly drive the ADC input with a lower-input capacitor.\n10.2.1.2.7 Passive Component Tolerances and Materials\nResistors R1, R2, R3, R4, R5, R6, and R7 directly affect the accuracy of the circuit. To meet the unadjusted\naccuracy goals of 0.2%, the resistors used are 0.1%. Select 0.1% resistors for the construction of the difference\namplifier circuit to provide a common-mode rejection ratio (CMRR) of at least 60 dB.\n10.2.1.3 Application Curves\n10.2.1.3.1 DC Performance\nThe measured dc performance and calculated error of the circuit is shown in Figure 20 and Figure 21,\nrespectively. By applying a two-point gain and offset calibration over the specified \u00b15-V input range, the\ncalibrated error is shown in Figure 22. The uncalibrated results show errors of 138 \u03bcV, or 0.0138%FSR. The\ncalibrated results with a simple two-point calibration show errors under 5 \u03bcV, or 0.0005%FSR, in the specified\ninput range of \u00b15 V.\nFigure 20. Measured DC Transfer Function with \u00b16-V Input Figure 21. Measured Output Error with \u00b16-V Input\nFigure 22. Calibrated Output Error with \u00b16-V Input"
+  },
+  {
+   "page": 17,
+   "text": "\u00b180 \n\u00b160 \n\u00b140 \n\u00b120 \n0 \n1 10 100 1 K 10 K 100 K \nVout (dB) \nFrequency (Hz) C00\n\u00b180 \n\u00b170 \n\u00b160 \n\u00b150 \n\u00b140 \n\u00b130 \n\u00b120 \n\u00b110 \n0 \n1 10 100 1 K 10 K 100 K 1,000 K \nCMRR (dB) \nFrequency (Hz) C00\n18\nREF3312, REF3318, REF3320, REF3325, REF3330, REF3333\nSBOS392G \u2013 AUGUST 2007 \u2013 REVISED DECEMBER 2016 www.ti.com\nProduct Folder Links: REF3312 REF3318 REF3320 REF3325 REF3330 REF3333\nSubmit Documentation Feedback Copyright \u00a9 2007\u20132016, Texas Instruments Incorporated\n10.2.1.3.2 AC Performance\nThe ac transfer function for the attenuation and level-shifting circuit is shown in Figure 23.\nThe low-frequency ac CMRR performance is measured to be 62 dB, as shown in Figure 24.\nFigure 23. Measured AC Transfer Function Figure 24. Measured AC CMRR Results\n11 Power-Supply Recommendations\nThe REF33xx family of voltage references features extremely low dropout voltage, except for the REF3312. The\nREF3312 has a minimum supply requirement of 1.7 V. These references can be operated with a supply 110 mV\nabove the output voltage with a 5-mA load (typical). For loaded conditions, a typical dropout voltage versus load\ngraph is illustrated in Figure 4 of the Typical Characteristics.\nIf the supply voltage connected to the IN pin is rapidly moved when the REF33xx is connected to a capacitive\nload, a reverse voltage can discharge through the OUT pin and into the REF33xx. This voltage does not damage\nthe REF33xx, provided that the voltage is less than or equal to 5 V."
+  },
+  {
+   "page": 18,
+   "text": "C\nC\nOUT\nIN\nREF\nAIN\nMicrocontroller\nADC Input\nREF33xx\nVia to \nGND Plane\nVia to \nInput Power\nGND\nInput Signal\n19\nREF3312, REF3318, REF3320, REF3325, REF3330, REF3333\nwww.ti.com SBOS392G \u2013 AUGUST 2007 \u2013 REVISED DECEMBER 2016\nProduct Folder Links: REF3312 REF3318 REF3320 REF3325 REF3330 REF3333\nSubmit Documentation FeedbackCopyright \u00a9 2007\u20132016, Texas Instruments Incorporated\n12 Layout\n12.1 Layout Guidelines\nFor optimal performance of this design, follow standard printed circuit board (PCB) layout guidelines, including\nproper decoupling close to all integrated circuits and adequate power and ground connections with large copper\npours. Select a PCB size with connectors that connect directly to the MSP430 LaunchPad\u2122 .\nFigure 25 shows an example of a PCB layout for a data acquisition system using the REF33xx.\nSome key considerations are:\n\u2022 Connect a low-ESR, 1-\u03bcF ceramic capacitor at the IN pin for bypass, and a 0.1-\u00b5F to 10-\u00b5F ceramic capacitor\nat the OUT pin for stability of the REF33xx.\n\u2022 Decouple other active devices in the system per the device specifications.\n\u2022 Use a solid ground plane helps distribute heat and reduces EMI noise pickup.\n\u2022 Place the external components as close to the device as possible. This configuration prevents parasitic errors\n(such as the Seebeck effect) from occurring.\n\u2022 Minimize trace length between the reference and bias connections to the ADC to reduce noise pickup.\n\u2022 Do not run sensitive analog traces in parallel with digital traces. Avoid crossing digital and analog traces if\npossible, and only make perpendicular crossings when absolutely necessary.\n12.2 Layout Example\nFigure 25. Layout Example"
+  },
+  {
+   "page": 19,
+   "first_line": "20",
+   "chars": 3044
+  },
+  {
+   "page": 20,
+   "first_line": "21",
+   "chars": 737
+  },
+  {
+   "page": 21,
+   "text": "PACKAGE OPTION ADDENDUM\nwww.ti.com 2-May-2017\nAddendum-Page 1\nPACKAGING INFORMATION\nOrderable Device Status\n(1)\nPackage Type Package\nDrawing\nPins Package\nQty\nEco Plan\n(2)\nLead/Ball Finish\n(6)\nMSL Peak Temp\n(3)\nOp Temp (\u00b0C) Device Marking\n(4/5)\nSamples\nREF3312AIDBZR ACTIVE SOT-23 DBZ 3 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R33A\nREF3312AIDBZRG4 ACTIVE SOT-23 DBZ 3 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R33A\nREF3312AIDBZT ACTIVE SOT-23 DBZ 3 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R33A\nREF3312AIDBZTG4 ACTIVE SOT-23 DBZ 3 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R33A\nREF3312AIDCKR ACTIVE SC70 DCK 3 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R12\nREF3312AIDCKRG4 ACTIVE SC70 DCK 3 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R12\nREF3312AIDCKT ACTIVE SC70 DCK 3 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R12\nREF3312AIDCKTG4 ACTIVE SC70 DCK 3 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R12\nREF3312AIRSER ACTIVE UQFN RSE 8 5000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 5G\nREF3312AIRSET ACTIVE UQFN RSE 8 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 5G\nREF3318AIDBZR ACTIVE SOT-23 DBZ 3 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R33B\nREF3318AIDBZT ACTIVE SOT-23 DBZ 3 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R33B\nREF3318AIDBZTG4 ACTIVE SOT-23 DBZ 3 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R33B\nREF3318AIDCKR ACTIVE SC70 DCK 3 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R18\nREF3318AIDCKRG4 ACTIVE SC70 DCK 3 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R18\nREF3318AIDCKT ACTIVE SC70 DCK 3 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R18\nREF3318AIDCKTG4 ACTIVE SC70 DCK 3 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R18\n"
+  },
+  {
+   "page": 22,
+   "text": "PACKAGE OPTION ADDENDUM\nwww.ti.com 2-May-2017\nAddendum-Page 2\nOrderable Device Status\n(1)\nPackage Type Package\nDrawing\nPins Package\nQty\nEco Plan\n(2)\nLead/Ball Finish\n(6)\nMSL Peak Temp\n(3)\nOp Temp (\u00b0C) Device Marking\n(4/5)\nSamples\nREF3320AIDBZR ACTIVE SOT-23 DBZ 3 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R33C\nREF3320AIDBZRG4 ACTIVE SOT-23 DBZ 3 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R33C\nREF3320AIDBZT ACTIVE SOT-23 DBZ 3 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R33C\nREF3320AIDBZTG4 ACTIVE SOT-23 DBZ 3 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R33C\nREF3320AIDCKR ACTIVE SC70 DCK 3 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R20\nREF3320AIDCKRG4 ACTIVE SC70 DCK 3 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R20\nREF3320AIDCKT ACTIVE SC70 DCK 3 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R20\nREF3320AIDCKTG4 ACTIVE SC70 DCK 3 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R20\nREF3325AIDBZR ACTIVE SOT-23 DBZ 3 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R33D\nREF3325AIDBZRG4 ACTIVE SOT-23 DBZ 3 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R33D\nREF3325AIDBZT ACTIVE SOT-23 DBZ 3 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R33D\nREF3325AIDBZTG4 ACTIVE SOT-23 DBZ 3 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R33D\nREF3325AIDCKR ACTIVE SC70 DCK 3 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R25\nREF3325AIDCKRG4 ACTIVE SC70 DCK 3 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R25\nREF3325AIDCKT ACTIVE SC70 DCK 3 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R25\nREF3325AIDCKTG4 ACTIVE SC70 DCK 3 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R25\nREF3325AIRSER ACTIVE UQFN RSE 8 5000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 GN\nREF3330AIDBZR ACTIVE SOT-23 DBZ 3 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R33E\n"
+  },
+  {
+   "page": 23,
+   "text": "PACKAGE OPTION ADDENDUM\nwww.ti.com 2-May-2017\nAddendum-Page 3\nOrderable Device Status\n(1)\nPackage Type Package\nDrawing\nPins Package\nQty\nEco Plan\n(2)\nLead/Ball Finish\n(6)\nMSL Peak Temp\n(3)\nOp Temp (\u00b0C) Device Marking\n(4/5)\nSamples\nREF3330AIDBZT ACTIVE SOT-23 DBZ 3 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R33E\nREF3330AIDBZTG4 ACTIVE SOT-23 DBZ 3 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R33E\nREF3330AIDCKR ACTIVE SC70 DCK 3 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R30\nREF3330AIDCKRG4 ACTIVE SC70 DCK 3 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R30\nREF3330AIDCKT ACTIVE SC70 DCK 3 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R30\nREF3330AIDCKTG4 ACTIVE SC70 DCK 3 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R30\nREF3330AIRSER ACTIVE UQFN RSE 8 5000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 EN\nREF3333AIDBZR ACTIVE SOT-23 DBZ 3 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R33F\nREF3333AIDBZRG4 ACTIVE SOT-23 DBZ 3 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R33F\nREF3333AIDBZT ACTIVE SOT-23 DBZ 3 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R33F\nREF3333AIDCKR ACTIVE SC70 DCK 3 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R33\nREF3333AIDCKT ACTIVE SC70 DCK 3 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R33\nREF3333AIDCKTG4 ACTIVE SC70 DCK 3 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 R33\n \n(1) The marketing status values are defined as follows:\nACTIVE: Product device recommended for new designs.\nLIFEBUY: TI has announced that the device will be discontinued, and a lifetime-buy period is in effect.\nNRND: Not recommended for new designs. Device is in production to support existing customers, but TI does not recommend using this part in a new design.\nPREVIEW: Device has been announced but is not in production. Samples may or may not be available.\nOBSOLETE: TI has discontinued the production of the device.\n \n(2) RoHS:  TI defines \"RoHS\" to mean semiconductor products that are compliant with the current EU RoHS requirements for all 10 RoHS substances, including the requirement that RoHS substance\ndo not exceed 0.1% by weight in homogeneous materials. Where designed to be soldered at high temperatures, \"RoHS\" products are suitable for use in specified lead-free processes. TI may\nreference these types of products as \"Pb-Free\"."
+  },
+  {
+   "page": 24,
+   "text": "PACKAGE OPTION ADDENDUM\nwww.ti.com 2-May-2017\nAddendum-Page 4\nRoHS Exempt: TI defines \"RoHS Exempt\" to mean products that contain lead but are compliant with EU RoHS pursuant to a specific EU RoHS exemption.\nGreen: TI defines \"Green\" to mean the content of Chlorine (Cl) and Bromine (Br) based flame retardants meet JS709B low halogen requirements of <=1000ppm threshold. Antimony trioxide based\nflame retardants must also meet the <=1000ppm threshold requirement.\n \n(3) MSL, Peak Temp. - The Moisture Sensitivity Level rating according to the JEDEC industry standard classifications, and peak solder temperature.\n \n(4) There may be additional marking, which relates to the logo, the lot trace code information, or the environmental category on the device.\n \n(5) Multiple Device Markings will be inside parentheses. Only one Device Marking contained in parentheses and separated by a \"~\" will appear on a device. If a line is indented then it is a continuation\nof the previous line and the two combined represent the entire Device Marking for that device.\n \n(6) Lead/Ball Finish - Orderable Devices may have multiple material finish options. Finish options are separated by a vertical ruled line. Lead/Ball Finish values may wrap to two lines if the finish\nvalue exceeds the maximum column width.\n \nImportant Information and Disclaimer:The information provided on this page represents TI's knowledge and belief as of the date that it is provided. TI bases its knowledge and belief on information\nprovided by third parties, and makes no representation or warranty as to the accuracy of such information. Efforts are underway to better integrate information from third parties. TI has taken and\ncontinues to take reasonable steps to provide representative and accurate information but may not have conducted destructive testing or chemical analysis on incoming materials and chemicals.\nTI and TI suppliers consider certain information to be proprietary, and thus CAS numbers and other limited information may not be available for release.\n \nIn no event shall TI's liability arising out of such information exceed the total purchase price of the TI part(s) at issue in this document sold by TI to Customer on an annual basis.\n "
+  },
+  {
+   "page": 25,
+   "text": "TAPE AND REEL INFORMATION\n*All dimensions are nominal\nDevice Package\nType\nPackage\nDrawing\nPins SPQ Reel\nDiameter\n(mm)\nReel\nWidth\nW1 (mm)\nA0\n(mm)\nB0\n(mm)\nK0\n(mm)\nP1\n(mm)\nW\n(mm)\nPin1\nQuadrant\nREF3312AIDBZR SOT-23 DBZ 3 3000 179.0 8.4 3.15 2.95 1.22 4.0 8.0 Q3\nREF3312AIDBZT SOT-23 DBZ 3 250 179.0 8.4 3.15 2.95 1.22 4.0 8.0 Q3\nREF3312AIDCKR SC70 DCK 3 3000 179.0 8.4 2.4 2.4 1.19 4.0 8.0 Q3\nREF3312AIDCKT SC70 DCK 3 250 179.0 8.4 2.4 2.4 1.19 4.0 8.0 Q3\nREF3312AIRSER UQFN RSE 8 5000 180.0 9.5 1.7 1.7 0.75 4.0 8.0 Q2\nREF3312AIRSET UQFN RSE 8 250 180.0 9.5 1.7 1.7 0.75 4.0 8.0 Q2\nREF3318AIDBZR SOT-23 DBZ 3 3000 179.0 8.4 3.15 2.95 1.22 4.0 8.0 Q3\nREF3318AIDBZT SOT-23 DBZ 3 250 179.0 8.4 3.15 2.95 1.22 4.0 8.0 Q3\nREF3318AIDCKR SC70 DCK 3 3000 179.0 8.4 2.4 2.4 1.19 4.0 8.0 Q3\nREF3318AIDCKT SC70 DCK 3 250 179.0 8.4 2.4 2.4 1.19 4.0 8.0 Q3\nREF3320AIDBZR SOT-23 DBZ 3 3000 179.0 8.4 3.15 2.95 1.22 4.0 8.0 Q3\nREF3320AIDBZT SOT-23 DBZ 3 250 179.0 8.4 3.15 2.95 1.22 4.0 8.0 Q3\nREF3320AIDCKR SC70 DCK 3 3000 179.0 8.4 2.4 2.4 1.19 4.0 8.0 Q3\nREF3320AIDCKT SC70 DCK 3 250 179.0 8.4 2.4 2.4 1.19 4.0 8.0 Q3\nREF3325AIDBZR SOT-23 DBZ 3 3000 179.0 8.4 3.15 2.95 1.22 4.0 8.0 Q3\nREF3325AIDBZT SOT-23 DBZ 3 250 179.0 8.4 3.15 2.95 1.22 4.0 8.0 Q3\nREF3325AIDCKR SC70 DCK 3 3000 179.0 8.4 2.4 2.4 1.19 4.0 8.0 Q3\nREF3325AIDCKT SC70 DCK 3 250 179.0 8.4 2.4 2.4 1.19 4.0 8.0 Q3\nPACKAGE MATERIALS INFORMATION\nwww.ti.com 3-Aug-2017\nPack Materials-Page 1"
+  },
+  {
+   "page": 26,
+   "text": "Device Package\nType\nPackage\nDrawing\nPins SPQ Reel\nDiameter\n(mm)\nReel\nWidth\nW1 (mm)\nA0\n(mm)\nB0\n(mm)\nK0\n(mm)\nP1\n(mm)\nW\n(mm)\nPin1\nQuadrant\nREF3325AIRSER UQFN RSE 8 5000 180.0 9.5 1.7 1.7 0.75 4.0 8.0 Q2\nREF3330AIDBZR SOT-23 DBZ 3 3000 179.0 8.4 3.15 2.95 1.22 4.0 8.0 Q3\nREF3330AIDBZT SOT-23 DBZ 3 250 179.0 8.4 3.15 2.95 1.22 4.0 8.0 Q3\nREF3330AIDCKR SC70 DCK 3 3000 179.0 8.4 2.4 2.4 1.19 4.0 8.0 Q3\nREF3330AIDCKT SC70 DCK 3 250 179.0 8.4 2.4 2.4 1.19 4.0 8.0 Q3\nREF3330AIRSER UQFN RSE 8 5000 180.0 9.5 1.7 1.7 0.75 4.0 8.0 Q2\nREF3333AIDBZR SOT-23 DBZ 3 3000 179.0 8.4 3.15 2.95 1.22 4.0 8.0 Q3\nREF3333AIDBZT SOT-23 DBZ 3 250 179.0 8.4 3.15 2.95 1.22 4.0 8.0 Q3\nREF3333AIDCKR SC70 DCK 3 3000 179.0 8.4 2.4 2.4 1.19 4.0 8.0 Q3\nREF3333AIDCKT SC70 DCK 3 250 179.0 8.4 2.4 2.4 1.19 4.0 8.0 Q3\n*All dimensions are nominal\nDevice Package Type Package Drawing Pins SPQ Length (mm) Width (mm) Height (mm)\nREF3312AIDBZR SOT-23 DBZ 3 3000 195.0 200.0 45.0\nREF3312AIDBZT SOT-23 DBZ 3 250 195.0 200.0 45.0\nREF3312AIDCKR SC70 DCK 3 3000 195.0 200.0 45.0\nREF3312AIDCKT SC70 DCK 3 250 195.0 200.0 45.0\nREF3312AIRSER UQFN RSE 8 5000 184.0 184.0 19.0\nREF3312AIRSET UQFN RSE 8 250 184.0 184.0 19.0\nREF3318AIDBZR SOT-23 DBZ 3 3000 195.0 200.0 45.0\nPACKAGE MATERIALS INFORMATION\nwww.ti.com 3-Aug-2017\nPack Materials-Page 2"
+  },
+  {
+   "page": 27,
+   "text": "Device Package Type Package Drawing Pins SPQ Length (mm) Width (mm) Height (mm)\nREF3318AIDBZT SOT-23 DBZ 3 250 195.0 200.0 45.0\nREF3318AIDCKR SC70 DCK 3 3000 195.0 200.0 45.0\nREF3318AIDCKT SC70 DCK 3 250 195.0 200.0 45.0\nREF3320AIDBZR SOT-23 DBZ 3 3000 195.0 200.0 45.0\nREF3320AIDBZT SOT-23 DBZ 3 250 195.0 200.0 45.0\nREF3320AIDCKR SC70 DCK 3 3000 195.0 200.0 45.0\nREF3320AIDCKT SC70 DCK 3 250 195.0 200.0 45.0\nREF3325AIDBZR SOT-23 DBZ 3 3000 195.0 200.0 45.0\nREF3325AIDBZT SOT-23 DBZ 3 250 195.0 200.0 45.0\nREF3325AIDCKR SC70 DCK 3 3000 195.0 200.0 45.0\nREF3325AIDCKT SC70 DCK 3 250 195.0 200.0 45.0\nREF3325AIRSER UQFN RSE 8 5000 184.0 184.0 19.0\nREF3330AIDBZR SOT-23 DBZ 3 3000 195.0 200.0 45.0\nREF3330AIDBZT SOT-23 DBZ 3 250 195.0 200.0 45.0\nREF3330AIDCKR SC70 DCK 3 3000 195.0 200.0 45.0\nREF3330AIDCKT SC70 DCK 3 250 195.0 200.0 45.0\nREF3330AIRSER UQFN RSE 8 5000 184.0 184.0 19.0\nREF3333AIDBZR SOT-23 DBZ 3 3000 195.0 200.0 45.0\nREF3333AIDBZT SOT-23 DBZ 3 250 195.0 200.0 45.0\nREF3333AIDCKR SC70 DCK 3 3000 195.0 200.0 45.0\nREF3333AIDCKT SC70 DCK 3 250 195.0 200.0 45.0\nPACKAGE MATERIALS INFORMATION\nwww.ti.com 3-Aug-2017\nPack Materials-Page 3"
+  },
+  {
+   "page": 28,
+   "first_line": "GENERIC PACKAGE VIEW",
+   "chars": 254
+  },
+  {
+   "page": 29,
+   "text": "www.ti.com\nPACKAGE OUTLINE\nC\n TYP0.20\n0.08\n0.25\n2.64\n2.10\n1.12 MAX\n TYP0.10\n0.01\n3X 0.5\n0.3\n TYP0.6\n0.2\n1.9\n0.95\n TYP -80\nA\n3.04\n2.80\nB1.4\n1.2\n(0.95)\nSOT-23 - 1.12 mm max heightDBZ0003A\nSMALL OUTLINE TRANSISTOR\n4214838/C   04/2017\nNOTES: \n \n1. All linear dimensions are in millimeters. Any dimensions in parenthesis are for reference only. Dimensioning and tolerancing\n    per ASME Y14.5M.\n2. This drawing is subject to change without notice.\n3. Reference JEDEC registration TO-236, except minimum foot length.\n0.2 C A B\n1\n3\n2\nINDEX AREA\nPIN 1\nGAGE PLANE\nSEATING PLANE\n0.1 C\nSCALE  4.000"
+  },
+  {
+   "page": 30,
+   "text": "www.ti.com\nEXAMPLE BOARD LAYOUT\n0.07 MAX\nALL AROUND\n0.07 MIN\nALL AROUND\n3X (1.3)\n3X (0.6)\n(2.1)\n2X (0.95)\n(R0.05) TYP\n4214838/C   04/2017\nSOT-23 - 1.12 mm max heightDBZ0003A\nSMALL OUTLINE TRANSISTOR\nNOTES: (continued)\n \n4. Publication IPC-7351 may have alternate designs. \n5. Solder mask tolerances between and around signal pads can vary based on board fabrication site.\n \nSYMM\nLAND PATTERN EXAMPLE\nSCALE:15X\nPKG\n1\n3\n2\nSOLDER MASK\nOPENING\nMETAL UNDER\nSOLDER MASK\nSOLDER MASK\nDEFINED\nMETALSOLDER MASK\nOPENING\nNON SOLDER MASK\nDEFINED\n(PREFERRED)\nSOLDER MASK DETAILS"
+  },
+  {
+   "page": 31,
+   "text": "www.ti.com\nEXAMPLE STENCIL DESIGN\n(2.1)\n2X(0.95)\n3X (1.3)\n3X (0.6)\n(R0.05) TYP\nSOT-23 - 1.12 mm max heightDBZ0003A\nSMALL OUTLINE TRANSISTOR\n4214838/C   04/2017\nNOTES: (continued)\n \n6. Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release. IPC-7525 may have alternate\n    design recommendations. \n7. Board assembly site may have different recommendations for stencil design.\n \nSOLDER PASTE EXAMPLE\nBASED ON 0.125 THICK STENCIL\nSCALE:15X\nSYMM\nPKG\n1\n3\n2"
+  },
+  {
+   "page": 32,
+   "text": "MECHANICAL DATA\n\nDCK (R\u2014PDSO-G3) PLASTIC SMALL\u2014OUTLINE PACKAGE\n215\n1,85\n3\nA i\n| ae 2,40\na 710 180 Gauge Plane\nPin 1 Seating Plane\nIndex Area\n\n* (= 0,10\nwd = Seating Plane SLM\ni aio | i a\n\n4093553-2/G 01/2007\n\nNOTES: A. All linear dimensions are in millimeters.\nB. This drawing is subject to change without notice.\nC. Body dimensions do not include mold flash or protrusion. Mold flash and protrusion shall not exceed 0.15 per side.\n\nbag TEXAS\nINSTRUMENTS\n\nwww.ti.com\n",
+   "ocr": true
+  },
+  {
+   "page": 33,
+   "text": "www.ti.com\nPACKAGE OUTLINE\nC0.6 MAX\n0.05\n0.00\n2X\n1\n4X 0.5\n6X 0.4\n0.3\n4X 0.3\n0.2\n2X 0.45\n0.35\n2X 0.25\n0.15\n2X 0.35\n0.25\nB 1.55\n1.45\nA\n1.55\n1.45\n(0.12)\nTYP\nUQFN - 0.6 mm max heightRSE0008A\nPLASTIC QUAD FLATPACK - NO LEAD\n4220323/A   03/2016\nPIN 1 INDEX AREA\nSEATING PLANE\n0.05 C\n1\n3\n4\n8\n0.1 C A B\n0.05 C\n5\n7\nSYMM\nSYMM\n0.1 C A B\n0.05 C\nPIN 1 ID\n(45\nX 0.1\nNOTES:\n \n1. All linear dimensions are in millimeters. Any dimensions in parenthesis are for reference only. Dimensioning and tolerancing\n    per ASME Y14.5M. \n2. This drawing is subject to change without notice.\n0.1 C A B\n0.05 C\nSCALE  7.000"
+  },
+  {
+   "page": 34,
+   "text": "www.ti.com\nEXAMPLE BOARD LAYOUT\n2X (0.6)\n2X (0.3)\n2X\n(0.2)\n0.07 MIN\nALL AROUND\n0.07 MAX\nALL AROUND\n6X (0.55)\n4X (0.25)\n4X (0.5)\n(1.35)\n(1.3)\n(R ) TYP0.05\nUQFN - 0.6 mm max heightRSE0008A\nPLASTIC QUAD FLATPACK - NO LEAD\n4220323/A   03/2016\nSYMM\n1\n3 5\n8\nSYMM\nLAND PATTERN EXAMPLE\nSCALE:30X\n4\n7\nNOTES: (continued)\n \n3. For more information, see Texas Instruments literature number SLUA271 (www.ti.com/lit/slua271).\n \n \nMETAL\nSOLDER MASK\nOPENING\nSOLDER MASK DETAILS\nNOT TO SCALE\nNON SOLDER MASK\nDEFINED\n(PREFERRED)\nSOLDER MASK\nOPENING\nMETAL\nUNDER\nSOLDER MASK\nSOLDER MASK\nDEFINED"
+  },
+  {
+   "page": 35,
+   "text": "www.ti.com\nEXAMPLE STENCIL DESIGN\n6X (0.55)\n4X (0.25)\n2X (0.6)\n2X\n(0.3)\n(1.35)\n(1.3)\n2X (0.2)4X (0.5)\n(R ) TYP0.05\nUQFN - 0.6 mm max heightRSE0008A\nPLASTIC QUAD FLATPACK - NO LEAD\n4220323/A   03/2016\nNOTES: (continued)\n \n5. Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release. IPC-7525 may have alternate\n   design recommendations. \n \nSYMM\n1\n3\n4\n5\n7\n8\nSYMM\nSOLDER PASTE EXAMPLE\nBASED ON 0.1 mm THICKNESS\nSCALE: 30X"
+  },
+  {
+   "page": 36,
+   "text": "IMPORTANT NOTICE\nTexas Instruments Incorporated (TI) reserves the right to make corrections, enhancements, improvements and other changes to its\nsemiconductor products and services per JESD46, latest issue, and to discontinue any product or service per JESD48, latest issue. Buyers\nshould obtain the latest relevant information before placing orders and should verify that such information is current and complete.\nTI\u2019s published terms of sale for semiconductor products (http://www.ti.com/sc/docs/stdterms.htm) apply to the sale of packaged integrated\ncircuit products that TI has qualified and released to market. Additional terms may apply to the use or sale of other types of TI products and\nservices.\nReproduction of significant portions of TI information in TI data sheets is permissible only if reproduction is without alteration and is\naccompanied by all associated warranties, conditions, limitations, and notices. TI is not responsible or liable for such reproduced\ndocumentation. Information of third parties may be subject to additional restrictions. Resale of TI products or services with statements\ndifferent from or beyond the parameters stated by TI for that product or service voids all express and any implied warranties for the\nassociated TI product or service and is an unfair and deceptive business practice. TI is not responsible or liable for any such statements.\nBuyers and others who are developing systems that incorporate TI products (collectively, \u201cDesigners\u201d) understand and agree that Designers\nremain responsible for using their independent analysis, evaluation and judgment in designing their applications and that Designers have\nfull and exclusive responsibility to assure the safety of Designers' applications and compliance of their applications (and of all TI products\nused in or for Designers\u2019applications) with all applicable regulations, laws and other applicable requirements. Designer represents that, with\nrespect to their applications, Designer has all the necessary expertise to create and implement safeguards that (1) anticipate dangerous\nconsequences of failures, (2) monitor failures and their consequences, and (3) lessen the likelihood of failures that might cause harm and\ntake appropriate actions. Designer agrees that prior to using or distributing any applications that include TI products, Designer will\nthoroughly test such applications and the functionality of such TI products as used in such applications.\nTI\u2019s provision of technical, application or other design advice, quality characterization, reliability data or other services or information,\nincluding, but not limited to, reference designs and materials relating to evaluation modules, (collectively, \u201cTI Resources\u201d) are intended to\nassist designers who are developing applications that incorporate TI products; by downloading, accessing or using TI Resources in any\nway, Designer (individually or, if Designer is acting on behalf of a company, Designer\u2019s company) agrees to use any particular TI Resource\nsolely for this purpose and subject to the terms of this Notice.\nTI\u2019s provision of TI Resources does not expand or otherwise alter TI\u2019s applicable published warranties or warranty disclaimers for TI\nproducts, and no additional obligations or liabilities arise from TI providing such TI Resources. TI reserves the right to make corrections,\nenhancements, improvements and other changes to its TI Resources. TI has not conducted any testing other than that specifically\ndescribed in the published documentation for a particular TI Resource.\nDesigner is authorized to use, copy and modify any individual TI Resource only in connection with the development of applications that\ninclude the TI product(s) identified in such TI Resource. NO OTHER LICENSE, EXPRESS OR IMPLIED, BY ESTOPPEL OR OTHERWISE\nTO ANY OTHER TI INTELLECTUAL PROPERTY RIGHT, AND NO LICENSE TO ANY TECHNOLOGY OR INTELLECTUAL PROPERTY\nRIGHT OF TI OR ANY THIRD PARTY IS GRANTED HEREIN, including but not limited to any patent right, copyright, mask work right, or\nother intellectual property right relating to any combination, machine, or process in which TI products or services are used. Information\nregarding or referencing third-party products or services does not constitute a license to use such products or services, or a warranty or\nendorsement thereof. Use of TI Resources may require a license from a third party under the patents or other intellectual property of the\nthird party, or a license from TI under the patents or other intellectual property of TI.\nTI RESOURCES ARE PROVIDED \u201cAS IS\u201dAND WITH ALL FAULTS. TI DISCLAIMS ALL OTHER WARRANTIES OR\nREPRESENTATIONS, EXPRESS OR IMPLIED, REGARDING RESOURCES OR USE THEREOF, INCLUDING BUT NOT LIMITED TO\nACCURACY OR COMPLETENESS, TITLE, ANY EPIDEMIC FAILURE WARRANTY AND ANY IMPLIED WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT OF ANY THIRD PARTY INTELLECTUAL\nPROPERTY RIGHTS. TI SHALL NOT BE LIABLE FOR AND SHALL NOT DEFEND OR INDEMNIFY DESIGNER AGAINST ANY CLAIM,\nINCLUDING BUT NOT LIMITED TO ANY INFRINGEMENT CLAIM THAT RELATES TO OR IS BASED ON ANY COMBINATION OF\nPRODUCTS EVEN IF DESCRIBED IN TI RESOURCES OR OTHERWISE. IN NO EVENT SHALL TI BE LIABLE FOR ANY ACTUAL,\nDIRECT, SPECIAL, COLLATERAL, INDIRECT, PUNITIVE, INCIDENTAL, CONSEQUENTIAL OR EXEMPLARY DAMAGES IN\nCONNECTION WITH OR ARISING OUT OF TI RESOURCES OR USE THEREOF, AND REGARDLESS OF WHETHER TI HAS BEEN\nADVISED OF THE POSSIBILITY OF SUCH DAMAGES.\nUnless TI has explicitly designated an individual product as meeting the requirements of a particular industry standard (e.g., ISO/TS 16949\nand ISO 26262), TI is not responsible for any failure to meet such industry standard requirements.\nWhere TI specifically promotes products as facilitating functional safety or as compliant with industry functional safety standards, such\nproducts are intended to help enable customers to design and create their own applications that meet applicable functional safety standards\nand requirements. Using products in an application does not by itself establish any safety features in the application. Designers must\nensure compliance with safety-related requirements and standards applicable to their applications. Designer may not use any TI products in\nlife-critical medical equipment unless authorized officers of the parties have executed a special contract specifically governing such use.\nLife-critical medical equipment is medical equipment where failure of such equipment would cause serious bodily injury or death (e.g., life\nsupport, pacemakers, defibrillators, heart pumps, neurostimulators, and implantables). Such equipment includes, without limitation, all\nmedical devices identified by the U.S. Food and Drug Administration as Class III devices and equivalent classifications outside the U.S.\nTI may expressly designate certain products as completing a particular qualification (e.g., Q100, Military Grade, or Enhanced Product).\nDesigners agree that it has the necessary expertise to select the product with the appropriate qualification designation for their applications\nand that proper product selection is at Designers\u2019own risk. Designers are solely responsible for compliance with all legal and regulatory\nrequirements in connection with such selection.\nDesigner will fully indemnify TI and its representatives against any damages, costs, losses, and/or liabilities arising out of Designer\u2019s non-\ncompliance with the terms and provisions of this Notice.\nMailing Address: Texas Instruments, Post Office Box 655303, Dallas, Texas 75265\nCopyright \u00a9 2017, Texas Instruments Incorporated"
+  }
+ ],
+ "schema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hwde datasheet extraction",
+  "type": "object",
+  "required": [
+   "mpn",
+   "pinout"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "mpn": {
+    "type": "string",
+    "minLength": 1
+   },
+   "lcsc": {
+    "type": "string"
+   },
+   "package": {
+    "type": "string"
+   },
+   "description": {
+    "type": "string"
+   },
+   "operating_temp_c": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "minItems": 2,
+    "maxItems": 2
+   },
+   "operating_temp_source": {
+    "type": "string"
+   },
+   "output_voltage": {
+    "type": "number",
+    "exclusiveMinimum": 0
+   },
+   "pinout": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pin",
+      "name",
+      "type"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1
+      },
+      "type": {
+       "type": "string",
+       "enum": [
+        "power_in",
+        "power_out",
+        "ground",
+        "input",
+        "output",
+        "bidirectional",
+        "passive",
+        "analog",
+        "clock",
+        "nc",
+        "open_collector",
+        "tristate",
+        "unspecified"
+       ]
+      },
+      "notes": {
+       "type": "string"
+      },
+      "self_driven": {
+       "type": "boolean"
+      },
+      "internal_v": {
+       "type": "number"
+      },
+      "supply": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "decoupling": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "value": {
+       "type": "string",
+       "minLength": 1
+      },
+      "placement": {
+       "type": "string"
+      },
+      "notes": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "land_pattern": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "pad_count"
+    ],
+    "properties": {
+     "package": {
+      "type": "string"
+     },
+     "pad_count": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "pitch_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "pitches_mm": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "pads",
+        "pitch_mm"
+       ],
+       "properties": {
+        "pads": {
+         "oneOf": [
+          {
+           "type": "string",
+           "minLength": 1
+          },
+          {
+           "type": "array",
+           "minItems": 2,
+           "items": {
+            "type": "string"
+           }
+          }
+         ]
+        },
+        "pitch_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      }
+     },
+     "pads": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "number",
+        "at_mm"
+       ],
+       "properties": {
+        "number": {
+         "type": "string",
+         "minLength": 1
+        },
+        "at_mm": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "size_mm": {
+         "type": "array",
+         "items": {
+          "oneOf": [
+           {
+            "type": "number",
+            "minimum": 0
+           },
+           {
+            "type": "array",
+            "items": {
+             "type": "number",
+             "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "source": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "pads_source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     },
+     "numbering": {
+      "enum": [
+       "ccw_top"
+      ]
+     },
+     "pad_size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "row_spacing_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "gap_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_length_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_width_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "drill_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "annulus_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "courtyard_excess_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "courtyard_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "wire_entry_local": {
+      "type": "string",
+      "enum": [
+       "+X",
+       "-X",
+       "+Y",
+       "-Y"
+      ],
+      "description": "connector wire/cable entry direction in footprint-local coords (KiCad y down)"
+     },
+     "pin1": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]{0,7}$",
+      "description": "pad or ball name that is pin 1 (default '1'; 'A1' on a ball grid, even when that ball is depopulated). A name, not a description: put where pin 1 is in notes"
+     },
+     "notes": {
+      "type": "string"
+     }
+    }
+   },
+   "exposed_pad": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "present": {
+      "type": "boolean"
+     },
+     "connect_to": {
+      "type": "string"
+     },
+     "thermal_vias": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     }
+    },
+    "required": [
+     "present"
+    ]
+   },
+   "mechanical": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "pins": {
+      "type": "array",
+      "description": "THT leads: which pads they go through and their cross-section",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "pads": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "pad numbers (default: every numbered plated hole)"
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "the drawing's recommended finished hole"
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "entry": {
+      "type": "object",
+      "description": "a horizontal connector's mating end, read by check_mating for its mouth direction (#952)",
+      "additionalProperties": false,
+      "required": [
+       "contacts_at"
+      ],
+      "properties": {
+       "contacts_at": {
+        "enum": [
+         "back",
+         "mouth"
+        ],
+        "description": "which end of the housing the contact tails (the signal pads) are at, from the drawing: back (most connectors) or mouth (Molex 104031 inner-lead microSD, many push-push card sockets)"
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "posts": {
+      "type": "array",
+      "description": "locating posts / bosses / snap pegs that need their own (usually unplated) holes",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "count"
+       ],
+       "properties": {
+        "count": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "overhang_mm"
+      ],
+      "description": "where the drawing puts the PCB edge",
+      "properties": {
+       "overhang_mm": {
+        "type": "number",
+        "description": "how far the body's front stands past the PCB edge line (negative: set back behind it)"
+       },
+       "tol_mm": {
+        "type": "number",
+        "minimum": 0
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     }
+    }
+   },
+   "layout_notes": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "abs_max": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "param",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "param": {
+       "type": "string"
+      },
+      "value": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "unit": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_ratings": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "voltage",
+        "current",
+        "power"
+       ]
+      },
+      "level": {
+       "type": "string",
+       "enum": [
+        "abs_max",
+        "recommended"
+       ]
+      },
+      "min": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "max": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "ref": {
+       "type": "string"
+      },
+      "source": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_requirements": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "id",
+      "pin",
+      "to",
+      "kinds",
+      "source"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "minLength": 1
+      },
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "to": {
+       "type": "string",
+       "minLength": 1
+      },
+      "kinds": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string",
+        "enum": [
+         "C",
+         "L",
+         "R"
+        ]
+       }
+      },
+      "value": {
+       "type": "string"
+      },
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      },
+      "when": {
+       "type": "string",
+       "enum": [
+        "connected"
+       ]
+      },
+      "source": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "source_pdf": {
+    "type": "string"
+   },
+   "layout_implications": {
+    "type": "object"
+   }
+  }
+ },
+ "template": {
+  "mpn": "",
+  "lcsc": "",
+  "package": "",
+  "pinout": [
+   {
+    "pin": "1",
+    "name": "",
+    "type": "unspecified"
+   }
+  ],
+  "decoupling": [],
+  "pin_requirements": [],
+  "land_pattern": {
+   "pad_count": 0
+  },
+  "layout_notes": [],
+  "abs_max": []
+ },
+ "note": "Fill the template from text_by_page and the PDF pages, then re-run with --validate. Pages without schema-relevant keywords are stubs {page, first_line, chars} - read those PDF pages directly if needed, or re-run with --full-text. If text_chars is ~0 the PDF is image-only; read the rendered pages directly (--render DIR writes them as PNGs, OCR'd when tesseract is installed). Read the mechanical drawing into `mechanical` (pin and post cross-sections, where the PCB edge falls) for check_connector_fit, and for a side-entry connector which end the contact tails are at (mechanical.entry.contacts_at) for check_mating.",
+ "rendered": {
+  "renderer": "/usr/bin/pdftoppm",
+  "ocr": "/usr/bin/tesseract",
+  "dir": "parts/C69039.pages",
+  "rendered": [
+   {
+    "page": 28,
+    "why": "image_only",
+    "png": "parts/C69039.pages/page-029.png",
+    "ocr_chars": 254
+   },
+   {
+    "page": 29,
+    "why": "drawing",
+    "png": "parts/C69039.pages/page-030.png"
+   },
+   {
+    "page": 30,
+    "why": "drawing",
+    "png": "parts/C69039.pages/page-031.png"
+   },
+   {
+    "page": 32,
+    "why": "image_only",
+    "png": "parts/C69039.pages/page-033.png",
+    "ocr_chars": 467
+   }
+  ],
+  "pages": [
+   {
+    "page": 18,
+    "why": "drawing",
+    "words": [
+     "pcb layout"
+    ],
+    "render": false
+   },
+   {
+    "page": 21,
+    "why": "keyword",
+    "words": [
+     "drawing"
+    ],
+    "render": false
+   },
+   {
+    "page": 22,
+    "why": "keyword",
+    "words": [
+     "drawing"
+    ],
+    "render": false
+   },
+   {
+    "page": 23,
+    "why": "keyword",
+    "words": [
+     "drawing"
+    ],
+    "render": false
+   },
+   {
+    "page": 25,
+    "why": "keyword",
+    "words": [
+     "dimension",
+     "drawing"
+    ],
+    "render": false
+   },
+   {
+    "page": 26,
+    "why": "keyword",
+    "words": [
+     "dimension",
+     "drawing"
+    ],
+    "render": false
+   },
+   {
+    "page": 27,
+    "why": "keyword",
+    "words": [
+     "drawing"
+    ],
+    "render": false
+   },
+   {
+    "page": 28,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 29,
+    "why": "drawing",
+    "words": [
+     "package outline",
+     "dimension",
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 30,
+    "why": "drawing",
+    "words": [
+     "land pattern",
+     "example board layout"
+    ],
+    "render": true
+   },
+   {
+    "page": 32,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 33,
+    "why": "drawing",
+    "words": [
+     "package outline",
+     "dimension",
+     "drawing"
+    ],
+    "render": false
+   },
+   {
+    "page": 34,
+    "why": "drawing",
+    "words": [
+     "land pattern",
+     "example board layout"
+    ],
+    "render": false
+   }
+  ],
+  "note": "Found the 5 pages naming a land pattern or a package drawing; listed, not rendered, the 6 pages with only a general word (panel, hole, dimension, mounting, drawing, footprint): --render-all renders those too. --part DBZ: rendered only the 2 pages naming it, of 5."
+ }
+}

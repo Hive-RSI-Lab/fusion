@@ -1,0 +1,1641 @@
+{
+ "script": "check_esd",
+ "status": "violations",
+ "board": "coil-driver.kicad_pcb",
+ "counts": {
+  "total": 20,
+  "by_severity": {
+   "warning": 20
+  },
+  "by_source": {
+   "check_esd": 20
+  }
+ },
+ "violations": [
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    96.9529,
+    52.4138
+   ],
+   "layer": null,
+   "net": "VBUS",
+   "refs": [
+    "C104",
+    "J101",
+    "U102"
+   ],
+   "msg": "J101 pin A4B9 (VBUS): C104 pin 1 is 6.4 mm from the pin, before the clamp U102 (20.1 mm) and off its path: route the connector to the clamp pin first, then on (SLVA680 2.3)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J101 pin A4B9 (VBUS): C104 pin 1 is 6.4 mm from the pin, before the clamp U102 (20.1 mm) and off its path: route the connector to the clamp pin first, then on (SLVA680 2.3)",
+     "pos": [
+      96.9529,
+      52.4138
+     ]
+    }
+   ],
+   "kind": "esd_branch_first"
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    102.19,
+    52.4
+   ],
+   "layer": null,
+   "net": "VBUS",
+   "refs": [
+    "J101",
+    "U102"
+   ],
+   "msg": "J101 pin A4B9 (VBUS): 5 via(s) between the pin and the clamp U102 (~1.2 nH each): keep the line on one layer to the clamp",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J101 pin A4B9 (VBUS): 5 via(s) between the pin and the clamp U102 (~1.2 nH each): keep the line on one layer to the clamp",
+     "pos": [
+      102.19,
+      52.4
+     ]
+    }
+   ],
+   "kind": "esd_via_first",
+   "vias": 5
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    98.6,
+    42.25
+   ],
+   "layer": null,
+   "net": "VBUS",
+   "refs": [
+    "J101",
+    "U102"
+   ],
+   "msg": "J101 pin A4B9 (VBUS): the clamp U102 is 20.1 mm of track from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J101 pin A4B9 (VBUS): the clamp U102 is 20.1 mm of track from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+     "pos": [
+      98.6,
+      42.25
+     ]
+    }
+   ],
+   "kind": "esd_clamp_far",
+   "mm": 20.12
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    100.9,
+    43.2
+   ],
+   "layer": null,
+   "net": "/power/USB_DP_C",
+   "refs": [
+    "J101",
+    "U102"
+   ],
+   "msg": "J101 pin A6 (/power/USB_DP_C): the clamp U102 is 10.2 mm of track from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J101 pin A6 (/power/USB_DP_C): the clamp U102 is 10.2 mm of track from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+     "pos": [
+      100.9,
+      43.2
+     ]
+    }
+   ],
+   "kind": "esd_clamp_far",
+   "mm": 10.21
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    100.9,
+    41.3
+   ],
+   "layer": null,
+   "net": "/power/USB_DN_C",
+   "refs": [
+    "J101",
+    "U102"
+   ],
+   "msg": "J101 pin A7 (/power/USB_DN_C): the clamp U102 is 15.4 mm of track from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J101 pin A7 (/power/USB_DN_C): the clamp U102 is 15.4 mm of track from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+     "pos": [
+      100.9,
+      41.3
+     ]
+    }
+   ],
+   "kind": "esd_clamp_far",
+   "mm": 15.37
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    19.5,
+    106.7
+   ],
+   "layer": null,
+   "net": "/COIL_P",
+   "refs": [
+    "D301",
+    "J601",
+    "R303"
+   ],
+   "msg": "J601 pin 1 (/COIL_P): the clamp D301 sits behind series part R303, so the strike crosses it first: move the clamp to the connector side",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J601 pin 1 (/COIL_P): the clamp D301 sits behind series part R303, so the strike crosses it first: move the clamp to the connector side",
+     "pos": [
+      19.5,
+      106.7
+     ]
+    }
+   ],
+   "kind": "esd_behind_series"
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    23.0,
+    106.7
+   ],
+   "layer": null,
+   "net": "/COIL_N",
+   "refs": [
+    "D303",
+    "J601",
+    "R305"
+   ],
+   "msg": "J601 pin 2 (/COIL_N): the clamp D303 sits behind series part R305, so the strike crosses it first: move the clamp to the connector side",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J601 pin 2 (/COIL_N): the clamp D303 sits behind series part R305, so the strike crosses it first: move the clamp to the connector side",
+     "pos": [
+      23.0,
+      106.7
+     ]
+    }
+   ],
+   "kind": "esd_behind_series"
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    26.5,
+    106.7
+   ],
+   "layer": null,
+   "net": "/COIL_CT",
+   "refs": [
+    "D302",
+    "J601",
+    "R304"
+   ],
+   "msg": "J601 pin 3 (/COIL_CT): the clamp D302 sits behind series part R304, so the strike crosses it first: move the clamp to the connector side",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J601 pin 3 (/COIL_CT): the clamp D302 sits behind series part R304, so the strike crosses it first: move the clamp to the connector side",
+     "pos": [
+      26.5,
+      106.7
+     ]
+    }
+   ],
+   "kind": "esd_behind_series"
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    29.5,
+    60.55
+   ],
+   "layer": null,
+   "net": "/RTD_FP",
+   "refs": [
+    "J605",
+    "U307",
+    "U308"
+   ],
+   "msg": "J605 pin 1 (/RTD_FP): U307 pin 5 is 22.1 mm from the pin, before the clamp U308 (32.7 mm) and off its path: route the connector to the clamp pin first, then on (SLVA680 2.3)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J605 pin 1 (/RTD_FP): U307 pin 5 is 22.1 mm from the pin, before the clamp U308 (32.7 mm) and off its path: route the connector to the clamp pin first, then on (SLVA680 2.3)",
+     "pos": [
+      29.5,
+      60.55
+     ]
+    }
+   ],
+   "kind": "esd_branch_first"
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    10.9,
+    54.5
+   ],
+   "layer": null,
+   "net": "/RTD_FP",
+   "refs": [
+    "J605",
+    "U308"
+   ],
+   "msg": "J605 pin 1 (/RTD_FP): 2 via(s) between the pin and the clamp U308 (~1.2 nH each): keep the line on one layer to the clamp",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J605 pin 1 (/RTD_FP): 2 via(s) between the pin and the clamp U308 (~1.2 nH each): keep the line on one layer to the clamp",
+     "pos": [
+      10.9,
+      54.5
+     ]
+    }
+   ],
+   "kind": "esd_via_first",
+   "vias": 2
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    23.55,
+    70.75
+   ],
+   "layer": null,
+   "net": "/RTD_FP",
+   "refs": [
+    "J605",
+    "U308"
+   ],
+   "msg": "J605 pin 1 (/RTD_FP): the clamp U308 is 32.7 mm of track from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J605 pin 1 (/RTD_FP): the clamp U308 is 32.7 mm of track from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+     "pos": [
+      23.55,
+      70.75
+     ]
+    }
+   ],
+   "kind": "esd_clamp_far",
+   "mm": 32.68
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    23.55,
+    68.85
+   ],
+   "layer": null,
+   "net": "/RTD_SP",
+   "refs": [
+    "J605",
+    "U308"
+   ],
+   "msg": "J605 pin 2 (/RTD_SP): the clamp U308 is 16.7 mm of straight line from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J605 pin 2 (/RTD_SP): the clamp U308 is 16.7 mm of straight line from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+     "pos": [
+      23.55,
+      68.85
+     ]
+    }
+   ],
+   "kind": "esd_clamp_far",
+   "mm": 16.67
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    20.85,
+    68.85
+   ],
+   "layer": null,
+   "net": "/RTD_SN",
+   "refs": [
+    "J605",
+    "U308"
+   ],
+   "msg": "J605 pin 3 (/RTD_SN): the clamp U308 is 12.4 mm of straight line from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J605 pin 3 (/RTD_SN): the clamp U308 is 12.4 mm of straight line from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+     "pos": [
+      20.85,
+      68.85
+     ]
+    }
+   ],
+   "kind": "esd_clamp_far",
+   "mm": 12.37
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    20.85,
+    70.75
+   ],
+   "layer": null,
+   "net": "/RTD_FN",
+   "refs": [
+    "J605",
+    "U308"
+   ],
+   "msg": "J605 pin 4 (/RTD_FN): the clamp U308 is 11.5 mm of straight line from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J605 pin 4 (/RTD_FN): the clamp U308 is 11.5 mm of straight line from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+     "pos": [
+      20.85,
+      70.75
+     ]
+    }
+   ],
+   "kind": "esd_clamp_far",
+   "mm": 11.49
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    93.75,
+    89.5
+   ],
+   "layer": null,
+   "net": "/io/FAN_TACH",
+   "refs": [
+    "D604",
+    "J610",
+    "R605"
+   ],
+   "msg": "J610 pin 3 (/io/FAN_TACH): R605 pin 2 is 18.0 mm from the pin, before the clamp D604 (22.1 mm) and off its path: route the connector to the clamp pin first, then on (SLVA680 2.3)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J610 pin 3 (/io/FAN_TACH): R605 pin 2 is 18.0 mm from the pin, before the clamp D604 (22.1 mm) and off its path: route the connector to the clamp pin first, then on (SLVA680 2.3)",
+     "pos": [
+      93.75,
+      89.5
+     ]
+    }
+   ],
+   "kind": "esd_branch_first"
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    106.9,
+    82.73
+   ],
+   "layer": null,
+   "net": "/io/FAN_TACH",
+   "refs": [
+    "D604",
+    "J610"
+   ],
+   "msg": "J610 pin 3 (/io/FAN_TACH): 1 via(s) between the pin and the clamp D604 (~1.2 nH each): keep the line on one layer to the clamp",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J610 pin 3 (/io/FAN_TACH): 1 via(s) between the pin and the clamp D604 (~1.2 nH each): keep the line on one layer to the clamp",
+     "pos": [
+      106.9,
+      82.73
+     ]
+    }
+   ],
+   "kind": "esd_via_first",
+   "vias": 1
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    88.75,
+    91.49
+   ],
+   "layer": null,
+   "net": "/io/FAN_TACH",
+   "refs": [
+    "D604",
+    "J610"
+   ],
+   "msg": "J610 pin 3 (/io/FAN_TACH): the clamp D604 is 22.1 mm of track from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J610 pin 3 (/io/FAN_TACH): the clamp D604 is 22.1 mm of track from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+     "pos": [
+      88.75,
+      91.49
+     ]
+    }
+   ],
+   "kind": "esd_clamp_far",
+   "mm": 22.06
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    23.3136,
+    54.3949
+   ],
+   "layer": null,
+   "net": "/analog_front/TAP_N",
+   "refs": [
+    "J605",
+    "U308"
+   ],
+   "msg": "J605 pin 1 (/RTD_FP): /analog_front/TAP_N runs 7.0 mm beside the connector-to-clamp stretch (U308), 0.45 mm away on B.Cu: an 8 kV strike couples ~6.5 V (M 0.17 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J605 pin 1 (/RTD_FP): /analog_front/TAP_N runs 7.0 mm beside the connector-to-clamp stretch (U308), 0.45 mm away on B.Cu: an 8 kV strike couples ~6.5 V (M 0.17 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+     "pos": [
+      23.3136,
+      54.3949
+     ]
+    }
+   ],
+   "kind": "esd_corridor_coupled",
+   "victim": "/analog_front/TAP_N",
+   "coupled_v": 6.5,
+   "m_nh": 0.174,
+   "parallel_mm": 7.03,
+   "gap_mm": 0.453,
+   "limit_v": 3.6,
+   "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+   "corridor_mm": 10.0
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    24.9933,
+    58.8161
+   ],
+   "layer": null,
+   "net": "/analog_front/TAP_P",
+   "refs": [
+    "J605",
+    "U308"
+   ],
+   "msg": "J605 pin 1 (/RTD_FP): /analog_front/TAP_P runs 5.9 mm beside the connector-to-clamp stretch (U308), 1.01 mm away on B.Cu: an 8 kV strike couples ~13.2 V (M 0.35 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J605 pin 1 (/RTD_FP): /analog_front/TAP_P runs 5.9 mm beside the connector-to-clamp stretch (U308), 1.01 mm away on B.Cu: an 8 kV strike couples ~13.2 V (M 0.35 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+     "pos": [
+      24.9933,
+      58.8161
+     ]
+    }
+   ],
+   "kind": "esd_corridor_coupled",
+   "victim": "/analog_front/TAP_P",
+   "coupled_v": 13.2,
+   "m_nh": 0.351,
+   "parallel_mm": 5.88,
+   "gap_mm": 1.007,
+   "limit_v": 3.6,
+   "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+   "corridor_mm": 10.0
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    105.0015,
+    85.5736
+   ],
+   "layer": null,
+   "net": "/io/FAN_RTN",
+   "refs": [
+    "D604",
+    "J610"
+   ],
+   "msg": "J610 pin 3 (/io/FAN_TACH): /io/FAN_RTN runs 2.9 mm beside the connector-to-clamp stretch (D604), 0.47 mm away on B.Cu: an 8 kV strike couples ~25.3 V (M 0.68 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 9.9 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J610 pin 3 (/io/FAN_TACH): /io/FAN_RTN runs 2.9 mm beside the connector-to-clamp stretch (D604), 0.47 mm away on B.Cu: an 8 kV strike couples ~25.3 V (M 0.68 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 9.9 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+     "pos": [
+      105.0015,
+      85.5736
+     ]
+    }
+   ],
+   "kind": "esd_corridor_coupled",
+   "victim": "/io/FAN_RTN",
+   "coupled_v": 25.3,
+   "m_nh": 0.675,
+   "parallel_mm": 2.92,
+   "gap_mm": 0.468,
+   "limit_v": 3.6,
+   "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+   "corridor_mm": 9.88
+  }
+ ],
+ "checked": [
+  {
+   "level_kv": 8.0,
+   "di_dt_a_per_s": 37500000000.0,
+   "connectors": [
+    "J101",
+    "J601",
+    "J602",
+    "J603",
+    "J604",
+    "J605",
+    "J606",
+    "J607",
+    "J608",
+    "J609",
+    "J610"
+   ],
+   "internal_by_value": [],
+   "internal_by_footprint": [
+    "J201"
+   ],
+   "internal_board_to_board": [],
+   "flat_flex_by_listing": {},
+   "internal_module": [],
+   "old_header_names": [],
+   "crystals": [],
+   "barriers": [],
+   "tag_connect": [],
+   "not_judged": [
+    "J604 pin 1 (+3V3_A): supply pin, decoupled by C115",
+    "J607 pin 1 (/io/VBAT_P): high series R, rating unknown"
+   ],
+   "clamps": [
+    "D301",
+    "D302",
+    "D303",
+    "D504",
+    "D505",
+    "D604",
+    "U102",
+    "U308"
+   ],
+   "two_way_tvs": [],
+   "lines": [
+    {
+     "connector": "J101",
+     "pin": "A4B9",
+     "net": "VBUS",
+     "power": true,
+     "clamp": "U102",
+     "clamp_pin": "5",
+     "mm": 20.12,
+     "routed": true,
+     "vias": 5,
+     "stub_mm": 3.44,
+     "ground_via_mm": 0.1,
+     "est_extra_nh": 3.54,
+     "est_extra_v": 132.9,
+     "corridor": {
+      "stretch_mm": 9.83,
+      "layers": [
+       "B.Cu",
+       "F.Cu"
+      ],
+      "plane": "In1.Cu",
+      "plane_h_mm": 1.309,
+      "model": "loop_over_plane",
+      "corridor_mm": 5.95,
+      "corridor_source": "judgement: the gap where a full-length neighbour picks up 3.6 V",
+      "neighbours": [
+       {
+        "net": "/USB_DN",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 0.59,
+        "gap_mm": 1.523,
+        "m_nh": 0.002,
+        "v": 0.1,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/USB_DP",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 0.07,
+        "gap_mm": 2.156,
+        "m_nh": 0.001,
+        "v": 0.0,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/power/CC1",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 1.55,
+        "gap_mm": 0.325,
+        "m_nh": 0.023,
+        "v": 0.9,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "reaches no IC pin"
+       },
+       {
+        "net": "/power/CC2",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 3.54,
+        "gap_mm": 2.55,
+        "m_nh": 0.002,
+        "v": 0.1,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "reaches no IC pin"
+       },
+       {
+        "net": "/power/USB_DN_C",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 1.55,
+        "gap_mm": 1.275,
+        "m_nh": 0.003,
+        "v": 0.1,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "clamped connector line"
+       }
+      ]
+     },
+     "rating": {
+      "part": "USBLC6-2SC6",
+      "row": null,
+      "interface": null,
+      "interface_from": "power rail",
+      "budget_pf": null,
+      "cap_pf": null,
+      "cap_kind": null,
+      "vrwm": null,
+      "vrwm_from": null,
+      "working_v": 5.0,
+      "working_v_from": "USB default VBUS (a PD contract: pd_source.contract_v)",
+      "why_not": [
+       "no row in reference/esd_clamps.yaml for this part",
+       "capacitance: power rail"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J101",
+     "pin": "A6",
+     "net": "/power/USB_DP_C",
+     "power": false,
+     "clamp": "U102",
+     "clamp_pin": "1",
+     "mm": 10.21,
+     "routed": true,
+     "vias": 0,
+     "stub_mm": 0.0,
+     "ground_via_mm": 0.1,
+     "est_extra_nh": 0.1,
+     "est_extra_v": 3.7,
+     "corridor": {
+      "stretch_mm": 10.07,
+      "layers": [
+       "F.Cu"
+      ],
+      "plane": "In1.Cu",
+      "plane_h_mm": 0.244,
+      "model": "loop_over_plane",
+      "corridor_mm": 1.43,
+      "corridor_source": "judgement: the gap where a full-length neighbour picks up 3.6 V",
+      "neighbours": [
+       {
+        "net": "/power/USB_DN_C",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 6.77,
+        "gap_mm": 0.127,
+        "m_nh": 0.606,
+        "v": 22.7,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "clamped connector line"
+       }
+      ]
+     },
+     "rating": {
+      "part": "USBLC6-2SC6",
+      "row": null,
+      "interface": null,
+      "interface_from": "no interface known by name (esd.interfaces sets one)",
+      "budget_pf": null,
+      "cap_pf": null,
+      "cap_kind": null,
+      "vrwm": null,
+      "vrwm_from": null,
+      "working_v": null,
+      "working_v_from": "not a power rail or a USB 2.0 data line (esd.line_v sets one)",
+      "why_not": [
+       "no row in reference/esd_clamps.yaml for this part",
+       "capacitance: no interface known by name (esd.interfaces sets one)",
+       "working voltage: not a power rail or a USB 2.0 data line (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J101",
+     "pin": "A7",
+     "net": "/power/USB_DN_C",
+     "power": false,
+     "clamp": "U102",
+     "clamp_pin": "3",
+     "mm": 15.37,
+     "routed": true,
+     "vias": 0,
+     "stub_mm": 0.0,
+     "ground_via_mm": 0.1,
+     "est_extra_nh": 0.1,
+     "est_extra_v": 3.7,
+     "corridor": {
+      "stretch_mm": 15.37,
+      "layers": [
+       "F.Cu"
+      ],
+      "plane": "In1.Cu",
+      "plane_h_mm": 0.244,
+      "model": "loop_over_plane",
+      "corridor_mm": 1.81,
+      "corridor_source": "judgement: the gap where a full-length neighbour picks up 3.6 V",
+      "neighbours": [
+       {
+        "net": "/power/CC1",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 1.55,
+        "gap_mm": 0.3,
+        "m_nh": 0.041,
+        "v": 1.5,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "reaches no IC pin"
+       },
+       {
+        "net": "/power/CC2",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 0.78,
+        "gap_mm": 1.3,
+        "m_nh": 0.004,
+        "v": 0.1,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "reaches no IC pin"
+       },
+       {
+        "net": "/power/USB_DP_C",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 8.84,
+        "gap_mm": 0.127,
+        "m_nh": 0.611,
+        "v": 22.9,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "clamped connector line"
+       },
+       {
+        "net": "VBUS",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 0.78,
+        "gap_mm": 1.275,
+        "m_nh": 0.002,
+        "v": 0.1,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "clamped connector line"
+       }
+      ]
+     },
+     "rating": {
+      "part": "USBLC6-2SC6",
+      "row": null,
+      "interface": null,
+      "interface_from": "no interface known by name (esd.interfaces sets one)",
+      "budget_pf": null,
+      "cap_pf": null,
+      "cap_kind": null,
+      "vrwm": null,
+      "vrwm_from": null,
+      "working_v": null,
+      "working_v_from": "not a power rail or a USB 2.0 data line (esd.line_v sets one)",
+      "why_not": [
+       "no row in reference/esd_clamps.yaml for this part",
+       "capacitance: no interface known by name (esd.interfaces sets one)",
+       "working voltage: not a power rail or a USB 2.0 data line (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J601",
+     "pin": "1",
+     "net": "/COIL_P",
+     "power": false,
+     "series": "R303",
+     "clamp": "D301",
+     "mm": 19.09,
+     "routed": true,
+     "rating": {
+      "part": "BAV99",
+      "row": null,
+      "interface": null,
+      "interface_from": "no interface known by name (esd.interfaces sets one)",
+      "budget_pf": null,
+      "cap_pf": null,
+      "cap_kind": null,
+      "vrwm": null,
+      "vrwm_from": null,
+      "working_v": null,
+      "working_v_from": "not a power rail or a USB 2.0 data line (esd.line_v sets one)",
+      "why_not": [
+       "no row in reference/esd_clamps.yaml for this part",
+       "capacitance: no interface known by name (esd.interfaces sets one)",
+       "working voltage: not a power rail or a USB 2.0 data line (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J601",
+     "pin": "2",
+     "net": "/COIL_N",
+     "power": false,
+     "series": "R305",
+     "clamp": "D303",
+     "mm": 11.09,
+     "routed": true,
+     "rating": {
+      "part": "BAV99",
+      "row": null,
+      "interface": null,
+      "interface_from": "no interface known by name (esd.interfaces sets one)",
+      "budget_pf": null,
+      "cap_pf": null,
+      "cap_kind": null,
+      "vrwm": null,
+      "vrwm_from": null,
+      "working_v": null,
+      "working_v_from": "not a power rail or a USB 2.0 data line (esd.line_v sets one)",
+      "why_not": [
+       "no row in reference/esd_clamps.yaml for this part",
+       "capacitance: no interface known by name (esd.interfaces sets one)",
+       "working voltage: not a power rail or a USB 2.0 data line (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J601",
+     "pin": "3",
+     "net": "/COIL_CT",
+     "power": false,
+     "series": "R304",
+     "clamp": "D302",
+     "mm": 6.95,
+     "routed": true,
+     "rating": {
+      "part": "BAV99",
+      "row": null,
+      "interface": null,
+      "interface_from": "no interface known by name (esd.interfaces sets one)",
+      "budget_pf": null,
+      "cap_pf": null,
+      "cap_kind": null,
+      "vrwm": null,
+      "vrwm_from": null,
+      "working_v": null,
+      "working_v_from": "not a power rail or a USB 2.0 data line (esd.line_v sets one)",
+      "why_not": [
+       "no row in reference/esd_clamps.yaml for this part",
+       "capacitance: no interface known by name (esd.interfaces sets one)",
+       "working voltage: not a power rail or a USB 2.0 data line (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J604",
+     "pin": "1",
+     "net": "+3V3_A",
+     "power": true,
+     "clamp": null,
+     "supply_pin": "C115",
+     "not_judged": "supply pin, decoupled by C115"
+    },
+    {
+     "connector": "J605",
+     "pin": "1",
+     "net": "/RTD_FP",
+     "power": false,
+     "clamp": "U308",
+     "clamp_pin": "1",
+     "mm": 32.68,
+     "routed": true,
+     "vias": 2,
+     "stub_mm": 11.52,
+     "ground_via_mm": 0.0,
+     "est_extra_nh": 11.52,
+     "est_extra_v": 432.1,
+     "corridor": {
+      "stretch_mm": 32.44,
+      "layers": [
+       "B.Cu",
+       "F.Cu"
+      ],
+      "plane": "In1.Cu",
+      "plane_h_mm": 1.309,
+      "model": "loop_over_plane",
+      "corridor_mm": 10.0,
+      "corridor_source": "judgement: the gap where a full-length neighbour picks up 3.6 V",
+      "neighbours": [
+       {
+        "net": "+5V_A",
+        "layers": [
+         "B.Cu",
+         "F.Cu"
+        ],
+        "parallel_mm": 6.83,
+        "gap_mm": 2.63,
+        "m_nh": 0.152,
+        "v": 5.7,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "power rail (decoupled)"
+       },
+       {
+        "net": "/INA1_OUT",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 1.33,
+        "gap_mm": 3.587,
+        "m_nh": 0.032,
+        "v": 1.2,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/LOOP_IN",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 1.0,
+        "gap_mm": 7.95,
+        "m_nh": 0.0,
+        "v": 0.0,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "clamped connector line"
+       },
+       {
+        "net": "/NTC",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 3.29,
+        "gap_mm": 1.6,
+        "m_nh": 0.133,
+        "v": 5.0,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "clamped connector line"
+       },
+       {
+        "net": "/RTD_FN",
+        "layers": [
+         "B.Cu",
+         "F.Cu"
+        ],
+        "parallel_mm": 0.99,
+        "gap_mm": 3.295,
+        "m_nh": 0.001,
+        "v": 0.1,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "clamped connector line"
+       },
+       {
+        "net": "/RTD_SN",
+        "layers": [
+         "B.Cu",
+         "F.Cu"
+        ],
+        "parallel_mm": 1.07,
+        "gap_mm": 3.053,
+        "m_nh": 0.004,
+        "v": 0.2,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "clamped connector line"
+       },
+       {
+        "net": "/RTD_SP",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 1.68,
+        "gap_mm": 2.628,
+        "m_nh": 0.03,
+        "v": 1.1,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "clamped connector line"
+       },
+       {
+        "net": "/analog_front/ADC1_SCLK",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 2.53,
+        "gap_mm": 7.912,
+        "m_nh": 0.003,
+        "v": 0.1,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/analog_front/INA2_RGB",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 0.42,
+        "gap_mm": 9.851,
+        "m_nh": 0.002,
+        "v": 0.1,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/analog_front/TAP_CT",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 5.88,
+        "gap_mm": 5.099,
+        "m_nh": 0.055,
+        "v": 2.1,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/analog_front/TAP_N",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 7.03,
+        "gap_mm": 0.453,
+        "m_nh": 0.174,
+        "v": 6.5,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/analog_front/TAP_P",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 5.88,
+        "gap_mm": 1.007,
+        "m_nh": 0.351,
+        "v": 13.2,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/power/LDO5_DROP",
+        "layers": [
+         "B.Cu",
+         "F.Cu"
+        ],
+        "parallel_mm": 0.22,
+        "gap_mm": 6.457,
+        "m_nh": 0.003,
+        "v": 0.1,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/power/LDO5_IN",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 1.26,
+        "gap_mm": 0.45,
+        "m_nh": 0.061,
+        "v": 2.3,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       }
+      ]
+     },
+     "rating": {
+      "part": "SRV05-4",
+      "row": "ProTek SRV05-4 datasheet 05150.R16 (LCSC C85364), I/O-GND 3.5 pF typ / 5.0 pF max, I/O-I/O 2.5 / 4.0 pF, VWM 5.0 V, datasheet.lcsc.com/datasheet/pdf/0b2cf2fdd2f14e66be3175076b23ed3e.pdf",
+      "interface": null,
+      "interface_from": "no interface known by name (esd.interfaces sets one)",
+      "budget_pf": null,
+      "cap_pf": 5.0,
+      "cap_kind": "max",
+      "vrwm": 5.0,
+      "vrwm_from": "esd_clamps.yaml (vrwm)",
+      "working_v": null,
+      "working_v_from": "not a power rail or a USB 2.0 data line (esd.line_v sets one)",
+      "why_not": [
+       "capacitance: no interface known by name (esd.interfaces sets one)",
+       "working voltage: not a power rail or a USB 2.0 data line (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": "uni",
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J605",
+     "pin": "2",
+     "net": "/RTD_SP",
+     "power": false,
+     "clamp": "U308",
+     "clamp_pin": "3",
+     "mm": 16.67,
+     "routed": false,
+     "vias": 0,
+     "stub_mm": 0.0,
+     "ground_via_mm": 0.0,
+     "est_extra_nh": 0.0,
+     "est_extra_v": 0.0,
+     "rating": {
+      "part": "SRV05-4",
+      "row": "ProTek SRV05-4 datasheet 05150.R16 (LCSC C85364), I/O-GND 3.5 pF typ / 5.0 pF max, I/O-I/O 2.5 / 4.0 pF, VWM 5.0 V, datasheet.lcsc.com/datasheet/pdf/0b2cf2fdd2f14e66be3175076b23ed3e.pdf",
+      "interface": null,
+      "interface_from": "no interface known by name (esd.interfaces sets one)",
+      "budget_pf": null,
+      "cap_pf": 5.0,
+      "cap_kind": "max",
+      "vrwm": 5.0,
+      "vrwm_from": "esd_clamps.yaml (vrwm)",
+      "working_v": null,
+      "working_v_from": "not a power rail or a USB 2.0 data line (esd.line_v sets one)",
+      "why_not": [
+       "capacitance: no interface known by name (esd.interfaces sets one)",
+       "working voltage: not a power rail or a USB 2.0 data line (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": "uni",
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J605",
+     "pin": "3",
+     "net": "/RTD_SN",
+     "power": false,
+     "clamp": "U308",
+     "clamp_pin": "4",
+     "mm": 12.37,
+     "routed": false,
+     "vias": 0,
+     "stub_mm": 0.0,
+     "ground_via_mm": 0.0,
+     "est_extra_nh": 0.0,
+     "est_extra_v": 0.0,
+     "rating": {
+      "part": "SRV05-4",
+      "row": "ProTek SRV05-4 datasheet 05150.R16 (LCSC C85364), I/O-GND 3.5 pF typ / 5.0 pF max, I/O-I/O 2.5 / 4.0 pF, VWM 5.0 V, datasheet.lcsc.com/datasheet/pdf/0b2cf2fdd2f14e66be3175076b23ed3e.pdf",
+      "interface": null,
+      "interface_from": "no interface known by name (esd.interfaces sets one)",
+      "budget_pf": null,
+      "cap_pf": 5.0,
+      "cap_kind": "max",
+      "vrwm": 5.0,
+      "vrwm_from": "esd_clamps.yaml (vrwm)",
+      "working_v": null,
+      "working_v_from": "not a power rail or a USB 2.0 data line (esd.line_v sets one)",
+      "why_not": [
+       "capacitance: no interface known by name (esd.interfaces sets one)",
+       "working voltage: not a power rail or a USB 2.0 data line (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": "uni",
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J605",
+     "pin": "4",
+     "net": "/RTD_FN",
+     "power": false,
+     "clamp": "U308",
+     "clamp_pin": "6",
+     "mm": 11.49,
+     "routed": false,
+     "vias": 0,
+     "stub_mm": 0.0,
+     "ground_via_mm": 0.0,
+     "est_extra_nh": 0.0,
+     "est_extra_v": 0.0,
+     "rating": {
+      "part": "SRV05-4",
+      "row": "ProTek SRV05-4 datasheet 05150.R16 (LCSC C85364), I/O-GND 3.5 pF typ / 5.0 pF max, I/O-I/O 2.5 / 4.0 pF, VWM 5.0 V, datasheet.lcsc.com/datasheet/pdf/0b2cf2fdd2f14e66be3175076b23ed3e.pdf",
+      "interface": null,
+      "interface_from": "no interface known by name (esd.interfaces sets one)",
+      "budget_pf": null,
+      "cap_pf": 5.0,
+      "cap_kind": "max",
+      "vrwm": 5.0,
+      "vrwm_from": "esd_clamps.yaml (vrwm)",
+      "working_v": null,
+      "working_v_from": "not a power rail or a USB 2.0 data line (esd.line_v sets one)",
+      "why_not": [
+       "capacitance: no interface known by name (esd.interfaces sets one)",
+       "working voltage: not a power rail or a USB 2.0 data line (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": "uni",
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J606",
+     "pin": "1",
+     "net": "/NTC",
+     "power": false,
+     "clamp": "D504",
+     "clamp_pin": "1",
+     "mm": 4.06,
+     "routed": false,
+     "vias": 0,
+     "stub_mm": 0.0,
+     "ground_via_mm": 0.35,
+     "est_extra_nh": 0.35,
+     "est_extra_v": 13.0,
+     "rating": {
+      "part": "ESD5Z5.0",
+      "row": "onsemi ESD5Z2.5T1/D Rev 16, ESD5Z5.0 C 80 pF typ (0 V bias, 1 MHz), VRWM 5.0 V, onsemi.com/download/data-sheet/pdf/esd5z2.5t1-d.pdf",
+      "interface": null,
+      "interface_from": "no interface known by name (esd.interfaces sets one)",
+      "budget_pf": null,
+      "cap_pf": 80.0,
+      "cap_kind": "typ",
+      "vrwm": 5.0,
+      "vrwm_from": "esd_clamps.yaml (vrwm)",
+      "working_v": null,
+      "working_v_from": "not a power rail or a USB 2.0 data line (esd.line_v sets one)",
+      "why_not": [
+       "capacitance: no interface known by name (esd.interfaces sets one)",
+       "working voltage: not a power rail or a USB 2.0 data line (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": "uni",
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J607",
+     "pin": "1",
+     "net": "/io/VBAT_P",
+     "power": true,
+     "clamp": null,
+     "series_r": [
+      [
+       "R601"
+      ]
+     ],
+     "series_r_kv": null,
+     "not_judged": "high series R, rating unknown"
+    },
+    {
+     "connector": "J608",
+     "pin": "1",
+     "net": "/LOOP_IN",
+     "power": false,
+     "clamp": "D505",
+     "clamp_pin": "1",
+     "mm": 4.32,
+     "routed": false,
+     "vias": 0,
+     "stub_mm": 0.0,
+     "ground_via_mm": 0.0,
+     "est_extra_nh": 0.0,
+     "est_extra_v": 0.0,
+     "rating": {
+      "part": "ESD5Z5.0",
+      "row": "onsemi ESD5Z2.5T1/D Rev 16, ESD5Z5.0 C 80 pF typ (0 V bias, 1 MHz), VRWM 5.0 V, onsemi.com/download/data-sheet/pdf/esd5z2.5t1-d.pdf",
+      "interface": null,
+      "interface_from": "no interface known by name (esd.interfaces sets one)",
+      "budget_pf": null,
+      "cap_pf": 80.0,
+      "cap_kind": "typ",
+      "vrwm": 5.0,
+      "vrwm_from": "esd_clamps.yaml (vrwm)",
+      "working_v": null,
+      "working_v_from": "not a power rail or a USB 2.0 data line (esd.line_v sets one)",
+      "why_not": [
+       "capacitance: no interface known by name (esd.interfaces sets one)",
+       "working voltage: not a power rail or a USB 2.0 data line (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": "uni",
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J609",
+     "pin": "1",
+     "net": "HEAT_P",
+     "power": true,
+     "series": "F601",
+     "clamp": "U102",
+     "mm": 11.97,
+     "routed": true,
+     "series_fuse": true,
+     "rating": {
+      "part": "USBLC6-2SC6",
+      "row": null,
+      "interface": null,
+      "interface_from": "power rail",
+      "budget_pf": null,
+      "cap_pf": null,
+      "cap_kind": null,
+      "vrwm": null,
+      "vrwm_from": null,
+      "working_v": null,
+      "working_v_from": "no voltage in the rail's name (esd.line_v sets one)",
+      "why_not": [
+       "no row in reference/esd_clamps.yaml for this part",
+       "capacitance: power rail",
+       "working voltage: no voltage in the rail's name (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J610",
+     "pin": "2",
+     "net": "+12V",
+     "power": true,
+     "clamp": null,
+     "shunt_c": {
+      "ref": "C109",
+      "uf": 10.0,
+      "mm": 16.52,
+      "routed": true,
+      "est_v": 0.12
+     }
+    },
+    {
+     "connector": "J610",
+     "pin": "3",
+     "net": "/io/FAN_TACH",
+     "power": false,
+     "clamp": "D604",
+     "clamp_pin": "3",
+     "mm": 22.06,
+     "routed": true,
+     "vias": 1,
+     "stub_mm": 5.07,
+     "ground_via_mm": 0.1,
+     "est_extra_nh": 5.17,
+     "est_extra_v": 193.7,
+     "corridor": {
+      "stretch_mm": 22.0,
+      "layers": [
+       "B.Cu",
+       "F.Cu"
+      ],
+      "plane": "In1.Cu",
+      "plane_h_mm": 1.309,
+      "model": "loop_over_plane",
+      "corridor_mm": 9.88,
+      "corridor_source": "judgement: the gap where a full-length neighbour picks up 3.6 V",
+      "neighbours": [
+       {
+        "net": "+12V",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 1.95,
+        "gap_mm": 1.001,
+        "m_nh": 0.016,
+        "v": 0.6,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "power rail (decoupled)"
+       },
+       {
+        "net": "/io/FAN_RTN",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 2.92,
+        "gap_mm": 0.468,
+        "m_nh": 0.675,
+        "v": 25.3,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/power/BST_FB",
+        "layers": [
+         "B.Cu",
+         "F.Cu"
+        ],
+        "parallel_mm": 0.67,
+        "gap_mm": 6.21,
+        "m_nh": 0.001,
+        "v": 0.0,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       }
+      ]
+     },
+     "rating": {
+      "part": "BAV99",
+      "row": null,
+      "interface": null,
+      "interface_from": "no interface known by name (esd.interfaces sets one)",
+      "budget_pf": null,
+      "cap_pf": null,
+      "cap_kind": null,
+      "vrwm": null,
+      "vrwm_from": null,
+      "working_v": null,
+      "working_v_from": "not a power rail or a USB 2.0 data line (esd.line_v sets one)",
+      "why_not": [
+       "no row in reference/esd_clamps.yaml for this part",
+       "capacitance: no interface known by name (esd.interfaces sets one)",
+       "working voltage: not a power rail or a USB 2.0 data line (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null
+     }
+    }
+   ]
+  }
+ ],
+ "not_judged": [
+  "J604 pin 1 (+3V3_A): supply pin, decoupled by C115",
+  "J607 pin 1 (/io/VBAT_P): high series R, rating unknown"
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T11:58:26+00:00",
+ "input": "kicad/coil-driver.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:c5d92737a5049b8cfde3bbc548c902c6f34d7c3eabff5c01842735085da822ef"
+}

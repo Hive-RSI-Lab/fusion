@@ -1,0 +1,690 @@
+{
+ "script": "check_power_path",
+ "status": "pass",
+ "board": "hv-inverter.kicad_pcb",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "paths": [
+  {
+   "net": "+48V",
+   "from": "Q5",
+   "to": "J1",
+   "current_a": 21.0,
+   "dt_c": 30.0,
+   "origin": "constraints power budget",
+   "derived": false,
+   "amps": null,
+   "pour_only": true,
+   "neck_tracks": [],
+   "neck_vias": [],
+   "why": "pour and pads all the way: no track or via limits it (pour necks are check_current's)"
+  },
+  {
+   "net": "/BUS",
+   "from": "L2",
+   "to": "Q7",
+   "current_a": 28.0,
+   "dt_c": 30.0,
+   "origin": "constraints power budget",
+   "derived": false,
+   "amps": null,
+   "pour_only": true,
+   "neck_tracks": [],
+   "neck_vias": [],
+   "why": "pour and pads all the way: no track or via limits it (pour necks are check_current's)"
+  },
+  {
+   "net": "/BUS",
+   "from": "L2",
+   "to": "Q9",
+   "current_a": 28.0,
+   "dt_c": 30.0,
+   "origin": "constraints power budget",
+   "derived": false,
+   "amps": null,
+   "pour_only": true,
+   "neck_tracks": [],
+   "neck_vias": [],
+   "why": "pour and pads all the way: no track or via limits it (pour necks are check_current's)"
+  },
+  {
+   "net": "/BK_SW",
+   "from": "L2",
+   "to": "Q5",
+   "current_a": 30.0,
+   "dt_c": 30.0,
+   "origin": "constraints power budget",
+   "derived": false,
+   "amps": null,
+   "pour_only": true,
+   "neck_tracks": [],
+   "neck_vias": [],
+   "why": "pour and pads all the way: no track or via limits it (pour necks are check_current's)"
+  },
+  {
+   "net": "/BK_SW",
+   "from": "L2",
+   "to": "Q6",
+   "current_a": 30.0,
+   "dt_c": 30.0,
+   "origin": "constraints power budget",
+   "derived": false,
+   "amps": null,
+   "pour_only": true,
+   "neck_tracks": [],
+   "neck_vias": [],
+   "why": "pour and pads all the way: no track or via limits it (pour necks are check_current's)"
+  },
+  {
+   "net": "/BK_CS",
+   "from": "Q6",
+   "to": "R34",
+   "current_a": 14.0,
+   "dt_c": 30.0,
+   "origin": "constraints power budget",
+   "derived": false,
+   "amps": null,
+   "pour_only": true,
+   "neck_tracks": [],
+   "neck_vias": [],
+   "why": "pour and pads all the way: no track or via limits it (pour necks are check_current's)"
+  },
+  {
+   "net": "/PRI_A",
+   "from": "Q7",
+   "to": "Q8",
+   "current_a": 28.0,
+   "dt_c": 30.0,
+   "origin": "constraints power budget",
+   "derived": false,
+   "amps": null,
+   "pour_only": true,
+   "neck_tracks": [],
+   "neck_vias": [],
+   "why": "pour and pads all the way: no track or via limits it (pour necks are check_current's)"
+  },
+  {
+   "net": "/PRI_B",
+   "from": "Q9",
+   "to": "Q10",
+   "current_a": 28.0,
+   "dt_c": 30.0,
+   "origin": "constraints power budget",
+   "derived": false,
+   "amps": 83.579,
+   "neck_tracks": [],
+   "neck_vias": [
+    {
+     "at": [
+      101.35,
+      48.55
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      104.55,
+      51.75
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      99.75,
+      50.15
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      99.75,
+      51.75
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      101.35,
+      51.75
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      101.35,
+      46.95
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      102.95,
+      45.35
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      101.35,
+      53.35
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      104.55,
+      56.55
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      99.75,
+      46.95
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      104.55,
+      46.95
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      101.35,
+      54.95
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      102.95,
+      54.95
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      101.35,
+      45.35
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      99.75,
+      45.35
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      104.55,
+      53.35
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      99.75,
+      48.55
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      101.35,
+      56.55
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      99.75,
+      56.55
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      102.95,
+      48.55
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      102.95,
+      53.35
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      102.95,
+      50.15
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      104.55,
+      48.55
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      104.55,
+      45.35
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      101.35,
+      50.15
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      99.75,
+      54.95
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      102.95,
+      46.95
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      102.95,
+      56.55
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      99.75,
+      53.35
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      102.95,
+      51.75
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      104.55,
+      50.15
+     ],
+     "drill_mm": 0.5
+    }
+   ]
+  },
+  {
+   "net": "/PRI_B",
+   "from": "Q9",
+   "to": "J4",
+   "current_a": 28.0,
+   "dt_c": 30.0,
+   "origin": "constraints power budget",
+   "derived": false,
+   "amps": 83.579,
+   "neck_tracks": [],
+   "neck_vias": [
+    {
+     "at": [
+      101.35,
+      48.55
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      104.55,
+      51.75
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      99.75,
+      50.15
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      99.75,
+      51.75
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      101.35,
+      51.75
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      101.35,
+      46.95
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      102.95,
+      45.35
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      101.35,
+      53.35
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      104.55,
+      56.55
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      99.75,
+      46.95
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      104.55,
+      46.95
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      101.35,
+      54.95
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      102.95,
+      54.95
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      101.35,
+      45.35
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      99.75,
+      45.35
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      104.55,
+      53.35
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      99.75,
+      48.55
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      101.35,
+      56.55
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      99.75,
+      56.55
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      102.95,
+      48.55
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      102.95,
+      53.35
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      102.95,
+      50.15
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      104.55,
+      48.55
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      104.55,
+      45.35
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      101.35,
+      50.15
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      99.75,
+      54.95
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      102.95,
+      46.95
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      102.95,
+      56.55
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      99.75,
+      53.35
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      102.95,
+      51.75
+     ],
+     "drill_mm": 0.5
+    },
+    {
+     "at": [
+      104.55,
+      50.15
+     ],
+     "drill_mm": 0.5
+    }
+   ]
+  },
+  {
+   "net": "/BR_RTN",
+   "from": "Q8",
+   "to": "Q10",
+   "current_a": 28.0,
+   "dt_c": 30.0,
+   "origin": "constraints power budget",
+   "derived": false,
+   "amps": null,
+   "pour_only": true,
+   "neck_tracks": [],
+   "neck_vias": [],
+   "why": "pour and pads all the way: no track or via limits it (pour necks are check_current's)"
+  },
+  {
+   "net": "/BR_RTN",
+   "from": "Q8",
+   "to": "R49",
+   "current_a": 28.0,
+   "dt_c": 30.0,
+   "origin": "constraints power budget",
+   "derived": false,
+   "amps": null,
+   "pour_only": true,
+   "neck_tracks": [],
+   "neck_vias": [],
+   "why": "pour and pads all the way: no track or via limits it (pour necks are check_current's)"
+  },
+  {
+   "net": "+12V",
+   "from": "L1",
+   "to": "F1",
+   "current_a": 0.4,
+   "dt_c": 10.0,
+   "origin": "constraints power budget",
+   "derived": false,
+   "amps": 0.8,
+   "neck_tracks": [
+    {
+     "layer": "F.Cu",
+     "width_mm": 0.2,
+     "at": [
+      47.668,
+      58.1
+     ]
+    }
+   ],
+   "neck_vias": []
+  },
+  {
+   "net": "+12V",
+   "from": "L1",
+   "to": "U12",
+   "current_a": 0.4,
+   "dt_c": 10.0,
+   "origin": "constraints power budget",
+   "derived": false,
+   "amps": 0.8,
+   "neck_tracks": [
+    {
+     "layer": "F.Cu",
+     "width_mm": 0.2,
+     "at": [
+      47.668,
+      58.1
+     ]
+    }
+   ],
+   "neck_vias": []
+  },
+  {
+   "net": "+12V",
+   "from": "L1",
+   "to": "U13",
+   "current_a": 0.4,
+   "dt_c": 10.0,
+   "origin": "constraints power budget",
+   "derived": false,
+   "amps": 0.8,
+   "neck_tracks": [
+    {
+     "layer": "F.Cu",
+     "width_mm": 0.2,
+     "at": [
+      47.668,
+      58.1
+     ]
+    }
+   ],
+   "neck_vias": []
+  },
+  {
+   "net": "+12V",
+   "from": "L1",
+   "to": "U14",
+   "current_a": 0.4,
+   "dt_c": 10.0,
+   "origin": "constraints power budget",
+   "derived": false,
+   "amps": 0.8,
+   "neck_tracks": [
+    {
+     "layer": "F.Cu",
+     "width_mm": 0.2,
+     "at": [
+      47.668,
+      58.1
+     ]
+    }
+   ],
+   "neck_vias": []
+  }
+ ],
+ "via_amps": "barrel, 0.02 mm plating",
+ "stackup_assumed": false,
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T12:23:49+00:00",
+ "input": "kicad/hv-inverter.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:285ddff800d7ae41e023fc6ccf146bbad427e421e8d5bf176f8c59bc478b029e"
+}

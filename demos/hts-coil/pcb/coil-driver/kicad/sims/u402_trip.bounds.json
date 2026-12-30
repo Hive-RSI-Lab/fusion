@@ -1,0 +1,68 @@
+[
+ {
+  "measure": "i_inn1_min",
+  "min": -0.005,
+  "severity": "error",
+  "msg": "U402A -IN current during a trip at 45 A > -5 mA (abs max 10 mA, 2x margin), ch1 nominal FET"
+ },
+ {
+  "measure": "i_inn1_max",
+  "max": 0.005,
+  "severity": "error",
+  "msg": "U402A -IN current during a trip at 45 A < 5 mA, ch1"
+ },
+ {
+  "measure": "i_inn2_min",
+  "min": -0.005,
+  "severity": "error",
+  "msg": "U402B -IN current during a trip at 45 A > -5 mA (abs max 10 mA, 2x margin), ch2 FET at VGS(th) max corner"
+ },
+ {
+  "measure": "i_inn2_max",
+  "max": 0.005,
+  "severity": "error",
+  "msg": "U402B -IN current during a trip at 45 A < 5 mA, ch2"
+ },
+ {
+  "measure": "i_inn1_rearm_min",
+  "min": -0.005,
+  "severity": "error",
+  "msg": "U402A -IN current at re-arm > -5 mA"
+ },
+ {
+  "measure": "i_inn1_rearm_max",
+  "max": 0.005,
+  "severity": "error",
+  "msg": "U402A -IN current at re-arm < 5 mA"
+ },
+ {
+  "measure": "i_inn2_rearm_min",
+  "min": -0.005,
+  "severity": "error",
+  "msg": "U402B -IN current at re-arm > -5 mA"
+ },
+ {
+  "measure": "i_inn2_rearm_max",
+  "max": 0.005,
+  "severity": "error",
+  "msg": "U402B -IN current at re-arm < 5 mA"
+ },
+ {
+  "measure": "v_clamp_g",
+  "min": 8.0,
+  "severity": "error",
+  "msg": "CLAMP_G high during a trip (> 8 V) so Q401/Q402/Q403 are on"
+ },
+ {
+  "measure": "v_set1_trip",
+  "max": 0.01,
+  "severity": "error",
+  "msg": "setpoint clamped to < 10 mV during a trip"
+ },
+ {
+  "measure": "t_s1_delay",
+  "max": 5e-05,
+  "severity": "warning",
+  "msg": "ch1 shunt falls to 10 % within 50 us of ARMED low"
+ }
+]

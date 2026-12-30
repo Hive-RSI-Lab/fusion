@@ -1,0 +1,2991 @@
+{
+ "script": "sim_board",
+ "status": "violations",
+ "board": "coil-driver.net",
+ "counts": {
+  "total": 2,
+  "by_severity": {
+   "warning": 2
+  },
+  "by_source": {
+   "sim_board": 2
+  }
+ },
+ "violations": [
+  {
+   "check": "sim_board",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/safety/ARM_LED",
+   "refs": [
+    "D510"
+   ],
+   "msg": "D510 never passes -3.28e-282 A in any scenario (default, every IO low, every IO high): dark, or driven by something the sim left open",
+   "source": "sim_board",
+   "items": [
+    {
+     "msg": "D510 never passes -3.28e-282 A in any scenario (default, every IO low, every IO high): dark, or driven by something the sim left open",
+     "pos": null
+    }
+   ],
+   "kind": "led_dark",
+   "current_a": -3.2825235979943206e-282
+  },
+  {
+   "check": "sim_board",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/safety/TRIP_LED",
+   "refs": [
+    "D511"
+   ],
+   "msg": "D511 never passes 1.39e-34 A in any scenario (default, every IO low, every IO high): dark, or driven by something the sim left open",
+   "source": "sim_board",
+   "items": [
+    {
+     "msg": "D511 never passes 1.39e-34 A in any scenario (default, every IO low, every IO high): dark, or driven by something the sim left open",
+     "pos": null
+    }
+   ],
+   "kind": "led_dark",
+   "current_a": 1.3875277075952453e-34
+  }
+ ],
+ "input": "kicad/coil-driver.net",
+ "engine": {
+  "dll": "~/tools/hive-tools/kicad-10.0.6/lib/libngspice.so",
+  "ngspice_version": 45
+ },
+ "rails": {
+  "+12V": {
+   "volts": 12.0,
+   "source": "constraints"
+  },
+  "+12V_A": {
+   "volts": 12.0,
+   "source": "constraints"
+  },
+  "+3V3": {
+   "volts": 3.3,
+   "source": "net name"
+  },
+  "+3V3_A": {
+   "volts": 3.3,
+   "source": "net name"
+  },
+  "+5V_A": {
+   "volts": 5.0,
+   "source": "net name"
+  },
+  "/io/FAN_RTN": {
+   "volts": 0.0,
+   "source": "net name"
+  },
+  "/io/HEAT1_RTN": {
+   "volts": 0.0,
+   "source": "net name"
+  },
+  "/io/HEAT2_RTN": {
+   "volts": 0.0,
+   "source": "net name"
+  },
+  "/power/LDO5_IN": {
+   "volts": 9.3,
+   "source": "constraints"
+  },
+  "/safety/REF_1V25": {
+   "volts": 1.25,
+   "source": "net name"
+  },
+  "/safety/REF_BUF_2V5": {
+   "volts": 2.5,
+   "source": "net name"
+  },
+  "/safety/REF_THR_3V5": {
+   "volts": 3.5,
+   "source": "net name"
+  },
+  "GND": {
+   "volts": 0.0,
+   "source": "net name"
+  },
+  "HEAT_P": {
+   "volts": 5.0,
+   "source": "constraints"
+  },
+  "REF_2V5": {
+   "volts": 2.5,
+   "source": "net name"
+  },
+  "VBUS": {
+   "volts": 5.0,
+   "source": "constraints"
+  }
+ },
+ "modelled": 221,
+ "left_open": [
+  "F601",
+  "H601",
+  "H602",
+  "H603",
+  "H604",
+  "J101",
+  "J201",
+  "J601",
+  "J602",
+  "J603",
+  "J604",
+  "J605",
+  "J606",
+  "J607",
+  "J608",
+  "J609",
+  "J610",
+  "JP601",
+  "NT601",
+  "SW201",
+  "SW202",
+  "SW501",
+  "SW502",
+  "TP102",
+  "TP103",
+  "TP104",
+  "TP105",
+  "TP106",
+  "TP107",
+  "TP108",
+  "TP109",
+  "TP501",
+  "TP502",
+  "TP503",
+  "TP601",
+  "TP602",
+  "U101",
+  "U102",
+  "U103",
+  "U104",
+  "U105",
+  "U201",
+  "U301",
+  "U302",
+  "U303",
+  "U304",
+  "U305",
+  "U306",
+  "U307",
+  "U401",
+  "U402",
+  "U403",
+  "U501",
+  "U502",
+  "U503",
+  "U504",
+  "U505",
+  "U506",
+  "U507",
+  "U508",
+  "U509",
+  "U510",
+  "U511"
+ ],
+ "known_unknowns": [
+  {
+   "ref": "D301",
+   "what": "BAV99 not simulated",
+   "why": "anode/cathode not identified"
+  },
+  {
+   "ref": "D302",
+   "what": "BAV99 not simulated",
+   "why": "anode/cathode not identified"
+  },
+  {
+   "ref": "D303",
+   "what": "BAV99 not simulated",
+   "why": "anode/cathode not identified"
+  },
+  {
+   "ref": "D501",
+   "what": "BAT54A not simulated",
+   "why": "anode/cathode not identified"
+  },
+  {
+   "ref": "D502",
+   "what": "BAT54A not simulated",
+   "why": "anode/cathode not identified"
+  },
+  {
+   "ref": "D503",
+   "what": "BAT54A not simulated",
+   "why": "anode/cathode not identified"
+  },
+  {
+   "ref": "D604",
+   "what": "BAV99 not simulated",
+   "why": "anode/cathode not identified"
+  },
+  {
+   "ref": "C108",
+   "what": "voltage rating",
+   "why": "sits at 12 V DC, rating not in parts.json or value"
+  },
+  {
+   "ref": "C109",
+   "what": "voltage rating",
+   "why": "sits at 12 V DC, rating not in parts.json or value"
+  },
+  {
+   "ref": "C110",
+   "what": "voltage rating",
+   "why": "sits at 12 V DC, rating not in parts.json or value"
+  },
+  {
+   "ref": "C111",
+   "what": "voltage rating",
+   "why": "sits at 9.3 V DC, rating not in parts.json or value"
+  },
+  {
+   "ref": "C403",
+   "what": "voltage rating",
+   "why": "sits at 12 V DC, rating not in parts.json or value"
+  },
+  {
+   "ref": "C404",
+   "what": "voltage rating",
+   "why": "sits at 12 V DC, rating not in parts.json or value"
+  },
+  {
+   "ref": "C405",
+   "what": "voltage rating",
+   "why": "sits at 12 V DC, rating not in parts.json or value"
+  },
+  {
+   "ref": "U103",
+   "what": "FB net /power/BST_FB",
+   "why": "2 top / 1 bottom resistors: not a plain divider, set the Vout by hand"
+  },
+  {
+   "ref": "D201",
+   "what": "LED Vf",
+   "why": "2.9 V from the colour table"
+  },
+  {
+   "ref": "D510",
+   "what": "LED Vf",
+   "why": "2.9 V from the colour table"
+  },
+  {
+   "ref": "D511",
+   "what": "LED Vf",
+   "why": "1.9 V from the colour table"
+  },
+  {
+   "ref": "U201",
+   "what": "GPIO drive limit",
+   "why": "assumed 20 mA: no reference/gpio_drive.yaml row for its driven pins (/COIL_FAST, /CS_RTD, /FAN_PWM, /HALL, /I2C_SCL, /I2C_SDA, /NTC_HS, /TRIP_REQ, /mcu/CMP_COIL_IO, /mcu/CMP_OC_IO, /mcu/CMP_OT_IO)"
+  },
+  {
+   "ref": "U303",
+   "what": "GPIO drive limit",
+   "why": "assumed 20 mA: no reference/gpio_drive.yaml row for its driven pins (/analog_front/ADC1_CS)"
+  },
+  {
+   "ref": "U304",
+   "what": "GPIO drive limit",
+   "why": "assumed 20 mA: no reference/gpio_drive.yaml row for its driven pins (/analog_front/ADC2_CS)"
+  },
+  {
+   "ref": "U401",
+   "what": "GPIO drive limit",
+   "why": "assumed 20 mA: no reference/gpio_drive.yaml row for its driven pins (/I2C_SCL, /I2C_SDA)"
+  },
+  {
+   "ref": "Q401",
+   "what": "Vgs rating",
+   "why": "|Vgs| reaches 10.3 V (default); no rating in parts.json"
+  },
+  {
+   "ref": "Q401",
+   "what": "Vgs(th)",
+   "why": "no threshold in parts.json: on-state drive not judged against it"
+  },
+  {
+   "ref": "Q401",
+   "what": "RDS(on) test Vgs",
+   "why": "no RDS(on)@Vgs in parts.json: on-state drive not judged against it"
+  },
+  {
+   "ref": "Q402",
+   "what": "Vgs rating",
+   "why": "|Vgs| reaches 10.3 V (default); no rating in parts.json"
+  },
+  {
+   "ref": "Q402",
+   "what": "Vgs(th)",
+   "why": "no threshold in parts.json: on-state drive not judged against it"
+  },
+  {
+   "ref": "Q402",
+   "what": "RDS(on) test Vgs",
+   "why": "no RDS(on)@Vgs in parts.json: on-state drive not judged against it"
+  },
+  {
+   "ref": "Q403",
+   "what": "Vgs rating",
+   "why": "|Vgs| reaches 10.3 V (default); no rating in parts.json"
+  },
+  {
+   "ref": "Q403",
+   "what": "Vgs(th)",
+   "why": "no threshold in parts.json: on-state drive not judged against it"
+  },
+  {
+   "ref": "Q403",
+   "what": "RDS(on) test Vgs",
+   "why": "no RDS(on)@Vgs in parts.json: on-state drive not judged against it"
+  },
+  {
+   "ref": "Q404",
+   "what": "Vgs rating",
+   "why": "|Vgs| reaches 3.18e-270 V (default); no rating in parts.json"
+  },
+  {
+   "ref": "Q404",
+   "what": "on-state drive",
+   "why": "no scenario drives the gate past 0.5 V: its driver is something the sim leaves open"
+  },
+  {
+   "ref": "Q501",
+   "what": "Vgs rating",
+   "why": "|Vgs| reaches 3.3 V (io_high); no rating in parts.json"
+  },
+  {
+   "ref": "Q501",
+   "what": "Vgs(th)",
+   "why": "no threshold in parts.json: on-state drive not judged against it"
+  },
+  {
+   "ref": "Q501",
+   "what": "RDS(on) test Vgs",
+   "why": "no RDS(on)@Vgs in parts.json: on-state drive not judged against it"
+  },
+  {
+   "ref": "Q601",
+   "what": "Vgs rating",
+   "why": "|Vgs| reaches 3.3 V (io_high); no rating in parts.json"
+  },
+  {
+   "ref": "Q601",
+   "what": "Vgs(th)",
+   "why": "no threshold in parts.json: on-state drive not judged against it"
+  },
+  {
+   "ref": "Q601",
+   "what": "RDS(on) test Vgs",
+   "why": "no RDS(on)@Vgs in parts.json: on-state drive not judged against it"
+  },
+  {
+   "ref": "Q602",
+   "what": "Vgs rating",
+   "why": "|Vgs| reaches 3.2 V (io_high); no rating in parts.json"
+  },
+  {
+   "ref": "Q602",
+   "what": "Vgs(th)",
+   "why": "no threshold in parts.json: on-state drive not judged against it"
+  },
+  {
+   "ref": "Q602",
+   "what": "RDS(on) test Vgs",
+   "why": "no RDS(on)@Vgs in parts.json: on-state drive not judged against it"
+  },
+  {
+   "ref": "Q603",
+   "what": "Vgs rating",
+   "why": "|Vgs| reaches 3.3 V (io_high); no rating in parts.json"
+  },
+  {
+   "ref": "Q603",
+   "what": "Vgs(th)",
+   "why": "no threshold in parts.json: on-state drive not judged against it"
+  },
+  {
+   "ref": "Q603",
+   "what": "RDS(on) test Vgs",
+   "why": "no RDS(on)@Vgs in parts.json: on-state drive not judged against it"
+  },
+  {
+   "ref": null,
+   "what": "I2C bus capacitance",
+   "why": "assumed 10 pF per IC pin + 10 pF trace; pass --i2c-cb-pf once the layout is known"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row LDL1117S33R",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row USBLC6-2SC6",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row MT3608",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CR6045-100M",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row SS14",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row TPSD476K016R0150",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row LP2985-50DBVR",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row XC6206P332MR-G",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row GZ1608D601TF",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row TYPE-C 16PIN 2MD(073)",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row SMD1206P075TF/13.2",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row ESP32-S3-WROOM-1-N8",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row TS-1187A-B-A-B",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row HC-PZ254-11.5L-1x3PZ",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row KT-0805G",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row KT-0603R",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row INA333AIDGKR",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row ADS1220IPWR",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row REF3325AIDBZR",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row OPA2333AIDR",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row MAX31865ATP+T",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row PAT0603E4000BST1",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row MCP4725A0T-E/CH",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row OPA2188AIDR",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row UCC27517DBVR",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 2N7002",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row BZT52C15",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row TLV7022DDFR",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 74LVC1G74DP,125",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 74LVC2G14GW,125",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 74LVC1G123DP,125",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row TPS3106K33DBVR",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row BAT54A,215",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row BAV99,215",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row AO3400A",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row MX15EDGRC-3.5-04P-GN01-Cu-A",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row MX15EDGRC-3.5-06P-GN01-Cu-A",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row MX15EDGRC-3.5-02P-GN01-Cu-A",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row B3B-XH-A(LF)(SN)",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row B2B-XH-A(LF)(SN)",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 470531000",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row RT0603BRD071K01L",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row TC0325B4991T5F",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row TD03G2003BT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row TC03G1001BT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row TC0325B4322T5F",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF4021T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF1002T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF1003T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF1004T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF1001T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF3002T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF1502T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF5101T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF2201T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF6800T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF3300T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF1000T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F1000T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row BZT52C15-7-F",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF100JT5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF3003T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF4992T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF7502T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603KRX7R9BB104",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CL10A105KB8NNNC",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603B103K500NT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CL21A106KAYNNNE",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CL31A226KAHNNNE",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF470JT5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF0000T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CL10A475KO8NNNC",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CL10B473KB8NNNC",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row RT0603BRD073K92L",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row TNPW060310K1BEEA",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row RT0603BRD0712K4L",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row ARG03BTC1002",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row RT0603BRD072K05L",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row RT0603BRD0723K7L",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row RT0603BRD073K3L",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  }
+ ],
+ "scenarios": {
+  "default": {
+   "io_nets_driven": 0
+  },
+  "io_low": {
+   "io_nets_driven": 31
+  },
+  "io_high": {
+   "io_nets_driven": 31
+  },
+  "io_run": {
+   "io_nets_driven": 31
+  },
+  "default@min": {
+   "io_nets_driven": 0
+  },
+  "io_low@min": {
+   "io_nets_driven": 31
+  },
+  "io_high@min": {
+   "io_nets_driven": 31
+  },
+  "io_run@min": {
+   "io_nets_driven": 31
+  }
+ },
+ "io_supply": [
+  {
+   "ref": "U303",
+   "pins": [
+    "13"
+   ],
+   "volts": 3.3,
+   "source": "constraints io_supply"
+  },
+  {
+   "ref": "U304",
+   "pins": [
+    "13"
+   ],
+   "volts": 3.3,
+   "source": "constraints io_supply"
+  }
+ ],
+ "io_pins_not_driven": [
+  {
+   "ref": "U201",
+   "pin": "38",
+   "net": "/I1_MON",
+   "why": "analog net name"
+  },
+  {
+   "ref": "U201",
+   "pin": "4",
+   "net": "/I2_MON",
+   "why": "analog net name"
+  },
+  {
+   "ref": "U201",
+   "pin": "30",
+   "net": "/SW_SENSE",
+   "why": "analog net name"
+  },
+  {
+   "ref": "U201",
+   "pin": "31",
+   "net": "/TRIP_SENSE",
+   "why": "analog net name"
+  },
+  {
+   "ref": "U201",
+   "pin": "7",
+   "net": "/VBAT_MON",
+   "why": "analog net name"
+  },
+  {
+   "ref": "U201",
+   "pin": "12",
+   "net": "/VREF_MON",
+   "why": "analog net name"
+  }
+ ],
+ "rail_min_v": {
+  "+12V": 11.34,
+  "+12V_A": 11.34,
+  "/power/LDO5_IN": 8.84,
+  "VBUS": 4.5
+ },
+ "resistors": [
+  {
+   "ref": "R105",
+   "p_w": 0.072897,
+   "scenario": "default",
+   "rating_w": 0.25,
+   "rating_source": "1206 package default",
+   "v_across": 2.6999,
+   "umax_v": 200.0
+  },
+  {
+   "ref": "R106",
+   "p_w": 0.072897,
+   "scenario": "default",
+   "rating_w": 0.25,
+   "rating_source": "1206 package default",
+   "v_across": 2.6999,
+   "umax_v": 200.0
+  },
+  {
+   "ref": "R401",
+   "p_w": 0.004839,
+   "scenario": "io_low",
+   "rating_w": 0.1,
+   "rating_source": "0603 package default",
+   "v_across": 3.2629,
+   "umax_v": 75.0
+  },
+  {
+   "ref": "R402",
+   "p_w": 0.004839,
+   "scenario": "io_low",
+   "rating_w": 0.1,
+   "rating_source": "0603 package default",
+   "v_across": 3.2629,
+   "umax_v": 75.0
+  },
+  {
+   "ref": "R103",
+   "p_w": 0.00173,
+   "scenario": "default",
+   "rating_w": 0.1,
+   "rating_source": "0603 package default",
+   "v_across": 11.3895,
+   "umax_v": 75.0
+  },
+  {
+   "ref": "R528",
+   "p_w": 0.001102,
+   "scenario": "io_low",
+   "rating_w": 0.1,
+   "rating_source": "0603 package default",
+   "v_across": 1.9067,
+   "umax_v": 75.0
+  },
+  {
+   "ref": "R542",
+   "p_w": 0.001089,
+   "scenario": "io_high",
+   "rating_w": 0.1,
+   "rating_source": "0603 package default",
+   "v_across": 3.3,
+   "umax_v": 75.0
+  },
+  {
+   "ref": "R338",
+   "p_w": 0.001085,
+   "scenario": "io_low",
+   "rating_w": 0.1,
+   "rating_source": "0603 package default",
+   "v_across": 3.2939,
+   "umax_v": 75.0
+  },
+  {
+   "ref": "R339",
+   "p_w": 0.001085,
+   "scenario": "io_low",
+   "rating_w": 0.1,
+   "rating_source": "0603 package default",
+   "v_across": 3.2939,
+   "umax_v": 75.0
+  },
+  {
+   "ref": "R203",
+   "p_w": 0.001084,
+   "scenario": "io_low",
+   "rating_w": 0.1,
+   "rating_source": "0603 package default",
+   "v_across": 3.2918,
+   "umax_v": 75.0
+  },
+  {
+   "ref": "R340",
+   "p_w": 0.001084,
+   "scenario": "io_low",
+   "rating_w": 0.1,
+   "rating_source": "0603 package default",
+   "v_across": 3.2918,
+   "umax_v": 75.0
+  },
+  {
+   "ref": "R543",
+   "p_w": 0.001084,
+   "scenario": "io_low",
+   "rating_w": 0.1,
+   "rating_source": "0603 package default",
+   "v_across": 3.2918,
+   "umax_v": 75.0
+  },
+  {
+   "ref": "R513",
+   "p_w": 0.000844,
+   "scenario": "io_high",
+   "rating_w": 0.1,
+   "rating_source": "0603 package default",
+   "v_across": 2.9052,
+   "umax_v": 75.0
+  },
+  {
+   "ref": "R517",
+   "p_w": 0.000844,
+   "scenario": "io_high",
+   "rating_w": 0.1,
+   "rating_source": "0603 package default",
+   "v_across": 2.9052,
+   "umax_v": 75.0
+  },
+  {
+   "ref": "R307",
+   "p_w": 0.000724,
+   "scenario": "io_high",
+   "rating_w": 0.1,
+   "rating_source": "0603 package default",
+   "v_across": 3.2945,
+   "umax_v": 75.0
+  },
+  {
+   "ref": "R202",
+   "p_w": 0.000646,
+   "scenario": "default",
+   "rating_w": 0.1,
+   "rating_source": "0603 package default",
+   "v_across": 0.4616,
+   "umax_v": 75.0
+  },
+  {
+   "ref": "R502",
+   "p_w": 0.000629,
+   "scenario": "default",
+   "rating_w": 0.1,
+   "rating_source": "0603 package default",
+   "v_across": 2.5214,
+   "umax_v": 75.0
+  },
+  {
+   "ref": "R526",
+   "p_w": 0.000366,
+   "scenario": "io_high",
+   "rating_w": 0.1,
+   "rating_source": "0603 package default",
+   "v_across": 2.3446,
+   "umax_v": 75.0
+  },
+  {
+   "ref": "R309",
+   "p_w": 0.000362,
+   "scenario": "io_high",
+   "rating_w": 0.1,
+   "rating_source": "0603 package default",
+   "v_across": 3.2973,
+   "umax_v": 75.0
+  },
+  {
+   "ref": "R529",
+   "p_w": 0.000335,
+   "scenario": "io_low",
+   "rating_w": 0.1,
+   "rating_source": "0603 package default",
+   "v_across": 0.5788,
+   "umax_v": 75.0
+  },
+  {
+   "ref": "R507",
+   "p_w": 0.000303,
+   "scenario": "default",
+   "rating_w": 0.1,
+   "rating_source": "0603 package default",
+   "v_across": 1.9375,
+   "umax_v": 75.0
+  },
+  {
+   "ref": "R206",
+   "p_w": 0.000276,
+   "scenario": "io_low",
+   "rating_w": 0.1,
+   "rating_source": "0603 package default",
+   "v_across": 1.6602,
+   "umax_v": 75.0
+  },
+  {
+   "ref": "R205",
+   "p_w": 0.000272,
+   "scenario": "io_low",
+   "rating_w": 0.1,
+   "rating_source": "0603 package default",
+   "v_across": 1.649,
+   "umax_v": 75.0
+  },
+  {
+   "ref": "R527",
+   "p_w": 0.000272,
+   "scenario": "io_low",
+   "rating_w": 0.1,
+   "rating_source": "0603 package default",
+   "v_across": 1.6498,
+   "umax_v": 75.0
+  },
+  {
+   "ref": "R207",
+   "p_w": 0.000271,
+   "scenario": "io_low",
+   "rating_w": 0.1,
+   "rating_source": "0603 package default",
+   "v_across": 1.6461,
+   "umax_v": 75.0
+  }
+ ],
+ "capacitors_dc": [
+  {
+   "ref": "C108",
+   "vdc": 12.0,
+   "rating_v": null,
+   "dielectric": null,
+   "c_nom": 2.2e-05,
+   "c_eff": 6.690435e-06,
+   "c_eff_low": 4.520064e-06,
+   "c_eff_curve": "generic"
+  },
+  {
+   "ref": "C109",
+   "vdc": 12.0,
+   "rating_v": null,
+   "dielectric": null,
+   "c_nom": 9.999999999999999e-06,
+   "c_eff": 2.683392e-06,
+   "c_eff_low": 1.783167e-06,
+   "c_eff_curve": "generic"
+  },
+  {
+   "ref": "C110",
+   "vdc": 12.0,
+   "rating_v": null,
+   "dielectric": null,
+   "c_nom": 9.999999999999999e-06,
+   "c_eff": 2.683392e-06,
+   "c_eff_low": 1.783167e-06,
+   "c_eff_curve": "generic"
+  },
+  {
+   "ref": "C403",
+   "vdc": 12.0,
+   "rating_v": null,
+   "dielectric": null,
+   "c_nom": 1.0000000000000001e-07,
+   "c_eff": 9.2318e-08,
+   "c_eff_low": 8.7671e-08,
+   "c_eff_curve": "generic"
+  },
+  {
+   "ref": "C404",
+   "vdc": 12.0,
+   "rating_v": null,
+   "dielectric": null,
+   "c_nom": 1.0000000000000001e-07,
+   "c_eff": 9.2318e-08,
+   "c_eff_low": 8.7671e-08,
+   "c_eff_curve": "generic"
+  },
+  {
+   "ref": "C405",
+   "vdc": 12.0,
+   "rating_v": null,
+   "dielectric": null,
+   "c_nom": 1e-06,
+   "c_eff": 5.45822e-07,
+   "c_eff_low": 4.15584e-07,
+   "c_eff_curve": "generic"
+  },
+  {
+   "ref": "C111",
+   "vdc": 9.3,
+   "rating_v": null,
+   "dielectric": null,
+   "c_nom": 1e-06,
+   "c_eff": 6.66764e-07,
+   "c_eff_low": 5.42114e-07,
+   "c_eff_curve": "generic"
+  },
+  {
+   "ref": "C101",
+   "vdc": 5.0,
+   "rating_v": null,
+   "dielectric": null,
+   "c_nom": 4.7e-05,
+   "c_eff": 4.7e-05,
+   "c_eff_low": 4.7e-05,
+   "c_eff_curve": "none"
+  },
+  {
+   "ref": "C102",
+   "vdc": 5.0,
+   "rating_v": null,
+   "dielectric": null,
+   "c_nom": 1.0000000000000001e-07,
+   "c_eff": 9.8576e-08,
+   "c_eff_low": 9.7617e-08,
+   "c_eff_curve": "generic"
+  },
+  {
+   "ref": "C103",
+   "vdc": 5.0,
+   "rating_v": null,
+   "dielectric": null,
+   "c_nom": 1.0000000000000001e-07,
+   "c_eff": 9.8576e-08,
+   "c_eff_low": 9.7617e-08,
+   "c_eff_curve": "generic"
+  },
+  {
+   "ref": "C104",
+   "vdc": 5.0,
+   "rating_v": null,
+   "dielectric": null,
+   "c_nom": 1e-06,
+   "c_eff": 8.73773e-07,
+   "c_eff_low": 8.03768e-07,
+   "c_eff_curve": "generic"
+  },
+  {
+   "ref": "C106",
+   "vdc": 5.0,
+   "rating_v": null,
+   "dielectric": null,
+   "c_nom": 2.2e-05,
+   "c_eff": 1.5744986e-05,
+   "c_eff_low": 1.3162723e-05,
+   "c_eff_curve": "generic"
+  },
+  {
+   "ref": "C107",
+   "vdc": 5.0,
+   "rating_v": null,
+   "dielectric": null,
+   "c_nom": 1.0000000000000001e-07,
+   "c_eff": 9.8576e-08,
+   "c_eff_low": 9.7617e-08,
+   "c_eff_curve": "generic"
+  },
+  {
+   "ref": "C113",
+   "vdc": 5.0,
+   "rating_v": null,
+   "dielectric": null,
+   "c_nom": 9.999999999999999e-06,
+   "c_eff": 6.787149e-06,
+   "c_eff_low": 5.555556e-06,
+   "c_eff_curve": "generic"
+  },
+  {
+   "ref": "C114",
+   "vdc": 5.0,
+   "rating_v": null,
+   "dielectric": null,
+   "c_nom": 1e-06,
+   "c_eff": 8.73773e-07,
+   "c_eff_low": 8.03768e-07,
+   "c_eff_curve": "generic"
+  },
+  {
+   "ref": "C301",
+   "vdc": 5.0,
+   "rating_v": null,
+   "dielectric": null,
+   "c_nom": 1.0000000000000001e-07,
+   "c_eff": 9.8576e-08,
+   "c_eff_low": 9.7617e-08,
+   "c_eff_curve": "generic"
+  },
+  {
+   "ref": "C302",
+   "vdc": 5.0,
+   "rating_v": null,
+   "dielectric": null,
+   "c_nom": 1.0000000000000001e-07,
+   "c_eff": 9.8576e-08,
+   "c_eff_low": 9.7617e-08,
+   "c_eff_curve": "generic"
+  },
+  {
+   "ref": "C303",
+   "vdc": 5.0,
+   "rating_v": null,
+   "dielectric": null,
+   "c_nom": 1.0000000000000001e-07,
+   "c_eff": 9.8576e-08,
+   "c_eff_low": 9.7617e-08,
+   "c_eff_curve": "generic"
+  },
+  {
+   "ref": "C305",
+   "vdc": 5.0,
+   "rating_v": null,
+   "dielectric": null,
+   "c_nom": 1.0000000000000001e-07,
+   "c_eff": 9.8576e-08,
+   "c_eff_low": 9.7617e-08,
+   "c_eff_curve": "generic"
+  },
+  {
+   "ref": "C307",
+   "vdc": 5.0,
+   "rating_v": null,
+   "dielectric": null,
+   "c_nom": 1e-06,
+   "c_eff": 8.73773e-07,
+   "c_eff_low": 8.03768e-07,
+   "c_eff_curve": "generic"
+  },
+  {
+   "ref": "C501",
+   "vdc": 5.0,
+   "rating_v": null,
+   "dielectric": null,
+   "c_nom": 1.0000000000000001e-07,
+   "c_eff": 9.8576e-08,
+   "c_eff_low": 9.7617e-08,
+   "c_eff_curve": "generic"
+  },
+  {
+   "ref": "C502",
+   "vdc": 5.0,
+   "rating_v": null,
+   "dielectric": null,
+   "c_nom": 1.0000000000000001e-07,
+   "c_eff": 9.8576e-08,
+   "c_eff_low": 9.7617e-08,
+   "c_eff_curve": "generic"
+  },
+  {
+   "ref": "C503",
+   "vdc": 5.0,
+   "rating_v": null,
+   "dielectric": null,
+   "c_nom": 1.0000000000000001e-07,
+   "c_eff": 9.8576e-08,
+   "c_eff_low": 9.7617e-08,
+   "c_eff_curve": "generic"
+  },
+  {
+   "ref": "C504",
+   "vdc": 5.0,
+   "rating_v": null,
+   "dielectric": null,
+   "c_nom": 1.0000000000000001e-07,
+   "c_eff": 9.8576e-08,
+   "c_eff_low": 9.7617e-08,
+   "c_eff_curve": "generic"
+  },
+  {
+   "ref": "C505",
+   "vdc": 5.0,
+   "rating_v": null,
+   "dielectric": null,
+   "c_nom": 1.0000000000000001e-07,
+   "c_eff": 9.8576e-08,
+   "c_eff_low": 9.7617e-08,
+   "c_eff_curve": "generic"
+  }
+ ],
+ "rail_currents_a": {
+  "+12V": 0.05417,
+  "+3V3": 0.00177,
+  "+3V3_A": 0.0,
+  "+5V_A": 4.3e-05,
+  "/power/LDO5_IN": -0.053999,
+  "/safety/REF_1V25": 0.0,
+  "/safety/REF_BUF_2V5": 0.000379,
+  "/safety/REF_THR_3V5": 0.000986,
+  "HEAT_P": 0.0,
+  "REF_2V5": 0.0,
+  "VBUS": -1e-06
+ },
+ "node_volts": {
+  "default": {
+   "/ARMED": -0.0,
+   "/CMP_COIL": 3.2706,
+   "/CMP_OC": 3.2923,
+   "/CMP_OT": 3.2829,
+   "/COIL_FAST": 0.0474,
+   "/CS_ADC1": 3.2999,
+   "/CS_ADC2": 3.2999,
+   "/CS_RTD": 3.3,
+   "/DAC_VOUT": 0.0,
+   "/FAN_PWM": 3.0086,
+   "/HALL": 0.0,
+   "/HALL_RAW": 0.0,
+   "/HEATER_EN1": 0.0,
+   "/I1_MON": 0.0,
+   "/I2C_SCL": 3.3,
+   "/I2C_SDA": 3.3,
+   "/I2_MON": 0.0,
+   "/INA1_OUT": 0.079,
+   "/LOOP_IN": 3.2999,
+   "/NTC": 2.5025,
+   "/NTC_HS": 2.5025,
+   "/OC1_AMP": 0.0,
+   "/OC2_AMP": 0.0,
+   "/Q1G": 0.0,
+   "/Q1S": -0.0,
+   "/Q2G": 0.0,
+   "/Q2S": -0.0,
+   "/Q3G": 0.0064,
+   "/S1_N": 0.0,
+   "/S1_P": 1.7476,
+   "/S2_N": 0.0,
+   "/S2_P": 1.7476,
+   "/SW_SENSE": 3.2679,
+   "/TAP_SHLD": 0.0,
+   "/TRIP_REQ": 3.3,
+   "/TRIP_SENSE": 0.0,
+   "/VBAT_MON": 0.0,
+   "/VREF_MON": 2.5,
+   "/WDOG_KICK": 0.0,
+   "/analog_front/ADC1_CS": 3.2999,
+   "/analog_front/ADC2_AIN0": 1.7476,
+   "/analog_front/ADC2_AIN1": 0.0,
+   "/analog_front/ADC2_AIN2": 1.7476,
+   "/analog_front/ADC2_AIN3": 0.0,
+   "/analog_front/ADC2_CS": 3.2999,
+   "/analog_front/X40A_INN": 0.0,
+   "/analog_front/X40A_INP": 1.705,
+   "/analog_front/X40B_INN": 0.0,
+   "/analog_front/X40B_INP": 1.705,
+   "/analog_front/X40_VCC": 3.3,
+   "/io/FAN_CHG": 3.0057,
+   "/io/FAN_LS_G": 2.9132,
+   "/io/FAN_PWM_OUT": 0.0,
+   "/io/FAN_TACH": 3.3,
+   "/io/HEAT_D": 4.9997,
+   "/io/HEAT_G": 0.0,
+   "/io/VBAT_P": 0.0,
+   "/loop/CLAMP_G": 10.2918,
+   "/loop/COMP1": 1.7561,
+   "/loop/COMP2": 1.7561,
+   "/loop/DAC_OUT": 0.0,
+   "/loop/INM1": 1.7561,
+   "/loop/INM2": 1.7561,
+   "/loop/INN1": 1.7561,
+   "/loop/INN2": 1.7561,
+   "/loop/OUT1": 0.0,
+   "/loop/OUT2": 0.0,
+   "/loop/Q3_DRV": 0.0064,
+   "/loop/SET1": 0.0,
+   "/loop/SET2": 0.0,
+   "/mcu/CMP_COIL_IO": 3.2706,
+   "/mcu/CMP_OC_IO": 3.2922,
+   "/mcu/CMP_OT_IO": 3.2829,
+   "/mcu/EN": 3.3,
+   "/mcu/PWR_LED_A": 2.8384,
+   "/power/BST_FB": 0.6105,
+   "/power/BST_OVP": 0.6105,
+   "/power/BST_SW": 5.0,
+   "/power/CC1": 0.0,
+   "/power/CC2": 0.0,
+   "/power/LDO5_DROP": 9.3001,
+   "/safety/ARM_LED": -0.0,
+   "/safety/COILHI_P": 3.4977,
+   "/safety/COILLO_P": 0.1106,
+   "/safety/LOOP_RC": 3.2999,
+   "/safety/NOPEN_P": 2.3539,
+   "/safety/OC1_P": 2.909,
+   "/safety/OC2_P": 2.909,
+   "/safety/OT_P": 2.5102,
+   "/safety/POR_OK_N": 3.3,
+   "/safety/POR_SENSE": 0.6522,
+   "/safety/REF_FB": 2.5214,
+   "/safety/REF_NOPEN": 2.3446,
+   "/safety/REF_OC1": 2.9052,
+   "/safety/REF_OC2": 2.9052,
+   "/safety/REF_OT": 0.7418,
+   "/safety/REF_SPZ": 0.028,
+   "/safety/REF_WIN_LO": 1.5625,
+   "/safety/RST_BTN": 3.3,
+   "/safety/SPZ_P": 0.0312,
+   "/safety/SP_ZERO": 3.2676,
+   "/safety/SWS_DIV": 0.0257,
+   "/safety/SWS_P": 0.0578,
+   "/safety/TRIPPED": 0.0,
+   "/safety/TRIP_BUS": 0.0,
+   "/safety/TRIP_LED": 0.0,
+   "/safety/WD_RX": 3.2998
+  },
+  "io_low": {
+   "/ARMED": -0.0,
+   "/CMP_COIL": 1.6531,
+   "/CMP_OC": 1.6643,
+   "/CMP_OT": 1.6502,
+   "/COIL_FAST": 0.0,
+   "/CS_ADC1": 0.0021,
+   "/CS_ADC2": 0.0021,
+   "/CS_RTD": 0.0082,
+   "/DAC_VOUT": 0.0,
+   "/DRDY_ADC1": 0.0,
+   "/DRDY_ADC2": 0.0,
+   "/FAN_PWM": 0.0082,
+   "/HALL": 0.0,
+   "/HALL_RAW": 0.0,
+   "/HEATER_EN1": 0.0,
+   "/I1_MON": 0.0,
+   "/I2C_SCL": 0.0371,
+   "/I2C_SDA": 0.0371,
+   "/I2_MON": 0.0,
+   "/INA1_OUT": 0.0162,
+   "/LOOP_IN": 3.2999,
+   "/LOOP_OK": 0.0,
+   "/NTC": 0.5933,
+   "/NTC_HS": 0.0145,
+   "/OC1_AMP": 0.0,
+   "/OC2_AMP": 0.0,
+   "/Q1G": 0.0,
+   "/Q1S": -0.0,
+   "/Q2G": 0.0,
+   "/Q2S": -0.0,
+   "/Q3G": 0.0064,
+   "/S1_N": 0.0,
+   "/S1_P": 1.7476,
+   "/S2_N": 0.0,
+   "/S2_P": 1.7476,
+   "/SPI_MISO": 0.0,
+   "/SPI_MOSI": 0.0,
+   "/SPI_SCLK": 0.0,
+   "/SW_SENSE": 3.2679,
+   "/TAP_SHLD": 0.0,
+   "/TRIP_REQ": 0.0082,
+   "/TRIP_SENSE": 0.0,
+   "/VBAT_MON": 0.0,
+   "/VREF_MON": 2.5,
+   "/WDOG_KICK": 0.0,
+   "/analog_front/ADC1_CS": 0.0061,
+   "/analog_front/ADC1_DIN": 0.0,
+   "/analog_front/ADC1_DOUT": 0.0,
+   "/analog_front/ADC1_DRDY": 0.0,
+   "/analog_front/ADC1_SCLK": 0.0,
+   "/analog_front/ADC2_AIN0": 1.7476,
+   "/analog_front/ADC2_AIN1": 0.0,
+   "/analog_front/ADC2_AIN2": 1.7476,
+   "/analog_front/ADC2_AIN3": 0.0,
+   "/analog_front/ADC2_CS": 0.0061,
+   "/analog_front/ADC2_DIN": 0.0,
+   "/analog_front/ADC2_DOUT": 0.0,
+   "/analog_front/ADC2_DRDY": 0.0,
+   "/analog_front/ADC2_SCLK": 0.0,
+   "/analog_front/X40A_INN": 0.0,
+   "/analog_front/X40A_INP": 1.705,
+   "/analog_front/X40B_INN": 0.0,
+   "/analog_front/X40B_INP": 1.705,
+   "/analog_front/X40_VCC": 3.3,
+   "/io/FAN_CHG": 0.0082,
+   "/io/FAN_LS_G": 0.0065,
+   "/io/FAN_PWM_OUT": 0.0,
+   "/io/FAN_TACH": 3.3,
+   "/io/HEAT_D": 4.9997,
+   "/io/HEAT_G": 0.0,
+   "/io/VBAT_P": 0.0,
+   "/loop/CLAMP_G": 10.2918,
+   "/loop/COMP1": 1.7561,
+   "/loop/COMP2": 1.7561,
+   "/loop/DAC_OUT": 0.0,
+   "/loop/INM1": 1.7561,
+   "/loop/INM2": 1.7561,
+   "/loop/INN1": 1.7561,
+   "/loop/INN2": 1.7561,
+   "/loop/OUT1": 0.0,
+   "/loop/OUT2": 0.0,
+   "/loop/Q3_DRV": 0.0064,
+   "/loop/SET1": 0.0,
+   "/loop/SET2": 0.0,
+   "/mcu/CMP_COIL_IO": 0.0041,
+   "/mcu/CMP_OC_IO": 0.0042,
+   "/mcu/CMP_OT_IO": 0.0041,
+   "/mcu/EN": 3.3,
+   "/mcu/LOOP_OK_IO": 0.0,
+   "/mcu/PWR_LED_A": 2.8384,
+   "/power/BST_FB": 0.6105,
+   "/power/BST_OVP": 0.6105,
+   "/power/BST_SW": 5.0,
+   "/power/CC1": 0.0,
+   "/power/CC2": 0.0,
+   "/power/LDO5_DROP": 9.3001,
+   "/safety/ARM_LED": -0.0,
+   "/safety/COILHI_P": 3.4817,
+   "/safety/COILLO_P": 0.0325,
+   "/safety/LOOP_RC": 3.2999,
+   "/safety/NOPEN_P": 2.3362,
+   "/safety/OC1_P": 2.8902,
+   "/safety/OC2_P": 2.8902,
+   "/safety/OT_P": 0.6038,
+   "/safety/POR_OK_N": 3.3,
+   "/safety/POR_SENSE": 0.6522,
+   "/safety/REF_FB": 2.5214,
+   "/safety/REF_NOPEN": 2.3431,
+   "/safety/REF_OC1": 2.9025,
+   "/safety/REF_OC2": 2.9025,
+   "/safety/REF_OT": 0.7418,
+   "/safety/REF_SPZ": 0.028,
+   "/safety/REF_WIN_LO": 1.5625,
+   "/safety/RST_BTN": 3.3,
+   "/safety/SPZ_P": 0.0312,
+   "/safety/SP_ZERO": 3.2676,
+   "/safety/SWS_DIV": 0.0257,
+   "/safety/SWS_P": 0.0578,
+   "/safety/TRIPPED": 0.0,
+   "/safety/TRIP_BUS": 3.3,
+   "/safety/TRIP_LED": 0.0,
+   "/safety/WD_RX": 3.2998
+  },
+  "io_high": {
+   "/ARMED": -0.0,
+   "/CMP_COIL": 3.3009,
+   "/CMP_OC": 3.2961,
+   "/CMP_OT": 3.2944,
+   "/COIL_FAST": 3.2945,
+   "/CS_ADC1": 3.3,
+   "/CS_ADC2": 3.3,
+   "/CS_RTD": 3.3,
+   "/DAC_VOUT": 0.0,
+   "/DRDY_ADC1": 3.3,
+   "/DRDY_ADC2": 3.3,
+   "/FAN_PWM": 3.2992,
+   "/HALL": 3.2973,
+   "/HALL_RAW": 3.2972,
+   "/HEATER_EN1": 3.2992,
+   "/I1_MON": 0.0,
+   "/I2C_SCL": 3.3,
+   "/I2C_SDA": 3.3,
+   "/I2_MON": 0.0,
+   "/INA1_OUT": 3.2945,
+   "/LOOP_IN": 3.2999,
+   "/LOOP_OK": 3.3,
+   "/NTC": 3.1105,
+   "/NTC_HS": 3.2954,
+   "/OC1_AMP": 0.0,
+   "/OC2_AMP": 0.0,
+   "/Q1G": 0.0,
+   "/Q1S": -0.0,
+   "/Q2G": 0.0,
+   "/Q2S": -0.0,
+   "/Q3G": 0.0064,
+   "/S1_N": 0.0,
+   "/S1_P": 1.7476,
+   "/S2_N": 0.0,
+   "/S2_P": 1.7476,
+   "/SPI_MISO": 3.3,
+   "/SPI_MOSI": 3.3,
+   "/SPI_SCLK": 3.3,
+   "/SW_SENSE": 3.2679,
+   "/TAP_SHLD": 0.0,
+   "/TRIP_REQ": 3.3,
+   "/TRIP_SENSE": 0.0,
+   "/VBAT_MON": 0.0,
+   "/VREF_MON": 2.5,
+   "/WDOG_KICK": 3.2992,
+   "/analog_front/ADC1_CS": 3.3,
+   "/analog_front/ADC1_DIN": 3.3,
+   "/analog_front/ADC1_DOUT": 3.3,
+   "/analog_front/ADC1_DRDY": 3.3,
+   "/analog_front/ADC1_SCLK": 3.3,
+   "/analog_front/ADC2_AIN0": 1.7476,
+   "/analog_front/ADC2_AIN1": 0.0,
+   "/analog_front/ADC2_AIN2": 1.7476,
+   "/analog_front/ADC2_AIN3": 0.0,
+   "/analog_front/ADC2_CS": 3.3,
+   "/analog_front/ADC2_DIN": 3.3,
+   "/analog_front/ADC2_DOUT": 3.3,
+   "/analog_front/ADC2_DRDY": 3.3,
+   "/analog_front/ADC2_SCLK": 3.3,
+   "/analog_front/X40A_INN": 0.0,
+   "/analog_front/X40A_INP": 1.705,
+   "/analog_front/X40B_INN": 0.0,
+   "/analog_front/X40B_INP": 1.705,
+   "/analog_front/X40_VCC": 3.3,
+   "/io/FAN_CHG": 3.296,
+   "/io/FAN_LS_G": 3.201,
+   "/io/FAN_PWM_OUT": 0.0,
+   "/io/FAN_TACH": 3.3,
+   "/io/HEAT_D": 0.0,
+   "/io/HEAT_G": 3.2959,
+   "/io/VBAT_P": 0.0,
+   "/loop/CLAMP_G": 10.2918,
+   "/loop/COMP1": 1.7561,
+   "/loop/COMP2": 1.7561,
+   "/loop/DAC_OUT": 0.0,
+   "/loop/INM1": 1.7561,
+   "/loop/INM2": 1.7561,
+   "/loop/INN1": 1.7561,
+   "/loop/INN2": 1.7561,
+   "/loop/OUT1": 0.0,
+   "/loop/OUT2": 0.0,
+   "/loop/Q3_DRV": 0.0064,
+   "/loop/SET1": 0.0,
+   "/loop/SET2": 0.0,
+   "/mcu/CMP_COIL_IO": 3.3,
+   "/mcu/CMP_OC_IO": 3.3,
+   "/mcu/CMP_OT_IO": 3.3,
+   "/mcu/EN": 3.3,
+   "/mcu/LOOP_OK_IO": 3.3,
+   "/mcu/PWR_LED_A": 2.8384,
+   "/power/BST_FB": 0.6105,
+   "/power/BST_OVP": 0.6105,
+   "/power/BST_SW": 5.0,
+   "/power/CC1": 0.0,
+   "/power/CC2": 0.0,
+   "/power/LDO5_DROP": 9.3001,
+   "/safety/ARM_LED": -0.0,
+   "/safety/COILHI_P": 3.498,
+   "/safety/COILLO_P": 3.2945,
+   "/safety/LOOP_RC": 3.2999,
+   "/safety/NOPEN_P": 2.354,
+   "/safety/OC1_P": 2.9091,
+   "/safety/OC2_P": 2.9091,
+   "/safety/OT_P": 3.1123,
+   "/safety/POR_OK_N": 3.3,
+   "/safety/POR_SENSE": 0.6522,
+   "/safety/REF_FB": 2.5214,
+   "/safety/REF_NOPEN": 2.3446,
+   "/safety/REF_OC1": 2.9052,
+   "/safety/REF_OC2": 2.9052,
+   "/safety/REF_OT": 0.7418,
+   "/safety/REF_SPZ": 0.028,
+   "/safety/REF_WIN_LO": 1.5625,
+   "/safety/RST_BTN": 3.3,
+   "/safety/SPZ_P": 0.0312,
+   "/safety/SP_ZERO": 3.2676,
+   "/safety/SWS_DIV": 0.0257,
+   "/safety/SWS_P": 0.0578,
+   "/safety/TRIPPED": 0.0,
+   "/safety/TRIP_BUS": 0.0,
+   "/safety/TRIP_LED": 0.0,
+   "/safety/WD_RX": 3.2998
+  },
+  "io_run": {
+   "/ARMED": -0.0,
+   "/CMP_COIL": 3.3009,
+   "/CMP_OC": 3.2961,
+   "/CMP_OT": 3.2944,
+   "/COIL_FAST": 3.2945,
+   "/CS_ADC1": 3.3,
+   "/CS_ADC2": 3.3,
+   "/CS_RTD": 3.3,
+   "/DAC_VOUT": 0.0,
+   "/DRDY_ADC1": 3.3,
+   "/DRDY_ADC2": 3.3,
+   "/FAN_PWM": 3.2992,
+   "/HALL": 3.2973,
+   "/HALL_RAW": 3.2972,
+   "/HEATER_EN1": 3.2992,
+   "/I1_MON": 0.0,
+   "/I2C_SCL": 3.3,
+   "/I2C_SDA": 3.3,
+   "/I2_MON": 0.0,
+   "/INA1_OUT": 3.2945,
+   "/LOOP_IN": 3.2999,
+   "/LOOP_OK": 3.3,
+   "/NTC": 3.1105,
+   "/NTC_HS": 3.2954,
+   "/OC1_AMP": 0.0,
+   "/OC2_AMP": 0.0,
+   "/Q1G": 0.0,
+   "/Q1S": -0.0,
+   "/Q2G": 0.0,
+   "/Q2S": -0.0,
+   "/Q3G": 0.0064,
+   "/S1_N": 0.0,
+   "/S1_P": 1.7476,
+   "/S2_N": 0.0,
+   "/S2_P": 1.7476,
+   "/SPI_MISO": 3.3,
+   "/SPI_MOSI": 3.3,
+   "/SPI_SCLK": 3.3,
+   "/SW_SENSE": 3.2679,
+   "/TAP_SHLD": 0.0,
+   "/TRIP_REQ": 3.3,
+   "/TRIP_SENSE": 0.0,
+   "/VBAT_MON": 0.0,
+   "/VREF_MON": 2.5,
+   "/WDOG_KICK": 3.2992,
+   "/analog_front/ADC1_CS": 3.3,
+   "/analog_front/ADC1_DIN": 3.3,
+   "/analog_front/ADC1_DOUT": 3.3,
+   "/analog_front/ADC1_DRDY": 3.3,
+   "/analog_front/ADC1_SCLK": 3.3,
+   "/analog_front/ADC2_AIN0": 1.7476,
+   "/analog_front/ADC2_AIN1": 0.0,
+   "/analog_front/ADC2_AIN2": 1.7476,
+   "/analog_front/ADC2_AIN3": 0.0,
+   "/analog_front/ADC2_CS": 3.3,
+   "/analog_front/ADC2_DIN": 3.3,
+   "/analog_front/ADC2_DOUT": 3.3,
+   "/analog_front/ADC2_DRDY": 3.3,
+   "/analog_front/ADC2_SCLK": 3.3,
+   "/analog_front/X40A_INN": 0.0,
+   "/analog_front/X40A_INP": 1.705,
+   "/analog_front/X40B_INN": 0.0,
+   "/analog_front/X40B_INP": 1.705,
+   "/analog_front/X40_VCC": 3.3,
+   "/io/FAN_CHG": 3.296,
+   "/io/FAN_LS_G": 3.201,
+   "/io/FAN_PWM_OUT": 0.0,
+   "/io/FAN_TACH": 3.3,
+   "/io/HEAT_D": 0.0,
+   "/io/HEAT_G": 3.2959,
+   "/io/VBAT_P": 0.0,
+   "/loop/CLAMP_G": 10.2918,
+   "/loop/COMP1": 1.7561,
+   "/loop/COMP2": 1.7561,
+   "/loop/DAC_OUT": 0.0,
+   "/loop/INM1": 1.7561,
+   "/loop/INM2": 1.7561,
+   "/loop/INN1": 1.7561,
+   "/loop/INN2": 1.7561,
+   "/loop/OUT1": 0.0,
+   "/loop/OUT2": 0.0,
+   "/loop/Q3_DRV": 0.0064,
+   "/loop/SET1": 0.0,
+   "/loop/SET2": 0.0,
+   "/mcu/CMP_COIL_IO": 3.3,
+   "/mcu/CMP_OC_IO": 3.3,
+   "/mcu/CMP_OT_IO": 3.3,
+   "/mcu/EN": 3.3,
+   "/mcu/LOOP_OK_IO": 3.3,
+   "/mcu/PWR_LED_A": 2.8384,
+   "/power/BST_FB": 0.6105,
+   "/power/BST_OVP": 0.6105,
+   "/power/BST_SW": 5.0,
+   "/power/CC1": 0.0,
+   "/power/CC2": 0.0,
+   "/power/LDO5_DROP": 9.3001,
+   "/safety/ARM_LED": -0.0,
+   "/safety/COILHI_P": 3.498,
+   "/safety/COILLO_P": 3.2945,
+   "/safety/LOOP_RC": 3.2999,
+   "/safety/NOPEN_P": 2.354,
+   "/safety/OC1_P": 2.9091,
+   "/safety/OC2_P": 2.9091,
+   "/safety/OT_P": 3.1123,
+   "/safety/POR_OK_N": 3.3,
+   "/safety/POR_SENSE": 0.6522,
+   "/safety/REF_FB": 2.5214,
+   "/safety/REF_NOPEN": 2.3446,
+   "/safety/REF_OC1": 2.9052,
+   "/safety/REF_OC2": 2.9052,
+   "/safety/REF_OT": 0.7418,
+   "/safety/REF_SPZ": 0.028,
+   "/safety/REF_WIN_LO": 1.5625,
+   "/safety/RST_BTN": 3.3,
+   "/safety/SPZ_P": 0.0312,
+   "/safety/SP_ZERO": 3.2676,
+   "/safety/SWS_DIV": 0.0257,
+   "/safety/SWS_P": 0.0578,
+   "/safety/TRIPPED": 0.0,
+   "/safety/TRIP_BUS": 0.0,
+   "/safety/TRIP_LED": 0.0,
+   "/safety/WD_RX": 3.2998
+  },
+  "default@min": {
+   "/ARMED": -0.0,
+   "/CMP_COIL": 3.2706,
+   "/CMP_OC": 3.2923,
+   "/CMP_OT": 3.2829,
+   "/COIL_FAST": 0.0474,
+   "/CS_ADC1": 3.2999,
+   "/CS_ADC2": 3.2999,
+   "/CS_RTD": 3.3,
+   "/DAC_VOUT": 0.0,
+   "/FAN_PWM": 3.0086,
+   "/HALL": 0.0,
+   "/HALL_RAW": 0.0,
+   "/HEATER_EN1": 0.0,
+   "/I1_MON": 0.0,
+   "/I2C_SCL": 3.3,
+   "/I2C_SDA": 3.3,
+   "/I2_MON": 0.0,
+   "/INA1_OUT": 0.079,
+   "/LOOP_IN": 3.2999,
+   "/NTC": 2.5025,
+   "/NTC_HS": 2.5025,
+   "/OC1_AMP": 0.0,
+   "/OC2_AMP": 0.0,
+   "/Q1G": 0.0,
+   "/Q1S": -0.0,
+   "/Q2G": 0.0,
+   "/Q2S": -0.0,
+   "/Q3G": 0.0064,
+   "/S1_N": 0.0,
+   "/S1_P": 1.6515,
+   "/S2_N": 0.0,
+   "/S2_P": 1.6515,
+   "/SW_SENSE": 3.2679,
+   "/TAP_SHLD": 0.0,
+   "/TRIP_REQ": 3.3,
+   "/TRIP_SENSE": 0.0,
+   "/VBAT_MON": 0.0,
+   "/VREF_MON": 2.5,
+   "/WDOG_KICK": 0.0,
+   "/analog_front/ADC1_CS": 3.2999,
+   "/analog_front/ADC2_AIN0": 1.6515,
+   "/analog_front/ADC2_AIN1": 0.0,
+   "/analog_front/ADC2_AIN2": 1.6515,
+   "/analog_front/ADC2_AIN3": 0.0,
+   "/analog_front/ADC2_CS": 3.2999,
+   "/analog_front/X40A_INN": 0.0,
+   "/analog_front/X40A_INP": 1.6113,
+   "/analog_front/X40B_INN": 0.0,
+   "/analog_front/X40B_INP": 1.6113,
+   "/analog_front/X40_VCC": 3.3,
+   "/io/FAN_CHG": 3.0057,
+   "/io/FAN_LS_G": 2.9132,
+   "/io/FAN_PWM_OUT": 0.0,
+   "/io/FAN_TACH": 3.3,
+   "/io/HEAT_D": 4.9997,
+   "/io/HEAT_G": 0.0,
+   "/io/VBAT_P": 0.0,
+   "/loop/CLAMP_G": 9.7258,
+   "/loop/COMP1": 1.6595,
+   "/loop/COMP2": 1.6595,
+   "/loop/DAC_OUT": 0.0,
+   "/loop/INM1": 1.6595,
+   "/loop/INM2": 1.6595,
+   "/loop/INN1": 1.6595,
+   "/loop/INN2": 1.6595,
+   "/loop/OUT1": 0.0,
+   "/loop/OUT2": 0.0,
+   "/loop/Q3_DRV": 0.0064,
+   "/loop/SET1": 0.0,
+   "/loop/SET2": 0.0,
+   "/mcu/CMP_COIL_IO": 3.2706,
+   "/mcu/CMP_OC_IO": 3.2922,
+   "/mcu/CMP_OT_IO": 3.2829,
+   "/mcu/EN": 3.3,
+   "/mcu/PWR_LED_A": 2.8384,
+   "/power/BST_FB": 0.5769,
+   "/power/BST_OVP": 0.5769,
+   "/power/BST_SW": 4.5,
+   "/power/CC1": 0.0,
+   "/power/CC2": 0.0,
+   "/power/LDO5_DROP": 8.84,
+   "/safety/ARM_LED": -0.0,
+   "/safety/COILHI_P": 3.4977,
+   "/safety/COILLO_P": 0.1106,
+   "/safety/LOOP_RC": 3.2999,
+   "/safety/NOPEN_P": 2.3539,
+   "/safety/OC1_P": 2.909,
+   "/safety/OC2_P": 2.909,
+   "/safety/OT_P": 2.5102,
+   "/safety/POR_OK_N": 3.3,
+   "/safety/POR_SENSE": 0.6522,
+   "/safety/REF_FB": 2.5214,
+   "/safety/REF_NOPEN": 2.3446,
+   "/safety/REF_OC1": 2.9052,
+   "/safety/REF_OC2": 2.9052,
+   "/safety/REF_OT": 0.7418,
+   "/safety/REF_SPZ": 0.028,
+   "/safety/REF_WIN_LO": 1.5625,
+   "/safety/RST_BTN": 3.3,
+   "/safety/SPZ_P": 0.0312,
+   "/safety/SP_ZERO": 3.2676,
+   "/safety/SWS_DIV": 0.0257,
+   "/safety/SWS_P": 0.0578,
+   "/safety/TRIPPED": 0.0,
+   "/safety/TRIP_BUS": 0.0,
+   "/safety/TRIP_LED": 0.0,
+   "/safety/WD_RX": 3.2998
+  },
+  "io_low@min": {
+   "/ARMED": -0.0,
+   "/CMP_COIL": 1.6531,
+   "/CMP_OC": 1.6643,
+   "/CMP_OT": 1.6502,
+   "/COIL_FAST": 0.0,
+   "/CS_ADC1": 0.0021,
+   "/CS_ADC2": 0.0021,
+   "/CS_RTD": 0.0082,
+   "/DAC_VOUT": 0.0,
+   "/DRDY_ADC1": 0.0,
+   "/DRDY_ADC2": 0.0,
+   "/FAN_PWM": 0.0082,
+   "/HALL": 0.0,
+   "/HALL_RAW": 0.0,
+   "/HEATER_EN1": 0.0,
+   "/I1_MON": 0.0,
+   "/I2C_SCL": 0.0371,
+   "/I2C_SDA": 0.0371,
+   "/I2_MON": 0.0,
+   "/INA1_OUT": 0.0162,
+   "/LOOP_IN": 3.2999,
+   "/LOOP_OK": 0.0,
+   "/NTC": 0.5933,
+   "/NTC_HS": 0.0145,
+   "/OC1_AMP": 0.0,
+   "/OC2_AMP": 0.0,
+   "/Q1G": 0.0,
+   "/Q1S": -0.0,
+   "/Q2G": 0.0,
+   "/Q2S": -0.0,
+   "/Q3G": 0.0064,
+   "/S1_N": 0.0,
+   "/S1_P": 1.6515,
+   "/S2_N": 0.0,
+   "/S2_P": 1.6515,
+   "/SPI_MISO": 0.0,
+   "/SPI_MOSI": 0.0,
+   "/SPI_SCLK": 0.0,
+   "/SW_SENSE": 3.2679,
+   "/TAP_SHLD": 0.0,
+   "/TRIP_REQ": 0.0082,
+   "/TRIP_SENSE": 0.0,
+   "/VBAT_MON": 0.0,
+   "/VREF_MON": 2.5,
+   "/WDOG_KICK": 0.0,
+   "/analog_front/ADC1_CS": 0.0061,
+   "/analog_front/ADC1_DIN": 0.0,
+   "/analog_front/ADC1_DOUT": 0.0,
+   "/analog_front/ADC1_DRDY": 0.0,
+   "/analog_front/ADC1_SCLK": 0.0,
+   "/analog_front/ADC2_AIN0": 1.6515,
+   "/analog_front/ADC2_AIN1": 0.0,
+   "/analog_front/ADC2_AIN2": 1.6515,
+   "/analog_front/ADC2_AIN3": 0.0,
+   "/analog_front/ADC2_CS": 0.0061,
+   "/analog_front/ADC2_DIN": 0.0,
+   "/analog_front/ADC2_DOUT": 0.0,
+   "/analog_front/ADC2_DRDY": 0.0,
+   "/analog_front/ADC2_SCLK": 0.0,
+   "/analog_front/X40A_INN": 0.0,
+   "/analog_front/X40A_INP": 1.6113,
+   "/analog_front/X40B_INN": 0.0,
+   "/analog_front/X40B_INP": 1.6113,
+   "/analog_front/X40_VCC": 3.3,
+   "/io/FAN_CHG": 0.0082,
+   "/io/FAN_LS_G": 0.0065,
+   "/io/FAN_PWM_OUT": 0.0,
+   "/io/FAN_TACH": 3.3,
+   "/io/HEAT_D": 4.9997,
+   "/io/HEAT_G": 0.0,
+   "/io/VBAT_P": 0.0,
+   "/loop/CLAMP_G": 9.7258,
+   "/loop/COMP1": 1.6595,
+   "/loop/COMP2": 1.6595,
+   "/loop/DAC_OUT": 0.0,
+   "/loop/INM1": 1.6595,
+   "/loop/INM2": 1.6595,
+   "/loop/INN1": 1.6595,
+   "/loop/INN2": 1.6595,
+   "/loop/OUT1": 0.0,
+   "/loop/OUT2": 0.0,
+   "/loop/Q3_DRV": 0.0064,
+   "/loop/SET1": 0.0,
+   "/loop/SET2": 0.0,
+   "/mcu/CMP_COIL_IO": 0.0041,
+   "/mcu/CMP_OC_IO": 0.0042,
+   "/mcu/CMP_OT_IO": 0.0041,
+   "/mcu/EN": 3.3,
+   "/mcu/LOOP_OK_IO": 0.0,
+   "/mcu/PWR_LED_A": 2.8384,
+   "/power/BST_FB": 0.5769,
+   "/power/BST_OVP": 0.5769,
+   "/power/BST_SW": 4.5,
+   "/power/CC1": 0.0,
+   "/power/CC2": 0.0,
+   "/power/LDO5_DROP": 8.84,
+   "/safety/ARM_LED": -0.0,
+   "/safety/COILHI_P": 3.4817,
+   "/safety/COILLO_P": 0.0325,
+   "/safety/LOOP_RC": 3.2999,
+   "/safety/NOPEN_P": 2.3362,
+   "/safety/OC1_P": 2.8902,
+   "/safety/OC2_P": 2.8902,
+   "/safety/OT_P": 0.6038,
+   "/safety/POR_OK_N": 3.3,
+   "/safety/POR_SENSE": 0.6522,
+   "/safety/REF_FB": 2.5214,
+   "/safety/REF_NOPEN": 2.3431,
+   "/safety/REF_OC1": 2.9025,
+   "/safety/REF_OC2": 2.9025,
+   "/safety/REF_OT": 0.7418,
+   "/safety/REF_SPZ": 0.028,
+   "/safety/REF_WIN_LO": 1.5625,
+   "/safety/RST_BTN": 3.3,
+   "/safety/SPZ_P": 0.0312,
+   "/safety/SP_ZERO": 3.2676,
+   "/safety/SWS_DIV": 0.0257,
+   "/safety/SWS_P": 0.0578,
+   "/safety/TRIPPED": 0.0,
+   "/safety/TRIP_BUS": 3.3,
+   "/safety/TRIP_LED": 0.0,
+   "/safety/WD_RX": 3.2998
+  },
+  "io_high@min": {
+   "/ARMED": -0.0,
+   "/CMP_COIL": 3.3009,
+   "/CMP_OC": 3.2961,
+   "/CMP_OT": 3.2944,
+   "/COIL_FAST": 3.2945,
+   "/CS_ADC1": 3.3,
+   "/CS_ADC2": 3.3,
+   "/CS_RTD": 3.3,
+   "/DAC_VOUT": 0.0,
+   "/DRDY_ADC1": 3.3,
+   "/DRDY_ADC2": 3.3,
+   "/FAN_PWM": 3.2992,
+   "/HALL": 3.2973,
+   "/HALL_RAW": 3.2972,
+   "/HEATER_EN1": 3.2992,
+   "/I1_MON": 0.0,
+   "/I2C_SCL": 3.3,
+   "/I2C_SDA": 3.3,
+   "/I2_MON": 0.0,
+   "/INA1_OUT": 3.2945,
+   "/LOOP_IN": 3.2999,
+   "/LOOP_OK": 3.3,
+   "/NTC": 3.1105,
+   "/NTC_HS": 3.2954,
+   "/OC1_AMP": 0.0,
+   "/OC2_AMP": 0.0,
+   "/Q1G": 0.0,
+   "/Q1S": -0.0,
+   "/Q2G": 0.0,
+   "/Q2S": -0.0,
+   "/Q3G": 0.0064,
+   "/S1_N": 0.0,
+   "/S1_P": 1.6515,
+   "/S2_N": 0.0,
+   "/S2_P": 1.6515,
+   "/SPI_MISO": 3.3,
+   "/SPI_MOSI": 3.3,
+   "/SPI_SCLK": 3.3,
+   "/SW_SENSE": 3.2679,
+   "/TAP_SHLD": 0.0,
+   "/TRIP_REQ": 3.3,
+   "/TRIP_SENSE": 0.0,
+   "/VBAT_MON": 0.0,
+   "/VREF_MON": 2.5,
+   "/WDOG_KICK": 3.2992,
+   "/analog_front/ADC1_CS": 3.3,
+   "/analog_front/ADC1_DIN": 3.3,
+   "/analog_front/ADC1_DOUT": 3.3,
+   "/analog_front/ADC1_DRDY": 3.3,
+   "/analog_front/ADC1_SCLK": 3.3,
+   "/analog_front/ADC2_AIN0": 1.6515,
+   "/analog_front/ADC2_AIN1": 0.0,
+   "/analog_front/ADC2_AIN2": 1.6515,
+   "/analog_front/ADC2_AIN3": 0.0,
+   "/analog_front/ADC2_CS": 3.3,
+   "/analog_front/ADC2_DIN": 3.3,
+   "/analog_front/ADC2_DOUT": 3.3,
+   "/analog_front/ADC2_DRDY": 3.3,
+   "/analog_front/ADC2_SCLK": 3.3,
+   "/analog_front/X40A_INN": 0.0,
+   "/analog_front/X40A_INP": 1.6113,
+   "/analog_front/X40B_INN": 0.0,
+   "/analog_front/X40B_INP": 1.6113,
+   "/analog_front/X40_VCC": 3.3,
+   "/io/FAN_CHG": 3.296,
+   "/io/FAN_LS_G": 3.201,
+   "/io/FAN_PWM_OUT": 0.0,
+   "/io/FAN_TACH": 3.3,
+   "/io/HEAT_D": 0.0,
+   "/io/HEAT_G": 3.2959,
+   "/io/VBAT_P": 0.0,
+   "/loop/CLAMP_G": 9.7258,
+   "/loop/COMP1": 1.6595,
+   "/loop/COMP2": 1.6595,
+   "/loop/DAC_OUT": 0.0,
+   "/loop/INM1": 1.6595,
+   "/loop/INM2": 1.6595,
+   "/loop/INN1": 1.6595,
+   "/loop/INN2": 1.6595,
+   "/loop/OUT1": 0.0,
+   "/loop/OUT2": 0.0,
+   "/loop/Q3_DRV": 0.0064,
+   "/loop/SET1": 0.0,
+   "/loop/SET2": 0.0,
+   "/mcu/CMP_COIL_IO": 3.3,
+   "/mcu/CMP_OC_IO": 3.3,
+   "/mcu/CMP_OT_IO": 3.3,
+   "/mcu/EN": 3.3,
+   "/mcu/LOOP_OK_IO": 3.3,
+   "/mcu/PWR_LED_A": 2.8384,
+   "/power/BST_FB": 0.5769,
+   "/power/BST_OVP": 0.5769,
+   "/power/BST_SW": 4.5,
+   "/power/CC1": 0.0,
+   "/power/CC2": 0.0,
+   "/power/LDO5_DROP": 8.84,
+   "/safety/ARM_LED": -0.0,
+   "/safety/COILHI_P": 3.498,
+   "/safety/COILLO_P": 3.2945,
+   "/safety/LOOP_RC": 3.2999,
+   "/safety/NOPEN_P": 2.354,
+   "/safety/OC1_P": 2.9091,
+   "/safety/OC2_P": 2.9091,
+   "/safety/OT_P": 3.1123,
+   "/safety/POR_OK_N": 3.3,
+   "/safety/POR_SENSE": 0.6522,
+   "/safety/REF_FB": 2.5214,
+   "/safety/REF_NOPEN": 2.3446,
+   "/safety/REF_OC1": 2.9052,
+   "/safety/REF_OC2": 2.9052,
+   "/safety/REF_OT": 0.7418,
+   "/safety/REF_SPZ": 0.028,
+   "/safety/REF_WIN_LO": 1.5625,
+   "/safety/RST_BTN": 3.3,
+   "/safety/SPZ_P": 0.0312,
+   "/safety/SP_ZERO": 3.2676,
+   "/safety/SWS_DIV": 0.0257,
+   "/safety/SWS_P": 0.0578,
+   "/safety/TRIPPED": 0.0,
+   "/safety/TRIP_BUS": 0.0,
+   "/safety/TRIP_LED": 0.0,
+   "/safety/WD_RX": 3.2998
+  },
+  "io_run@min": {
+   "/ARMED": -0.0,
+   "/CMP_COIL": 3.3009,
+   "/CMP_OC": 3.2961,
+   "/CMP_OT": 3.2944,
+   "/COIL_FAST": 3.2945,
+   "/CS_ADC1": 3.3,
+   "/CS_ADC2": 3.3,
+   "/CS_RTD": 3.3,
+   "/DAC_VOUT": 0.0,
+   "/DRDY_ADC1": 3.3,
+   "/DRDY_ADC2": 3.3,
+   "/FAN_PWM": 3.2992,
+   "/HALL": 3.2973,
+   "/HALL_RAW": 3.2972,
+   "/HEATER_EN1": 3.2992,
+   "/I1_MON": 0.0,
+   "/I2C_SCL": 3.3,
+   "/I2C_SDA": 3.3,
+   "/I2_MON": 0.0,
+   "/INA1_OUT": 3.2945,
+   "/LOOP_IN": 3.2999,
+   "/LOOP_OK": 3.3,
+   "/NTC": 3.1105,
+   "/NTC_HS": 3.2954,
+   "/OC1_AMP": 0.0,
+   "/OC2_AMP": 0.0,
+   "/Q1G": 0.0,
+   "/Q1S": -0.0,
+   "/Q2G": 0.0,
+   "/Q2S": -0.0,
+   "/Q3G": 0.0064,
+   "/S1_N": 0.0,
+   "/S1_P": 1.6515,
+   "/S2_N": 0.0,
+   "/S2_P": 1.6515,
+   "/SPI_MISO": 3.3,
+   "/SPI_MOSI": 3.3,
+   "/SPI_SCLK": 3.3,
+   "/SW_SENSE": 3.2679,
+   "/TAP_SHLD": 0.0,
+   "/TRIP_REQ": 3.3,
+   "/TRIP_SENSE": 0.0,
+   "/VBAT_MON": 0.0,
+   "/VREF_MON": 2.5,
+   "/WDOG_KICK": 3.2992,
+   "/analog_front/ADC1_CS": 3.3,
+   "/analog_front/ADC1_DIN": 3.3,
+   "/analog_front/ADC1_DOUT": 3.3,
+   "/analog_front/ADC1_DRDY": 3.3,
+   "/analog_front/ADC1_SCLK": 3.3,
+   "/analog_front/ADC2_AIN0": 1.6515,
+   "/analog_front/ADC2_AIN1": 0.0,
+   "/analog_front/ADC2_AIN2": 1.6515,
+   "/analog_front/ADC2_AIN3": 0.0,
+   "/analog_front/ADC2_CS": 3.3,
+   "/analog_front/ADC2_DIN": 3.3,
+   "/analog_front/ADC2_DOUT": 3.3,
+   "/analog_front/ADC2_DRDY": 3.3,
+   "/analog_front/ADC2_SCLK": 3.3,
+   "/analog_front/X40A_INN": 0.0,
+   "/analog_front/X40A_INP": 1.6113,
+   "/analog_front/X40B_INN": 0.0,
+   "/analog_front/X40B_INP": 1.6113,
+   "/analog_front/X40_VCC": 3.3,
+   "/io/FAN_CHG": 3.296,
+   "/io/FAN_LS_G": 3.201,
+   "/io/FAN_PWM_OUT": 0.0,
+   "/io/FAN_TACH": 3.3,
+   "/io/HEAT_D": 0.0,
+   "/io/HEAT_G": 3.2959,
+   "/io/VBAT_P": 0.0,
+   "/loop/CLAMP_G": 9.7258,
+   "/loop/COMP1": 1.6595,
+   "/loop/COMP2": 1.6595,
+   "/loop/DAC_OUT": 0.0,
+   "/loop/INM1": 1.6595,
+   "/loop/INM2": 1.6595,
+   "/loop/INN1": 1.6595,
+   "/loop/INN2": 1.6595,
+   "/loop/OUT1": 0.0,
+   "/loop/OUT2": 0.0,
+   "/loop/Q3_DRV": 0.0064,
+   "/loop/SET1": 0.0,
+   "/loop/SET2": 0.0,
+   "/mcu/CMP_COIL_IO": 3.3,
+   "/mcu/CMP_OC_IO": 3.3,
+   "/mcu/CMP_OT_IO": 3.3,
+   "/mcu/EN": 3.3,
+   "/mcu/LOOP_OK_IO": 3.3,
+   "/mcu/PWR_LED_A": 2.8384,
+   "/power/BST_FB": 0.5769,
+   "/power/BST_OVP": 0.5769,
+   "/power/BST_SW": 4.5,
+   "/power/CC1": 0.0,
+   "/power/CC2": 0.0,
+   "/power/LDO5_DROP": 8.84,
+   "/safety/ARM_LED": -0.0,
+   "/safety/COILHI_P": 3.498,
+   "/safety/COILLO_P": 3.2945,
+   "/safety/LOOP_RC": 3.2999,
+   "/safety/NOPEN_P": 2.354,
+   "/safety/OC1_P": 2.9091,
+   "/safety/OC2_P": 2.9091,
+   "/safety/OT_P": 3.1123,
+   "/safety/POR_OK_N": 3.3,
+   "/safety/POR_SENSE": 0.6522,
+   "/safety/REF_FB": 2.5214,
+   "/safety/REF_NOPEN": 2.3446,
+   "/safety/REF_OC1": 2.9052,
+   "/safety/REF_OC2": 2.9052,
+   "/safety/REF_OT": 0.7418,
+   "/safety/REF_SPZ": 0.028,
+   "/safety/REF_WIN_LO": 1.5625,
+   "/safety/RST_BTN": 3.3,
+   "/safety/SPZ_P": 0.0312,
+   "/safety/SP_ZERO": 3.2676,
+   "/safety/SWS_DIV": 0.0257,
+   "/safety/SWS_P": 0.0578,
+   "/safety/TRIPPED": 0.0,
+   "/safety/TRIP_BUS": 0.0,
+   "/safety/TRIP_LED": 0.0,
+   "/safety/WD_RX": 3.2998
+  }
+ },
+ "regulators_fb": [],
+ "leds": [
+  {
+   "ref": "D201",
+   "color": "green",
+   "vf_model": 2.9,
+   "vf_source": "colour table",
+   "current_a": {
+    "default": 0.001399,
+    "io_low": 0.001399,
+    "io_high": 0.001399,
+    "io_run": 0.001399,
+    "default@min": 0.001399,
+    "io_low@min": 0.001399,
+    "io_high@min": 0.001399,
+    "io_run@min": 0.001399
+   }
+  },
+  {
+   "ref": "D510",
+   "color": "green",
+   "vf_model": 2.9,
+   "vf_source": "colour table",
+   "current_a": {
+    "default": -0.0,
+    "io_low": -0.0,
+    "io_high": -0.0,
+    "io_run": -0.0,
+    "default@min": -0.0,
+    "io_low@min": -0.0,
+    "io_high@min": -0.0,
+    "io_run@min": -0.0
+   }
+  },
+  {
+   "ref": "D511",
+   "color": "red",
+   "vf_model": 1.9,
+   "vf_source": "colour table",
+   "current_a": {
+    "default": 0.0,
+    "io_low": 0.0,
+    "io_high": 0.0,
+    "io_run": 0.0,
+    "default@min": 0.0,
+    "io_low@min": 0.0,
+    "io_high@min": 0.0,
+    "io_run@min": 0.0
+   }
+  }
+ ],
+ "io_currents": [
+  {
+   "net": "/I2C_SCL",
+   "scenario": "io_low",
+   "current_a": -0.001483
+  },
+  {
+   "net": "/I2C_SDA",
+   "scenario": "io_low",
+   "current_a": -0.001483
+  },
+  {
+   "net": "/NTC_HS",
+   "scenario": "io_low",
+   "current_a": -0.000579
+  },
+  {
+   "net": "/CS_RTD",
+   "scenario": "io_low",
+   "current_a": -0.000329
+  },
+  {
+   "net": "/FAN_PWM",
+   "scenario": "io_low",
+   "current_a": -0.000329
+  },
+  {
+   "net": "/TRIP_REQ",
+   "scenario": "io_low",
+   "current_a": -0.000329
+  },
+  {
+   "net": "/analog_front/ADC1_CS",
+   "scenario": "io_low",
+   "current_a": -0.000244
+  },
+  {
+   "net": "/analog_front/ADC2_CS",
+   "scenario": "io_low",
+   "current_a": -0.000244
+  },
+  {
+   "net": "/COIL_FAST",
+   "scenario": "io_high",
+   "current_a": 0.00022
+  },
+  {
+   "net": "/COIL_FAST",
+   "scenario": "io_run",
+   "current_a": 0.00022
+  },
+  {
+   "net": "/NTC_HS",
+   "scenario": "io_high",
+   "current_a": 0.000185
+  },
+  {
+   "net": "/NTC_HS",
+   "scenario": "io_run",
+   "current_a": 0.000185
+  },
+  {
+   "net": "/mcu/CMP_OC_IO",
+   "scenario": "io_low",
+   "current_a": -0.000166
+  },
+  {
+   "net": "/mcu/CMP_COIL_IO",
+   "scenario": "io_low",
+   "current_a": -0.000165
+  },
+  {
+   "net": "/mcu/CMP_OT_IO",
+   "scenario": "io_low",
+   "current_a": -0.000165
+  },
+  {
+   "net": "/HALL",
+   "scenario": "io_high",
+   "current_a": 0.00011
+  },
+  {
+   "net": "/HALL",
+   "scenario": "io_run",
+   "current_a": 0.00011
+  }
+ ],
+ "mosfets": [
+  {
+   "ref": "Q401",
+   "type": "nmos",
+   "vgs": {
+    "default": 10.292,
+    "io_low": 10.292,
+    "io_high": 10.292,
+    "io_run": 10.292,
+    "default@min": 9.726,
+    "io_low@min": 9.726,
+    "io_high@min": 9.726,
+    "io_run@min": 9.726
+   },
+   "vgs_rating": null,
+   "on_vgs": {
+    "default": 10.292,
+    "default@min": 9.726
+   },
+   "vth_max": null,
+   "vth_source": null,
+   "rdson_vgs": null
+  },
+  {
+   "ref": "Q402",
+   "type": "nmos",
+   "vgs": {
+    "default": 10.292,
+    "io_low": 10.292,
+    "io_high": 10.292,
+    "io_run": 10.292,
+    "default@min": 9.726,
+    "io_low@min": 9.726,
+    "io_high@min": 9.726,
+    "io_run@min": 9.726
+   },
+   "vgs_rating": null,
+   "on_vgs": {
+    "default": 10.292,
+    "default@min": 9.726
+   },
+   "vth_max": null,
+   "vth_source": null,
+   "rdson_vgs": null
+  },
+  {
+   "ref": "Q403",
+   "type": "nmos",
+   "vgs": {
+    "default": 10.292,
+    "io_low": 10.292,
+    "io_high": 10.292,
+    "io_run": 10.292,
+    "default@min": 9.726,
+    "io_low@min": 9.726,
+    "io_high@min": 9.726,
+    "io_run@min": 9.726
+   },
+   "vgs_rating": null,
+   "on_vgs": {
+    "default": 10.292,
+    "default@min": 9.726
+   },
+   "vth_max": null,
+   "vth_source": null,
+   "rdson_vgs": null
+  },
+  {
+   "ref": "Q404",
+   "type": "nmos",
+   "vgs": {
+    "default": -0.0,
+    "io_low": -0.0,
+    "io_high": -0.0,
+    "io_run": -0.0,
+    "default@min": -0.0,
+    "io_low@min": -0.0,
+    "io_high@min": -0.0,
+    "io_run@min": -0.0
+   },
+   "vgs_rating": null,
+   "on_vgs": {
+    "default": -0.0,
+    "default@min": -0.0
+   },
+   "vth_max": null,
+   "vth_source": null,
+   "rdson_vgs": null
+  },
+  {
+   "ref": "Q501",
+   "type": "nmos",
+   "vgs": {
+    "default": 3.3,
+    "io_low": 0.008,
+    "io_high": 3.3,
+    "io_run": 3.3,
+    "default@min": 3.3,
+    "io_low@min": 0.008,
+    "io_high@min": 3.3,
+    "io_run@min": 3.3
+   },
+   "vgs_rating": null,
+   "on_vgs": {
+    "io_high": 3.3,
+    "io_high@min": 3.3
+   },
+   "vth_max": null,
+   "vth_source": null,
+   "rdson_vgs": null
+  },
+  {
+   "ref": "Q601",
+   "type": "nmos",
+   "vgs": {
+    "default": 0.0,
+    "io_low": 0.0,
+    "io_high": 3.296,
+    "io_run": 3.296,
+    "default@min": 0.0,
+    "io_low@min": 0.0,
+    "io_high@min": 3.296,
+    "io_run@min": 3.296
+   },
+   "vgs_rating": null,
+   "on_vgs": {
+    "io_high": 3.296,
+    "io_high@min": 3.296
+   },
+   "vth_max": null,
+   "vth_source": null,
+   "rdson_vgs": null
+  },
+  {
+   "ref": "Q602",
+   "type": "nmos",
+   "vgs": {
+    "default": 2.913,
+    "io_low": 0.007,
+    "io_high": 3.201,
+    "io_run": 3.201,
+    "default@min": 2.913,
+    "io_low@min": 0.007,
+    "io_high@min": 3.201,
+    "io_run@min": 3.201
+   },
+   "vgs_rating": null,
+   "on_vgs": {
+    "io_high": 3.201,
+    "io_high@min": 3.201
+   },
+   "vth_max": null,
+   "vth_source": null,
+   "rdson_vgs": null
+  },
+  {
+   "ref": "Q603",
+   "type": "nmos",
+   "vgs": {
+    "default": 3.009,
+    "io_low": 0.008,
+    "io_high": 3.299,
+    "io_run": 3.299,
+    "default@min": 3.009,
+    "io_low@min": 0.008,
+    "io_high@min": 3.299,
+    "io_run@min": 3.299
+   },
+   "vgs_rating": null,
+   "on_vgs": {
+    "io_high": 3.299,
+    "io_high@min": 3.299
+   },
+   "vth_max": null,
+   "vth_source": null,
+   "rdson_vgs": null
+  }
+ ],
+ "enables": [
+  {
+   "ref": "U201",
+   "net": "/mcu/EN",
+   "vdd": 3.3,
+   "c_f": 1e-06,
+   "threshold_v": 2.31,
+   "final_v": 3.2914,
+   "t_cross_s": 0.012565,
+   "t_supply90_s": 0.0009,
+   "ramp_s": 0.001
+  }
+ ],
+ "i2c": [
+  {
+   "nets": [
+    "/I2C_SCL"
+   ],
+   "pullups": [
+    "R402"
+   ],
+   "rp": 2200.0,
+   "vdd": 3.3,
+   "cb_pf": 30.0,
+   "cb_assumed": true,
+   "khz": 400,
+   "rmin": 966.67,
+   "rmax": 11802.2,
+   "tr_ns": 55.92,
+   "tr_max_ns": 300.0,
+   "sink_ma": 1.32,
+   "ok": true
+  },
+  {
+   "nets": [
+    "/I2C_SDA"
+   ],
+   "pullups": [
+    "R401"
+   ],
+   "rp": 2200.0,
+   "vdd": 3.3,
+   "cb_pf": 30.0,
+   "cb_assumed": true,
+   "khz": 400,
+   "rmin": 966.67,
+   "rmax": 11802.2,
+   "tr_ns": 55.92,
+   "tr_max_ns": 300.0,
+   "sink_ma": 1.32,
+   "ok": true
+  }
+ ],
+ "i2c_no_peer": [],
+ "i2c_straps": [],
+ "rc_networks": [
+  {
+   "type": "low-pass",
+   "r": "R201",
+   "c": [
+    "C203"
+   ],
+   "from": "+3V3",
+   "node": "/mcu/EN",
+   "tau_s": 0.01,
+   "fc_hz": 15.915,
+   "audio_band": false,
+   "fc_corners_hz": [
+    14.325,
+    17.863
+   ],
+   "tol": {
+    "r": "R default 0.01 (assumed)",
+    "c": [
+     "class2 X5R (assumed)"
+    ]
+   }
+  },
+  {
+   "type": "low-pass",
+   "r": "R306",
+   "c": [
+    "C313"
+   ],
+   "from": "/INA1_OUT",
+   "node": "/COIL_FAST",
+   "tau_s": 0.0001,
+   "fc_hz": 1591.549,
+   "audio_band": true,
+   "fc_corners_hz": [
+    1432.538,
+    1786.251
+   ],
+   "tol": {
+    "r": "R default 0.01 (assumed)",
+    "c": [
+     "class2 X7R (assumed)"
+    ]
+   }
+  },
+  {
+   "type": "low-pass",
+   "r": "R323",
+   "c": [
+    "C316"
+   ],
+   "from": "/OC1_AMP",
+   "node": "/I1_MON",
+   "tau_s": 1e-05,
+   "fc_hz": 15915.494,
+   "audio_band": true,
+   "fc_corners_hz": [
+    14325.377,
+    17862.508
+   ],
+   "tol": {
+    "r": "R default 0.01 (assumed)",
+    "c": [
+     "class2 X7R (assumed)"
+    ]
+   }
+  },
+  {
+   "type": "low-pass",
+   "r": "R324",
+   "c": [
+    "C317"
+   ],
+   "from": "/OC2_AMP",
+   "node": "/I2_MON",
+   "tau_s": 1e-05,
+   "fc_hz": 15915.494,
+   "audio_band": true,
+   "fc_corners_hz": [
+    14325.377,
+    17862.508
+   ],
+   "tol": {
+    "r": "R default 0.01 (assumed)",
+    "c": [
+     "class2 X7R (assumed)"
+    ]
+   }
+  },
+  {
+   "type": "low-pass",
+   "r": "R337",
+   "c": [
+    "C309",
+    "C318"
+   ],
+   "from": "+3V3",
+   "node": "/analog_front/X40_VCC",
+   "tau_s": 1.1e-05,
+   "fc_hz": 14468.631,
+   "audio_band": true,
+   "fc_corners_hz": [
+    13023.07,
+    16238.643
+   ],
+   "tol": {
+    "r": "R default 0.01 (assumed)",
+    "c": [
+     "class2 X5R (assumed)",
+     "class2 X7R (assumed)"
+    ]
+   }
+  },
+  {
+   "type": "low-pass",
+   "r": "R414",
+   "c": [
+    "C408"
+   ],
+   "from": "/Q1G",
+   "node": "/Q1S",
+   "tau_s": 0.001,
+   "fc_hz": 159.155,
+   "audio_band": true,
+   "fc_corners_hz": [
+    143.254,
+    178.625
+   ],
+   "tol": {
+    "r": "R default 0.01 (assumed)",
+    "c": [
+     "class2 X7R (assumed)"
+    ]
+   }
+  },
+  {
+   "type": "low-pass",
+   "r": "R415",
+   "c": [
+    "C409"
+   ],
+   "from": "/Q2G",
+   "node": "/Q2S",
+   "tau_s": 0.001,
+   "fc_hz": 159.155,
+   "audio_band": true,
+   "fc_corners_hz": [
+    143.254,
+    178.625
+   ],
+   "tol": {
+    "r": "R default 0.01 (assumed)",
+    "c": [
+     "class2 X7R (assumed)"
+    ]
+   }
+  },
+  {
+   "type": "low-pass",
+   "r": "R529",
+   "c": [
+    "C510"
+   ],
+   "from": "/NTC",
+   "node": "/NTC_HS",
+   "tau_s": 0.0001,
+   "fc_hz": 1591.549,
+   "audio_band": true,
+   "fc_corners_hz": [
+    1432.538,
+    1786.251
+   ],
+   "tol": {
+    "r": "R default 0.01 (assumed)",
+    "c": [
+     "class2 X7R (assumed)"
+    ]
+   }
+  },
+  {
+   "type": "low-pass",
+   "r": "R548",
+   "c": [
+    "C511"
+   ],
+   "from": "+3V3",
+   "node": "/safety/RST_BTN",
+   "tau_s": 0.01,
+   "fc_hz": 15.915,
+   "audio_band": false,
+   "fc_corners_hz": [
+    14.325,
+    17.863
+   ],
+   "tol": {
+    "r": "R default 0.01 (assumed)",
+    "c": [
+     "class2 X5R (assumed)"
+    ]
+   }
+  },
+  {
+   "type": "low-pass",
+   "r": "R550",
+   "c": [
+    "C512"
+   ],
+   "from": "/LOOP_IN",
+   "node": "/safety/LOOP_RC",
+   "tau_s": 0.0001,
+   "fc_hz": 1591.549,
+   "audio_band": true,
+   "fc_corners_hz": [
+    1432.538,
+    1786.251
+   ],
+   "tol": {
+    "r": "R default 0.01 (assumed)",
+    "c": [
+     "class2 X7R (assumed)"
+    ]
+   }
+  },
+  {
+   "type": "low-pass",
+   "r": "R601",
+   "c": [
+    "C601"
+   ],
+   "from": "/io/VBAT_P",
+   "node": "/VBAT_MON",
+   "tau_s": 0.01,
+   "fc_hz": 15.915,
+   "audio_band": false,
+   "fc_corners_hz": [
+    14.325,
+    17.863
+   ],
+   "tol": {
+    "r": "R default 0.01 (assumed)",
+    "c": [
+     "class2 X7R (assumed)"
+    ]
+   }
+  }
+ ],
+ "crystals": [],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-15T04:02:00+00:00",
+ "input_digest": "netlist_canonical:8cc3be0a59853d020305741cee4657a0aaf6207e43d15e40ecbbb2422855d2df"
+}

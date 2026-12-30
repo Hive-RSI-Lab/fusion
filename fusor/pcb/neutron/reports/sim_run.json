@@ -1,0 +1,197 @@
+{
+ "script": "sim_run",
+ "status": "pass",
+ "board": "sim",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "input": "sim",
+ "engine": {
+  "dll": "~/tools/hive-tools/kicad-10.0.6/lib/libngspice.so",
+  "ngspice_version": 45
+ },
+ "timeout_s": 900.0,
+ "testbenches": [
+  {
+   "name": "bias_1kV",
+   "cir": "sim/bias_1kV.cir",
+   "bounds": 5,
+   "elapsed_s": 67.348,
+   "measures": {
+    "hv_mean": 999.4738,
+    "hv_mean_early": 999.3957,
+    "hv_drift": 0.0780616,
+    "hv_pp": 9.568519,
+    "hvf2_mean": 999.289,
+    "anode_mean": 997.9617,
+    "anode_pp": 0.0001943505,
+    "hvf2_pp": 0.0062091,
+    "vb_mean": 177.839,
+    "vb_max": 178.2307,
+    "comp_mean": 2.639951,
+    "ea_mean": 2.065401,
+    "tap_mean": 2.500008,
+    "ref_mean": 2.5,
+    "iin_mean": -0.001594064,
+    "pin_mw": 19.1288
+   },
+   "status": "pass"
+  },
+  {
+   "name": "bias_2kV",
+   "cir": "sim/bias_2kV.cir",
+   "bounds": 5,
+   "elapsed_s": 61.747,
+   "measures": {
+    "hv_mean": 1995.884,
+    "hv_mean_early": 1995.279,
+    "hv_drift": 0.604441,
+    "hv_pp": 15.82712,
+    "hvf2_mean": 1995.26,
+    "anode_mean": 1995.722,
+    "anode_pp": 0.001272477,
+    "hvf2_pp": 0.08514018,
+    "vb_mean": 350.7324,
+    "vb_max": 351.4336,
+    "comp_mean": 3.988064,
+    "ea_mean": 3.413522,
+    "tap_mean": 2.499994,
+    "ref_mean": 2.5,
+    "iin_mean": -0.006969213,
+    "pin_mw": 83.6306
+   },
+   "status": "pass"
+  },
+  {
+   "name": "bias_bleed",
+   "cir": "sim/bias_bleed.cir",
+   "bounds": 3,
+   "elapsed_s": 0.515,
+   "measures": {
+    "t_hv60": 3.15547,
+    "t_anode60": 4.39362,
+    "anode_10s": 0.4706045
+   },
+   "status": "pass"
+  },
+  {
+   "name": "bias_gm",
+   "cir": "sim/bias_gm.cir",
+   "bounds": 6,
+   "elapsed_s": 34.718,
+   "measures": {
+    "gm_mean": 451.5353,
+    "gm_mean_early": 451.8293,
+    "gm_drift": -0.293978,
+    "gm_pp": 0.5649457,
+    "gmf_pp": 0.1058433,
+    "anode_mean": 451.5738,
+    "gmp_pp": 1.149743e-06,
+    "vb_mean": 225.8628,
+    "vb_max": 226.8797,
+    "comp_mean": 2.720008,
+    "tap_mean": 2.500004
+   },
+   "status": "pass"
+  },
+  {
+   "name": "bias_ripple",
+   "cir": "sim/bias_ripple.cir",
+   "bounds": 3,
+   "elapsed_s": 0.455,
+   "measures": {
+    "anode_52k": 1.484706e-10,
+    "csa_52k": 1.902336e-08,
+    "hvf2_52k": 1.560405e-06,
+    "anode_156k": 1.885012e-10,
+    "csa_156k": 8.655814e-09
+   },
+   "status": "pass"
+  },
+  {
+   "name": "gm_pulse",
+   "cir": "sim/gm_pulse.cir",
+   "bounds": 7,
+   "elapsed_s": 0.459,
+   "measures": {
+    "ga_base": 450.0,
+    "ga_min": 360.4298,
+    "ga_step": 89.5702,
+    "gmp_base": 2.508403,
+    "cmp_width": 2.749155e-05,
+    "gmp_min": 0.8011603,
+    "gmp_max": 2.69238,
+    "ga_end": 448.2229,
+    "out_width": 0.0001000141,
+    "out_high": 3.289113,
+    "n_rise_late": 0.0
+   },
+   "status": "pass"
+  },
+  {
+   "name": "neutron_34fC",
+   "cir": "sim/neutron_34fC.cir",
+   "bounds": 7,
+   "elapsed_s": 0.501,
+   "measures": {
+    "csa_base": 5.739066,
+    "csa_max": 5.742429,
+    "csa_step": 0.00336308,
+    "sh_base": 5.733369,
+    "sh_min": 5.696342,
+    "sh_amp": 0.0370271,
+    "t_sh_min": 1.375192e-05,
+    "t_peak": 3.75192e-06,
+    "thr": 5.706703,
+    "thr_below": 0.026666,
+    "out_width": 2.212296e-05,
+    "out_high": 3.956123,
+    "cmp_width": 2.707373e-06
+   },
+   "status": "pass"
+  },
+  {
+   "name": "neutron_3p4pC",
+   "cir": "sim/neutron_3p4pC.cir",
+   "bounds": 7,
+   "elapsed_s": 0.45,
+   "measures": {
+    "csa_base": 5.739738,
+    "csa_max": 6.075885,
+    "csa_step": 0.336147,
+    "sh_base": 5.73404,
+    "sh_min": 2.031393,
+    "sh_amp": 3.70265,
+    "t_sh_min": 1.375192e-05,
+    "t_peak": 3.75192e-06,
+    "thr": 5.36169,
+    "thr_below": 0.37235,
+    "out_width": 2.212583e-05,
+    "out_high": 3.956123,
+    "cmp_width": 6.975413e-06
+   },
+   "status": "pass"
+  },
+  {
+   "name": "rails",
+   "cir": "sim/rails.cir",
+   "bounds": 4,
+   "elapsed_s": 0.45,
+   "measures": {
+    "v12_min": 10.50726,
+    "v5_max": 4.999167,
+    "v5_min": 4.995,
+    "v33_max": 3.299,
+    "v33_min": 3.29
+   },
+   "status": "pass"
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T07:56:54+00:00",
+ "input_digest": "dir_text:48fd9f759d1a16f143e46364384405fbca3772a0a0a5be89a4865966c5b551a0"
+}

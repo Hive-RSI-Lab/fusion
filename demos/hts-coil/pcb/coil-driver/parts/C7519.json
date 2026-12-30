@@ -1,0 +1,52 @@
+{
+  "mpn": "USBLC6-2SC6",
+  "lcsc": "C7519",
+  "package": "SOT23-6L",
+  "description": "Very low capacitance 2-line ESD protection with VBUS rail clamp (USB 2.0 up to 480 Mb/s), IEC 61000-4-2 level 4",
+  "source_pdf": "parts/datasheets/C7519.pdf",
+  "operating_temp_c": [-40, 125],
+  "operating_temp_source": "p2 Table 1: Tj operating junction temperature range -40 to +125 C",
+  "pinout": [
+    {"pin": "1", "name": "I/O1", "type": "passive", "notes": "data line 1 (D+in in Fig. 18); internally the same line as pin 6 (rail-to-rail diodes, p1 Fig. 1, p9 Fig. 16)"},
+    {"pin": "2", "name": "GND", "type": "ground"},
+    {"pin": "3", "name": "I/O2", "type": "passive", "notes": "data line 2 (D-in in Fig. 18); same line as pin 4"},
+    {"pin": "4", "name": "I/O2", "type": "passive", "notes": "data line 2 (D-out in Fig. 18); same line as pin 3"},
+    {"pin": "5", "name": "VBUS", "type": "power_in", "notes": "rail clamp (Zener to GND); connect to the protected supply, 100 nF CBUS to GND (p9 Fig. 18)"},
+    {"pin": "6", "name": "I/O1", "type": "passive", "notes": "data line 1 (D+out in Fig. 18); same line as pin 1"}
+  ],
+  "decoupling": [
+    {"pins": ["VBUS"], "value": "100nF", "placement": "at the VBUS pin, to GND", "notes": "CBUS = 100nF, p9 Fig. 18 PCB layout considerations; also 100nF on +VCC in p8 Fig. 15"}
+  ],
+  "pin_requirements": [
+    {"id": "CBUS", "pin": "VBUS", "to": "GND", "kinds": ["C"], "value": "100n", "source": "USBLC6-2 DS Doc ID 11265 Rev 5, p9 Figure 18 (CBUS = 100nF)"}
+  ],
+  "land_pattern": {
+    "package": "SOT23-6L",
+    "pad_count": 6,
+    "pitch_mm": 0.95,
+    "pad_size_mm": [0.6, 1.2],
+    "row_spacing_mm": 2.3,
+    "pin1": "1",
+    "numbering": "ccw_top",
+    "notes": "p12 Fig. 22 SOT23-6L footprint: pads 0.60 wide x 1.20 long, pitch 0.95, row centres 2.30, gap between rows 1.10, overall 3.50. Body D 2.80-3.05, E 1.50-1.75, H 2.60-3.00 (Table 4). Pin 1 at the marking dot (p12 Fig. 23). No courtyard stated."
+  },
+  "exposed_pad": {"present": false},
+  "layout_notes": [
+    "Place the device as close as possible to the disturbance source (the connector) (p6, Important).",
+    "Tracks data line->I/O pin, VCC->VBUS pin and GND plane->GND pin as short as possible; 6 nH of track adds about 144 V each to the clamp at 24 A/ns (p4-5, 2.2/2.3).",
+    "Route the line through the part: connector side on pins 1/3 (D+in/D-in), protected side on pins 6/4 (D+out/D-out) (p9 Fig. 18; p5 Fig. 7 optimized layout).",
+    "100 nF CBUS from VBUS pin to GND right at the part (p9 Fig. 18).",
+    "GND pin straight to the GND plane, short and wide (p5 2.3)."
+  ],
+  "abs_max": [
+    {"param": "VPP IEC 61000-4-2 air discharge", "value": 15, "unit": "kV"},
+    {"param": "VPP IEC 61000-4-2 contact discharge", "value": 15, "unit": "kV"},
+    {"param": "VPP MIL STD883G-Method 3015-7", "value": 25, "unit": "kV"},
+    {"param": "Storage temperature", "value": "-55 to +150", "unit": "C"},
+    {"param": "Operating junction temperature", "value": "-40 to +125", "unit": "C"},
+    {"param": "Lead solder temperature (10 s)", "value": 260, "unit": "C"}
+  ],
+  "pin_ratings": [
+    {"pins": ["VBUS", "I/O1", "I/O2"], "kind": "voltage", "level": "recommended", "max": 5.25, "ref": "GND", "source": "p2 Table 2: leakage IRM 150 nA max at VRM = 5.25 V (stand-off; the datasheet gives no other working-voltage limit)"}
+  ]
+}

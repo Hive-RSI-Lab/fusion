@@ -1,0 +1,139 @@
+{
+ "script": "fp_verify",
+ "status": "pass",
+ "board": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR.kicad_mod",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "footprint": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+ "footprint_file": "lib/aiee.pretty/SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR.kicad_mod",
+ "copper_pads": 5,
+ "total_pads": 5,
+ "measured_pitch_mm": 0.95,
+ "pitch_rows": [
+  {
+   "pads": "3..1 (3 pads)",
+   "pitch_mm": 0.95,
+   "expected_mm": 0.95,
+   "ok": true
+  }
+ ],
+ "measured_pad_size_mm": [
+  0.6,
+  1.1
+ ],
+ "pad_size_by_axis": {
+  "turn_deg": 270,
+  "pads": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ]
+ },
+ "two_terminal_land": null,
+ "measured_row_spacing_mm": [
+  2.6,
+  1.9
+ ],
+ "has_courtyard": true,
+ "has_silk": true,
+ "land_pattern": {
+  "package": "SOT-23-5 (DBV, R-PDSO-G5)",
+  "pad_count": 5,
+  "pitch_mm": 0.95,
+  "pad_size_mm": [
+   0.6,
+   1.05
+  ],
+  "row_spacing_mm": 2.7,
+  "numbering": "ccw_top",
+  "pin1": "1",
+  "pads": [
+   {
+    "number": "1",
+    "at_mm": [
+     -0.95,
+     1.35
+    ],
+    "size_mm": [
+     0.6,
+     1.05
+    ]
+   },
+   {
+    "number": "2",
+    "at_mm": [
+     0.0,
+     1.35
+    ],
+    "size_mm": [
+     0.6,
+     1.05
+    ]
+   },
+   {
+    "number": "3",
+    "at_mm": [
+     0.95,
+     1.35
+    ],
+    "size_mm": [
+     0.6,
+     1.05
+    ]
+   },
+   {
+    "number": "4",
+    "at_mm": [
+     0.95,
+     -1.35
+    ],
+    "size_mm": [
+     0.6,
+     1.05
+    ]
+   },
+   {
+    "number": "5",
+    "at_mm": [
+     -0.95,
+     -1.35
+    ],
+    "size_mm": [
+     0.6,
+     1.05
+    ]
+   }
+  ],
+  "pads_source": "TI TPS709 SBVS186G p.33 DBV (R-PDSO-G5) LAND PATTERN DATA 4209593-3/C, Example Board Layout: pads 0.6 x 1.05, pitch 0.95, pins 1-3 span 1.90, rows 2.7 centre to centre, solder mask opening 0.07 all around. Drawing rotated so the pin 1-3 row lies along +y; pin 1 at -x, numbering ccw seen from top (p.32 drawing: 5 over 1, 4 over 3).",
+  "notes": "Package outline p.32 (4073253-4/N): body 2.75-3.05 x 1.45-1.75, span over leads 2.60-3.00, lead width 0.30-0.50, foot 0.30-0.60, height 1.45 max, JEDEC MO-178 AA. Courtyard not given. The library footprint (EasyEDA SOT-23-5 LS2.8) may differ slightly from this TI example; fp_verify compares."
+ },
+ "mechanical": null,
+ "pin1": null,
+ "pad_numbering": {
+  "from": "pads",
+  "fit": true,
+  "turn_deg": 270,
+  "pads": 5
+ },
+ "ball_map": null,
+ "coverage": {
+  "pin1": "judged",
+  "pad_numbering": "judged",
+  "pitch": "judged",
+  "pad_size": "judged",
+  "land_gap": "not_stated",
+  "ball_map": "not_stated"
+ },
+ "svg": "reports/fp_verify_U104_C96028.overlay.svg",
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-15T04:14:59+00:00",
+ "input": "lib/aiee.pretty/SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR.kicad_mod",
+ "input_digest": "sexpr_no_uuid:052d148bea61ffc4ef57ed2d7b88f0f0235730598167919da16efafe8efb3dd8"
+}

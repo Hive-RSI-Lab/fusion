@@ -1,0 +1,247 @@
+{
+ "script": "check_esd",
+ "status": "violations",
+ "board": "neutron.kicad_pcb",
+ "counts": {
+  "total": 5,
+  "by_severity": {
+   "warning": 1,
+   "error": 4
+  },
+  "by_source": {
+   "check_esd": 5
+  }
+ },
+ "violations": [
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    68.23,
+    144.905
+   ],
+   "layer": null,
+   "net": "/+12_IN",
+   "refs": [
+    "D1",
+    "D2",
+    "J1"
+   ],
+   "msg": "J1 pin 1 (/+12_IN): the clamp D2 sits behind D1 (blocking diode), so the strike crosses them first (the usual order for a reverse-polarity input; a bidirectional TVS or a second clamp at the connector takes it there)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J1 pin 1 (/+12_IN): the clamp D2 sits behind D1 (blocking diode), so the strike crosses them first (the usual order for a reverse-polarity input; a bidirectional TVS or a second clamp at the connector takes it there)",
+     "pos": [
+      68.23,
+      144.905
+     ]
+    }
+   ],
+   "kind": "esd_behind_series"
+  },
+  {
+   "check": "check_esd",
+   "severity": "error",
+   "pos": [
+    63.23,
+    144.905
+   ],
+   "layer": null,
+   "net": "/NEUTRON_PULSE",
+   "refs": [
+    "J1"
+   ],
+   "msg": "J1 pin 3 (/NEUTRON_PULSE) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J1 pin 3 (/NEUTRON_PULSE) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      63.23,
+      144.905
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": false
+  },
+  {
+   "check": "check_esd",
+   "severity": "error",
+   "pos": [
+    60.73,
+    144.905
+   ],
+   "layer": null,
+   "net": "/GM_PULSE",
+   "refs": [
+    "J1"
+   ],
+   "msg": "J1 pin 4 (/GM_PULSE) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J1 pin 4 (/GM_PULSE) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      60.73,
+      144.905
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": false
+  },
+  {
+   "check": "check_esd",
+   "severity": "error",
+   "pos": [
+    196.48,
+    69.905
+   ],
+   "layer": null,
+   "net": "/ANODE",
+   "refs": [
+    "J2"
+   ],
+   "msg": "J2 pin 1 (/ANODE) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J2 pin 1 (/ANODE) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      196.48,
+      69.905
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": false
+  },
+  {
+   "check": "check_esd",
+   "severity": "error",
+   "pos": [
+    84.48,
+    71.905
+   ],
+   "layer": null,
+   "net": "/GM_ANODE",
+   "refs": [
+    "J4"
+   ],
+   "msg": "J4 pin 1 (/GM_ANODE) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J4 pin 1 (/GM_ANODE) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      84.48,
+      71.905
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": false
+  }
+ ],
+ "checked": [
+  {
+   "level_kv": 8.0,
+   "di_dt_a_per_s": 37500000000.0,
+   "connectors": [
+    "J1",
+    "J2",
+    "J3",
+    "J4",
+    "J5"
+   ],
+   "internal_by_value": [],
+   "internal_by_footprint": [],
+   "internal_board_to_board": [],
+   "flat_flex_by_listing": {},
+   "internal_module": [],
+   "old_header_names": [],
+   "crystals": [],
+   "barriers": [],
+   "tag_connect": [],
+   "not_judged": [],
+   "clamps": [
+    "D2"
+   ],
+   "two_way_tvs": [],
+   "lines": [
+    {
+     "connector": "J1",
+     "pin": "1",
+     "net": "/+12_IN",
+     "power": true,
+     "series": "D1",
+     "clamp": "D2",
+     "mm": 13.6,
+     "routed": true,
+     "series_chain": [
+      "D1"
+     ],
+     "rating": {
+      "part": "SMAJ15A",
+      "row": null,
+      "interface": null,
+      "interface_from": "power rail",
+      "budget_pf": null,
+      "cap_pf": null,
+      "cap_kind": null,
+      "vrwm": 15.0,
+      "vrwm_from": "the TVS family name (stand-off in the part number)",
+      "working_v": null,
+      "working_v_from": "no voltage in the rail's name (esd.line_v sets one)",
+      "why_not": [
+       "no row in reference/esd_clamps.yaml for this part",
+       "capacitance: power rail",
+       "working voltage: no voltage in the rail's name (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J1",
+     "pin": "3",
+     "net": "/NEUTRON_PULSE",
+     "power": false,
+     "clamp": null
+    },
+    {
+     "connector": "J1",
+     "pin": "4",
+     "net": "/GM_PULSE",
+     "power": false,
+     "clamp": null
+    },
+    {
+     "connector": "J2",
+     "pin": "1",
+     "net": "/ANODE",
+     "power": false,
+     "clamp": null
+    },
+    {
+     "connector": "J4",
+     "pin": "1",
+     "net": "/GM_ANODE",
+     "power": false,
+     "clamp": null
+    }
+   ]
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T08:15:54+00:00",
+ "input": "kicad/neutron.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:806b0026aaf8a07d13ddab685dda8143adea681dad3fde8fbc72916b0a02e61b"
+}

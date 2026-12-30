@@ -1,0 +1,196 @@
+{
+ "id": "interface-usb-1",
+ "slot": "interface:usb",
+ "kind": "interface",
+ "token": "usb",
+ "phase": "P2",
+ "status": "closed",
+ "outcome": "verified",
+ "opened": "2026-12-14T18:06:24",
+ "closed": "2026-12-14T18:23:58",
+ "coverage_report": "log/coverage-P2.json",
+ "gap": {
+  "slot": "interface:usb",
+  "kind": "interface",
+  "interface": "usb",
+  "operating_point": {
+   "impedance_ohm": 90,
+   "gap_mm": 0.2444,
+   "max_skew_mm": 2,
+   "max_uncoupled_mm": 5
+  },
+  "missing": [
+   {
+    "class": "diff-pair",
+    "min_level": "topology"
+   },
+   {
+    "class": "return-path",
+    "min_level": "topology"
+   },
+   {
+    "class": "emi",
+    "min_level": "topology"
+   },
+   {
+    "class": "esd",
+    "min_level": "topology"
+   },
+   {
+    "class": "decoupling",
+    "min_level": "topology"
+   },
+   {
+    "class": "constraints-emission",
+    "min_level": "principle"
+   }
+  ],
+  "reasons": [
+   "no record satisfies the class at this operating point and maturity floor"
+  ],
+  "related_records": [
+   "buck-upstream-inrush-limit"
+  ],
+  "principle_parents": [
+   "buck-constraints-emission",
+   "buck-constraints-emission-layout-groups",
+   "buck-input-hot-loop",
+   "in-aggressor-separation",
+   "in-bias-current-return-path",
+   "in-constraints-emission",
+   "inamp-input-network-differential-cap-dominance",
+   "inamp-supply-decoupling-and-local-ground",
+   "mcu-decoupler-is-the-local-source",
+   "mcu-supply-pin-pair-decoupling",
+   "mcu-supply-return-continuity",
+   "precision-buffer-pin-decoupling-and-input-routing",
+   "sar-adc-constraints-emission",
+   "swd-debug-port-unkeyed-header-pin-order"
+  ],
+  "task": "research interface 'usb': populate diff-pair, return-path, emi, esd, decoupling, constraints-emission (application delta only - principle parents exist)"
+ },
+ "checklist_needed": false,
+ "caps": {
+  "depth_per_gap": 4,
+  "attempt_factor": 3
+ },
+ "sources": [
+  {
+   "n": 1,
+   "url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/esp-hardware-design-guidelines-en-master-esp32s3.pdf",
+   "final_url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/esp-hardware-design-guidelines-en-master-esp32s3.pdf",
+   "host": "docs.espressif.com",
+   "domain": "espressif.com",
+   "domain_kind": "vendor",
+   "tier": "vendor-layout",
+   "declared_tier": "vendor-layout",
+   "about": "ESP32-S3",
+   "file": "research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf",
+   "sha256": "92c7fe15956f7c5e3062ce0a21f31e334c6b3d9bc937557a038326a168529737",
+   "bytes": 4196400,
+   "content_type": "application/pdf",
+   "pages": 42,
+   "fetched": "2026-12-14T18:07:47",
+   "via": "http",
+   "note": null,
+   "deduplicated": false,
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "url": "https://www.ti.com/lit/pdf/spraar7",
+   "final_url": "https://www.ti.com/lit/an/spraar7j/spraar7j.pdf?ts=1797211310776&ref_url=https%253A%252F%252Fwww.google.com%252F",
+   "host": "www.ti.com",
+   "domain": "ti.com",
+   "domain_kind": "vendor",
+   "tier": "cross-vendor",
+   "declared_tier": "cross-vendor",
+   "about": null,
+   "file": "research/sources/spraar7j.pdf",
+   "sha256": "4a14e9b00afc174f336386cf0097f3a5e7a6a367840331fbb22070053ec36f41",
+   "bytes": 1143209,
+   "content_type": "application/pdf",
+   "pages": 21,
+   "fetched": "2026-12-14T18:07:47",
+   "via": "http",
+   "note": null,
+   "deduplicated": false,
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "url": "https://www.st.com/resource/en/datasheet/usblc6-2.pdf",
+   "final_url": "https://www.st.com/resource/en/datasheet/usblc6-2.pdf",
+   "host": "www.st.com",
+   "domain": "st.com",
+   "domain_kind": "vendor",
+   "tier": "vendor-layout",
+   "declared_tier": "vendor-layout",
+   "about": "USBLC6-2",
+   "file": "research/sources/usblc6-2.pdf",
+   "sha256": "bc30154f310cd631043214ed52571daefe04270587ec55072d49a23bd18b9068",
+   "bytes": 575521,
+   "content_type": "application/pdf",
+   "pages": 20,
+   "fetched": "2026-12-14T18:07:48",
+   "via": "http",
+   "note": null,
+   "deduplicated": false,
+   "fallback": null
+  }
+ ],
+ "attempts": [],
+ "verdicts": {
+  "usb-fs-pair-90ohm-symmetric-no-stubs": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Espressif pdf p33 (printed 30) Sec 1.4.8: diff pair, parallel, equal length, 90 ohm +/-10%, minimize vias; pdf p22 (printed 19) Fig 10: R13/R14 22/33 ohm series, C32/C33 NC on connector side. TI SPRAAR7J p16 Table A-1: 81/90/99 ohm, 50 mil skew, 0 stubs, 4 vias, 0 test points; p10 Sec 3.3 symmetry, breakout within 0.25 in; p12 Sec 3.9 equal via count, Sec 3.10 0603 max/0402 recommended, Fig 3-8 symmetric placement. Skew-vs-FS argument is labelled author reasoning.",
+   "ts": "2026-12-14T18:14:30"
+  },
+  "usb-pair-continuous-ground-reference": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Espressif pdf p33 (printed 30): ground return vias at each transition, continuous ground reference, ground copper; pdf p23 (printed 20) Sec 1.4.1: L2 GND no traces. TI p6 Sec 2.4: solid GND, no split/void, no power-plane reference, listed consequences; p7 Fig 2-7 n >= 1.5 x trace width, stitching caps 1 uF or lower at crossing; p8 Fig 2-11 stitching vias within 200 mil; p9 Sec 3.2 >= 90 mil from plane edge. All as stated.",
+   "ts": "2026-12-14T18:14:30"
+  },
+  "usb-pair-aggressor-and-antenna-separation": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "TI p9 Sec 3.1: 5W, 30 mil general keep-out, 50 mil to clock/periodic; Fig 3-2 USB2 30/6-8-6/50 mil; Sec 3.2 no routing under/near crystals, oscillators, clock gens, switching regulators, mounting holes, magnetics. p16 Table A-1 50/30 mil rows present. p15 Sec 3.14 unprotected away from protected. Espressif pdf p31 (printed 28) top paragraph USB port far from antenna; pdf p33 ground copper. Boost-node mapping labelled author reading.",
+   "ts": "2026-12-14T18:14:30"
+  },
+  "usb-esd-array-at-connector-short-ground": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "ST USBLC6-2 p4 Sec 2.2: 10x0.5 mm tracks ~6 nH, 8 kV/330 ohm = 24 A, tr 1 ns, 144 V per track, +31.2 V -> +319.2 V; p5 Fig 5 L_I/O, L_VBUS, L_GND in clamp path; p6 Sec 2.3 short I/O, VCC-VBUS, GND tracks, Fig 6 stub vs through-pad, note: close to connector; p8 USB2 up to 480 Mbit/s, GSM 900 MHz; p9 Fig 13 array between connector and transceiver, Rs on transceiver side; p11 Fig 17 CBUS 100 nF at VBUS pin. TI p14 flow-through Fig 3-11, p15 close to connector. Espressif pdf p8 ESD + 10 uF at entry.",
+   "ts": "2026-12-14T18:14:30"
+  },
+  "usb-vbus-entry-and-module-rail-decoupling": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Espressif pdf p8 (printed 5) Sec 1.3.2: ESD diode and >= 10 uF at main power entrance, 0.1 uF near digital supply pins; Fig 1 D1 ESD + C21 10 uF on VDD33. pdf p25 (printed 22) Sec 1.4.2 four-layer (Fig 12 confirmed): ESD diodes near input, 10 uF before trace enters chip with 0.1/1 uF parallel, ground vias at cap ground pads, >= 2 vias on layer change, ground copper around power traces. ST p11 Fig 17 CBUS 100 nF at VBUS pin. Attach limit explicitly deferred to buck-upstream-inrush-limit, which states 10 uF.",
+   "ts": "2026-12-14T18:14:30"
+  },
+  "usb-constraints-emission": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Each emitted item traces to a read page: Espressif pdf p33 (90 ohm +/-10%, R/C near chip, continuous GND ref, ground copper), pdf p22 Fig 10 (GPIO19/20, 22/33 ohm series, NC caps near chip), pdf p31 (USB far from antenna); TI p16 Table A-1 (81-99 ohm, 50 mil = 1.27 mm skew, 0 stubs, 4 vias, 0 test points, 50/30 mil spacing), TI p12/p15 in ledger agree; ST p6 note (protection close to connector). Board 2 mm skew flagged as looser than TI, not claimed from source.",
+   "ts": "2026-12-14T18:14:30"
+  }
+ },
+ "queue_entry": "2026-12-14-research-task-interface-usb-1-6-verified",
+ "updated": "2026-12-14T18:23:58",
+ "accepted_drafts": null,
+ "summary": {
+  "verified": 6,
+  "refuted": 0,
+  "checklists": 0,
+  "sources": 3
+ }
+}

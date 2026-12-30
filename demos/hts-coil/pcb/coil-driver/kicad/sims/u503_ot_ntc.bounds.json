@@ -1,0 +1,96 @@
+{
+ "bounds": [
+  {
+   "measure": "ot_trip_c",
+   "min": 78,
+   "max": 80,
+   "severity": "error",
+   "msg": "OT trip temperature, C: requirements.md line 70 trip at heatsink over 80 C, read as trip by 80 C; 2 C span covers the TLV7022 +/-8 mV offset (about +/-0.5 C) and 0.1 % dividers (ledger safety-ot-threshold 0.738-0.746 V; worst case 78.3-79.9 C)"
+  },
+  {
+   "measure": "ot_trip_c",
+   "max": 80.0,
+   "severity": "warning",
+   "msg": "OT trip above 80 C: requirements.md line 70 'heatsink over 80 C' read as trip by 80 C (agent reading)"
+  },
+  {
+   "measure": "ot_hyst_c",
+   "min": 1,
+   "max": 4,
+   "severity": "error",
+   "msg": "OT release band, C: ledger safety-hyst-ot (at least 1 C against fan noise, under 4 C)"
+  },
+  {
+   "measure": "no_trip_c",
+   "max": 0,
+   "severity": "error",
+   "msg": "NTC-open trip on a cold heatsink, C: requirements.md line 49 ASSUMED 0-40 C ambient, so 0 C must not trip (ledger safety-ntc-open checks 10 C only)"
+  },
+  {
+   "measure": "no_hyst_c",
+   "min": 0.2,
+   "severity": "error",
+   "msg": "NTC-open band must be positive (release warmer than trip): requirements.md line 72 clean edge, comparator hysteresis"
+  },
+  {
+   "measure": "ripple_gap_ms",
+   "min": 1,
+   "severity": "error",
+   "msg": "CMP_OT with 8 mV of NTC noise: one edge per crossing, gap of milliseconds not a chatter burst: requirements.md line 72"
+  },
+  {
+   "measure": "rd_gap_ms",
+   "min": 1,
+   "severity": "error",
+   "msg": "TRIP_RD_N after U510 with 8 mV NTC noise: one edge per crossing: requirements.md line 72"
+  },
+  {
+   "measure": "next_fall_ms",
+   "min": 80.99,
+   "severity": "error",
+   "msg": "fourth CMP_OT fall must be the open-NTC trip at 81 ms, no extra edge earlier: requirements.md line 72"
+  },
+  {
+   "measure": "open_delay_us",
+   "max": 1000,
+   "severity": "warning",
+   "msg": "open NTC to TRIP_RD_N, us: no OT timing rule; 1 ms trip-bus budget of ledger safety-loop-rc used as a yardstick (agent reading)"
+  },
+  {
+   "measure": "bus_low_v",
+   "max": 0.6,
+   "severity": "error",
+   "msg": "TRIP_BUS low through D502 under U510 VT- min 0.60 V: ledger safety-trip-bus-schmitt"
+  },
+  {
+   "measure": "bus_idle_v",
+   "min": 2.2,
+   "severity": "error",
+   "msg": "TRIP_BUS idle above U510 VT+ max 2.2 V: ledger safety-trip-bus-schmitt / 74LVC2G14 table 8"
+  }
+ ],
+ "tolerance": {
+  "analysis": "wca",
+  "vary": [
+   "R519",
+   "R520",
+   "R521",
+   "R522",
+   "R523",
+   "R524",
+   "R525",
+   "R526",
+   "R527",
+   "R528",
+   "R529",
+   "C510",
+   "R542",
+   "vref",
+   "vosa_k",
+   "vosb_k",
+   "vha_k",
+   "vhb_k",
+   "vos5b_k"
+  ]
+ }
+}

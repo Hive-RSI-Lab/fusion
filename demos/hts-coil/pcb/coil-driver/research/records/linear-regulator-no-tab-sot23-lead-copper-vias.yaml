@@ -1,0 +1,82 @@
+id: linear-regulator-no-tab-sot23-lead-copper-vias
+classes: [thermal-via]
+applies:
+  topologies: [linear-regulator]
+  packages: [SOT-23-5]
+  interfaces: []
+  parts: [LP2985]
+rule:
+  enforced_by: null
+  heat_path: junction -> leads (GND pin 2 first) -> top copper -> vias -> inner/bottom planes
+  top_copper: pour a top-layer GND area joined to pin 2, CIN, COUT and CBYPASS grounds (LP2985 Fig 7-25)
+  via_placement: stitch that top GND copper to the inner GND plane with vias around the package, close to pin 2
+  via_count_basis: via fields round the device, on the order of the ~29 vias the SLVAE85A p27 Thermally Enhanced board uses (108 C/W); one or two vias add almost nothing, and vias spread over the whole board saturate (SLVAE85A p9-12, p27)
+  no_pad_via_array: none (SOT-23-5 has no thermal pad; the plated-via array advice is for pad packages)
+  other_pins: wide VIN and VOUT traces to cut IR drop and add lead copper
+  theta_ja_planning_c_per_w: 178.6 (new die) / 205.4 (legacy die), JEDEC 2s2p, conservative
+  check: TJ = TA + theta_JA * PD, with PD = (VIN - VOUT) * IOUT
+prose: >-
+  A SOT-23-5 LDO has no tab and no exposed pad, so the heat leaves through its leads into
+  top copper. LP2985 p5: theta_JA 205.4 (legacy die) / 178.6 C/W (new die) on the JEDEC
+  2s2p board, psi_JB about 47 C/W, and the note says layout can improve theta_JA by 35-55%.
+  p22: PD = (VIN-VOUT)*IOUT; the via-array advice there is for devices WITH a thermal pad,
+  so it does not transfer. SLVAE85A measured a SOT-23 LDO (TLV755P): JEDEC forbids vias on
+  the high-K board for no-pad packages, and one or two vias from the top ground trace gave
+  almost nothing (156 vs 155 C/W, p9-10). The Thermally Enhanced board, with top-layer
+  ground copper round the device and via fields beside it (p27), cut theta_JA about 33% to
+  108 C/W; the Saturated board with vias everywhere only reached 104 (p10). p12: for a part
+  without a pad, top and bottom copper matter most and vias round the device are what move
+  heat to the inner layers; extra vias beyond that saturate. So the move is: a top GND pour
+  on pin 2 (LP2985 Fig 7-25 already ties pin 2, CIN, COUT and CBYPASS to one GND copper),
+  stitched to the inner GND plane with via fields beside the package near pin 2
+  (the p27 board uses about 29; one or two do almost nothing), plus wide VIN/VOUT traces
+  (p29). Author arithmetic for this slot: 0.28 W x 178.6-205.4 C/W is a 50-58 C rise on the
+  datasheet figure, a conservative bound (SLVAE85A p10, p12).
+sources:
+  - file: research/sources/lp2985.pdf
+    page: 3
+    section: Figure 4-1, Table 4-1 Pin Functions
+    note: "Read: DBV SOT-23-5 top view, VIN 1, GND 2, ON/OFF 3, BYPASS 4, VOUT 5; no thermal pad listed."
+  - file: research/sources/lp2985.pdf
+    page: 5
+    section: 5.4 Thermal Information
+    note: "Read: DBV SOT23-5 R_thetaJA 205.4 legacy / 178.6 new chip C/W, R_thetaJB 46.7/47.2, psi_JB 46.3/46.9; footnote: JEDEC 2s2p values can be further improved by 35-55% with thermally optimized PCB layout, referring to the board-layout app note."
+  - file: research/sources/lp2985.pdf
+    page: 22
+    section: 7.1.5 Power Dissipation
+    note: "Read: PD = (VIN - VOUT) x IOUT; keep other heat sources off the area; plated-via array advice applies to devices with a thermal pad; TJ = TA + R_thetaJA x PD; theta_JA depends on copper area, weight and plane location."
+  - file: research/sources/lp2985.pdf
+    page: 29
+    section: 7.4.1 Layout Guidelines, Figure 7-25
+    note: "Read: wide traces at full load to cut IR drop and heat; Fig 7-25 shows a GND PLANE copper joining pin 2, CIN, COUT and CBYPASS, with separate VIN, VOUT, ON/OFF and BYPASS copper."
+  - file: research/sources/slvae85a.pdf
+    page: 9
+    section: 3 Test Results and Discussion
+    note: "Read: SOT-23 trend differs for lack of a thermal pad; JEDEC permits no thermal vias on the high-K board for padless packages; one via on Internally Disconnected and two on High-K add little; Thermally Enhanced and Saturated boards give about 33% lower theta_JA than High-K because they add top-layer copper and the vias are the only path to inner and bottom layers."
+  - file: research/sources/slvae85a.pdf
+    page: 10
+    section: Figure 3-4, Figure 3-5
+    note: "Read the bars: TLV755P SOT-23 theta_JA datasheet 231, 1S0P 227, Internally Disconnected 156, High-K approx 155, Thermally Enhanced 108, Thermally Saturated 104 C/W; SOT-23 reduction 54.9% vs datasheet; datasheet theta_JA gives a conservative estimate."
+  - file: research/sources/slvae85a.pdf
+    page: 12
+    section: 4 Conclusion
+    note: "Read: theta_JA saturates as copper grows; vias saturate too; maximize top and bottom copper; vias around the device spread heat to other layers and are especially critical for packages without a thermal pad such as SOT-23; vias can also go directly under the device."
+  - file: research/sources/slvae85a.pdf
+    page: 27
+    section: A.3.4 Thermally Enhanced Drawings, Figures A-53 to A-56
+    note: "Read the drawings: TLV755P top layer has a small ground copper block round the SOT-23 with via fields beside the package (about 29 vias counted), tied to internal and bottom ground copper."
+status: active
+origin: "research:block-linear-regulator-2"
+level: topology
+envelope:
+  tab_net_kind: {in: [none]}
+  pdiss_w: {min: 0, max: 0.4}
+envelope_note: >-
+  Bounded by package: no tab and no pad, so the vias go on lead (GND) copper; a tabbed
+  part is linear-regulator-live-tab-thermal-vias. Bounded above by power, author reading:
+  at 0.4 W the datasheet 2s2p theta_JA gives a 71-82 C rise, and SLVAE85A shows copper and
+  vias saturate (about 33% best case for SOT-23), so past this the fix is a package with a
+  pad, not more vias. Numbers are LP2985/TLV755P; other SOT-23 LDOs bring their own theta_JA.
+maturity: verified
+generalizes: [linear-regulator-copper-is-the-heatsink]
+verification: {by: "second-reader", date: "2026-12-14", note: "Re-read SLVAE85A p27 at 800 dpi: Fig A-54/A-56 show two GND via fields at the SOT-23, 4x3 on one side and 6x3 on the other, 30 small vias, consistent with the record's about 29; top copper block round the device in A-53. p9: no vias on JEDEC high-K for padless parts, 1-2 vias add little, Enhanced/Saturated ~33% lower via top copper; p10 Fig 3-4 231/227/156/155/108/104 C/W, 54.9% SOT-23; p12 copper and vias saturate, vias round/under padless parts. LP2985 p3 GND pin 2, no pad; p5 205.4/178.6 C/W 2s2p, 35-55% footnote; p22 PD eq, via-array advice for pad devices; p29 wide traces, Fig 7-25 GND plane joins pin 2, CIN, COUT, CBYPASS. Arithmetic 0.28 W -> 50-58 C, 0.4 W -> 71-82 C checks."}

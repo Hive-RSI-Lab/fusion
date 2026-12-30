@@ -1,0 +1,3475 @@
+{
+ "script": "check_esd",
+ "status": "violations",
+ "board": "controller.kicad_pcb",
+ "counts": {
+  "total": 42,
+  "by_severity": {
+   "warning": 36,
+   "error": 6
+  },
+  "by_source": {
+   "check_esd": 42
+  }
+ },
+ "violations": [
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    102.3294,
+    111.46
+   ],
+   "layer": null,
+   "net": "/VIN_RAW",
+   "refs": [
+    "D1",
+    "D2",
+    "F1",
+    "J1"
+   ],
+   "msg": "J1 pin 1 (/VIN_RAW): the clamp D2 sits behind F1 (fuse) + D1 (blocking diode), so the strike crosses them first (the usual order for a reverse-polarity input; a bidirectional TVS or a second clamp at the connector takes it there)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J1 pin 1 (/VIN_RAW): the clamp D2 sits behind F1 (fuse) + D1 (blocking diode), so the strike crosses them first (the usual order for a reverse-polarity input; a bidirectional TVS or a second clamp at the connector takes it there)",
+     "pos": [
+      102.3294,
+      111.46
+     ]
+    }
+   ],
+   "kind": "esd_behind_series"
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    155.96,
+    177.6706
+   ],
+   "layer": null,
+   "net": "/VALVE_PWR",
+   "refs": [
+    "J10"
+   ],
+   "msg": "J10 pin 1 (/VALVE_PWR) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J10 pin 1 (/VALVE_PWR) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      155.96,
+      177.6706
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": true
+  },
+  {
+   "check": "check_esd",
+   "severity": "error",
+   "pos": [
+    161.04,
+    177.6706
+   ],
+   "layer": null,
+   "net": "/VALVE_LS",
+   "refs": [
+    "J10"
+   ],
+   "msg": "J10 pin 2 (/VALVE_LS) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J10 pin 2 (/VALVE_LS) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      161.04,
+      177.6706
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": false
+  },
+  {
+   "check": "check_esd",
+   "severity": "error",
+   "pos": [
+    178.54,
+    177.6706
+   ],
+   "layer": null,
+   "net": "/PUMP_LS",
+   "refs": [
+    "J11"
+   ],
+   "msg": "J11 pin 2 (/PUMP_LS) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J11 pin 2 (/PUMP_LS) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      178.54,
+      177.6706
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": false
+  },
+  {
+   "check": "check_esd",
+   "severity": "error",
+   "pos": [
+    149.54,
+    177.6706
+   ],
+   "layer": null,
+   "net": "/BEACON_LS",
+   "refs": [
+    "J12"
+   ],
+   "msg": "J12 pin 2 (/BEACON_LS) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J12 pin 2 (/BEACON_LS) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      149.54,
+      177.6706
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": false
+  },
+  {
+   "check": "check_esd",
+   "severity": "error",
+   "pos": [
+    138.04,
+    177.6706
+   ],
+   "layer": null,
+   "net": "/WARN_LS",
+   "refs": [
+    "J13"
+   ],
+   "msg": "J13 pin 2 (/WARN_LS) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J13 pin 2 (/WARN_LS) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      138.04,
+      177.6706
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": false
+  },
+  {
+   "check": "check_esd",
+   "severity": "error",
+   "pos": [
+    169.25,
+    106.89
+   ],
+   "layer": null,
+   "net": "/CC1",
+   "refs": [
+    "J2"
+   ],
+   "msg": "J2 pin A5 (/CC1) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J2 pin A5 (/CC1) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      169.25,
+      106.89
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": false
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    175.9674,
+    105.0921
+   ],
+   "layer": null,
+   "net": "/USB_DP",
+   "refs": [
+    "J2",
+    "U5"
+   ],
+   "msg": "J2 pin A6 (/USB_DP): the clamp U5 is 10.2 mm of track from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J2 pin A6 (/USB_DP): the clamp U5 is 10.2 mm of track from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+     "pos": [
+      175.9674,
+      105.0921
+     ]
+    }
+   ],
+   "kind": "esd_clamp_far",
+   "mm": 10.19
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    167.75,
+    106.89
+   ],
+   "layer": null,
+   "net": "/USB_DN",
+   "refs": [
+    "J2",
+    "U5"
+   ],
+   "msg": "J2 pin A7 (/USB_DN): 2 via(s) between the pin and the clamp U5 (~1.2 nH each): keep the line on one layer to the clamp",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J2 pin A7 (/USB_DN): 2 via(s) between the pin and the clamp U5 (~1.2 nH each): keep the line on one layer to the clamp",
+     "pos": [
+      167.75,
+      106.89
+     ]
+    }
+   ],
+   "kind": "esd_via_first",
+   "vias": 2
+  },
+  {
+   "check": "check_esd",
+   "severity": "error",
+   "pos": [
+    166.25,
+    106.89
+   ],
+   "layer": null,
+   "net": "/CC2",
+   "refs": [
+    "J2"
+   ],
+   "msg": "J2 pin B5 (/CC2) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J2 pin B5 (/CC2) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      166.25,
+      106.89
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": false
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    197.7,
+    129.02
+   ],
+   "layer": null,
+   "net": "/LOOP_OUT",
+   "refs": [
+    "D2",
+    "F2",
+    "J4"
+   ],
+   "msg": "J4 pin 1 (/LOOP_OUT): the clamp D2 sits behind series part F2, so the strike crosses it first: move the clamp to the connector side",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J4 pin 1 (/LOOP_OUT): the clamp D2 sits behind series part F2, so the strike crosses it first: move the clamp to the connector side",
+     "pos": [
+      197.7,
+      129.02
+     ]
+    }
+   ],
+   "kind": "esd_behind_series"
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    194.544,
+    113.3077
+   ],
+   "layer": null,
+   "net": "/LOOP_IN",
+   "refs": [
+    "D7",
+    "D9",
+    "J4"
+   ],
+   "msg": "J4 pin 4 (/LOOP_IN): D9 pin 2 is 3.4 mm from the pin, before the clamp D7 (47.5 mm) and off its path: route the connector to the clamp pin first, then on (SLVA680 2.3)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J4 pin 4 (/LOOP_IN): D9 pin 2 is 3.4 mm from the pin, before the clamp D7 (47.5 mm) and off its path: route the connector to the clamp pin first, then on (SLVA680 2.3)",
+     "pos": [
+      194.544,
+      113.3077
+     ]
+    }
+   ],
+   "kind": "esd_branch_first"
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    171.1073,
+    119.2496
+   ],
+   "layer": null,
+   "net": "/LOOP_IN",
+   "refs": [
+    "D7",
+    "J4"
+   ],
+   "msg": "J4 pin 4 (/LOOP_IN): the clamp D7 is 47.5 mm of track from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J4 pin 4 (/LOOP_IN): the clamp D7 is 47.5 mm of track from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+     "pos": [
+      171.1073,
+      119.2496
+     ]
+    }
+   ],
+   "kind": "esd_clamp_far",
+   "mm": 47.54
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    197.7,
+    113.78
+   ],
+   "layer": null,
+   "net": "/LOOP_IN",
+   "refs": [
+    "D7",
+    "J4",
+    "J5"
+   ],
+   "msg": "J5 pin 1 (/LOOP_IN): J4 pin 4 is 15.7 mm from the pin, before the clamp D7 (31.8 mm) and off its path: route the connector to the clamp pin first, then on (SLVA680 2.3)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J5 pin 1 (/LOOP_IN): J4 pin 4 is 15.7 mm from the pin, before the clamp D7 (31.8 mm) and off its path: route the connector to the clamp pin first, then on (SLVA680 2.3)",
+     "pos": [
+      197.7,
+      113.78
+     ]
+    }
+   ],
+   "kind": "esd_branch_first"
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    171.1073,
+    119.2496
+   ],
+   "layer": null,
+   "net": "/LOOP_IN",
+   "refs": [
+    "D7",
+    "J5"
+   ],
+   "msg": "J5 pin 1 (/LOOP_IN): the clamp D7 is 31.8 mm of track from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J5 pin 1 (/LOOP_IN): the clamp D7 is 31.8 mm of track from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+     "pos": [
+      171.1073,
+      119.2496
+     ]
+    }
+   ],
+   "kind": "esd_clamp_far",
+   "mm": 31.84
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    181.1839,
+    123.7209
+   ],
+   "layer": null,
+   "net": "/CONT_OUT",
+   "refs": [
+    "D8",
+    "J6",
+    "K1"
+   ],
+   "msg": "J6 pin 1 (/CONT_OUT): K1 pin 9 is 48.1 mm from the pin, before the clamp D8 (67.0 mm) and off its path: route the connector to the clamp pin first, then on (SLVA680 2.3)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J6 pin 1 (/CONT_OUT): K1 pin 9 is 48.1 mm from the pin, before the clamp D8 (67.0 mm) and off its path: route the connector to the clamp pin first, then on (SLVA680 2.3)",
+     "pos": [
+      181.1839,
+      123.7209
+     ]
+    }
+   ],
+   "kind": "esd_branch_first"
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    197.6706,
+    161.74
+   ],
+   "layer": null,
+   "net": "/CONT_OUT",
+   "refs": [
+    "D8",
+    "J6"
+   ],
+   "msg": "J6 pin 1 (/CONT_OUT): 1 via(s) between the pin and the clamp D8 (~1.2 nH each): keep the line on one layer to the clamp",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J6 pin 1 (/CONT_OUT): 1 via(s) between the pin and the clamp D8 (~1.2 nH each): keep the line on one layer to the clamp",
+     "pos": [
+      197.6706,
+      161.74
+     ]
+    }
+   ],
+   "kind": "esd_via_first",
+   "vias": 1
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    164.2627,
+    135.1938
+   ],
+   "layer": null,
+   "net": "/CONT_OUT",
+   "refs": [
+    "D8",
+    "J6"
+   ],
+   "msg": "J6 pin 1 (/CONT_OUT): the clamp D8 is 67.0 mm of track from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J6 pin 1 (/CONT_OUT): the clamp D8 is 67.0 mm of track from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+     "pos": [
+      164.2627,
+      135.1938
+     ]
+    }
+   ],
+   "kind": "esd_clamp_far",
+   "mm": 67.0
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    138.58,
+    102.3
+   ],
+   "layer": null,
+   "net": "/P2_PWR",
+   "refs": [
+    "D26",
+    "J8",
+    "R59"
+   ],
+   "msg": "J8 pin 1 (/P2_PWR): the clamp D26 sits behind series part R59, so the strike crosses it first: move the clamp to the connector side",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J8 pin 1 (/P2_PWR): the clamp D26 sits behind series part R59, so the strike crosses it first: move the clamp to the connector side",
+     "pos": [
+      138.58,
+      102.3
+     ]
+    }
+   ],
+   "kind": "esd_behind_series"
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    197.7,
+    150.02
+   ],
+   "layer": null,
+   "net": "/NEU_PWR",
+   "refs": [
+    "J9"
+   ],
+   "msg": "J9 pin 1 (/NEU_PWR) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J9 pin 1 (/NEU_PWR) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      197.7,
+      150.02
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": true
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    197.7,
+    139.86
+   ],
+   "layer": null,
+   "net": "/NEU_IN",
+   "refs": [
+    "D27",
+    "J9"
+   ],
+   "msg": "J9 pin 3 (/NEU_IN): 1 via(s) between the pin and the clamp D27 (~1.2 nH each): keep the line on one layer to the clamp",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J9 pin 3 (/NEU_IN): 1 via(s) between the pin and the clamp D27 (~1.2 nH each): keep the line on one layer to the clamp",
+     "pos": [
+      197.7,
+      139.86
+     ]
+    }
+   ],
+   "kind": "esd_via_first",
+   "vias": 1
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    177.2269,
+    105.414
+   ],
+   "layer": null,
+   "net": "/HV_GATE_G",
+   "refs": [
+    "J2",
+    "U5"
+   ],
+   "msg": "J2 pin A4B9 (/VBUS): /HV_GATE_G runs 4.6 mm beside the connector-to-clamp stretch (U5), 4.62 mm away on F.Cu: an 8 kV strike couples ~4.8 V (M 0.13 nH, partial_free_space) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J2 pin A4B9 (/VBUS): /HV_GATE_G runs 4.6 mm beside the connector-to-clamp stretch (U5), 4.62 mm away on F.Cu: an 8 kV strike couples ~4.8 V (M 0.13 nH, partial_free_space) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+     "pos": [
+      177.2269,
+      105.414
+     ]
+    }
+   ],
+   "kind": "esd_corridor_coupled",
+   "victim": "/HV_GATE_G",
+   "coupled_v": 4.8,
+   "m_nh": 0.128,
+   "parallel_mm": 4.6,
+   "gap_mm": 4.622,
+   "limit_v": 3.6,
+   "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+   "corridor_mm": 10.0
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    162.2672,
+    122.1659
+   ],
+   "layer": null,
+   "net": "/GM_PULSE",
+   "refs": [
+    "D7",
+    "J4"
+   ],
+   "msg": "J4 pin 4 (/LOOP_IN): /GM_PULSE runs 8.2 mm beside the connector-to-clamp stretch (D7), 2.45 mm away on B.Cu: an 8 kV strike couples ~17.4 V (M 0.46 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J4 pin 4 (/LOOP_IN): /GM_PULSE runs 8.2 mm beside the connector-to-clamp stretch (D7), 2.45 mm away on B.Cu: an 8 kV strike couples ~17.4 V (M 0.46 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+     "pos": [
+      162.2672,
+      122.1659
+     ]
+    }
+   ],
+   "kind": "esd_corridor_coupled",
+   "victim": "/GM_PULSE",
+   "coupled_v": 17.4,
+   "m_nh": 0.463,
+   "parallel_mm": 8.23,
+   "gap_mm": 2.447,
+   "limit_v": 3.6,
+   "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+   "corridor_mm": 10.0
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    171.6502,
+    114.1934
+   ],
+   "layer": null,
+   "net": "/HV_GATE",
+   "refs": [
+    "D7",
+    "J4"
+   ],
+   "msg": "J4 pin 4 (/LOOP_IN): /HV_GATE runs 10.9 mm beside the connector-to-clamp stretch (D7), 1.45 mm away on B.Cu: an 8 kV strike couples ~37.9 V (M 1.01 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J4 pin 4 (/LOOP_IN): /HV_GATE runs 10.9 mm beside the connector-to-clamp stretch (D7), 1.45 mm away on B.Cu: an 8 kV strike couples ~37.9 V (M 1.01 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+     "pos": [
+      171.6502,
+      114.1934
+     ]
+    }
+   ],
+   "kind": "esd_corridor_coupled",
+   "victim": "/HV_GATE",
+   "coupled_v": 37.9,
+   "m_nh": 1.011,
+   "parallel_mm": 10.93,
+   "gap_mm": 1.45,
+   "limit_v": 3.6,
+   "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+   "corridor_mm": 10.0
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    171.089,
+    115.0601
+   ],
+   "layer": null,
+   "net": "/HV_GATE_G",
+   "refs": [
+    "D7",
+    "J4"
+   ],
+   "msg": "J4 pin 4 (/LOOP_IN): /HV_GATE_G runs 8.1 mm beside the connector-to-clamp stretch (D7), 1.23 mm away on B.Cu: an 8 kV strike couples ~35.9 V (M 0.96 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J4 pin 4 (/LOOP_IN): /HV_GATE_G runs 8.1 mm beside the connector-to-clamp stretch (D7), 1.23 mm away on B.Cu: an 8 kV strike couples ~35.9 V (M 0.96 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+     "pos": [
+      171.089,
+      115.0601
+     ]
+    }
+   ],
+   "kind": "esd_corridor_coupled",
+   "victim": "/HV_GATE_G",
+   "coupled_v": 35.9,
+   "m_nh": 0.958,
+   "parallel_mm": 8.09,
+   "gap_mm": 1.234,
+   "limit_v": 3.6,
+   "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+   "corridor_mm": 10.0
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    189.3539,
+    107.7646
+   ],
+   "layer": null,
+   "net": "/HV_INM",
+   "refs": [
+    "D7",
+    "J4"
+   ],
+   "msg": "J4 pin 4 (/LOOP_IN): /HV_INM runs 5.8 mm beside the connector-to-clamp stretch (D7), 1.49 mm away on B.Cu: an 8 kV strike couples ~10.5 V (M 0.28 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J4 pin 4 (/LOOP_IN): /HV_INM runs 5.8 mm beside the connector-to-clamp stretch (D7), 1.49 mm away on B.Cu: an 8 kV strike couples ~10.5 V (M 0.28 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+     "pos": [
+      189.3539,
+      107.7646
+     ]
+    }
+   ],
+   "kind": "esd_corridor_coupled",
+   "victim": "/HV_INM",
+   "coupled_v": 10.5,
+   "m_nh": 0.279,
+   "parallel_mm": 5.83,
+   "gap_mm": 1.491,
+   "limit_v": 3.6,
+   "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+   "corridor_mm": 10.0
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    183.1,
+    109.9
+   ],
+   "layer": null,
+   "net": "/HV_MON_ADC",
+   "refs": [
+    "D7",
+    "J4"
+   ],
+   "msg": "J4 pin 4 (/LOOP_IN): /HV_MON_ADC runs 5.1 mm beside the connector-to-clamp stretch (D7), 3.21 mm away on B.Cu: an 8 kV strike couples ~7.9 V (M 0.21 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J4 pin 4 (/LOOP_IN): /HV_MON_ADC runs 5.1 mm beside the connector-to-clamp stretch (D7), 3.21 mm away on B.Cu: an 8 kV strike couples ~7.9 V (M 0.21 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+     "pos": [
+      183.1,
+      109.9
+     ]
+    }
+   ],
+   "kind": "esd_corridor_coupled",
+   "victim": "/HV_MON_ADC",
+   "coupled_v": 7.9,
+   "m_nh": 0.21,
+   "parallel_mm": 5.09,
+   "gap_mm": 3.21,
+   "limit_v": 3.6,
+   "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+   "corridor_mm": 10.0
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    174.6806,
+    115.5159
+   ],
+   "layer": null,
+   "net": "/LOOP_SENSE",
+   "refs": [
+    "D7",
+    "J4"
+   ],
+   "msg": "J4 pin 4 (/LOOP_IN): /LOOP_SENSE runs 8.9 mm beside the connector-to-clamp stretch (D7), 1.23 mm away on B.Cu: an 8 kV strike couples ~32.5 V (M 0.87 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J4 pin 4 (/LOOP_IN): /LOOP_SENSE runs 8.9 mm beside the connector-to-clamp stretch (D7), 1.23 mm away on B.Cu: an 8 kV strike couples ~32.5 V (M 0.87 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+     "pos": [
+      174.6806,
+      115.5159
+     ]
+    }
+   ],
+   "kind": "esd_corridor_coupled",
+   "victim": "/LOOP_SENSE",
+   "coupled_v": 32.5,
+   "m_nh": 0.866,
+   "parallel_mm": 8.91,
+   "gap_mm": 1.228,
+   "limit_v": 3.6,
+   "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+   "corridor_mm": 10.0
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    183.8605,
+    102.9178
+   ],
+   "layer": null,
+   "net": "/NEU_CL",
+   "refs": [
+    "D7",
+    "J4"
+   ],
+   "msg": "J4 pin 4 (/LOOP_IN): /NEU_CL runs 7.7 mm beside the connector-to-clamp stretch (D7), 0.79 mm away on B.Cu: an 8 kV strike couples ~44.2 V (M 1.18 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J4 pin 4 (/LOOP_IN): /NEU_CL runs 7.7 mm beside the connector-to-clamp stretch (D7), 0.79 mm away on B.Cu: an 8 kV strike couples ~44.2 V (M 1.18 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+     "pos": [
+      183.8605,
+      102.9178
+     ]
+    }
+   ],
+   "kind": "esd_corridor_coupled",
+   "victim": "/NEU_CL",
+   "coupled_v": 44.2,
+   "m_nh": 1.178,
+   "parallel_mm": 7.68,
+   "gap_mm": 0.789,
+   "limit_v": 3.6,
+   "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+   "corridor_mm": 10.0
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    162.4647,
+    122.4953
+   ],
+   "layer": null,
+   "net": "/NEU_PULSE",
+   "refs": [
+    "D7",
+    "J4"
+   ],
+   "msg": "J4 pin 4 (/LOOP_IN): /NEU_PULSE runs 2.6 mm beside the connector-to-clamp stretch (D7), 2.08 mm away on B.Cu: an 8 kV strike couples ~9.5 V (M 0.25 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J4 pin 4 (/LOOP_IN): /NEU_PULSE runs 2.6 mm beside the connector-to-clamp stretch (D7), 2.08 mm away on B.Cu: an 8 kV strike couples ~9.5 V (M 0.25 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+     "pos": [
+      162.4647,
+      122.4953
+     ]
+    }
+   ],
+   "kind": "esd_corridor_coupled",
+   "victim": "/NEU_PULSE",
+   "coupled_v": 9.5,
+   "m_nh": 0.254,
+   "parallel_mm": 2.64,
+   "gap_mm": 2.075,
+   "limit_v": 3.6,
+   "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+   "corridor_mm": 10.0
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    162.2672,
+    122.1659
+   ],
+   "layer": null,
+   "net": "/GM_PULSE",
+   "refs": [
+    "D7",
+    "J5"
+   ],
+   "msg": "J5 pin 1 (/LOOP_IN): /GM_PULSE runs 8.2 mm beside the connector-to-clamp stretch (D7), 2.45 mm away on B.Cu: an 8 kV strike couples ~17.4 V (M 0.46 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J5 pin 1 (/LOOP_IN): /GM_PULSE runs 8.2 mm beside the connector-to-clamp stretch (D7), 2.45 mm away on B.Cu: an 8 kV strike couples ~17.4 V (M 0.46 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+     "pos": [
+      162.2672,
+      122.1659
+     ]
+    }
+   ],
+   "kind": "esd_corridor_coupled",
+   "victim": "/GM_PULSE",
+   "coupled_v": 17.4,
+   "m_nh": 0.463,
+   "parallel_mm": 8.23,
+   "gap_mm": 2.447,
+   "limit_v": 3.6,
+   "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+   "corridor_mm": 10.0
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    171.6502,
+    114.1934
+   ],
+   "layer": null,
+   "net": "/HV_GATE",
+   "refs": [
+    "D7",
+    "J5"
+   ],
+   "msg": "J5 pin 1 (/LOOP_IN): /HV_GATE runs 10.9 mm beside the connector-to-clamp stretch (D7), 1.45 mm away on B.Cu: an 8 kV strike couples ~37.9 V (M 1.01 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J5 pin 1 (/LOOP_IN): /HV_GATE runs 10.9 mm beside the connector-to-clamp stretch (D7), 1.45 mm away on B.Cu: an 8 kV strike couples ~37.9 V (M 1.01 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+     "pos": [
+      171.6502,
+      114.1934
+     ]
+    }
+   ],
+   "kind": "esd_corridor_coupled",
+   "victim": "/HV_GATE",
+   "coupled_v": 37.9,
+   "m_nh": 1.011,
+   "parallel_mm": 10.93,
+   "gap_mm": 1.45,
+   "limit_v": 3.6,
+   "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+   "corridor_mm": 10.0
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    171.089,
+    115.0601
+   ],
+   "layer": null,
+   "net": "/HV_GATE_G",
+   "refs": [
+    "D7",
+    "J5"
+   ],
+   "msg": "J5 pin 1 (/LOOP_IN): /HV_GATE_G runs 8.1 mm beside the connector-to-clamp stretch (D7), 1.23 mm away on B.Cu: an 8 kV strike couples ~35.9 V (M 0.96 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J5 pin 1 (/LOOP_IN): /HV_GATE_G runs 8.1 mm beside the connector-to-clamp stretch (D7), 1.23 mm away on B.Cu: an 8 kV strike couples ~35.9 V (M 0.96 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+     "pos": [
+      171.089,
+      115.0601
+     ]
+    }
+   ],
+   "kind": "esd_corridor_coupled",
+   "victim": "/HV_GATE_G",
+   "coupled_v": 35.9,
+   "m_nh": 0.958,
+   "parallel_mm": 8.09,
+   "gap_mm": 1.234,
+   "limit_v": 3.6,
+   "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+   "corridor_mm": 10.0
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    183.2,
+    111.1
+   ],
+   "layer": null,
+   "net": "/HV_INM",
+   "refs": [
+    "D7",
+    "J5"
+   ],
+   "msg": "J5 pin 1 (/LOOP_IN): /HV_INM runs 4.4 mm beside the connector-to-clamp stretch (D7), 4.13 mm away on B.Cu: an 8 kV strike couples ~4.3 V (M 0.12 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J5 pin 1 (/LOOP_IN): /HV_INM runs 4.4 mm beside the connector-to-clamp stretch (D7), 4.13 mm away on B.Cu: an 8 kV strike couples ~4.3 V (M 0.12 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+     "pos": [
+      183.2,
+      111.1
+     ]
+    }
+   ],
+   "kind": "esd_corridor_coupled",
+   "victim": "/HV_INM",
+   "coupled_v": 4.3,
+   "m_nh": 0.115,
+   "parallel_mm": 4.43,
+   "gap_mm": 4.129,
+   "limit_v": 3.6,
+   "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+   "corridor_mm": 10.0
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    183.1,
+    109.9
+   ],
+   "layer": null,
+   "net": "/HV_MON_ADC",
+   "refs": [
+    "D7",
+    "J5"
+   ],
+   "msg": "J5 pin 1 (/LOOP_IN): /HV_MON_ADC runs 5.1 mm beside the connector-to-clamp stretch (D7), 3.21 mm away on B.Cu: an 8 kV strike couples ~7.9 V (M 0.21 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J5 pin 1 (/LOOP_IN): /HV_MON_ADC runs 5.1 mm beside the connector-to-clamp stretch (D7), 3.21 mm away on B.Cu: an 8 kV strike couples ~7.9 V (M 0.21 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+     "pos": [
+      183.1,
+      109.9
+     ]
+    }
+   ],
+   "kind": "esd_corridor_coupled",
+   "victim": "/HV_MON_ADC",
+   "coupled_v": 7.9,
+   "m_nh": 0.21,
+   "parallel_mm": 5.09,
+   "gap_mm": 3.21,
+   "limit_v": 3.6,
+   "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+   "corridor_mm": 10.0
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    174.6806,
+    115.5159
+   ],
+   "layer": null,
+   "net": "/LOOP_SENSE",
+   "refs": [
+    "D7",
+    "J5"
+   ],
+   "msg": "J5 pin 1 (/LOOP_IN): /LOOP_SENSE runs 8.9 mm beside the connector-to-clamp stretch (D7), 1.23 mm away on B.Cu: an 8 kV strike couples ~32.5 V (M 0.87 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J5 pin 1 (/LOOP_IN): /LOOP_SENSE runs 8.9 mm beside the connector-to-clamp stretch (D7), 1.23 mm away on B.Cu: an 8 kV strike couples ~32.5 V (M 0.87 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+     "pos": [
+      174.6806,
+      115.5159
+     ]
+    }
+   ],
+   "kind": "esd_corridor_coupled",
+   "victim": "/LOOP_SENSE",
+   "coupled_v": 32.5,
+   "m_nh": 0.866,
+   "parallel_mm": 8.91,
+   "gap_mm": 1.228,
+   "limit_v": 3.6,
+   "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+   "corridor_mm": 10.0
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    183.8605,
+    102.9178
+   ],
+   "layer": null,
+   "net": "/NEU_CL",
+   "refs": [
+    "D7",
+    "J5"
+   ],
+   "msg": "J5 pin 1 (/LOOP_IN): /NEU_CL runs 5.3 mm beside the connector-to-clamp stretch (D7), 0.79 mm away on B.Cu: an 8 kV strike couples ~38.0 V (M 1.01 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J5 pin 1 (/LOOP_IN): /NEU_CL runs 5.3 mm beside the connector-to-clamp stretch (D7), 0.79 mm away on B.Cu: an 8 kV strike couples ~38.0 V (M 1.01 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+     "pos": [
+      183.8605,
+      102.9178
+     ]
+    }
+   ],
+   "kind": "esd_corridor_coupled",
+   "victim": "/NEU_CL",
+   "coupled_v": 38.0,
+   "m_nh": 1.012,
+   "parallel_mm": 5.31,
+   "gap_mm": 0.789,
+   "limit_v": 3.6,
+   "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+   "corridor_mm": 10.0
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    162.4647,
+    122.4953
+   ],
+   "layer": null,
+   "net": "/NEU_PULSE",
+   "refs": [
+    "D7",
+    "J5"
+   ],
+   "msg": "J5 pin 1 (/LOOP_IN): /NEU_PULSE runs 2.6 mm beside the connector-to-clamp stretch (D7), 2.08 mm away on B.Cu: an 8 kV strike couples ~9.5 V (M 0.25 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J5 pin 1 (/LOOP_IN): /NEU_PULSE runs 2.6 mm beside the connector-to-clamp stretch (D7), 2.08 mm away on B.Cu: an 8 kV strike couples ~9.5 V (M 0.25 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+     "pos": [
+      162.4647,
+      122.4953
+     ]
+    }
+   ],
+   "kind": "esd_corridor_coupled",
+   "victim": "/NEU_PULSE",
+   "coupled_v": 9.5,
+   "m_nh": 0.254,
+   "parallel_mm": 2.64,
+   "gap_mm": 2.075,
+   "limit_v": 3.6,
+   "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+   "corridor_mm": 10.0
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    124.1297,
+    103.9734
+   ],
+   "layer": null,
+   "net": "/FLT_LED",
+   "refs": [
+    "D26",
+    "J8"
+   ],
+   "msg": "J8 pin 3 (/P2_SIG): /FLT_LED runs 2.0 mm beside the connector-to-clamp stretch (D26), 0.14 mm away on F.Cu: an 8 kV strike couples ~4.8 V (M 0.13 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 1.4 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J8 pin 3 (/P2_SIG): /FLT_LED runs 2.0 mm beside the connector-to-clamp stretch (D26), 0.14 mm away on F.Cu: an 8 kV strike couples ~4.8 V (M 0.13 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 1.4 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+     "pos": [
+      124.1297,
+      103.9734
+     ]
+    }
+   ],
+   "kind": "esd_corridor_coupled",
+   "victim": "/FLT_LED",
+   "coupled_v": 4.8,
+   "m_nh": 0.128,
+   "parallel_mm": 1.99,
+   "gap_mm": 0.136,
+   "limit_v": 3.6,
+   "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+   "corridor_mm": 1.4
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    194.6258,
+    136.8991
+   ],
+   "layer": null,
+   "net": "/HV_VN",
+   "refs": [
+    "D27",
+    "J9"
+   ],
+   "msg": "J9 pin 3 (/NEU_IN): /HV_VN runs 2.3 mm beside the connector-to-clamp stretch (D27), 0.63 mm away on F.Cu: an 8 kV strike couples ~3.9 V (M 0.10 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 5.9 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J9 pin 3 (/NEU_IN): /HV_VN runs 2.3 mm beside the connector-to-clamp stretch (D27), 0.63 mm away on F.Cu: an 8 kV strike couples ~3.9 V (M 0.10 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 5.9 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+     "pos": [
+      194.6258,
+      136.8991
+     ]
+    }
+   ],
+   "kind": "esd_corridor_coupled",
+   "victim": "/HV_VN",
+   "coupled_v": 3.9,
+   "m_nh": 0.104,
+   "parallel_mm": 2.32,
+   "gap_mm": 0.634,
+   "limit_v": 3.6,
+   "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+   "corridor_mm": 5.93
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    195.6012,
+    135.3865
+   ],
+   "layer": null,
+   "net": "/I_VN",
+   "refs": [
+    "D27",
+    "J9"
+   ],
+   "msg": "J9 pin 3 (/NEU_IN): /I_VN runs 3.3 mm beside the connector-to-clamp stretch (D27), 0.25 mm away on F.Cu: an 8 kV strike couples ~6.9 V (M 0.18 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 5.9 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J9 pin 3 (/NEU_IN): /I_VN runs 3.3 mm beside the connector-to-clamp stretch (D27), 0.25 mm away on F.Cu: an 8 kV strike couples ~6.9 V (M 0.18 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 5.9 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+     "pos": [
+      195.6012,
+      135.3865
+     ]
+    }
+   ],
+   "kind": "esd_corridor_coupled",
+   "victim": "/I_VN",
+   "coupled_v": 6.9,
+   "m_nh": 0.185,
+   "parallel_mm": 3.28,
+   "gap_mm": 0.254,
+   "limit_v": 3.6,
+   "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+   "corridor_mm": 5.93
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    194.6258,
+    136.8991
+   ],
+   "layer": null,
+   "net": "/HV_VN",
+   "refs": [
+    "D28",
+    "J9"
+   ],
+   "msg": "J9 pin 4 (/GM_IN): /HV_VN runs 3.2 mm beside the connector-to-clamp stretch (D28), 0.47 mm away on F.Cu: an 8 kV strike couples ~3.7 V (M 0.10 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 1.3 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J9 pin 4 (/GM_IN): /HV_VN runs 3.2 mm beside the connector-to-clamp stretch (D28), 0.47 mm away on F.Cu: an 8 kV strike couples ~3.7 V (M 0.10 nH, loop_over_plane) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 1.3 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+     "pos": [
+      194.6258,
+      136.8991
+     ]
+    }
+   ],
+   "kind": "esd_corridor_coupled",
+   "victim": "/HV_VN",
+   "coupled_v": 3.7,
+   "m_nh": 0.098,
+   "parallel_mm": 3.2,
+   "gap_mm": 0.475,
+   "limit_v": 3.6,
+   "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+   "corridor_mm": 1.33
+  }
+ ],
+ "checked": [
+  {
+   "level_kv": 8.0,
+   "di_dt_a_per_s": 37500000000.0,
+   "connectors": [
+    "J1",
+    "J10",
+    "J11",
+    "J12",
+    "J13",
+    "J2",
+    "J4",
+    "J5",
+    "J6",
+    "J7",
+    "J8",
+    "J9"
+   ],
+   "internal_by_value": [],
+   "internal_by_footprint": [
+    "J3"
+   ],
+   "internal_board_to_board": [],
+   "flat_flex_by_listing": {},
+   "internal_module": [],
+   "old_header_names": [],
+   "crystals": [],
+   "barriers": [],
+   "tag_connect": [],
+   "not_judged": [],
+   "clamps": [
+    "D2",
+    "D25",
+    "D26",
+    "D27",
+    "D28",
+    "D7",
+    "D8",
+    "U5"
+   ],
+   "two_way_tvs": [],
+   "lines": [
+    {
+     "connector": "J1",
+     "pin": "1",
+     "net": "/VIN_RAW",
+     "power": true,
+     "series": "F1",
+     "clamp": "D2",
+     "mm": 7.58,
+     "routed": true,
+     "series_chain": [
+      "F1",
+      "D1"
+     ],
+     "rating": {
+      "part": "SMBJ30A",
+      "row": null,
+      "interface": null,
+      "interface_from": "power rail",
+      "budget_pf": null,
+      "cap_pf": null,
+      "cap_kind": null,
+      "vrwm": 30.0,
+      "vrwm_from": "the TVS family name (stand-off in the part number)",
+      "working_v": null,
+      "working_v_from": "no voltage in the rail's name (esd.line_v sets one)",
+      "why_not": [
+       "no row in reference/esd_clamps.yaml for this part",
+       "capacitance: power rail",
+       "working voltage: no voltage in the rail's name (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J10",
+     "pin": "1",
+     "net": "/VALVE_PWR",
+     "power": true,
+     "clamp": null
+    },
+    {
+     "connector": "J10",
+     "pin": "2",
+     "net": "/VALVE_LS",
+     "power": false,
+     "clamp": null
+    },
+    {
+     "connector": "J11",
+     "pin": "1",
+     "net": "/PUMP_PWR",
+     "power": true,
+     "series": "F3",
+     "clamp": "D2",
+     "mm": 7.68,
+     "routed": true,
+     "series_fuse": true,
+     "rating": {
+      "part": "SMBJ30A",
+      "row": null,
+      "interface": null,
+      "interface_from": "power rail",
+      "budget_pf": null,
+      "cap_pf": null,
+      "cap_kind": null,
+      "vrwm": 30.0,
+      "vrwm_from": "the TVS family name (stand-off in the part number)",
+      "working_v": null,
+      "working_v_from": "no voltage in the rail's name (esd.line_v sets one)",
+      "why_not": [
+       "no row in reference/esd_clamps.yaml for this part",
+       "capacitance: power rail",
+       "working voltage: no voltage in the rail's name (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J11",
+     "pin": "2",
+     "net": "/PUMP_LS",
+     "power": false,
+     "clamp": null
+    },
+    {
+     "connector": "J12",
+     "pin": "1",
+     "net": "/+24V_AUX",
+     "power": true,
+     "series": "F4",
+     "clamp": "D2",
+     "mm": 24.19,
+     "routed": true,
+     "series_fuse": true,
+     "rating": {
+      "part": "SMBJ30A",
+      "row": null,
+      "interface": null,
+      "interface_from": "power rail",
+      "budget_pf": null,
+      "cap_pf": null,
+      "cap_kind": null,
+      "vrwm": 30.0,
+      "vrwm_from": "the TVS family name (stand-off in the part number)",
+      "working_v": 24.0,
+      "working_v_from": "the rail's name",
+      "why_not": [
+       "no row in reference/esd_clamps.yaml for this part",
+       "capacitance: power rail"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "pass",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J12",
+     "pin": "2",
+     "net": "/BEACON_LS",
+     "power": false,
+     "clamp": null
+    },
+    {
+     "connector": "J13",
+     "pin": "1",
+     "net": "/+24V_AUX",
+     "power": true,
+     "series": "F4",
+     "clamp": "D2",
+     "mm": 36.97,
+     "routed": true,
+     "series_fuse": true,
+     "rating": {
+      "part": "SMBJ30A",
+      "row": null,
+      "interface": null,
+      "interface_from": "power rail",
+      "budget_pf": null,
+      "cap_pf": null,
+      "cap_kind": null,
+      "vrwm": 30.0,
+      "vrwm_from": "the TVS family name (stand-off in the part number)",
+      "working_v": 24.0,
+      "working_v_from": "the rail's name",
+      "why_not": [
+       "no row in reference/esd_clamps.yaml for this part",
+       "capacitance: power rail"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "pass",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J13",
+     "pin": "2",
+     "net": "/WARN_LS",
+     "power": false,
+     "clamp": null
+    },
+    {
+     "connector": "J2",
+     "pin": "A4B9",
+     "net": "/VBUS",
+     "power": true,
+     "clamp": "U5",
+     "clamp_pin": "5",
+     "mm": 8.34,
+     "routed": true,
+     "vias": 0,
+     "stub_mm": 0.0,
+     "ground_via_mm": 0.03,
+     "est_extra_nh": 0.03,
+     "est_extra_v": 1.2,
+     "corridor": {
+      "stretch_mm": 8.23,
+      "layers": [
+       "F.Cu"
+      ],
+      "plane": null,
+      "plane_h_mm": null,
+      "model": "partial_free_space",
+      "corridor_mm": 10.0,
+      "corridor_source": "judgement: the gap where a full-length neighbour picks up 3.6 V",
+      "neighbours": [
+       {
+        "net": "+3V3",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 1.63,
+        "gap_mm": 6.286,
+        "m_nh": 0.0,
+        "v": 0.0,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "power rail (decoupled)"
+       },
+       {
+        "net": "/CC1",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 0.09,
+        "gap_mm": 0.581,
+        "m_nh": 0.006,
+        "v": 0.2,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "reaches no IC pin"
+       },
+       {
+        "net": "/HV_GATE_G",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 4.6,
+        "gap_mm": 4.622,
+        "m_nh": 0.128,
+        "v": 4.8,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_MON_ADC",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 3.4,
+        "gap_mm": 1.028,
+        "m_nh": 0.021,
+        "v": 0.8,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_ON_CMP",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 0.52,
+        "gap_mm": 8.939,
+        "m_nh": 0.0,
+        "v": 0.0,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/I_MON_ADC",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 0.52,
+        "gap_mm": 6.349,
+        "m_nh": 0.0,
+        "v": 0.0,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/LS_OA",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 1.09,
+        "gap_mm": 5.45,
+        "m_nh": 0.029,
+        "v": 1.1,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/NEU_PULSE",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 0.21,
+        "gap_mm": 9.266,
+        "m_nh": 0.0,
+        "v": 0.0,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/USB_DN",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 0.81,
+        "gap_mm": 0.334,
+        "m_nh": 0.011,
+        "v": 0.4,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "clamped connector line"
+       },
+       {
+        "net": "/USB_DP",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 4.1,
+        "gap_mm": 2.262,
+        "m_nh": 0.096,
+        "v": 3.6,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "clamped connector line"
+       }
+      ]
+     },
+     "rating": {
+      "part": "USBLC6-2SC6",
+      "row": "LCSC C2827654 (listed as TECH PUBLIC; the sheet it links is Msksemi USBLC6-2SC6-MS), I/O-GND 0.8 pF typ / 1.0 pF max, I/O-I/O 0.4 / 0.5 pF, VRWM 5.0 V, datasheet.lcsc.com/datasheet/pdf/fc4eb899b8e4021ee1843f8c3ea5a928.pdf",
+      "interface": null,
+      "interface_from": "power rail",
+      "budget_pf": null,
+      "cap_pf": 1.0,
+      "cap_kind": "max",
+      "vrwm": 5.0,
+      "vrwm_from": "esd_clamps.yaml (vrwm)",
+      "working_v": 5.0,
+      "working_v_from": "USB default VBUS (a PD contract: pd_source.contract_v)",
+      "why_not": [
+       "capacitance: power rail"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "pass",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J2",
+     "pin": "A5",
+     "net": "/CC1",
+     "power": false,
+     "clamp": null
+    },
+    {
+     "connector": "J2",
+     "pin": "A6",
+     "net": "/USB_DP",
+     "power": false,
+     "clamp": "U5",
+     "clamp_pin": "3",
+     "mm": 10.19,
+     "routed": true,
+     "vias": 0,
+     "stub_mm": 9.45,
+     "ground_via_mm": 0.03,
+     "est_extra_nh": 9.48,
+     "est_extra_v": 355.5,
+     "corridor": {
+      "stretch_mm": 9.78,
+      "layers": [
+       "F.Cu"
+      ],
+      "plane": "In1.Cu",
+      "plane_h_mm": 0.244,
+      "model": "loop_over_plane",
+      "corridor_mm": 1.41,
+      "corridor_source": "judgement: the gap where a full-length neighbour picks up 3.6 V",
+      "neighbours": [
+       {
+        "net": "/HV_GATE_G",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 0.41,
+        "gap_mm": 1.06,
+        "m_nh": 0.005,
+        "v": 0.2,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       }
+      ]
+     },
+     "rating": {
+      "part": "USBLC6-2SC6",
+      "row": "LCSC C2827654 (listed as TECH PUBLIC; the sheet it links is Msksemi USBLC6-2SC6-MS), I/O-GND 0.8 pF typ / 1.0 pF max, I/O-I/O 0.4 / 0.5 pF, VRWM 5.0 V, datasheet.lcsc.com/datasheet/pdf/fc4eb899b8e4021ee1843f8c3ea5a928.pdf",
+      "interface": "usb_fs",
+      "interface_from": "name (USB D+/D-; full speed assumed, esd.interfaces sets usb_hs)",
+      "budget_pf": 50.0,
+      "cap_pf": 1.0,
+      "cap_kind": "max",
+      "vrwm": 5.0,
+      "vrwm_from": "esd_clamps.yaml (vrwm)",
+      "working_v": 3.6,
+      "working_v_from": "USB 2.0 Table 7-7 VOH max",
+      "why_not": [],
+      "cap": "pass",
+      "hs_budget_pf": 4.0,
+      "hs_cap": "pass",
+      "vrwm_check": "pass",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null,
+      "pair": "pass",
+      "pair_with": "/USB_DN",
+      "pair_why": "one part, or the same part on both lines"
+     }
+    },
+    {
+     "connector": "J2",
+     "pin": "A7",
+     "net": "/USB_DN",
+     "power": false,
+     "clamp": "U5",
+     "clamp_pin": "1",
+     "mm": 8.6,
+     "routed": true,
+     "vias": 2,
+     "stub_mm": 7.73,
+     "ground_via_mm": 0.03,
+     "est_extra_nh": 7.76,
+     "est_extra_v": 290.9,
+     "corridor": {
+      "stretch_mm": 8.6,
+      "layers": [
+       "B.Cu",
+       "F.Cu"
+      ],
+      "plane": "In1.Cu",
+      "plane_h_mm": 1.309,
+      "model": "loop_over_plane",
+      "corridor_mm": 5.44,
+      "corridor_source": "judgement: the gap where a full-length neighbour picks up 3.6 V",
+      "neighbours": [
+       {
+        "net": "+3V3",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 0.3,
+        "gap_mm": 4.145,
+        "m_nh": 0.0,
+        "v": 0.0,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "power rail (decoupled)"
+       },
+       {
+        "net": "/CC1",
+        "layers": [
+         "B.Cu",
+         "F.Cu"
+        ],
+        "parallel_mm": 1.51,
+        "gap_mm": 1.3,
+        "m_nh": 0.057,
+        "v": 2.2,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "reaches no IC pin"
+       },
+       {
+        "net": "/HV_GATE_G",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 2.29,
+        "gap_mm": 2.96,
+        "m_nh": 0.001,
+        "v": 0.0,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_MON_ADC",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 3.25,
+        "gap_mm": 3.328,
+        "m_nh": 0.076,
+        "v": 2.8,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/USB_DP",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 1.92,
+        "gap_mm": 1.7,
+        "m_nh": 0.046,
+        "v": 1.7,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "clamped connector line"
+       },
+       {
+        "net": "/VBUS",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 1.84,
+        "gap_mm": 0.334,
+        "m_nh": 0.038,
+        "v": 1.4,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "clamped connector line"
+       }
+      ]
+     },
+     "rating": {
+      "part": "USBLC6-2SC6",
+      "row": "LCSC C2827654 (listed as TECH PUBLIC; the sheet it links is Msksemi USBLC6-2SC6-MS), I/O-GND 0.8 pF typ / 1.0 pF max, I/O-I/O 0.4 / 0.5 pF, VRWM 5.0 V, datasheet.lcsc.com/datasheet/pdf/fc4eb899b8e4021ee1843f8c3ea5a928.pdf",
+      "interface": "usb_fs",
+      "interface_from": "name (USB D+/D-; full speed assumed, esd.interfaces sets usb_hs)",
+      "budget_pf": 50.0,
+      "cap_pf": 1.0,
+      "cap_kind": "max",
+      "vrwm": 5.0,
+      "vrwm_from": "esd_clamps.yaml (vrwm)",
+      "working_v": 3.6,
+      "working_v_from": "USB 2.0 Table 7-7 VOH max",
+      "why_not": [],
+      "cap": "pass",
+      "hs_budget_pf": 4.0,
+      "hs_cap": "pass",
+      "vrwm_check": "pass",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null,
+      "pair": "pass",
+      "pair_with": "/USB_DP",
+      "pair_why": "one part, or the same part on both lines"
+     }
+    },
+    {
+     "connector": "J2",
+     "pin": "B5",
+     "net": "/CC2",
+     "power": false,
+     "clamp": null
+    },
+    {
+     "connector": "J4",
+     "pin": "1",
+     "net": "/LOOP_OUT",
+     "power": false,
+     "series": "F2",
+     "clamp": "D2",
+     "mm": 42.26,
+     "routed": true,
+     "rating": {
+      "part": "SMBJ30A",
+      "row": null,
+      "interface": null,
+      "interface_from": "no interface known by name (esd.interfaces sets one)",
+      "budget_pf": null,
+      "cap_pf": null,
+      "cap_kind": null,
+      "vrwm": null,
+      "vrwm_from": null,
+      "working_v": null,
+      "working_v_from": "not a power rail or a USB 2.0 data line (esd.line_v sets one)",
+      "why_not": [
+       "no row in reference/esd_clamps.yaml for this part",
+       "capacitance: no interface known by name (esd.interfaces sets one)",
+       "working voltage: not a power rail or a USB 2.0 data line (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J4",
+     "pin": "4",
+     "net": "/LOOP_IN",
+     "power": false,
+     "clamp": "D7",
+     "clamp_pin": "1",
+     "mm": 47.54,
+     "routed": true,
+     "vias": 0,
+     "stub_mm": 4.39,
+     "ground_via_mm": 0.04,
+     "est_extra_nh": 4.43,
+     "est_extra_v": 166.0,
+     "corridor": {
+      "stretch_mm": 47.54,
+      "layers": [
+       "B.Cu",
+       "F.Cu"
+      ],
+      "plane": "In1.Cu",
+      "plane_h_mm": 1.309,
+      "model": "loop_over_plane",
+      "corridor_mm": 10.0,
+      "corridor_source": "judgement: the gap where a full-length neighbour picks up 3.6 V",
+      "neighbours": [
+       {
+        "net": "+3V3",
+        "layers": [
+         "B.Cu",
+         "F.Cu"
+        ],
+        "parallel_mm": 8.93,
+        "gap_mm": 1.809,
+        "m_nh": 0.489,
+        "v": 18.4,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "power rail (decoupled)"
+       },
+       {
+        "net": "/CC1",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 1.7,
+        "gap_mm": 3.201,
+        "m_nh": 0.073,
+        "v": 2.8,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "reaches no IC pin"
+       },
+       {
+        "net": "/ESP_EN",
+        "layers": [
+         "B.Cu",
+         "F.Cu"
+        ],
+        "parallel_mm": 2.39,
+        "gap_mm": 3.74,
+        "m_nh": 0.084,
+        "v": 3.1,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/GM_PULSE",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 8.23,
+        "gap_mm": 2.447,
+        "m_nh": 0.463,
+        "v": 17.4,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_EN_REQ",
+        "layers": [
+         "B.Cu",
+         "F.Cu"
+        ],
+        "parallel_mm": 1.94,
+        "gap_mm": 6.23,
+        "m_nh": 0.022,
+        "v": 0.8,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_GATE",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 10.93,
+        "gap_mm": 1.45,
+        "m_nh": 1.011,
+        "v": 37.9,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_GATE_G",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 8.09,
+        "gap_mm": 1.234,
+        "m_nh": 0.958,
+        "v": 35.9,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_INM",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 5.83,
+        "gap_mm": 1.491,
+        "m_nh": 0.279,
+        "v": 10.5,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_INP",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 6.57,
+        "gap_mm": 7.67,
+        "m_nh": 0.04,
+        "v": 1.5,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_MON_ADC",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 5.09,
+        "gap_mm": 3.21,
+        "m_nh": 0.21,
+        "v": 7.9,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_MON_L",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 2.79,
+        "gap_mm": 5.734,
+        "m_nh": 0.04,
+        "v": 1.5,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_ON_CMP",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 0.19,
+        "gap_mm": 3.061,
+        "m_nh": 0.007,
+        "v": 0.3,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/I_INP",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 0.17,
+        "gap_mm": 0.82,
+        "m_nh": 0.034,
+        "v": 1.3,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/I_MON_L",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 1.41,
+        "gap_mm": 3.705,
+        "m_nh": 0.047,
+        "v": 1.8,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/LOOP_SENSE",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 8.91,
+        "gap_mm": 1.228,
+        "m_nh": 0.866,
+        "v": 32.5,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/LS_OA",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 2.16,
+        "gap_mm": 3.86,
+        "m_nh": 0.052,
+        "v": 2.0,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/NEU_CL",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 7.68,
+        "gap_mm": 0.789,
+        "m_nh": 1.178,
+        "v": 44.2,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/NEU_PULSE",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 2.64,
+        "gap_mm": 2.075,
+        "m_nh": 0.254,
+        "v": 9.5,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/PWR_LED",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 0.97,
+        "gap_mm": 7.763,
+        "m_nh": 0.0,
+        "v": 0.0,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "power rail (decoupled)"
+       }
+      ]
+     },
+     "rating": {
+      "part": "SMBJ33CA",
+      "row": null,
+      "interface": null,
+      "interface_from": "no interface known by name (esd.interfaces sets one)",
+      "budget_pf": null,
+      "cap_pf": null,
+      "cap_kind": null,
+      "vrwm": null,
+      "vrwm_from": null,
+      "working_v": null,
+      "working_v_from": "not a power rail or a USB 2.0 data line (esd.line_v sets one)",
+      "why_not": [
+       "no row in reference/esd_clamps.yaml for this part",
+       "capacitance: no interface known by name (esd.interfaces sets one)",
+       "working voltage: not a power rail or a USB 2.0 data line (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J5",
+     "pin": "1",
+     "net": "/LOOP_IN",
+     "power": false,
+     "clamp": "D7",
+     "clamp_pin": "1",
+     "mm": 31.84,
+     "routed": true,
+     "vias": 0,
+     "stub_mm": 4.39,
+     "ground_via_mm": 0.04,
+     "est_extra_nh": 4.43,
+     "est_extra_v": 166.0,
+     "corridor": {
+      "stretch_mm": 31.84,
+      "layers": [
+       "B.Cu",
+       "F.Cu"
+      ],
+      "plane": "In1.Cu",
+      "plane_h_mm": 1.309,
+      "model": "loop_over_plane",
+      "corridor_mm": 10.0,
+      "corridor_source": "judgement: the gap where a full-length neighbour picks up 3.6 V",
+      "neighbours": [
+       {
+        "net": "+3V3",
+        "layers": [
+         "B.Cu",
+         "F.Cu"
+        ],
+        "parallel_mm": 8.79,
+        "gap_mm": 1.809,
+        "m_nh": 0.489,
+        "v": 18.3,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "power rail (decoupled)"
+       },
+       {
+        "net": "/CC1",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 1.7,
+        "gap_mm": 3.201,
+        "m_nh": 0.073,
+        "v": 2.8,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "reaches no IC pin"
+       },
+       {
+        "net": "/ESP_EN",
+        "layers": [
+         "B.Cu",
+         "F.Cu"
+        ],
+        "parallel_mm": 2.39,
+        "gap_mm": 3.74,
+        "m_nh": 0.084,
+        "v": 3.1,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/GM_PULSE",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 8.23,
+        "gap_mm": 2.447,
+        "m_nh": 0.463,
+        "v": 17.4,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_EN_REQ",
+        "layers": [
+         "B.Cu",
+         "F.Cu"
+        ],
+        "parallel_mm": 1.94,
+        "gap_mm": 6.23,
+        "m_nh": 0.022,
+        "v": 0.8,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_GATE",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 10.93,
+        "gap_mm": 1.45,
+        "m_nh": 1.011,
+        "v": 37.9,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_GATE_G",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 8.09,
+        "gap_mm": 1.234,
+        "m_nh": 0.958,
+        "v": 35.9,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_INM",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 4.43,
+        "gap_mm": 4.129,
+        "m_nh": 0.115,
+        "v": 4.3,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_INP",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 6.57,
+        "gap_mm": 7.67,
+        "m_nh": 0.04,
+        "v": 1.5,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_MON_ADC",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 5.09,
+        "gap_mm": 3.21,
+        "m_nh": 0.21,
+        "v": 7.9,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_MON_L",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 2.79,
+        "gap_mm": 5.734,
+        "m_nh": 0.04,
+        "v": 1.5,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_ON_CMP",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 0.19,
+        "gap_mm": 3.061,
+        "m_nh": 0.007,
+        "v": 0.3,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/I_INP",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 0.17,
+        "gap_mm": 0.82,
+        "m_nh": 0.034,
+        "v": 1.3,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/I_MON_L",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 1.41,
+        "gap_mm": 3.705,
+        "m_nh": 0.047,
+        "v": 1.8,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/LOOP_SENSE",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 8.91,
+        "gap_mm": 1.228,
+        "m_nh": 0.866,
+        "v": 32.5,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/LS_OA",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 2.16,
+        "gap_mm": 3.86,
+        "m_nh": 0.052,
+        "v": 2.0,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/NEU_CL",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 5.31,
+        "gap_mm": 0.789,
+        "m_nh": 1.012,
+        "v": 38.0,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/NEU_PULSE",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 2.64,
+        "gap_mm": 2.075,
+        "m_nh": 0.254,
+        "v": 9.5,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/PWR_LED",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 0.97,
+        "gap_mm": 7.763,
+        "m_nh": 0.0,
+        "v": 0.0,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "power rail (decoupled)"
+       }
+      ]
+     },
+     "rating": {
+      "part": "SMBJ33CA",
+      "row": null,
+      "interface": null,
+      "interface_from": "no interface known by name (esd.interfaces sets one)",
+      "budget_pf": null,
+      "cap_pf": null,
+      "cap_kind": null,
+      "vrwm": null,
+      "vrwm_from": null,
+      "working_v": null,
+      "working_v_from": "not a power rail or a USB 2.0 data line (esd.line_v sets one)",
+      "why_not": [
+       "no row in reference/esd_clamps.yaml for this part",
+       "capacitance: no interface known by name (esd.interfaces sets one)",
+       "working voltage: not a power rail or a USB 2.0 data line (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J6",
+     "pin": "1",
+     "net": "/CONT_OUT",
+     "power": false,
+     "clamp": "D8",
+     "clamp_pin": "1",
+     "mm": 67.0,
+     "routed": true,
+     "vias": 1,
+     "stub_mm": 20.85,
+     "ground_via_mm": 0.21,
+     "est_extra_nh": 21.06,
+     "est_extra_v": 789.6,
+     "corridor": {
+      "stretch_mm": 67.0,
+      "layers": [
+       "B.Cu",
+       "F.Cu"
+      ],
+      "plane": "In1.Cu",
+      "plane_h_mm": 1.309,
+      "model": "loop_over_plane",
+      "corridor_mm": 10.0,
+      "corridor_source": "judgement: the gap where a full-length neighbour picks up 3.6 V",
+      "neighbours": [
+       {
+        "net": "+3V3",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 5.84,
+        "gap_mm": 0.189,
+        "m_nh": 0.137,
+        "v": 5.1,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "power rail (decoupled)"
+       },
+       {
+        "net": "/BOOT",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 0.18,
+        "gap_mm": 8.099,
+        "m_nh": 0.0,
+        "v": 0.0,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/CMP_INP",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 2.75,
+        "gap_mm": 8.406,
+        "m_nh": 0.0,
+        "v": 0.0,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/CMP_REF",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 20.11,
+        "gap_mm": 2.516,
+        "m_nh": 0.013,
+        "v": 0.5,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/ESP_EN",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 8.26,
+        "gap_mm": 0.578,
+        "m_nh": 0.025,
+        "v": 0.9,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/GM_CL",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 12.31,
+        "gap_mm": 0.838,
+        "m_nh": 0.067,
+        "v": 2.5,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/GM_IN",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 10.89,
+        "gap_mm": 4.049,
+        "m_nh": 0.009,
+        "v": 0.3,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "clamped connector line"
+       },
+       {
+        "net": "/HV_EN_REQ",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 0.65,
+        "gap_mm": 9.712,
+        "m_nh": 0.0,
+        "v": 0.0,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_GATE",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 13.24,
+        "gap_mm": 1.147,
+        "m_nh": 0.036,
+        "v": 1.4,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_GATE_G",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 1.22,
+        "gap_mm": 6.531,
+        "m_nh": 0.0,
+        "v": 0.0,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_INP",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 6.89,
+        "gap_mm": 3.183,
+        "m_nh": 0.004,
+        "v": 0.1,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_MON_ADC",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 0.82,
+        "gap_mm": 6.076,
+        "m_nh": 0.0,
+        "v": 0.0,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_ON_CMP",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 3.95,
+        "gap_mm": 6.506,
+        "m_nh": 0.0,
+        "v": 0.0,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_VN",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 0.38,
+        "gap_mm": 2.512,
+        "m_nh": 0.001,
+        "v": 0.0,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_VP",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 3.27,
+        "gap_mm": 1.743,
+        "m_nh": 0.002,
+        "v": 0.1,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/I_INP",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 7.6,
+        "gap_mm": 4.915,
+        "m_nh": 0.003,
+        "v": 0.1,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/I_MON_ADC",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 4.51,
+        "gap_mm": 5.963,
+        "m_nh": 0.001,
+        "v": 0.0,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/I_VN",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 0.43,
+        "gap_mm": 2.07,
+        "m_nh": 0.001,
+        "v": 0.1,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/I_VP",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 21.36,
+        "gap_mm": 1.78,
+        "m_nh": 0.045,
+        "v": 1.7,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/K1_EN",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 5.44,
+        "gap_mm": 4.889,
+        "m_nh": 0.002,
+        "v": 0.1,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/K1_EN_DIV",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 3.39,
+        "gap_mm": 5.913,
+        "m_nh": 0.002,
+        "v": 0.1,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/LOOP_IN",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 0.12,
+        "gap_mm": 7.284,
+        "m_nh": 0.0,
+        "v": 0.0,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "clamped connector line"
+       },
+       {
+        "net": "/NEU_CL",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 0.78,
+        "gap_mm": 1.503,
+        "m_nh": 0.001,
+        "v": 0.1,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/NEU_IN",
+        "layers": [
+         "B.Cu",
+         "F.Cu"
+        ],
+        "parallel_mm": 11.85,
+        "gap_mm": 0.314,
+        "m_nh": 0.696,
+        "v": 26.1,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "clamped connector line"
+       },
+       {
+        "net": "/OPTO_K",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 7.54,
+        "gap_mm": 1.483,
+        "m_nh": 0.021,
+        "v": 0.8,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/PWR_LED",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 16.21,
+        "gap_mm": 4.286,
+        "m_nh": 0.005,
+        "v": 0.2,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "power rail (decoupled)"
+       },
+       {
+        "net": "/VALVE_G",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 0.28,
+        "gap_mm": 8.708,
+        "m_nh": 0.0,
+        "v": 0.0,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/VALVE_PWM",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 3.7,
+        "gap_mm": 3.217,
+        "m_nh": 0.006,
+        "v": 0.2,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/WDOG_Q",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 5.71,
+        "gap_mm": 3.875,
+        "m_nh": 0.004,
+        "v": 0.2,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       }
+      ]
+     },
+     "rating": {
+      "part": "SMBJ33CA",
+      "row": null,
+      "interface": null,
+      "interface_from": "no interface known by name (esd.interfaces sets one)",
+      "budget_pf": null,
+      "cap_pf": null,
+      "cap_kind": null,
+      "vrwm": null,
+      "vrwm_from": null,
+      "working_v": null,
+      "working_v_from": "not a power rail or a USB 2.0 data line (esd.line_v sets one)",
+      "why_not": [
+       "no row in reference/esd_clamps.yaml for this part",
+       "capacitance: no interface known by name (esd.interfaces sets one)",
+       "working voltage: not a power rail or a USB 2.0 data line (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J7",
+     "pin": "1",
+     "net": "/P1_PWR",
+     "power": true,
+     "series": "F5",
+     "clamp": "D2",
+     "mm": 29.42,
+     "routed": true,
+     "series_fuse": true,
+     "rating": {
+      "part": "SMBJ30A",
+      "row": null,
+      "interface": null,
+      "interface_from": "power rail",
+      "budget_pf": null,
+      "cap_pf": null,
+      "cap_kind": null,
+      "vrwm": 30.0,
+      "vrwm_from": "the TVS family name (stand-off in the part number)",
+      "working_v": null,
+      "working_v_from": "no voltage in the rail's name (esd.line_v sets one)",
+      "why_not": [
+       "no row in reference/esd_clamps.yaml for this part",
+       "capacitance: power rail",
+       "working voltage: no voltage in the rail's name (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J7",
+     "pin": "3",
+     "net": "/P1_SIG",
+     "power": false,
+     "clamp": "D25",
+     "clamp_pin": "1",
+     "mm": 3.08,
+     "routed": true,
+     "vias": 0,
+     "stub_mm": 0.0,
+     "ground_via_mm": 0.0,
+     "est_extra_nh": 0.0,
+     "est_extra_v": 0.0,
+     "corridor": {
+      "stretch_mm": 3.08,
+      "layers": [
+       "F.Cu"
+      ],
+      "plane": "In1.Cu",
+      "plane_h_mm": 0.244,
+      "model": "loop_over_plane",
+      "corridor_mm": 0.7,
+      "corridor_source": "judgement: the gap where a full-length neighbour picks up 3.6 V",
+      "neighbours": []
+     },
+     "rating": {
+      "part": "PESD24VL1BA",
+      "row": null,
+      "interface": null,
+      "interface_from": "no interface known by name (esd.interfaces sets one)",
+      "budget_pf": null,
+      "cap_pf": null,
+      "cap_kind": null,
+      "vrwm": null,
+      "vrwm_from": null,
+      "working_v": null,
+      "working_v_from": "not a power rail or a USB 2.0 data line (esd.line_v sets one)",
+      "why_not": [
+       "no row in reference/esd_clamps.yaml for this part",
+       "capacitance: no interface known by name (esd.interfaces sets one)",
+       "working voltage: not a power rail or a USB 2.0 data line (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J8",
+     "pin": "1",
+     "net": "/P2_PWR",
+     "power": true,
+     "series": "R59",
+     "clamp": "D26",
+     "mm": 24.01,
+     "routed": true,
+     "rating": {
+      "part": "PESD24VL1BA",
+      "row": null,
+      "interface": null,
+      "interface_from": "power rail",
+      "budget_pf": null,
+      "cap_pf": null,
+      "cap_kind": null,
+      "vrwm": null,
+      "vrwm_from": null,
+      "working_v": null,
+      "working_v_from": "no voltage in the rail's name (esd.line_v sets one)",
+      "why_not": [
+       "no row in reference/esd_clamps.yaml for this part",
+       "capacitance: power rail",
+       "working voltage: no voltage in the rail's name (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J8",
+     "pin": "3",
+     "net": "/P2_SIG",
+     "power": false,
+     "clamp": "D26",
+     "clamp_pin": "1",
+     "mm": 9.66,
+     "routed": true,
+     "vias": 0,
+     "stub_mm": 0.63,
+     "ground_via_mm": 0.0,
+     "est_extra_nh": 0.63,
+     "est_extra_v": 23.5,
+     "corridor": {
+      "stretch_mm": 9.66,
+      "layers": [
+       "F.Cu"
+      ],
+      "plane": "In1.Cu",
+      "plane_h_mm": 0.244,
+      "model": "loop_over_plane",
+      "corridor_mm": 1.4,
+      "corridor_source": "judgement: the gap where a full-length neighbour picks up 3.6 V",
+      "neighbours": [
+       {
+        "net": "/FLT_LED",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 1.99,
+        "gap_mm": 0.136,
+        "m_nh": 0.128,
+        "v": 4.8,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/P2_PWR",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 2.98,
+        "gap_mm": 0.498,
+        "m_nh": 0.119,
+        "v": 4.5,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "clamped connector line"
+       }
+      ]
+     },
+     "rating": {
+      "part": "PESD24VL1BA",
+      "row": null,
+      "interface": null,
+      "interface_from": "no interface known by name (esd.interfaces sets one)",
+      "budget_pf": null,
+      "cap_pf": null,
+      "cap_kind": null,
+      "vrwm": null,
+      "vrwm_from": null,
+      "working_v": null,
+      "working_v_from": "not a power rail or a USB 2.0 data line (esd.line_v sets one)",
+      "why_not": [
+       "no row in reference/esd_clamps.yaml for this part",
+       "capacitance: no interface known by name (esd.interfaces sets one)",
+       "working voltage: not a power rail or a USB 2.0 data line (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J9",
+     "pin": "1",
+     "net": "/NEU_PWR",
+     "power": true,
+     "clamp": null
+    },
+    {
+     "connector": "J9",
+     "pin": "3",
+     "net": "/NEU_IN",
+     "power": false,
+     "clamp": "D27",
+     "clamp_pin": "1",
+     "mm": 9.78,
+     "routed": true,
+     "vias": 1,
+     "stub_mm": 0.0,
+     "ground_via_mm": 0.31,
+     "est_extra_nh": 0.31,
+     "est_extra_v": 11.8,
+     "corridor": {
+      "stretch_mm": 9.78,
+      "layers": [
+       "B.Cu",
+       "F.Cu"
+      ],
+      "plane": "In1.Cu",
+      "plane_h_mm": 1.309,
+      "model": "loop_over_plane",
+      "corridor_mm": 5.93,
+      "corridor_source": "judgement: the gap where a full-length neighbour picks up 3.6 V",
+      "neighbours": [
+       {
+        "net": "/CONT_OUT",
+        "layers": [
+         "B.Cu"
+        ],
+        "parallel_mm": 2.02,
+        "gap_mm": 0.314,
+        "m_nh": 0.625,
+        "v": 23.4,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "clamped connector line"
+       },
+       {
+        "net": "/GM_IN",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 2.58,
+        "gap_mm": 1.309,
+        "m_nh": 0.115,
+        "v": 4.3,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": false,
+        "why_not": "clamped connector line"
+       },
+       {
+        "net": "/HV_VN",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 2.32,
+        "gap_mm": 0.634,
+        "m_nh": 0.104,
+        "v": 3.9,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/HV_VP",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 0.93,
+        "gap_mm": 1.053,
+        "m_nh": 0.018,
+        "v": 0.7,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/I_VN",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 3.28,
+        "gap_mm": 0.254,
+        "m_nh": 0.185,
+        "v": 6.9,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       }
+      ]
+     },
+     "rating": {
+      "part": "PESD24VL1BA",
+      "row": null,
+      "interface": null,
+      "interface_from": "no interface known by name (esd.interfaces sets one)",
+      "budget_pf": null,
+      "cap_pf": null,
+      "cap_kind": null,
+      "vrwm": null,
+      "vrwm_from": null,
+      "working_v": null,
+      "working_v_from": "not a power rail or a USB 2.0 data line (esd.line_v sets one)",
+      "why_not": [
+       "no row in reference/esd_clamps.yaml for this part",
+       "capacitance: no interface known by name (esd.interfaces sets one)",
+       "working voltage: not a power rail or a USB 2.0 data line (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J9",
+     "pin": "4",
+     "net": "/GM_IN",
+     "power": false,
+     "clamp": "D28",
+     "clamp_pin": "1",
+     "mm": 8.9,
+     "routed": true,
+     "vias": 0,
+     "stub_mm": 2.48,
+     "ground_via_mm": 0.0,
+     "est_extra_nh": 2.48,
+     "est_extra_v": 93.0,
+     "corridor": {
+      "stretch_mm": 8.9,
+      "layers": [
+       "F.Cu"
+      ],
+      "plane": "In1.Cu",
+      "plane_h_mm": 0.244,
+      "model": "loop_over_plane",
+      "corridor_mm": 1.33,
+      "corridor_source": "judgement: the gap where a full-length neighbour picks up 3.6 V",
+      "neighbours": [
+       {
+        "net": "/HV_VN",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 3.2,
+        "gap_mm": 0.475,
+        "m_nh": 0.098,
+        "v": 3.7,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       },
+       {
+        "net": "/I_VN",
+        "layers": [
+         "F.Cu"
+        ],
+        "parallel_mm": 1.41,
+        "gap_mm": 0.855,
+        "m_nh": 0.025,
+        "v": 0.9,
+        "limit_v": 3.6,
+        "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+        "judged": true,
+        "why_not": null
+       }
+      ]
+     },
+     "rating": {
+      "part": "PESD24VL1BA",
+      "row": null,
+      "interface": null,
+      "interface_from": "no interface known by name (esd.interfaces sets one)",
+      "budget_pf": null,
+      "cap_pf": null,
+      "cap_kind": null,
+      "vrwm": null,
+      "vrwm_from": null,
+      "working_v": null,
+      "working_v_from": "not a power rail or a USB 2.0 data line (esd.line_v sets one)",
+      "why_not": [
+       "no row in reference/esd_clamps.yaml for this part",
+       "capacitance: no interface known by name (esd.interfaces sets one)",
+       "working voltage: not a power rail or a USB 2.0 data line (esd.line_v sets one)"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "not_judged",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null
+     }
+    }
+   ]
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T07:19:47+00:00",
+ "input": "kicad/controller.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:96a54585ea8123d3d4c0fcec52e85e29e2d9881ab1a6ddf1cd34df36178d0198"
+}

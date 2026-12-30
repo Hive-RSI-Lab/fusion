@@ -1,0 +1,41 @@
+{
+ "script": "check_power_path",
+ "status": "pass",
+ "board": "neutron.kicad_pcb",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "paths": [
+  {
+   "net": "/+12",
+   "from": "L1",
+   "to": "L2",
+   "current_a": 0.5,
+   "dt_c": 10.0,
+   "origin": "constraints power budget",
+   "derived": false,
+   "amps": 0.5,
+   "neck_tracks": [
+    {
+     "layer": "F.Cu",
+     "width_mm": 0.25,
+     "at": [
+      92.13,
+      98.467
+     ]
+    }
+   ],
+   "neck_vias": []
+  }
+ ],
+ "via_amps": "barrel, 0.02 mm plating",
+ "stackup_assumed": false,
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T08:15:56+00:00",
+ "input": "kicad/neutron.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:806b0026aaf8a07d13ddab685dda8143adea681dad3fde8fbc72916b0a02e61b"
+}

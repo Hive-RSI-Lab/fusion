@@ -1,0 +1,119 @@
+{
+ "bounds": [
+  {
+   "measure": "a_err_uv",
+   "min": -1000,
+   "max": 1000,
+   "severity": "error",
+   "msg": "OC1 trip minus 72 mV, uV of shunt: ledger safety-oc1-threshold REF_OC1 2.84-2.92 V = 71-73 mV at the shunt (48 A on 1.5 mOhm, requirements.md line 70)"
+  },
+  {
+   "measure": "b_err_uv",
+   "min": -1000,
+   "max": 1000,
+   "severity": "error",
+   "msg": "OC2 trip minus 72 mV, uV of shunt: ledger safety-oc2-threshold REF_OC2 2.84-2.92 V = 71-73 mV at the shunt"
+  },
+  {
+   "measure": "a_hyst_mv",
+   "min": 0.499,
+   "max": 1.497,
+   "severity": "error",
+   "msg": "OC1 hysteresis: ledger safety-hyst-oc1 20-60 mV at the comparator = 0.50-1.50 mV of shunt at G 40.08"
+  },
+  {
+   "measure": "b_hyst_mv",
+   "min": 0.499,
+   "max": 1.497,
+   "severity": "error",
+   "msg": "OC2 hysteresis: ledger safety-hyst-oc2 20-60 mV at the comparator = 0.50-1.50 mV of shunt at G 40.08"
+  },
+  {
+   "measure": "a_rel",
+   "min": 0.06975,
+   "severity": "warning",
+   "msg": "OC1 must release above the 46.5 A firmware trip (69.75 mV, requirements.md line 70) so a firmware-handled overcurrent is not latched by hardware first (agent reading)"
+  },
+  {
+   "measure": "ripple_gap_ms",
+   "min": 0.2,
+   "severity": "error",
+   "msg": "one clean CMP_OC trip per crossing with 10 mV pk 100 kHz on OC1_AMP: release comes on the ramp back (about 0.5 ms later), not within 0.2 ms (requirements.md line 72: clean logic edge, comparator hysteresis)"
+  },
+  {
+   "measure": "rd_gap_ms",
+   "min": 0.2,
+   "severity": "error",
+   "msg": "TRIP_RD_N after U510 sees the same single edge with ripple (requirements.md line 72; ledger safety-trip-bus-schmitt)"
+  },
+  {
+   "measure": "next_fall_ms",
+   "min": 15.799,
+   "severity": "error",
+   "msg": "no extra CMP_OC fall between the ripple pass and the 15.8 ms step (chatter check, requirements.md line 72)"
+  },
+  {
+   "measure": "rd_next_fall_ms",
+   "min": 15.799,
+   "severity": "error",
+   "msg": "no extra TRIP_RD_N fall between the ripple pass and the 15.8 ms step (chatter check)"
+  },
+  {
+   "measure": "rd_delay_us",
+   "max": 1000,
+   "severity": "error",
+   "msg": "shunt step to TRIP_RD_N low within the 1 ms trip-bus budget the ledger sets (safety-loop-rc: reach the trip bus in about 1 ms)"
+  },
+  {
+   "measure": "rd_delay_us",
+   "max": 10,
+   "severity": "warning",
+   "msg": "x40 amp plus comparator plus bus should trip in well under 10 us (agent target, no requirement)"
+  },
+  {
+   "measure": "bus_low_v",
+   "max": 0.6,
+   "severity": "error",
+   "msg": "TRIP_BUS low through D501 below the 74LVC2G14 VT- min 0.6 V at VCC 3.0 V (Nexperia table 8; ledger safety-trip-bus-schmitt)"
+  },
+  {
+   "measure": "bus_idle_v",
+   "min": 2.2,
+   "severity": "error",
+   "msg": "TRIP_BUS idle above the 74LVC2G14 VT+ max 2.2 V at VCC 3.0 V (Nexperia table 8)"
+  }
+ ],
+ "tolerance": {
+  "analysis": "wca",
+  "vary": [
+   "R501",
+   "R502",
+   "R510",
+   "R511",
+   "R512",
+   "R513",
+   "R514",
+   "R515",
+   "R516",
+   "R517",
+   "R518",
+   "R315",
+   "R316",
+   "R317",
+   "R318",
+   "R319",
+   "R320",
+   "R321",
+   "R322",
+   "R542",
+   "vref",
+   "vosa_k",
+   "vosb_k",
+   "vha_k",
+   "vhb_k",
+   "vos5_k",
+   "vos6a_k",
+   "vos6b_k"
+  ]
+ }
+}

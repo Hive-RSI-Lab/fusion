@@ -1,0 +1,141 @@
+* u501_coil_window: U501 quench window (COIL_HI / COIL_LO) on INA1_OUT, U505A
+*   REF_THR_3V5, and the CMP_COIL edge through D501 into TRIP_BUS and U510.
+* source netlist: kicad/coil-driver.net (sim_run --fragment, refs as below)
+*   U501 TLV7022: OUTA/OUTB=/CMP_COIL, INA-=/INA1_OUT, INA+=/safety/COILHI_P,
+*     INB+=/safety/COILLO_P, INB-=/safety/REF_WIN_LO, VCC=+5V_A, VEE=GND
+*   U505A OPA2333: INA+=REF_2V5, INA-=/safety/REF_FB, OUTA=/safety/REF_THR_3V5
+*   D501 BAT54A: K1=/CMP_COIL, A=/safety/TRIP_BUS; R542 +3V3 to TRIP_BUS
+*   U510 74LVC2G14: 1A=TRIP_BUS, 1Y=2A=TRIP_BUS_I, 2Y=/safety/TRIP_RD_N
+*   U301 INA333 (G = 1 + 100k/R301 1.01k = 100.0, REF = REF_2V5) drives /INA1_OUT
+* rename map (sim_run --fragment): +3V3 -> P3V3, +5V_A -> P5V_A,
+*   /CMP_COIL -> N_CMP_COIL, /INA1_OUT -> N_INA1_OUT, /safety/X -> N_SAFETY_X,
+*   REF_2V5 -> REF_2V5, GND -> 0; ncoil = coil tap voltage (stimulus, V)
+* covers: U501 U505 R501 R502 R503 R504 R505 R506 R507 R508 R509 R542 D501 U510
+* design intent (architecture/blocks.md safety table, ledger design/calcs.d/safety.yaml):
+*   REF_THR_3V5 = 2.5 x (1 + 3.92k/10.1k) = 3.470 V; window low 3.470 x 10/22.4
+*   = 1.549 V (0.1 % thin-film dividers, log/P4 worst-case trips); INA1_OUT = 2.5 V + 100 x Vcoil, so the window is +/-10 mV of coil
+*   (requirements.md line 70: trip on coil over 10 mV). Hysteresis 10k/1M from
+*   the 3.3 V pulled-up output = 33 mV at the comparator (0.33 mV of coil).
+*   Ledger limits: gain 1.383-1.393 and window low 1.54-1.56 V; with the TLV7022
+*   offset and hysteresis both trips land at 9.5-10 mV of coil (never late).
+* stimulus: triangles at 10 mV/ms of coil (1 V/ms at INA1_OUT; 0.35 us of
+*   comparator delay is 3.5 nV of coil error) for trip/release; a third pass
+*   with 5 mV pk 100 kHz ripple on INA1_OUT (ripple slope 3 V/ms beats the
+*   ramp, so without hysteresis it would chatter) must give one clean edge per
+*   crossing; at 7.5 ms a 1 us step of INA1_OUT to 3.7 V (12 mV coil) gives the
+*   trip delay to /TRIP_RD_N.
+* model provenance: all generic, agent-authored, no vendor model.
+*   TLV7022 channel: behavioural decision, offset vos (TI ZHCSGK4E table 6.10:
+*     +/-8 mV max), internal hysteresis vh (2 / 9 / 15 mV min/typ/max),
+*     propagation about 0.35 us by an RC on the state (tPHL 310 ns typ, table 6.11),
+*     open-drain switch 117 ohm (VOL 350 mV max at 3 mA), 2 pF per input, IB 0.
+*   OPA2333 (U505A): ideal VCVS gain 1e6 with offset vos5 (+/-10 uV max, SBOS351).
+*   INA333 (U301, out of scope): ideal gain gina (100, +/-0.5 % incl. R301 0.1 %,
+*     parts.json description), no bandwidth (its ~3.5 kHz pole at G=100 adds
+*     about 50-100 us to a real coil step: UNVERIFIED, not in scope).
+*   BAT54A: Schottky fit to the BAT54 family limits 240 mV at 0.1 mA and 320 mV
+*     at 1 mA (ledger safety-trip-bus-schmitt; no datasheet in parts/datasheets).
+*   74LVC2G14: Schmitt inverter, VT+ 1.76 / VT- 1.04 V typ at VCC 3.0 V
+*     (Nexperia table 8), 3 ns, 3.5 pF input. Bus 95 pF (ledger estimate).
+* tolerance sidecar: wca over the 0.1 % divider and 1 % other resistors, REF3325 0.15 %, INA gain,
+*   TLV7022 offset and internal hysteresis per channel, OPA2333 offset.
+.options reltol=1e-4
+* Comparator and OPA terms ride on *_k scale params centred on 100 with tol 0.01
+* so the 1e-3 sensitivity step is 1/20 of the span (as for a 1 % resistor):
+*   k=99..101 -> vos -8..+8 mV, vh 2..15 mV, vos5 -10..+10 uV.
+.param vref=2.5 tol_vref=0.0015
+.param gina=100 tol_gina=0.005
+.param vosa_k=100 tol_vosa_k=0.01
+.param vosb_k=100 tol_vosb_k=0.01
+.param vha_k=100 tol_vha_k=0.01
+.param vhb_k=100 tol_vhb_k=0.01
+.param vos5_k=100 tol_vos5_k=0.01
+
+.subckt tlv7022ch inp inn out vee params: vos=0 vh=9m
+* s = 1 when IN+ > IN- (output off); decision gain 5e3 /V (smooth over a few
+* time steps so tolerance sensitivities resolve; adds under 0.5 mV at the pin),
+* Rs/Cs tau 0.65 us; the switch turns on as s falls through 0.6, which puts the
+* output edge about 0.33 us after the input crossing (tPHL 310 ns typ, table 6.11)
+Cinp inp vee 2p
+Cinn inn vee 2p
+Bdec sraw vee V={0.5+0.5*tanh(5e3*(V(inp)-V(inn)-vos+vh*(V(s)-0.5)))}
+Rs sraw s 1k
+Cs s vee 0.65n
+Bout out vee I={(0.5+0.5*tanh(20*(0.5-V(s))))*V(out,vee)/117}
+.ends
+
+.subckt lvc14 a y vcc gnd
+Cin a gnd 3.5p
+Bdec sraw gnd V={0.5+0.5*tanh(200*(V(a)-1.04-0.72*(1-V(s))))}
+Rs sraw s 1k
+Cs s gnd 3p
+By y gnd V={V(vcc)*(1-V(s))}
+.ends
+
+.model bat54 D(IS=9.8e-8 N=1.34 RS=1 CJO=10p BV=30)
+
+VP5 P5V_A 0 DC 5.0
+VP3 P3V3 0 DC 3.3
+Vref REF_2V5 0 DC {vref}
+
+* stimulus: coil voltage (V)
+Vcoil ncoil 0 PWL(0 0 0.1m 0 1.2m 11m 2.3m 0 3.4m -11m 4.5m 0 5.6m 11m 6.7m 0 7.5m 0 7.50001m 12m 7.6m 12m)
+Bina N_INA1_OUT 0 V={V(REF_2V5)+gina*V(ncoil)+5m*sin(6.283185e5*time)*(time>4.6m)*(time<7.2m)}
+
+* U505A: REF_THR_3V5 = vref x (1 + R501/R502)
+Eu505 N_SAFETY_REF_THR_3V5 0 VALUE={1e6*(V(REF_2V5)+(vos5_k-100)*10u-V(N_SAFETY_REF_FB))}
+R501 N_SAFETY_REF_THR_3V5 N_SAFETY_REF_FB 3.92k ; 0.1%
+R502 N_SAFETY_REF_FB 0 10.1k ; 0.1%
+
+* window network
+R503 N_SAFETY_REF_THR_3V5 N_SAFETY_COILHI_P 10k ; 1%
+R504 N_SAFETY_COILHI_P N_CMP_COIL 1meg ; 1%
+R505 N_INA1_OUT N_SAFETY_COILLO_P 10k ; 1%
+R506 N_SAFETY_COILLO_P N_CMP_COIL 1meg ; 1%
+R507 N_SAFETY_REF_THR_3V5 N_SAFETY_REF_WIN_LO 12.4k ; 0.1%
+R508 N_SAFETY_REF_WIN_LO 0 10k ; 0.1%
+R509 P3V3 N_CMP_COIL 10k ; 1%
+XU501A N_SAFETY_COILHI_P N_INA1_OUT N_CMP_COIL 0 tlv7022ch vos={(vosa_k-100)*8m} vh={8.5m+(vha_k-100)*6.5m}
+XU501B N_SAFETY_COILLO_P N_SAFETY_REF_WIN_LO N_CMP_COIL 0 tlv7022ch vos={(vosb_k-100)*8m} vh={8.5m+(vhb_k-100)*6.5m}
+
+* trip bus: D501 section 1, R542, bus capacitance, U510 two Schmitt stages
+D501 N_SAFETY_TRIP_BUS N_CMP_COIL bat54
+R542 P3V3 N_SAFETY_TRIP_BUS 10k ; 1%
+Cbus N_SAFETY_TRIP_BUS 0 95p
+XU510A N_SAFETY_TRIP_BUS N_SAFETY_TRIP_BUS_I P3V3 0 lvc14
+XU510B N_SAFETY_TRIP_BUS_I N_SAFETY_TRIP_RD_N P3V3 0 lvc14
+Crd N_SAFETY_TRIP_RD_N 0 5p
+
+.tran 0.1u 7.6m 0 0.1u
+
+* window high (COIL_HI): trip on the rise, release on the way back
+.meas tran hi_trip FIND v(ncoil) WHEN v(n_cmp_coil)=1.65 FALL=1
+.meas tran hi_rel FIND v(ncoil) WHEN v(n_cmp_coil)=1.65 RISE=1
+.meas tran lo_trip FIND v(ncoil) WHEN v(n_cmp_coil)=1.65 FALL=2
+.meas tran lo_rel FIND v(ncoil) WHEN v(n_cmp_coil)=1.65 RISE=2
+.meas tran hi_trip_mv param='hi_trip*1000'
+.meas tran lo_trip_mv param='lo_trip*1000'
+* trip error from +/-10 mV in uV of coil (measures print 6 digits; the
+* difference keeps the tolerance sensitivities resolvable)
+.meas tran hi_err_uv param='(hi_trip-0.01)*1e6'
+.meas tran lo_err_uv param='(-lo_trip-0.01)*1e6'
+.meas tran hi_hyst_mv param='(hi_trip-hi_rel)*1000'
+.meas tran lo_hyst_mv param='(lo_rel-lo_trip)*1000'
+* ripple pass: one fall, one rise, the next fall only at the 7.5 ms step
+.meas tran t_f3 WHEN v(n_cmp_coil)=1.65 FALL=3
+.meas tran t_r3 WHEN v(n_cmp_coil)=1.65 RISE=3
+.meas tran t_f4 WHEN v(n_cmp_coil)=1.65 FALL=4
+.meas tran rd_f3 WHEN v(n_safety_trip_rd_n)=1.65 FALL=3
+.meas tran rd_r3 WHEN v(n_safety_trip_rd_n)=1.65 RISE=3
+.meas tran rd_f4 WHEN v(n_safety_trip_rd_n)=1.65 FALL=4
+.meas tran ripple_gap_ms param='(t_r3-t_f3)*1000'
+.meas tran rd_gap_ms param='(rd_r3-rd_f3)*1000'
+.meas tran next_fall_ms param='t_f4*1000'
+.meas tran rd_next_fall_ms param='rd_f4*1000'
+* step: delay from the 7.5 ms INA1_OUT step to /TRIP_RD_N low
+.meas tran cmp_delay_us param='(t_f4-7.5m)*1e6'
+.meas tran rd_delay_us param='(rd_f4-7.5m)*1e6'
+.meas tran bus_low_v FIND v(n_safety_trip_bus) AT=7.59m
+.meas tran cmp_low_v FIND v(n_cmp_coil) AT=7.59m
+.meas tran bus_idle_v FIND v(n_safety_trip_bus) AT=0.05m
+.end

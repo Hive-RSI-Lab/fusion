@@ -1,0 +1,46 @@
+{
+  "script": "gate",
+  "gate": "drc",
+  "phase": "P6",
+  "tool": "drc",
+  "input": "kicad/coil-driver.kicad_pcb",
+  "input_digest": "sexpr_no_uuid:e1a06070210dea896d374e566e3a1580d2ee62b32732fabe84bc2f70d238dfaa",
+  "status": "pass",
+  "criteria": {
+    "fail_severities": [
+      "error"
+    ],
+    "max_count": 0
+  },
+  "counts": {
+    "total": 499,
+    "by_severity": {
+      "error": 499
+    },
+    "by_source": {
+      "unconnected": 499
+    }
+  },
+  "failing_count": 0,
+  "failing": [],
+  "warnings_count": 0,
+  "ignored_count": 499,
+  "ignored": {
+    "unconnected": 499
+  },
+  "warnings": [],
+  "record_result": {
+    "ok": true,
+    "recorded": true,
+    "workspace": ".",
+    "gate": "drc",
+    "status": "pass",
+    "attempts": 3,
+    "inputs": {
+      "pcb": "sexpr_no_uuid:e1a06070210dea896d374e566e3a1580d2ee62b32732fabe84bc2f70d238dfaa",
+      "sch": "sexpr_no_uuid:2bd7b05f050495a39e885bae2870ef0318dc214f9b4821db346c28b57991a239",
+      "pro": "json_canonical:3312acd9f1900c848f516e27b7c0828ee7a73d94ecab5cf35161cecb7342fde8",
+      "dru": "text_eol:e9e0fc9ec7b48fb88b75ea2a3e3cecd6a56bdd5d6883bfeb9f530fe5d83ee87e"
+    }
+  }
+}

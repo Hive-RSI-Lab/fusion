@@ -1,0 +1,797 @@
+{
+ "script": "datasheet_extract",
+ "status": "extracted",
+ "source_pdf": "parts/datasheets/C5446.pdf",
+ "lcsc": "C5446",
+ "n_pages": 17,
+ "text_chars": 12901,
+ "pages_trimmed": 9,
+ "text_by_page": [
+  {
+   "page": 0,
+   "text": " \n1/17 \nETR0305_004b \nXC6206 Series \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n  \n  \n \n \n \n  \n \n \n \n \n \n\u25a0APPLICATIONS \n\u25cfBattery powered equipment \n\u25cfReference voltage sources \n\u25cfCameras, video cameras \n\u25cfPortable AV systems \n\u25cfMobile phones \n\u25cfPortable games \n\u25cfCordless phones, \n  wireless communication equipment \n\u25a0TYPICAL APPLICATION CIRCUIT\n\u25a0FEATURES\nMaximum Output Current \nDropout Voltage \nMaximum Operating Voltage \nOutput Voltage Range  \nHighly Accurate  \n \n \nLow Power Consumption \nLow ESR Capacitor \nProtection \nOperating Ambient Temperature \nPackages \n \n \n \nEnvironmentally Friendly \n\u25a0TYPICAL PERFORMANCE \nCHARACTERISTICS \n \n: 200mA (3.0V type) \n: 250mV @ 100mA (3.0V type) \n: 6.0V \n: 1.2V ~ 5.0V (0.1V increments)\n \n:\u00b12%@VOUT\u22671.5V \n + 30mV@VOUT<1.5V \n(+1% @VOUT>2.0V) \n: 1.0\u03bcA (TYP.) \n: Ceramic capacitor compatible \n: Current Limit Circuit Built-in \n: -40\u2103~ +85\u2103 \n: SOT-23 \n SOT-89 \n TO-92 \n USP-6B \n: EU RoHS Compliant, Pb Free \n\u25a0GENERAL DESCRIPTION \nThe XC6206 series are highly precise, low power consumpti on, 3 terminal, positive voltage regulators manufactured using \nCMOS and laser trimming technologies.  The series provides large currents with a significantly small dropout voltage. \nThe XC6206 consists of a current limiter circuit, a driver transistor, a precision reference voltage and an error correction circuit.\nThe series is compatible with low ESR ceramic capacitors.  T he currrent limiter's foldback circuit operates as a short circuit \nprotection as well as the output current limiter for the output pin. \nOutput voltages are internally by laser trimming technologies.  It is selectable in 0.1V increments within a range of 1.2V to \n5.0V. \nSOT-23, SOT-89, TO-92 and USP-6B packages are available. "
+  },
+  {
+   "page": 1,
+   "text": " \n \nXC6206 Series \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n  \n \n \n \n \n \nPIN NUMBER \nSOT-23 SOT-89 USP-6B TO-92 PIN NAME FUNCTIONS \n1 1 2 1 V SS Ground \n3 2 4 2 V IN Power Input \n2 3 6 3 V OUT Output \n- - 1, 3, 5 - NC No Connection \n \n \n \n \n \n \n \nDESIGNATOR ITEM SYMBOL DESCRIPTION \n\u2460\u2461 Output Voltage 12~50 e.g. VOUT: 3.0V\u2192\u2460=3, \u2461=0   \n2 + 2% (VOUT\u22671.5V), +30mV (VOUT<1.5V) \u2462 Accuracy 1 +1% (VOUT\u22672.0V) \nMR SOT-23  (3,000/Reel) \nMR-G SOT-23  (3,000/Reel) \nPR SOT-89  (1,000/Reel) \nPR-G SOT-89  (1,000/Reel) \nDR USP-6B  (3,000/Reel) \nDR-G USP-6B  (3,000/Reel) \nTH TO-92 (T type), Paper type (2,000/Tape) \nTH-G TO-92 (T type), Paper type (2,000/Tape) \nTB TO-92 (T type), Bag type (500/Bag) \n\u2463\u2464-\u2465 Packages \n(Order Unit) \nTB-G TO-92 (T type), Bag type (500/Bag) \n \n \n \n \n \n \n\u25cfOrdering Information \nXC6206P \u2460\u2461\u2462\u2463\u2464-\u2465(*1) \n\u25a0PIN CONFIGURATION \n\u25a0PIN ASSIGNMENT \n\u25a0PRODUCT CLASSIFICATION\n*The dissipation pad for the USP-6B\npackage should be solder-plated in \nrecommended mount pattern and \nmetal masking so as to enhance\nmounting strength and heat release.\nIf the pad needs to be connected to \nother pins, it should be connected to \nthe pin number 4 (V\nIN). \n(SIDE VIEW) \n2/17 \n(*1) The \u201c-G\u201d suffix denotes Halogen and Antimony free as well as being fully RoHS compliant."
+  },
+  {
+   "page": 2,
+   "text": " \n \nXC6206\nSeries\n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n               T a = 2 5\nO\nC \nPARAMETER SYMBOL RATINGS UNITS\nInput Voltage V IN 7.0 V \nOutput Current I OUT   500 * mA \nOutput Voltage V OUT V SS \u2013 0.3 ~ VIN + 0.3 V \nSOT-23 250 \nSOT-89 500 \nUSP-6B 100 \nPower Dissipation \nTO-92 \nPd \n300 \nmW \nOperating Ambient Temperature Topr - 40 ~ + 85 \nOC \nStorage Temperature Tstg - 55 ~ + 125 \nOC \n \n \n \n \n \n \n \n \n \n \n\u25a0ABSOLUTE MAXIMUM RATINGS \n* IOUT=Pd / (VIN-VOUT) \n\u25a0BLOCK DIAGRAM \n*Diodes inside the circuit are an ESD protection diode and a parasitic diode.  \n3/17 "
+  },
+  {
+   "page": 3,
+   "text": " \n \nXC6206 Series \n \n \n \nPARAMETER SYMBOL CONDITIONS(*1) MIN. TYP . MAX. UNIT\nS CIRCUIT\nx 0.98 VOUT(T) (*2) x 1.02 Output Voltage (*4) V OUT(E)(*3) IOUT=30mA  E-1  V \u2460 \nMaximum Output \nCurrent IOUTMAX - E-2 - - mA \u2460 \nLoad Regulation \u25b3VOUT VOUT(T)>1.8V: 1mA\u2266IOUT\u2266100mA \nVOUT(T)<1.8V: 1mA\u2266IOUT\u226650mA - - E-3 mV \u2460 \nVdif1 I OUT=30mA - E-4 mV \nDropout Voltage(*5) \nVdif2 VOUT(T)>1.8V: IOUT=100mA \nVOUT(T)<1.8V: IOUT=60mA - E-5 mV \n\u2460 \nSupply Current I DD V CE=VIN - 1.0 3.0 \u03bcA \u2461 \nLine Regulation \u25b3VOUT \n\u25b3VIN\uff65VOUT\nVOUT(T)<4.5V:VOUT(T)+1.0V\u2266VIN\u22666.0V\nVOUT(T)>4.5V:5.5V\u2266VIN\u22666.0V \nIOUT=30mA \n- 0.05 0.25 %/V \u2460 \nInput Voltage V IN - 1.8 - 6.0 V - \nOutput Voltage \nTemperature \nCharacteristics \n\u25b3VOUT \n\u25b3Topr\uff65VOUT\nIOUT=30mA \n-40 O\nC\u2266Topr\u226685 O\nC - + 100 - ppm/ \nO\nC \u2460 \nShort Circuit \nCurrent Ishort V IN=VOUT+1.5V, VOUT=VSS - E-6 - mA \u2460 \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n\u25a0ELECTRICAL CHARACTERISTICS\nNOTE: \n* 1 Unless otherwise stated, VIN = VOUT(T) + 1.0V \n* 2 VOUT(T) :Nominal voltage \n* 3 VOUT(E) :Effective output voltage (le. The output voltage when \"VOUT(T)+1.0V\" is provided at the VIN pin while maintaining a certain IOUT value.) \n* 4 For output voltage accuracy, Please refer to E-1 table. \n* 5 Vdif =V\nIN1 -VOUT1 \nVOUT1 :A voltage equal to 98% of the output voltage whenever an amply stabilized {VOUT(T) + 1.0V} is input with each IOUT. \nVIN1 :The input voltage when VOUT1 appears as input voltage is gradually decreased. \n\u25cfXC6206P series Ta=25\nO\nC \n4/17 "
+  },
+  {
+   "page": 4,
+   "first_line": "XC6206",
+   "chars": 1778
+  },
+  {
+   "page": 5,
+   "first_line": "XC6206 series",
+   "chars": 192
+  },
+  {
+   "page": 6,
+   "first_line": "XC6206",
+   "chars": 268
+  },
+  {
+   "page": 7,
+   "first_line": "XC6206 Series",
+   "chars": 270
+  },
+  {
+   "page": 8,
+   "first_line": "XC6206",
+   "chars": 259
+  },
+  {
+   "page": 9,
+   "first_line": "XC6206 Series",
+   "chars": 387
+  },
+  {
+   "page": 10,
+   "first_line": "XC6206",
+   "chars": 418
+  },
+  {
+   "page": 11,
+   "first_line": "XC6206 series",
+   "chars": 1055
+  },
+  {
+   "page": 12,
+   "first_line": "XC6206",
+   "chars": 231
+  },
+  {
+   "page": 13,
+   "text": " \n \nXC6206 Series \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n\u25a0PACKAGING INFORMATION (Continued) \n\u25cfUSP-6B Reference Pattern Layout \u25cfUSP-6B Reference Metal Mask Design \n14/17 \n"
+  },
+  {
+   "page": 14,
+   "text": " \n \nXC6206\nSeries\n\u2463\u2462\n\u2461\u2460\n123\nSOT-89 \n(TOP VIEW) \n \n \n \n \n \n                     \u2460 represents product number  \n \n \n \n                     \u2461 represents 3 pins regulator  \n \n \n \n \n                     \u2462 represents output voltage  \nMARK VOLTAGE (V) MARK OUTPUT VOLTAGE (V)\n0 - 3.1 - F 1.6 4.6 - \n1 - 3.2 - H 1.7 4.7 - \n2 - 3.3 - K 1.8 4.8 - \n3 - 3.4 - L 1.9 4.9 - \n4 - 3.5 - M 2.0 5.0 - \n5 - 3.6 - N 2.1 - - \n6 - 3.7 - P 2.2 - - \n7 - 3.8 - R 2.3 - - \n8 - 3.9 - S 2.4 - - \n9 - 4.0 - T 2.5 - - \nA  4.1 - U 2.6 - - \nB 1.2 4.2 - V 2.7 - - \nC 1.3 4.3 - X 2.8 - - \nD 1.4 4.4 - Y 2.9 - - \nE 1.5 4.5 - Z 3.0 - - \n \n                     \u2463 represents production lot number \n0 to 9, A to Z, and inverted 0 to 9, A to Z repeated. (G, I, J, O, Q, W excepted.) \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \nMARK PRODUCT SERIES \n6 XC6206P***** \nMARK \nVOLTAGE\uff1d0.1 ~ 3.0V VOLTAGE\uff1d3.1 ~ 6.0V PRODUCT SERIES \n5 6 XC6206P***** \n\u25a0MARKING RULE \n\u25cfSOT-23, SOT-89 \n\u2460 \u2461 \u2462 \u2463\n12\n3\n  SOT-23 \n(TOP VIEW) \n15/17"
+  },
+  {
+   "page": 15,
+   "text": " \n \nXC6206 Series \n \n\u25a0MARKING RULE (Continued) \n \n \n\u25cfUSP-6B \n \n \n   \n    \n \n  \n \n \n \n \n \n \n \n \n \n \n \n \n\u25cf TO-92 \n \n \n \n  \n \n \n \n \n     \u2461\u2462 represents output voltage  \nMARK \n\u2461 \u2462 VOLTAGE (V) PRODUCT SERIES \n3 3 3.3 XC6206P33*** \n5 0 5 XC6206P50*** \n \n     \u2463 represents output voltage accuracy \n \n \n \n \n \n     \u2464 represents least significant  digit of the production year \nMARK PRODUCTION YEAR\n3 2003 \n4 2004 \n \n \n \n \n \n \n \n \n \nMARK PRODUCT SERIES \nP XC6206P***** \nMARK OUTPUT VOLTAGE ACCURACY PRODUCT SERIES \n1 \u00b11% XC6206P**1** \n2 \u00b12% XC6206P**2** \nUSP-6B \n(TOP VIEW) \n                \u2460\u2461 represents product number \nMARK \n\u2460 \u2461 PRODUCT SERIES \n0 6 XC6206P***D* \n \n                \u2462 represents 3 pins regulator  \nMARK PRODUCT SERIES \nP XC6206P***D* \n \n                \u2463\u2464 represents output voltage \nMARK \n\u2463 \u2464 OUTPUT VOLTAGE(V) PRODUCT SERIES \n3 3 3.3 XC6206P33*D* \n5 0 5.0 XC6206P50*D* \n \n               \u2465 represents production lot number \n                 0 to 9, A to Z repeated. (G, I, J, O, Q, W excluded) \n               * N o  c h a r a c t e r  i n v e r s i o n  u s e d .\n\u2460 represents type of regulator \n\u2465 represents production lot number  \n 0 to 9, A to Z repeated. (G, I, J, O, Q, W excluded) \n*No character inversion used. \nTO-92 (T Type) \n(SIDE VIEW) \n16/17 "
+  },
+  {
+   "page": 16,
+   "text": " \n \nXC6206\nSeries\n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n1. The products and product specifications cont ained herein are subject to change without \nnotice to improve performance characteristic s.  Consult us, or our representatives \nbefore use, to confirm that the information in this datasheet is up to date. \n2. We assume no responsibility for any infri ngement of patents, pat ent rights, or other \nrights arising from the use of any information and circuitry in this datasheet. \n3. Please ensure suitable shipping controls (including fail-safe designs and aging \nprotection) are in force for equipment employing products listed in this datasheet. \n4. The products in this datasheet are not devel oped, designed, or approved for use with \nsuch equipment whose failure of malfuncti on can be reasonably expected to directly \nendanger the life of, or cause significant injury to, the user. \n(e.g. Atomic energy; aerospace; transpor t; combustion and associated safety \nequipment thereof.) \n5. Please use the products listed in this  datasheet within the specified ranges. \nShould you wish to use the products under conditions exceeding the specifications, \nplease consult us or our representatives. \n6. We assume no responsibility for damage or loss due to abnormal use. \n7. All rights reserved. No part of this dat asheet may be copied or reproduced without the \nprior permission of TOREX SEMICONDUCTOR LTD. \n \n \n \n \n \n17/17"
+  }
+ ],
+ "schema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hwde datasheet extraction",
+  "type": "object",
+  "required": [
+   "mpn",
+   "pinout"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "mpn": {
+    "type": "string",
+    "minLength": 1
+   },
+   "lcsc": {
+    "type": "string"
+   },
+   "package": {
+    "type": "string"
+   },
+   "description": {
+    "type": "string"
+   },
+   "operating_temp_c": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "minItems": 2,
+    "maxItems": 2
+   },
+   "operating_temp_source": {
+    "type": "string"
+   },
+   "output_voltage": {
+    "type": "number",
+    "exclusiveMinimum": 0
+   },
+   "pinout": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pin",
+      "name",
+      "type"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1
+      },
+      "type": {
+       "type": "string",
+       "enum": [
+        "power_in",
+        "power_out",
+        "ground",
+        "input",
+        "output",
+        "bidirectional",
+        "passive",
+        "analog",
+        "clock",
+        "nc",
+        "open_collector",
+        "tristate",
+        "unspecified"
+       ]
+      },
+      "notes": {
+       "type": "string"
+      },
+      "self_driven": {
+       "type": "boolean"
+      },
+      "internal_v": {
+       "type": "number"
+      },
+      "supply": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "decoupling": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "value": {
+       "type": "string",
+       "minLength": 1
+      },
+      "placement": {
+       "type": "string"
+      },
+      "notes": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "land_pattern": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "pad_count"
+    ],
+    "properties": {
+     "package": {
+      "type": "string"
+     },
+     "pad_count": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "pitch_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "pitches_mm": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "pads",
+        "pitch_mm"
+       ],
+       "properties": {
+        "pads": {
+         "oneOf": [
+          {
+           "type": "string",
+           "minLength": 1
+          },
+          {
+           "type": "array",
+           "minItems": 2,
+           "items": {
+            "type": "string"
+           }
+          }
+         ]
+        },
+        "pitch_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      }
+     },
+     "pads": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "number",
+        "at_mm"
+       ],
+       "properties": {
+        "number": {
+         "type": "string",
+         "minLength": 1
+        },
+        "at_mm": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "size_mm": {
+         "type": "array",
+         "items": {
+          "oneOf": [
+           {
+            "type": "number",
+            "minimum": 0
+           },
+           {
+            "type": "array",
+            "items": {
+             "type": "number",
+             "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "source": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "pads_source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     },
+     "numbering": {
+      "enum": [
+       "ccw_top"
+      ]
+     },
+     "pad_size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "row_spacing_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "gap_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_length_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_width_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "drill_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "annulus_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "courtyard_excess_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "courtyard_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "wire_entry_local": {
+      "type": "string",
+      "enum": [
+       "+X",
+       "-X",
+       "+Y",
+       "-Y"
+      ],
+      "description": "connector wire/cable entry direction in footprint-local coords (KiCad y down)"
+     },
+     "pin1": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]{0,7}$",
+      "description": "pad or ball name that is pin 1 (default '1'; 'A1' on a ball grid, even when that ball is depopulated). A name, not a description: put where pin 1 is in notes"
+     },
+     "notes": {
+      "type": "string"
+     }
+    }
+   },
+   "exposed_pad": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "present": {
+      "type": "boolean"
+     },
+     "connect_to": {
+      "type": "string"
+     },
+     "thermal_vias": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     }
+    },
+    "required": [
+     "present"
+    ]
+   },
+   "mechanical": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "pins": {
+      "type": "array",
+      "description": "THT leads: which pads they go through and their cross-section",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "pads": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "pad numbers (default: every numbered plated hole)"
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "the drawing's recommended finished hole"
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "entry": {
+      "type": "object",
+      "description": "a horizontal connector's mating end, read by check_mating for its mouth direction (#952)",
+      "additionalProperties": false,
+      "required": [
+       "contacts_at"
+      ],
+      "properties": {
+       "contacts_at": {
+        "enum": [
+         "back",
+         "mouth"
+        ],
+        "description": "which end of the housing the contact tails (the signal pads) are at, from the drawing: back (most connectors) or mouth (Molex 104031 inner-lead microSD, many push-push card sockets)"
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "posts": {
+      "type": "array",
+      "description": "locating posts / bosses / snap pegs that need their own (usually unplated) holes",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "count"
+       ],
+       "properties": {
+        "count": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "overhang_mm"
+      ],
+      "description": "where the drawing puts the PCB edge",
+      "properties": {
+       "overhang_mm": {
+        "type": "number",
+        "description": "how far the body's front stands past the PCB edge line (negative: set back behind it)"
+       },
+       "tol_mm": {
+        "type": "number",
+        "minimum": 0
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     }
+    }
+   },
+   "layout_notes": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "abs_max": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "param",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "param": {
+       "type": "string"
+      },
+      "value": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "unit": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_ratings": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "voltage",
+        "current",
+        "power"
+       ]
+      },
+      "level": {
+       "type": "string",
+       "enum": [
+        "abs_max",
+        "recommended"
+       ]
+      },
+      "min": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "max": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "ref": {
+       "type": "string"
+      },
+      "source": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_requirements": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "id",
+      "pin",
+      "to",
+      "kinds",
+      "source"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "minLength": 1
+      },
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "to": {
+       "type": "string",
+       "minLength": 1
+      },
+      "kinds": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string",
+        "enum": [
+         "C",
+         "L",
+         "R"
+        ]
+       }
+      },
+      "value": {
+       "type": "string"
+      },
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      },
+      "when": {
+       "type": "string",
+       "enum": [
+        "connected"
+       ]
+      },
+      "source": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "source_pdf": {
+    "type": "string"
+   },
+   "layout_implications": {
+    "type": "object"
+   }
+  }
+ },
+ "template": {
+  "mpn": "",
+  "lcsc": "",
+  "package": "",
+  "pinout": [
+   {
+    "pin": "1",
+    "name": "",
+    "type": "unspecified"
+   }
+  ],
+  "decoupling": [],
+  "pin_requirements": [],
+  "land_pattern": {
+   "pad_count": 0
+  },
+  "layout_notes": [],
+  "abs_max": []
+ },
+ "note": "Fill the template from text_by_page and the PDF pages, then re-run with --validate. Pages without schema-relevant keywords are stubs {page, first_line, chars} - read those PDF pages directly if needed, or re-run with --full-text. If text_chars is ~0 the PDF is image-only; read the rendered pages directly (--render DIR writes them as PNGs, OCR'd when tesseract is installed). Read the mechanical drawing into `mechanical` (pin and post cross-sections, where the PCB edge falls) for check_connector_fit, and for a side-entry connector which end the contact tails are at (mechanical.entry.contacts_at) for check_mating.",
+ "rendered": {
+  "renderer": "/usr/bin/pdftoppm",
+  "ocr": "/usr/bin/tesseract",
+  "dir": "parts/C5446.pages",
+  "rendered": [
+   {
+    "page": 1,
+    "why": "keyword",
+    "png": "parts/C5446.pages/page-002.png"
+   },
+   {
+    "page": 5,
+    "why": "image_only",
+    "png": "parts/C5446.pages/page-006.png",
+    "ocr_chars": 192
+   },
+   {
+    "page": 11,
+    "why": "image_only",
+    "png": "parts/C5446.pages/page-012.png",
+    "ocr_chars": 1055
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "why": "keyword",
+    "words": [
+     "mounting"
+    ],
+    "render": true
+   },
+   {
+    "page": 5,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 11,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   }
+  ],
+  "note": "No page names a land pattern or a package drawing: found the 1 page with a general word (panel, hole, dimension, mounting, drawing, footprint). --part SOT-23: rendered only the 1 page naming it, of 1."
+ }
+}

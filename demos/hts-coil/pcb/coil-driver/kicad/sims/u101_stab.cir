@@ -1,0 +1,48 @@
+* u101_stab: LDL1117S33R (+3V3 from VBUS) loop stability with the real output caps.
+* source netlist: kicad/coil-driver.net (U101 pin 2/4 = +3V3, pin 3 VIN = VBUS, pin 1 GND)
+* rename map (sim_run --fragment): +3V3 -> P3V3, VBUS -> VBUS, GND -> 0
+* covers: U101 C105 C201
+* design intent: the regulator must stay stable (phase margin >= 45 deg, gain
+*   margin >= 6 dB) with the capacitance it really gets: C105 4.7 uF X5R 16 V 0603
+*   derates to about 2.0 uF at 3.3 V bias; C201 22 uF X5R 25 V 1206 derates to
+*   about 80 % (17.6 uF) at 3.3 V. Worst case here is LOW capacitance with
+*   -20 % tolerance: C105 1.6 uF, C201 14 uF. ST plan (datasheet fig 20, 5 V
+*   output, 3.3 V not plotted): stable for COUT 1-22 uF with ESR@100kHz 10 mOhm-10 Ohm.
+* model provenance: generic agent-authored. The error amp + pass device is
+*   one gm stage (gmA = 40 S, set so the closed-loop DC output impedance is
+*   25 mOhm; datasheet load regulation 5/15 mV typ/max over 10 mA-1.2 A) with
+*   one internal pole at 2 MHz. The 2 MHz pole and gmA are ASSUMED, not from the
+*   datasheet (UNVERIFIED); they put the unity-gain frequency near 300 kHz at
+*   20 uF. Load 0.4 A (ledger design/calcs.d/power.yaml, U101 average).
+*   Capacitor ESR 5 mOhm, ESL 1 nH each (typical 0603/1206 MLCC, UNVERIFIED).
+*   The model has no upper cap limit; the ST plan stops at 22 uF.
+* vp() is in radians; pm = pmr*180/pi.
+* loop is cut with a huge L (DC closed) and a huge C (AC injection at FB).
+.options rshunt=1e9
+.param cc105=1.6u cc201=14u gma=40
+VBUS VBUS 0 DC 5
+Vref nref 0 DC 3.3
+* error amp + internal pole + pass gm
+Eea e1 0 nref fb 1
+Rp e1 e2 79.6
+Cp e2 0 1n
+Gpass 0 P3V3 e2 0 {gma}
+* load 0.4 A, plus the small-signal resistance seen at 3V3 (3.3/0.4)
+Iload P3V3 0 DC 0.4
+* output capacitors with ESR/ESL
+C105 P3V3 c105a {cc105}
+R105e c105a c105b 5m
+L105e c105b 0 1n
+C201 P3V3 c201a {cc201}
+R201e c201a c201b 5m
+L201e c201b 0 1n
+* loop break
+Lbrk P3V3 fb 1G
+Cinj fbi fb 1G
+Vac fbi 0 DC 0 AC 1
+.ac dec 50 100 100Meg
+.meas ac ugf WHEN vdb(p3v3)=0 FALL=1
+.meas ac pmr FIND vp(p3v3) WHEN vdb(p3v3)=0 FALL=1
+.meas ac pm param='pmr*180/3.14159265'
+.meas ac t_lf FIND vdb(p3v3) AT=100
+.end

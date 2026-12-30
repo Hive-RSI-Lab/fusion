@@ -1,0 +1,91 @@
+{
+ "script": "check_straps",
+ "status": "pass",
+ "board": "controller.kicad_pcb",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "checked": [
+  {
+   "netlist": "kicad/controller.net",
+   "mcus": [
+    "U1"
+   ],
+   "mcus_unknown": [],
+   "straps": [
+    {
+     "mcu": "U1",
+     "strap": "IO0",
+     "pin": "27",
+     "net": "/BOOT",
+     "want": "high",
+     "vdd": 3.3,
+     "por": "3.30 V, high (VIL 0.82 / VIH 2.47 V; +3V3 10 k, U1 internal up 45 k)",
+     "mcu_reset": "3.30 V, high (VIL 0.82 / VIH 2.47 V; +3V3 10 k, U1 internal up 45 k)"
+    },
+    {
+     "mcu": "U1",
+     "strap": "IO46",
+     "pin": "16",
+     "net": "unconnected-(U1-IO46-Pad16)",
+     "want": "low",
+     "vdd": 3.3,
+     "por": "0.00 V, low (VIL 0.82 / VIH 2.47 V; U1 internal down 45 k)",
+     "mcu_reset": "0.00 V, low (VIL 0.82 / VIH 2.47 V; U1 internal down 45 k)"
+    },
+    {
+     "mcu": "U1",
+     "strap": "IO45",
+     "pin": "26",
+     "net": "unconnected-(U1-IO45-Pad26)",
+     "want": "low",
+     "vdd": 3.3,
+     "por": "0.00 V, low (VIL 0.82 / VIH 2.47 V; U1 internal down 45 k)",
+     "mcu_reset": "0.00 V, low (VIL 0.82 / VIH 2.47 V; U1 internal down 45 k)"
+    },
+    {
+     "mcu": "U1",
+     "strap": "IO3",
+     "pin": "15",
+     "net": "unconnected-(U1-IO3-Pad15)",
+     "want": "any",
+     "vdd": 3.3,
+     "por": "floating (no pull)",
+     "mcu_reset": "floating (no pull)"
+    }
+   ],
+   "reset_pulls": [
+    {
+     "mcu": "U1",
+     "pin": "27",
+     "name": "IO0",
+     "net": "/BOOT",
+     "pull": "up",
+     "por": "3.30 V, high (VIL 0.82 / VIH 2.47 V; +3V3 10 k, U1 IO0 internal up 45 k)"
+    }
+   ],
+   "enables": [
+    {
+     "mcu": "U1",
+     "pin": "3",
+     "name": "EN",
+     "net": "/ESP_EN",
+     "pull_ohm": 10000.0,
+     "cap_f": 1e-06,
+     "rc_ms": 10.0,
+     "min_ms": 1.0
+    }
+   ],
+   "expander_pins": [],
+   "net_ties": []
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T07:19:52+00:00",
+ "input": "kicad/controller.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:96a54585ea8123d3d4c0fcec52e85e29e2d9881ab1a6ddf1cd34df36178d0198"
+}

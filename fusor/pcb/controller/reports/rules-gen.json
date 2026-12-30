@@ -1,0 +1,489 @@
+{
+  "script": "rules_gen",
+  "status": "pass",
+  "capability_class": "4layer_1oz",
+  "stackup": "JLC04161H-1080B",
+  "copper_oz": 1.0,
+  "material": "fr4",
+  "rule_count": 44,
+  "rule_names": [
+    "aiee_track_width_floor",
+    "aiee_clearance_floor",
+    "aiee_via_drill_floor",
+    "aiee_via_diameter_floor",
+    "aiee_annular_floor",
+    "aiee_edge_clearance_floor",
+    "aiee_hole_to_hole_floor",
+    "aiee_silk_width_floor",
+    "aiee_fpwaive_hole_clearance_USB_C_SMD_MC_311D",
+    "aiee_fpwaive_hole_clearance_USB_C_GCT_USB4105",
+    "aiee_fpwaive_hole_clearance_USB_C_SMD_TYPE_C_16PIN_2MD_073",
+    "aiee_pwr_width_VIN_RAW",
+    "aiee_pwr_width_VIN_F",
+    "aiee_pwr_width_24V",
+    "aiee_pwr_width_12V",
+    "aiee_pwr_width_3V3",
+    "aiee_pwr_width_LOOP_IN",
+    "aiee_pwr_width_LOOP_OUT",
+    "aiee_pwr_width_LOOP_MID",
+    "aiee_pwr_width_CONT_OUT",
+    "aiee_pwr_width_VALVE_PWR",
+    "aiee_pwr_width_VALVE_LS",
+    "aiee_pwr_width_PUMP_PWR",
+    "aiee_pwr_width_PUMP_LS",
+    "aiee_pwr_width_24V_AUX",
+    "aiee_pwr_neck_24V_U2",
+    "aiee_pwr_neck_24V_U3",
+    "aiee_pwr_neck_VALVE_LS_Q5",
+    "aiee_pwr_neck_PUMP_LS_Q6",
+    "aiee_hv_33v_CONT_OUT",
+    "aiee_hv_33v_K1_EN",
+    "aiee_hv_33v_K1_EN_DIV",
+    "aiee_hv_33v_K1_RET",
+    "aiee_hv_33v_LOOP_IN",
+    "aiee_hv_33v_LOOP_MID",
+    "aiee_hv_33v_LOOP_OUT",
+    "aiee_hv_71v_GND__GND_F",
+    "aiee_iso_field_outer",
+    "aiee_iso_field_inner",
+    "aiee_iso_part_U10_field",
+    "aiee_iso_part_U19_field",
+    "aiee_iso_part_U6_field",
+    "aiee_iso_part_U7_field",
+    "aiee_iso_part_U9_field"
+  ],
+  "renamed_rules": [],
+  "kept_rules": [
+    "ad6f1B_en_spread"
+  ],
+  "power": [
+    {
+      "net": "/VIN_RAW",
+      "current_a": 1.5,
+      "dt_c": 10.0,
+      "min_width_mm": 0.8,
+      "netclass": "Pwr_0p8mm",
+      "class_width_mm": 0.8
+    },
+    {
+      "net": "/VIN_F",
+      "current_a": 1.5,
+      "dt_c": 10.0,
+      "min_width_mm": 0.8,
+      "netclass": "Pwr_0p8mm",
+      "class_width_mm": 0.8
+    },
+    {
+      "net": "+24V",
+      "current_a": 1.5,
+      "dt_c": 10.0,
+      "min_width_mm": 0.8,
+      "netclass": "Pwr_0p8mm",
+      "class_width_mm": 0.8
+    },
+    {
+      "net": "+12V",
+      "current_a": 1.0,
+      "dt_c": 10.0,
+      "min_width_mm": 0.5,
+      "netclass": "Pwr_0p5mm",
+      "class_width_mm": 0.5
+    },
+    {
+      "net": "+3V3",
+      "current_a": 0.5,
+      "dt_c": 10.0,
+      "min_width_mm": 0.25,
+      "netclass": "Pwr_0p25mm",
+      "class_width_mm": 0.25
+    },
+    {
+      "net": "/LOOP_IN",
+      "current_a": 2.2,
+      "dt_c": 20.0,
+      "declared_min_width_mm": 1.0,
+      "min_width_mm": 1.0,
+      "netclass": "Pwr_1mm_HV_0p6mm",
+      "class_width_mm": 1.0
+    },
+    {
+      "net": "/LOOP_OUT",
+      "current_a": 2.2,
+      "dt_c": 20.0,
+      "declared_min_width_mm": 0.8,
+      "min_width_mm": 0.873,
+      "netclass": "Pwr_0p873mm_HV_0p6mm",
+      "class_width_mm": 0.873
+    },
+    {
+      "net": "/LOOP_MID",
+      "current_a": 2.2,
+      "dt_c": 20.0,
+      "declared_min_width_mm": 0.8,
+      "min_width_mm": 0.873,
+      "netclass": "Pwr_0p873mm_HV_0p6mm",
+      "class_width_mm": 0.873
+    },
+    {
+      "net": "/CONT_OUT",
+      "current_a": 1.0,
+      "dt_c": 20.0,
+      "declared_min_width_mm": 0.8,
+      "min_width_mm": 0.8,
+      "netclass": "Pwr_0p8mm_HV_0p6mm",
+      "class_width_mm": 0.8
+    },
+    {
+      "net": "/VALVE_PWR",
+      "current_a": 1.1,
+      "dt_c": 20.0,
+      "declared_min_width_mm": 1.0,
+      "min_width_mm": 1.0,
+      "netclass": "Pwr_1mm",
+      "class_width_mm": 1.0
+    },
+    {
+      "net": "/VALVE_LS",
+      "current_a": 1.1,
+      "dt_c": 20.0,
+      "declared_min_width_mm": 1.0,
+      "min_width_mm": 1.0,
+      "netclass": "Pwr_1mm",
+      "class_width_mm": 1.0
+    },
+    {
+      "net": "/PUMP_PWR",
+      "current_a": 0.5,
+      "dt_c": 20.0,
+      "declared_min_width_mm": 0.8,
+      "min_width_mm": 0.8,
+      "netclass": "Pwr_0p8mm",
+      "class_width_mm": 0.8
+    },
+    {
+      "net": "/PUMP_LS",
+      "current_a": 0.5,
+      "dt_c": 20.0,
+      "declared_min_width_mm": 0.8,
+      "min_width_mm": 0.8,
+      "netclass": "Pwr_0p8mm",
+      "class_width_mm": 0.8
+    },
+    {
+      "net": "/+24V_AUX",
+      "current_a": 1.1,
+      "dt_c": 20.0,
+      "declared_min_width_mm": 0.8,
+      "min_width_mm": 0.8,
+      "netclass": "Pwr_0p8mm",
+      "class_width_mm": 0.8
+    }
+  ],
+  "diff_pairs": [],
+  "impedance": [],
+  "stripline_layers": {},
+  "hv_rules": [
+    {
+      "net": "/CONT_OUT",
+      "voltage": 33.0,
+      "clearance_mm": 0.6,
+      "coating": "none",
+      "rule": "aiee_hv_33v_CONT_OUT"
+    },
+    {
+      "net": "/K1_EN",
+      "voltage": 33.0,
+      "clearance_mm": 0.6,
+      "coating": "none",
+      "rule": "aiee_hv_33v_K1_EN"
+    },
+    {
+      "net": "/K1_EN_DIV",
+      "voltage": 33.0,
+      "clearance_mm": 0.6,
+      "coating": "none",
+      "rule": "aiee_hv_33v_K1_EN_DIV"
+    },
+    {
+      "net": "/K1_RET",
+      "voltage": 33.0,
+      "clearance_mm": 0.6,
+      "coating": "none",
+      "rule": "aiee_hv_33v_K1_RET"
+    },
+    {
+      "net": "/LOOP_IN",
+      "voltage": 33.0,
+      "clearance_mm": 0.6,
+      "coating": "none",
+      "rule": "aiee_hv_33v_LOOP_IN"
+    },
+    {
+      "net": "/LOOP_MID",
+      "voltage": 33.0,
+      "clearance_mm": 0.6,
+      "coating": "none",
+      "rule": "aiee_hv_33v_LOOP_MID"
+    },
+    {
+      "net": "/LOOP_OUT",
+      "voltage": 33.0,
+      "clearance_mm": 0.6,
+      "coating": "none",
+      "rule": "aiee_hv_33v_LOOP_OUT"
+    },
+    {
+      "pair": [
+        "GND",
+        "/GND_F"
+      ],
+      "voltage": 71.0,
+      "clearance_mm": 0.6,
+      "coating": "none",
+      "rule": "aiee_hv_71v_GND__GND_F",
+      "waiver": false
+    }
+  ],
+  "footprint_waivers": [
+    {
+      "name": "aiee_fpwaive_hole_clearance_USB_C_SMD_MC_311D",
+      "footprint": "*:USB-C-SMD_MC-311D",
+      "min_mm": 0.18,
+      "issue": 813
+    },
+    {
+      "name": "aiee_fpwaive_hole_clearance_USB_C_GCT_USB4105",
+      "footprint": "*:USB_C_GCT_USB4105*",
+      "min_mm": 0.19,
+      "issue": null
+    },
+    {
+      "name": "aiee_fpwaive_hole_clearance_USB_C_SMD_TYPE_C_16PIN_2MD_073",
+      "footprint": "*:USB-C-SMD_TYPE-C-16PIN-2MD-073",
+      "min_mm": 0.18,
+      "issue": 813
+    }
+  ],
+  "isolation_rules": [
+    {
+      "barrier": "field",
+      "between": [
+        "LOGIC",
+        "FIELD"
+      ],
+      "rule": "aiee_iso_field_outer",
+      "layers": "outer",
+      "clearance_mm": 7.0,
+      "basis": "the board's min_clearance_mm, over IEC 60664-1 Table F.2 Case A at 1.5 kV",
+      "verified": true,
+      "slot_earns_creepage": true,
+      "hv_floor_mm": 0.6,
+      "parts_excepted": [
+        {
+          "ref": "U10",
+          "rule": "aiee_iso_part_U10_field"
+        },
+        {
+          "ref": "U19",
+          "rule": "aiee_iso_part_U19_field"
+        },
+        {
+          "ref": "U6",
+          "rule": "aiee_iso_part_U6_field"
+        },
+        {
+          "ref": "U7",
+          "rule": "aiee_iso_part_U7_field"
+        },
+        {
+          "ref": "U9",
+          "rule": "aiee_iso_part_U9_field"
+        }
+      ]
+    },
+    {
+      "barrier": "field",
+      "between": [
+        "LOGIC",
+        "FIELD"
+      ],
+      "rule": "aiee_iso_field_inner",
+      "layers": "inner",
+      "clearance_mm": 0.6,
+      "basis": "printed-wiring PD1 column as a cemented joint (rule from memory; declare inner_min_mm)",
+      "verified": false,
+      "hv_floor_mm": 0.6
+    }
+  ],
+  "package_rules": [],
+  "necks": [
+    {
+      "net": "+24V",
+      "ref": "U2",
+      "pad_short_mm": 0.602,
+      "neck_mm": 0.602,
+      "width_mm": 0.8,
+      "rule": "aiee_pwr_neck_24V_U2"
+    },
+    {
+      "net": "+24V",
+      "ref": "U3",
+      "pad_short_mm": 0.6,
+      "neck_mm": 0.6,
+      "width_mm": 0.8,
+      "rule": "aiee_pwr_neck_24V_U3"
+    },
+    {
+      "net": "/VALVE_LS",
+      "ref": "Q5",
+      "pad_short_mm": 0.6,
+      "neck_mm": 0.6,
+      "width_mm": 1.0,
+      "rule": "aiee_pwr_neck_VALVE_LS_Q5"
+    },
+    {
+      "net": "/PUMP_LS",
+      "ref": "Q6",
+      "pad_short_mm": 0.6,
+      "neck_mm": 0.6,
+      "width_mm": 0.8,
+      "rule": "aiee_pwr_neck_PUMP_LS_Q6"
+    }
+  ],
+  "sense_widths": [],
+  "switch_nodes": [],
+  "class_clearance_rules": [],
+  "zone_clearance_overridden": [
+    {
+      "net": "/SW12",
+      "name": "PATCH_/SW12",
+      "layers": [
+        "F.Cu"
+      ],
+      "clearance_mm": 0.2
+    },
+    {
+      "net": "/SW3",
+      "name": "PATCH_/SW3",
+      "layers": [
+        "F.Cu"
+      ],
+      "clearance_mm": 0.2
+    },
+    {
+      "net": "+24V",
+      "name": "PATCH_+24V",
+      "layers": [
+        "F.Cu"
+      ],
+      "clearance_mm": 0.2
+    },
+    {
+      "net": "+24V",
+      "name": "PATCH_+24V",
+      "layers": [
+        "F.Cu"
+      ],
+      "clearance_mm": 0.2
+    },
+    {
+      "net": "GND",
+      "name": "PATCH_GND",
+      "layers": [
+        "F.Cu"
+      ],
+      "clearance_mm": 0.2
+    },
+    {
+      "net": "GND",
+      "name": "PATCH_GND",
+      "layers": [
+        "F.Cu"
+      ],
+      "clearance_mm": 0.2
+    },
+    {
+      "net": "GND",
+      "name": "PATCH_GND",
+      "layers": [
+        "F.Cu"
+      ],
+      "clearance_mm": 0.2
+    },
+    {
+      "net": "+12V",
+      "name": "PATCH_+12V",
+      "layers": [
+        "F.Cu"
+      ],
+      "clearance_mm": 0.2
+    },
+    {
+      "net": "GND",
+      "name": "PATCH_GND",
+      "layers": [
+        "F.Cu"
+      ],
+      "clearance_mm": 0.2
+    },
+    {
+      "net": "/GND_F",
+      "name": "PLANE_/GND_F",
+      "layers": [
+        "In1.Cu"
+      ],
+      "clearance_mm": 0.5
+    },
+    {
+      "net": "GND",
+      "name": "PLANE_GND",
+      "layers": [
+        "In1.Cu"
+      ],
+      "clearance_mm": 0.5
+    },
+    {
+      "net": "/GND_F",
+      "name": "PLANE_/GND_F",
+      "layers": [
+        "In2.Cu"
+      ],
+      "clearance_mm": 0.5
+    },
+    {
+      "net": "+3V3",
+      "name": "PLANE_+3V3",
+      "layers": [
+        "In2.Cu"
+      ],
+      "clearance_mm": 0.5
+    }
+  ],
+  "warnings": [
+    "/SW12 is on U2's SW pin, a switch node with no power entry and a part switch_nodes.yaml doesn't rate: declare it in power with switch_node",
+    "/SW3 is on U3's SW pin, a switch node with no power entry and a part switch_nodes.yaml doesn't rate: declare it in power with switch_node"
+  ],
+  "pcb": "kicad/controller.kicad_pcb",
+  "classes": [
+    "Pwr_0p25mm",
+    "Pwr_0p5mm",
+    "Pwr_0p8mm",
+    "Pwr_1mm",
+    "Pwr_0p8mm_HV_0p6mm",
+    "HV_0p6mm",
+    "Pwr_1mm_HV_0p6mm",
+    "Pwr_0p873mm_HV_0p6mm"
+  ],
+  "class_clearances": {
+    "Pwr_0p25mm": 0.1016,
+    "Pwr_0p5mm": 0.1016,
+    "Pwr_0p8mm": 0.1016,
+    "Pwr_1mm": 0.1016,
+    "Pwr_0p8mm_HV_0p6mm": 0.6,
+    "HV_0p6mm": 0.6,
+    "Pwr_1mm_HV_0p6mm": 0.6,
+    "Pwr_0p873mm_HV_0p6mm": 0.6
+  },
+  "out_dru": "kicad/controller.kicad_dru",
+  "pro": "kicad/controller.kicad_pro"
+}

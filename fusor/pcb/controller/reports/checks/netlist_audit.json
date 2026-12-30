@@ -1,0 +1,98 @@
+{
+ "script": "netlist_audit",
+ "status": "pass",
+ "board": "controller.net",
+ "counts": {
+  "total": 1,
+  "by_severity": {
+   "warning": 1
+  },
+  "by_source": {
+   "audit.netlist": 1
+  }
+ },
+ "violations": [
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/USB_DP",
+   "refs": [],
+   "msg": "net '/USB_DP' looks differential but partner '/USB_DM' does not exist",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "net '/USB_DP' looks differential but partner '/USB_DM' does not exist",
+     "pos": null
+    }
+   ],
+   "kind": "diffpair_unpaired"
+  }
+ ],
+ "mode": "audit",
+ "nets": 147,
+ "components": 214,
+ "unconnected_pins": 27,
+ "constraint_nets_checked": 0,
+ "constraint_refs_checked": 0,
+ "pins_expected": 609,
+ "pins_connected": 609,
+ "decoupling_associations": 0,
+ "power": [],
+ "common_mode_inputs_checked": 0,
+ "amp_inputs_dc_checked": 4,
+ "polarized_caps_checked": 0,
+ "min_gain_loops_checked": 0,
+ "pin_state_parts_checked": 1,
+ "mcu_pwm_groups_checked": 0,
+ "mcu_pwm_pairs_checked": 0,
+ "mcu_input_only_parts_checked": 0,
+ "i2c_buses_checked": 0,
+ "i2c_devices_placed": 0,
+ "bus_lines_checked": 0,
+ "pulls_vs_leakage_checked": 14,
+ "reset_contention_found": 0,
+ "io_drive_pins_checked": 0,
+ "power_good_pins_checked": 0,
+ "power_path_fets_checked": 0,
+ "power_switches_checked": 3,
+ "power_switches_not_judged": {
+  "gate tied to a rail or not traced": 3,
+  "tied gate or P-FET on the low side": 1
+ },
+ "battery_protectors_checked": 0,
+ "unverified_findings": 0,
+ "offboard_inputs_checked": 0,
+ "symbol_sizes_checked": 0,
+ "symbol_pinmaps_checked": 23,
+ "symbol_pinmaps_by_table": 0,
+ "channel_parts_checked": 1,
+ "mcu_i2c_parts_checked": 0,
+ "offboard_inputs_judged": 0,
+ "pin_role_parts_checked": 17,
+ "protector_cell_sides_checked": 0,
+ "debug_mcus_checked": 0,
+ "source_limits_checked": 1,
+ "switched_loads_checked": 0,
+ "polarity_pins_checked": 1,
+ "latch_enables_checked": 0,
+ "latch_drive_checked": 0,
+ "drive_levels_checked": 0,
+ "io_domain_pairs_checked": 0,
+ "bus_groups_checked": 0,
+ "uart_parts_checked": 0,
+ "uart_flow_pairs_checked": 0,
+ "transceivers_checked": 0,
+ "connector_pairs_checked": 0,
+ "bus_orders_checked": 0,
+ "pin_contracts_checked": 43,
+ "supply_pins_judged": 0,
+ "i2s_converters_checked": 0,
+ "line_inputs_checked": 0,
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T07:19:58+00:00",
+ "input": "~/.cache/h2-tmp/aiee_audit__ca55d4s/controller.net",
+ "input_digest": "netlist_canonical:d3f2c46d93143e539289f3379fb37ac7c51f91d4dc8a3ea53a4a5d0935406173"
+}

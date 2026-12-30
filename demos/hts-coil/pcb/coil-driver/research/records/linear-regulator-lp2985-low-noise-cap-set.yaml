@@ -1,0 +1,81 @@
+id: linear-regulator-lp2985-low-noise-cap-set
+classes: [decoupling]
+applies:
+  topologies: [linear-regulator]
+  packages: [SOT-23-5]
+  interfaces: []
+  parts: [LP2985]
+rule:
+  enforced_by: null
+  cout_dielectric: X5R, X7R or C0G ceramic; no Y5V
+  cout_effective_uf_min: 2.2
+  cout_effective_basis: legacy die needs 2.2 uF over the full temperature range (new die 1 uF effective); ceramics can lose half with bias and temperature, so pick nominal accordingly
+  cout_esr_max_ohm: 0.5
+  cout_esr_basis: legacy-die stable region for VOUT >= 2.5 V tops out near 0.5-0.6 ohm above about 25 mA (Fig 5-38); new die under 1 ohm
+  cout_esr_floor: a few milliohm (legacy die); a 2.2 uF ceramic at 10-20 mohm meets it
+  cout_higher_esr_fix: add a low-ESR 100 nF MLCC at the VOUT pin
+  cin_uf_min: 1
+  cin_basis: legacy die requires 1 uF over temperature; new die needs it when source impedance exceeds 0.5 ohm
+  cbypass: 10 nF ceramic or film, leakage below 100 nA; larger raises start-up time and inrush
+  placement: CIN and COUT within 1 cm of their pins, both returned to a clean analog ground; small CIN-VIN-GND loop; CBYPASS at pin 4
+prose: >-
+  The LP2985 ships as two dies under one part number (p3-p5), so the cap set must satisfy
+  both. Both are stable on ceramics, but the legacy die still has an ESR window: its Fig 5-38
+  (p14, 2.2-3.3 uF, VOUT 2.5 V and up) bounds ESR from about 4 milliohm to about 0.5-0.6
+  ohm above about 25 mA. p20: a 2.2 uF ceramic has 10-20 mohm ESR, inside the
+  window, and it can lose more than half its value from 25 to 85 C, so 2.2 uF must hold over
+  the full range. New die (p4, p20): 1 uF min, 2.2 uF nominal, ESR under 1 ohm; X7R, X5R or
+  C0G, no Y5V; with a higher-ESR cap add 100 nF MLCC at VOUT. The binding set is the legacy
+  one: 2.2 uF EFFECTIVE X5R/X7R at VOUT, ESR below 0.5 ohm. Input (p20-21): 1 uF within 1 cm
+  of VIN, to a clean analog ground, no ESR limit; the new die wants it once source impedance
+  exceeds 0.5 ohm or the source is inches away. Author reading for this slot: a ferrite
+  prefilter ahead of the LDO is exactly such a source impedance, so the 1 uF at pin 1 stays.
+  BYPASS (p21): 10 nF ceramic or film; leakage must stay below 100 nA; a bigger cap slows
+  start-up and raises inrush. Layout (p29, Fig 7-25): keep the
+  CIN-VIN-GND loop small and join CIN, COUT and CBYPASS grounds at pin 2. Fig 7-2 (p24) is
+  the reference set, 1 uF in, 2.2 uF out, 10 nF bypass.
+sources:
+  - file: research/sources/lp2985.pdf
+    page: 3
+    section: Figure 4-1, Table 4-1 Pin Functions
+    note: "Read: DBV pinout VIN 1, GND 2, ON/OFF 3, BYPASS 4, VOUT 5; table asks 1 uF or more on VIN and 2.2 uF or more on VOUT; footnote: nominal COUT over 1 uF, 50% derating, effective capacitance at the pin over 1 uF."
+  - file: research/sources/lp2985.pdf
+    page: 4
+    section: 5.3 Recommended Operating Conditions
+    note: "Read: VIN to 16 V, IOUT 0-150 mA; CIN 1 uF nominal; COUT legacy 2.2 min / 4.7 nom uF, new 1 min / 2.2 nom / 200 max uF; COUT ESR new chip 0-1 ohm; footnote: with higher-ESR caps place a low-ESR 100 nF MLCC close to the output pin."
+  - file: research/sources/lp2985.pdf
+    page: 14
+    section: Figure 5-38 2.2-uF, 3.3-uF Stable ESR Range for VOUT >= 2.5 V (legacy chip)
+    note: "Read the plot: STABLE REGION between a floor of about 0.004 ohm and a ceiling of about 0.5-0.6 ohm above about 25 mA, ceiling rising to 10 ohm toward no load. Fig 5-36/5-37 on p13-14 cover VOUT <= 2.3 V only."
+  - file: research/sources/lp2985.pdf
+    page: 20
+    section: 7.1 Application Information, capacitor selection
+    note: "Read: legacy chip prefers ceramic; 2.2 uF ceramic has 10-20 mohm ESR meeting the minimum; ceramics lose more than half from 25 to 85 C, keep 2.2 uF over full range; new chip stable with low-ESR ceramics, X7R/X5R/C0G fine, Y5V discouraged, ESR under 1 ohm over -40 to 125 C and 0-150 mA; add 100 nF MLCC at VOUT with higher-ESR caps; effective capacitance can fall up to 50%; legacy input at least 1 uF within 1 cm of the input pin. Section 7 is not part of the TI component specification."
+  - file: research/sources/lp2985.pdf
+    page: 21
+    section: Input capacitor, Output capacitor, Noise bypass capacitor
+    note: "Read: input cap to a clean analog ground, no ESR requirement; new chip input cap recommended if source impedance over 0.5 ohm or device inches from the source; legacy COUT within 1 cm of output pin to clean analog ground, 2.2 uF min; CBYPASS 10 nF ceramic or film, leakage never above 100 nA; larger CBYPASS raises inrush and start-up time."
+  - file: research/sources/lp2985.pdf
+    page: 24
+    section: Figure 7-2 Typical Application
+    note: "Read: 1 uF on VIN, 2.2 uF on VOUT, 10 nF on BYPASS; ON/OFF tied to VIN when unused."
+  - file: research/sources/lp2985.pdf
+    page: 29
+    section: 7.4.1 Layout Guidelines, Figure 7-25
+    note: "Read: bypass the input pin to ground with the cap closest to VIN and system GND, keeping the CIN-VIN-GND loop small; Fig 7-25 joins CIN, COUT and CBYPASS grounds to pin 2 GND copper."
+status: active
+origin: "research:block-linear-regulator-2"
+level: topology
+envelope:
+  cout_stability_kind: {in: [ceramic-stable]}
+  vout_v: {min: 2.5, max: 5.0}
+  iout_a: {min: 0, max: 0.15}
+envelope_note: >-
+  Bounded by compensation: ceramic-stable, yet the legacy die keeps a milliohm-to-0.5-ohm
+  ESR window, so this is not the ESR-dependent 1117 record. VOUT 2.5-5 V is where the
+  legacy ESR plots and the new die's VOUT range overlap; IOUT to the 150 mA rating, and the
+  ESR ceiling tightens with load. Per part: another low-noise LDO brings its own bypass and
+  ESR numbers.
+maturity: verified
+generalizes: [linear-regulator-esr-zero-compensation]
+verification: {by: "second-reader", date: "2026-12-14", note: "Re-read lp2985.pdf p3, p4, p14, p20, p21, p24, p29: pinout and VIN 1 uF / VOUT 2.2 uF table with 50 percent derating footnote (p3); ROC COUT legacy 2.2 min, new 1 min/2.2 nom, new ESR 0-1 ohm, 100 nF MLCC footnote (p4); Fig 5-38 legacy VOUT >= 2.5 V stable region floor about 0.004 ohm, ceiling about 0.55 ohm above about 30 mA (p14); 2.2 uF ceramic 10-20 mohm, keep 2.2 uF over temperature, X7R/X5R/C0G, no Y5V (p20); CIN 1 cm, clean analog ground, no ESR limit, new die 0.5 ohm source rule, COUT 1 cm, 10 nF bypass under 100 nA leakage (p21); Fig 7-2 1 uF/2.2 uF/10 nF (p24); Fig 7-25 CIN, COUT, CBYPASS on the GND plane at pin 2 (p29). Ferrite reading labelled as author reading."}

@@ -1,0 +1,1475 @@
+{
+ "script": "knowledge",
+ "status": "pass",
+ "keys": {
+  "topologies": [
+   "boost",
+   "inamp",
+   "linear-regulator",
+   "mcu",
+   "series-voltage-reference"
+  ],
+  "packages": [],
+  "interfaces": [
+   "usb"
+  ],
+  "parts": [],
+  "sources": {
+   "constraints": "architecture/constraints.json"
+  }
+ },
+ "count": 22,
+ "records": [
+  {
+   "id": "boost-constraints-emission",
+   "classes": [
+    "constraints-emission"
+   ],
+   "applies": {
+    "topologies": [
+     "boost"
+    ],
+    "packages": [],
+    "interfaces": [],
+    "parts": []
+   },
+   "rule": {
+    "enforced_by": null,
+    "placement_group": "IC anchor + rectifier + C_OUT (first), L, C_IN, IN bypass",
+    "thermal_entries": "IC and rectifier (PD = IF * VF) separately",
+    "power_entry_current": "input current = VOUT * IOUT / (VIN_min * eta), not IOUT"
+   },
+   "prose": "What a boost block must emit into constraints.json so P6/P7 and the checkers see the facts the layout depends on. (1) A placement group anchored on the IC whose first members are the rectifier and C_OUT (the output hot loop, TPS61085 p19), then the inductor, C_IN and the IN-pin bypass, locked before the annealer runs. (2) Route-critical facts: wide short main-path and power-ground traces, the SW island kept minimal, the FB sense from VOUT routed on the control side, the control parts returned to the IC GND (p19). (3) Power entries on BOTH sides: the input rail carries IIN = VOUT*IOUT/(VIN*eta), several times the output current at high step-up (AN2085 p3 eq 1), and the inductor/switch/rectifier path carries the peak ISW. (4) Thermal entries for the IC and separately for the rectifier (PD = IF*VF, TPS61085 p11). (5) A blocks entry ({topology: boost}) so knowledge retrieval keys on it.\n",
+   "sources": [
+    {
+     "file": "research/sources/tps61085.pdf",
+     "page": 19,
+     "note": "s11.1 Layout Guidelines and Fig 22: output-loop priority, wide short main-path traces, power/control ground join at IC GND, FB/COMP parts on control copper - the facts the placement group and route notes carry"
+    },
+    {
+     "file": "research/sources/00002085a.pdf",
+     "page": 3,
+     "note": "Equation 1 input current IIN = VOUT*IOUT/(VIN*eta_est); equation 4 inductor peak current"
+    },
+    {
+     "file": "research/sources/tps61085.pdf",
+     "page": 11,
+     "note": "Schottky dissipation PD = IAVG * VF, typically about 500 mW"
+    }
+   ],
+   "origin": "research:block-boost-1",
+   "level": "principle",
+   "maturity": "verified",
+   "envelope": null,
+   "_path": "research/records/boost-constraints-emission.yaml",
+   "_workspace": true
+  },
+  {
+   "id": "boost-enable-softstart-sequencing",
+   "classes": [
+    "sequencing"
+   ],
+   "applies": {
+    "topologies": [
+     "boost"
+    ],
+    "packages": [],
+    "interfaces": [],
+    "parts": []
+   },
+   "rule": {
+    "enforced_by": null,
+    "en_low_means": "switching stops, VOUT still fed from VIN through L and D",
+    "softstart": "SS cap sets the ramp of the current limit; EN low resets it",
+    "uvlo": "part holds off below its UVLO threshold"
+   },
+   "prose": "Before adding sequencing parts, read what the boost IC already does. EN starts and stops SWITCHING; it does not remove VOUT, because a diode boost passes VIN through L and the rectifier when disabled (AN2085 p6) - so a boost rail cannot be sequenced OFF with EN alone, and a downstream part that must stay unpowered needs a load switch. Soft-start: the TPS61085 charges C_SS at 10 uA and ramps the peak inductor current limit from zero to full between about 0.3 V and 0.8 V on SS; 100 nF is usually sufficient, and pulling EN low discharges C_SS so every re-enable restarts the ramp (p8). The same page lists the other built-in behaviours: undervoltage lockout (switching stops below about 2.2 V input), thermal shutdown at 150 C with restart after cooling, and an overvoltage prevention that stops switching when FB rises a few percent above its reference. Consequences for the rail order: the boost output sits at about VIN minus a diode drop from the moment the source is applied, rises to regulation at the soft-start rate after EN, and falls back to that level - not to zero - on disable or UVLO.\n",
+   "sources": [
+    {
+     "file": "research/sources/tps61085.pdf",
+     "page": 8,
+     "note": "Soft-start: 10 uA into CSS, SS 0.3 V to 0.8 V ramps peak inductor current limit 0 A to full, 100 nF usually sufficient, EN low discharges CSS; UVLO about 2.2 V; thermal shutdown 150 C, restart at lower temperature; overvoltage prevention at FB plus about 3%"
+    },
+    {
+     "file": "research/sources/00002085a.pdf",
+     "page": 6,
+     "note": "Non-synchronous boost in shutdown (EN = GND): input bypassed through inductor and rectifier diode to the output; no output disconnect; PNP disconnect added in Fig 6"
+    }
+   ],
+   "origin": "research:block-boost-1",
+   "level": "principle",
+   "maturity": "verified",
+   "envelope": null,
+   "_path": "research/records/boost-enable-softstart-sequencing.yaml",
+   "_workspace": true
+  },
+  {
+   "id": "boost-fb-divider-compensation",
+   "classes": [
+    "feedback"
+   ],
+   "applies": {
+    "topologies": [
+     "boost"
+    ],
+    "packages": [],
+    "interfaces": [],
+    "parts": []
+   },
+   "rule": {
+    "enforced_by": null,
+    "divider": "R_top = R_bot * (VOUT/VFB - 1)",
+    "divider_current_min": "100 x IFB for under 1% error (TI DS floor about 50 uA)",
+    "sense_point": "VOUT at the output cap, routed away from SW",
+    "comp_network": "per datasheet table / equation for the chosen L, fs, VOUT, VIN"
+   },
+   "prose": "Set VOUT with R_top = R_bot*(VOUT/VFB - 1). Divider current: at least 100 x the FB input bias current to hold the bias error under 1% (SLVA372D p5); the TPS61085 datasheet asks for at least 50 uA (R2 around 18 kohm, about 70 uA) (p12). Microchip shows the opposite trade for the MCP1661 input: megohm dividers (1.05 M / 120 k for 12 V) cut no-load and shutdown current but raise noise and error; low values are more accurate and quieter at a power cost (AN2085 p4). The two vendors disagree on the default only because their goals differ; pick by whether battery idle current or accuracy/noise matters. Route the sense from the VOUT pour (at C_OUT) to the divider as a separate trace, and keep the divider, COMP network and soft-start cap on the control side of the IC away from SW (TPS61085 Fig 22 p19: dashed FB sense from VOUT to the divider below the IC). Current-mode parts with an external COMP pin need the R/C from the datasheet: TPS61085 standard 13 k / 3.3 nF, Table 5 gives 51 k / 1.1 nF for 1.2 MHz, 3.3 uH, 5 V in, 12 V out, with Rcomp under 120 k and Ccomp over 820 pF (p12). Re-check compensation whenever L or C_OUT changes.\n",
+   "sources": [
+    {
+     "file": "research/sources/slva372d.pdf",
+     "page": 5,
+     "note": "Output voltage setting: resistive divider, current through divider at least 100 x FB bias current for under 1% error"
+    },
+    {
+     "file": "research/sources/tps61085.pdf",
+     "page": 12,
+     "note": "FB divider at least 50 uA, R2 about 18k (about 70 uA), R1 = R2(VS/VFB - 1); COMP 13k/3.3 nF standard; eq 9; Rcomp under 120k, Ccomp over 820 pF; Table 5 1.2 MHz 3.3 uH VS 12 V VIN 5 V gives 51k / 1.1 nF"
+    },
+    {
+     "file": "research/sources/00002085a.pdf",
+     "page": 4,
+     "note": "Feedback resistors: eq 7 RT = RB(VOUT/VFB - 1), VFB 1.227 V; high values cut no-load and shutdown current but add noise, low values more accurate and quieter but lossier; Table 5 12 V row 1050k / 120k"
+    },
+    {
+     "file": "research/sources/tps61085.pdf",
+     "page": 19,
+     "note": "Fig 22: FB divider and COMP R/C below the IC on control copper; dashed FB sense trace from the VOUT pour to the divider"
+    }
+   ],
+   "origin": "research:block-boost-1",
+   "level": "topology",
+   "maturity": "verified",
+   "envelope": {
+    "integration_kind": {
+     "in": [
+      "integrated-fet"
+     ]
+    }
+   },
+   "_path": "research/records/boost-fb-divider-compensation.yaml",
+   "_workspace": true
+  },
+  {
+   "id": "boost-io-capacitors-dc-bias",
+   "classes": [
+    "decoupling"
+   ],
+   "applies": {
+    "topologies": [
+     "boost"
+    ],
+    "packages": [],
+    "interfaces": [],
+    "parts": []
+   },
+   "rule": {
+    "enforced_by": null,
+    "ic_supply_bypass_uf": 1,
+    "ic_supply_bypass_at": "IN pin to GND, as close as possible",
+    "dielectric": "X5R or better ceramic, low ESR",
+    "cout_min": "IOUT_max * D / (fs * dVOUT), then derate for DC bias at VOUT",
+    "esr_ripple": "ESR * (IOUT/(1-D) + dIL/2)"
+   },
+   "prose": "Three capacitor duties in an integrated-FET boost. (1) The IC supply pin: a 1 uF ceramic bypass from IN to GND as close as possible to the pin, in addition to the 10 uF input ceramic (TPS61085 p13, Table 6: CIN 10 uF 1206 16 V, IN bypass 1 uF 0603); Fig 22 (p19) places that small cap right at the IN pin. (2) C_OUT carries the pulsed rectifier current, so the output ripple is set by charge, COUT_min = IOUT_max*D/(fs*dVOUT), plus an ESR step of ESR*(IOUT/(1-D) + dIL/2) that is why low-ESR ceramics are used (SLVA372D p6; TPS61085 p13 eq 10; AN2085 p3 eq 5). TI's design uses two 10 uF (or one 22 uF) ceramics on the output. (3) Dielectric: X5R or better, because ceramic capacitance falls with DC bias and temperature (SLVA372D p6); the output cap sits at the full output voltage, so its EFFECTIVE value at VOUT is what the ripple equation needs - choose rated voltage and case size with that in mind (the Microchip 12 V design uses a 50 V X7R 1210 for COUT, AN2085 p5). For internally compensated parts keep the datasheet's L x C_OUT ratio; for externally compensated parts a larger C_OUT is allowed if the compensation is re-tuned (SLVA372D p6).\n",
+   "sources": [
+    {
+     "file": "research/sources/tps61085.pdf",
+     "page": 13,
+     "note": "Input capacitor: low ESR ceramic, 1 uF bypass as close as possible from IN to GND, one 10 uF input ceramic; output: two 10 uF or one 22 uF ceramic; eq 10 output ripple; Table 6 CIN 10 uF 1206 16 V, IN bypass 1 uF 0603, COUT 10 uF 1206 25 V"
+    },
+    {
+     "file": "research/sources/slva372d.pdf",
+     "page": 6,
+     "note": "Input and output capacitor: low ESR ceramic X5R or better (capacitance loss with DC bias/temperature); internal comp keep L x C ratio, external comp may go larger; eq COUT(min) = IOUT(max)*D/(fs*dVOUT) and ESR ripple term"
+    },
+    {
+     "file": "research/sources/00002085a.pdf",
+     "page": 5,
+     "note": "Fig 4 BOM: COUT 10 uF 50 V X7R 1210 for 12 V out; CIN 10 uF 10 V X7R 0805"
+    },
+    {
+     "file": "research/sources/tps61085.pdf",
+     "page": 19,
+     "note": "Fig 22: small IN-pin bypass cap directly at the IN pin between VIN and GND pours, CIN beside it, COUT at the diode cathode"
+    }
+   ],
+   "origin": "research:block-boost-1",
+   "level": "topology",
+   "maturity": "verified",
+   "envelope": {
+    "integration_kind": {
+     "in": [
+      "integrated-fet"
+     ]
+    }
+   },
+   "_path": "research/records/boost-io-capacitors-dc-bias.yaml",
+   "_workspace": true
+  },
+  {
+   "id": "boost-no-disconnect-inrush",
+   "classes": [
+    "inrush"
+   ],
+   "applies": {
+    "topologies": [
+     "boost"
+    ],
+    "packages": [],
+    "interfaces": [],
+    "parts": []
+   },
+   "rule": {
+    "enforced_by": null,
+    "dc_path": "VIN -> L -> rectifier -> VOUT, always present",
+    "softstart_limits": "switching current only, not the attach surge into C_OUT",
+    "shutdown_vout": "about VIN minus one diode drop, not 0 V",
+    "disconnect_if_needed": "external series switch (PNP / PMOS) after the rectifier"
+   },
+   "prose": "A non-synchronous boost has no off state between input and output. With the part disabled (EN = GND) the input is bypassed through the inductor and rectifier to the output; the topology provides neither output disconnect nor output short-circuit protection (AN2085 p6). The TPS61085 block diagram shows the same path: VIN -> external L -> SW -> external Schottky -> VS, with no switch in series (p7). Consequences: (1) at attach, C_OUT (and everything on VOUT) charges from the source through L and D before the IC switches, so the source sees C_IN + C_OUT and the load as its inrush; (2) soft-start does not help - it ramps the peak inductor current limit from 0 A to full via the SS cap (10 uA into C_SS, 100 nF usually enough, TPS61085 p8), which limits switching current only; (3) a short on VOUT is a short on the source through L and D. When the source has an attach/inrush limit (a USB port) or the load must be dead in shutdown, add a series disconnect after the rectifier: TI shows a PNP (BC857C) load switch after the Schottky with Riso 10 k and Ciso 1 uF (p16 Fig 17), Microchip a PNP in the output path (AN2085 p6 Fig 6, at a small efficiency cost). Size C_OUT with the source's attach rule in view, not only ripple.\n",
+   "sources": [
+    {
+     "file": "research/sources/00002085a.pdf",
+     "page": 6,
+     "note": "Drawbacks: no output disconnect or output short-circuit protection; in shutdown (EN = GND) input is bypassed through inductor and rectifier diode to the output; Fig 6 MCP1661/3 boost with PNP output disconnect, slight efficiency decrease"
+    },
+    {
+     "file": "research/sources/tps61085.pdf",
+     "page": 7,
+     "note": "Functional block diagram: VIN -> external inductor -> SW -> external Schottky -> VS output, no series switch between input and output"
+    },
+    {
+     "file": "research/sources/tps61085.pdf",
+     "page": 8,
+     "note": "Soft-start: CSS charged with 10 uA, SS ramp raises the peak inductor current limit from 0 A to full; 100 nF usually sufficient; EN low discharges CSS"
+    },
+    {
+     "file": "research/sources/tps61085.pdf",
+     "page": 16,
+     "note": "Fig 17 Typical Application With External Load Disconnect Switch: BC857C PNP after the Schottky, Riso 10k, Ciso 1 uF, 12 V / 300 mA"
+    }
+   ],
+   "origin": "research:block-boost-1",
+   "level": "topology",
+   "maturity": "verified",
+   "envelope": {
+    "rectifier_kind": {
+     "in": [
+      "diode"
+     ]
+    }
+   },
+   "_path": "research/records/boost-no-disconnect-inrush.yaml",
+   "_workspace": true
+  },
+  {
+   "id": "boost-output-hot-loop",
+   "classes": [
+    "power-loop",
+    "emi"
+   ],
+   "applies": {
+    "topologies": [
+     "boost"
+    ],
+    "packages": [],
+    "interfaces": [],
+    "parts": []
+   },
+   "rule": {
+    "enforced_by": null,
+    "hot_loop": "SW -> rectifier -> C_OUT -> PGND -> SW, shortest loop on the board",
+    "c_out_layer": "same layer as the IC"
+   },
+   "prose": "In a boost the discontinuous (pulsed) current is on the OUTPUT side: while the switch is on, the inductor current flows to ground through the FET; while it is off, the same current is steered through the rectifier into C_OUT. The loop that sees the current switch on and off every cycle is therefore switching FET -> rectifier -> output capacitors -> back to the FET's ground. TI states it as the most critical current path for all boost converters and draws the conclusion: the output capacitors and their traces go on the same board layer as the IC and as close as possible between the IC SW and GND terminals; a careless layout shows stability problems as well as EMI problems (TPS61085 p19). The input capacitor sits in series with the inductor, whose current is continuous, so the buck's input hot-loop rule does not transfer: in a boost it is C_OUT, not C_IN, that must be closest. The MCP1661 eval board photo (AN2085 p5 Fig 5) shows the same priority: the rectifier D1 and output cap C2 sit packed against U1 and the SW node. At P6 this is a placement group anchored on the IC with the rectifier and C_OUT as members, placed before the annealer runs.\n",
+   "sources": [
+    {
+     "file": "research/sources/tps61085.pdf",
+     "page": 19,
+     "note": "s11.1 Layout Guidelines text: most critical current path for all boost converters is from the switching FET through the rectifier diode, the output capacitors and back to FET ground; output caps on the same layer as the IC, as close as possible between SW and GND; poor layout causes stability and EMI problems"
+    },
+    {
+     "file": "research/sources/tps61085.pdf",
+     "page": 7,
+     "note": "Functional block diagram: VIN -> external L -> SW pin (internal N-FET to PGND) -> external Schottky -> VS/output cap; shows the switch-to-ground and diode-to-output paths that form the output loop"
+    },
+    {
+     "file": "research/sources/00002085a.pdf",
+     "page": 5,
+     "note": "Fig 4 MCP1661/3 typical boost (L 4.7 uH, D 1 A 20 V, COUT 10 uF, VOUT 12 V) and Fig 5 eval board photos: D1 and C2 placed tight against U1 next to the SW test point"
+    }
+   ],
+   "origin": "research:block-boost-1",
+   "level": "principle",
+   "maturity": "verified",
+   "envelope": null,
+   "_path": "research/records/boost-output-hot-loop.yaml",
+   "_workspace": true
+  },
+  {
+   "id": "boost-output-loop-placement",
+   "classes": [
+    "power-loop",
+    "emi"
+   ],
+   "applies": {
+    "topologies": [
+     "boost"
+    ],
+    "packages": [],
+    "interfaces": [],
+    "parts": []
+   },
+   "rule": {
+    "enforced_by": null,
+    "placement_order": "C_OUT and rectifier first, then L, then C_IN, then control parts",
+    "sw_copper": "only inductor pad + rectifier anode + SW pin",
+    "main_path_traces": "wide and short, main current path and power ground"
+   },
+   "prose": "Placement for a monolithic (integrated-FET) boost, read from the TPS61085 layout example (p19 Fig 22). Top of the IC: the inductor bridges the VIN copper (left) to the SW copper (right); the SW copper is a small island holding only the SW pin, the inductor pad and the Schottky anode. The Schottky runs from that SW island into the VOUT pour; the output cap sits directly below the diode cathode and returns into the GND pour that wraps the PGND side of the IC, closing the output loop in a few mm on one layer. Left side: C_IN and a small IN-pin bypass between the VIN and GND pours. Below the IC: COMP R/C, soft-start cap and FB divider on their own small copper, not in the power pours; dashed traces carry the FB sense from the VOUT pour to the divider and the SS pin route. Text rules on the same page: wide short traces for the main current path and power ground; C_IN, C_OUT and L as close as possible to the IC. The Microchip MCP1661 eval boards (AN2085 p5 Fig 5) show the same shape: L1 beside U1, D1 and C2 in the output path next to the SW pad, the divider RT/RB tucked beside U1. Keep the SW island minimal - it is the dV/dt node - and keep sensitive analog off the output-loop side of the board.\n",
+   "sources": [
+    {
+     "file": "research/sources/tps61085.pdf",
+     "page": 19,
+     "note": "Fig 22 TPS61085 Layout Example: inductor from VIN pour to SW pour above the IC; Schottky SW -> VOUT pour; COUT below diode into GND pour beside PGND; CIN + IN bypass on left; COMP/SS/FB parts below the IC on separate copper; text: wide short traces, CIN/COUT/L close to IC"
+    },
+    {
+     "file": "research/sources/00002085a.pdf",
+     "page": 5,
+     "note": "Fig 5 MCP1661 and MCP1663 eval board photos: L1 beside U1, D1 and C2 next to the SW pad and U1, RT/RB divider beside U1; Fig 4 schematic and BOM for the 12 V output"
+    }
+   ],
+   "origin": "research:block-boost-1",
+   "level": "topology",
+   "maturity": "verified",
+   "envelope": {
+    "integration_kind": {
+     "in": [
+      "integrated-fet"
+     ]
+    }
+   },
+   "_path": "research/records/boost-output-loop-placement.yaml",
+   "_workspace": true
+  },
+  {
+   "id": "boost-power-control-ground-join",
+   "classes": [
+    "return-path"
+   ],
+   "applies": {
+    "topologies": [
+     "boost"
+    ],
+    "packages": [],
+    "interfaces": [],
+    "parts": []
+   },
+   "rule": {
+    "enforced_by": null,
+    "power_ground": "C_IN, C_OUT, PGND returns",
+    "control_ground": "FB divider bottom, COMP network, soft-start cap",
+    "join_point": "IC GND terminal, once"
+   },
+   "prose": "Use one ground node for power ground and a different one for control ground to minimise ground noise, and connect the two at the GND terminal of the IC (TPS61085 p19). In the layout example (Fig 22) the power pour carries C_IN, C_OUT and the PGND pin (pin 4); the COMP resistor/capacitor, the soft-start capacitor and the bottom of the FB divider sit on a separate control-ground strip below the IC that meets the power pour only near the IC, rather than returning through the output-loop copper. The reason: the output-loop current pulses flow in the power pour, and any of that voltage drop that appears between the divider bottom / COMP return and the IC's reference becomes an error injected into the control loop. On a multilayer board with a solid inner GND plane the same intent holds: return the control parts to the IC's GND pin (or a via next to it), not to a point inside the output loop's current path.\n",
+   "sources": [
+    {
+     "file": "research/sources/tps61085.pdf",
+     "page": 19,
+     "note": "s11.1 text: separate ground node for power ground and for control ground, connected at the GND terminal of the IC; Fig 22 shows COMP/SS/FB-divider parts on a separate copper strip below the IC, power parts (CIN, COUT) in the GND pour by the PGND pin"
+    }
+   ],
+   "origin": "research:block-boost-1",
+   "level": "topology",
+   "maturity": "verified",
+   "envelope": {
+    "integration_kind": {
+     "in": [
+      "integrated-fet"
+     ]
+    }
+   },
+   "_path": "research/records/boost-power-control-ground-join.yaml",
+   "_workspace": true
+  },
+  {
+   "id": "boost-rectifier-selection-thermal",
+   "classes": [
+    "selection",
+    "thermal"
+   ],
+   "applies": {
+    "topologies": [
+     "boost"
+    ],
+    "packages": [],
+    "interfaces": [],
+    "parts": []
+   },
+   "rule": {
+    "enforced_by": null,
+    "rectifier_type": "Schottky",
+    "reverse_voltage": "above maximum VOUT",
+    "average_current": "IF = IOUT_max",
+    "peak_current": "above the inductor peak / switch limit",
+    "dissipation": "PD = IF * VF"
+   },
+   "prose": "Use a Schottky rectifier to reduce losses. Rating: reverse voltage above the maximum output voltage; average forward current equals the output current IOUT (all load current passes through it); peak rating above the inductor peak current / switch limit; dissipation PD = IF*VF (TPS61085 p11; SLVA372D p4; AN2085 p4 eq 6). TI notes a 2 A rated part is usually sufficient and the diode should be able to dissipate about 500 mW (TPS61085 p11, Table 4 lists 20 V 0.75-1 A parts in SOT23/SOD123/SMA); the Microchip 12 V reference design uses a 40 V 1 A SMA Schottky (MBRA140T3G) with a 50 V X7R output cap (AN2085 p5 BOM). Thermal consequence: at 0.4 A out with VF about 0.5 V, IF*VF puts about 0.2 W in the diode while the IC's own loss is switch conduction plus switching; with theta-JA around 183-189 C/W for the TPS61085 leaded packages (p4) neither part has margin for a copper-starved layout. Give the diode cathode/anode pads real copper (the VOUT pour in Fig 22, p19) and include the diode in the block's thermal budget, not only the IC.\n",
+   "sources": [
+    {
+     "file": "research/sources/tps61085.pdf",
+     "page": 11,
+     "note": "Rectifier diode selection: Schottky, reverse voltage above max output voltage, average current = output current, 2 A rating usually sufficient, PD = IAVG * VF, diode should be able to dissipate about 500 mW; Table 4 diodes 20 V 0.75-1 A in SOT23/SOD123/SMA"
+    },
+    {
+     "file": "research/sources/slva372d.pdf",
+     "page": 4,
+     "note": "Rectifier diode: Schottky for losses, forward current rating = IOUT(max), peak current not a problem, PD = IF * VF"
+    },
+    {
+     "file": "research/sources/00002085a.pdf",
+     "page": 4,
+     "note": "Rectifier Diode Selection: Schottky; forward current rating = IOUT; peak rating above inductor peak current limit; reverse voltage above max VOUT; Equation 6 PD = IF * VF"
+    },
+    {
+     "file": "research/sources/00002085a.pdf",
+     "page": 5,
+     "note": "Fig 4 BOM for 12 V out: D = MBRA140T3G Schottky 40 V 1 A SMA, COUT 10 uF 50 V X7R 1210, CIN 10 uF 10 V X7R 0805"
+    },
+    {
+     "file": "research/sources/tps61085.pdf",
+     "page": 4,
+     "note": "Thermal information: theta-JA 189.3 C/W DGK, 183.3 C/W PW; thermal shutdown 150 C"
+    }
+   ],
+   "origin": "research:block-boost-1",
+   "level": "topology",
+   "maturity": "verified",
+   "envelope": {
+    "rectifier_kind": {
+     "in": [
+      "diode"
+     ]
+    }
+   },
+   "_path": "research/records/boost-rectifier-selection-thermal.yaml",
+   "_workspace": true
+  },
+  {
+   "id": "boost-switch-current-selection",
+   "classes": [
+    "selection"
+   ],
+   "applies": {
+    "topologies": [
+     "boost"
+    ],
+    "packages": [],
+    "interfaces": [],
+    "parts": []
+   },
+   "rule": {
+    "enforced_by": null,
+    "duty": "D = 1 - VIN_min * eta / VOUT",
+    "ripple": "dIL = VIN_min * D / (fs * L)",
+    "iout_max": "(ILIM_min - dIL/2) * (1 - D) must exceed the load",
+    "isw_peak": "dIL/2 + IOUT_max / (1 - D)",
+    "inductor_isat": "above ISW_peak with margin, or above ILIM_max to survive the limit",
+    "evaluate_at": "minimum VIN"
+   },
+   "prose": "A boost IC is chosen by its switch current limit, not by its output rating. Compute at MINIMUM input voltage, where duty and switch current are highest: D = 1 - VIN_min*eta/VOUT (eta taken near 80% as a worst-case estimate; SLVA372D's p2 example uses 80%; the TPS61085 example on p10 uses 90%), dIL = VIN_min*D/(fs*L), and the deliverable output current is IOUT_max = (ILIM_min - dIL/2)*(1-D); if that is below the load, pick a part with a higher limit (SLVA372D p2-3; TPS61085 p10 eqs 1-4). The peak current that the inductor, switch and rectifier must all carry is ISW_peak = dIL/2 + IOUT/(1-D). The inductor's saturation rating must exceed ISW_peak with margin; the conservative choice is to rate it above the IC's MAXIMUM current limit (3.2 A for TPS61085) so a fault or start-up at the limit does not saturate it (TPS61085 p10). Higher L means lower ripple and more available output current, within the datasheet's recommended L range (SLVA372D p4; TPS61085 p10 gives 3-6 uH at 1.2 MHz, AN2085 p4 Table 5 gives 4.7 uH below 15 V out, 10 uH above). The equations are continuous- conduction equations (AN2085 p3). The ratio VOUT/VIN_min multiplies the load current seen by the switch: a 0.4 A load at 12 V from 4.5 V is already above 1.2 A peak, so a \"1 A\" boost is not a 1 A-output part.\n",
+   "sources": [
+    {
+     "file": "research/sources/slva372d.pdf",
+     "page": 2,
+     "note": "Eq 1 duty cycle D = 1 - VIN(min)*eta/VOUT, computed at minimum input voltage because that gives the maximum switch current; eq 2 inductor ripple current"
+    },
+    {
+     "file": "research/sources/slva372d.pdf",
+     "page": 3,
+     "note": "Eq 3 IMAXOUT = (ILIM(min) - dIL/2)(1-D), pick a higher-limit IC if too low; eq 4 ISW(max) = dIL/2 + IOUT(max)/(1-D) is the peak current inductor, switch and diode must withstand"
+    },
+    {
+     "file": "research/sources/slva372d.pdf",
+     "page": 4,
+     "note": "Inductor selection: within datasheet range, higher L gives more output current, inductor current rating must exceed ISW(max); eqs 5-6 for L and dIL estimate"
+    },
+    {
+     "file": "research/sources/tps61085.pdf",
+     "page": 10,
+     "note": "Design procedure eqs 1-4 at minimum VIN; inductor saturation above peak switch current, or conservatively above max switch current limit 3.2 A; 3-6 uH at 1.2 MHz, ripple under 35%"
+    },
+    {
+     "file": "research/sources/tps61085.pdf",
+     "page": 4,
+     "note": "Electrical characteristics: switch current limit ILIM 2.0 A min / 2.6 typ / 3.2 max; fs 1.2 MHz option; rDS(on) 0.13-0.20 ohm at 5 V"
+    },
+    {
+     "file": "research/sources/00002085a.pdf",
+     "page": 3,
+     "note": "Equations 1-5 (input current, duty, ripple, inductor peak, output ripple) stated to apply only in continuous conduction mode"
+    },
+    {
+     "file": "research/sources/00002085a.pdf",
+     "page": 4,
+     "note": "Table 5 external components: 4.7 uH recommended for VOUT under 15 V, 10 uH above; 12 V row RTOP 1050k RBOT 120k"
+    }
+   ],
+   "origin": "research:block-boost-1",
+   "level": "topology",
+   "maturity": "verified",
+   "envelope": {
+    "integration_kind": {
+     "in": [
+      "integrated-fet"
+     ]
+    }
+   },
+   "_path": "research/records/boost-switch-current-selection.yaml",
+   "_workspace": true
+  },
+  {
+   "id": "linear-regulator-ceramic-stable-io-caps",
+   "classes": [
+    "decoupling"
+   ],
+   "applies": {
+    "topologies": [
+     "linear-regulator"
+    ],
+    "packages": [
+     "SOT-223"
+    ],
+    "interfaces": [],
+    "parts": [
+     "TLV1117LV",
+     "LDL1117"
+    ]
+   },
+   "rule": {
+    "enforced_by": null,
+    "cout_dielectric": "X5R or X7R ceramic",
+    "cout_forbidden": "electrolytic",
+    "cout_nominal_uf_min": 3.3,
+    "cout_nominal_basis": "LDL1117 plots cover only VOUT 5 V (from 1 uF, Fig 20) and 1.2 V (from 3.3 uF, Fig 21); no plot covers 3.3 V, so the stricter 3.3 uF governs an output between them (author reading); TLV1117LV alone needs 1 uF",
+    "cout_effective_uf_min": 0.5,
+    "cout_effective_basis": "after DC bias, temperature and aging (TLV1117LV)",
+    "cout_esr_floor_ohm": "about 0.02 for LDL1117 (both plots' stable region starts near 0.012-0.02 ohm); none for TLV1117LV (stable with 0 ohm ESR)",
+    "cout_esr_max_ohm_at_100khz": 6,
+    "cout_esr_max_basis": "LDL1117 stable region, the stricter of Fig 20 (VOUT 5 V, about 10 ohm) and Fig 21 (VOUT 1.2 V, about 6 ohm); no plot covers 3.3 V",
+    "cin_uf_min": 1,
+    "cin_basis": "LDL1117 requires 1 uF; TLV1117LV only needs 0.1 uF if source impedance > 2 ohm",
+    "placement": "CIN and COUT as close to the pins as possible; COUT ground straight to the regulator GND pin; CIN returned to a clean ground"
+   },
+   "prose": "For a ceramic-stable (internally compensated) 1117-pinout LDO the output cap is a plain MLCC and the rules turn around from the ESR-window parts. TLV1117LV p13: 1.0 uF ceramic required at the output, X5R/X7R because value and ESR hold over temperature, stable with no ESR, and EFFECTIVE capacitance after bias, temperature and aging must exceed 0.5 uF. p14: no electrolytic output cap; higher-ESR caps degrade PSRR (p14); a 0.1 uF input cap becomes necessary if source impedance exceeds 2 ohm, and inductive source impedance causes input excursions on start-up and load steps. LDL1117 p7 is stricter on the input: 1 uF minimum, placed at the IN pin and returned to a clean analog ground; suggested 1 uF in / 4.7 uF out. Its p12 stability plan bounds ESR at 100 kHz to about 0.012-0.02 ohm up to 10 ohm for 1-22 uF nominal at VOUT 5 V (Fig 20), and from 3.3 uF with a ceiling near 6 ohm at 1.2 V (Fig 21). No plot covers 3.3 V, so for an output between them the rule takes the stricter pair (author reading): at least 3.3 uF nominal, ESR between about 0.02 and 6 ohm; Layout (TLV1117LV p14-15, Fig 8-4): caps at the pins, COUT ground tied directly to the device GND pin. Disagreement: the input requirement is per part, so the rule carries the stricter 1 uF. Slot note, author reading: TLV1117LV abs-max VIN is 6 V (p4), below this slot's 6.5 V floor, so it is a family reference; LDL1117 (20 V, p5) is the one that fits.",
+   "sources": [
+    {
+     "file": "research/sources/tlv1117lv.pdf",
+     "page": 1,
+     "section": "Features, Typical Application",
+     "note": "Read: 1 A LDO, stable with cost-effective ceramic capacitors with 0 ohm ESR; typical application CIN 1 uF, COUT 1 uF; SOT-223 (DCY)."
+    },
+    {
+     "file": "research/sources/tlv1117lv.pdf",
+     "page": 4,
+     "section": "Absolute Maximum Ratings",
+     "note": "Read: VIN -0.3 to 6 V abs max; recommended VIN 2 to 5.5 V, IOUT 0 to 1 A."
+    },
+    {
+     "file": "research/sources/tlv1117lv.pdf",
+     "page": 13,
+     "section": "8.2.2.1 Input and Output Capacitor Requirements",
+     "note": "Read: 1.0 uF ceramic required at the output for stability; use X5R/X7R; stable with no ESR unlike traditional LDOs; effective capacitance including bias, temperature and aging must be greater than 0.5 uF; input cap not required for stability but 0.1-1.0 uF low-ESR across IN and GND is good practice. Section 8 is not part of the TI component specification."
+    },
+    {
+     "file": "research/sources/tlv1117lv.pdf",
+     "page": 14,
+     "section": "8.2.2.1 cont., 8.3 Best Design Practices, 8.4, 8.5.1 Layout Guidelines",
+     "note": "Read: 0.1 uF input cap can be necessary if source impedance > 2 ohm; place input and output caps as close to the device as possible; use a ceramic output cap, do not use an electrolytic; inductive impedance between supply and INPUT causes voltage excursions at start-up or load transients; output cap ground connected directly to the device GND pin; higher-ESR capacitors degrade PSRR."
+    },
+    {
+     "file": "research/sources/tlv1117lv.pdf",
+     "page": 15,
+     "section": "Figure 8-4 Layout Example",
+     "note": "Read the figure: COUT bridges the OUTPUT copper under the tab and the GND copper at pin 1; CIN bridges INPUT (pin 3) copper to GND copper, both at the pins."
+    },
+    {
+     "file": "research/sources/ldl1117.pdf",
+     "page": 5,
+     "section": "Absolute maximum ratings",
+     "note": "Read: VIN -0.3 to 20 V abs max."
+    },
+    {
+     "file": "research/sources/ldl1117.pdf",
+     "page": 7,
+     "section": "6.2 Input and output capacitor selection",
+     "note": "Read: X5R and X7R suggested for stable capacitance and ESR over temperature; caps as close as possible to the relative pins; minimum 1 uF input cap placed at the input pin and returned to a clean analog ground; loop designed for a ceramic output cap, other types must meet the Fig 20/21 capacitance and ESR region over temperature; suggested 1 uF input, 4.7 uF output."
+    },
+    {
+     "file": "research/sources/ldl1117.pdf",
+     "page": 12,
+     "section": "Figures 20 and 21 Stability plan",
+     "note": "Read the plots: ESR at 100 kHz vs nominal COUT. Fig 20 (VOUT 5 V, VIN 6-18 V, IOUT 10 mA-1.2 A, CIN 1 uF): stable from 1 to 22 uF, ESR from about 0.012-0.02 ohm up to about 10 ohm. Fig 21 (VOUT 1.2 V): 3.3 to 22 uF, ESR up to about 6 ohm."
+    }
+   ],
+   "origin": "research:block-linear-regulator-1",
+   "level": "topology",
+   "maturity": "verified",
+   "envelope": {
+    "cout_stability_kind": {
+     "in": [
+      "ceramic-stable"
+     ]
+    }
+   },
+   "_path": "research/records/linear-regulator-ceramic-stable-io-caps.yaml",
+   "_workspace": true
+  },
+  {
+   "id": "linear-regulator-lp2985-low-noise-cap-set",
+   "classes": [
+    "decoupling"
+   ],
+   "applies": {
+    "topologies": [
+     "linear-regulator"
+    ],
+    "packages": [
+     "SOT-23-5"
+    ],
+    "interfaces": [],
+    "parts": [
+     "LP2985"
+    ]
+   },
+   "rule": {
+    "enforced_by": null,
+    "cout_dielectric": "X5R, X7R or C0G ceramic; no Y5V",
+    "cout_effective_uf_min": 2.2,
+    "cout_effective_basis": "legacy die needs 2.2 uF over the full temperature range (new die 1 uF effective); ceramics can lose half with bias and temperature, so pick nominal accordingly",
+    "cout_esr_max_ohm": 0.5,
+    "cout_esr_basis": "legacy-die stable region for VOUT >= 2.5 V tops out near 0.5-0.6 ohm above about 25 mA (Fig 5-38); new die under 1 ohm",
+    "cout_esr_floor": "a few milliohm (legacy die); a 2.2 uF ceramic at 10-20 mohm meets it",
+    "cout_higher_esr_fix": "add a low-ESR 100 nF MLCC at the VOUT pin",
+    "cin_uf_min": 1,
+    "cin_basis": "legacy die requires 1 uF over temperature; new die needs it when source impedance exceeds 0.5 ohm",
+    "cbypass": "10 nF ceramic or film, leakage below 100 nA; larger raises start-up time and inrush",
+    "placement": "CIN and COUT within 1 cm of their pins, both returned to a clean analog ground; small CIN-VIN-GND loop; CBYPASS at pin 4"
+   },
+   "prose": "The LP2985 ships as two dies under one part number (p3-p5), so the cap set must satisfy both. Both are stable on ceramics, but the legacy die still has an ESR window: its Fig 5-38 (p14, 2.2-3.3 uF, VOUT 2.5 V and up) bounds ESR from about 4 milliohm to about 0.5-0.6 ohm above about 25 mA. p20: a 2.2 uF ceramic has 10-20 mohm ESR, inside the window, and it can lose more than half its value from 25 to 85 C, so 2.2 uF must hold over the full range. New die (p4, p20): 1 uF min, 2.2 uF nominal, ESR under 1 ohm; X7R, X5R or C0G, no Y5V; with a higher-ESR cap add 100 nF MLCC at VOUT. The binding set is the legacy one: 2.2 uF EFFECTIVE X5R/X7R at VOUT, ESR below 0.5 ohm. Input (p20-21): 1 uF within 1 cm of VIN, to a clean analog ground, no ESR limit; the new die wants it once source impedance exceeds 0.5 ohm or the source is inches away. Author reading for this slot: a ferrite prefilter ahead of the LDO is exactly such a source impedance, so the 1 uF at pin 1 stays. BYPASS (p21): 10 nF ceramic or film; leakage must stay below 100 nA; a bigger cap slows start-up and raises inrush. Layout (p29, Fig 7-25): keep the CIN-VIN-GND loop small and join CIN, COUT and CBYPASS grounds at pin 2. Fig 7-2 (p24) is the reference set, 1 uF in, 2.2 uF out, 10 nF bypass.",
+   "sources": [
+    {
+     "file": "research/sources/lp2985.pdf",
+     "page": 3,
+     "section": "Figure 4-1, Table 4-1 Pin Functions",
+     "note": "Read: DBV pinout VIN 1, GND 2, ON/OFF 3, BYPASS 4, VOUT 5; table asks 1 uF or more on VIN and 2.2 uF or more on VOUT; footnote: nominal COUT over 1 uF, 50% derating, effective capacitance at the pin over 1 uF."
+    },
+    {
+     "file": "research/sources/lp2985.pdf",
+     "page": 4,
+     "section": "5.3 Recommended Operating Conditions",
+     "note": "Read: VIN to 16 V, IOUT 0-150 mA; CIN 1 uF nominal; COUT legacy 2.2 min / 4.7 nom uF, new 1 min / 2.2 nom / 200 max uF; COUT ESR new chip 0-1 ohm; footnote: with higher-ESR caps place a low-ESR 100 nF MLCC close to the output pin."
+    },
+    {
+     "file": "research/sources/lp2985.pdf",
+     "page": 14,
+     "section": "Figure 5-38 2.2-uF, 3.3-uF Stable ESR Range for VOUT >= 2.5 V (legacy chip)",
+     "note": "Read the plot: STABLE REGION between a floor of about 0.004 ohm and a ceiling of about 0.5-0.6 ohm above about 25 mA, ceiling rising to 10 ohm toward no load. Fig 5-36/5-37 on p13-14 cover VOUT <= 2.3 V only."
+    },
+    {
+     "file": "research/sources/lp2985.pdf",
+     "page": 20,
+     "section": "7.1 Application Information, capacitor selection",
+     "note": "Read: legacy chip prefers ceramic; 2.2 uF ceramic has 10-20 mohm ESR meeting the minimum; ceramics lose more than half from 25 to 85 C, keep 2.2 uF over full range; new chip stable with low-ESR ceramics, X7R/X5R/C0G fine, Y5V discouraged, ESR under 1 ohm over -40 to 125 C and 0-150 mA; add 100 nF MLCC at VOUT with higher-ESR caps; effective capacitance can fall up to 50%; legacy input at least 1 uF within 1 cm of the input pin. Section 7 is not part of the TI component specification."
+    },
+    {
+     "file": "research/sources/lp2985.pdf",
+     "page": 21,
+     "section": "Input capacitor, Output capacitor, Noise bypass capacitor",
+     "note": "Read: input cap to a clean analog ground, no ESR requirement; new chip input cap recommended if source impedance over 0.5 ohm or device inches from the source; legacy COUT within 1 cm of output pin to clean analog ground, 2.2 uF min; CBYPASS 10 nF ceramic or film, leakage never above 100 nA; larger CBYPASS raises inrush and start-up time."
+    },
+    {
+     "file": "research/sources/lp2985.pdf",
+     "page": 24,
+     "section": "Figure 7-2 Typical Application",
+     "note": "Read: 1 uF on VIN, 2.2 uF on VOUT, 10 nF on BYPASS; ON/OFF tied to VIN when unused."
+    },
+    {
+     "file": "research/sources/lp2985.pdf",
+     "page": 29,
+     "section": "7.4.1 Layout Guidelines, Figure 7-25",
+     "note": "Read: bypass the input pin to ground with the cap closest to VIN and system GND, keeping the CIN-VIN-GND loop small; Fig 7-25 joins CIN, COUT and CBYPASS grounds to pin 2 GND copper."
+    }
+   ],
+   "origin": "research:block-linear-regulator-2",
+   "level": "topology",
+   "maturity": "verified",
+   "envelope": {
+    "cout_stability_kind": {
+     "in": [
+      "ceramic-stable"
+     ]
+    },
+    "vout_v": {
+     "min": 2.5,
+     "max": 5.0
+    },
+    "iout_a": {
+     "min": 0,
+     "max": 0.15
+    }
+   },
+   "_path": "research/records/linear-regulator-lp2985-low-noise-cap-set.yaml",
+   "_workspace": true
+  },
+  {
+   "id": "linear-regulator-no-tab-sot23-lead-copper-vias",
+   "classes": [
+    "thermal-via"
+   ],
+   "applies": {
+    "topologies": [
+     "linear-regulator"
+    ],
+    "packages": [
+     "SOT-23-5"
+    ],
+    "interfaces": [],
+    "parts": [
+     "LP2985"
+    ]
+   },
+   "rule": {
+    "enforced_by": null,
+    "heat_path": "junction -> leads (GND pin 2 first) -> top copper -> vias -> inner/bottom planes",
+    "top_copper": "pour a top-layer GND area joined to pin 2, CIN, COUT and CBYPASS grounds (LP2985 Fig 7-25)",
+    "via_placement": "stitch that top GND copper to the inner GND plane with vias around the package, close to pin 2",
+    "via_count_basis": "via fields round the device, on the order of the ~29 vias the SLVAE85A p27 Thermally Enhanced board uses (108 C/W); one or two vias add almost nothing, and vias spread over the whole board saturate (SLVAE85A p9-12, p27)",
+    "no_pad_via_array": "none (SOT-23-5 has no thermal pad; the plated-via array advice is for pad packages)",
+    "other_pins": "wide VIN and VOUT traces to cut IR drop and add lead copper",
+    "theta_ja_planning_c_per_w": "178.6 (new die) / 205.4 (legacy die), JEDEC 2s2p, conservative",
+    "check": "TJ = TA + theta_JA * PD, with PD = (VIN - VOUT) * IOUT"
+   },
+   "prose": "A SOT-23-5 LDO has no tab and no exposed pad, so the heat leaves through its leads into top copper. LP2985 p5: theta_JA 205.4 (legacy die) / 178.6 C/W (new die) on the JEDEC 2s2p board, psi_JB about 47 C/W, and the note says layout can improve theta_JA by 35-55%. p22: PD = (VIN-VOUT)*IOUT; the via-array advice there is for devices WITH a thermal pad, so it does not transfer. SLVAE85A measured a SOT-23 LDO (TLV755P): JEDEC forbids vias on the high-K board for no-pad packages, and one or two vias from the top ground trace gave almost nothing (156 vs 155 C/W, p9-10). The Thermally Enhanced board, with top-layer ground copper round the device and via fields beside it (p27), cut theta_JA about 33% to 108 C/W; the Saturated board with vias everywhere only reached 104 (p10). p12: for a part without a pad, top and bottom copper matter most and vias round the device are what move heat to the inner layers; extra vias beyond that saturate. So the move is: a top GND pour on pin 2 (LP2985 Fig 7-25 already ties pin 2, CIN, COUT and CBYPASS to one GND copper), stitched to the inner GND plane with via fields beside the package near pin 2 (the p27 board uses about 29; one or two do almost nothing), plus wide VIN/VOUT traces (p29). Author arithmetic for this slot: 0.28 W x 178.6-205.4 C/W is a 50-58 C rise on the datasheet figure, a conservative bound (SLVAE85A p10, p12).",
+   "sources": [
+    {
+     "file": "research/sources/lp2985.pdf",
+     "page": 3,
+     "section": "Figure 4-1, Table 4-1 Pin Functions",
+     "note": "Read: DBV SOT-23-5 top view, VIN 1, GND 2, ON/OFF 3, BYPASS 4, VOUT 5; no thermal pad listed."
+    },
+    {
+     "file": "research/sources/lp2985.pdf",
+     "page": 5,
+     "section": "5.4 Thermal Information",
+     "note": "Read: DBV SOT23-5 R_thetaJA 205.4 legacy / 178.6 new chip C/W, R_thetaJB 46.7/47.2, psi_JB 46.3/46.9; footnote: JEDEC 2s2p values can be further improved by 35-55% with thermally optimized PCB layout, referring to the board-layout app note."
+    },
+    {
+     "file": "research/sources/lp2985.pdf",
+     "page": 22,
+     "section": "7.1.5 Power Dissipation",
+     "note": "Read: PD = (VIN - VOUT) x IOUT; keep other heat sources off the area; plated-via array advice applies to devices with a thermal pad; TJ = TA + R_thetaJA x PD; theta_JA depends on copper area, weight and plane location."
+    },
+    {
+     "file": "research/sources/lp2985.pdf",
+     "page": 29,
+     "section": "7.4.1 Layout Guidelines, Figure 7-25",
+     "note": "Read: wide traces at full load to cut IR drop and heat; Fig 7-25 shows a GND PLANE copper joining pin 2, CIN, COUT and CBYPASS, with separate VIN, VOUT, ON/OFF and BYPASS copper."
+    },
+    {
+     "file": "research/sources/slvae85a.pdf",
+     "page": 9,
+     "section": "3 Test Results and Discussion",
+     "note": "Read: SOT-23 trend differs for lack of a thermal pad; JEDEC permits no thermal vias on the high-K board for padless packages; one via on Internally Disconnected and two on High-K add little; Thermally Enhanced and Saturated boards give about 33% lower theta_JA than High-K because they add top-layer copper and the vias are the only path to inner and bottom layers."
+    },
+    {
+     "file": "research/sources/slvae85a.pdf",
+     "page": 10,
+     "section": "Figure 3-4, Figure 3-5",
+     "note": "Read the bars: TLV755P SOT-23 theta_JA datasheet 231, 1S0P 227, Internally Disconnected 156, High-K approx 155, Thermally Enhanced 108, Thermally Saturated 104 C/W; SOT-23 reduction 54.9% vs datasheet; datasheet theta_JA gives a conservative estimate."
+    },
+    {
+     "file": "research/sources/slvae85a.pdf",
+     "page": 12,
+     "section": "4 Conclusion",
+     "note": "Read: theta_JA saturates as copper grows; vias saturate too; maximize top and bottom copper; vias around the device spread heat to other layers and are especially critical for packages without a thermal pad such as SOT-23; vias can also go directly under the device."
+    },
+    {
+     "file": "research/sources/slvae85a.pdf",
+     "page": 27,
+     "section": "A.3.4 Thermally Enhanced Drawings, Figures A-53 to A-56",
+     "note": "Read the drawings: TLV755P top layer has a small ground copper block round the SOT-23 with via fields beside the package (about 29 vias counted), tied to internal and bottom ground copper."
+    }
+   ],
+   "origin": "research:block-linear-regulator-2",
+   "level": "topology",
+   "maturity": "verified",
+   "envelope": {
+    "tab_net_kind": {
+     "in": [
+      "none"
+     ]
+    },
+    "pdiss_w": {
+     "min": 0,
+     "max": 0.4
+    }
+   },
+   "_path": "research/records/linear-regulator-no-tab-sot23-lead-copper-vias.yaml",
+   "_workspace": true
+  },
+  {
+   "id": "series-voltage-reference-orderable-number-is-the-spec",
+   "classes": [
+    "sourcing"
+   ],
+   "applies": {
+    "topologies": [
+     "series-voltage-reference"
+    ],
+    "packages": [],
+    "interfaces": [],
+    "parts": []
+   },
+   "rule": {
+    "identity": "a reference's accuracy, tempco, output-cap stability range and drive belong to the FULL orderable number at a named datasheet revision - not to the base part number, the footprint or the pinout",
+    "bom_line": "carry the full orderable number (grade letter included) and the datasheet revision the budget was taken from",
+    "substitute_check": "a footprint- and pinout-identical alternate is a new part: re-check accuracy, tempco box, output-cap window and source current before accepting it",
+    "enforced_by": null
+   },
+   "prose": "Nothing printed on the footprint tells two references apart. TI SBVS032K p2 Device Comparison Table: one base name per voltage, two orderable parts - REF3025AIDBZR (REF30: +/-0.2 pct, 75 ppm/C max -40 to +125 C, 42 uA) and REF3025EAIDBZR (REF30E: +/-0.1 pct, 15 ppm/C, 27 uA) - the only difference in the ordering code is the E; p28 shows they are told apart on the reel only by the marking (R30C vs 30EEC) and differ even in lead finish (NIPDAUAG vs SN). The spec also moves with the document: p27 revision history, Rev J to Rev K (Dec 2025), \"Updated REF30E specifications to meet performance at release to market\" - a budget taken from a preview revision is not the shipping part. Across vendors the same holds: Microchip MCP1525 (DS21653C p1, p8) is a 2.5 V reference in SOT-23-3 with the SAME pin order as REF30 (p3 of SBVS032K: 1 IN, 2 OUT, 3 GND; MCP1525: 1 VIN, 2 VOUT, 3 VSS) but +/-1 pct initial accuracy - five times REF30's. So pinout and footprint compatibility is a fit check, not a spec check, and a BOM line without the full orderable number cannot be audited against the error budget.\n",
+   "sources": [
+    {
+     "file": "research/sources/ref30.pdf",
+     "page": 2,
+     "note": "Sec 4 Device Comparison Table: REF3025AIDBZR (REF30 column) and REF3025EAIDBZR (REF30E column) both 2.5 V; Specification comparison table: REF30 +/-0.2 pct, 75/65/50 ppm/C max over -40..125 / -40..85 / 0..70 C, IQ 42 uA; REF30E +/-0.1 pct, 15/20/15 ppm/C, IQ 27 uA"
+    },
+    {
+     "file": "research/sources/ref30.pdf",
+     "page": 28,
+     "note": "Package Option Addendum (dated 11-Jul-2026): REF3025AIDBZR marking R30C, lead finish NIPDAUAG; REF3025EAIDBZR marking 30EEC, lead finish SN; both SOT-23 (DBZ) 3 pins, MSL Level-1-260C-UNLIM, -40 to 125 C"
+    },
+    {
+     "file": "research/sources/ref30.pdf",
+     "page": 27,
+     "note": "Sec 10 Revision History: Rev J (July 2025) added preview REF30E; Rev K (Dec 2025) 'Updated REF30E specifications to meet performance at release to market', deleted 'Product Preview' tag on REF30E orderables"
+    },
+    {
+     "file": "research/sources/ref30.pdf",
+     "page": 3,
+     "note": "Fig 5-1 DBZ 3-pin SOT-23 top view and Table 5-1: pin 1 IN, pin 2 OUT, pin 3 GND"
+    },
+    {
+     "file": "research/sources/21653c.pdf",
+     "page": 1,
+     "note": "MCP1525/41 front page: initial accuracy +/-1 pct max, 50 ppm/C max, +/-2 mA output drive, SOT-23-3 package drawing with VIN pin 1, VOUT pin 2, VSS pin 3"
+    },
+    {
+     "file": "research/sources/21653c.pdf",
+     "page": 8,
+     "note": "Table 3-1 pin function table: SOT-23-3 pin 1 VIN, pin 2 VOUT, pin 3 VSS (TO-92 order is reversed: 3 VIN, 2 VOUT, 1 VSS)"
+    }
+   ],
+   "origin": "research:block-series-voltage-reference-1",
+   "level": "principle",
+   "maturity": "verified",
+   "envelope": null,
+   "_path": "research/records/series-voltage-reference-orderable-number-is-the-spec.yaml",
+   "_workspace": true
+  },
+  {
+   "id": "series-voltage-reference-solder-shift-in-0p2-budget",
+   "classes": [
+    "sourcing"
+   ],
+   "applies": {
+    "topologies": [
+     "series-voltage-reference"
+    ],
+    "packages": [
+     "SOT-23-3"
+    ],
+    "interfaces": [],
+    "parts": []
+   },
+   "rule": {
+    "budget_line": "at a 0.1-1 pct initial-accuracy requirement, carry assembly (solder/board-stress) shift as its own error-budget line - do not fold it into the datasheet initial accuracy",
+    "size_basis": "REF30E SOT-23-3 solder-shift histogram reaches 0.08-0.10 pct; plain REF30 has no published solder-shift data",
+    "placement": "keep a SOT-23-3 reference away from board edges, screw holes and large components",
+    "enforced_by": null
+   },
+   "prose": "Datasheet initial accuracy is measured before the part is soldered. TI SBVS032K p12 Fig 6-15 Solder Shift Histogram (REF30E typicals, REF3050E): shift spreads from about -0.02 to +0.10 pct, with roughly 28 pct of units in the 0.04-0.06 bin and about 9 pct in 0.08-0.10 - as large as the whole REF30E +/-0.1 pct grade and up to half of a 0.2 pct budget. The plain REF30 typical-characteristics section (pp 15-18) shows no solder-shift figure, so the shift of the 0.2 pct grade is unpublished. Microchip DS21653C p9 Sec 4.1.4: PCB mechanical stress shifts the output, SOT-23-3 is more prone to assembly stress than TO-92, mount in low-stress areas away from edges, screw holes and large components. Disagreement: the library record series-voltage-reference-solder-shift-and-grade says a design at about 0.1 pct or looser absorbs solder shift as a minor term; this source puts the shift at 40-50 pct of a 0.2 pct budget, so at 0.2 pct it is not minor unless the design is ratiometric (as this slot's ADC and thresholds are) or calibrated after assembly.\n",
+   "sources": [
+    {
+     "file": "research/sources/ref30.pdf",
+     "page": 12,
+     "note": "Fig 6-15 Solder Shift Histogram in REF30E typical characteristics (REF3050E): population bins approx -0.02..0 22 pct, 0..0.02 22 pct, 0.02..0.04 16 pct, 0.04..0.06 28 pct, 0.06..0.08 3 pct, 0.08..0.10 9 pct"
+    },
+    {
+     "file": "research/sources/ref30.pdf",
+     "page": 1,
+     "note": "Features: REF30E initial accuracy +/-0.1 pct, 15 ppm/C; REF30 +/-0.2 pct, 75 ppm/C; 'REF30E is drop-in replacement of REF30'; both SOT-23-3"
+    },
+    {
+     "file": "research/sources/ref30.pdf",
+     "page": 15,
+     "note": "Sec 6.8 Typical Characteristics REF30: Figs 6-30 to 6-52 cover temperature drift, output vs temperature, load and line regulation, IQ, PSRR, transients, noise and long-term stability; no solder-shift histogram for the REF30 (non-E) grade on pp 15-18"
+    },
+    {
+     "file": "research/sources/21653c.pdf",
+     "page": 9,
+     "note": "Sec 4.1.4 Printed Circuit Board Layout Considerations: mechanical stress from the PCB shifts the output voltage; SOT-23-3 is more prone to assembly stress than TO-92; mount in low-stress areas away from board edges, screw holes and large components"
+    }
+   ],
+   "origin": "research:block-series-voltage-reference-1",
+   "level": "topology",
+   "maturity": "verified",
+   "envelope": {
+    "initial_accuracy_max_pct": {
+     "min": 0.1,
+     "max": 1.0
+    }
+   },
+   "_path": "research/records/series-voltage-reference-solder-shift-in-0p2-budget.yaml",
+   "_workspace": true
+  },
+  {
+   "id": "series-voltage-reference-sot23-0p2-class-grade-ladder",
+   "classes": [
+    "sourcing"
+   ],
+   "applies": {
+    "topologies": [
+     "series-voltage-reference"
+    ],
+    "packages": [
+     "SOT-23-3"
+    ],
+    "interfaces": [],
+    "parts": []
+   },
+   "rule": {
+    "ladder_2v5_sot23_3": "same footprint and pin order: REF30E +/-0.1 pct 15 ppm/C; REF30 +/-0.2 pct 75 ppm/C; MCP1525 +/-1 pct 50 ppm/C",
+    "at_0p2_pct_requirement": "REF3025AIDBZR meets it at the limit with no margin; REF3025EAIDBZR halves it; a 1 pct lookalike breaks it five-fold",
+    "not_monotonic": "the better grade is not better on every row - REF30E long-term stability 40 ppm typ (0-1000 h) vs REF30 24 ppm typ; REF30 tempco 75 ppm/C max vs MCP1525 50 ppm/C max",
+    "enforced_by": null
+   },
+   "prose": "In the 2.5 V SOT-23-3 class the parts that drop onto one footprint span a ten-to-one accuracy ladder. TI SBVS032K p8: REF3025 output 2.495 / 2.5 / 2.505 V, initial accuracy 0.2 pct max; p9: drift 75 ppm/C max -40 to +125 C (65 to +85 C, 50 over 0-70 C, box method), thermal hysteresis 25 typ / 100 ppm max, long-term stability 24 ppm typ 0-1000 h. p5/p7: REF3025E 2.4975 to 2.5025 V (+/-0.1 pct), 15 ppm/C max -40 to +125 C, but long-term stability 40 ppm typ 0-1000 h - the enhanced grade is not better on every row. Microchip DS21653C p2: MCP1525 2.475 / 2.5 / 2.525 V (+/-1 pct), 50 ppm/C max -40 to +85 C, hysteresis 115 ppm typ - a lower tempco than REF30 at five times the initial error. For a 0.2 pct requirement (this slot) the plain REF3025 sits exactly on the limit, so it is acceptable only where the design is ratiometric or calibrated; the E grade gives 2x margin; a 1 pct part never fits. Compare row by row with the full orderable number - the ladder is ordered by initial accuracy only, and the tempco and long-term rows reorder it.\n",
+   "sources": [
+    {
+     "file": "research/sources/ref30.pdf",
+     "page": 8,
+     "note": "Sec 6.6 REF30 electrical table, REF3025 (2.5V) block: VOUT 2.495 min / 2.5 typ / 2.505 max V, initial accuracy 0.2 pct max, noise 28 uVpp 10 Hz-1 kHz, line regulation 120/325 uV/V"
+    },
+    {
+     "file": "research/sources/ref30.pdf",
+     "page": 9,
+     "note": "Sec 6.6 REF30xx continued: dVOUT/dT 20/50 (0-70 C), 28/60 (-30..85), 30/65 (-40..85), 35/75 (-40..125) ppm/C typ/max (box method, note 2); load regulation 3/100 ppm 0-25 mA; thermal hysteresis 25 typ / 100 max ppm; long-term stability 24 ppm (0-1000 h), 15 ppm (1000-2000 h); dropout 1 typ / 50 max mV; IQ 42/50 uA"
+    },
+    {
+     "file": "research/sources/ref30.pdf",
+     "page": 5,
+     "note": "Sec 6.5 REF30E table, REF3025E (2.5V) block: VOUT 2.4975 / 2.5 / 2.5025 V, initial accuracy -0.1 / +0.1 pct; conditions VIN = VOUT + 300 mV, CIN 0.1 uF, COUT 1 uF"
+    },
+    {
+     "file": "research/sources/ref30.pdf",
+     "page": 7,
+     "note": "Sec 6.5 REF30xxE continued: dVOUT/dT 5/15 (0-70), 6/20 (-40..85), 5/15 (-40..125) ppm/C typ/max; long-term stability 40 ppm (0-1000 h), 15 ppm (1000-2000 h) typ"
+    },
+    {
+     "file": "research/sources/21653c.pdf",
+     "page": 2,
+     "note": "DC Electrical Specifications: MCP1525 VOUT 2.475 / 2.5 / 2.525 V; output voltage drift 27 typ / 50 max ppm/C -40..85 C (box method, note 1); output voltage hysteresis 115 ppm typ; long-term stability 2 ppm/hr typ at 125 C"
+    }
+   ],
+   "origin": "research:block-series-voltage-reference-1",
+   "level": "topology",
+   "maturity": "verified",
+   "envelope": {
+    "initial_accuracy_max_pct": {
+     "min": 0.1,
+     "max": 1.0
+    }
+   },
+   "_path": "research/records/series-voltage-reference-sot23-0p2-class-grade-ladder.yaml",
+   "_workspace": true
+  },
+  {
+   "id": "usb-constraints-emission",
+   "classes": [
+    "constraints-emission"
+   ],
+   "applies": {
+    "topologies": [],
+    "packages": [],
+    "interfaces": [
+     "usb"
+    ],
+    "parts": []
+   },
+   "rule": {
+    "enforced_by": null,
+    "diff_pairs": "one entry for D+/D-: impedance_ohm 90 (81-99 accepted), max_skew_mm (TI table 1.27, board 2), via count capped and equal per leg, no stubs, no test points",
+    "high_speed": "D+ and D- marked high_speed / route_critical so the router keeps them on L1 over the L2 GND plane",
+    "placement_connector_group": "J101, the ESD array and its 100 nF VBUS cap as one group anchored on the receptacle",
+    "placement_module_group": "series R footprints (and NC caps to GND) as one group anchored on the module USB pins",
+    "keepouts": "spacing to periodic/switching nets (50 mil) and to other signals (30 mil); USB kept away from the antenna end",
+    "bom": "series R (22/33 ohm start) and NC caps are schematic content, in the BOM, before placement"
+   },
+   "prose": "What a USB device interface must hand the pipeline. (1) A diff_pairs entry for D+/D- with impedance 90 ohm +/-10% (Espressif printed p30; TI Table A-1 p16 81-99 ohm), a skew limit, equal via count, 0 stubs, 0 test points (TI p16, p12). TI's within-pair skew is 50 mil (1.27 mm); this board's constraint is 2 mm. Emit the tighter number when routing allows; otherwise the full-speed timing argument in usb-fs-pair-90ohm-symmetric-no-stubs applies. (2) high_speed / route_critical on both nets, so the router holds them over the continuous GND reference (Espressif printed p30). (3) Two placement groups the annealer will not find: the connector group (receptacle plus ESD array plus its VBUS 100 nF), because ST and TI both say ESD goes as close as possible to the connector (USBLC6-2 p6, SPRAAR7J p15); and the module group (series resistors and reserved caps to ground) anchored on GPIO19/GPIO20, because Espressif places them close to the chip (printed p19). (4) Keepouts: 50 mil from periodic/switching nets and 30 mil from other signals (TI p16), and the USB port away from the antenna (Espressif printed p28). (5) The series R and NC caps are schematic and BOM lines, reserved before layout.",
+   "sources": [
+    {
+     "file": "research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf",
+     "page": 33,
+     "section": "Sec 1.4.8 USB (printed p30)",
+     "note": "Read: R/C footprints near the chip; differential pair, parallel, equal length, 90 ohm +/-10%; few vias with ground return vias; continuous ground reference; ground copper around the traces."
+    },
+    {
+     "file": "research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf",
+     "page": 22,
+     "section": "Sec 1.3.13 USB, Fig 10 (printed p19)",
+     "note": "Read: GPIO19/GPIO20 are D-/D+; reserve series resistors (22/33 ohm initial) and capacitors to ground (unpopulated) close to the chip."
+    },
+    {
+     "file": "research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf",
+     "page": 31,
+     "section": "End of Sec 1.4.4 (printed p28)",
+     "note": "Read: USB port and lines as far away from the antenna as possible."
+    },
+    {
+     "file": "research/sources/spraar7j.pdf",
+     "page": 16,
+     "section": "Appendix A, Table A-1",
+     "note": "Read the USB2.0 rows: 81/90/99 ohm, skew 50 mil max, 0 stubs, max 4 vias, 0 test points, 50 mil to clock/periodic signals, 30 mil to other signals."
+    },
+    {
+     "file": "research/sources/usblc6-2.pdf",
+     "page": 6,
+     "section": "Sec 2.3, note",
+     "note": "Read the note: put the protection device as close as possible to the disturbance source, generally the connector."
+    }
+   ],
+   "origin": "research:interface-usb-1",
+   "level": "principle",
+   "maturity": "verified",
+   "envelope": null,
+   "_path": "research/records/usb-constraints-emission.yaml",
+   "_workspace": true
+  },
+  {
+   "id": "usb-esd-array-at-connector-short-ground",
+   "classes": [
+    "esd"
+   ],
+   "applies": {
+    "topologies": [],
+    "packages": [],
+    "interfaces": [
+     "usb"
+    ],
+    "parts": []
+   },
+   "rule": {
+    "enforced_by": null,
+    "placement": "ESD array as close as possible to the receptacle, before any other part on D+/D-/VBUS",
+    "routing": "flow-through: the pair passes straight across the array pads, no stubs or bends",
+    "strike_return": "array GND pin to the GND plane and VBUS track to the array VCC pin as short as possible (vias at the pad)",
+    "vbus_cap": "100 nF from the array VBUS pin to GND at the pin (ST Fig 17)",
+    "power_entry": "ESD diode also at the main power entrance"
+   },
+   "prose": "ST USBLC6-2 printed p4 (Sec 2.2) sizes the cost of bad layout: with 10 mm x 0.5 mm tracks from line to I/O pin and from GND pin to the plane (about 6 nH each), an IEC 61000-4-2 8 kV contact strike (24 A, 1 ns rise) adds L dI/dt = 144 V per track, so the clamp seen by the line goes from +31.2 V to +319.2 V. p5 Fig 5 shows L_I/O, L_VBUS and L_GND in the strike path. p6 Sec 2.3: the tracks data line to I/O pin, VCC to VBUS pin and GND plane to GND pin must be as short as possible; Fig 6 contrasts a stub-tapped layout (unsuitable) with the line routed straight through the pads (optimized); note: put the device as close as possible to the disturbance source, generally the connector. p11 Fig 17: D+in/D-in from the connector, D+out/D-out to the transceiver, 100 nF CBUS at the VBUS pin. p9 Fig 13 places USBLC6-2 between the USB connector and the transceiver, series Rs on the transceiver side. TI SPRAAR7J p14-p15 (Sec 3.13/3.14) agrees: pick flow-through parts, place ESD as close as possible to the connector, keep the ESD-to-connector routing short. Espressif printed p5 and p22 put an ESD diode at the main power entrance as well. Author reading: on this board the order along the pair is J101, ESD array, series R footprints, module; the array's GND pad gets its own via to L2.",
+   "sources": [
+    {
+     "file": "research/sources/usblc6-2.pdf",
+     "page": 4,
+     "section": "Sec 2.2 Surge protection application example",
+     "note": "Read the worked example: 10 mm x 0.5 mm tracks about 6 nH; IEC 61000-4-2 level 4, 8 kV, Ip 24 A, tr 1 ns; L dI/dt = 144 V per track; VCL+ 31.2 V becomes 319.2 V with parasitics."
+    },
+    {
+     "file": "research/sources/usblc6-2.pdf",
+     "page": 5,
+     "section": "Fig 5 ESD behavior: parasitic phenomena due to unsuitable layout",
+     "note": "Read the figure: L_I/O, L_VBUS and L_GND in series with the clamp; VCL+ = VTRANSIL + VF + L_I/O dI/dt + L_GND dI/dt."
+    },
+    {
+     "file": "research/sources/usblc6-2.pdf",
+     "page": 6,
+     "section": "Sec 2.3 How to ensure good ESD protection, Fig 6",
+     "note": "Read: data line to I/O pin, VCC to VBUS pin, GND plane to GND pin tracks as short as possible; Fig 6 unsuitable (stub) vs optimized (through the pad) layout; note: device as close as possible to the disturbance source, generally the connector."
+    },
+    {
+     "file": "research/sources/usblc6-2.pdf",
+     "page": 11,
+     "section": "Fig 17 USBLC6-2 PCB layout considerations",
+     "note": "Read the figure: D+in/D-in and GND on one side, D+out/D-out and VBUS on the other, CBUS = 100 nF at the VBUS pin."
+    },
+    {
+     "file": "research/sources/usblc6-2.pdf",
+     "page": 8,
+     "section": "Application text, p8",
+     "note": "Read: USBLC6-2 suits USB2 data lines up to 480 Mbit/s and filters GSM 900 MHz; covers the full-speed pair on this board."
+    },
+    {
+     "file": "research/sources/usblc6-2.pdf",
+     "page": 9,
+     "section": "Sec 2.5 Fig 13 USB 2.0 port application diagram",
+     "note": "Read: USBLC6-2SC6 between the USB connector and the device transceiver on VBUS/D+/D-, series Rs on the transceiver side; FS mode row in the SW table."
+    },
+    {
+     "file": "research/sources/spraar7j.pdf",
+     "page": 15,
+     "section": "Sec 3.14 ESD/EMI Layout Rules",
+     "note": "Read: ESD/EMI devices as close as possible to the connector; keep the routing of AC caps + CMF + ESD as short and close to the connector as possible."
+    },
+    {
+     "file": "research/sources/spraar7j.pdf",
+     "page": 14,
+     "section": "Sec 3.13 ESD/EMI Considerations, Fig 3-11",
+     "note": "Read: choose ESD parts that permit flow-through routing of the pair; Fig 3-11 shows the pair passing through the array without bends."
+    },
+    {
+     "file": "research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf",
+     "page": 8,
+     "section": "Sec 1.3.2 Power Supply (printed p5)",
+     "note": "Read: add an ESD protection diode and at least 10 uF at the main power entrance."
+    }
+   ],
+   "origin": "research:interface-usb-1",
+   "level": "topology",
+   "maturity": "verified",
+   "envelope": {
+    "impedance_ohm": {
+     "min": 81,
+     "max": 99
+    }
+   },
+   "_path": "research/records/usb-esd-array-at-connector-short-ground.yaml",
+   "_workspace": true
+  },
+  {
+   "id": "usb-fs-pair-90ohm-symmetric-no-stubs",
+   "classes": [
+    "diff-pair"
+   ],
+   "applies": {
+    "topologies": [],
+    "packages": [],
+    "interfaces": [
+     "usb"
+    ],
+    "parts": []
+   },
+   "rule": {
+    "enforced_by": null,
+    "impedance": "90 ohm differential, +/-10% (81-99 ohm)",
+    "geometry": "D+ and D- routed together, parallel, equal length; break-out from the package short",
+    "stubs": "0 stubs and 0 test points on the pair",
+    "vias": "minimize; equal count on each leg, at most 4 per USB2.0 trace (TI table)",
+    "series_parts": "series resistor footprints (22/33 ohm start value) placed close to the chip, laid symmetrically on both legs, 0402 preferred"
+   },
+   "prose": "ESP32-S3 USB layout (Espressif printed p30, Sec 1.4.8): route the pair as a differential pair, parallel and equal length, at 90 ohm differential impedance with +/-10% tolerance; minimize via transitions. Espressif printed p19 (Fig 10, USB RC schematic) reserves series resistors on D+ and D- (initial 22/33 ohm) and unpopulated capacitors to ground, all close to the chip, so the pair carries two series pads by design. TI SPRAAR7J agrees and adds the discontinuity rules: Table A-1 (p16) for USB2.0 PHYs gives 81/90/99 ohm differential, 45 ohm single-ended, max 50 mil skew within the pair, 0 stubs, 0 test points, max 4 vias per trace, 4000 typ / 12000 max mil length; Sec 3.3 (p10) keeps the pair symmetric with deviations only at package escape and connector pins; Sec 3.9 (p12) equal via count on each member; Sec 3.10 (p12) SMDs on the pair 0603 max, 0402 preferred, placed symmetrically (Fig 3-8 shows the staggered and pinched placements as wrong). Disagreement recorded: TI's 50 mil (1.27 mm) skew is tighter than this board's max_skew_mm of 2. Author reasoning, on no cited page: at full speed (12 Mbit/s, about 83 ns per bit) 2 mm of skew is about 13 ps, so the TI figure, set for HS-capable PHYs, is margin rather than a full-speed limit. On a WROOM module the chip sits inside the can, so \"close to the chip\" becomes close to the module's GPIO19/GPIO20 pads (author reading).",
+   "sources": [
+    {
+     "file": "research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf",
+     "page": 33,
+     "section": "Sec 1.4.8 USB (printed p30)",
+     "note": "Read the USB layout bullets: reserve R and C footprints on the USB traces near the chip; route as differential pair, parallel, equal length, 90 ohm differential impedance with +/-10% tolerance; minimize via transitions."
+    },
+    {
+     "file": "research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf",
+     "page": 22,
+     "section": "Sec 1.3.13 USB, Fig 10 ESP32-S3 USB RC Schematic (printed p19)",
+     "note": "Read: GPIO19 = USB D-, GPIO20 = USB D+; reserve series resistors (initial 22/33 ohm) and capacitors to ground (initially unpopulated) close to the chip; Fig 10 draws R in series on USB_DP/USB_DM with the C to GND on the connector side."
+    },
+    {
+     "file": "research/sources/spraar7j.pdf",
+     "page": 16,
+     "section": "Appendix A, Table A-1 AM335x/AM437x/AMIC1xx",
+     "note": "Read the USB2.0 rows: tracelength 4000 typ / 12000 max mil; skew within pair 50 mil max; DP/DM differential impedance 81/90/99 ohm; common-mode 40.5/45/49.5 ohm; 0 stubs; max 4 vias per trace; 0 test points."
+    },
+    {
+     "file": "research/sources/spraar7j.pdf",
+     "page": 10,
+     "section": "Sec 3.3 Symmetry in the Differential Pairs, Fig 3-3",
+     "note": "Read: route pairs symmetrically and parallel; deviations only at package escape and connector pins, kept short; break-out within 0.25 in of the package; Fig 3-3 shows the asymmetric jogs as wrong."
+    },
+    {
+     "file": "research/sources/spraar7j.pdf",
+     "page": 12,
+     "section": "Sec 3.9 Equalize Via Count, Sec 3.10 SMD Pad Discontinuity, Fig 3-8",
+     "note": "Read: equal via count on each member, equally spaced; SMDs on the pair max 0603, 0402 strongly recommended, placed symmetrically; Fig 3-8 marks staggered and pinched part placement wrong and the symmetric side-by-side placement correct."
+    }
+   ],
+   "origin": "research:interface-usb-1",
+   "level": "topology",
+   "maturity": "verified",
+   "envelope": {
+    "impedance_ohm": {
+     "min": 81,
+     "max": 99
+    }
+   },
+   "_path": "research/records/usb-fs-pair-90ohm-symmetric-no-stubs.yaml",
+   "_workspace": true
+  },
+  {
+   "id": "usb-pair-aggressor-and-antenna-separation",
+   "classes": [
+    "emi"
+   ],
+   "applies": {
+    "topologies": [],
+    "packages": [],
+    "interfaces": [
+     "usb"
+    ],
+    "parts": []
+   },
+   "rule": {
+    "enforced_by": null,
+    "aggressors": "not under or near switching regulators, magnetics, crystals, oscillators or clock nets",
+    "periodic_spacing": "at least 50 mil from clock or periodic signal traces",
+    "other_spacing": "at least 30 mil to any other signal; 5W rule",
+    "antenna": "USB port and traces as far from the module antenna as possible",
+    "guard": "surround the pair with ground copper",
+    "protected_side": "unprotected (connector-side) traces kept away from protected traces"
+   },
+   "prose": "TI SPRAAR7J Sec 3.1/3.2 (p9): do not route high-speed traces under or near crystals, oscillators, clock generators, switching power regulators, mounting holes, magnetic devices or clock ICs; spacing at least 5 x trace width to other pairs, at least 30 mil keep-out to any other signal, raised to 50 mil where the pair abuts a clock or periodic signal (Fig 3-2, USB2 spacing). Table A-1 (p16) states the same 50 mil and 30 mil minimums for USB pairs. TI Sec 3.14 (p15): keep unprotected traces away from protected traces to minimize EMI coupling, i.e. nothing should couple onto the pair between the ESD array and the module. Espressif printed p28 (end of Sec 1.4.4): the USB port and its traces, vias, test points and header pins must be as far from the antenna as possible; printed p30 (Sec 1.4.8): surround the USB traces with ground copper. Author reading, on no cited page: on this board the 1.2 MHz boost switch node and its inductor are the periodic aggressor and magnetic device TI names, so the pair should not run under or beside them on any layer, and J101 should sit away from the WROOM antenna end.",
+   "sources": [
+    {
+     "file": "research/sources/spraar7j.pdf",
+     "page": 9,
+     "section": "Sec 3.1 Differential Signal Spacing, Fig 3-2, Sec 3.2 rules",
+     "note": "Read: 5W rule; minimum 30 mil keep-out to other signals; 50 mil where a clock or periodic signal abuts; Fig 3-2 USB2 spacing 30 / 6-8-6 / 50 mil; do not route under or near crystals, oscillators, clock generators, switching power regulators, mounting holes, magnetic devices."
+    },
+    {
+     "file": "research/sources/spraar7j.pdf",
+     "page": 16,
+     "section": "Table A-1",
+     "note": "Read: USB differential pair to clock or high-speed periodic signal trace spacing min 50 mil; to any other signal trace min 30 mil."
+    },
+    {
+     "file": "research/sources/spraar7j.pdf",
+     "page": 15,
+     "section": "Sec 3.14 ESD/EMI Layout Rules",
+     "note": "Read: place ESD and EMI devices as close as possible to the connector; keep unprotected traces away from protected traces to minimize EMI coupling."
+    },
+    {
+     "file": "research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf",
+     "page": 31,
+     "section": "End of Sec 1.4.4 RF design (printed p28)",
+     "note": "Read the top paragraph: the USB port, USB-to-serial chip, UART signal lines (traces, vias, test points, header pins) must be as far from the antenna as possible."
+    },
+    {
+     "file": "research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf",
+     "page": 33,
+     "section": "Sec 1.4.8 USB (printed p30)",
+     "note": "Read the last bullet: surround the USB traces with ground copper."
+    }
+   ],
+   "origin": "research:interface-usb-1",
+   "level": "topology",
+   "maturity": "verified",
+   "envelope": {
+    "impedance_ohm": {
+     "min": 81,
+     "max": 99
+    }
+   },
+   "_path": "research/records/usb-pair-aggressor-and-antenna-separation.yaml",
+   "_workspace": true
+  },
+  {
+   "id": "usb-pair-continuous-ground-reference",
+   "classes": [
+    "return-path"
+   ],
+   "applies": {
+    "topologies": [],
+    "packages": [],
+    "interfaces": [
+     "usb"
+    ],
+    "parts": []
+   },
+   "rule": {
+    "enforced_by": null,
+    "reference": "continuous GND plane under the pair from connector to module; no split or void crossing; not referenced to a power plane",
+    "layer_change": "a pair of ground return vias at each signal via transition (TI: stitching vias within 200 mil, closer is better)",
+    "void_clearance": "pair at least 1.5 x trace width from reference-plane voids; at least 90 mil from the plane edge",
+    "stackup": "4-layer: L1 signals, L2 solid GND with no traces, L3 power, L4 few signals",
+    "split_fallback": "if a split crossing is unavoidable, stitching capacitor of 1 uF or less right at the crossing"
+   },
+   "prose": "Espressif printed p30 (Sec 1.4.8): keep a continuous reference layer, ground recommended, beneath the USB traces; if vias cannot be avoided, add a pair of ground return vias at each transition point. Espressif printed p20 (Sec 1.4.1) sets the 4-layer stack for this part: L2 is GND with no signal traces so the plane stays complete. TI SPRAAR7J Sec 2.4 (p6) gives the mechanism: routing across a split or void forces the high-frequency return around it, causing radiated emission, delay, crosstalk and degraded signal integrity; TI does not recommend referencing high-speed signals to power planes. p7 Fig 2-7 keeps the pair at least 1.5 x trace width from a void, and if a split crossing cannot be avoided, a stitching capacitor of 1 uF or less is placed as close as possible to the crossing. p8 Fig 2-11: keep the same GND reference from origin to termination; when the reference layer changes, via-stitch the two GND planes with stitching vias placed symmetrically within 200 mil of the signal vias. p9 Sec 3.2: route at least 90 mil from the reference plane edge. Author reading: on this board the pair runs on L1 over the L2 GND plane from J101 to the module, so the rule reduces to no slots, no plane cut-outs and no L1-to-L4 hop without its return vias.",
+   "sources": [
+    {
+     "file": "research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf",
+     "page": 33,
+     "section": "Sec 1.4.8 USB (printed p30)",
+     "note": "Read: minimize vias, and if vias are needed add a pair of ground return vias at each transition point; keep a continuous reference layer (ground recommended) beneath the USB traces; surround the USB traces with ground copper."
+    },
+    {
+     "file": "research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf",
+     "page": 23,
+     "section": "Sec 1.4.1 General Principles of PCB Layout for the Chip (printed p20)",
+     "note": "Read the four-layer recommendation: L1 signals and components, L2 GND with no signal traces to keep a complete GND plane, L3 power, L4 few signals and no components."
+    },
+    {
+     "file": "research/sources/spraar7j.pdf",
+     "page": 6,
+     "section": "Sec 2.4 High-Speed Signal Reference Planes, Fig 2-6",
+     "note": "Read: route over a solid GND plane, not across a split or void; no reference to power planes; crossing a void forces the return around it - radiated emission, delay, crosstalk, degraded SI. Fig 2-6 shows a pair over a plane void as wrong."
+    },
+    {
+     "file": "research/sources/spraar7j.pdf",
+     "page": 7,
+     "section": "Fig 2-7 Correct Plane Void Routing, Fig 2-8",
+     "note": "Read: Fig 2-7 routes the pair around the void with clearance n >= 1.5 x trace width; text: if a split crossing is unavoidable, stitching capacitors of 1 uF or lower as close as possible to the crossing; Fig 2-8 split crossing marked wrong."
+    },
+    {
+     "file": "research/sources/spraar7j.pdf",
+     "page": 8,
+     "section": "Fig 2-11 Stitching Vias",
+     "note": "Read: keep the same GND reference from origin to termination; otherwise via-stitch both GND planes, stitching vias symmetric and within 200 mil center-to-center of the signal transition vias (Fig 2-11 dimensions)."
+    },
+    {
+     "file": "research/sources/spraar7j.pdf",
+     "page": 9,
+     "section": "Sec 3.2 High-Speed Differential Signal Rules",
+     "note": "Read the bullets: route at least 90 mil from the reference plane edge; at least 1.5 W from voids in the reference plane; prefer an outer layer with an adjacent GND layer."
+    }
+   ],
+   "origin": "research:interface-usb-1",
+   "level": "topology",
+   "maturity": "verified",
+   "envelope": {
+    "impedance_ohm": {
+     "min": 81,
+     "max": 99
+    }
+   },
+   "_path": "research/records/usb-pair-continuous-ground-reference.yaml",
+   "_workspace": true
+  },
+  {
+   "id": "usb-vbus-entry-and-module-rail-decoupling",
+   "classes": [
+    "decoupling"
+   ],
+   "applies": {
+    "topologies": [],
+    "packages": [],
+    "interfaces": [
+     "usb"
+    ],
+    "parts": []
+   },
+   "rule": {
+    "enforced_by": null,
+    "entry": "at least 10 uF plus an ESD diode where the supply enters the board",
+    "chip_rail": "10 uF before the rail enters the chip, with 0.1 uF or 1 uF in parallel; 0.1 uF close to each digital supply pin",
+    "esd_vbus_pin": "100 nF at the ESD array VBUS pin",
+    "return": "ground via close to each decoupling cap's ground pad; at least two vias where main power changes layer",
+    "attach_limit": "VBUS-side capacitance also bounded by the USB attach limit (see buck-upstream-inrush-limit)"
+   },
+   "prose": "Espressif printed p5 (Sec 1.3.2): add an ESD protection diode and at least 10 uF at the main power entrance, where the external supply enters the PCB, and 0.1 uF close to the digital supply pins; Fig 1 draws the 10 uF and the diode on VDD33 at the entry. Printed p22 (Sec 1.4.2, Fig 12, four-layer power): 10 uF before the power trace enters the chip, 0.1 uF or 1 uF in parallel; decoupling at the other power pins with a ground via close to each capacitor's ground pad for a short return; power traces surrounded by ground copper; at least two vias where main power traces change layer; ESD diodes close to the power input. ST USBLC6-2 p11 Fig 17 puts 100 nF from the array's VBUS pin to GND at the pin. Application delta for a USB-powered board, author reading: when VBUS is itself the main power entrance, Espressif's 10 uF floor meets the USB 2.0 attach ceiling of 10 uF carried by buck-upstream-inrush-limit; that limit is not on any page cited here. This board's planned 47 uF damped bulk on VBUS exceeds it and needs a deliberate ruling.",
+   "sources": [
+    {
+     "file": "research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf",
+     "page": 8,
+     "section": "Sec 1.3.2 Power Supply, Fig 1 (printed p5)",
+     "note": "Read: ESD diode and at least 10 uF at the main power entrance; 0.1 uF close to the digital power supply pins; Fig 1 shows the 10 uF and ESD diode on VDD33 at entry."
+    },
+    {
+     "file": "research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf",
+     "page": 25,
+     "section": "Sec 1.4.2 Power Supply, four-layer, Fig 12 (printed p22)",
+     "note": "Read: ESD diodes (red circles in Fig 12) near the power input; 10 uF before the trace enters the chip plus 0.1 uF or 1 uF in parallel; caps at the other power pins with ground vias close to the cap ground pad; ground copper around power traces; at least two vias for layer changes of main power."
+    },
+    {
+     "file": "research/sources/usblc6-2.pdf",
+     "page": 11,
+     "section": "Fig 17 USBLC6-2 PCB layout considerations",
+     "note": "Read the figure: CBUS = 100 nF placed at the VBUS pin of the array to GND."
+    }
+   ],
+   "origin": "research:interface-usb-1",
+   "level": "topology",
+   "maturity": "verified",
+   "envelope": {
+    "impedance_ohm": {
+     "min": 81,
+     "max": 99
+    }
+   },
+   "_path": "research/records/usb-vbus-entry-and-module-rail-decoupling.yaml",
+   "_workspace": true
+  }
+ ],
+ "workspace_records": [
+  "boost-constraints-emission",
+  "boost-enable-softstart-sequencing",
+  "boost-fb-divider-compensation",
+  "boost-io-capacitors-dc-bias",
+  "boost-no-disconnect-inrush",
+  "boost-output-hot-loop",
+  "boost-output-loop-placement",
+  "boost-power-control-ground-join",
+  "boost-rectifier-selection-thermal",
+  "boost-switch-current-selection",
+  "linear-regulator-ceramic-stable-io-caps",
+  "linear-regulator-lp2985-low-noise-cap-set",
+  "linear-regulator-no-tab-sot23-lead-copper-vias",
+  "series-voltage-reference-orderable-number-is-the-spec",
+  "series-voltage-reference-solder-shift-in-0p2-budget",
+  "series-voltage-reference-sot23-0p2-class-grade-ladder",
+  "usb-constraints-emission",
+  "usb-esd-array-at-connector-short-ground",
+  "usb-fs-pair-90ohm-symmetric-no-stubs",
+  "usb-pair-aggressor-and-antenna-separation",
+  "usb-pair-continuous-ground-reference",
+  "usb-vbus-entry-and-module-rail-decoupling"
+ ],
+ "prompt_block": "KNOWLEDGE RECORDS (deterministic retrieval; keys: {\"interfaces\": [\"usb\"], \"topologies\": [\"boost\", \"inamp\", \"linear-regulator\", \"mcu\", \"series-voltage-reference\"]}). Treat rules as constraints; cite the record id when you apply or overrule one; the tag is level/maturity (draft = unreviewed):\n- boost-constraints-emission [constraints-emission] (principle/verified, workspace)\n  What a boost block must emit into constraints.json so P6/P7 and the checkers see the facts the layout depends on. (1) A placement group anchored on the IC whose first members are the rectifier and C_OUT (the output hot loop, TPS61085 p19), then the inductor, C_IN and the IN-pin bypass, locked before the annealer runs. (2) Route-critical facts: wide short main-path and power-ground traces, the SW island kept minimal, the FB sense from VOUT routed on the control side, the control parts returned to the IC GND (p19). (3) Power entries on BOTH sides: the input rail carries IIN = VOUT*IOUT/(VIN*eta), several times the output current at high step-up (AN2085 p3 eq 1), and the inductor/switch/rectifier path carries the peak ISW. (4) Thermal entries for the IC and separately for the rectifier (PD = IF*VF, TPS61085 p11). (5) A blocks entry ({topology: boost}) so knowledge retrieval keys on it.\n  rule: placement_group=IC anchor + rectifier + C_OUT (first), L, C_IN, IN bypass power_entry_current=input current = VOUT * IOUT / (VIN_min * eta), not IOUT thermal_entries=IC and rectifier (PD = IF * VF) separately\n  source: research/sources/tps61085.pdf p.19; research/sources/00002085a.pdf p.3; research/sources/tps61085.pdf p.11\n- boost-enable-softstart-sequencing [sequencing] (principle/verified, workspace)\n  Before adding sequencing parts, read what the boost IC already does. EN starts and stops SWITCHING; it does not remove VOUT, because a diode boost passes VIN through L and the rectifier when disabled (AN2085 p6) - so a boost rail cannot be sequenced OFF with EN alone, and a downstream part that must stay unpowered needs a load switch. Soft-start: the TPS61085 charges C_SS at 10 uA and ramps the peak inductor current limit from zero to full between about 0.3 V and 0.8 V on SS; 100 nF is usually sufficient, and pulling EN low discharges C_SS so every re-enable restarts the ramp (p8). The same page lists the other built-in behaviours: undervoltage lockout (switching stops below about 2.2 V input), thermal shutdown at 150 C with restart after cooling, and an overvoltage prevention that stops switching when FB rises a few percent above its reference. Consequences for the rail order: the boost output sits at about VIN minus a diode drop from the moment the source is applied, rises to regulation at the soft-start rate after EN, and falls back to that level - not to zero - on disable or UVLO.\n  rule: en_low_means=switching stops, VOUT still fed from VIN through L and D softstart=SS cap sets the ramp of the current limit; EN low resets it uvlo=part holds off below its UVLO threshold\n  source: research/sources/tps61085.pdf p.8; research/sources/00002085a.pdf p.6\n- boost-fb-divider-compensation [feedback] (topology/verified, workspace)\n  Set VOUT with R_top = R_bot*(VOUT/VFB - 1). Divider current: at least 100 x the FB input bias current to hold the bias error under 1% (SLVA372D p5); the TPS61085 datasheet asks for at least 50 uA (R2 around 18 kohm, about 70 uA) (p12). Microchip shows the opposite trade for the MCP1661 input: megohm dividers (1.05 M / 120 k for 12 V) cut no-load and shutdown current but raise noise and error; low values are more accurate and quieter at a power cost (AN2085 p4). The two vendors disagree on the default only because their goals differ; pick by whether battery idle current or accuracy/noise matters. Route the sense from the VOUT pour (at C_OUT) to the divider as a separate trace, and keep the divider, COMP network and soft-start cap on the control side of the IC away from SW (TPS61085 Fig 22 p19: dashed FB sense from VOUT to the divider below the IC). Current-mode parts with an external COMP pin need the R/C from the datasheet: TPS61085 standard 13 k / 3.3 nF, Table 5 gives 51 k / 1.1 nF for 1.2 MHz, 3.3 uH, 5 V in, 12 V out, with Rcomp under 120 k and Ccomp over 820 pF (p12). Re-check compensation whenever L or C_OUT changes.\n  rule: comp_network=per datasheet table / equation for the chosen L, fs, VOUT, VIN divider=R_top = R_bot * (VOUT/VFB - 1) divider_current_min=100 x IFB for under 1% error (TI DS floor about 50 uA) sense_point=VOUT at the output cap, routed away from SW\n  source: research/sources/slva372d.pdf p.5; research/sources/tps61085.pdf p.12; research/sources/00002085a.pdf p.4; research/sources/tps61085.pdf p.19\n- boost-io-capacitors-dc-bias [decoupling] (topology/verified, workspace)\n  Three capacitor duties in an integrated-FET boost. (1) The IC supply pin: a 1 uF ceramic bypass from IN to GND as close as possible to the pin, in addition to the 10 uF input ceramic (TPS61085 p13, Table 6: CIN 10 uF 1206 16 V, IN bypass 1 uF 0603); Fig 22 (p19) places that small cap right at the IN pin. (2) C_OUT carries the pulsed rectifier current, so the output ripple is set by charge, COUT_min = IOUT_max*D/(fs*dVOUT), plus an ESR step of ESR*(IOUT/(1-D) + dIL/2) that is why low-ESR ceramics are used (SLVA372D p6; TPS61085 p13 eq 10; AN2085 p3 eq 5). TI's design uses two 10 uF (or one 22 uF) ceramics on the output. (3) Dielectric: X5R or better, because ceramic capacitance falls with DC bias and temperature (SLVA372D p6); the output cap sits at the full output voltage, so its EFFECTIVE value at VOUT is what the ripple equation needs - choose rated voltage and case size with that in mind (the Microchip 12 V design uses a 50 V X7R 1210 for COUT, AN2085 p5). For internally compensated parts keep the datasheet's L x C_OUT ratio; for externally compensated parts a larger C_OUT is allowed if the compensation is re-tuned (SLVA372D p6).\n  rule: cout_min=IOUT_max * D / (fs * dVOUT), then derate for DC bias at VOUT dielectric=X5R or better ceramic, low ESR esr_ripple=ESR * (IOUT/(1-D) + dIL/2) ic_supply_bypass_at=IN pin to GND, as close as possible ic_supply_bypass_uf=1\n  source: research/sources/tps61085.pdf p.13; research/sources/slva372d.pdf p.6; research/sources/00002085a.pdf p.5; research/sources/tps61085.pdf p.19\n- boost-no-disconnect-inrush [inrush] (topology/verified, workspace)\n  A non-synchronous boost has no off state between input and output. With the part disabled (EN = GND) the input is bypassed through the inductor and rectifier to the output; the topology provides neither output disconnect nor output short-circuit protection (AN2085 p6). The TPS61085 block diagram shows the same path: VIN -> external L -> SW -> external Schottky -> VS, with no switch in series (p7). Consequences: (1) at attach, C_OUT (and everything on VOUT) charges from the source through L and D before the IC switches, so the source sees C_IN + C_OUT and the load as its inrush; (2) soft-start does not help - it ramps the peak inductor current limit from 0 A to full via the SS cap (10 uA into C_SS, 100 nF usually enough, TPS61085 p8), which limits switching current only; (3) a short on VOUT is a short on the source through L and D. When the source has an attach/inrush limit (a USB port) or the load must be dead in shutdown, add a series disconnect after the rectifier: TI shows a PNP (BC857C) load switch after the Schottky with Riso 10 k and Ciso 1 uF (p16 Fig 17), Microchip a PNP in the output path (AN2085 p6 Fig 6, at a small efficiency cost). Size C_OUT with the source's attach rule in view, not only ripple.\n  rule: dc_path=VIN -> L -> rectifier -> VOUT, always present disconnect_if_needed=external series switch (PNP / PMOS) after the rectifier shutdown_vout=about VIN minus one diode drop, not 0 V softstart_limits=switching current only, not the attach surge into C_OUT\n  source: research/sources/00002085a.pdf p.6; research/sources/tps61085.pdf p.7; research/sources/tps61085.pdf p.8; research/sources/tps61085.pdf p.16\n- boost-output-hot-loop [power-loop, emi] (principle/verified, workspace)\n  In a boost the discontinuous (pulsed) current is on the OUTPUT side: while the switch is on, the inductor current flows to ground through the FET; while it is off, the same current is steered through the rectifier into C_OUT. The loop that sees the current switch on and off every cycle is therefore switching FET -> rectifier -> output capacitors -> back to the FET's ground. TI states it as the most critical current path for all boost converters and draws the conclusion: the output capacitors and their traces go on the same board layer as the IC and as close as possible between the IC SW and GND terminals; a careless layout shows stability problems as well as EMI problems (TPS61085 p19). The input capacitor sits in series with the inductor, whose current is continuous, so the buck's input hot-loop rule does not transfer: in a boost it is C_OUT, not C_IN, that must be closest. The MCP1661 eval board photo (AN2085 p5 Fig 5) shows the same priority: the rectifier D1 and output cap C2 sit packed against U1 and the SW node. At P6 this is a placement group anchored on the IC with the rectifier and C_OUT as members, placed before the annealer runs.\n  rule: c_out_layer=same layer as the IC hot_loop=SW -> rectifier -> C_OUT -> PGND -> SW, shortest loop on the board\n  source: research/sources/tps61085.pdf p.19; research/sources/tps61085.pdf p.7; research/sources/00002085a.pdf p.5\n- boost-output-loop-placement [power-loop, emi] (topology/verified, workspace)\n  Placement for a monolithic (integrated-FET) boost, read from the TPS61085 layout example (p19 Fig 22). Top of the IC: the inductor bridges the VIN copper (left) to the SW copper (right); the SW copper is a small island holding only the SW pin, the inductor pad and the Schottky anode. The Schottky runs from that SW island into the VOUT pour; the output cap sits directly below the diode cathode and returns into the GND pour that wraps the PGND side of the IC, closing the output loop in a few mm on one layer. Left side: C_IN and a small IN-pin bypass between the VIN and GND pours. Below the IC: COMP R/C, soft-start cap and FB divider on their own small copper, not in the power pours; dashed traces carry the FB sense from the VOUT pour to the divider and the SS pin route. Text rules on the same page: wide short traces for the main current path and power ground; C_IN, C_OUT and L as close as possible to the IC. The Microchip MCP1661 eval boards (AN2085 p5 Fig 5) show the same shape: L1 beside U1, D1 and C2 in the output path next to the SW pad, the divider RT/RB tucked beside U1. Keep the SW island minimal - it is the dV/dt node - and keep sensitive analog off the output-loop side of the board.\n  rule: main_path_traces=wide and short, main current path and power ground placement_order=C_OUT and rectifier first, then L, then C_IN, then control parts sw_copper=only inductor pad + rectifier anode + SW pin\n  source: research/sources/tps61085.pdf p.19; research/sources/00002085a.pdf p.5\n- boost-power-control-ground-join [return-path] (topology/verified, workspace)\n  Use one ground node for power ground and a different one for control ground to minimise ground noise, and connect the two at the GND terminal of the IC (TPS61085 p19). In the layout example (Fig 22) the power pour carries C_IN, C_OUT and the PGND pin (pin 4); the COMP resistor/capacitor, the soft-start capacitor and the bottom of the FB divider sit on a separate control-ground strip below the IC that meets the power pour only near the IC, rather than returning through the output-loop copper. The reason: the output-loop current pulses flow in the power pour, and any of that voltage drop that appears between the divider bottom / COMP return and the IC's reference becomes an error injected into the control loop. On a multilayer board with a solid inner GND plane the same intent holds: return the control parts to the IC's GND pin (or a via next to it), not to a point inside the output loop's current path.\n  rule: control_ground=FB divider bottom, COMP network, soft-start cap join_point=IC GND terminal, once power_ground=C_IN, C_OUT, PGND returns\n  source: research/sources/tps61085.pdf p.19\n- boost-rectifier-selection-thermal [selection, thermal] (topology/verified, workspace)\n  Use a Schottky rectifier to reduce losses. Rating: reverse voltage above the maximum output voltage; average forward current equals the output current IOUT (all load current passes through it); peak rating above the inductor peak current / switch limit; dissipation PD = IF*VF (TPS61085 p11; SLVA372D p4; AN2085 p4 eq 6). TI notes a 2 A rated part is usually sufficient and the diode should be able to dissipate about 500 mW (TPS61085 p11, Table 4 lists 20 V 0.75-1 A parts in SOT23/SOD123/SMA); the Microchip 12 V reference design uses a 40 V 1 A SMA Schottky (MBRA140T3G) with a 50 V X7R output cap (AN2085 p5 BOM). Thermal consequence: at 0.4 A out with VF about 0.5 V, IF*VF puts about 0.2 W in the diode while the IC's own loss is switch conduction plus switching; with theta-JA around 183-189 C/W for the TPS61085 leaded packages (p4) neither part has margin for a copper-starved layout. Give the diode cathode/anode pads real copper (the VOUT pour in Fig 22, p19) and include the diode in the block's thermal budget, not only the IC.\n  rule: average_current=IF = IOUT_max dissipation=PD = IF * VF peak_current=above the inductor peak / switch limit rectifier_type=Schottky reverse_voltage=above maximum VOUT\n  source: research/sources/tps61085.pdf p.11; research/sources/slva372d.pdf p.4; research/sources/00002085a.pdf p.4; research/sources/00002085a.pdf p.5; research/sources/tps61085.pdf p.4\n- boost-switch-current-selection [selection] (topology/verified, workspace)\n  A boost IC is chosen by its switch current limit, not by its output rating. Compute at MINIMUM input voltage, where duty and switch current are highest: D = 1 - VIN_min*eta/VOUT (eta taken near 80% as a worst-case estimate; SLVA372D's p2 example uses 80%; the TPS61085 example on p10 uses 90%), dIL = VIN_min*D/(fs*L), and the deliverable output current is IOUT_max = (ILIM_min - dIL/2)*(1-D); if that is below the load, pick a part with a higher limit (SLVA372D p2-3; TPS61085 p10 eqs 1-4). The peak current that the inductor, switch and rectifier must all carry is ISW_peak = dIL/2 + IOUT/(1-D). The inductor's saturation rating must exceed ISW_peak with margin; the conservative choice is to rate it above the IC's MAXIMUM current limit (3.2 A for TPS61085) so a fault or start-up at the limit does not saturate it (TPS61085 p10). Higher L means lower ripple and more available output current, within the datasheet's recommended L range (SLVA372D p4; TPS61085 p10 gives 3-6 uH at 1.2 MHz, AN2085 p4 Table 5 gives 4.7 uH below 15 V out, 10 uH above). The equations are continuous- conduction equations (AN2085 p3). The ratio VOUT/VIN_min multiplies the load current seen by the switch: a 0.4 A load at 12 V from 4.5 V is already above 1.2 A peak, so a \"1 A\" boost is not a 1 A-output part.\n  rule: duty=D = 1 - VIN_min * eta / VOUT evaluate_at=minimum VIN inductor_isat=above ISW_peak with margin, or above ILIM_max to survive the limit iout_max=(ILIM_min - dIL/2) * (1 - D) must exceed the load isw_peak=dIL/2 + IOUT_max / (1 - D) ripple=dIL = VIN_min * D / (fs * L)\n  source: research/sources/slva372d.pdf p.2; research/sources/slva372d.pdf p.3; research/sources/slva372d.pdf p.4; research/sources/tps61085.pdf p.10; research/sources/tps61085.pdf p.4; research/sources/00002085a.pdf p.3; research/sources/00002085a.pdf p.4\n- linear-regulator-ceramic-stable-io-caps [decoupling] (topology/verified, workspace)\n  For a ceramic-stable (internally compensated) 1117-pinout LDO the output cap is a plain MLCC and the rules turn around from the ESR-window parts. TLV1117LV p13: 1.0 uF ceramic required at the output, X5R/X7R because value and ESR hold over temperature, stable with no ESR, and EFFECTIVE capacitance after bias, temperature and aging must exceed 0.5 uF. p14: no electrolytic output cap; higher-ESR caps degrade PSRR (p14); a 0.1 uF input cap becomes necessary if source impedance exceeds 2 ohm, and inductive source impedance causes input excursions on start-up and load steps. LDL1117 p7 is stricter on the input: 1 uF minimum, placed at the IN pin and returned to a clean analog ground; suggested 1 uF in / 4.7 uF out. Its p12 stability plan bounds ESR at 100 kHz to about 0.012-0.02 ohm up to 10 ohm for 1-22 uF nominal at VOUT 5 V (Fig 20), and from 3.3 uF with a ceiling near 6 ohm at 1.2 V (Fig 21). No plot covers 3.3 V, so for an output between them the rule takes the stricter pair (author reading): at least 3.3 uF nominal, ESR between about 0.02 and 6 ohm; Layout (TLV1117LV p14-15, Fig 8-4): caps at the pins, COUT ground tied directly to the device GND pin. Disagreement: the input requirement is per part, so the rule carries the stricter 1 uF. Slot note, author reading: TLV1117LV abs-max VIN is 6 V (p4), below this slot's 6.5 V floor, so it is a family reference; LDL1117 (20 V, p5) is the one that fits.\n  rule: cin_basis=LDL1117 requires 1 uF; TLV1117LV only needs 0.1 uF if source impedance > 2 ohm cin_uf_min=1 cout_dielectric=X5R or X7R ceramic cout_effective_basis=after DC bias, temperature and aging (TLV1117LV) cout_effective_uf_min=0.5 cout_esr_floor_ohm=about 0.02 for LDL1117 (both plots' stable region starts near 0.012-0.02 ohm); none for TLV1117LV (stable with 0 ohm ESR) cout_esr_max_basis=LDL1117 stable region, the stricter of Fig 20 (VOUT 5 V, about 10 ohm) and Fig 21 (VOUT 1.2 V, about 6 ohm); no plot covers 3.3 V cout_esr_max_ohm_at_100khz=6 cout_forbidden=electrolytic cout_nominal_basis=LDL1117 plots cover only VOUT 5 V (from 1 uF, Fig 20) and 1.2 V (from 3.3 uF, Fig 21); no plot covers 3.3 V, so the stricter 3.3 uF governs an output between them (author reading); TLV1117LV alone needs 1 uF cout_nominal_uf_min=3.3 placement=CIN and COUT as close to the pins as possible; COUT ground straight to the regulator GND pin; CIN returned to a clean ground\n  source: research/sources/tlv1117lv.pdf p.1 Features, Typical Application; research/sources/tlv1117lv.pdf p.4 Absolute Maximum Ratings; research/sources/tlv1117lv.pdf p.13 8.2.2.1 Input and Output Capacitor Requirements; research/sources/tlv1117lv.pdf p.14 8.2.2.1 cont., 8.3 Best Design Practices, 8.4, 8.5.1 Layout Guidelines; research/sources/tlv1117lv.pdf p.15 Figure 8-4 Layout Example; research/sources/ldl1117.pdf p.5 Absolute maximum ratings; research/sources/ldl1117.pdf p.7 6.2 Input and output capacitor selection; research/sources/ldl1117.pdf p.12 Figures 20 and 21 Stability plan\n- linear-regulator-lp2985-low-noise-cap-set [decoupling] (topology/verified, workspace)\n  The LP2985 ships as two dies under one part number (p3-p5), so the cap set must satisfy both. Both are stable on ceramics, but the legacy die still has an ESR window: its Fig 5-38 (p14, 2.2-3.3 uF, VOUT 2.5 V and up) bounds ESR from about 4 milliohm to about 0.5-0.6 ohm above about 25 mA. p20: a 2.2 uF ceramic has 10-20 mohm ESR, inside the window, and it can lose more than half its value from 25 to 85 C, so 2.2 uF must hold over the full range. New die (p4, p20): 1 uF min, 2.2 uF nominal, ESR under 1 ohm; X7R, X5R or C0G, no Y5V; with a higher-ESR cap add 100 nF MLCC at VOUT. The binding set is the legacy one: 2.2 uF EFFECTIVE X5R/X7R at VOUT, ESR below 0.5 ohm. Input (p20-21): 1 uF within 1 cm of VIN, to a clean analog ground, no ESR limit; the new die wants it once source impedance exceeds 0.5 ohm or the source is inches away. Author reading for this slot: a ferrite prefilter ahead of the LDO is exactly such a source impedance, so the 1 uF at pin 1 stays. BYPASS (p21): 10 nF ceramic or film; leakage must stay below 100 nA; a bigger cap slows start-up and raises inrush. Layout (p29, Fig 7-25): keep the CIN-VIN-GND loop small and join CIN, COUT and CBYPASS grounds at pin 2. Fig 7-2 (p24) is the reference set, 1 uF in, 2.2 uF out, 10 nF bypass.\n  rule: cbypass=10 nF ceramic or film, leakage below 100 nA; larger raises start-up time and inrush cin_basis=legacy die requires 1 uF over temperature; new die needs it when source impedance exceeds 0.5 ohm cin_uf_min=1 cout_dielectric=X5R, X7R or C0G ceramic; no Y5V cout_effective_basis=legacy die needs 2.2 uF over the full temperature range (new die 1 uF effective); ceramics can lose half with bias and temperature, so pick nominal accordingly cout_effective_uf_min=2.2 cout_esr_basis=legacy-die stable region for VOUT >= 2.5 V tops out near 0.5-0.6 ohm above about 25 mA (Fig 5-38); new die under 1 ohm cout_esr_floor=a few milliohm (legacy die); a 2.2 uF ceramic at 10-20 mohm meets it cout_esr_max_ohm=0.5 cout_higher_esr_fix=add a low-ESR 100 nF MLCC at the VOUT pin placement=CIN and COUT within 1 cm of their pins, both returned to a clean analog ground; small CIN-VIN-GND loop; CBYPASS at pin 4\n  source: research/sources/lp2985.pdf p.3 Figure 4-1, Table 4-1 Pin Functions; research/sources/lp2985.pdf p.4 5.3 Recommended Operating Conditions; research/sources/lp2985.pdf p.14 Figure 5-38 2.2-uF, 3.3-uF Stable ESR Range for VOUT >= 2.5 V (legacy chip); research/sources/lp2985.pdf p.20 7.1 Application Information, capacitor selection; research/sources/lp2985.pdf p.21 Input capacitor, Output capacitor, Noise bypass capacitor; research/sources/lp2985.pdf p.24 Figure 7-2 Typical Application; research/sources/lp2985.pdf p.29 7.4.1 Layout Guidelines, Figure 7-25\n- linear-regulator-no-tab-sot23-lead-copper-vias [thermal-via] (topology/verified, workspace)\n  A SOT-23-5 LDO has no tab and no exposed pad, so the heat leaves through its leads into top copper. LP2985 p5: theta_JA 205.4 (legacy die) / 178.6 C/W (new die) on the JEDEC 2s2p board, psi_JB about 47 C/W, and the note says layout can improve theta_JA by 35-55%. p22: PD = (VIN-VOUT)*IOUT; the via-array advice there is for devices WITH a thermal pad, so it does not transfer. SLVAE85A measured a SOT-23 LDO (TLV755P): JEDEC forbids vias on the high-K board for no-pad packages, and one or two vias from the top ground trace gave almost nothing (156 vs 155 C/W, p9-10). The Thermally Enhanced board, with top-layer ground copper round the device and via fields beside it (p27), cut theta_JA about 33% to 108 C/W; the Saturated board with vias everywhere only reached 104 (p10). p12: for a part without a pad, top and bottom copper matter most and vias round the device are what move heat to the inner layers; extra vias beyond that saturate. So the move is: a top GND pour on pin 2 (LP2985 Fig 7-25 already ties pin 2, CIN, COUT and CBYPASS to one GND copper), stitched to the inner GND plane with via fields beside the package near pin 2 (the p27 board uses about 29; one or two do almost nothing), plus wide VIN/VOUT traces (p29). Author arithmetic for this slot: 0.28 W x 178.6-205.4 C/W is a 50-58 C rise on the datasheet figure, a conservative bound (SLVAE85A p10, p12).\n  rule: check=TJ = TA + theta_JA * PD, with PD = (VIN - VOUT) * IOUT heat_path=junction -> leads (GND pin 2 first) -> top copper -> vias -> inner/bottom planes no_pad_via_array=none (SOT-23-5 has no thermal pad; the plated-via array advice is for pad packages) other_pins=wide VIN and VOUT traces to cut IR drop and add lead copper theta_ja_planning_c_per_w=178.6 (new die) / 205.4 (legacy die), JEDEC 2s2p, conservative top_copper=pour a top-layer GND area joined to pin 2, CIN, COUT and CBYPASS grounds (LP2985 Fig 7-25) via_count_basis=via fields round the device, on the order of the ~29 vias the SLVAE85A p27 Thermally Enhanced board uses (108 C/W); one or two vias add almost nothing, and vias spread over the whole board saturate (SLVAE85A p9-12, p27) via_placement=stitch that top GND copper to the inner GND plane with vias around the package, close to pin 2\n  source: research/sources/lp2985.pdf p.3 Figure 4-1, Table 4-1 Pin Functions; research/sources/lp2985.pdf p.5 5.4 Thermal Information; research/sources/lp2985.pdf p.22 7.1.5 Power Dissipation; research/sources/lp2985.pdf p.29 7.4.1 Layout Guidelines, Figure 7-25; research/sources/slvae85a.pdf p.9 3 Test Results and Discussion; research/sources/slvae85a.pdf p.10 Figure 3-4, Figure 3-5; research/sources/slvae85a.pdf p.12 4 Conclusion; research/sources/slvae85a.pdf p.27 A.3.4 Thermally Enhanced Drawings, Figures A-53 to A-56\n- series-voltage-reference-orderable-number-is-the-spec [sourcing] (principle/verified, workspace)\n  Nothing printed on the footprint tells two references apart. TI SBVS032K p2 Device Comparison Table: one base name per voltage, two orderable parts - REF3025AIDBZR (REF30: +/-0.2 pct, 75 ppm/C max -40 to +125 C, 42 uA) and REF3025EAIDBZR (REF30E: +/-0.1 pct, 15 ppm/C, 27 uA) - the only difference in the ordering code is the E; p28 shows they are told apart on the reel only by the marking (R30C vs 30EEC) and differ even in lead finish (NIPDAUAG vs SN). The spec also moves with the document: p27 revision history, Rev J to Rev K (Dec 2025), \"Updated REF30E specifications to meet performance at release to market\" - a budget taken from a preview revision is not the shipping part. Across vendors the same holds: Microchip MCP1525 (DS21653C p1, p8) is a 2.5 V reference in SOT-23-3 with the SAME pin order as REF30 (p3 of SBVS032K: 1 IN, 2 OUT, 3 GND; MCP1525: 1 VIN, 2 VOUT, 3 VSS) but +/-1 pct initial accuracy - five times REF30's. So pinout and footprint compatibility is a fit check, not a spec check, and a BOM line without the full orderable number cannot be audited against the error budget.\n  rule: bom_line=carry the full orderable number (grade letter included) and the datasheet revision the budget was taken from identity=a reference's accuracy, tempco, output-cap stability range and drive belong to the FULL orderable number at a named datasheet revision - not to the base part number, the footprint or the pinout substitute_check=a footprint- and pinout-identical alternate is a new part: re-check accuracy, tempco box, output-cap window and source current before accepting it\n  source: research/sources/ref30.pdf p.2; research/sources/ref30.pdf p.28; research/sources/ref30.pdf p.27; research/sources/ref30.pdf p.3; research/sources/21653c.pdf p.1; research/sources/21653c.pdf p.8\n- series-voltage-reference-solder-shift-in-0p2-budget [sourcing] (topology/verified, workspace)\n  Datasheet initial accuracy is measured before the part is soldered. TI SBVS032K p12 Fig 6-15 Solder Shift Histogram (REF30E typicals, REF3050E): shift spreads from about -0.02 to +0.10 pct, with roughly 28 pct of units in the 0.04-0.06 bin and about 9 pct in 0.08-0.10 - as large as the whole REF30E +/-0.1 pct grade and up to half of a 0.2 pct budget. The plain REF30 typical-characteristics section (pp 15-18) shows no solder-shift figure, so the shift of the 0.2 pct grade is unpublished. Microchip DS21653C p9 Sec 4.1.4: PCB mechanical stress shifts the output, SOT-23-3 is more prone to assembly stress than TO-92, mount in low-stress areas away from edges, screw holes and large components. Disagreement: the library record series-voltage-reference-solder-shift-and-grade says a design at about 0.1 pct or looser absorbs solder shift as a minor term; this source puts the shift at 40-50 pct of a 0.2 pct budget, so at 0.2 pct it is not minor unless the design is ratiometric (as this slot's ADC and thresholds are) or calibrated after assembly.\n  rule: budget_line=at a 0.1-1 pct initial-accuracy requirement, carry assembly (solder/board-stress) shift as its own error-budget line - do not fold it into the datasheet initial accuracy placement=keep a SOT-23-3 reference away from board edges, screw holes and large components size_basis=REF30E SOT-23-3 solder-shift histogram reaches 0.08-0.10 pct; plain REF30 has no published solder-shift data\n  source: research/sources/ref30.pdf p.12; research/sources/ref30.pdf p.1; research/sources/ref30.pdf p.15; research/sources/21653c.pdf p.9\n- series-voltage-reference-sot23-0p2-class-grade-ladder [sourcing] (topology/verified, workspace)\n  In the 2.5 V SOT-23-3 class the parts that drop onto one footprint span a ten-to-one accuracy ladder. TI SBVS032K p8: REF3025 output 2.495 / 2.5 / 2.505 V, initial accuracy 0.2 pct max; p9: drift 75 ppm/C max -40 to +125 C (65 to +85 C, 50 over 0-70 C, box method), thermal hysteresis 25 typ / 100 ppm max, long-term stability 24 ppm typ 0-1000 h. p5/p7: REF3025E 2.4975 to 2.5025 V (+/-0.1 pct), 15 ppm/C max -40 to +125 C, but long-term stability 40 ppm typ 0-1000 h - the enhanced grade is not better on every row. Microchip DS21653C p2: MCP1525 2.475 / 2.5 / 2.525 V (+/-1 pct), 50 ppm/C max -40 to +85 C, hysteresis 115 ppm typ - a lower tempco than REF30 at five times the initial error. For a 0.2 pct requirement (this slot) the plain REF3025 sits exactly on the limit, so it is acceptable only where the design is ratiometric or calibrated; the E grade gives 2x margin; a 1 pct part never fits. Compare row by row with the full orderable number - the ladder is ordered by initial accuracy only, and the tempco and long-term rows reorder it.\n  rule: at_0p2_pct_requirement=REF3025AIDBZR meets it at the limit with no margin; REF3025EAIDBZR halves it; a 1 pct lookalike breaks it five-fold ladder_2v5_sot23_3=same footprint and pin order: REF30E +/-0.1 pct 15 ppm/C; REF30 +/-0.2 pct 75 ppm/C; MCP1525 +/-1 pct 50 ppm/C not_monotonic=the better grade is not better on every row - REF30E long-term stability 40 ppm typ (0-1000 h) vs REF30 24 ppm typ; REF30 tempco 75 ppm/C max vs MCP1525 50 ppm/C max\n  source: research/sources/ref30.pdf p.8; research/sources/ref30.pdf p.9; research/sources/ref30.pdf p.5; research/sources/ref30.pdf p.7; research/sources/21653c.pdf p.2\n- usb-constraints-emission [constraints-emission] (principle/verified, workspace)\n  What a USB device interface must hand the pipeline. (1) A diff_pairs entry for D+/D- with impedance 90 ohm +/-10% (Espressif printed p30; TI Table A-1 p16 81-99 ohm), a skew limit, equal via count, 0 stubs, 0 test points (TI p16, p12). TI's within-pair skew is 50 mil (1.27 mm); this board's constraint is 2 mm. Emit the tighter number when routing allows; otherwise the full-speed timing argument in usb-fs-pair-90ohm-symmetric-no-stubs applies. (2) high_speed / route_critical on both nets, so the router holds them over the continuous GND reference (Espressif printed p30). (3) Two placement groups the annealer will not find: the connector group (receptacle plus ESD array plus its VBUS 100 nF), because ST and TI both say ESD goes as close as possible to the connector (USBLC6-2 p6, SPRAAR7J p15); and the module group (series resistors and reserved caps to ground) anchored on GPIO19/GPIO20, because Espressif places them close to the chip (printed p19). (4) Keepouts: 50 mil from periodic/switching nets and 30 mil from other signals (TI p16), and the USB port away from the antenna (Espressif printed p28). (5) The series R and NC caps are schematic and BOM lines, reserved before layout.\n  rule: bom=series R (22/33 ohm start) and NC caps are schematic content, in the BOM, before placement diff_pairs=one entry for D+/D-: impedance_ohm 90 (81-99 accepted), max_skew_mm (TI table 1.27, board 2), via count capped and equal per leg, no stubs, no test points high_speed=D+ and D- marked high_speed / route_critical so the router keeps them on L1 over the L2 GND plane keepouts=spacing to periodic/switching nets (50 mil) and to other signals (30 mil); USB kept away from the antenna end placement_connector_group=J101, the ESD array and its 100 nF VBUS cap as one group anchored on the receptacle placement_module_group=series R footprints (and NC caps to GND) as one group anchored on the module USB pins\n  source: research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf p.33 Sec 1.4.8 USB (printed p30); research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf p.22 Sec 1.3.13 USB, Fig 10 (printed p19); research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf p.31 End of Sec 1.4.4 (printed p28); research/sources/spraar7j.pdf p.16 Appendix A, Table A-1; research/sources/usblc6-2.pdf p.6 Sec 2.3, note\n- usb-esd-array-at-connector-short-ground [esd] (topology/verified, workspace)\n  ST USBLC6-2 printed p4 (Sec 2.2) sizes the cost of bad layout: with 10 mm x 0.5 mm tracks from line to I/O pin and from GND pin to the plane (about 6 nH each), an IEC 61000-4-2 8 kV contact strike (24 A, 1 ns rise) adds L dI/dt = 144 V per track, so the clamp seen by the line goes from +31.2 V to +319.2 V. p5 Fig 5 shows L_I/O, L_VBUS and L_GND in the strike path. p6 Sec 2.3: the tracks data line to I/O pin, VCC to VBUS pin and GND plane to GND pin must be as short as possible; Fig 6 contrasts a stub-tapped layout (unsuitable) with the line routed straight through the pads (optimized); note: put the device as close as possible to the disturbance source, generally the connector. p11 Fig 17: D+in/D-in from the connector, D+out/D-out to the transceiver, 100 nF CBUS at the VBUS pin. p9 Fig 13 places USBLC6-2 between the USB connector and the transceiver, series Rs on the transceiver side. TI SPRAAR7J p14-p15 (Sec 3.13/3.14) agrees: pick flow-through parts, place ESD as close as possible to the connector, keep the ESD-to-connector routing short. Espressif printed p5 and p22 put an ESD diode at the main power entrance as well. Author reading: on this board the order along the pair is J101, ESD array, series R footprints, module; the array's GND pad gets its own via to L2.\n  rule: placement=ESD array as close as possible to the receptacle, before any other part on D+/D-/VBUS power_entry=ESD diode also at the main power entrance routing=flow-through: the pair passes straight across the array pads, no stubs or bends strike_return=array GND pin to the GND plane and VBUS track to the array VCC pin as short as possible (vias at the pad) vbus_cap=100 nF from the array VBUS pin to GND at the pin (ST Fig 17)\n  source: research/sources/usblc6-2.pdf p.4 Sec 2.2 Surge protection application example; research/sources/usblc6-2.pdf p.5 Fig 5 ESD behavior: parasitic phenomena due to unsuitable layout; research/sources/usblc6-2.pdf p.6 Sec 2.3 How to ensure good ESD protection, Fig 6; research/sources/usblc6-2.pdf p.11 Fig 17 USBLC6-2 PCB layout considerations; research/sources/usblc6-2.pdf p.8 Application text, p8; research/sources/usblc6-2.pdf p.9 Sec 2.5 Fig 13 USB 2.0 port application diagram; research/sources/spraar7j.pdf p.15 Sec 3.14 ESD/EMI Layout Rules; research/sources/spraar7j.pdf p.14 Sec 3.13 ESD/EMI Considerations, Fig 3-11; research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf p.8 Sec 1.3.2 Power Supply (printed p5)\n- usb-fs-pair-90ohm-symmetric-no-stubs [diff-pair] (topology/verified, workspace)\n  ESP32-S3 USB layout (Espressif printed p30, Sec 1.4.8): route the pair as a differential pair, parallel and equal length, at 90 ohm differential impedance with +/-10% tolerance; minimize via transitions. Espressif printed p19 (Fig 10, USB RC schematic) reserves series resistors on D+ and D- (initial 22/33 ohm) and unpopulated capacitors to ground, all close to the chip, so the pair carries two series pads by design. TI SPRAAR7J agrees and adds the discontinuity rules: Table A-1 (p16) for USB2.0 PHYs gives 81/90/99 ohm differential, 45 ohm single-ended, max 50 mil skew within the pair, 0 stubs, 0 test points, max 4 vias per trace, 4000 typ / 12000 max mil length; Sec 3.3 (p10) keeps the pair symmetric with deviations only at package escape and connector pins; Sec 3.9 (p12) equal via count on each member; Sec 3.10 (p12) SMDs on the pair 0603 max, 0402 preferred, placed symmetrically (Fig 3-8 shows the staggered and pinched placements as wrong). Disagreement recorded: TI's 50 mil (1.27 mm) skew is tighter than this board's max_skew_mm of 2. Author reasoning, on no cited page: at full speed (12 Mbit/s, about 83 ns per bit) 2 mm of skew is about 13 ps, so the TI figure, set for HS-capable PHYs, is margin rather than a full-speed limit. On a WROOM module the chip sits inside the can, so \"close to the chip\" becomes close to the module's GPIO19/GPIO20 pads (author reading).\n  rule: geometry=D+ and D- routed together, parallel, equal length; break-out from the package short impedance=90 ohm differential, +/-10% (81-99 ohm) series_parts=series resistor footprints (22/33 ohm start value) placed close to the chip, laid symmetrically on both legs, 0402 preferred stubs=0 stubs and 0 test points on the pair vias=minimize; equal count on each leg, at most 4 per USB2.0 trace (TI table)\n  source: research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf p.33 Sec 1.4.8 USB (printed p30); research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf p.22 Sec 1.3.13 USB, Fig 10 ESP32-S3 USB RC Schematic (printed p19); research/sources/spraar7j.pdf p.16 Appendix A, Table A-1 AM335x/AM437x/AMIC1xx; research/sources/spraar7j.pdf p.10 Sec 3.3 Symmetry in the Differential Pairs, Fig 3-3; research/sources/spraar7j.pdf p.12 Sec 3.9 Equalize Via Count, Sec 3.10 SMD Pad Discontinuity, Fig 3-8\n- usb-pair-aggressor-and-antenna-separation [emi] (topology/verified, workspace)\n  TI SPRAAR7J Sec 3.1/3.2 (p9): do not route high-speed traces under or near crystals, oscillators, clock generators, switching power regulators, mounting holes, magnetic devices or clock ICs; spacing at least 5 x trace width to other pairs, at least 30 mil keep-out to any other signal, raised to 50 mil where the pair abuts a clock or periodic signal (Fig 3-2, USB2 spacing). Table A-1 (p16) states the same 50 mil and 30 mil minimums for USB pairs. TI Sec 3.14 (p15): keep unprotected traces away from protected traces to minimize EMI coupling, i.e. nothing should couple onto the pair between the ESD array and the module. Espressif printed p28 (end of Sec 1.4.4): the USB port and its traces, vias, test points and header pins must be as far from the antenna as possible; printed p30 (Sec 1.4.8): surround the USB traces with ground copper. Author reading, on no cited page: on this board the 1.2 MHz boost switch node and its inductor are the periodic aggressor and magnetic device TI names, so the pair should not run under or beside them on any layer, and J101 should sit away from the WROOM antenna end.\n  rule: aggressors=not under or near switching regulators, magnetics, crystals, oscillators or clock nets antenna=USB port and traces as far from the module antenna as possible guard=surround the pair with ground copper other_spacing=at least 30 mil to any other signal; 5W rule periodic_spacing=at least 50 mil from clock or periodic signal traces protected_side=unprotected (connector-side) traces kept away from protected traces\n  source: research/sources/spraar7j.pdf p.9 Sec 3.1 Differential Signal Spacing, Fig 3-2, Sec 3.2 rules; research/sources/spraar7j.pdf p.16 Table A-1; research/sources/spraar7j.pdf p.15 Sec 3.14 ESD/EMI Layout Rules; research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf p.31 End of Sec 1.4.4 RF design (printed p28); research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf p.33 Sec 1.4.8 USB (printed p30)\n- usb-pair-continuous-ground-reference [return-path] (topology/verified, workspace)\n  Espressif printed p30 (Sec 1.4.8): keep a continuous reference layer, ground recommended, beneath the USB traces; if vias cannot be avoided, add a pair of ground return vias at each transition point. Espressif printed p20 (Sec 1.4.1) sets the 4-layer stack for this part: L2 is GND with no signal traces so the plane stays complete. TI SPRAAR7J Sec 2.4 (p6) gives the mechanism: routing across a split or void forces the high-frequency return around it, causing radiated emission, delay, crosstalk and degraded signal integrity; TI does not recommend referencing high-speed signals to power planes. p7 Fig 2-7 keeps the pair at least 1.5 x trace width from a void, and if a split crossing cannot be avoided, a stitching capacitor of 1 uF or less is placed as close as possible to the crossing. p8 Fig 2-11: keep the same GND reference from origin to termination; when the reference layer changes, via-stitch the two GND planes with stitching vias placed symmetrically within 200 mil of the signal vias. p9 Sec 3.2: route at least 90 mil from the reference plane edge. Author reading: on this board the pair runs on L1 over the L2 GND plane from J101 to the module, so the rule reduces to no slots, no plane cut-outs and no L1-to-L4 hop without its return vias.\n  rule: layer_change=a pair of ground return vias at each signal via transition (TI: stitching vias within 200 mil, closer is better) reference=continuous GND plane under the pair from connector to module; no split or void crossing; not referenced to a power plane split_fallback=if a split crossing is unavoidable, stitching capacitor of 1 uF or less right at the crossing stackup=4-layer: L1 signals, L2 solid GND with no traces, L3 power, L4 few signals void_clearance=pair at least 1.5 x trace width from reference-plane voids; at least 90 mil from the plane edge\n  source: research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf p.33 Sec 1.4.8 USB (printed p30); research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf p.23 Sec 1.4.1 General Principles of PCB Layout for the Chip (printed p20); research/sources/spraar7j.pdf p.6 Sec 2.4 High-Speed Signal Reference Planes, Fig 2-6; research/sources/spraar7j.pdf p.7 Fig 2-7 Correct Plane Void Routing, Fig 2-8; research/sources/spraar7j.pdf p.8 Fig 2-11 Stitching Vias; research/sources/spraar7j.pdf p.9 Sec 3.2 High-Speed Differential Signal Rules\n- usb-vbus-entry-and-module-rail-decoupling [decoupling] (topology/verified, workspace)\n  Espressif printed p5 (Sec 1.3.2): add an ESD protection diode and at least 10 uF at the main power entrance, where the external supply enters the PCB, and 0.1 uF close to the digital supply pins; Fig 1 draws the 10 uF and the diode on VDD33 at the entry. Printed p22 (Sec 1.4.2, Fig 12, four-layer power): 10 uF before the power trace enters the chip, 0.1 uF or 1 uF in parallel; decoupling at the other power pins with a ground via close to each capacitor's ground pad for a short return; power traces surrounded by ground copper; at least two vias where main power traces change layer; ESD diodes close to the power input. ST USBLC6-2 p11 Fig 17 puts 100 nF from the array's VBUS pin to GND at the pin. Application delta for a USB-powered board, author reading: when VBUS is itself the main power entrance, Espressif's 10 uF floor meets the USB 2.0 attach ceiling of 10 uF carried by buck-upstream-inrush-limit; that limit is not on any page cited here. This board's planned 47 uF damped bulk on VBUS exceeds it and needs a deliberate ruling.\n  rule: attach_limit=VBUS-side capacitance also bounded by the USB attach limit (see buck-upstream-inrush-limit) chip_rail=10 uF before the rail enters the chip, with 0.1 uF or 1 uF in parallel; 0.1 uF close to each digital supply pin entry=at least 10 uF plus an ESD diode where the supply enters the board esd_vbus_pin=100 nF at the ESD array VBUS pin return=ground via close to each decoupling cap's ground pad; at least two vias where main power changes layer\n  source: research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf p.8 Sec 1.3.2 Power Supply, Fig 1 (printed p5); research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf p.25 Sec 1.4.2 Power Supply, four-layer, Fig 12 (printed p22); research/sources/usblc6-2.pdf p.11 Fig 17 USBLC6-2 PCB layout considerations",
+ "since": {
+  "prior": "log/select-P3.json",
+  "prior_count": 32,
+  "new_ids": [
+   "boost-constraints-emission",
+   "boost-enable-softstart-sequencing",
+   "boost-fb-divider-compensation",
+   "boost-io-capacitors-dc-bias",
+   "boost-no-disconnect-inrush",
+   "boost-output-hot-loop",
+   "boost-output-loop-placement",
+   "boost-power-control-ground-join",
+   "boost-rectifier-selection-thermal",
+   "boost-switch-current-selection",
+   "linear-regulator-ceramic-stable-io-caps",
+   "linear-regulator-lp2985-low-noise-cap-set",
+   "linear-regulator-no-tab-sot23-lead-copper-vias",
+   "series-voltage-reference-orderable-number-is-the-spec",
+   "series-voltage-reference-solder-shift-in-0p2-budget",
+   "series-voltage-reference-sot23-0p2-class-grade-ladder",
+   "usb-constraints-emission",
+   "usb-esd-array-at-connector-short-ground",
+   "usb-fs-pair-90ohm-symmetric-no-stubs",
+   "usb-pair-aggressor-and-antenna-separation",
+   "usb-pair-continuous-ground-reference",
+   "usb-vbus-entry-and-module-rail-decoupling"
+  ],
+  "changed_ids": [],
+  "dropped_ids": [],
+  "open_tasks": []
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "script": "lib_pull",
+ "status": "pass",
+ "deferred": [],
+ "resume": null,
+ "lib_name": "aiee",
+ "parts_file": null,
+ "paced_s": 0.0,
+ "retried": 0,
+ "symbol_lib": "~/projects/fusion/fusor/pcb/cw-bleeder/lib/aiee.kicad_sym",
+ "footprint_lib": "~/projects/fusion/fusor/pcb/cw-bleeder/lib/aiee.pretty",
+ "results": [
+  {
+   "lcsc": "C2073729",
+   "status": "pulled",
+   "symbol": "CRHV2512AF100MFKE5",
+   "symbol_verified": true,
+   "footprint_verified": true,
+   "symbol_lib": "~/projects/fusion/fusor/pcb/cw-bleeder/lib/aiee.kicad_sym",
+   "footprint_lib": "~/projects/fusion/fusor/pcb/cw-bleeder/lib/aiee.pretty",
+   "footprints": [
+    {
+     "name": "R2512",
+     "file": "~/projects/fusion/fusor/pcb/cw-bleeder/lib/aiee.pretty/R2512.kicad_mod",
+     "copper_pads": 2,
+     "courtyard": true,
+     "silk": true
+    }
+   ],
+   "warnings": []
+  }
+ ],
+ "symbol_dedup": {
+  "removed": 0,
+  "names": []
+ },
+ "registered": {
+  "fp": "created",
+  "sym": "created"
+ },
+ "model_fit": {
+  "footprints": 1,
+  "changed": 0,
+  "fixed": [],
+  "left": [],
+  "errors": {}
+ },
+ "autofix": {
+  "footprints": 1,
+  "changed": 1,
+  "actions": 3,
+  "residue": 0,
+  "flags": [],
+  "results": [
+   {
+    "footprint": "R2512",
+    "file": "~/projects/fusion/fusor/pcb/cw-bleeder/lib/aiee.pretty/R2512.kicad_mod",
+    "changed": true,
+    "actions": [
+     {
+      "rule": "A",
+      "action": "delete_unprintable_silk",
+      "kind": "fp_circle",
+      "width_mm": 0.06,
+      "gap_mm": -0.03
+     },
+     {
+      "rule": "E",
+      "action": "rebuild_courtyard",
+      "layer": "F.CrtYd",
+      "from_bbox": [
+       -3.15,
+       -1.6,
+       3.15,
+       1.6
+      ],
+      "to_bbox": [
+       -4.0,
+       -2.0,
+       4.0,
+       2.0
+      ],
+      "copper_outside_mm2": 4.2505
+     },
+     {
+      "rule": "G",
+      "action": "set_attr",
+      "from": "through_hole",
+      "to": "smd",
+      "smd_pads": 2,
+      "tht_pins": 0,
+      "thermal_vias": 0,
+      "detail": "(attr through_hole) but 2 SMD pad(s) - the pads make it smd"
+     }
+    ],
+    "residue": 0,
+    "flags": [],
+    "before": {
+     "worst_gap_mm": -0.03,
+     "unprintable_silk": 1,
+     "under_gap_silk": 1,
+     "plated_pegs": 0
+    },
+    "after": {
+     "worst_gap_mm": 0.1535,
+     "unprintable_silk": 0,
+     "under_gap_silk": 0,
+     "plated_pegs": 0
+    }
+   }
+  ]
+ },
+ "refdes_norm": {
+  "footprints": 1,
+  "changed": 1,
+  "unchanged": 0,
+  "skipped": 0,
+  "results": [
+   {
+    "footprint": "R2512",
+    "status": "changed",
+    "from": [
+     0.0,
+     -4.0
+    ],
+    "to": [
+     0.0,
+     -2.785
+    ],
+    "pad_top": -1.728,
+    "silk_top": -1.96,
+    "clear_of": -1.96,
+    "inked_half_h": 0.575
+   }
+  ]
+ },
+ "pin_types": {
+  "changed": 2,
+  "symbols": [
+   "CRHV2512AF100MFKE5"
+  ],
+  "extracts_matched": [],
+  "power_in": []
+ },
+ "multi_unit": [],
+ "model_paths": {
+  "rewritten": 1,
+  "footprints": {
+   "R2512.kicad_mod": [
+    "${KIPRJMOD}/../lib/aiee.3dshapes/R2512_L6.3-W3.2-H0.6.wrl"
+   ]
+  }
+ },
+ "models_restored": {
+  "restored": [],
+  "still_missing": []
+ },
+ "load_check": null,
+ "drc_check": null
+}

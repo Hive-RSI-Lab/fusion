@@ -1,0 +1,219 @@
+{
+  "mpn": "TPS3106K33DBVR",
+  "lcsc": "C129324",
+  "package": "SOT-23-6 (TI DBV, R-PDSO-G6), body 2.90 x 1.60 mm nom, 0.95 mm pitch, 1.45 mm max height",
+  "description": "Ultralow supply-current voltage supervisor: VDD monitor (K33, VIT- 2.941 V typ) plus SENSE input (0.551 V), two active-low open-drain reset outputs, manual reset, 130 ms typ delay, 0.9-3.6 V supply",
+  "operating_temp_c": [
+    -40,
+    125
+  ],
+  "operating_temp_source": "TI SLVS363G (Aug 2001, rev Sep 2016) TPS3103/TPS3106/TPS3110 p.5 sec 7.3: TJ -40 to 125 C (orderable addendum p.24 lists TPS3106K33DBVR op temp -40 to 85 C)",
+  "source_pdf": "parts/datasheets/C129324.pdf",
+  "pinout": [
+    {
+      "pin": "1",
+      "name": "/RSTVDD",
+      "type": "open_collector",
+      "notes": "active-low open-drain reset output; depends only on VDD and /MR (p.4); needs external pull-up (p.20 Fig 19 RP1)"
+    },
+    {
+      "pin": "2",
+      "name": "GND",
+      "type": "ground",
+      "notes": "ground"
+    },
+    {
+      "pin": "3",
+      "name": "/MR",
+      "type": "input",
+      "notes": "manual reset, active low; internal 100 kohm pull-up (70-130 k, p.7); leave unconnected or connect to VDD when unused (p.4)"
+    },
+    {
+      "pin": "4",
+      "name": "SENSE",
+      "type": "analog",
+      "notes": "reset asserted on /RSTSENSE when SENSE < 0.551 V; connect to VDD if unused (p.4)"
+    },
+    {
+      "pin": "5",
+      "name": "/RSTSENSE",
+      "type": "open_collector",
+      "notes": "active-low open-drain reset output; depends only on SENSE and /MR (p.4); needs external pull-up (p.20 Fig 19 RP2)"
+    },
+    {
+      "pin": "6",
+      "name": "VDD",
+      "type": "power_in",
+      "notes": "supply 0.9-3.6 V; powers the device and is monitored (K33 threshold)"
+    }
+  ],
+  "decoupling": [
+    {
+      "pins": [
+        "VDD"
+      ],
+      "value": "100nF",
+      "placement": "ceramic, close to VDD/GND supply terminals",
+      "notes": "p.6 sec 7.4 note 1: 0.1 uF ceramic bypass close to supply terminals for threshold stability; p.20 sec 10: good practice if input supply is noisy"
+    }
+  ],
+  "pin_requirements": [],
+  "land_pattern": {
+    "package": "DBV (R-PDSO-G6) SOT-23-6",
+    "pad_count": 6,
+    "pitch_mm": 0.95,
+    "pad_size_mm": [
+      1.05,
+      0.6
+    ],
+    "row_spacing_mm": 2.7,
+    "pin1": "1",
+    "pads_source": "p.31 LAND PATTERN DATA DBV (R-PDSO-G6) Example Board Layout (4209593-4/C 08/11): pad 0.6 x 1.05, 0.95 pitch, 2.7 pad-centre row spacing, solder mask opening 0.07 all around",
+    "notes": "pins 1-3 one row, 4-6 the other (p.30 outline 4073253-5/N: body 2.75-3.05 x 1.45-1.75, span 2.60-3.00, lead 0.25-0.50); stencil 1.00 x 0.55 at 0.127 mm; courtyard not given"
+  },
+  "exposed_pad": {
+    "present": false
+  },
+  "layout_notes": [
+    "VDD decoupling cap (0.1 uF ceramic) as close to the device as possible; avoid long VDD traces - trace inductance with the cap can ring above VDD max (sec 11.1, p.20)",
+    "Fig 19 layout example (p.20): RP1/RP2 pull-ups on /RSTVDD and /RSTSENSE to a pull-up voltage, CVDD at VDD, R1/R2 divider at SENSE",
+    "SENSE divider: R1 = R2 x (VTRIP / VIT-(S) - 1), VIT-(S) = 0.551 V (Eq 1, sec 9.2.2 p.19); example R1 820k / R2 430k for ~1 uA divider current",
+    "PFI divider guidance (sec 8.3.3, TPS3103 sister input): sum of resistors about 1 Mohm, tolerance 1% or better",
+    "/MR: internal 100 kohm pull-up, can be left open; optional 0.1 uF /MR-GND for long cables or noise; diode-clamp /MR to VDD if it can rise above VDD (sec 8.3.2 p.15)",
+    "Thresholds K33: VIT- 2.919/2.941/2.963 V at 25 C, 2.823-3.058 V over -40..125 C, VHYS 50 mV; SENSE VIT-(S) 0.542/0.551/0.559 V at 25 C, 0.50-0.58 V over temp, VHYS(S) 15 mV (p.6)",
+    "Delay tD 65/130/195 ms (p.8); SENSE function needs VDD >= 0.8 V (p.5 sec 7.3 note 1)",
+    "Open-drain high-level leakage 200 nA max; VOL 0.3 V max at VDD 3.3 V, IOL 3 mA (p.6-7); IDD 4.5 uA max at 85 C (p.7)",
+    "Abs max note: do not operate at 3.6 V for more than 1000 h continuously (p.5 note 2)"
+  ],
+  "abs_max": [
+    {
+      "param": "VDD supply voltage",
+      "value": "-0.3~4",
+      "unit": "V"
+    },
+    {
+      "param": "VMR /MR pin voltage",
+      "value": "-0.3~VDD+0.3",
+      "unit": "V"
+    },
+    {
+      "param": "All other pins (SENSE, /RSTVDD, /RSTSENSE)",
+      "value": "-0.3~4",
+      "unit": "V"
+    },
+    {
+      "param": "IOL maximum low output current",
+      "value": "-5~5",
+      "unit": "mA"
+    },
+    {
+      "param": "IOH maximum high output current",
+      "value": "-5~5",
+      "unit": "mA"
+    },
+    {
+      "param": "IIK input current (VSENSE < 0 V or > VDD)",
+      "value": "-10~10",
+      "unit": "mA"
+    },
+    {
+      "param": "IOK output current (VO < 0 V or > VDD); no clamp on open-drain outputs",
+      "value": "-10~10",
+      "unit": "mA"
+    },
+    {
+      "param": "TJ operating junction temperature",
+      "value": "-40~125",
+      "unit": "C"
+    },
+    {
+      "param": "Tstg storage temperature",
+      "value": "-65~150",
+      "unit": "C"
+    }
+  ],
+  "pin_ratings": [
+    {
+      "pins": [
+        "VDD"
+      ],
+      "kind": "voltage",
+      "level": "abs_max",
+      "min": -0.3,
+      "max": 4,
+      "source": "TI SLVS363G (Aug 2001, rev Sep 2016) TPS3103/TPS3106/TPS3110 p.5 sec 7.1: supply voltage VDD -0.3 to 4 V"
+    },
+    {
+      "pins": [
+        "VDD"
+      ],
+      "kind": "voltage",
+      "level": "recommended",
+      "min": 0.9,
+      "max": 3.6,
+      "source": "TI SLVS363G (Aug 2001, rev Sep 2016) TPS3103/TPS3106/TPS3110 p.5 sec 7.3: VDD 0.9 to 3.6 V"
+    },
+    {
+      "pins": [
+        "/MR"
+      ],
+      "kind": "voltage",
+      "level": "abs_max",
+      "min": -0.3,
+      "max": "VDD+0.3",
+      "source": "TI SLVS363G (Aug 2001, rev Sep 2016) TPS3103/TPS3106/TPS3110 p.5 sec 7.1: MR pin -0.3 to VDD + 0.3 V"
+    },
+    {
+      "pins": [
+        "/MR"
+      ],
+      "kind": "voltage",
+      "level": "recommended",
+      "min": 0,
+      "max": "VDD",
+      "source": "TI SLVS363G (Aug 2001, rev Sep 2016) TPS3103/TPS3106/TPS3110 p.5 sec 7.3: MR voltage 0 to VDD"
+    },
+    {
+      "pins": [
+        "SENSE"
+      ],
+      "kind": "voltage",
+      "level": "abs_max",
+      "min": -0.3,
+      "max": 4,
+      "source": "TI SLVS363G (Aug 2001, rev Sep 2016) TPS3103/TPS3106/TPS3110 p.5 sec 7.1: all other pins -0.3 to 4 V"
+    },
+    {
+      "pins": [
+        "SENSE"
+      ],
+      "kind": "voltage",
+      "level": "recommended",
+      "min": 0,
+      "max": "VDD",
+      "source": "TI SLVS363G (Aug 2001, rev Sep 2016) TPS3103/TPS3106/TPS3110 p.5 sec 7.3: VSENSE 0 to VDD"
+    },
+    {
+      "pins": [
+        "/RSTVDD",
+        "/RSTSENSE"
+      ],
+      "kind": "voltage",
+      "level": "abs_max",
+      "min": -0.3,
+      "max": 4,
+      "source": "TI SLVS363G (Aug 2001, rev Sep 2016) TPS3103/TPS3106/TPS3110 p.5 sec 7.1: all other pins -0.3 to 4 V (no clamp on open-drain outputs, note 3)"
+    },
+    {
+      "pins": [
+        "/RSTVDD",
+        "/RSTSENSE"
+      ],
+      "kind": "current",
+      "level": "abs_max",
+      "min": -0.005,
+      "max": 0.005,
+      "source": "TI SLVS363G (Aug 2001, rev Sep 2016) TPS3103/TPS3106/TPS3110 p.5 sec 7.1: IOL / IOH -5 to 5 mA"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+* controller rev 2: pulse input (J9 NEU_IN / GM_IN; same as J7/J8 pulse use).
+* Source: 1 us pulse, 50 ohm output, 2 m of cable (200 pF) and the PESD24VL1BA
+* TVS (~25 pF, on the terminal side). Then R 1k series (rev 2, was 100R) to
+* the clamp node: BAT54S to +3V3/GND (10 pF), 100k pull-down, 74LVC1G17 input
+* (5 pF; datasheet CIN 4.5 pF) and 5 pF of trace. Thresholds used: VT+ 2.0 V,
+* VT- 0.8 V, outside the fitted part's (TECH PUBLIC 74LVC1G17GW, C19829654)
+* table at VCC 3.0 V: VT+ 1.48-1.92 V, VT- 0.84-1.2 V, so the widths are
+* conservative.
+* Two cases: a 5 V pulse and a 3.3 V pulse (weakest likely driver).
+.model DS D(IS=1e-7 N=1.05 CJO=5p RS=2)
+V33 n33 0 DC 3.3
+V5 s5 0 PULSE(0 5 1u 20n 20n 1u 100u)
+V3 s3 0 PULSE(0 3.3 1u 20n 20n 1u 100u)
+* 5 V case
+RO5 s5 t5 50
+CC5 t5 0 225p
+RS5 t5 c5 1k
+DH5 c5 n33 DS
+DL5 0 c5 DS
+RP5 c5 0 100k
+CI5 c5 0 20p
+* 3.3 V case
+RO3 s3 t3 50
+CC3 t3 0 225p
+RS3 t3 c3 1k
+DH3 c3 n33 DS
+DL3 0 c3 DS
+RP3 c3 0 100k
+CI3 c3 0 20p
+.tran 2n 4u
+.measure tran vmax5 MAX v(c5)
+.measure tran vmax3 MAX v(c3)
+.measure tran tr5 WHEN v(c5)=2.0 RISE=1
+.measure tran tf5 WHEN v(c5)=0.8 FALL=1
+.measure tran tr3 WHEN v(c3)=2.0 RISE=1
+.measure tran tf3 WHEN v(c3)=0.8 FALL=1
+.measure tran w5 PARAM='tf5-tr5'
+.measure tran w3 PARAM='tf3-tr3'
+.measure tran delay3 PARAM='tr3-1.01u'
+.end

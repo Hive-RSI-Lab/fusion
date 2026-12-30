@@ -1,0 +1,64 @@
+{
+ "script": "check_usb_phy",
+ "status": "pass",
+ "board": "controller.kicad_pcb",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "checked": [
+  {
+   "netlist": "kicad/controller.net",
+   "connectors": [
+    "J2"
+   ],
+   "phys": [
+    {
+     "connector": "J2",
+     "phy": "U1",
+     "value": "ESP32-S3-WROOM-1-N8R2",
+     "row": "Espressif ESP32-S3 (chip and modules)",
+     "series": {
+      "D+": [],
+      "D-": []
+     },
+     "jumpers": [],
+     "chokes": [],
+     "dp_pullups": []
+    }
+   ],
+   "cc": [
+    {
+     "connector": "J2",
+     "pin": "CC1",
+     "net": "/CC1",
+     "rd": [
+      "R6"
+     ],
+     "internal": [],
+     "unknown": [],
+     "total_ohm": 5100.0
+    },
+    {
+     "connector": "J2",
+     "pin": "CC2",
+     "net": "/CC2",
+     "rd": [
+      "R7"
+     ],
+     "internal": [],
+     "unknown": [],
+     "total_ohm": 5100.0
+    }
+   ],
+   "pd_switches": []
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T07:19:55+00:00",
+ "input": "kicad/controller.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:96a54585ea8123d3d4c0fcec52e85e29e2d9881ab1a6ddf1cd34df36178d0198"
+}

@@ -1,0 +1,640 @@
+schema: eng-ledger/1
+subject: coil-driver/loop
+entries:
+- id: loop-i2c-pullup
+  req: 'I2C_SDA pull-up R401 (SCL: R402, next entry) to +3V3_A for the MCP4725 at
+    400 kHz (blocks.md: 2.2k, rise 93 ns); the bus has no other pull-ups'
+  calc: i2c
+  args:
+    vdd: 3.3
+    cb: 50p
+    khz: 400
+    rp: '@R401'
+    vol: 0.4
+    iol: 0.003
+  sets:
+    R401: 2.2k
+  limits:
+  - key: tr_s
+    max: 3.0e-07
+    why: I2C fast mode rise time limit (300 ns)
+  - key: rmin_headroom
+    min: 1
+    why: an open-drain low must still reach VOL 0.4 V at 3 mA
+  result:
+    rp_min_ohm: 966.667
+    rp_max_ohm: 7081.32
+    tr_max_s: 3.0e-07
+    cb_headroom: 7.0
+    tr_s: 9.3203e-08
+    rmin_headroom: 1.27586
+    rmax_headroom: 2.21878
+  margin:
+    tr_s: 0.6893
+    rmin_headroom: 0.2759
+  decision: accept
+- id: loop-i2c-pullup-scl
+  req: I2C_SCL pull-up R402 to +3V3_A, same bus as loop-i2c-pullup (SDA)
+  calc: i2c
+  args:
+    vdd: 3.3
+    cb: 50p
+    khz: 400
+    rp: '@R402'
+    vol: 0.4
+    iol: 0.003
+  sets:
+    R402: 2.2k
+  limits:
+  - key: tr_s
+    max: 3.0e-07
+    why: I2C fast mode rise time limit (300 ns)
+  - key: rmin_headroom
+    min: 1
+    why: an open-drain low must still reach VOL 0.4 V at 3 mA
+  result:
+    rp_min_ohm: 966.667
+    rp_max_ohm: 7081.32
+    tr_max_s: 3.0e-07
+    cb_headroom: 7.0
+    tr_s: 9.3203e-08
+    rmin_headroom: 1.27586
+    rmax_headroom: 2.21878
+  margin:
+    tr_s: 0.6893
+    rmin_headroom: 0.2759
+  decision: accept
+- id: loop-dac-load
+  req: 'MCP4725 VOUT through the 1k series R403 into the DAC_OUT node, loaded by
+    the two setpoint strings (43.2k + 1.0k each, 22.1k together): DAC_OUT full scale
+    stays near 3.3 V and the DAC load stays above its 5k RL'
+  calc: divider
+  args:
+    vin: 3.3
+    r_top: '@R403'
+    r_bot: 22100
+    r_tol: 0.01
+  sets:
+    R403: 1k
+  limits:
+  - key: vout_min_v
+    min: 3.0
+    why: keeps >= 90 % of the DAC span at the divider tops (setpoint full scale
+      is then 71.4 mV, under the 71.9 mV OC trip, see loop-setpoint-div-1)
+  - key: i_a
+    max: 0.00066
+    why: MCP4725 VOUT is specified into RL >= 5k (0.66 mA at 3.3 V)
+  result:
+    vout_v: 3.15714
+    vout_min_v: 3.15438
+    vout_max_v: 3.15985
+    i_a: 0.000142857
+    r_thevenin_ohm: 956.71
+  margin:
+    vout_min_v: 0.0515
+    i_a: 0.7835
+  decision: accept
+- id: loop-dac-clamp
+  req: 'While CLAMP_G is high, Q401 (2N7002) shorts the DAC_OUT node to GND: the
+    MCP4725 then drives 3.3 V into R403 alone (Q401 Rds(on) about 5 ohm)'
+  calc: divider
+  args:
+    vin: 3.3
+    r_top: '@R403'
+    r_bot: 5
+    r_tol: 0.01
+  sets:
+    R403: 1k
+  limits:
+  - key: i_a
+    max: 0.015
+    why: MCP4725 output short-circuit current 15 mA typ (24 mA max); the clamp current
+      must stay well inside it
+  - key: vout_max_v
+    max: 0.0248
+    why: the clamped DAC_OUT holds both setpoints near zero (SP_ZERO senses DAC_VOUT
+      before R403, so the clamp does not fake a zero setpoint)
+  result:
+    vout_v: 0.0164179
+    vout_min_v: 0.0160944
+    vout_max_v: 0.0167479
+    i_a: 0.00328358
+    r_thevenin_ohm: 4.97512
+  margin:
+    i_a: 0.7811
+    vout_max_v: 0.3247
+  decision: accept
+- id: loop-setpoint-div-1
+  req: Channel 1 setpoint SET1 = DAC_OUT x R405 / (R404 + R405), bottom to the S1_N
+    Kelvin; DAC_OUT full scale 3.157 V (loop-dac-load); 0.1 % parts
+  calc: divider
+  args:
+    vin: 3.157
+    r_top: '@R404'
+    r_bot: '@R405'
+    r_tol: 0.001
+  sets:
+    R404: 43.2k
+    R405: 1.0k
+  limits:
+  - key: vout_v
+    min: 0.0698
+    why: full scale must reach the 46.5 A firmware trip on a 1.5 mOhm shunt (69.8
+      mV), so the setpoint never limits normal use
+  - key: vout_max_v
+    max: 0.0719
+    why: the full-scale code should sit at or under the 71.9 mV OC threshold; firmware
+      caps the code at 46.5 A anyway (DAC gain error and +3V3_A tolerance are not
+      in this calc)
+  result:
+    vout_v: 0.0714253
+    vout_min_v: 0.0712859
+    vout_max_v: 0.0715651
+    i_a: 7.14253e-05
+    r_thevenin_ohm: 977.376
+  margin:
+    vout_v: 0.0233
+    vout_max_v: 0.0047
+  decision: accept
+- id: loop-setpoint-div-2
+  req: Channel 2 setpoint SET2, same as channel 1, bottom to the S2_N Kelvin
+  calc: divider
+  args:
+    vin: 3.157
+    r_top: '@R406'
+    r_bot: '@R407'
+    r_tol: 0.001
+  sets:
+    R406: 43.2k
+    R407: 1.0k
+  limits:
+  - key: vout_v
+    min: 0.0698
+    why: full scale reaches the 46.5 A firmware trip (69.8 mV)
+  - key: vout_max_v
+    max: 0.0719
+    why: full scale at or under the 71.9 mV OC threshold
+  result:
+    vout_v: 0.0714253
+    vout_min_v: 0.0712859
+    vout_max_v: 0.0715651
+    i_a: 7.14253e-05
+    r_thevenin_ohm: 977.376
+  margin:
+    vout_v: 0.0233
+    vout_max_v: 0.0047
+  decision: accept
+- id: loop-comp-int-1
+  req: 'Channel 1 integrator: -IN from S1_P through R408, Rf R409 + Cf C406 from
+    output to -IN. Integrator unity frequency 1/(2 pi R408 C406); with the plant
+    gain gm x Rsh about 0.06 (ASSUMED gm 40 S on 1.5 mOhm) the loop crosses over
+    well under the gate pole (loop-gate-pole-1). C406 was 10 nF; kicad/sims/u402_loop.cir
+    at 45 A gave 36 deg phase margin and 34 % step overshoot, so it is 47 nF: 66 deg,
+    4 % (one channel), 64 deg, 5.5 % (shared coil), crossover 74 Hz (25 Hz shared)'
+  calc: rc
+  args:
+    r: '@R408'
+    c: '@C406'
+  sets:
+    R408: 1k
+    C406: 47n
+  limits:
+  - key: fc_hz
+    min: 2000
+    why: 'the loop crossover (sim: 74 Hz at 3.4 kHz here) stays over 20 Hz, about
+      100 x the rate a 20 A/s ramp to 90 A needs, so the loop follows setpoint ramps
+      with no visible lag; was 5000, lowered when C406 went to 47 nF for phase margin'
+  - key: fc_hz
+    max: 30000
+    why: crossover stays under 1/20 of the gate pole for >= 45 deg phase margin
+      with a 2x plant-gain spread
+  result:
+    tau_s: 4.7e-05
+    fc_hz: 3386.3
+  margin:
+    fc_hz: 0.6931
+  decision: accept
+- id: loop-comp-zero-1
+  req: 'Channel 1 compensation zero 1/(2 pi R409 C406): it caps the high-frequency
+    gain at R409/R408 = 1 so the loop gain above the zero is the plant gain (< 1)'
+  calc: rc
+  args:
+    r: '@R409'
+    c: '@C406'
+  sets:
+    R409: 1k
+    C406: 47n
+  limits:
+  - key: fc_hz
+    max: 50000
+    why: the zero sits below the gate pole, so the 100 ohm / Ciss pole meets a flat
+      (gain 1) controller
+  result:
+    tau_s: 4.7e-05
+    fc_hz: 3386.3
+  margin:
+    fc_hz: 0.9323
+  decision: accept
+- id: loop-comp-int-2
+  req: Channel 2 integrator, R410 / C407, same as channel 1
+  calc: rc
+  args:
+    r: '@R410'
+    c: '@C407'
+  sets:
+    R410: 1k
+    C407: 47n
+  limits:
+  - key: fc_hz
+    min: 2000
+    why: same as channel 1
+  - key: fc_hz
+    max: 30000
+    why: same as channel 1
+  result:
+    tau_s: 4.7e-05
+    fc_hz: 3386.3
+  margin:
+    fc_hz: 0.6931
+  decision: accept
+- id: loop-comp-zero-2
+  req: Channel 2 compensation zero, R411 / C407, same as channel 1
+  calc: rc
+  args:
+    r: '@R411'
+    c: '@C407'
+  sets:
+    R411: 1k
+    C407: 47n
+  limits:
+  - key: fc_hz
+    max: 50000
+    why: same as channel 1
+  result:
+    tau_s: 4.7e-05
+    fc_hz: 3386.3
+  margin:
+    fc_hz: 0.9323
+  decision: accept
+- id: loop-gate-pole-1
+  req: 'Gate pole of channel 1: R412 100 ohm into the Q1 TO-247 Ciss (ASSUMED 20
+    nF, linear-mode L2-class FET; the real part is off board). It must sit well
+    above the about 1 kHz crossover'
+  calc: rc
+  args:
+    r: '@R412'
+    c: 20n
+  sets:
+    R412: '100'
+  limits:
+  - key: fc_hz
+    min: 20000
+    why: '>= 20x the crossover so the pole costs < 3 deg of phase margin'
+  result:
+    tau_s: 2.0e-06
+    fc_hz: 79577.5
+  margin:
+    fc_hz: 2.9789
+  decision: accept
+- id: loop-gate-pole-2
+  req: Gate pole of channel 2, R413 into the Q2 Ciss, same as channel 1
+  calc: rc
+  args:
+    r: '@R413'
+    c: 20n
+  sets:
+    R413: '100'
+  limits:
+  - key: fc_hz
+    min: 20000
+    why: same as channel 1
+  result:
+    tau_s: 2.0e-06
+    fc_hz: 79577.5
+  margin:
+    fc_hz: 2.9789
+  decision: accept
+- id: loop-clampg-pullup
+  req: 'CLAMP_G low (armed): Q404 (2N7002, gate = ARMED at 3.3 V, Rds(on) about
+    7.5 ohm max at 4.5 V, taken x4 at 3.3 V) against the R416 100k pull-up to +12V;
+    CLAMP_G must sit far under the 1 V minimum Vgs(th) of the three clamps'
+  calc: divider
+  args:
+    vin: 12
+    r_top: '@R416'
+    r_bot: 30
+    r_tol: 0.01
+  sets:
+    R416: 100k
+  limits:
+  - key: vout_max_v
+    max: 0.3
+    why: clamps Q401-Q403 fully off (2N7002 Vgs(th) 1 V min)
+  - key: i_a
+    max: 0.0005
+    why: keeps the +12V load of the armed state small
+  result:
+    vout_v: 0.00359892
+    vout_min_v: 0.00352768
+    vout_max_v: 0.0036716
+    i_a: 0.000119964
+    r_thevenin_ohm: 29.991
+  margin:
+    vout_max_v: 0.9878
+    i_a: 0.7601
+  decision: accept
+- id: loop-clampg-rise
+  req: 'CLAMP_G rise on a trip: R416 100k charges the three clamp gates (2N7002
+    Ciss 50 pF max each) plus about 20 pF of trace; the clamps must be on within
+    100 us of ARMED falling. The anti-windup 1M pair (R420/R421) makes the source
+    83k into a 9.45 V final level (loop-aw-clampg-high); 2.5 V is then 0.265 of
+    the step, so 100k at fraction 0.25 is a conservative stand-in'
+  calc: rc
+  args:
+    r: '@R416'
+    c: 170p
+    fraction: 0.25
+  sets:
+    R416: 100k
+  limits:
+  - key: tau_s
+    max: 0.0001
+    why: the clamps reach their 2.5 V max Vgs(th) at about 0.31 tau (9.45 V level);
+      100 us is far inside the 50 ms watchdog and the coil time constants
+  result:
+    tau_s: 1.7e-05
+    fc_hz: 9362.06
+    t_s: 4.8906e-06
+  margin:
+    tau_s: 0.83
+  decision: accept
+- id: loop-aw-clampg-high
+  req: 'CLAMP_G high (disarmed or tripped): R416 100k from +12V (11.34 V min, power.yaml)
+    loaded by the two anti-windup 1M resistors R420 / R421 (500k together, to the
+    INNx nodes near GND). The three clamps Q401-Q403 must still be fully on'
+  calc: divider
+  args:
+    vin: 11.34
+    r_top: '@R416'
+    r_bot: 500000
+    r_tol: 0.01
+  sets:
+    R416: 100k
+  limits:
+  - key: vout_min_v
+    min: 4.5
+    why: 2N7002 Rds(on) is specified at Vgs 4.5 V; the clamps stay fully enhanced
+  - key: vout_max_v
+    max: 20
+    why: 2N7002 Vgs abs max 20 V
+  result:
+    vout_v: 9.45
+    vout_min_v: 9.41829
+    vout_max_v: 9.48129
+    i_a: 1.89e-05
+    r_thevenin_ohm: 83333.3
+  margin:
+    vout_min_v: 1.093
+    vout_max_v: 0.5259
+  decision: accept
+- id: loop-aw-sign-1
+  req: 'Anti-windup sign, channel 1: with CLAMP_G high (9.42 V min, loop-aw-clampg-high)
+    R420 1M pushes about 9 uA into INN1 and out through R408 1k to S1_P, lifting
+    -IN about 9 mV over S1_P. The clamped setpoint SET1 - S1_N is at most 0.38 mV
+    (loop-dac-clamp 16.7 mV / 44.2) and Vos is 25 uV max, so -IN > +IN and the inverting
+    integrator ramps its output DOWN to the GND rail (current INTO -IN = output
+    down). Without it the output rails at +12 V into the clamp at the 18 mA typ
+    short-circuit current (OPA2188 datasheet, no max given) for as long as the board
+    is disarmed'
+  calc: divider
+  args:
+    vin: 9.4
+    r_top: '@R420'
+    r_bot: '@R408'
+    r_tol: 0.01
+  sets:
+    R420: 1M
+    R408: 1k
+  limits:
+  - key: vout_min_v
+    min: 0.0008
+    why: the -IN lift must beat the 0.38 mV clamped setpoint plus 25 uV Vos with
+      2x margin, so the output is driven low with any coil-current residue
+  result:
+    vout_v: 0.00939061
+    vout_min_v: 0.00920484
+    vout_max_v: 0.00958013
+    i_a: 9.39061e-06
+    r_thevenin_ohm: 999.001
+  margin:
+    vout_min_v: 10.506
+  decision: accept
+- id: loop-aw-sign-2
+  req: Anti-windup sign, channel 2, R421 into INN2 against R410, same as channel
+    1
+  calc: divider
+  args:
+    vin: 9.4
+    r_top: '@R421'
+    r_bot: '@R410'
+    r_tol: 0.01
+  sets:
+    R421: 1M
+    R410: 1k
+  limits:
+  - key: vout_min_v
+    min: 0.0008
+    why: same as channel 1
+  result:
+    vout_v: 0.00939061
+    vout_min_v: 0.00920484
+    vout_max_v: 0.00958013
+    i_a: 9.39061e-06
+    r_thevenin_ohm: 999.001
+  margin:
+    vout_min_v: 10.506
+  decision: accept
+- id: loop-aw-err-1
+  req: 'Anti-windup run error, channel 1: armed, CLAMP_G sits at 3.6 mV (loop-clampg-pullup)
+    and R420 draws (V_INN1 - V_CLAMP_G)/1M out of -IN; that current flows through
+    R408, so S1_P - SET1 = V_INN1 x 1k/1M. V_INN1 = full scale 71.4 mV plus S1_N
+    above GND, ASSUMED <= 0.1 V (blocks.md: shunt common mode about 0 V, 97.7 %
+    of the cable drop cancelled); error <= 0.18 mV = 0.24 % of full scale'
+  calc: divider
+  args:
+    vin: 0.172
+    r_top: '@R420'
+    r_bot: '@R408'
+    r_tol: 0.01
+  sets:
+    R420: 1M
+    R408: 1k
+  limits:
+  - key: vout_max_v
+    max: 0.000714
+    why: setpoint error under 1 % of the 71.4 mV full scale (holds for S1_N up to
+      about 0.64 V)
+  result:
+    vout_v: 0.000171828
+    vout_min_v: 0.000168429
+    vout_max_v: 0.000175296
+    i_a: 1.71828e-07
+    r_thevenin_ohm: 999.001
+  margin:
+    vout_max_v: 0.7545
+  decision: accept
+- id: loop-aw-err-2
+  req: Anti-windup run error, channel 2, R421 / R410, same as channel 1
+  calc: divider
+  args:
+    vin: 0.172
+    r_top: '@R421'
+    r_bot: '@R410'
+    r_tol: 0.01
+  sets:
+    R421: 1M
+    R410: 1k
+  limits:
+  - key: vout_max_v
+    max: 0.000714
+    why: same as channel 1
+  result:
+    vout_v: 0.000171828
+    vout_min_v: 0.000168429
+    vout_max_v: 0.000175296
+    i_a: 1.71828e-07
+    r_thevenin_ohm: 999.001
+  margin:
+    vout_max_v: 0.7545
+  decision: accept
+- id: loop-aw-unwind-1
+  req: 'Unwind after a trip, channel 1: Q402 pulls Q1G low and the OPA2188 output
+    current-limits at about 18 mA x 105 ohm = 1.9 V (R412 + clamp Rds); taken as
+    2.5 V for a cold, higher-Isc part. The about 9 uA net anti-windup current (loop-aw-sign-1
+    less the R408 current) slews C406 and the output down to the rail; the output
+    current falls from Isc to zero over this time'
+  calc: holdup
+  args:
+    c: '@C406'
+    v_start: 2.5
+    v_min: 0
+    i_load: 8.0e-06
+  sets:
+    C406: 47n
+  limits:
+  - key: t_s
+    max: 0.03
+    why: 'short-circuit current lasts tens of milliseconds, not the whole disarmed
+      time; no extra current-limit part needed (a larger R412 to stay under Isc needs
+      >= 333 ohm, which pushes the gate pole under the 20 kHz loop-gate-pole-1 limit).
+      Was 10 ms at C406 10 nF; with 47 nF this bound is 15 ms (the u402_trip sim
+      ran down in 8.7 ms). Even both halves held in the limit indefinitely stay at
+      Tj 88 C (loop-aw-isc-thermal), and a SOIC-8 thermal time constant is seconds,
+      so 30 ms only costs re-arm time (firmware waits it out after a trip)'
+  result:
+    t_s: 0.0146875
+  margin:
+    t_s: 0.5104
+  decision: accept
+- id: loop-aw-unwind-2
+  req: Unwind after a trip, channel 2, C407, same as channel 1
+  calc: holdup
+  args:
+    c: '@C407'
+    v_start: 2.5
+    v_min: 0
+    i_load: 8.0e-06
+  sets:
+    C407: 47n
+  limits:
+  - key: t_s
+    max: 0.03
+    why: same as channel 1
+  result:
+    t_s: 0.0146875
+  margin:
+    t_s: 0.5104
+  decision: accept
+- id: loop-aw-isc-thermal
+  req: 'Fault bound (an anti-windup resistor open, or both channels inside the unwind
+    at once): both OPA2188 halves source 18 mA typ, taken x1.2, from +12V (12.26
+    V max) into a clamped gate at 1.9 V; 2 x 21.6 mA x 10.4 V + 12 V x 1.6 mA quiescent
+    = 0.43 W in one SOIC-8 (theta-ja 111 C/W, datasheet), 40 C ambient (power.yaml)'
+  calc: thermal
+  args:
+    p: 0.43
+    theta: 111
+    t_amb: 40
+    t_max: 125
+  limits:
+  - key: tj_c
+    max: 125
+    why: OPA2188 junction stays inside its 125 C operating range in the fault; the
+      datasheet allows a continuous short on one amplifier per package only, which
+      is why R420 / R421 keep both outputs off the limit in normal use
+  result:
+    tj_c: 87.73
+    headroom_c: 37.27
+    p_max_w: 0.765766
+  margin:
+    tj_c: 0.2982
+  decision: accept
+- id: loop-q3-drive
+  req: 'Q3 gate from U403 UCC27517 on +12V through R418 10 ohm (blocks.md: peak
+    0.96 A, 4x under the 4 A driver rating); Qg 200 nC ASSUMED for the TO-247 switch'
+  calc: gate_drive
+  args:
+    qg: 200n
+    vdrive: 12
+    rg: '@R418'
+    r_drv: 1
+    rg_int: 1.5
+    fsw: 1
+    i_drv_max: 4
+  sets:
+    R418: '10'
+  limits:
+  - key: i_headroom
+    min: 2
+    why: keeps the UCC27517 peak current at <= half of its 4 A rating
+  result:
+    i_peak_a: 0.96
+    t_sw_s: 4.16667e-07
+    r_total_ohm: 12.5
+    p_drive_w: 2.4e-06
+    p_rg_w: 1.92e-06
+    i_headroom: 3.16667
+  margin:
+    i_headroom: 0.5833
+  decision: accept
+- id: loop-fixed
+  fixed:
+    C401: 100n
+    C402: 10u
+    C403: 100n
+    C404: 100n
+    C405: 1u
+    R414: 10k
+    R415: 10k
+    C408: 100n
+    C409: 100n
+    R417: 10k
+    R419: 10k
+    R422: 1k
+    R423: 1k
+  why: 'Datasheet and blocks.md values. C401 100 nF + C402 10 uF on MCP4725 VDD
+    (Microchip 0.1 uF + 10 uF bypass). C403 100 nF on OPA2188 V+ (TI application
+    circuit). C404 100 nF + C405 1 uF on UCC27517 VDD (TI p21 12.1). R414 / R415
+    10k G-S pull-downs and D401 / D402 BZT52C15 (15 V) G-S zeners, not listed in
+    fixed because their value field is the part number, (cathode QxG, anode QxS)
+    per blocks.md; the OPA2188 output tops out at 12 V so the zeners only take cable
+    transients; each 10k loads the OPA output with at most 1.2 mA. C408 / C409 100
+    nF QxS-GND are the DNP AC-tie option (blocks.md: QxS has no DC tie to GND).
+    R417 10k pull-down on ARMED at the U403 IN+ (blocks.md; the 74LVC1G74 drives
+    0.33 mA into it, UCC27517 VIN_H 2.4 V max). R419 10k Q3G to GND at the connector
+    side (blocks.md "10k G-S"; Q3S is not a board net, Q3 source sits 0.2-3.4 V
+    above GND). R422 / R423 1k in series from the summing node INNx to the OPA2188
+    -IN pin (INMx): on a trip or a fast step the input protection diodes conduct and
+    kicad/sims/u402_trip.cir saw -5.67 mA at the ch2 pin against a 5 mA input current
+    limit; with the 1k it peaks at 2.1 mA. The amp input bias (nA class) drops
+    microvolts across it, so the setpoint error does not change.'

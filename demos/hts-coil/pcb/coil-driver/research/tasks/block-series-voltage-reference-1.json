@@ -1,0 +1,125 @@
+{
+ "id": "block-series-voltage-reference-1",
+ "slot": "block:B10",
+ "kind": "block",
+ "token": "series-voltage-reference",
+ "phase": "P2",
+ "status": "closed",
+ "outcome": "verified",
+ "opened": "2026-12-14T18:12:01",
+ "closed": "2026-12-14T18:34:27",
+ "coverage_report": "log/coverage-P2.json",
+ "gap": {
+  "slot": "block:B10",
+  "kind": "block",
+  "topology": "series-voltage-reference",
+  "operating_point": {
+   "vin_v": 5.0,
+   "vout_v": 2.5,
+   "iout_a": 0.001,
+   "board_layers": 4,
+   "ambient_max_c": 40,
+   "initial_accuracy_max_pct": 0.2,
+   "iout_ua": 500,
+   "load_kind": "switched-cap",
+   "output_cap_kind": "datasheet-defined"
+  },
+  "missing": [
+   {
+    "class": "sourcing",
+    "min_level": "topology"
+   }
+  ],
+  "reasons": [
+   "no record satisfies the class at this operating point and maturity floor"
+  ],
+  "related_records": [
+   "series-voltage-reference-error-stack",
+   "series-voltage-reference-solder-shift-and-grade"
+  ],
+  "principle_parents": [],
+  "task": "research block 'series-voltage-reference': populate sourcing"
+ },
+ "checklist_needed": false,
+ "caps": {
+  "depth_per_gap": 4,
+  "attempt_factor": 3
+ },
+ "sources": [
+  {
+   "n": 1,
+   "url": "https://www.ti.com/lit/ds/symlink/ref30.pdf",
+   "final_url": "https://www.ti.com/lit/ds/symlink/ref30.pdf",
+   "host": "www.ti.com",
+   "domain": "ti.com",
+   "domain_kind": "vendor",
+   "tier": "vendor-layout",
+   "declared_tier": "vendor-layout",
+   "about": "REF3025",
+   "file": "research/sources/ref30.pdf",
+   "sha256": "71c2732f824439ab82a323975a167d637ff1f03c3eaf0b9b974c0d5829ac4d0a",
+   "bytes": 1631546,
+   "content_type": "application/pdf",
+   "pages": 37,
+   "fetched": "2026-12-14T18:13:06",
+   "via": "http",
+   "note": null,
+   "deduplicated": false,
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/21653c.pdf",
+   "final_url": "https://ww1.microchip.com/downloads/en/DeviceDoc/21653c.pdf",
+   "host": "ww1.microchip.com",
+   "domain": "microchip.com",
+   "domain_kind": "vendor",
+   "tier": "cross-vendor",
+   "declared_tier": "cross-vendor",
+   "about": "MCP1525",
+   "file": "research/sources/21653c.pdf",
+   "sha256": "096ae31c379df313c068aeb13ab9eb64e47ee3590b36283b722c7f300419e533",
+   "bytes": 478689,
+   "content_type": "application/pdf",
+   "pages": 20,
+   "fetched": "2026-12-14T18:13:55",
+   "via": "http",
+   "note": null,
+   "deduplicated": false,
+   "fallback": null
+  }
+ ],
+ "attempts": [],
+ "verdicts": {
+  "series-voltage-reference-orderable-number-is-the-spec": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Re-read ref30.pdf p2, p3, p27, p28 and 21653c.pdf p1, p8 visually. p2 Device Comparison lists REF3025AIDBZR (REF30) and REF3025EAIDBZR (REF30E) for 2.5 V; spec table REF30 +/-0.2 pct, 75 ppm/C (-40..125), IQ 42 uA vs REF30E +/-0.1 pct, 15 ppm/C, 27 uA. The second REF30 drift row on p2 prints '65 (-40 to +125 C)', a datasheet typo; p9 confirms 65 is the -40..85 C value, so the note's reading is correct. p28 addendum (11-Jul-2026): REF3025AIDBZR R30C NIPDAUAG, REF3025EAIDBZR 30EEC SN, both SOT-23 (DBZ) 3 pins, Level-1-260C-UNLIM. p27 Rev J (Jul 2025) to Rev K (Dec 2025) quote is verbatim. p3 pins 1 IN, 2 OUT, 3 GND; MCP1525 p1 drawing and p8 Table 3-1 SOT-23-3 give 1 VIN, 2 VOUT, 3 VSS (TO-92 reversed), with +/-1 pct and 50 ppm/C on p1, which is 5x REF30. The rule's output-cap and drive claims are not shown on this record's cited pages. They are supported elsewhere in the same ledger file: p1 has REF30 25 mA vs REF30E +/-10 mA and says REF30 needs no load cap, and p7 gives REF30E CL 0.1-22 uF.",
+   "ts": "2026-12-14T18:25:46"
+  },
+  "series-voltage-reference-sot23-0p2-class-grade-ladder": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Re-read ref30.pdf p5, p7, p8, p9 and 21653c.pdf p2 visually. p8 REF3025: 2.495/2.5/2.505 V, initial accuracy 0.2 pct max, 28 uVpp 10 Hz-1 kHz, line reg 120/325 uV/V. p9 REF30xx: drift 20/50, 28/60, 30/65, 35/75 ppm/C typ/max (box method), thermal hysteresis 25/100 ppm, long-term 24 ppm (0-1000 h) and 15 ppm (1000-2000 h). p5 REF3025E: 2.4975/2.5/2.5025 V, -0.1/+0.1 pct. p7 REF30xxE: 5/15, 6/20, 5/15 ppm/C and long-term 40 ppm then 15 ppm typ. So the non-monotonic long-term row holds. MCP1525 p2: 2.475/2.5/2.525 V, TCVOUT 27/50 ppm/C over -40..85 (box), VHYS 115 ppm typ, long-term 2 ppm/hr typ after 1008 h at 125 C. The REF30-vs-MCP1525 tempco comparison is over different ranges (75 at -40..125 vs 50 at -40..85). On the matched -40..85 range REF30 is 65 ppm/C, so 'lower tempco than REF30' still holds. The ladder and the 0.2 pct reading (REF30 on the limit, E 2x margin, 1 pct part never fits) follow from these rows.",
+   "ts": "2026-12-14T18:25:46"
+  },
+  "series-voltage-reference-solder-shift-in-0p2-budget": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Re-read ref30.pdf p1, p12, p15-18 and 21653c.pdf p9 visually. p12 Fig 6-15 Solder Shift Histogram sits under 6.7 REF30E typicals (REF3050E). Bins: -0.02..0 ~22 pct, 0..0.02 ~22, 0.02..0.04 ~15.5, 0.04..0.06 ~28, 0.06..0.08 ~3, 0.08..0.10 ~9. That matches the note, and the extent reaches 0.10 pct. pp15-18 (REF30 typicals, Figs 6-30..6-52) have no solder-shift figure. A full-text search of all 37 pages finds 'Solder Shift' only on p12, so 'unpublished for REF30' holds. p1 'REF30E is drop-in replacement of REF30' is verbatim. Microchip p9 4.1.4 matches: PCB stress shifts the output, SOT-23-3 is more prone than TO-92, mount away from edges, screw holes and large components. The dispute stands on p12. The library record's envelope_note assumes a fixed ~0.02-0.04 pct shift that a 0.1 pct-or-looser design absorbs as minor. This SOT-23-3 page shows shift out to 0.08-0.10 pct, which is 40-50 pct of a 0.2 pct budget. That is the ~9 pct tail; about 60 pct of units fall within 0.04 pct. The rule correctly says 'reaches'. The page gives no sample size, board or profile.",
+   "ts": "2026-12-14T18:25:46"
+  }
+ },
+ "queue_entry": "2026-12-14-research-task-block-series-voltage-reference-1",
+ "updated": "2026-12-14T18:34:27",
+ "accepted_drafts": null,
+ "summary": {
+  "verified": 3,
+  "refuted": 0,
+  "checklists": 0,
+  "sources": 2
+ }
+}

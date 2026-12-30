@@ -1,0 +1,895 @@
+{
+ "script": "route_auto",
+ "status": "violations",
+ "board": "~/projects/fusion/fusor/pcb/neutron/kicad/neutron.kicad_pcb",
+ "counts": {
+  "total": 14,
+  "by_severity": {
+   "warning": 14
+  },
+  "by_source": {
+   "drc": 14
+  }
+ },
+ "violations": [
+  {
+   "check": "track_dangling",
+   "severity": "warning",
+   "pos": [
+    177.48,
+    95.405
+   ],
+   "layer": "F.Cu",
+   "net": "/GND",
+   "refs": [],
+   "msg": "Track has unconnected end",
+   "source": "drc",
+   "items": [
+    {
+     "msg": "Track [/GND] on F.Cu, length 2.5000 mm",
+     "pos": [
+      177.48,
+      95.405
+     ],
+     "uuid": "c3557e1a-a002-43e2-9b17-d04673499409"
+    }
+   ]
+  },
+  {
+   "check": "silk_overlap",
+   "severity": "warning",
+   "pos": [
+    51.205,
+    97.505
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R57",
+    "U10"
+   ],
+   "msg": "Silkscreen clearance",
+   "source": "drc",
+   "items": [
+    {
+     "msg": "Reference field of U10",
+     "pos": [
+      51.205,
+      97.505
+     ],
+     "uuid": "385177db-5600-408d-bff0-e5279fcdcdb3"
+    },
+    {
+     "msg": "Reference field of R57",
+     "pos": [
+      51.005,
+      98.805
+     ],
+     "uuid": "fa63919c-f978-4106-b980-4c337c3b4037"
+    }
+   ]
+  },
+  {
+   "check": "silk_overlap",
+   "severity": "warning",
+   "pos": [
+    46.235,
+    103.775
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C48",
+    "R56"
+   ],
+   "msg": "Silkscreen clearance",
+   "source": "drc",
+   "items": [
+    {
+     "msg": "Reference field of C48",
+     "pos": [
+      46.235,
+      103.775
+     ],
+     "uuid": "11141c70-4d34-40b2-8c80-21d50857b838"
+    },
+    {
+     "msg": "Reference field of R56",
+     "pos": [
+      47.755,
+      102.205
+     ],
+     "uuid": "3ed144b0-5918-4956-be3f-0dceb989e2e8"
+    }
+   ]
+  },
+  {
+   "check": "silk_overlap",
+   "severity": "warning",
+   "pos": [
+    53.08,
+    99.055
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "U10",
+    "U9"
+   ],
+   "msg": "Silkscreen clearance",
+   "source": "drc",
+   "items": [
+    {
+     "msg": "Segment of U10 on F.Silkscreen",
+     "pos": [
+      53.08,
+      99.055
+     ],
+     "uuid": "0653708e-3d4a-42a6-bee2-84c082921194"
+    },
+    {
+     "msg": "Reference field of U9",
+     "pos": [
+      53.08,
+      99.28
+     ],
+     "uuid": "69b6aa78-11d0-4481-99e5-05fa9dd4e6f8"
+    }
+   ]
+  },
+  {
+   "check": "silk_overlap",
+   "severity": "warning",
+   "pos": [
+    74.845,
+    105.03
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "R80",
+    "RV3"
+   ],
+   "msg": "Silkscreen clearance",
+   "source": "drc",
+   "items": [
+    {
+     "msg": "Segment of RV3 on F.Silkscreen",
+     "pos": [
+      74.845,
+      105.03
+     ],
+     "uuid": "100a4844-f307-4ea4-ac1f-7904fe510430"
+    },
+    {
+     "msg": "Reference field of R80",
+     "pos": [
+      73.745,
+      105.525
+     ],
+     "uuid": "d770adf0-8fb1-40d7-a3cc-46d7e2999baa"
+    }
+   ]
+  },
+  {
+   "check": "silk_overlap",
+   "severity": "warning",
+   "pos": [
+    74.845,
+    104.53
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "R80",
+    "RV3"
+   ],
+   "msg": "Silkscreen clearance",
+   "source": "drc",
+   "items": [
+    {
+     "msg": "Segment of RV3 on F.Silkscreen",
+     "pos": [
+      74.845,
+      104.53
+     ],
+     "uuid": "819395b6-beec-44f3-be82-4dcc03fcc9ad"
+    },
+    {
+     "msg": "Reference field of R80",
+     "pos": [
+      73.745,
+      105.525
+     ],
+     "uuid": "d770adf0-8fb1-40d7-a3cc-46d7e2999baa"
+    }
+   ]
+  },
+  {
+   "check": "silk_overlap",
+   "severity": "warning",
+   "pos": [
+    27.975,
+    107.275
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C46",
+    "R54"
+   ],
+   "msg": "Silkscreen clearance",
+   "source": "drc",
+   "items": [
+    {
+     "msg": "Reference field of R54",
+     "pos": [
+      27.975,
+      107.275
+     ],
+     "uuid": "4c33c98a-19ef-4f17-9d66-12ac44b554c7"
+    },
+    {
+     "msg": "Reference field of C46",
+     "pos": [
+      27.875,
+      107.365
+     ],
+     "uuid": "5243a90e-149f-4b4e-acf6-5836b8d77b79"
+    }
+   ]
+  },
+  {
+   "check": "silk_overlap",
+   "severity": "warning",
+   "pos": [
+    35.375,
+    105.02
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C49",
+    "R55"
+   ],
+   "msg": "Silkscreen clearance",
+   "source": "drc",
+   "items": [
+    {
+     "msg": "Segment of R55 on F.Silkscreen",
+     "pos": [
+      35.375,
+      105.02
+     ],
+     "uuid": "6b4a189c-bd18-446d-8766-c8e65b176e5a"
+    },
+    {
+     "msg": "Reference field of C49",
+     "pos": [
+      35.53,
+      105.65
+     ],
+     "uuid": "b023008d-84b1-4d09-990e-9e93c2273325"
+    }
+   ]
+  },
+  {
+   "check": "silk_overlap",
+   "severity": "warning",
+   "pos": [
+    35.375,
+    107.18
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "C49",
+    "R55"
+   ],
+   "msg": "Silkscreen clearance",
+   "source": "drc",
+   "items": [
+    {
+     "msg": "Segment of R55 on F.Silkscreen",
+     "pos": [
+      35.375,
+      107.18
+     ],
+     "uuid": "3ab9ae88-879c-4eff-904b-42b29f0db2ad"
+    },
+    {
+     "msg": "Reference field of C49",
+     "pos": [
+      35.53,
+      105.65
+     ],
+     "uuid": "b023008d-84b1-4d09-990e-9e93c2273325"
+    }
+   ]
+  },
+  {
+   "check": "silk_overlap",
+   "severity": "warning",
+   "pos": [
+    35.955,
+    107.615
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "R50",
+    "R55"
+   ],
+   "msg": "Silkscreen clearance",
+   "source": "drc",
+   "items": [
+    {
+     "msg": "Reference field of R50",
+     "pos": [
+      35.955,
+      107.615
+     ],
+     "uuid": "0af4e522-f188-4250-b37d-94dd4ba27567"
+    },
+    {
+     "msg": "Segment of R55 on F.Silkscreen",
+     "pos": [
+      35.375,
+      107.18
+     ],
+     "uuid": "3ab9ae88-879c-4eff-904b-42b29f0db2ad"
+    }
+   ]
+  },
+  {
+   "check": "silk_overlap",
+   "severity": "warning",
+   "pos": [
+    35.955,
+    107.615
+   ],
+   "layer": "F.Silkscreen",
+   "net": null,
+   "refs": [
+    "R50",
+    "R55"
+   ],
+   "msg": "Silkscreen clearance",
+   "source": "drc",
+   "items": [
+    {
+     "msg": "Reference field of R50",
+     "pos": [
+      35.955,
+      107.615
+     ],
+     "uuid": "0af4e522-f188-4250-b37d-94dd4ba27567"
+    },
+    {
+     "msg": "Segment of R55 on F.Silkscreen",
+     "pos": [
+      34.015,
+      107.18
+     ],
+     "uuid": "849cd18a-f6ab-440f-9b2b-c7028055ff2a"
+    }
+   ]
+  },
+  {
+   "check": "silk_over_copper",
+   "severity": "warning",
+   "pos": [
+    53.08,
+    99.28
+   ],
+   "layer": "F.Cu",
+   "net": "/+5V",
+   "refs": [
+    "U10",
+    "U9"
+   ],
+   "msg": "Silkscreen clipped by solder mask",
+   "source": "drc",
+   "items": [
+    {
+     "msg": "Reference field of U9",
+     "pos": [
+      53.08,
+      99.28
+     ],
+     "uuid": "69b6aa78-11d0-4481-99e5-05fa9dd4e6f8"
+    },
+    {
+     "msg": "Pad 5 [/+5V] of U10 on F.Cu",
+     "pos": [
+      52.68,
+      98.455
+     ],
+     "uuid": "5836bc63-b225-4397-b4c0-26f2bd069f1c"
+    }
+   ]
+  },
+  {
+   "check": "silk_over_copper",
+   "severity": "warning",
+   "pos": [
+    47.755,
+    102.205
+   ],
+   "layer": "F.Cu",
+   "net": "/GATE2",
+   "refs": [
+    "Q2",
+    "R56"
+   ],
+   "msg": "Silkscreen clipped by solder mask",
+   "source": "drc",
+   "items": [
+    {
+     "msg": "Reference field of R56",
+     "pos": [
+      47.755,
+      102.205
+     ],
+     "uuid": "3ed144b0-5918-4956-be3f-0dceb989e2e8"
+    },
+    {
+     "msg": "Pad 1 [/GATE2] of Q2 on F.Cu",
+     "pos": [
+      46.91,
+      102.195
+     ],
+     "uuid": "4db3fde7-ff80-49fc-819d-39659dcc8d2c"
+    }
+   ]
+  },
+  {
+   "check": "silk_over_copper",
+   "severity": "warning",
+   "pos": [
+    35.53,
+    105.65
+   ],
+   "layer": "F.Cu",
+   "net": "/GND",
+   "refs": [
+    "C49",
+    "R55"
+   ],
+   "msg": "Silkscreen clipped by solder mask",
+   "source": "drc",
+   "items": [
+    {
+     "msg": "Reference field of C49",
+     "pos": [
+      35.53,
+      105.65
+     ],
+     "uuid": "b023008d-84b1-4d09-990e-9e93c2273325"
+    },
+    {
+     "msg": "Pad 2 [/GND] of R55 on F.Cu",
+     "pos": [
+      34.545,
+      106.1
+     ],
+     "uuid": "566927a1-f3af-4702-b727-7b4f40c70e4a"
+    }
+   ]
+  }
+ ],
+ "facts": {
+  "completion": 1.0,
+  "routable_nets": 104,
+  "unrouted_nets": [],
+  "needs_hdi": [],
+  "tracks_before": 131,
+  "tracks_after": 1124,
+  "ses_items_added": 1012,
+  "best_rung": 1,
+  "rungs": [
+   {
+    "rung": 1,
+    "options": {
+     "mp": 20,
+     "inc": "HVM_BL4,HVM_DV13,HVM_DV14,HVM_DV15,HVM_GD2,HVM_GD3,HVM_GD4,HVM_OV1A,HVM_OV1B,HVM_OV2A,HVM_SW1,HVM_SW2,HVM_VB1,HVM_VB2,HVS_ANODE,HVS_BL1,HVS_BL2,HVS_BL3,HVS_CWA1,HVS_CWA2,HVS_CWA3,HVS_CWA4,HVS_CWA5,HVS_CWB1,HVS_CWB2,HVS_CWB3,HVS_CWB4,HVS_DV1,HVS_DV10,HVS_DV11,HVS_DV12,HVS_DV2,HVS_DV3,HVS_DV4,HVS_DV5,HVS_DV6,HVS_DV7,HVS_DV8,HVS_DV9,HVS_GA1,HVS_GD1,HVS_GMF,HVS_GMRAW,HVS_GM_ANODE,HVS_GR1,HVS_GR2,HVS_GR3,HVS_HVF1,HVS_HVF2,HVS_HVL,HVS_HVRAW"
+    },
+    "unrouted": 42,
+    "started_unrouted": 241,
+    "final_score": 941.42,
+    "passes": 18,
+    "timed_out": false,
+    "kill_reason": null,
+    "ses_written": true,
+    "session_completed": true,
+    "job_timeout_hit": false
+   },
+   {
+    "rung": 2,
+    "options": {
+     "mp": 60,
+     "oit": 0.05,
+     "inc": "HVM_BL4,HVM_DV13,HVM_DV14,HVM_DV15,HVM_GD2,HVM_GD3,HVM_GD4,HVM_OV1A,HVM_OV1B,HVM_OV2A,HVM_SW1,HVM_SW2,HVM_VB1,HVM_VB2,HVS_ANODE,HVS_BL1,HVS_BL2,HVS_BL3,HVS_CWA1,HVS_CWA2,HVS_CWA3,HVS_CWA4,HVS_CWA5,HVS_CWB1,HVS_CWB2,HVS_CWB3,HVS_CWB4,HVS_DV1,HVS_DV10,HVS_DV11,HVS_DV12,HVS_DV2,HVS_DV3,HVS_DV4,HVS_DV5,HVS_DV6,HVS_DV7,HVS_DV8,HVS_DV9,HVS_GA1,HVS_GD1,HVS_GMF,HVS_GMRAW,HVS_GM_ANODE,HVS_GR1,HVS_GR2,HVS_GR3,HVS_HVF1,HVS_HVF2,HVS_HVL,HVS_HVRAW"
+    },
+    "unrouted": 42,
+    "started_unrouted": 241,
+    "final_score": 941.42,
+    "passes": 18,
+    "timed_out": false,
+    "kill_reason": null,
+    "ses_written": true,
+    "session_completed": true,
+    "job_timeout_hit": false
+   },
+   {
+    "rung": 3,
+    "options": {
+     "mp": 100,
+     "us": "global",
+     "inc": "HVM_BL4,HVM_DV13,HVM_DV14,HVM_DV15,HVM_GD2,HVM_GD3,HVM_GD4,HVM_OV1A,HVM_OV1B,HVM_OV2A,HVM_SW1,HVM_SW2,HVM_VB1,HVM_VB2,HVS_ANODE,HVS_BL1,HVS_BL2,HVS_BL3,HVS_CWA1,HVS_CWA2,HVS_CWA3,HVS_CWA4,HVS_CWA5,HVS_CWB1,HVS_CWB2,HVS_CWB3,HVS_CWB4,HVS_DV1,HVS_DV10,HVS_DV11,HVS_DV12,HVS_DV2,HVS_DV3,HVS_DV4,HVS_DV5,HVS_DV6,HVS_DV7,HVS_DV8,HVS_DV9,HVS_GA1,HVS_GD1,HVS_GMF,HVS_GMRAW,HVS_GM_ANODE,HVS_GR1,HVS_GR2,HVS_GR3,HVS_HVF1,HVS_HVF2,HVS_HVL,HVS_HVRAW"
+    },
+    "unrouted": 42,
+    "started_unrouted": 241,
+    "final_score": 941.42,
+    "passes": 18,
+    "timed_out": false,
+    "kill_reason": null,
+    "ses_written": true,
+    "session_completed": true,
+    "job_timeout_hit": false
+   }
+  ],
+  "tries": [],
+  "graded": [],
+  "variance": null,
+  "fr_completion": 0.8257261410788381,
+  "power_layers": [],
+  "board_layer_types": {
+   "F.Cu": "signal",
+   "B.Cu": "signal"
+  },
+  "dsn_net_rules": [
+   "/VB2",
+   "/SW2",
+   "/SW1",
+   "/OV1A",
+   "/HVRAW",
+   "/HVL",
+   "/HVF2",
+   "/HVF1",
+   "/GR2",
+   "/GM_ANODE",
+   "/GMRAW",
+   "/GMF",
+   "/GD4",
+   "/GD2",
+   "/GR3",
+   "/CWB2",
+   "/CWB4",
+   "/CWA4",
+   "/DV7",
+   "/CWA3",
+   "/BL3",
+   "/DV11",
+   "/CWB1",
+   "/DV4",
+   "/CWA1",
+   "/BL1",
+   "/CWA5",
+   "/ANODE",
+   "/VB1",
+   "/CWB3",
+   "/CWA2",
+   "/GR1",
+   "/DV1",
+   "/GD1",
+   "/DV5",
+   "/BL2",
+   "/BL4",
+   "/DV10",
+   "/DV9",
+   "/DV12",
+   "/DV13",
+   "/OV2A",
+   "/GD3",
+   "/DV8",
+   "/DV2",
+   "/GA1",
+   "/DV15",
+   "/DV3",
+   "/OV1B",
+   "/DV14",
+   "/DV6"
+  ],
+  "dsn_courtyards": {},
+  "dsn_layer_widths": [],
+  "dsn_track_bans": [],
+  "dsn_barriers": [],
+  "dsn_hole_rules": {
+   "hole_to_hole_mm": 0.5,
+   "via_padstacks_grown": {
+    "Via[0-1]_600:300_um": [
+     600.0,
+     673.0
+    ]
+   },
+   "npth_keepouts": 4,
+   "npth_margin_mm": 0.3,
+   "edge_keepouts": 20,
+   "edge_margin_mm": 0.3
+  },
+  "dsn_wires_merged": 31,
+  "krt_finish": {
+   "kept": false,
+   "nets": [
+    "/CSA_OUT",
+    "/GND",
+    "/VMID"
+   ],
+   "plane_nets_left": [],
+   "ripped_vias": 0,
+   "narrow_stripped": 0,
+   "errors_before": {
+    "unconnected:unconnected_items": 3
+   },
+   "errors_after": {
+    "drc:creepage": 2,
+    "drc:clearance": 21
+   }
+  },
+  "ses_import_check": null,
+  "maze_finish": {
+   "unconnected_before": 3,
+   "errors_before": {},
+   "passes": [
+    {
+     "pass": 1,
+     "pairs": 3,
+     "by_status": {
+      "routed": 3
+     },
+     "connections": [
+      {
+       "net": "/GND",
+       "a": [
+        116.679,
+        99.357
+       ],
+       "b": [
+        106.344,
+        93.238
+       ],
+       "pa": [
+        116.67904878532524,
+        99.35700000000001
+       ],
+       "pb": [
+        106.34400000000001,
+        93.23750000000001
+       ],
+       "dist": 12.010891459215362,
+       "status": "routed",
+       "width": 0.2,
+       "vias": 2
+      },
+      {
+       "net": "/CSA_OUT",
+       "a": [
+        197.586,
+        109.132
+       ],
+       "b": [
+        191.575,
+        116.2
+       ],
+       "pa": [
+        197.5861523303606,
+        109.13204090339883
+       ],
+       "pb": [
+        191.57500000000002,
+        116.2
+       ],
+       "dist": 9.278469600641401,
+       "status": "routed",
+       "width": 0.2,
+       "vias": 0,
+       "ripped": 1
+      },
+      {
+       "net": "/VMID",
+       "a": [
+        193.772,
+        114.319
+       ],
+       "b": [
+        189.306,
+        118.785
+       ],
+       "pa": [
+        193.77211060633115,
+        114.31888939366884
+       ],
+       "pb": [
+        189.30576067811865,
+        118.78523932188135
+       ],
+       "dist": 6.3163726427822295,
+       "status": "routed",
+       "width": 0.2,
+       "vias": 2
+      }
+     ],
+     "unconnected_before": 3,
+     "unconnected_after": 0,
+     "grew": {},
+     "kept": true
+    }
+   ],
+   "ripped": 0,
+   "rules": {
+    "clearance": 0.127,
+    "hole_clearance": 0.25,
+    "hole_to_hole": 0.5,
+    "edge_clearance": 0.3,
+    "min_width": 0.2,
+    "via_size": 0.6,
+    "via_drill": 0.3,
+    "margin": 0.02,
+    "track_floor": 0.127,
+    "via_floor": [
+     0.6,
+     0.3
+    ],
+    "spans": [],
+    "span_hole_clearance": 0.15,
+    "span_hole_to_hole": 0.24,
+    "copper": [],
+    "via_in_pad_refs": [],
+    "bans": {
+     "track": [],
+     "via": [],
+     "unread": []
+    },
+    "sized_nets": [
+     "/+12",
+     "/+12_IN"
+    ],
+    "pad_vias": false,
+    "pair": [
+     "aiee_clearance_floor",
+     "nhv_lv_SW1",
+     "nhv_lv_VB1",
+     "nhv_lv_OV1A",
+     "nhv_lv_OV1B",
+     "nhv_lv_CWA1",
+     "nhv_lv_CWA2",
+     "nhv_lv_CWA3",
+     "nhv_lv_CWA4",
+     "nhv_lv_CWA5",
+     "nhv_lv_CWB1",
+     "nhv_lv_CWB2",
+     "nhv_lv_CWB3",
+     "nhv_lv_CWB4",
+     "nhv_lv_HVRAW",
+     "nhv_lv_HVF1",
+     "nhv_lv_HVF2",
+     "nhv_lv_HVL",
+     "nhv_lv_ANODE",
+     "nhv_lv_SW2",
+     "nhv_lv_VB2",
+     "nhv_lv_OV2A",
+     "nhv_lv_GA1",
+     "nhv_lv_GMRAW",
+     "nhv_lv_GMF",
+     "nhv_lv_GR1",
+     "nhv_lv_GR2",
+     "nhv_lv_GR3",
+     "nhv_lv_GM_ANODE",
+     "nhv_lv_DV1",
+     "nhv_lv_DV2",
+     "nhv_lv_DV3",
+     "nhv_lv_DV4",
+     "nhv_lv_DV5",
+     "nhv_lv_DV6",
+     "nhv_lv_DV7",
+     "nhv_lv_DV8",
+     "nhv_lv_DV9",
+     "nhv_lv_DV10",
+     "nhv_lv_DV11",
+     "nhv_lv_DV12",
+     "nhv_lv_DV13",
+     "nhv_lv_DV14",
+     "nhv_lv_DV15",
+     "nhv_lv_GD1",
+     "nhv_lv_GD2",
+     "nhv_lv_GD3",
+     "nhv_lv_GD4",
+     "nhv_lv_BL1",
+     "nhv_lv_BL2",
+     "nhv_lv_BL3",
+     "nhv_lv_BL4",
+     "nhv_hv_0.3mm",
+     "nhv_hv_0.4mm",
+     "nhv_hv_0.5mm",
+     "nhv_hv_0.8mm",
+     "nhv_hv_1.5mm",
+     "nhv_hv_1.6mm",
+     "nhv_hv_1.7mm",
+     "nhv_hv_1.8mm",
+     "nhv_hv_1.9mm",
+     "nhv_hv_2.0mm",
+     "nhv_hv_2.1mm",
+     "nhv_hv_2.2mm",
+     "nhv_hv_2.3mm",
+     "nhv_hv_2.4mm",
+     "nhv_hv_2.5mm",
+     "nhv_hv_2.6mm",
+     "nhv_hv_2.7mm",
+     "nhv_hv_2.8mm",
+     "nhv_hv_2.9mm",
+     "nhv_hv_3.0mm",
+     "nhv_hv_3.1mm",
+     "nhv_hv_3.2mm",
+     "nhv_hv_3.3mm",
+     "nhv_hv_3.4mm",
+     "nhv_hv_3.5mm",
+     "nhv_hv_3.6mm",
+     "nhv_hv_3.7mm",
+     "nhv_hv_3.8mm",
+     "nhv_hv_3.9mm",
+     "nhv_hv_4.0mm",
+     "nhv_hv_4.1mm",
+     "nhv_hv_4.2mm",
+     "nhv_hv_4.3mm",
+     "nhv_hv_4.4mm",
+     "nhv_hv_4.5mm",
+     "nhv_hv_4.6mm",
+     "nhv_hv_4.7mm",
+     "nhv_hv_4.8mm",
+     "nhv_hv_4.9mm",
+     "nhv_hv_5.0mm",
+     "nhv_hv_5.1mm",
+     "nhv_hv_5.2mm",
+     "nhv_hv_5.3mm",
+     "nhv_hv_5.4mm",
+     "nhv_hv_5.5mm",
+     "nhv_hv_5.6mm",
+     "nhv_hv_5.7mm",
+     "nhv_hv_5.8mm",
+     "nhv_hv_5.9mm",
+     "nhv_hv_6.0mm",
+     "nhv_hv_6.2mm",
+     "nhv_hv_6.3mm",
+     "nhv_hv_6.4mm",
+     "nhv_hv_6.7mm",
+     "nhv_hv_6.8mm",
+     "nhv_hv_7.2mm"
+    ]
+   },
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "kept": true,
+   "drc_s": 14.2,
+   "unconnected_after": 0,
+   "errors_after": {}
+  },
+  "escape_drops": null,
+  "stub_trim": {
+   "items": 0
+  },
+  "teardrops_restored": 0,
+  "teardrop_necks": [],
+  "ses_echo_dups_removed": 0,
+  "neckdowns_snapped": 0,
+  "fix_restored": [],
+  "work_dir": "~/.cache/h2-tmp/ad6f1C/route",
+  "preexisting": {
+   "vias": 0,
+   "tracks": 131,
+   "lost": []
+  }
+ }
+}

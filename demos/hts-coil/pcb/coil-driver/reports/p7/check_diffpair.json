@@ -1,0 +1,662 @@
+{
+ "script": "check_diffpair",
+ "status": "violations",
+ "board": "coil-driver.kicad_pcb",
+ "counts": {
+  "total": 12,
+  "by_severity": {
+   "warning": 12
+  },
+  "by_source": {
+   "check_diffpair": 12
+  }
+ },
+ "violations": [
+  {
+   "check": "check_diffpair",
+   "severity": "warning",
+   "pos": [
+    58.0561,
+    31.3916
+   ],
+   "layer": null,
+   "net": "/USB_DP",
+   "refs": [],
+   "msg": "diff pair /USB_DP//USB_DN via count asymmetric: /USB_DP has 4, /USB_DN has 2",
+   "source": "check_diffpair",
+   "items": [
+    {
+     "msg": "diff pair /USB_DP//USB_DN via count asymmetric: /USB_DP has 4, /USB_DN has 2",
+     "pos": [
+      58.0561,
+      31.3916
+     ]
+    }
+   ],
+   "kind": "diffpair_via_asymmetry",
+   "pair": [
+    "/USB_DP",
+    "/USB_DN"
+   ],
+   "length_p_mm": 77.4697,
+   "length_n_mm": 77.7436,
+   "branch_free": true,
+   "vias_p": 4,
+   "vias_n": 2
+  },
+  {
+   "check": "check_diffpair",
+   "severity": "warning",
+   "pos": [
+    71.4495,
+    55.0407
+   ],
+   "layer": null,
+   "net": "/S1_P",
+   "refs": [],
+   "msg": "diff pair /S1_P//S1_N: /S1_P trunk is open - cannot connect terminal(s) J602.1; its length 66.24 mm is total copper length, so the reported skew is not a trunk skew",
+   "source": "check_diffpair",
+   "items": [
+    {
+     "msg": "diff pair /S1_P//S1_N: /S1_P trunk is open - cannot connect terminal(s) J602.1; its length 66.24 mm is total copper length, so the reported skew is not a trunk skew",
+     "pos": [
+      71.4495,
+      55.0407
+     ]
+    }
+   ],
+   "kind": "diffpair_open_trunk",
+   "pair": [
+    "/S1_P",
+    "/S1_N"
+   ],
+   "length_p_mm": 66.244,
+   "length_n_mm": 80.4439,
+   "branch_free": false,
+   "fallback_length_mm": 66.244
+  },
+  {
+   "check": "check_diffpair",
+   "severity": "warning",
+   "pos": [
+    78.8149,
+    67.75
+   ],
+   "layer": null,
+   "net": "/S1_N",
+   "refs": [],
+   "msg": "diff pair /S1_P//S1_N: /S1_N trunk is open - cannot connect terminal(s) J602.2; its length 80.44 mm is total copper length, so the reported skew is not a trunk skew",
+   "source": "check_diffpair",
+   "items": [
+    {
+     "msg": "diff pair /S1_P//S1_N: /S1_N trunk is open - cannot connect terminal(s) J602.2; its length 80.44 mm is total copper length, so the reported skew is not a trunk skew",
+     "pos": [
+      78.8149,
+      67.75
+     ]
+    }
+   ],
+   "kind": "diffpair_open_trunk",
+   "pair": [
+    "/S1_P",
+    "/S1_N"
+   ],
+   "length_p_mm": 66.244,
+   "length_n_mm": 80.4439,
+   "branch_free": false,
+   "fallback_length_mm": 80.4439
+  },
+  {
+   "check": "check_diffpair",
+   "severity": "warning",
+   "pos": [
+    71.4495,
+    55.0407
+   ],
+   "layer": null,
+   "net": "/S1_P",
+   "refs": [],
+   "msg": "diff pair /S1_P//S1_N via count asymmetric: /S1_P has 2, /S1_N has 1",
+   "source": "check_diffpair",
+   "items": [
+    {
+     "msg": "diff pair /S1_P//S1_N via count asymmetric: /S1_P has 2, /S1_N has 1",
+     "pos": [
+      71.4495,
+      55.0407
+     ]
+    }
+   ],
+   "kind": "diffpair_via_asymmetry",
+   "pair": [
+    "/S1_P",
+    "/S1_N"
+   ],
+   "length_p_mm": 66.244,
+   "length_n_mm": 80.4439,
+   "branch_free": false,
+   "vias_p": 2,
+   "vias_n": 1
+  },
+  {
+   "check": "check_diffpair",
+   "severity": "warning",
+   "pos": [
+    77.7092,
+    90.6705
+   ],
+   "layer": null,
+   "net": "/S2_P",
+   "refs": [],
+   "msg": "diff pair /S2_P//S2_N: /S2_P trunk is open - cannot connect terminal(s) J602.3; its length 35.18 mm is total copper length, so the reported skew is not a trunk skew",
+   "source": "check_diffpair",
+   "items": [
+    {
+     "msg": "diff pair /S2_P//S2_N: /S2_P trunk is open - cannot connect terminal(s) J602.3; its length 35.18 mm is total copper length, so the reported skew is not a trunk skew",
+     "pos": [
+      77.7092,
+      90.6705
+     ]
+    }
+   ],
+   "kind": "diffpair_open_trunk",
+   "pair": [
+    "/S2_P",
+    "/S2_N"
+   ],
+   "length_p_mm": 35.1764,
+   "length_n_mm": 50.7949,
+   "branch_free": false,
+   "fallback_length_mm": 35.1764
+  },
+  {
+   "check": "check_diffpair",
+   "severity": "warning",
+   "pos": [
+    77.6203,
+    74.5649
+   ],
+   "layer": null,
+   "net": "/S2_N",
+   "refs": [],
+   "msg": "diff pair /S2_P//S2_N: /S2_N trunk is open - cannot connect terminal(s) J602.4; its length 50.79 mm is total copper length, so the reported skew is not a trunk skew",
+   "source": "check_diffpair",
+   "items": [
+    {
+     "msg": "diff pair /S2_P//S2_N: /S2_N trunk is open - cannot connect terminal(s) J602.4; its length 50.79 mm is total copper length, so the reported skew is not a trunk skew",
+     "pos": [
+      77.6203,
+      74.5649
+     ]
+    }
+   ],
+   "kind": "diffpair_open_trunk",
+   "pair": [
+    "/S2_P",
+    "/S2_N"
+   ],
+   "length_p_mm": 35.1764,
+   "length_n_mm": 50.7949,
+   "branch_free": false,
+   "fallback_length_mm": 50.7949
+  },
+  {
+   "check": "check_diffpair",
+   "severity": "warning",
+   "pos": [
+    25.4941,
+    100.4116
+   ],
+   "layer": null,
+   "net": "/COIL_P",
+   "refs": [],
+   "msg": "diff pair /COIL_P//COIL_CT: /COIL_P trunk is open - cannot connect terminal(s) J601.1; its length 19.09 mm is total copper length, so the reported skew is not a trunk skew",
+   "source": "check_diffpair",
+   "items": [
+    {
+     "msg": "diff pair /COIL_P//COIL_CT: /COIL_P trunk is open - cannot connect terminal(s) J601.1; its length 19.09 mm is total copper length, so the reported skew is not a trunk skew",
+     "pos": [
+      25.4941,
+      100.4116
+     ]
+    }
+   ],
+   "kind": "diffpair_open_trunk",
+   "pair": [
+    "/COIL_P",
+    "/COIL_CT"
+   ],
+   "length_p_mm": 19.0864,
+   "length_n_mm": 7.6571,
+   "branch_free": false,
+   "fallback_length_mm": 19.0864
+  },
+  {
+   "check": "check_diffpair",
+   "severity": "warning",
+   "pos": [
+    26.75,
+    106.45
+   ],
+   "layer": null,
+   "net": "/COIL_CT",
+   "refs": [],
+   "msg": "diff pair /COIL_P//COIL_CT: /COIL_CT trunk is open - cannot connect terminal(s) J601.3; its length 7.66 mm is total copper length, so the reported skew is not a trunk skew",
+   "source": "check_diffpair",
+   "items": [
+    {
+     "msg": "diff pair /COIL_P//COIL_CT: /COIL_CT trunk is open - cannot connect terminal(s) J601.3; its length 7.66 mm is total copper length, so the reported skew is not a trunk skew",
+     "pos": [
+      26.75,
+      106.45
+     ]
+    }
+   ],
+   "kind": "diffpair_open_trunk",
+   "pair": [
+    "/COIL_P",
+    "/COIL_CT"
+   ],
+   "length_p_mm": 19.0864,
+   "length_n_mm": 7.6571,
+   "branch_free": false,
+   "fallback_length_mm": 7.6571
+  },
+  {
+   "check": "check_diffpair",
+   "severity": "warning",
+   "pos": [
+    26.75,
+    106.45
+   ],
+   "layer": null,
+   "net": "/COIL_CT",
+   "refs": [],
+   "msg": "diff pair /COIL_CT//COIL_N: /COIL_CT trunk is open - cannot connect terminal(s) J601.3; its length 7.66 mm is total copper length, so the reported skew is not a trunk skew",
+   "source": "check_diffpair",
+   "items": [
+    {
+     "msg": "diff pair /COIL_CT//COIL_N: /COIL_CT trunk is open - cannot connect terminal(s) J601.3; its length 7.66 mm is total copper length, so the reported skew is not a trunk skew",
+     "pos": [
+      26.75,
+      106.45
+     ]
+    }
+   ],
+   "kind": "diffpair_open_trunk",
+   "pair": [
+    "/COIL_CT",
+    "/COIL_N"
+   ],
+   "length_p_mm": 7.6571,
+   "length_n_mm": 11.0891,
+   "branch_free": false,
+   "fallback_length_mm": 7.6571
+  },
+  {
+   "check": "check_diffpair",
+   "severity": "warning",
+   "pos": [
+    21.625,
+    105.325
+   ],
+   "layer": null,
+   "net": "/COIL_N",
+   "refs": [],
+   "msg": "diff pair /COIL_CT//COIL_N: /COIL_N trunk is open - cannot connect terminal(s) J601.2; its length 11.09 mm is total copper length, so the reported skew is not a trunk skew",
+   "source": "check_diffpair",
+   "items": [
+    {
+     "msg": "diff pair /COIL_CT//COIL_N: /COIL_N trunk is open - cannot connect terminal(s) J601.2; its length 11.09 mm is total copper length, so the reported skew is not a trunk skew",
+     "pos": [
+      21.625,
+      105.325
+     ]
+    }
+   ],
+   "kind": "diffpair_open_trunk",
+   "pair": [
+    "/COIL_CT",
+    "/COIL_N"
+   ],
+   "length_p_mm": 7.6571,
+   "length_n_mm": 11.0891,
+   "branch_free": false,
+   "fallback_length_mm": 11.0891
+  },
+  {
+   "check": "check_diffpair",
+   "severity": "warning",
+   "pos": [
+    82.0352,
+    105.6649
+   ],
+   "layer": null,
+   "net": "/io/VBAT_P",
+   "refs": [],
+   "msg": "diff pair /io/VBAT_P//io/VBAT_N: /io/VBAT_P trunk is open - cannot connect terminal(s) J607.1; its length 13.99 mm is total copper length, so the reported skew is not a trunk skew",
+   "source": "check_diffpair",
+   "items": [
+    {
+     "msg": "diff pair /io/VBAT_P//io/VBAT_N: /io/VBAT_P trunk is open - cannot connect terminal(s) J607.1; its length 13.99 mm is total copper length, so the reported skew is not a trunk skew",
+     "pos": [
+      82.0352,
+      105.6649
+     ]
+    }
+   ],
+   "kind": "diffpair_open_trunk",
+   "pair": [
+    "/io/VBAT_P",
+    "/io/VBAT_N"
+   ],
+   "length_p_mm": 13.9872,
+   "length_n_mm": 2.5536,
+   "branch_free": false,
+   "fallback_length_mm": 13.9872
+  },
+  {
+   "check": "check_diffpair",
+   "severity": "warning",
+   "pos": [
+    97.125,
+    106.575
+   ],
+   "layer": null,
+   "net": "/io/VBAT_N",
+   "refs": [],
+   "msg": "diff pair /io/VBAT_P//io/VBAT_N: /io/VBAT_N trunk is open - cannot connect terminal(s) J607.2; its length 2.55 mm is total copper length, so the reported skew is not a trunk skew",
+   "source": "check_diffpair",
+   "items": [
+    {
+     "msg": "diff pair /io/VBAT_P//io/VBAT_N: /io/VBAT_N trunk is open - cannot connect terminal(s) J607.2; its length 2.55 mm is total copper length, so the reported skew is not a trunk skew",
+     "pos": [
+      97.125,
+      106.575
+     ]
+    }
+   ],
+   "kind": "diffpair_open_trunk",
+   "pair": [
+    "/io/VBAT_P",
+    "/io/VBAT_N"
+   ],
+   "length_p_mm": 13.9872,
+   "length_n_mm": 2.5536,
+   "branch_free": false,
+   "fallback_length_mm": 2.5536
+  }
+ ],
+ "checked": [
+  {
+   "pair": [
+    "/USB_DP",
+    "/USB_DN"
+   ],
+   "kind": "diff",
+   "length_p_mm": 77.4697,
+   "length_n_mm": 77.7436,
+   "skew_mm": 0.2739,
+   "skew_ps": 1.8068,
+   "branch_free": true,
+   "uncoupled_p_mm": 4.7725,
+   "uncoupled_n_mm": 1.2,
+   "coupling_max_mm": 1.8996,
+   "vias_p": 4,
+   "vias_n": 2,
+   "nominal_gap_mm": 0.6331,
+   "gap_min_mm": 0.0235,
+   "gap_median_mm": 0.6331,
+   "gap_p90_mm": 1.231,
+   "coupled_gap_max_mm": 1.8886,
+   "impedance": {
+    "signal_layer": "F.Cu",
+    "width_mm": 0.3888,
+    "gap_mm": 0.2443,
+    "zdiff_ohm": 89.9931,
+    "model": "coated microstrip",
+    "stackup_assumed": false,
+    "layers": {
+     "F.Cu": {
+      "width_mm": 0.3888,
+      "gap_mm": 0.2443,
+      "coupled_mm": 69.5382,
+      "zdiff_ohm": 89.9931,
+      "model": "coated microstrip"
+     }
+    }
+   },
+   "phase": {
+    "peak_mm": -5.2142,
+    "end_skew_mm": -0.2739,
+    "limit_mm": 2.0,
+    "window_mm": 5.0,
+    "samples": 601,
+    "excursions": []
+   }
+  },
+  {
+   "pair": [
+    "/S1_P",
+    "/S1_N"
+   ],
+   "kind": "sense",
+   "length_p_mm": 66.244,
+   "length_n_mm": 80.4439,
+   "skew_mm": 14.1999,
+   "skew_ps": 93.6595,
+   "branch_free": false,
+   "uncoupled_p_mm": 64.2399,
+   "uncoupled_n_mm": 78.4529,
+   "coupling_max_mm": 0.7,
+   "vias_p": 2,
+   "vias_n": 1,
+   "nominal_gap_mm": 3.5,
+   "gap_min_mm": 0.0155,
+   "gap_median_mm": 3.5,
+   "gap_p90_mm": 14.0084,
+   "coupled_gap_max_mm": 0.6885,
+   "impedance": {
+    "signal_layer": "B.Cu",
+    "width_mm": 0.2,
+    "gap_mm": 3.3,
+    "zdiff_ohm": 145.7392,
+    "model": "coated microstrip",
+    "stackup_assumed": false,
+    "layers": {}
+   }
+  },
+  {
+   "pair": [
+    "/S2_P",
+    "/S2_N"
+   ],
+   "kind": "sense",
+   "length_p_mm": 35.1764,
+   "length_n_mm": 50.7949,
+   "skew_mm": 15.6185,
+   "skew_ps": 103.0164,
+   "branch_free": false,
+   "uncoupled_p_mm": 33.1759,
+   "uncoupled_n_mm": 48.8779,
+   "coupling_max_mm": 0.7,
+   "vias_p": 1,
+   "vias_n": 1,
+   "nominal_gap_mm": 2.3839,
+   "gap_min_mm": 0.0032,
+   "gap_median_mm": 2.3839,
+   "gap_p90_mm": 5.7363,
+   "coupled_gap_max_mm": 0.6798,
+   "impedance": {
+    "signal_layer": "F.Cu",
+    "width_mm": 0.2,
+    "gap_mm": 2.1839,
+    "zdiff_ohm": 145.193,
+    "model": "coated microstrip",
+    "stackup_assumed": false,
+    "layers": {}
+   }
+  },
+  {
+   "pair": [
+    "/COIL_P",
+    "/COIL_CT"
+   ],
+   "kind": "sense",
+   "length_p_mm": 19.0864,
+   "length_n_mm": 7.6571,
+   "skew_mm": 11.4293,
+   "skew_ps": 75.3856,
+   "branch_free": false,
+   "uncoupled_p_mm": 18.3846,
+   "uncoupled_n_mm": 7.0614,
+   "coupling_max_mm": 0.7,
+   "vias_p": 0,
+   "vias_n": 0,
+   "nominal_gap_mm": 2.3651,
+   "gap_min_mm": 0.6468,
+   "gap_median_mm": 2.3651,
+   "gap_p90_mm": 5.0057,
+   "coupled_gap_max_mm": 0.6928,
+   "impedance": {
+    "signal_layer": "F.Cu",
+    "width_mm": 0.2,
+    "gap_mm": 2.1651,
+    "zdiff_ohm": 145.1763,
+    "model": "coated microstrip",
+    "stackup_assumed": false,
+    "layers": {}
+   }
+  },
+  {
+   "pair": [
+    "/COIL_CT",
+    "/COIL_N"
+   ],
+   "kind": "sense",
+   "length_p_mm": 7.6571,
+   "length_n_mm": 11.0891,
+   "skew_mm": 3.432,
+   "skew_ps": 22.6367,
+   "branch_free": false,
+   "uncoupled_p_mm": 7.6571,
+   "uncoupled_n_mm": 11.0891,
+   "coupling_max_mm": 0.7,
+   "vias_p": 0,
+   "vias_n": 0,
+   "nominal_gap_mm": 6.6507,
+   "gap_min_mm": 3.5354,
+   "gap_median_mm": 6.6507,
+   "gap_p90_mm": 6.7724,
+   "coupled_gap_max_mm": null,
+   "impedance": {
+    "signal_layer": "F.Cu",
+    "width_mm": 0.2,
+    "gap_mm": 6.4507,
+    "zdiff_ohm": 146.0639,
+    "model": "coated microstrip",
+    "stackup_assumed": false,
+    "layers": {}
+   }
+  },
+  {
+   "pair": [
+    "/Q1G",
+    "/Q1S"
+   ],
+   "kind": "sense",
+   "length_p_mm": 17.5344,
+   "length_n_mm": 23.9307,
+   "skew_mm": 6.3962,
+   "skew_ps": 42.1884,
+   "branch_free": true,
+   "uncoupled_p_mm": 43.6926,
+   "uncoupled_n_mm": 24.2441,
+   "coupling_max_mm": 0.7,
+   "vias_p": 0,
+   "vias_n": 0,
+   "nominal_gap_mm": 4.4384,
+   "gap_min_mm": 1.5007,
+   "gap_median_mm": 4.4384,
+   "gap_p90_mm": 13.2336,
+   "coupled_gap_max_mm": null,
+   "impedance": {
+    "signal_layer": "F.Cu",
+    "width_mm": 0.2,
+    "gap_mm": 4.2384,
+    "zdiff_ohm": 145.9122,
+    "model": "coated microstrip",
+    "stackup_assumed": false,
+    "layers": {}
+   }
+  },
+  {
+   "pair": [
+    "/Q2G",
+    "/Q2S"
+   ],
+   "kind": "sense",
+   "length_p_mm": 15.6884,
+   "length_n_mm": 23.0022,
+   "skew_mm": 7.3137,
+   "skew_ps": 48.2399,
+   "branch_free": true,
+   "uncoupled_p_mm": 41.586,
+   "uncoupled_n_mm": 27.6523,
+   "coupling_max_mm": 0.7,
+   "vias_p": 1,
+   "vias_n": 1,
+   "nominal_gap_mm": 2.8394,
+   "gap_min_mm": 0.0017,
+   "gap_median_mm": 2.8394,
+   "gap_p90_mm": 9.6715,
+   "coupled_gap_max_mm": 0.6903,
+   "impedance": {
+    "signal_layer": "F.Cu",
+    "width_mm": 0.2,
+    "gap_mm": 2.6394,
+    "zdiff_ohm": 145.4927,
+    "model": "coated microstrip",
+    "stackup_assumed": false,
+    "layers": {}
+   }
+  },
+  {
+   "pair": [
+    "/io/VBAT_P",
+    "/io/VBAT_N"
+   ],
+   "kind": "sense",
+   "length_p_mm": 13.9872,
+   "length_n_mm": 2.5536,
+   "skew_mm": 11.4337,
+   "skew_ps": 75.4144,
+   "branch_free": false,
+   "uncoupled_p_mm": 13.9872,
+   "uncoupled_n_mm": 2.5536,
+   "coupling_max_mm": 0.7,
+   "vias_p": 0,
+   "vias_n": 0,
+   "nominal_gap_mm": 9.1661,
+   "gap_min_mm": 3.5314,
+   "gap_median_mm": 9.1661,
+   "gap_p90_mm": 15.2303,
+   "coupled_gap_max_mm": null,
+   "impedance": {
+    "signal_layer": "F.Cu",
+    "width_mm": 0.2,
+    "gap_mm": 8.9661,
+    "zdiff_ohm": 146.1172,
+    "model": "coated microstrip",
+    "stackup_assumed": false,
+    "layers": {}
+   }
+  }
+ ],
+ "stackup_assumed": false,
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T09:54:51+00:00",
+ "input": "kicad/coil-driver.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:01a0b8a9610fb469651590ae6de30590ba4dca50cf3c181b16508ae98a476f2b"
+}

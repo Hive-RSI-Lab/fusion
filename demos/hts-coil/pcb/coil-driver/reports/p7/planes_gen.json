@@ -1,0 +1,87 @@
+{
+ "script": "planes_gen",
+ "status": "pass",
+ "board": "coil-driver.kicad_pcb",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "facts": {
+  "plan_source": "constraints",
+  "zones_added": 2,
+  "zones": [
+   {
+    "net": "GND",
+    "layer": "In1.Cu",
+    "region": [
+     9.3,
+     9.3,
+     108.3,
+     108.3
+    ],
+    "priority": 0,
+    "status": "added",
+    "area_mm2": 9569.647,
+    "islands": 1
+   },
+   {
+    "net": "+3V3",
+    "layer": "In2.Cu",
+    "region": [
+     9.3,
+     9.3,
+     108.3,
+     108.3
+    ],
+    "priority": 0,
+    "status": "added",
+    "area_mm2": 9573.78,
+    "islands": 7
+   }
+  ],
+  "thermal_vias": 0,
+  "thermal_pads": [
+   {
+    "ref": "C101",
+    "pad": "2",
+    "net": "GND",
+    "vias": 0,
+    "note": "not an exposed pad (check_paste rule); a via in its mask opening wicks the joint; grid skipped"
+   },
+   {
+    "ref": "U101",
+    "pad": "4",
+    "net": "+3V3",
+    "vias": 0,
+    "note": "not an exposed pad (check_paste rule); a via in its mask opening wicks the joint; grid skipped"
+   },
+   {
+    "ref": "U201",
+    "pad": "41",
+    "net": "GND",
+    "vias": 0,
+    "note": "footprint ships its own via array (12 thru-hole items in the land); grid skipped"
+   },
+   {
+    "ref": "U307",
+    "pad": "21",
+    "net": "GND",
+    "vias": 0,
+    "note": "footprint ships its own via array (4 thru-hole items in the land); grid skipped"
+   }
+  ],
+  "layer_types": {
+   "In1.Cu": "power",
+   "In2.Cu": "power"
+  },
+  "added_for_reference": [],
+  "notes": []
+ },
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T05:35:54+00:00",
+ "input": "~/projects/fusion/demos/hts-coil/pcb/coil-driver/kicad/coil-driver.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:8493976e4d85a61ef081fd2ade8ee0e821b36779bced16b5d7bf49fb2ebbabe1"
+}

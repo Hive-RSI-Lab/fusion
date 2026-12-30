@@ -1,0 +1,295 @@
+{
+ "script": "fp_verify",
+ "status": "violations",
+ "board": "USB-C-SMD_TYPE-C-16PIN-2MD-073.kicad_mod",
+ "counts": {
+  "total": 1,
+  "by_severity": {
+   "error": 1
+  },
+  "by_source": {
+   "check.fp_verify": 1
+  }
+ },
+ "violations": [
+  {
+   "check": "fp_verify",
+   "severity": "error",
+   "pos": null,
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "USB-C-SMD_TYPE-C-16PIN-2MD-073"
+   ],
+   "msg": "copper pad count 16 (14 numbers) != datasheet 12; numbers skipped: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12",
+   "source": "check.fp_verify",
+   "items": [
+    {
+     "msg": "copper pad count 16 (14 numbers) != datasheet 12; numbers skipped: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12",
+     "pos": null
+    }
+   ],
+   "kind": "pad_count",
+   "expected": 12,
+   "measured": 16,
+   "numbers": 14,
+   "skipped": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  }
+ ],
+ "footprint": "USB-C-SMD_TYPE-C-16PIN-2MD-073",
+ "footprint_file": "lib/aiee.pretty/USB-C-SMD_TYPE-C-16PIN-2MD-073.kicad_mod",
+ "copper_pads": 16,
+ "total_pads": 18,
+ "measured_pitch_mm": 0.5,
+ "pitch_rows": [
+  {
+   "pads": "A1B12..A4B9 (2 pads)",
+   "pitch_mm": 0.8,
+   "expected_mm": 0.8,
+   "ok": true
+  },
+  {
+   "pads": "B4A9..B1A12 (2 pads)",
+   "pitch_mm": 0.8,
+   "expected_mm": 0.8,
+   "ok": true
+  },
+  {
+   "pads": "B8..B5 (8 pads)",
+   "pitch_mm": 0.5,
+   "expected_mm": 0.5,
+   "ok": true
+  }
+ ],
+ "measured_pad_size_mm": [
+  0.3,
+  1.1
+ ],
+ "pad_size_by_axis": {
+  "turn_deg": 0,
+  "pads": [
+   "A1B12",
+   "A4B9",
+   "B8",
+   "A5",
+   "B7",
+   "A6",
+   "A7",
+   "B6",
+   "A8",
+   "B5",
+   "B4A9",
+   "B1A12"
+  ]
+ },
+ "two_terminal_land": null,
+ "measured_row_spacing_mm": [
+  8.64
+ ],
+ "has_courtyard": true,
+ "has_silk": true,
+ "land_pattern": {
+  "package": "TYPE-C 16PIN 2MD(073)",
+  "pad_count": 12,
+  "pitch_mm": 0.5,
+  "pitches_mm": [
+   {
+    "pads": [
+     "A1B12",
+     "A4B9"
+    ],
+    "pitch_mm": 0.8
+   },
+   {
+    "pads": [
+     "B4A9",
+     "B1A12"
+    ],
+    "pitch_mm": 0.8
+   }
+  ],
+  "pads": [
+   {
+    "number": "A1B12",
+    "at_mm": [
+     -3.2,
+     -3.67
+    ],
+    "size_mm": [
+     0.6,
+     1.15
+    ]
+   },
+   {
+    "number": "A4B9",
+    "at_mm": [
+     -2.4,
+     -3.67
+    ],
+    "size_mm": [
+     0.6,
+     1.15
+    ]
+   },
+   {
+    "number": "B8",
+    "at_mm": [
+     -1.75,
+     -3.67
+    ],
+    "size_mm": [
+     0.3,
+     1.15
+    ]
+   },
+   {
+    "number": "A5",
+    "at_mm": [
+     -1.25,
+     -3.67
+    ],
+    "size_mm": [
+     0.3,
+     1.15
+    ]
+   },
+   {
+    "number": "B7",
+    "at_mm": [
+     -0.75,
+     -3.67
+    ],
+    "size_mm": [
+     0.3,
+     1.15
+    ]
+   },
+   {
+    "number": "A6",
+    "at_mm": [
+     -0.25,
+     -3.67
+    ],
+    "size_mm": [
+     0.3,
+     1.15
+    ]
+   },
+   {
+    "number": "A7",
+    "at_mm": [
+     0.25,
+     -3.67
+    ],
+    "size_mm": [
+     0.3,
+     1.15
+    ]
+   },
+   {
+    "number": "B6",
+    "at_mm": [
+     0.75,
+     -3.67
+    ],
+    "size_mm": [
+     0.3,
+     1.15
+    ]
+   },
+   {
+    "number": "A8",
+    "at_mm": [
+     1.25,
+     -3.67
+    ],
+    "size_mm": [
+     0.3,
+     1.15
+    ]
+   },
+   {
+    "number": "B5",
+    "at_mm": [
+     1.75,
+     -3.67
+    ],
+    "size_mm": [
+     0.3,
+     1.15
+    ]
+   },
+   {
+    "number": "B4A9",
+    "at_mm": [
+     2.4,
+     -3.67
+    ],
+    "size_mm": [
+     0.6,
+     1.15
+    ]
+   },
+   {
+    "number": "B1A12",
+    "at_mm": [
+     3.2,
+     -3.67
+    ],
+    "size_mm": [
+     0.6,
+     1.15
+    ]
+   }
+  ],
+  "pads_source": "p6 RECOMMENDED PCB LAYOUT (TOP VIEW); pad labels as printed over each pad; x from the spans 6.40/4.80/3.50/2.50/1.50/0.50, widths 0.60(4X)/0.30(8X), length 5.32(12X)-4.17(12X)=1.15",
+  "pin1": "A1B12",
+  "wire_entry_local": "+Y",
+  "notes": "Frame: top view, origin at the body centre (7.35 body length, p6 top view), x right, y down; the mouth/front face at y=+3.675 on the PRODUCT EDGE line, pads toward -y. Pad row y=-3.67 (4.17..5.32 from the edge-side slot centres). Shell: 4 plated slots at x=+/-4.32 (8.64 span): edge-side pair at y=+1.075, drill 0.60 x 1.40, copper length 1.80; pad-side pair at y=-3.105 (4.18 from the edge-side pair), drill 0.60 x 1.70, copper length 2.10; slot copper width not dimensioned. 2 NPTH holes dia 0.65 at x=+/-2.89 (5.78 span), y=-2.605 (3.68 from the edge-side slots). Drawing for a 0.80 mm PCB; default tolerance +/-0.05. No courtyard stated."
+ },
+ "mechanical": {
+  "pins": [],
+  "posts": [
+   {
+    "count": 2,
+    "holes": 2
+   }
+  ]
+ },
+ "pin1": null,
+ "pad_numbering": null,
+ "ball_map": null,
+ "not_judged": [
+  {
+   "check": "pad_numbering",
+   "why": "the land drawing's places fit both the footprint and its mirror image, so they can't tell a top-view numbering from a bottom-view one"
+  }
+ ],
+ "coverage": {
+  "pin1": "judged",
+  "pad_numbering": "not_judged",
+  "pitch": "judged",
+  "pad_size": "judged",
+  "land_gap": "not_stated",
+  "ball_map": "not_stated"
+ },
+ "svg": "reports/fp_verify_J101_C2765186.overlay.svg",
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-15T00:19:47+00:00",
+ "input": "lib/aiee.pretty/USB-C-SMD_TYPE-C-16PIN-2MD-073.kicad_mod",
+ "input_digest": "sexpr_no_uuid:edeeaa427bddb93a00a25609870132447c2e4cc44bf62df6249c1d5697e08538"
+}

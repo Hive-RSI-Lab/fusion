@@ -1,0 +1,38 @@
+id: boost-enable-softstart-sequencing
+classes: [sequencing]
+applies:
+  topologies: [boost]
+  packages: []
+  interfaces: []
+  parts: []
+rule:
+  enforced_by: null
+  en_low_means: switching stops, VOUT still fed from VIN through L and D
+  softstart: SS cap sets the ramp of the current limit; EN low resets it
+  uvlo: part holds off below its UVLO threshold
+prose: >
+  Before adding sequencing parts, read what the boost IC already does. EN
+  starts and stops SWITCHING; it does not remove VOUT, because a diode
+  boost passes VIN through L and the rectifier when disabled (AN2085 p6) -
+  so a boost rail cannot be sequenced OFF with EN alone, and a downstream
+  part that must stay unpowered needs a load switch. Soft-start: the
+  TPS61085 charges C_SS at 10 uA and ramps the peak inductor current limit
+  from zero to full between about 0.3 V and 0.8 V on SS; 100 nF is usually
+  sufficient, and pulling EN low discharges C_SS so every re-enable
+  restarts the ramp (p8). The same page lists the other built-in
+  behaviours: undervoltage lockout (switching stops below about 2.2 V
+  input), thermal shutdown at 150 C with restart after cooling, and an
+  overvoltage prevention that stops switching when FB rises a few percent
+  above its reference. Consequences for the rail order: the boost output
+  sits at about VIN minus a diode drop from the moment the source is
+  applied, rises to regulation at the soft-start rate after EN, and falls
+  back to that level - not to zero - on disable or UVLO.
+sources:
+  - {file: research/sources/tps61085.pdf, page: 8, note: "Soft-start: 10 uA into CSS, SS 0.3 V to 0.8 V ramps peak inductor current limit 0 A to full, 100 nF usually sufficient, EN low discharges CSS; UVLO about 2.2 V; thermal shutdown 150 C, restart at lower temperature; overvoltage prevention at FB plus about 3%"}
+  - {file: research/sources/00002085a.pdf, page: 6, note: "Non-synchronous boost in shutdown (EN = GND): input bypassed through inductor and rectifier diode to the output; no output disconnect; PNP disconnect added in Fig 6"}
+status: active
+origin: research:block-boost-1
+level: principle
+maturity: verified
+generalizes: []
+verification: {by: "second-reader", date: "2026-12-14", note: "TPS61085 p8 s8.3.1-8.3.5: CSS charged to 0.3 V then 10 uA, SS 0.3-0.8 V sets peak inductor current 0 A to full, 100 nF usually sufficient, EN low discharges CSS; UVLO disables below 2.2 V; TSD 150 C, restarts below ~136 C; OVP stops switching at FB ~3% above 1.238 V. AN2085 p6: with EN=GND input bypassed through L and diode to output, Fig 6 PNP disconnect. Claims match."}

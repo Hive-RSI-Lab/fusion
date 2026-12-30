@@ -1,0 +1,41 @@
+id: boost-power-control-ground-join
+classes: [return-path]
+applies:
+  topologies: [boost]
+  packages: []
+  interfaces: []
+  parts: []
+rule:
+  enforced_by: null
+  power_ground: C_IN, C_OUT, PGND returns
+  control_ground: FB divider bottom, COMP network, soft-start cap
+  join_point: IC GND terminal, once
+prose: >
+  Use one ground node for power ground and a different one for control
+  ground to minimise ground noise, and connect the two at the GND terminal
+  of the IC (TPS61085 p19). In the layout example (Fig 22) the power pour
+  carries C_IN, C_OUT and the PGND pin (pin 4); the COMP resistor/capacitor,
+  the soft-start capacitor and the bottom of the FB divider sit on a
+  separate control-ground strip below the IC that meets the power pour only
+  near the IC, rather than returning through the output-loop copper. The reason: the output-loop current
+  pulses flow in the power pour, and any of that voltage drop that appears
+  between the divider bottom / COMP return and the IC's reference becomes an
+  error injected into the control loop. On a multilayer board with a solid
+  inner GND plane the same intent holds: return the control parts to the
+  IC's GND pin (or a via next to it), not to a point inside the output
+  loop's current path.
+sources:
+  - {file: research/sources/tps61085.pdf, page: 19, note: "s11.1 text: separate ground node for power ground and for control ground, connected at the GND terminal of the IC; Fig 22 shows COMP/SS/FB-divider parts on a separate copper strip below the IC, power parts (CIN, COUT) in the GND pour by the PGND pin"}
+status: active
+origin: research:block-boost-1
+level: topology
+envelope:
+  integration_kind: {in: [integrated-fet]}
+envelope_note: >
+  Bounded by integration: the join point is the IC's GND terminal because
+  the power switch return (PGND) and the control reference are both on the
+  IC. With an external FET and sense resistor the star point moves to the
+  sense-resistor ground, which these sources do not show.
+maturity: verified
+generalizes: []
+verification: {by: "second-reader", date: "2026-12-14", note: "TPS61085 p19 s11.1 text: common node for power ground, different one for control ground, connected at the IC GND terminal. Fig 22 (400 dpi): COMP R/C, SS cap, extra COMP cap and R2 bottom sit on a bottom strip separated from the GND band by a white gap on the left; the strip's only copper link to the power pour is a neck on the PGND side, entering the pour region between pin 4 and the COUT ground pad, not via the CIN side. CIN and COUT in the power pour. Record's reading holds."}

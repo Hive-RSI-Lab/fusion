@@ -1,0 +1,732 @@
+{
+ "script": "datasheet_extract",
+ "status": "extracted",
+ "source_pdf": "parts/datasheets/C84817.pdf",
+ "lcsc": "C84817",
+ "n_pages": 8,
+ "text_chars": 11544,
+ "pages_trimmed": 2,
+ "text_by_page": [
+  {
+   "page": 0,
+   "text": " \n \nwww.aerosemi.com \nAerosemi Proprietary Information.Unauthorized Photocopy and Duplication Prohibited. \nAll Rights Reserved. \nMT3608 \n2A,High Efficiency \n1.2MHz Current Mode  Step-Up Converter \n \nMT3608 Rev1.1  \n1 \nFEATURES \n\u26ab Integrated 80m\u03a9 Power MOSFET  \n\u26ab 2V to 24V Input Voltage \n\u26ab 1.2MHz Fixed Switching Frequency \n\u26ab Internal 4A Switch Current Limit \n\u26ab Adjustable Output Voltage  \n\u26ab Internal Compensation  \n\u26ab Up to 28V Output Voltage  \n\u26ab Automatic Pulse Frequency Modulation Mode \nat Light Loads \n\u26ab up to 93% Efficiency  \n\u26ab Available in a 6-Pin SOT23-6 Package  \n \nAPPLICATIONS \n\u26ab Battery-Powered Equipment  \n\u26ab Set-Top Boxed \n\u26ab LCD Bais Supply  \n\u26ab DSL and Cable Modems and Routers \n\u26ab Networking cards powered from PCI  or PCI \nexpress slots \n \nGENERAL DESCRIPTION \nThe MT3608 is a constant frequency, 6-pin SOT23 \ncurrent mode step-up converter intended for small, \nlow power applications. The MT36 08 switches at \n1.2MHz and allows the use of tiny, low cost \ncapacitors and inductors 2mm or less in height. \nInternal soft-start results in small inrush current and \nextends battery life. \nThe MT36 08 features automatic shifting to pulse \nfrequency modulation mode  at light loads. The \nMT3608 includes under -voltage lockout, current \nlimiting, and thermal overload protection to prevent \ndamage in the event of an output overload. The \nMT3608 is available in a small 6-pin SOT -23 \npackage. \n \n \n \n \n \n \n \n \nTYPICAL APPLICATION \n \n \n \n \n \n \n \n \n \n \n \nFigure 1. Basic Application Circuit  \n \n70\n75\n80\n85\n90\n95\n100\n0 200 400 600 800 1000\nEfficiency(%)\nLoad Current(mA)\nVOUT=5V\nVIN=3V\nVIN=3.7V\nVIN=4.2V\nMT3608 COUT\n22\u03bcF\nR1\n110k\n1%\nR2\n15k\n1%\nCIN\n22\u03bcF\nVIN SW\nEN FB\nGND\nVIN VOUT=5VL 4.7\u03bcH D\n "
+  },
+  {
+   "page": 1,
+   "text": " \n \nwww.aerosemi.com \nAerosemi Proprietary Information.Unauthorized Photocopy and Duplication Prohibited. \nAll Rights Reserved. \nMT3608 Rev1.1  \n2 \nMT3608 2A,High Efficiency ,1.2MHz Step-Up Converter AEROSEMI \nABSOLUTE MAXIMUM RATINGS (Note 1) \nVIN,EN voltages\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026-0.3V to 26V            \nFB Voltages\u2026\u2026\u2026\u2026\u2026\u2026................-0.3V to 6V \nSW Voltage\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026...-0.3V to 30V \nPower Dissipation\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026...0.6W \nThermal Resistance \u03b8JC\u2026\u2026\u2026\u2026\u2026\u2026..130\u00b0C/W \nThermal Resistance \u03b8JA\u2026\u2026\u2026\u2026\u2026\u2026..250\u00b0C/W \nJunction Temperature(Note2)\u2026\u2026\u2026..........160\u00b0C \nOperating Temperature Range\u2026\u2026.-40\u00b0 C to 85\u00b0 C             \nLead Temperature(Soldering,10s)\u2026\u2026\u2026...300\u00b0 C \nStorage Temperature Range\u2026\u2026..-65\u00b0 C to 150\u00b0 C \nESD HBM(Human Body Mode)\u2026\u2026\u2026\u2026\u2026...2kV \nESD MM(Machine Mode)\u2026\u2026\u2026\u2026\u2026\u2026\u2026.200V \n \nPACKAGE/ORDER INFORMATION \nSW\nGND\nFB EN\nVIN\nNC\nTOP VIEW\n6-LEAD PLASTIC SOT-23\nTJMAX = 160\u00b0C, \u03b8JA = 250\u00b0C/ W, \u03b8JC = 130\u00b0C/W\n1\n2\n3\n6\n5\n4\n \nOrder Part Number Package Top Marking \nMT3608 SOT23-6 B628DC \nD:Year, C:Week \n \n \nPIN DESCRIPTION \nPin Name Pin Number Description \nSW 1 \nPower Switch Output. SW is the drain of the internal MOSFET switch. \nConnect the power inductor and output rectifier to SW. SW can swing \nbetween GND and 28V. \nGND 2 Ground Pin \nFB 3 Feedback Input. The FB voltage is 0.6V. Connect a resistor divider to \nFB. \nEN 4 \nRegulator On/Off Control Input. A high input at EN turns on the \nconverter, and a low input turns it off. When not used, connect EN to \nthe input supply for automatic startup. \nVIN 5 Input Supply Pin. Must be locally bypassed. \nNC 6 No Connect \n \n "
+  },
+  {
+   "page": 2,
+   "text": " \n \nwww.aerosemi.com \nAerosemi Proprietary Information.Unauthorized Photocopy and Duplication Prohibited. \nAll Rights Reserved. \nMT3608 Rev1.1  \n3 \nMT3608 2A,High Efficiency ,1.2MHz Step-Up Converter AEROSEMI \nELECTRICAL CHARACTERISTICS (Note 3) \n(VIN=VEN=5V,TA = 25\u00b0 C, unless otherwise noted.) \nPARAMETER CONDITIONS MIN TYP MAX UNIT \nOperating Input Voltage  2  24 V \nUnder Voltage Lockout    1.98 V \nUnder Voltage Lockout \nHysteresis   100  mV \nCurrent (Shutdown) VEN= 0V   0.1 1 \u00b5A \nQuiescent Current (PFM) VFB=0.7V\uff0cNo switch  100 200 \u00b5A \nQuiescent Current (PWM) VFB=0.5V\uff0cswitch  1.6 2.2 mA \nSwitching Frequency   1.2  MHz \nMaximum Duty Cycle VFB = 0V 90   % \nEN Input High Voltage  1.5   V \nEN Input Low Voltage    0.4 V \nFB Voltage  0.588 0.6 0.612 V \nFB Input Bias Current VFB = 0.6V -50 -10  nA \nSW On Resistance    80 150 m\u03a9 \nSW Current Limit  VIN= 5V, Duty cycle=50%  4  A \nSW Leakage  VSW = 20V   1 \u03bcA \nThermal Shutdown    155  \u2103 \n \nNote 1: Absolute Maximum Ratings are those values beyond which the life of a device may be impaired. \nNote 2: TJ is calculated from the ambient temperature TA and power dissipation PD according to the \nfollowing formula: TJ = TA + (PD) x (250\u00b0 C/W). \nNote 3: 100% production test at 25\u00b0 C. Specifications over the temperature range are guaranteed by design \nand characterization. \n \n \n \n \n \n \n \n \n \n "
+  },
+  {
+   "page": 3,
+   "first_line": "www.aerosemi.com",
+   "chars": 1103
+  },
+  {
+   "page": 4,
+   "text": " \n \nwww.aerosemi.com \nAerosemi Proprietary Information.Unauthorized Photocopy and Duplication Prohibited. \nAll Rights Reserved. \nMT3608 Rev1.1  \n5 \nMT3608 2A,High Efficiency ,1.2MHz Step-Up Converter AEROSEMI \nFUNCTIONAL BLOCK DIAGRAM \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \nFigure 2. MT3608 Block Diagram \n \n \nFUNCTIONAL DESCRIPTION \n \nThe MT3608 uses a fixed frequency, peak current \nmode boost regulator architecture to regulate \nvoltage at the feedback pin. The operation of the \nMT3608 can be understood by referring to the \nblock diagram of Figure 2. At the start of each \noscillator cycle the MOSFET i s turned on through \nthe control circuitry. To prevent sub -harmonic \noscillations at duty cycles greater than 50 percent, \na stabilizing ramp is added to the output of the \ncurrent sense amplifier and the result is fed into \nthe negative input of the PWM comparator. When \nthis voltage equals The output voltage of the error \namplifier the power MOSFET is turned off. The \nvoltage at the output of the error amplifier is an \namplified version of the difference between the \n0.6V bandgap reference voltage and the feedback \nvoltage. In this way the peak current level keeps \nthe output in regulation. If the feedback voltage \nstarts to drop, the output of the error amplifier \nincreases. These results in more current to flow \nthrough the power MOSFET, thus increasing the \npower delivered to the output. The MT36 08 has \ninternal soft start to limit the amount of input \ncurrent at startup and to also limit the amount of \novershoot on the output.\n \n \n \n \nFB\nM1\nError\n Amplifier\nPWM\nCompartor Control Logic\nSW\nGND\nCurrent Sense\nCompartor\nVREF\n+\nOSC\n+\n-\n+\n-\n+\n-\nShutdown \nCircuitry\nEN\nUVLOVIN\n "
+  },
+  {
+   "page": 5,
+   "text": " \n \nwww.aerosemi.com \nAerosemi Proprietary Information.Unauthorized Photocopy and Duplication Prohibited. \nAll Rights Reserved. \nMT3608 Rev1.1  \n6 \nMT3608 2A,High Efficiency ,1.2MHz Step-Up Converter AEROSEMI \nAPPLICATIONS INFORMATION \n \nSetting the Output Voltage \nThe internal reference V REF is 0.6V (Typical).The \noutput voltage is divided by a resistor divider,R1 \nand R2 to the FB pin.  The output voltage is given \nby \n\uf0f7\uf0f7\n\uf0f8\n\uf0f6\n\uf0e7\uf0e7\n\uf0e8\n\uf0e6 +\uf0b4=\n2\n1\nREFOUT\nR\nR1VV\n \nInductor Selection \nThe recommended values of inductor are 4.7 to \n22\u03bcH. Small size and better efficiency are the \nmajor concerns for portable device, such as \nMT3608 used for mobile phone. The inductor \nshould have low core loss at 1.2MHz and low \nDCR for better efficiency. To avoid inductor \nsaturation current rating should be considered. \n \nCapacitor Selection \nInput and output ceramic capacitors of 22\u03bcF are \nrecommended for MT36 08 applications. For \nbetter voltage filtering, ceramic capacitors with \nlow ESR are recommended. X5R and X7R types \nare suitable because of their wider voltage and \ntemperature ranges. \n \nDiode Selection \nSchottky diode is a good choice for MT3608  \nbecause of its low forward voltage drop and fast \nreverses recovery. Using Schottky diode can get \nbetter efficiency. The high  speed rectification is \nalso a good characteristic of Schottky diode for \nhigh switching frequency. Current rating of the \ndiode must meet the root mean square of the peak \ncurrent and output average current multiplication \nas following \nPEAKOUTD II(RMS)I \uf0b4\uf0bb\n \nThe diode\u2019 s reverse breakdown voltage should \nbe larger than the output voltage.  \n \nLayout Consideration \nFor best performance of the MT36 08, the \nfollowing guidelines must be strictly followed. \n\u27a2 Input and Output capacitors should be placed \nclose to the IC and connected to ground \nplane to reduce noise coupling. \n\u27a2 The GND should be connected to a strong \nground plane for heat sinking and noise \nprotection. \n\u27a2 Keep the main current traces as possible as \nshort and wide. \n\u27a2 SW node of DC -DC converter is with high \nfrequency voltage swing. It should be kept at \na small area. \n\u27a2 Place the feedback components as close as \npossible to the IC and keep away from the \nnoisy devices. \n \n \n \n \n \n \n \n \n \n \n \nFigure 3. MT3608 Suggested Layout \n \n \n \n \n \n \n \n \n \n \n \nVOUT\nVIA TO VOUT\nVIN\nPIN1\nCOUT\nCIN\nL\nR1\nMT3608\nR2\nD\nGND\nRed Trace should be as short as possible \n "
+  },
+  {
+   "page": 6,
+   "text": " \n \nwww.aerosemi.com \nAerosemi Proprietary Information.Unauthorized Photocopy and Duplication Prohibited. \nAll Rights Reserved. \nMT3608 Rev1.1  \n7 \nMT3608 2A,High Efficiency ,1.2MHz Step-Up Converter AEROSEMI \nPACKAGE DESCRIPTION \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n  \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \nTOP VIEW RECOMMENDED SOLDER PAD LAYOUT\nFRONT VIEW SIDE VIEW\nAAAA\n2.80\n3.00\n1.50\n1.70\n2.60\n3.00\nPIN 1\nEXAMPLE\nTOP MARK\n1.20\nTYP\n0.60\nTYP\n0.95\nBSC\n2.60\nTYP\n0.90\n1.30\n0.30\n0.50 0.95 BSC\n1.45 MAX\n0.00\n0.15\nSEATING PLANE\n0.09\n0.20\nNOTE:\n1.DIMENSIONS ARE IN MILLIMETERS.\n2.DRAWING NOT TO SCALE.\n3.DIMENSIONS ARE INCLUSIVE OF PLATING.\n4.DIMENSIONS ARE EXCLUSIVE OF MOLD FLASH AND METAL BURR.\nSOT23-6\nGAUGE PLANE\n0.25 BSC\n0.30\n0.550\u00b0~8\u00b0\n.\n "
+  },
+  {
+   "page": 7,
+   "first_line": "www.aerosemi.com",
+   "chars": 998
+  }
+ ],
+ "schema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hwde datasheet extraction",
+  "type": "object",
+  "required": [
+   "mpn",
+   "pinout"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "mpn": {
+    "type": "string",
+    "minLength": 1
+   },
+   "lcsc": {
+    "type": "string"
+   },
+   "package": {
+    "type": "string"
+   },
+   "description": {
+    "type": "string"
+   },
+   "operating_temp_c": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "minItems": 2,
+    "maxItems": 2
+   },
+   "operating_temp_source": {
+    "type": "string"
+   },
+   "output_voltage": {
+    "type": "number",
+    "exclusiveMinimum": 0
+   },
+   "pinout": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pin",
+      "name",
+      "type"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1
+      },
+      "type": {
+       "type": "string",
+       "enum": [
+        "power_in",
+        "power_out",
+        "ground",
+        "input",
+        "output",
+        "bidirectional",
+        "passive",
+        "analog",
+        "clock",
+        "nc",
+        "open_collector",
+        "tristate",
+        "unspecified"
+       ]
+      },
+      "notes": {
+       "type": "string"
+      },
+      "self_driven": {
+       "type": "boolean"
+      },
+      "internal_v": {
+       "type": "number"
+      },
+      "supply": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "decoupling": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "value": {
+       "type": "string",
+       "minLength": 1
+      },
+      "placement": {
+       "type": "string"
+      },
+      "notes": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "land_pattern": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "pad_count"
+    ],
+    "properties": {
+     "package": {
+      "type": "string"
+     },
+     "pad_count": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "pitch_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "pitches_mm": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "pads",
+        "pitch_mm"
+       ],
+       "properties": {
+        "pads": {
+         "oneOf": [
+          {
+           "type": "string",
+           "minLength": 1
+          },
+          {
+           "type": "array",
+           "minItems": 2,
+           "items": {
+            "type": "string"
+           }
+          }
+         ]
+        },
+        "pitch_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      }
+     },
+     "pads": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "number",
+        "at_mm"
+       ],
+       "properties": {
+        "number": {
+         "type": "string",
+         "minLength": 1
+        },
+        "at_mm": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "size_mm": {
+         "type": "array",
+         "items": {
+          "oneOf": [
+           {
+            "type": "number",
+            "minimum": 0
+           },
+           {
+            "type": "array",
+            "items": {
+             "type": "number",
+             "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "source": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "pads_source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     },
+     "numbering": {
+      "enum": [
+       "ccw_top"
+      ]
+     },
+     "pad_size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "row_spacing_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "gap_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_length_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_width_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "drill_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "annulus_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "courtyard_excess_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "courtyard_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "wire_entry_local": {
+      "type": "string",
+      "enum": [
+       "+X",
+       "-X",
+       "+Y",
+       "-Y"
+      ],
+      "description": "connector wire/cable entry direction in footprint-local coords (KiCad y down)"
+     },
+     "pin1": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]{0,7}$",
+      "description": "pad or ball name that is pin 1 (default '1'; 'A1' on a ball grid, even when that ball is depopulated). A name, not a description: put where pin 1 is in notes"
+     },
+     "notes": {
+      "type": "string"
+     }
+    }
+   },
+   "exposed_pad": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "present": {
+      "type": "boolean"
+     },
+     "connect_to": {
+      "type": "string"
+     },
+     "thermal_vias": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     }
+    },
+    "required": [
+     "present"
+    ]
+   },
+   "mechanical": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "pins": {
+      "type": "array",
+      "description": "THT leads: which pads they go through and their cross-section",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "pads": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "pad numbers (default: every numbered plated hole)"
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "the drawing's recommended finished hole"
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "entry": {
+      "type": "object",
+      "description": "a horizontal connector's mating end, read by check_mating for its mouth direction (#952)",
+      "additionalProperties": false,
+      "required": [
+       "contacts_at"
+      ],
+      "properties": {
+       "contacts_at": {
+        "enum": [
+         "back",
+         "mouth"
+        ],
+        "description": "which end of the housing the contact tails (the signal pads) are at, from the drawing: back (most connectors) or mouth (Molex 104031 inner-lead microSD, many push-push card sockets)"
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "posts": {
+      "type": "array",
+      "description": "locating posts / bosses / snap pegs that need their own (usually unplated) holes",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "count"
+       ],
+       "properties": {
+        "count": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "overhang_mm"
+      ],
+      "description": "where the drawing puts the PCB edge",
+      "properties": {
+       "overhang_mm": {
+        "type": "number",
+        "description": "how far the body's front stands past the PCB edge line (negative: set back behind it)"
+       },
+       "tol_mm": {
+        "type": "number",
+        "minimum": 0
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     }
+    }
+   },
+   "layout_notes": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "abs_max": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "param",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "param": {
+       "type": "string"
+      },
+      "value": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "unit": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_ratings": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "voltage",
+        "current",
+        "power"
+       ]
+      },
+      "level": {
+       "type": "string",
+       "enum": [
+        "abs_max",
+        "recommended"
+       ]
+      },
+      "min": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "max": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "ref": {
+       "type": "string"
+      },
+      "source": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_requirements": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "id",
+      "pin",
+      "to",
+      "kinds",
+      "source"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "minLength": 1
+      },
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "to": {
+       "type": "string",
+       "minLength": 1
+      },
+      "kinds": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string",
+        "enum": [
+         "C",
+         "L",
+         "R"
+        ]
+       }
+      },
+      "value": {
+       "type": "string"
+      },
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      },
+      "when": {
+       "type": "string",
+       "enum": [
+        "connected"
+       ]
+      },
+      "source": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "source_pdf": {
+    "type": "string"
+   },
+   "layout_implications": {
+    "type": "object"
+   }
+  }
+ },
+ "template": {
+  "mpn": "",
+  "lcsc": "",
+  "package": "",
+  "pinout": [
+   {
+    "pin": "1",
+    "name": "",
+    "type": "unspecified"
+   }
+  ],
+  "decoupling": [],
+  "pin_requirements": [],
+  "land_pattern": {
+   "pad_count": 0
+  },
+  "layout_notes": [],
+  "abs_max": []
+ },
+ "note": "Fill the template from text_by_page and the PDF pages, then re-run with --validate. Pages without schema-relevant keywords are stubs {page, first_line, chars} - read those PDF pages directly if needed, or re-run with --full-text. If text_chars is ~0 the PDF is image-only; read the rendered pages directly (--render DIR writes them as PNGs, OCR'd when tesseract is installed). Read the mechanical drawing into `mechanical` (pin and post cross-sections, where the PCB edge falls) for check_connector_fit, and for a side-entry connector which end the contact tails are at (mechanical.entry.contacts_at) for check_mating.",
+ "rendered": {
+  "renderer": "/usr/bin/pdftoppm",
+  "ocr": "/usr/bin/tesseract",
+  "dir": "parts/C84817.pages",
+  "rendered": [
+   {
+    "page": 6,
+    "why": "drawing",
+    "png": "parts/C84817.pages/page-007.png"
+   }
+  ],
+  "pages": [
+   {
+    "page": 6,
+    "why": "drawing",
+    "words": [
+     "pad layout",
+     "solder pad",
+     "dimension",
+     "drawing"
+    ],
+    "render": true
+   }
+  ]
+ }
+}

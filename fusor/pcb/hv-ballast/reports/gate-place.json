@@ -1,0 +1,72 @@
+{
+  "script": "gate",
+  "gate": "place",
+  "phase": "P6",
+  "tool": "place",
+  "input": "kicad/hv-ballast.kicad_pcb",
+  "input_digest": "sexpr_no_uuid:2800daae8614413d586166d6bc9778e0d4e5c0b1e93f85e0139d74ab2d07fd57",
+  "status": "pass",
+  "criteria": {
+    "fail_severities": [
+      "error"
+    ],
+    "max_count": 0
+  },
+  "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+  },
+  "failing_count": 0,
+  "failing": [],
+  "warnings_count": 0,
+  "warnings": [],
+  "coverage": {
+    "strict": false,
+    "required": [
+      "courtyard",
+      "outline",
+      "edges",
+      "keepouts",
+      "decoupler_distance",
+      "mating",
+      "ball_via_sites"
+    ],
+    "ran": [
+      "courtyard",
+      "outline",
+      "edges",
+      "keepouts",
+      "mating",
+      "ball_via_sites"
+    ],
+    "passed": [
+      "courtyard",
+      "outline",
+      "edges",
+      "keepouts",
+      "mating",
+      "ball_via_sites"
+    ],
+    "failed": [],
+    "waived": [],
+    "not_applicable": {},
+    "skipped_error": {
+      "decoupler_distance": "no decoupling.json"
+    }
+  },
+  "record_result": {
+    "ok": true,
+    "recorded": true,
+    "workspace": ".",
+    "gate": "place",
+    "status": "pass",
+    "attempts": 1,
+    "inputs": {
+      "pcb": "sexpr_no_uuid:2800daae8614413d586166d6bc9778e0d4e5c0b1e93f85e0139d74ab2d07fd57",
+      "constraints": "json_canonical:be3c75981e01dbe037f745ed814b94777e6ba9d40725877427967139240b6bca",
+      "decoupling": null,
+      "place_waivers": null
+    }
+  }
+}

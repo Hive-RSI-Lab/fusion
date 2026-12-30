@@ -1,0 +1,153 @@
+{
+  "mpn": "TS-1187A-B-A-B",
+  "lcsc": "C318884",
+  "package": "SMD-4P 5.1x5.1 mm tact switch",
+  "description": "SPST tact switch, 5.1 x 5.1 mm SMD, 4 terminals (A-B and C-D each joined), contact rating 50 mA 12 V DC",
+  "source_pdf": "parts/datasheets/C318884.pdf",
+  "operating_temp_c": [
+    -30,
+    85
+  ],
+  "operating_temp_source": "p1 SPECIFICATION: Operating Temp -30 C ~ +85 C",
+  "pinout": [
+    {
+      "pin": "1",
+      "name": "A",
+      "type": "passive",
+      "notes": "p1 circuit: A joined to B; switch closes A/B to C/D; pad number from the LCSC symbol, whose pins 1-4 are named A-D"
+    },
+    {
+      "pin": "2",
+      "name": "B",
+      "type": "passive",
+      "notes": "p1 circuit: joined to A; pad number from the LCSC symbol, whose pins 1-4 are named A-D"
+    },
+    {
+      "pin": "3",
+      "name": "C",
+      "type": "passive",
+      "notes": "p1 circuit: C joined to D; switch closes C/D to A/B; pad number from the LCSC symbol, whose pins 1-4 are named A-D"
+    },
+    {
+      "pin": "4",
+      "name": "D",
+      "type": "passive",
+      "notes": "p1 circuit: joined to C; pad number from the LCSC symbol, whose pins 1-4 are named A-D"
+    }
+  ],
+  "decoupling": [],
+  "pin_requirements": [],
+  "land_pattern": {
+    "package": "SMD-4P 5.1x5.1",
+    "pad_count": 4,
+    "pitch_mm": 3.75,
+    "pad_size_mm": [
+      1.0,
+      0.75
+    ],
+    "row_spacing_mm": 6.0,
+    "pads": [
+      {
+        "number": "1",
+        "at_mm": [
+          -3.0,
+          -1.875
+        ],
+        "size_mm": [
+          1.0,
+          0.75
+        ]
+      },
+      {
+        "number": "2",
+        "at_mm": [
+          3.0,
+          -1.875
+        ],
+        "size_mm": [
+          1.0,
+          0.75
+        ]
+      },
+      {
+        "number": "3",
+        "at_mm": [
+          -3.0,
+          1.875
+        ],
+        "size_mm": [
+          1.0,
+          0.75
+        ]
+      },
+      {
+        "number": "4",
+        "at_mm": [
+          3.0,
+          1.875
+        ],
+        "size_mm": [
+          1.0,
+          0.75
+        ]
+      }
+    ],
+    "pads_source": "p1 P.C.B LAYOUT TOP VIEW: outer 7.0 / inner 5.0 across (pads 1.0 wide, centres 6.0 apart), outer 4.5 / inner 3.0 down (pads 0.75 tall, centres 3.75 apart). The layout has no pad names; A/B top, C/D bottom taken from the p1 body top view (terminal 3.7 +/- 0.05 apart there). Pad numbers are the footprint's 1-4 (pinout: 1=A, 2=B, 3=C, 4=D; footprint pinfunction says the same).",
+    "pin1": "1",
+    "notes": "Top view, origin at the switch centre, x right, y down. Body 5.1 +/- 0.05 square; terminal tip-to-tip 6.5 +/- 0.25; terminals brass 0.30 t. Untoleranced X.X +/-0.2, X.XX +/-0.1. No courtyard stated."
+  },
+  "exposed_pad": {
+    "present": false
+  },
+  "layout_notes": [
+    "Use the p1 P.C.B LAYOUT: four 1.0 x 0.75 pads at +/-3.0, +/-1.875."
+  ],
+  "abs_max": [
+    {
+      "param": "Contact rating current",
+      "value": 50,
+      "unit": "mA"
+    },
+    {
+      "param": "Contact rating voltage",
+      "value": 12,
+      "unit": "V DC"
+    },
+    {
+      "param": "Dielectric strength (1 minute)",
+      "value": 250,
+      "unit": "V AC"
+    },
+    {
+      "param": "Storage temperature",
+      "value": "-30 to +80",
+      "unit": "C"
+    }
+  ],
+  "pin_ratings": [
+    {
+      "pins": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "kind": "voltage",
+      "level": "recommended",
+      "max": 12,
+      "source": "p1 SPECIFICATION: Contact Rating 50mA, 12V DC"
+    },
+    {
+      "pins": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "kind": "current",
+      "level": "recommended",
+      "max": 0.05,
+      "source": "p1 SPECIFICATION: Contact Rating 50mA, 12V DC"
+    }
+  ]
+}

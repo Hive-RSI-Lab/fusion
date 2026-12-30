@@ -1,0 +1,41 @@
+{
+ "script": "sim_run",
+ "status": "pass",
+ "board": "tia",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "input": "sim/tia",
+ "engine": {
+  "dll": "~/tools/hive-tools/kicad-10.0.6/lib/libngspice.so",
+  "ngspice_version": 45
+ },
+ "timeout_s": 60.0,
+ "testbenches": [
+  {
+   "name": "tia",
+   "cir": "sim/tia/tia.cir",
+   "bounds": 6,
+   "elapsed_s": 0.904,
+   "measures": {
+    "v30kv": 1.469038,
+    "v60kv": 2.938076,
+    "t10": 0.00501646,
+    "t90": 0.00534523,
+    "trise": 0.000328773,
+    "fpole_khz": 1.06456,
+    "vx_min": -0.4363156,
+    "vx_max": 0.4362497,
+    "vout_post": 2.938076
+   },
+   "status": "pass"
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T12:26:58+00:00",
+ "input_digest": "dir_text:17d4517526b7161c1a53ace6bea17372a14e0efe9c0fa47934622fccbe9df02f"
+}

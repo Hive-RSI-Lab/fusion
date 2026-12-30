@@ -1,0 +1,75 @@
+{
+  "mpn": "OPA2188AIDR",
+  "lcsc": "C17271",
+  "package": "SOIC-8 (TI D, R-PDSO-G8)",
+  "description": "TI OPA2188 dual 4-36 V zero-drift op amp, rail-to-rail output, input range includes V-, 25 uV max VOS, 0.085 uV/C max drift, 2 MHz GBW, 475 uA/amp max (ZHCS372B, Chinese edition of SBOS525)",
+  "source_pdf": "parts/datasheets/C17271.pdf (TI ZHCS372B, August 2011, revised September 2012; Chinese translation of SBOS525)",
+  "operating_temp_c": [-40, 105],
+  "operating_temp_source": "PDF p.4 and p.6 TEMPERATURE RANGE: specified -40 to +105 C (operating -40 to +125 C); p.2 package table and p.20 addendum: OPA2188AIDR -40 to 105",
+  "pinout": [
+    {"pin": "1", "name": "OUT A", "type": "output"},
+    {"pin": "2", "name": "-IN A", "type": "input"},
+    {"pin": "3", "name": "+IN A", "type": "input"},
+    {"pin": "4", "name": "V-", "type": "ground", "notes": "negative supply; GND on a single supply (this board: single +12V_A)"},
+    {"pin": "5", "name": "+IN B", "type": "input"},
+    {"pin": "6", "name": "-IN B", "type": "input"},
+    {"pin": "7", "name": "OUT B", "type": "output"},
+    {"pin": "8", "name": "V+", "type": "power_in", "notes": "positive supply, 4-36 V single (+-2 to +-18 V)"}
+  ],
+  "decoupling": [
+    {
+      "pins": ["V+"],
+      "value": "100nF",
+      "placement": "as close to the device as possible, V+ (pin 8) to ground; a single V+-to-ground capacitor suffices on a single supply",
+      "notes": "PDF p.16 General Layout Guidelines: low-loss 0.1 uF bypass from each supply pin to ground; p.15: 0.1 uF adequate in most cases. No bulk value stated."
+    }
+  ],
+  "pin_requirements": [
+    {
+      "id": "CBYP",
+      "pin": "V+",
+      "to": "V-",
+      "kinds": ["C"],
+      "value": "100n",
+      "source": "TI ZHCS372B p.16 General Layout Guidelines: 'Low-loss, 0.1-uF bypass capacitors should be connected between each supply pin and ground... A single bypass capacitor from V+ to ground is applicable to single-supply applications.'"
+    }
+  ],
+  "land_pattern": {
+    "package": "SOIC-8 (D, R-PDSO-G8)",
+    "pad_count": 8,
+    "pitch_mm": 1.27,
+    "pad_size_mm": [0.6, 1.55],
+    "row_spacing_mm": 5.4,
+    "pin1": "1",
+    "numbering": "ccw_top",
+    "notes": "PDF p.27 Land Pattern Data D (R-PDSO-G8) 4211283-2/E 08/12: example board layout pads 0.60 x 1.55, 6x1.27 pitch, 5.40 row centre-to-centre, non-solder-mask-defined with 0.07 mask clearance all around. Stencil openings 8x0.55 x 1.50, same pitch/row (laser-cut, trapezoidal walls, rounded corners recommended). Body (p.26, 4040047-3/M): 4.80-5.00 long x 3.80-4.00 wide, 5.80-6.20 over leads, 1.75 max height, leads 0.31-0.51 wide, JEDEC MS-012 AA. Pin 1 at the index corner (p.6 top view). No courtyard stated."
+  },
+  "exposed_pad": {"present": false},
+  "layout_notes": [
+    "Low-loss 0.1 uF bypass from V+ to ground as close to the device as possible (p.16, p.15).",
+    "Input common-mode range is V- to (V+)-1.5 V; on +12 V single supply the inputs must stay at or below 10.5 V (p.3, p.5).",
+    "Output swings to within 250 mV of the rails at 10 k load (350 mV max over temperature) (p.4).",
+    "Isolate capacitive loads above ~1 nF with a small series output resistor, e.g. 50 ohm (p.16 Capacitive Load and Stability; p.4 CLOAD 1 nF).",
+    "Inputs are diode-clamped to the rails: inputs that can swing more than 0.5 V beyond a rail need a series resistor limiting current to 10 mA (p.2 note 2, p.17 Fig. 43).",
+    "Internal phase-reversal protection; integrated EMI/RFI input filtering (p.15-16)."
+  ],
+  "abs_max": [
+    {"param": "Supply voltage (single supply)", "value": 40, "unit": "V"},
+    {"param": "Supply voltage (dual supply)", "value": "+-20", "unit": "V"},
+    {"param": "Signal input terminals voltage", "value": "(V-)-0.5 to (V+)+0.5", "unit": "V"},
+    {"param": "Signal input terminals current", "value": "+-10", "unit": "mA"},
+    {"param": "Output short-circuit (to ground, one amplifier per package)", "value": "Continuous"},
+    {"param": "Operating temperature TA", "value": "-55 to +125", "unit": "C"},
+    {"param": "Storage temperature", "value": "-65 to +150", "unit": "C"},
+    {"param": "Junction temperature", "value": 150, "unit": "C"},
+    {"param": "ESD HBM", "value": 1500, "unit": "V"},
+    {"param": "ESD CDM", "value": 1000, "unit": "V"}
+  ],
+  "pin_ratings": [
+    {"pins": ["V+"], "kind": "voltage", "level": "abs_max", "max": 40, "ref": "V-", "source": "PDF p.2 Absolute Maximum Ratings: supply voltage +-20, 40 (single supply) V"},
+    {"pins": ["V+"], "kind": "voltage", "level": "recommended", "min": 4, "max": 36, "ref": "V-", "source": "PDF p.4 and p.6 POWER SUPPLY: VS operating voltage range 4 to 36 (+-2 to +-18) V"},
+    {"pins": ["+IN A", "-IN A", "+IN B", "-IN B"], "kind": "voltage", "level": "abs_max", "min": "(V-)-0.5", "max": "(V+)+0.5", "source": "PDF p.2 Absolute Maximum Ratings: signal input terminals (V-)-0.5 to (V+)+0.5 V"},
+    {"pins": ["+IN A", "-IN A", "+IN B", "-IN B"], "kind": "current", "level": "abs_max", "min": -0.01, "max": 0.01, "source": "PDF p.2 Absolute Maximum Ratings: signal input terminals current +-10 mA"},
+    {"pins": ["+IN A", "-IN A", "+IN B", "-IN B"], "kind": "voltage", "level": "recommended", "min": "(V-)", "max": "(V+)-1.5", "source": "PDF p.3 and p.5 INPUT VOLTAGE RANGE: VCM common-mode range V- to (V+)-1.5 V"}
+  ]
+}

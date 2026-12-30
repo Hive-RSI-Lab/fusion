@@ -1,0 +1,141 @@
+{
+ "script": "fp_verify",
+ "status": "violations",
+ "board": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5.kicad_mod",
+ "counts": {
+  "total": 1,
+  "by_severity": {
+   "error": 1
+  },
+  "by_source": {
+   "check.fp_verify": 1
+  }
+ },
+ "violations": [
+  {
+   "check": "fp_verify",
+   "severity": "error",
+   "pos": null,
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5"
+   ],
+   "msg": "no copper pad numbered 'A' (pads: ['1', '2', '3', '4'])",
+   "source": "check.fp_verify",
+   "items": [
+    {
+     "msg": "no copper pad numbered 'A' (pads: ['1', '2', '3', '4'])",
+     "pos": null
+    }
+   ],
+   "kind": "pin1_missing",
+   "expected_pin1": "A"
+  }
+ ],
+ "footprint": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
+ "footprint_file": "lib/aiee.pretty/SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5.kicad_mod",
+ "copper_pads": 4,
+ "total_pads": 4,
+ "measured_pitch_mm": 3.7,
+ "pitch_rows": null,
+ "measured_pad_size_mm": [
+  0.75,
+  1.0
+ ],
+ "pad_size_by_axis": null,
+ "two_terminal_land": null,
+ "measured_row_spacing_mm": [
+  6.0,
+  3.7
+ ],
+ "has_courtyard": true,
+ "has_silk": true,
+ "land_pattern": {
+  "package": "SMD-4P 5.1x5.1",
+  "pad_count": 4,
+  "pitch_mm": 3.75,
+  "pad_size_mm": [
+   1.0,
+   0.75
+  ],
+  "row_spacing_mm": 6.0,
+  "pads": [
+   {
+    "number": "A",
+    "at_mm": [
+     -3.0,
+     -1.875
+    ],
+    "size_mm": [
+     1.0,
+     0.75
+    ]
+   },
+   {
+    "number": "B",
+    "at_mm": [
+     3.0,
+     -1.875
+    ],
+    "size_mm": [
+     1.0,
+     0.75
+    ]
+   },
+   {
+    "number": "C",
+    "at_mm": [
+     -3.0,
+     1.875
+    ],
+    "size_mm": [
+     1.0,
+     0.75
+    ]
+   },
+   {
+    "number": "D",
+    "at_mm": [
+     3.0,
+     1.875
+    ],
+    "size_mm": [
+     1.0,
+     0.75
+    ]
+   }
+  ],
+  "pads_source": "p1 P.C.B LAYOUT TOP VIEW: outer 7.0 / inner 5.0 across (pads 1.0 wide, centres 6.0 apart), outer 4.5 / inner 3.0 down (pads 0.75 tall, centres 3.75 apart). The layout has no pad names; A/B top, C/D bottom taken from the p1 body top view (terminal 3.7 +/- 0.05 apart there).",
+  "pin1": "A",
+  "notes": "Top view, origin at the switch centre, x right, y down. Body 5.1 +/- 0.05 square; terminal tip-to-tip 6.5 +/- 0.25; terminals brass 0.30 t. Untoleranced X.X +/-0.2, X.XX +/-0.1. No courtyard stated."
+ },
+ "mechanical": null,
+ "pin1": null,
+ "pad_numbering": null,
+ "ball_map": null,
+ "not_judged": [
+  {
+   "check": "pad_numbering",
+   "why": "land_pattern.pads shares fewer than two pad numbers with the footprint, so there is nothing to place"
+  },
+  {
+   "check": "pad_size",
+   "why": "the footprint's pads don't lie on land_pattern.pads' places under any quarter turn, so the drawing's per-pad size_mm can't be laid on them"
+  }
+ ],
+ "coverage": {
+  "pin1": "judged",
+  "pad_numbering": "not_judged",
+  "pitch": "judged",
+  "pad_size": "not_judged",
+  "land_gap": "not_stated",
+  "ball_map": "not_stated"
+ },
+ "svg": "reports/fp_verify_SW_C318884.overlay.svg",
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-15T00:19:48+00:00",
+ "input": "lib/aiee.pretty/SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5.kicad_mod",
+ "input_digest": "sexpr_no_uuid:e9e8d2dd04f69f3844bae2f0084c028ce2a5cd5a8a9e4798b1519e496215c463"
+}

@@ -1,0 +1,215 @@
+{
+ "script": "lib_pull",
+ "status": "pass",
+ "deferred": [],
+ "resume": null,
+ "lib_name": "aiee",
+ "parts_file": null,
+ "paced_s": 0.0,
+ "retried": 0,
+ "symbol_lib": "~/projects/fusion/fusor/pcb/neutron/lib/aiee.kicad_sym",
+ "footprint_lib": "~/projects/fusion/fusor/pcb/neutron/lib/aiee.pretty",
+ "results": [
+  {
+   "lcsc": "C116490",
+   "status": "pulled",
+   "symbol": "MCP6001T-I_OT",
+   "symbol_verified": true,
+   "footprint_verified": true,
+   "symbol_lib": "~/projects/fusion/fusor/pcb/neutron/lib/aiee.kicad_sym",
+   "footprint_lib": "~/projects/fusion/fusor/pcb/neutron/lib/aiee.pretty",
+   "footprints": [
+    {
+     "name": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+     "file": "~/projects/fusion/fusor/pcb/neutron/lib/aiee.pretty/SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR.kicad_mod",
+     "copper_pads": 5,
+     "courtyard": true,
+     "silk": true
+    }
+   ],
+   "warnings": []
+  }
+ ],
+ "symbol_dedup": {
+  "removed": 0,
+  "names": []
+ },
+ "registered": {
+  "fp": "present",
+  "sym": "present"
+ },
+ "model_fit": {
+  "footprints": 1,
+  "changed": 0,
+  "fixed": [],
+  "left": [],
+  "errors": {}
+ },
+ "autofix": {
+  "footprints": 1,
+  "changed": 1,
+  "actions": 11,
+  "residue": 0,
+  "flags": [],
+  "results": [
+   {
+    "footprint": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+    "file": "~/projects/fusion/fusor/pcb/neutron/lib/aiee.pretty/SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR.kicad_mod",
+    "changed": true,
+    "actions": [
+     {
+      "rule": "A",
+      "action": "delete_unprintable_silk",
+      "kind": "fp_line",
+      "width_mm": 0.1,
+      "gap_mm": 0.1
+     },
+     {
+      "rule": "A",
+      "action": "delete_unprintable_silk",
+      "kind": "fp_line",
+      "width_mm": 0.1,
+      "gap_mm": 0.1
+     },
+     {
+      "rule": "A",
+      "action": "delete_unprintable_silk",
+      "kind": "fp_line",
+      "width_mm": 0.1,
+      "gap_mm": 0.1
+     },
+     {
+      "rule": "A",
+      "action": "delete_unprintable_silk",
+      "kind": "fp_line",
+      "width_mm": 0.1,
+      "gap_mm": 0.1
+     },
+     {
+      "rule": "A",
+      "action": "delete_unprintable_silk",
+      "kind": "fp_line",
+      "width_mm": 0.1,
+      "gap_mm": 0.1
+     },
+     {
+      "rule": "A",
+      "action": "delete_unprintable_silk",
+      "kind": "fp_line",
+      "width_mm": 0.1,
+      "gap_mm": 0.1
+     },
+     {
+      "rule": "A",
+      "action": "delete_unprintable_silk",
+      "kind": "fp_line",
+      "width_mm": 0.1,
+      "gap_mm": 0.1
+     },
+     {
+      "rule": "A",
+      "action": "promote_silk_width",
+      "kind": "fp_line",
+      "from_mm": 0.1,
+      "to_mm": 0.15,
+      "gap_mm": 0.225
+     },
+     {
+      "rule": "A",
+      "action": "promote_silk_width",
+      "kind": "fp_line",
+      "from_mm": 0.1,
+      "to_mm": 0.15,
+      "gap_mm": 0.225
+     },
+     {
+      "rule": "A",
+      "action": "delete_unprintable_silk",
+      "kind": "fp_circle",
+      "width_mm": 0.06,
+      "gap_mm": 0.14
+     },
+     {
+      "rule": "E",
+      "action": "rebuild_courtyard",
+      "layer": "F.CrtYd",
+      "from_bbox": [
+       -0.8,
+       -1.45,
+       0.8,
+       1.45
+      ],
+      "to_bbox": [
+       -2.1,
+       -1.5,
+       2.1,
+       1.5
+      ],
+      "copper_outside_mm2": 3.15
+     }
+    ],
+    "residue": 0,
+    "flags": [],
+    "before": {
+     "worst_gap_mm": 0.1,
+     "unprintable_silk": 10,
+     "under_gap_silk": 8,
+     "plated_pegs": 0
+    },
+    "after": {
+     "worst_gap_mm": 0.192,
+     "unprintable_silk": 0,
+     "under_gap_silk": 0,
+     "plated_pegs": 0
+    }
+   }
+  ]
+ },
+ "refdes_norm": {
+  "footprints": 35,
+  "changed": 1,
+  "unchanged": 34,
+  "skipped": 0,
+  "results": [
+   {
+    "footprint": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+    "status": "changed",
+    "from": [
+     0.0,
+     -4.95
+    ],
+    "to": [
+     0.0,
+     -2.375
+    ],
+    "pad_top": -1.25,
+    "silk_top": -1.55,
+    "clear_of": -1.55,
+    "inked_half_h": 0.575
+   }
+  ]
+ },
+ "pin_types": {
+  "changed": 3,
+  "symbols": [
+   "MCP6001T-I_OT"
+  ],
+  "extracts_matched": [],
+  "power_in": []
+ },
+ "multi_unit": [],
+ "model_paths": {
+  "rewritten": 1,
+  "footprints": {
+   "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR.kicad_mod": [
+    "${KIPRJMOD}/../lib/aiee.3dshapes/SOT-23-5_L2.9-W1.6-H1.1-LS2.8-P0.95.wrl"
+   ]
+  }
+ },
+ "models_restored": {
+  "restored": [],
+  "still_missing": []
+ },
+ "load_check": null,
+ "drc_check": null
+}

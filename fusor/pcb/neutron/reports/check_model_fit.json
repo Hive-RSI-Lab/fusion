@@ -1,0 +1,185 @@
+{
+ "script": "check_model_fit",
+ "status": "violations",
+ "board": "neutron.kicad_pcb",
+ "counts": {
+  "total": 3,
+  "by_severity": {
+   "error": 3
+  },
+  "by_source": {
+   "check_model_fit": 3
+  }
+ },
+ "violations": [
+  {
+   "check": "check_model_fit",
+   "severity": "error",
+   "pos": [
+    166.48,
+    89.405
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "C29"
+   ],
+   "msg": "C29: 3D model CAP-TH_L9.0-W3.5-H8.5-P7.5.wrl: the model's leads and pins cover 0.00 pads' worth of its 2 pads (0 met) as placed; slid 2.25 mm (dx -2.25, dy +0.00) they cover 1.00 (1 met). Fix: set the footprint's (model ...) to (offset (xyz -2.25 0 0)) (rotate (xyz 0 0 0)) in its library and update the board from it",
+   "source": "check_model_fit",
+   "items": [
+    {
+     "msg": "C29: 3D model CAP-TH_L9.0-W3.5-H8.5-P7.5.wrl: the model's leads and pins cover 0.00 pads' worth of its 2 pads (0 met) as placed; slid 2.25 mm (dx -2.25, dy +0.00) they cover 1.00 (1 met). Fix: set the footprint's (model ...) to (offset (xyz -2.25 0 0)) (rotate (xyz 0 0 0)) in its library and update the board from it",
+     "pos": [
+      166.48,
+      89.405
+     ]
+    }
+   ],
+   "kind": "model_offset",
+   "model_path": "${KIPRJMOD}/../lib/aiee.3dshapes/CAP-TH_L9.0-W3.5-H8.5-P7.5.wrl",
+   "fix": "set the footprint's (model ...) to (offset (xyz -2.25 0 0)) (rotate (xyz 0 0 0)) in its library and update the board from it",
+   "met": 0,
+   "met_fit": 1,
+   "pads": 2,
+   "cover": 0.0,
+   "cover_fit": 1.0,
+   "unmet_pads": [
+    "1",
+    "2"
+   ],
+   "shift_mm": [
+    -2.25,
+    0.0
+   ],
+   "turn_deg": 0,
+   "fit": {
+    "offset": [
+     -2.25,
+     0.0,
+     0.0
+    ],
+    "rotate": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "check": "check_model_fit",
+   "severity": "error",
+   "pos": [
+    84.48,
+    89.405
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "C39"
+   ],
+   "msg": "C39: 3D model CAP-TH_L5.5-W6.0-P7.50-D0.6.wrl: the model's leads and pins cover 0.00 pads' worth of its 2 pads (0 met) as placed; slid 2.25 mm (dx -2.25, dy +0.00) they cover 1.00 (1 met). Fix: set the footprint's (model ...) to (offset (xyz -2.25 0 0)) (rotate (xyz 0 0 0)) in its library and update the board from it",
+   "source": "check_model_fit",
+   "items": [
+    {
+     "msg": "C39: 3D model CAP-TH_L5.5-W6.0-P7.50-D0.6.wrl: the model's leads and pins cover 0.00 pads' worth of its 2 pads (0 met) as placed; slid 2.25 mm (dx -2.25, dy +0.00) they cover 1.00 (1 met). Fix: set the footprint's (model ...) to (offset (xyz -2.25 0 0)) (rotate (xyz 0 0 0)) in its library and update the board from it",
+     "pos": [
+      84.48,
+      89.405
+     ]
+    }
+   ],
+   "kind": "model_offset",
+   "model_path": "${KIPRJMOD}/../lib/aiee.3dshapes/CAP-TH_L5.5-W6.0-P7.50-D0.6.wrl",
+   "fix": "set the footprint's (model ...) to (offset (xyz -2.25 0 0)) (rotate (xyz 0 0 0)) in its library and update the board from it",
+   "met": 0,
+   "met_fit": 1,
+   "pads": 2,
+   "cover": 0.0,
+   "cover_fit": 1.0,
+   "unmet_pads": [
+    "1",
+    "2"
+   ],
+   "shift_mm": [
+    -2.25,
+    0.0
+   ],
+   "turn_deg": 0,
+   "fit": {
+    "offset": [
+     -2.25,
+     0.0,
+     0.0
+    ],
+    "rotate": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "check": "check_model_fit",
+   "severity": "error",
+   "pos": [
+    177.48,
+    89.405
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "C30"
+   ],
+   "msg": "C30: 3D model CAP-TH_L9.0-W3.5-H8.5-P7.5.wrl: the model's leads and pins cover 0.00 pads' worth of its 2 pads (0 met) as placed; slid 2.25 mm (dx -2.25, dy +0.00) they cover 1.00 (1 met). Fix: set the footprint's (model ...) to (offset (xyz -2.25 0 0)) (rotate (xyz 0 0 0)) in its library and update the board from it",
+   "source": "check_model_fit",
+   "items": [
+    {
+     "msg": "C30: 3D model CAP-TH_L9.0-W3.5-H8.5-P7.5.wrl: the model's leads and pins cover 0.00 pads' worth of its 2 pads (0 met) as placed; slid 2.25 mm (dx -2.25, dy +0.00) they cover 1.00 (1 met). Fix: set the footprint's (model ...) to (offset (xyz -2.25 0 0)) (rotate (xyz 0 0 0)) in its library and update the board from it",
+     "pos": [
+      177.48,
+      89.405
+     ]
+    }
+   ],
+   "kind": "model_offset",
+   "model_path": "${KIPRJMOD}/../lib/aiee.3dshapes/CAP-TH_L9.0-W3.5-H8.5-P7.5.wrl",
+   "fix": "set the footprint's (model ...) to (offset (xyz -2.25 0 0)) (rotate (xyz 0 0 0)) in its library and update the board from it",
+   "met": 0,
+   "met_fit": 1,
+   "pads": 2,
+   "cover": 0.0,
+   "cover_fit": 1.0,
+   "unmet_pads": [
+    "1",
+    "2"
+   ],
+   "shift_mm": [
+    -2.25,
+    0.0
+   ],
+   "turn_deg": 0,
+   "fit": {
+    "offset": [
+     -2.25,
+     0.0,
+     0.0
+    ],
+    "rotate": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  }
+ ],
+ "models": 173,
+ "checked": 173,
+ "hidden": 0,
+ "missing": [],
+ "unreadable": {},
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T08:16:02+00:00",
+ "input": "kicad/neutron.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:806b0026aaf8a07d13ddab685dda8143adea681dad3fde8fbc72916b0a02e61b"
+}

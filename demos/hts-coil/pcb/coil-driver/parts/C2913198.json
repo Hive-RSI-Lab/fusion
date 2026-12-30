@@ -1,0 +1,877 @@
+{
+ "mpn": "ESP32-S3-WROOM-1-N8",
+ "lcsc": "C2913198",
+ "package": "SMD module 18x25.5x3.1 mm, 40 castellated-style pads + EPAD",
+ "description": "Espressif ESP32-S3 Wi-Fi/BLE module, PCB antenna, 8 MB Quad SPI flash, no PSRAM",
+ "operating_temp_c": [
+  -40,
+  85
+ ],
+ "operating_temp_source": "Espressif ESP32-S3-WROOM-1 & WROOM-1U datasheet v1.3 (Chinese edition) p.3 Table 1: ESP32-S3-WROOM-1-N8 ambient -40 ~ 85 C; Table 10 TA 85 C grade -40..85",
+ "source_pdf": "parts/datasheets/C2913198.pdf",
+ "pinout": [
+  {
+   "pin": "1",
+   "name": "GND",
+   "type": "ground"
+  },
+  {
+   "pin": "2",
+   "name": "3V3",
+   "type": "power_in"
+  },
+  {
+   "pin": "3",
+   "name": "EN",
+   "type": "input",
+   "notes": "high = chip enabled, low = chip off; Table 3: do not leave EN floating"
+  },
+  {
+   "pin": "4",
+   "name": "IO4",
+   "type": "bidirectional"
+  },
+  {
+   "pin": "5",
+   "name": "IO5",
+   "type": "bidirectional"
+  },
+  {
+   "pin": "6",
+   "name": "IO6",
+   "type": "bidirectional"
+  },
+  {
+   "pin": "7",
+   "name": "IO7",
+   "type": "bidirectional"
+  },
+  {
+   "pin": "8",
+   "name": "IO15",
+   "type": "bidirectional"
+  },
+  {
+   "pin": "9",
+   "name": "IO16",
+   "type": "bidirectional"
+  },
+  {
+   "pin": "10",
+   "name": "IO17",
+   "type": "bidirectional"
+  },
+  {
+   "pin": "11",
+   "name": "IO18",
+   "type": "bidirectional"
+  },
+  {
+   "pin": "12",
+   "name": "IO8",
+   "type": "bidirectional"
+  },
+  {
+   "pin": "13",
+   "name": "IO19",
+   "type": "bidirectional",
+   "notes": "also USB_D- (Table 3)"
+  },
+  {
+   "pin": "14",
+   "name": "IO20",
+   "type": "bidirectional",
+   "notes": "also USB_D+ (Table 3)"
+  },
+  {
+   "pin": "15",
+   "name": "IO3",
+   "type": "bidirectional",
+   "notes": "strapping: JTAG signal source, read only when EFUSE_STRAP_JTAG_SEL=1; no internal pull (Table 4 floating, 3.3.4)"
+  },
+  {
+   "pin": "16",
+   "name": "IO46",
+   "type": "bidirectional",
+   "notes": "strapping: boot mode (with IO0) and ROM log print; internal weak pull-down, default 0 (Table 4)"
+  },
+  {
+   "pin": "17",
+   "name": "IO9",
+   "type": "bidirectional"
+  },
+  {
+   "pin": "18",
+   "name": "IO10",
+   "type": "bidirectional"
+  },
+  {
+   "pin": "19",
+   "name": "IO11",
+   "type": "bidirectional"
+  },
+  {
+   "pin": "20",
+   "name": "IO12",
+   "type": "bidirectional"
+  },
+  {
+   "pin": "21",
+   "name": "IO13",
+   "type": "bidirectional"
+  },
+  {
+   "pin": "22",
+   "name": "IO14",
+   "type": "bidirectional"
+  },
+  {
+   "pin": "23",
+   "name": "IO21",
+   "type": "bidirectional"
+  },
+  {
+   "pin": "24",
+   "name": "IO47",
+   "type": "bidirectional",
+   "notes": "Table 3 note c: 1.8 V domain only on N16R16V; 3.3 V on N8"
+  },
+  {
+   "pin": "25",
+   "name": "IO48",
+   "type": "bidirectional",
+   "notes": "Table 3 note c: 1.8 V domain only on N16R16V; 3.3 V on N8"
+  },
+  {
+   "pin": "26",
+   "name": "IO45",
+   "type": "bidirectional",
+   "notes": "strapping: VDD_SPI voltage; internal weak pull-down, default 0; must not be pulled high at power-up on this no-PSRAM N8 (p.27 note, Table 7)"
+  },
+  {
+   "pin": "27",
+   "name": "IO0",
+   "type": "bidirectional",
+   "notes": "strapping: boot mode; internal weak pull-up, default 1 = SPI boot; low at reset = download boot (Tables 4, 6)"
+  },
+  {
+   "pin": "28",
+   "name": "IO35",
+   "type": "bidirectional",
+   "notes": "Table 3 note b: used by Octal PSRAM on R8/R16V variants only; free on N8"
+  },
+  {
+   "pin": "29",
+   "name": "IO36",
+   "type": "bidirectional",
+   "notes": "Table 3 note b: used by Octal PSRAM on R8/R16V variants only; free on N8"
+  },
+  {
+   "pin": "30",
+   "name": "IO37",
+   "type": "bidirectional",
+   "notes": "Table 3 note b: used by Octal PSRAM on R8/R16V variants only; free on N8"
+  },
+  {
+   "pin": "31",
+   "name": "IO38",
+   "type": "bidirectional"
+  },
+  {
+   "pin": "32",
+   "name": "IO39",
+   "type": "bidirectional",
+   "notes": "MTCK (JTAG)"
+  },
+  {
+   "pin": "33",
+   "name": "IO40",
+   "type": "bidirectional",
+   "notes": "MTDO (JTAG)"
+  },
+  {
+   "pin": "34",
+   "name": "IO41",
+   "type": "bidirectional",
+   "notes": "MTDI (JTAG)"
+  },
+  {
+   "pin": "35",
+   "name": "IO42",
+   "type": "bidirectional",
+   "notes": "MTMS (JTAG)"
+  },
+  {
+   "pin": "36",
+   "name": "RXD0",
+   "type": "bidirectional",
+   "notes": "U0RXD, GPIO44"
+  },
+  {
+   "pin": "37",
+   "name": "TXD0",
+   "type": "bidirectional",
+   "notes": "U0TXD, GPIO43"
+  },
+  {
+   "pin": "38",
+   "name": "IO2",
+   "type": "bidirectional"
+  },
+  {
+   "pin": "39",
+   "name": "IO1",
+   "type": "bidirectional"
+  },
+  {
+   "pin": "40",
+   "name": "GND",
+   "type": "ground"
+  },
+  {
+   "pin": "41",
+   "name": "EPAD",
+   "type": "ground",
+   "notes": "exposed pad, GND (Fig. 3 pin 41 GND; Fig. 7 EPAD to GND)"
+  }
+ ],
+ "decoupling": [
+  {
+   "pins": [
+    "3V3"
+   ],
+   "value": "22uF",
+   "placement": "3V3 (pin 2) to GND",
+   "notes": "p.28 Fig.7 peripheral schematic C1 22uF on VDD33"
+  },
+  {
+   "pins": [
+    "3V3"
+   ],
+   "value": "0.1uF",
+   "placement": "3V3 (pin 2) to GND, next to the module",
+   "notes": "p.28 Fig.7 peripheral schematic C3 0.1uF on VDD33"
+  }
+ ],
+ "pin_requirements": [
+  {
+   "id": "C1",
+   "pin": "3V3",
+   "to": "GND",
+   "kinds": [
+    "C"
+   ],
+   "value": "22u",
+   "source": "Espressif ESP32-S3-WROOM-1 & WROOM-1U datasheet v1.3 (Chinese edition) p.28 Fig.7: C1 22uF VDD33 to GND"
+  },
+  {
+   "id": "C3",
+   "pin": "3V3",
+   "to": "GND",
+   "kinds": [
+    "C"
+   ],
+   "value": "100n",
+   "source": "Espressif ESP32-S3-WROOM-1 & WROOM-1U datasheet v1.3 (Chinese edition) p.28 Fig.7: C3 0.1uF VDD33 to GND"
+  },
+  {
+   "id": "R1",
+   "pin": "EN",
+   "to": "3V3",
+   "kinds": [
+    "R"
+   ],
+   "value": "10k",
+   "source": "Espressif ESP32-S3-WROOM-1 & WROOM-1U datasheet v1.3 (Chinese edition) p.28 Fig.7 R1 (TBD) EN to VDD33; text below Fig.7: EN needs an RC delay, R = 10 kOhm, C = 1 uF usually, adjust to the power-up timing"
+  },
+  {
+   "id": "C2",
+   "pin": "EN",
+   "to": "GND",
+   "kinds": [
+    "C"
+   ],
+   "value": "1u",
+   "source": "Espressif ESP32-S3-WROOM-1 & WROOM-1U datasheet v1.3 (Chinese edition) p.28 Fig.7 C2 (TBD) EN to GND; text below Fig.7: RC usually R = 10 kOhm, C = 1 uF"
+  }
+ ],
+ "land_pattern": {
+  "package": "ESP32-S3-WROOM-1 recommended PCB land pattern (Fig. 10)",
+  "pad_count": 41,
+  "pitch_mm": 1.27,
+  "pad_size_mm": [
+   1.5,
+   0.9
+  ],
+  "row_spacing_mm": 17.5,
+  "pads": [
+   {
+    "number": "1",
+    "at_mm": [
+     -8.75,
+     -5.26
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "2",
+    "at_mm": [
+     -8.75,
+     -3.99
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "3",
+    "at_mm": [
+     -8.75,
+     -2.72
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "4",
+    "at_mm": [
+     -8.75,
+     -1.45
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "5",
+    "at_mm": [
+     -8.75,
+     -0.18
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "6",
+    "at_mm": [
+     -8.75,
+     1.09
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "7",
+    "at_mm": [
+     -8.75,
+     2.36
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "8",
+    "at_mm": [
+     -8.75,
+     3.63
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "9",
+    "at_mm": [
+     -8.75,
+     4.9
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "10",
+    "at_mm": [
+     -8.75,
+     6.17
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "11",
+    "at_mm": [
+     -8.75,
+     7.44
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "12",
+    "at_mm": [
+     -8.75,
+     8.71
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "13",
+    "at_mm": [
+     -8.75,
+     9.98
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "14",
+    "at_mm": [
+     -8.75,
+     11.25
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "15",
+    "at_mm": [
+     -6.985,
+     12.5
+    ],
+    "size_mm": [
+     0.9,
+     1.5
+    ]
+   },
+   {
+    "number": "16",
+    "at_mm": [
+     -5.715,
+     12.5
+    ],
+    "size_mm": [
+     0.9,
+     1.5
+    ]
+   },
+   {
+    "number": "17",
+    "at_mm": [
+     -4.445,
+     12.5
+    ],
+    "size_mm": [
+     0.9,
+     1.5
+    ]
+   },
+   {
+    "number": "18",
+    "at_mm": [
+     -3.175,
+     12.5
+    ],
+    "size_mm": [
+     0.9,
+     1.5
+    ]
+   },
+   {
+    "number": "19",
+    "at_mm": [
+     -1.905,
+     12.5
+    ],
+    "size_mm": [
+     0.9,
+     1.5
+    ]
+   },
+   {
+    "number": "20",
+    "at_mm": [
+     -0.635,
+     12.5
+    ],
+    "size_mm": [
+     0.9,
+     1.5
+    ]
+   },
+   {
+    "number": "21",
+    "at_mm": [
+     0.635,
+     12.5
+    ],
+    "size_mm": [
+     0.9,
+     1.5
+    ]
+   },
+   {
+    "number": "22",
+    "at_mm": [
+     1.905,
+     12.5
+    ],
+    "size_mm": [
+     0.9,
+     1.5
+    ]
+   },
+   {
+    "number": "23",
+    "at_mm": [
+     3.175,
+     12.5
+    ],
+    "size_mm": [
+     0.9,
+     1.5
+    ]
+   },
+   {
+    "number": "24",
+    "at_mm": [
+     4.445,
+     12.5
+    ],
+    "size_mm": [
+     0.9,
+     1.5
+    ]
+   },
+   {
+    "number": "25",
+    "at_mm": [
+     5.715,
+     12.5
+    ],
+    "size_mm": [
+     0.9,
+     1.5
+    ]
+   },
+   {
+    "number": "26",
+    "at_mm": [
+     6.985,
+     12.5
+    ],
+    "size_mm": [
+     0.9,
+     1.5
+    ]
+   },
+   {
+    "number": "27",
+    "at_mm": [
+     8.75,
+     11.25
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "28",
+    "at_mm": [
+     8.75,
+     9.98
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "29",
+    "at_mm": [
+     8.75,
+     8.71
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "30",
+    "at_mm": [
+     8.75,
+     7.44
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "31",
+    "at_mm": [
+     8.75,
+     6.17
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "32",
+    "at_mm": [
+     8.75,
+     4.9
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "33",
+    "at_mm": [
+     8.75,
+     3.63
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "34",
+    "at_mm": [
+     8.75,
+     2.36
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "35",
+    "at_mm": [
+     8.75,
+     1.09
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "36",
+    "at_mm": [
+     8.75,
+     -0.18
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "37",
+    "at_mm": [
+     8.75,
+     -1.45
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "38",
+    "at_mm": [
+     8.75,
+     -2.72
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "39",
+    "at_mm": [
+     8.75,
+     -3.99
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "40",
+    "at_mm": [
+     8.75,
+     -5.26
+    ],
+    "size_mm": [
+     1.5,
+     0.9
+    ]
+   },
+   {
+    "number": "41",
+    "at_mm": [
+     -1.5,
+     2.46
+    ],
+    "size_mm": [
+     3.7,
+     3.7
+    ],
+    "source": "p.30 Fig.10: EP 3.7x3.7 overall (3x3 array of 0.9 squares, 0.5 gaps), centre 7.5 from module left edge, 10.29 above module bottom edge"
+   }
+  ],
+  "pads_source": "Espressif ESP32-S3-WROOM-1 & WROOM-1U datasheet v1.3 (Chinese edition) p.30 section 7.2 Fig.10 (recommended PCB land pattern, top view; pin numbering from p.10 Fig.3 top view). Origin at the module body centre, x right, y down; antenna end at -y",
+  "courtyard_mm": [
+   18,
+   25.5
+  ],
+  "pin1": "1",
+  "notes": "Fig.10: 40 x 1.5 x 0.9 mm pads, pitch 1.27. Pins 1-14 left column top to bottom, 15-26 bottom row left to right (pads 0.9 wide x 1.5 tall), 27-40 right column bottom to top. Column pad centres 17.5 apart, each 0.25 inside the 18 mm body edge, pads run 0.5 past the edge. Pin 1 centre 7.49 below the antenna-end edge; pin 1 to pin 14 16.51; pin 14 centre 1.5 above the bottom edge. Bottom row end pads 2.015 from the body sides. EPAD (pin 41): 3x3 array of 0.9 squares with 0.5 gaps, 3.7x3.7 overall, centre 7.5 from left edge and 10.29 above bottom edge, 12 'via for thermal pad' circles (via size not given). courtyard_mm is the 18x25.5 body outline (Fig.8 18+/-0.2 x 25.5+/-0.2 x 3.1+/-0.15); the PDF gives no courtyard margin."
+ },
+ "exposed_pad": {
+  "present": true,
+  "connect_to": "GND",
+  "thermal_vias": 12,
+  "size_mm": [
+   3.7,
+   3.7
+  ]
+ },
+ "layout_notes": [
+  "Antenna: p.10 Fig.3 marks a 'Keepout Zone' over the antenna end; p.30 Fig.10 'Antenna Area' is the full 18 mm width x 6 mm at the end opposite the bottom pad row. Keep copper, traces and parts out from under it. The PDF gives no clearance figure beyond the module edge.",
+  "EPAD: p.28 bullet - EPAD may be left unsoldered, but soldering it to GND gives better heat dissipation; if soldered, use a proper paste amount so the module does not stand off the board and spoil the edge-pad joints.",
+  "EN: p.28 bullet - add an RC delay at EN so the chip powers up correctly; R = 10 kOhm, C = 1 uF usually, adjust to the supply's ramp (p.11 Table 3: do not leave EN floating). Fig.7 adds SW1 to GND with C8 0.1uF via R7 0 ohm.",
+  "Strapping (p.13-15): latched at reset; tSU 0 ms before and tH 3 ms after CHIP_PU rises. GPIO0 pull-up (1), GPIO45 pull-down (0), GPIO46 pull-down (0), GPIO3 floating. SPI boot needs GPIO0=1; GPIO0=0 with GPIO46=0 is download boot.",
+  "GPIO45: p.27 note - on modules without PSRAM (this N8) the external circuit must not pull GPIO45 high at power-up (GPIO45=1 selects a 1.8 V VDD_SPI, Table 7).",
+  "Supply: Table 10 VDD33 3.0-3.6 V, supply able to give >= 0.5 A; TX peak 355 mA (Table 12, 802.11b 1 Mbps @20.5 dBm).",
+  "Reflow p.33: MSL 3; peak 235-250 C, above 217 C for 60-90 s."
+ ],
+ "abs_max": [
+  {
+   "param": "VDD33 supply pin voltage",
+   "value": "-0.3 to 3.6",
+   "unit": "V"
+  },
+  {
+   "param": "Storage temperature TSTORE",
+   "value": "-40 to 105",
+   "unit": "C"
+  },
+  {
+   "param": "ESD HBM",
+   "value": "+/-2000",
+   "unit": "V"
+  },
+  {
+   "param": "ESD CDM",
+   "value": "+/-500",
+   "unit": "V"
+  }
+ ],
+ "pin_ratings": [
+  {
+   "pins": [
+    "3V3"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "min": -0.3,
+   "max": 3.6,
+   "source": "Espressif ESP32-S3-WROOM-1 & WROOM-1U datasheet v1.3 (Chinese edition) p.16 Table 9: VDD33 -0.3 to 3.6 V"
+  },
+  {
+   "pins": [
+    "3V3"
+   ],
+   "kind": "voltage",
+   "level": "recommended",
+   "min": 3.0,
+   "max": 3.6,
+   "source": "Espressif ESP32-S3-WROOM-1 & WROOM-1U datasheet v1.3 (Chinese edition) p.16 Table 10: VDD33 3.0 / 3.3 / 3.6 V"
+  },
+  {
+   "pins": [
+    "IO4",
+    "IO5",
+    "IO6",
+    "IO7",
+    "IO15",
+    "IO16",
+    "IO17",
+    "IO18",
+    "IO8",
+    "IO19",
+    "IO20",
+    "IO3",
+    "IO46",
+    "IO9",
+    "IO10",
+    "IO11",
+    "IO12",
+    "IO13",
+    "IO14",
+    "IO21",
+    "IO47",
+    "IO48",
+    "IO45",
+    "IO0",
+    "IO35",
+    "IO36",
+    "IO37",
+    "IO38",
+    "IO39",
+    "IO40",
+    "IO41",
+    "IO42",
+    "RXD0",
+    "TXD0",
+    "IO2",
+    "IO1",
+    "EN"
+   ],
+   "kind": "voltage",
+   "level": "recommended",
+   "min": -0.3,
+   "max": "3V3+0.3",
+   "source": "Espressif ESP32-S3-WROOM-1 & WROOM-1U datasheet v1.3 (Chinese edition) p.16 Table 11 (3.3 V, 25 C): VIL min -0.3 V, VIH max VDD+0.3 V; VIH_nRST max VDD+0.3 V for EN"
+  }
+ ]
+}

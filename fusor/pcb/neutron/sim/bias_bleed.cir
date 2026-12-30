@@ -1,0 +1,27 @@
+* neutron: bias bleed-down after power-off (review S1).
+* covers: R73-R77, R11-R22, R68-R71, R28-R31, C29, C30, C31
+* Starts with every HV node at 2.34 kV (the OVP ceiling, worst case) and the
+* boost stopped.  The Cockcroft-Walton ladder is lumped as 0.3 nF on HVRAW
+* (0.55 mJ at 2 kV, from the stage voltages); the divider is 16 x 75M (1.2G),
+* the independent bleeder 5 x 20M 3 kV (100M), both HVRAW to GND.  Filter
+* 10M/1n, 10M/1n, then 2 x 100M to ANODE, which holds C31 (3.3 nF, its far
+* side at the CSA virtual ground through 2.2k) plus 100 pF of tube and cable.
+* Measures the time for HVRAW and ANODE to fall below 60 V.
+.options rshunt=1e14
+CEQ nhvraw 0 0.3n IC=2340
+RDIV nhvraw 0 1201.5Meg
+RBL nhvraw 0 100Meg
+RF1 nhvraw nhvf1 10Meg
+CF1 nhvf1 0 1n IC=2340
+RF2 nhvf1 nhvf2 10Meg
+CF2 nhvf2 0 1n IC=2340
+RL1 nhvf2 nhvl 100Meg
+RL2 nhvl nanode 100Meg
+CTUBE nanode 0 100p IC=2340
+CCPL nanode ncpl 3.3n IC=2340
+RIN ncpl 0 2.2k
+.tran 10m 30 0 10m UIC
+.measure tran t_hv60 WHEN v(nhvraw)=60 FALL=1
+.measure tran t_anode60 WHEN v(nanode)=60 FALL=1
+.measure tran anode_10s FIND v(nanode) AT=10
+.end

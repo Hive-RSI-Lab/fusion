@@ -1,0 +1,405 @@
+{
+ "mpn": "ADS1220IPWR",
+ "lcsc": "C48263",
+ "package": "TSSOP-16 (TI PW, R-PDSO-G16)",
+ "description": "24-bit low-power delta-sigma ADC, 4 single-ended / 2 differential inputs via MUX, PGA 1-128 (bypassable at gain 1/2/4), internal 2.048 V ref or external ref on REFP0/REFN0 or REFP1/REFN1 or AVDD, two IDACs, internal oscillator 4.096 MHz or external CLK, SPI mode 1. AVDD-AVSS 2.3-5.5 V and DVDD 2.3-5.5 V are independent (p.58: 'is independent of the digital power supply'). PGA bypassed: absolute and CM input AVSS-0.1 to AVDD+0.1 V (p.5, p.23 sec 8.3.2.2); single-ended inputs referenced to AVSS need the PGA bypassed (p.23). PGA enabled: VCM >= AVSS+0.2+Gain*VIN/2, <= AVDD-0.2-Gain*VIN/2, and >= AVSS+(AVDD-AVSS)/4 (p.21 Eq 13-15, restated p.23). External ref: Vref = REFPx-REFNx 0.75 V to AVDD, REFNx AVSS-0.1 to REFPx-0.75, REFPx REFNx+0.75 to AVDD+0.1 (p.5); ref inputs internally buffered, +/-10 nA input current (p.6), so a 2.5 V reference needs no extra ref buffer (p.28 sec 8.3.6). FSR = +/-Vref/Gain (p.45).",
+ "operating_temp_c": [
+  -40,
+  125
+ ],
+ "operating_temp_source": "TI SBAS501B (May 2013, rev Feb 2015) p.5 Recommended operating conditions: TA operating ambient -40 to 125 C",
+ "source_pdf": "parts/datasheets/C48263.pdf",
+ "pinout": [
+  {
+   "pin": "1",
+   "name": "SCLK",
+   "type": "input",
+   "notes": "serial clock, Schmitt-trigger; hold low when idle (p.33 sec 8.5.1.2)"
+  },
+  {
+   "pin": "2",
+   "name": "CS",
+   "type": "input",
+   "notes": "chip select, active low; 'Connect to DGND if not used' (p.3). CS high resets the interface and puts DOUT/DRDY Hi-Z; tie low only if the bus is not shared (p.33)"
+  },
+  {
+   "pin": "3",
+   "name": "CLK",
+   "type": "clock",
+   "notes": "external clock input 0.5-4.5 MHz; 'Connect to DGND if not used' (p.3); tie to DGND before power-up/reset for the internal oscillator (p.28 sec 8.3.7)"
+  },
+  {
+   "pin": "4",
+   "name": "DGND",
+   "type": "ground",
+   "notes": "digital ground; join analog and digital ground as close to the device as possible (p.58)"
+  },
+  {
+   "pin": "5",
+   "name": "AVSS",
+   "type": "ground",
+   "notes": "negative analog supply; = DGND +/-0.1 V for a unipolar supply, -2.75 to -2.3 V for bipolar (p.5)"
+  },
+  {
+   "pin": "6",
+   "name": "AIN3/REFN1",
+   "type": "analog",
+   "notes": "analog input 3 / negative reference input 1; internal low-side power switch to AVSS (off by default, p.28). Unused: leave unconnected or tie to AVDD (p.3)"
+  },
+  {
+   "pin": "7",
+   "name": "AIN2",
+   "type": "analog",
+   "notes": "analog input 2. Unused: leave unconnected or tie to AVDD (p.3)"
+  },
+  {
+   "pin": "8",
+   "name": "REFN0",
+   "type": "analog",
+   "notes": "negative reference input 0. Unused: leave unconnected or tie to AVDD (p.3)"
+  },
+  {
+   "pin": "9",
+   "name": "REFP0",
+   "type": "analog",
+   "notes": "positive reference input 0. Unused: leave unconnected or tie to AVDD (p.3)"
+  },
+  {
+   "pin": "10",
+   "name": "AIN1",
+   "type": "analog",
+   "notes": "analog input 1. Unused: leave unconnected or tie to AVDD (p.3)"
+  },
+  {
+   "pin": "11",
+   "name": "AIN0/REFP1",
+   "type": "analog",
+   "notes": "analog input 0 / positive reference input 1. Unused: leave unconnected or tie to AVDD (p.3)"
+  },
+  {
+   "pin": "12",
+   "name": "AVDD",
+   "type": "power_in",
+   "notes": "positive analog supply, AVDD-AVSS 2.3-5.5 V (p.5)"
+  },
+  {
+   "pin": "13",
+   "name": "DVDD",
+   "type": "power_in",
+   "notes": "digital supply 2.3-5.5 V; sets the digital I/O levels (p.5, p.58)"
+  },
+  {
+   "pin": "14",
+   "name": "DRDY",
+   "type": "output",
+   "notes": "data ready, active low, always actively driven even with CS high (p.33). Unused: 'Leave unconnected or tie to DVDD using a weak pull-up resistor' (p.3)"
+  },
+  {
+   "pin": "15",
+   "name": "DOUT/DRDY",
+   "type": "tristate",
+   "notes": "serial data out (optionally also data-ready, DRDYM bit); high impedance when CS is high (p.33 sec 8.5.1.5)"
+  },
+  {
+   "pin": "16",
+   "name": "DIN",
+   "type": "input",
+   "notes": "serial data in; never driven by the device (p.33)"
+  }
+ ],
+ "decoupling": [
+  {
+   "pins": [
+    "12"
+   ],
+   "value": "0.1uF min MLCC AVDD to AVSS/ground",
+   "placement": "as close to the supply pin as possible, low-impedance connections; avoid vias for very sensitive systems, multiple vias to planes",
+   "notes": "TI SBAS501B (May 2013, rev Feb 2015) p.58 sec 10.2 'AVDD, AVSS (when using a bipolar supply) and DVDD must be decoupled with at least a 0.1-uF capacitor'; Fig 83 unipolar supply"
+  },
+  {
+   "pins": [
+    "13"
+   ],
+   "value": "0.1uF min MLCC DVDD to DGND",
+   "placement": "as close to the supply pin as possible",
+   "notes": "TI SBAS501B (May 2013, rev Feb 2015) p.58 sec 10.2 and Fig 83"
+  },
+  {
+   "pins": [
+    "5"
+   ],
+   "value": "0.1uF AVSS to ground (bipolar supply only)",
+   "placement": "close to AVSS",
+   "notes": "TI SBAS501B (May 2013, rev Feb 2015) p.58 Fig 84 / p.59: only when AVSS is a negative supply; unipolar AVSS is ground"
+  }
+ ],
+ "pin_requirements": [
+  {
+   "id": "CAVDD",
+   "pin": "AVDD",
+   "to": "AVSS",
+   "kinds": [
+    "C"
+   ],
+   "value": "100nF",
+   "min": 1e-07,
+   "source": "TI SBAS501B (May 2013, rev Feb 2015) p.58 sec 10.2 'AVDD, AVSS (when using a bipolar supply) and DVDD must be decoupled with at least a 0.1-uF capacitor'; Fig 83"
+  },
+  {
+   "id": "CDVDD",
+   "pin": "DVDD",
+   "to": "DGND",
+   "kinds": [
+    "C"
+   ],
+   "value": "100nF",
+   "min": 1e-07,
+   "source": "TI SBAS501B (May 2013, rev Feb 2015) p.58 sec 10.2 same sentence; Fig 83 0.1 uF DVDD to ground"
+  }
+ ],
+ "land_pattern": {
+  "package": "TSSOP-16 (PW, R-PDSO-G16, JEDEC MO-153)",
+  "pad_count": 16,
+  "pitch_mm": 0.65,
+  "pad_size_mm": [
+   0.35,
+   1.6
+  ],
+  "row_spacing_mm": 5.6,
+  "pin1": "1",
+  "numbering": "ccw_top",
+  "pads_source": "TI SBAS501B (May 2013, rev Feb 2015) p.67 LAND PATTERN DATA PW (R-PDSO-G16), drawing 4211284-3/F 12/12, Example Board Layout",
+  "notes": "Example board layout: 16 pads 0.35 wide x 1.60 long, pitch 14x0.65, row centres 5.60 (pad centre line to centre line), non-solder-mask-defined with mask opening 0.07 all around; stencil openings 0.30 x 1.55 (p.67). IPC-7351 recommended for alternate designs (note C). Package (p.66, 4040064-4/G): body 4.90-5.10 x 4.30-4.50, span 6.20-6.60, lead width 0.19-0.30, foot 0.50-0.75, height 1.20 max, standoff 0.05-0.15; pin 1 at the dot, pins 1-8 one side, 9-16 opposite. No courtyard stated."
+ },
+ "exposed_pad": {
+  "present": false
+ },
+ "layout_notes": [
+  "Separate analog parts (ADC, amps, references) from digital parts (MCU, switching regulators, RF); keep digital traces out of analog areas (p.59 sec 11.1, Fig 85).",
+  "Split analog/digital ground planes are not needed; a solid ground plane or ground fill is essential. If split, join them as close to the device as possible (p.59). Join AGND and DGND as close to the device as possible (p.58).",
+  "Bypass supply pins to ground with low-ESR ceramic caps as close as possible; low-impedance ground side; supply current should pass the cap terminal before the pin (p.59). If AVSS is a negative supply add a cap AVSS to AGND (p.59).",
+  "Differential analog inputs: a differential capacitor across the input pair, C0G/NP0; best pairs AIN0/AIN1 and AIN2/AIN3 (p.59).",
+  "TI recommends 47 ohm series resistors on all digital pins (CS, SCLK, DIN, DOUT/DRDY, DRDY); check SPI timing with the bus capacitance (p.43 sec 9.1.1, Fig 72).",
+  "Layout example Fig 86 (p.60): RC filters on each AIN and on REFP0/REFN0 with differential and common-mode caps, AVDD/DVDD caps at pins 12/13, CLK pin via to ground (internal oscillator), series resistors on DRDY/DOUT/DIN/SCLK/CS; GND = DGND = AVSS on a dedicated plane.",
+  "Inputs: ESD diodes to AVDD/AVSS; keep AVSS-0.3 < V(AINx) < AVDD+0.3, else Schottky clamps or series resistors to limit current (10 mA abs max). Overdriving an unused input can disturb conversions on other inputs (p.19).",
+  "Power sequencing any order, but inputs must never exceed their supply; wait about 50 us after supplies settle before SPI (p.58 sec 10.1).",
+  "Antialias RC filtering on inputs is recommended; digital filter repeats at f(MOD) (p.44-45 sec 9.1.2)."
+ ],
+ "abs_max": [
+  {
+   "param": "AVDD to AVSS",
+   "value": "-0.3 to 7",
+   "unit": "V"
+  },
+  {
+   "param": "DVDD to DGND",
+   "value": "-0.3 to 7",
+   "unit": "V"
+  },
+  {
+   "param": "AVSS to DGND",
+   "value": "-2.8 to 0.3",
+   "unit": "V"
+  },
+  {
+   "param": "Analog input voltage (AIN0/REFP1, AIN1, AIN2, AIN3/REFN1, REFP0, REFN0)",
+   "value": "AVSS-0.3 to AVDD+0.3",
+   "unit": "V"
+  },
+  {
+   "param": "Digital input voltage (CS, SCLK, DIN, DOUT/DRDY, DRDY, CLK)",
+   "value": "DGND-0.3 to DVDD+0.3",
+   "unit": "V"
+  },
+  {
+   "param": "Input current, continuous, any pin except supply pins",
+   "value": "-10 to 10",
+   "unit": "mA"
+  },
+  {
+   "param": "Junction temperature",
+   "value": "-40 to 150",
+   "unit": "C"
+  },
+  {
+   "param": "Storage temperature",
+   "value": "-60 to 150",
+   "unit": "C"
+  },
+  {
+   "param": "ESD HBM",
+   "value": 2000,
+   "unit": "V"
+  },
+  {
+   "param": "ESD CDM",
+   "value": 500,
+   "unit": "V"
+  }
+ ],
+ "pin_ratings": [
+  {
+   "pins": [
+    "AVDD"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "min": -0.3,
+   "max": 7,
+   "ref": "AVSS",
+   "source": "TI SBAS501B (May 2013, rev Feb 2015) p.4 Absolute maximum ratings AVDD to AVSS"
+  },
+  {
+   "pins": [
+    "DVDD"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "min": -0.3,
+   "max": 7,
+   "ref": "DGND",
+   "source": "TI SBAS501B (May 2013, rev Feb 2015) p.4 DVDD to DGND"
+  },
+  {
+   "pins": [
+    "AVSS"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "min": -2.8,
+   "max": 0.3,
+   "ref": "DGND",
+   "source": "TI SBAS501B (May 2013, rev Feb 2015) p.4 AVSS to DGND"
+  },
+  {
+   "pins": [
+    "AIN0/REFP1",
+    "AIN1",
+    "AIN2",
+    "AIN3/REFN1",
+    "REFP0",
+    "REFN0"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "min": "AVSS-0.3",
+   "max": "AVDD+0.3",
+   "source": "TI SBAS501B (May 2013, rev Feb 2015) p.4 Analog input voltage"
+  },
+  {
+   "pins": [
+    "CS",
+    "SCLK",
+    "DIN",
+    "DOUT/DRDY",
+    "DRDY",
+    "CLK"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "min": "DGND-0.3",
+   "max": "DVDD+0.3",
+   "source": "TI SBAS501B (May 2013, rev Feb 2015) p.4 Digital input voltage"
+  },
+  {
+   "pins": [
+    "AIN0/REFP1",
+    "AIN1",
+    "AIN2",
+    "AIN3/REFN1",
+    "REFP0",
+    "REFN0",
+    "CS",
+    "SCLK",
+    "DIN",
+    "DOUT/DRDY",
+    "DRDY",
+    "CLK"
+   ],
+   "kind": "current",
+   "level": "abs_max",
+   "min": -0.01,
+   "max": 0.01,
+   "source": "TI SBAS501B (May 2013, rev Feb 2015) p.4 Input current, continuous, any pin except power supply pins +/-10 mA"
+  },
+  {
+   "pins": [
+    "AVDD"
+   ],
+   "kind": "voltage",
+   "level": "recommended",
+   "min": 2.3,
+   "max": 5.5,
+   "ref": "AVSS",
+   "source": "TI SBAS501B (May 2013, rev Feb 2015) p.5 Unipolar analog power supply AVDD to AVSS"
+  },
+  {
+   "pins": [
+    "DVDD"
+   ],
+   "kind": "voltage",
+   "level": "recommended",
+   "min": 2.3,
+   "max": 5.5,
+   "ref": "DGND",
+   "source": "TI SBAS501B (May 2013, rev Feb 2015) p.5 Digital power supply"
+  },
+  {
+   "pins": [
+    "AVSS"
+   ],
+   "kind": "voltage",
+   "level": "recommended",
+   "min": -0.1,
+   "max": 0.1,
+   "ref": "DGND",
+   "source": "TI SBAS501B (May 2013, rev Feb 2015) p.5 Unipolar analog supply AVSS to DGND"
+  },
+  {
+   "pins": [
+    "AIN0/REFP1",
+    "AIN1",
+    "AIN2",
+    "AIN3/REFN1"
+   ],
+   "kind": "voltage",
+   "level": "recommended",
+   "min": "AVSS-0.1",
+   "max": "AVDD+0.1",
+   "source": "TI SBAS501B (May 2013, rev Feb 2015) p.5 Absolute input voltage, PGA disabled, gain 1 to 4 (PGA enabled: see p.21 Eq 13-15)"
+  },
+  {
+   "pins": [
+    "REFP0"
+   ],
+   "kind": "voltage",
+   "level": "recommended",
+   "min": "REFN0+0.75",
+   "max": "AVDD+0.1",
+   "source": "TI SBAS501B (May 2013, rev Feb 2015) p.5 Absolute positive reference voltage"
+  },
+  {
+   "pins": [
+    "REFN0"
+   ],
+   "kind": "voltage",
+   "level": "recommended",
+   "min": "AVSS-0.1",
+   "max": "REFP0-0.75",
+   "source": "TI SBAS501B (May 2013, rev Feb 2015) p.5 Absolute negative reference voltage"
+  },
+  {
+   "pins": [
+    "CS",
+    "SCLK",
+    "DIN",
+    "CLK"
+   ],
+   "kind": "voltage",
+   "level": "recommended",
+   "min": "DGND+0",
+   "max": "DVDD+0",
+   "source": "TI SBAS501B (May 2013, rev Feb 2015) p.5 Digital inputs input voltage DGND to DVDD"
+  }
+ ]
+}

@@ -1,0 +1,1297 @@
+{
+  "script": "board_init",
+  "status": "violations",
+  "board": "kicad/coil-driver.kicad_pcb",
+  "stackup": "JLC04161H-1080B",
+  "layers": 4,
+  "fab_profile": "4layer_1oz",
+  "copper_oz": 1.0,
+  "material": "fr4",
+  "vendor": "jlcpcb",
+  "fab_floors": {
+    "min_clearance": 0.1016,
+    "min_track_width": 0.1016,
+    "min_via_diameter": 0.45,
+    "min_through_hole_diameter": 0.2,
+    "min_via_annular_width": 0.1,
+    "min_hole_to_hole": 0.5,
+    "min_copper_edge_clearance": 0.3
+  },
+  "components": 290,
+  "nets": 171,
+  "outline_bbox": [
+    8.8,
+    8.8,
+    108.8,
+    108.8
+  ],
+  "mounting_holes": 0,
+  "mounting_hole_fp": null,
+  "mounting_hole_net": null,
+  "mounting_hole_inset": null,
+  "mounting_holes_skipped": null,
+  "corner_radius": 2.0,
+  "outline_origin": [
+    8.8,
+    8.8
+  ],
+  "origin_source": "kept from coil-driver.kicad_pcb",
+  "aux_origin": [
+    8.8,
+    108.8
+  ],
+  "cutouts": [],
+  "footprint_waivers": [
+    "aiee_fpwaive_hole_clearance_USB_C_SMD_TYPE_C_16PIN_2MD_073"
+  ],
+  "self_check": {
+    "drc": {
+      "total": 536,
+      "by_severity": {
+        "error": 506,
+        "warning": 30
+      },
+      "by_source": {
+        "drc": 37,
+        "unconnected": 499
+      }
+    },
+    "setup_violations": [
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          108.8,
+          10.799999
+        ],
+        "layer": "Edge.Cuts",
+        "net": "/analog_front/ADC2_CS",
+        "refs": [
+          "R339"
+        ],
+        "msg": "Board edge clearance violation (rule 'aiee_edge_clearance_floor' clearance 0.3000 mm; actual 0.0000 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              108.8,
+              10.799999
+            ],
+            "uuid": "86afe93d-3df5-4741-ab5f-cbf18a0bd179"
+          },
+          {
+            "msg": "Pad 1 [/analog_front/ADC2_CS] of R339 on F.Cu",
+            "pos": [
+              108.87,
+              44.549998
+            ],
+            "uuid": "662d9954-0828-4dac-bfbe-64f33e875452"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          8.799999,
+          106.8
+        ],
+        "layer": "Edge.Cuts",
+        "net": "/OC1_AMP",
+        "refs": [
+          "U306"
+        ],
+        "msg": "Board edge clearance violation (rule 'aiee_edge_clearance_floor' clearance 0.3000 mm; actual 0.0000 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              8.799999,
+              106.8
+            ],
+            "uuid": "878aaab5-08c2-46a0-88ef-06aa70e92d16"
+          },
+          {
+            "msg": "Pad 1 [/OC1_AMP] of U306 on F.Cu",
+            "pos": [
+              8.98,
+              62.969999
+            ],
+            "uuid": "ca7b4bcf-a694-4c34-a01c-b26aa3e8cbfb"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          8.799999,
+          106.8
+        ],
+        "layer": "Edge.Cuts",
+        "net": "/analog_front/X40_VCC",
+        "refs": [
+          "U306"
+        ],
+        "msg": "Board edge clearance violation (rule 'aiee_edge_clearance_floor' clearance 0.3000 mm; actual 0.0000 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              8.799999,
+              106.8
+            ],
+            "uuid": "878aaab5-08c2-46a0-88ef-06aa70e92d16"
+          },
+          {
+            "msg": "Pad 8 [/analog_front/X40_VCC] of U306 on F.Cu",
+            "pos": [
+              8.98,
+              57.609999
+            ],
+            "uuid": "b1196529-f1fb-4167-8b47-4fd49bba6866"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          108.8,
+          10.799999
+        ],
+        "layer": "Edge.Cuts",
+        "net": "GND",
+        "refs": [
+          "C303"
+        ],
+        "msg": "Board edge clearance violation (rule 'aiee_edge_clearance_floor' clearance 0.3000 mm; actual 0.0600 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              108.8,
+              10.799999
+            ],
+            "uuid": "86afe93d-3df5-4741-ab5f-cbf18a0bd179"
+          },
+          {
+            "msg": "Pad 2 [GND] of C303 on F.Cu",
+            "pos": [
+              108.340001,
+              15.114998
+            ],
+            "uuid": "0c9677e5-d2ab-4741-a5f7-3fd4e5f559a8"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          108.8,
+          10.799999
+        ],
+        "layer": "Edge.Cuts",
+        "net": "/analog_front/X40B_INN",
+        "refs": [
+          "R320"
+        ],
+        "msg": "Board edge clearance violation (rule 'aiee_edge_clearance_floor' clearance 0.3000 mm; actual 0.0000 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              108.8,
+              10.799999
+            ],
+            "uuid": "86afe93d-3df5-4741-ab5f-cbf18a0bd179"
+          },
+          {
+            "msg": "Pad 1 [/analog_front/X40B_INN] of R320 on F.Cu",
+            "pos": [
+              108.87,
+              37.079999
+            ],
+            "uuid": "09ad0ee9-0d8c-4367-b239-fcf7068c9910"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          108.8,
+          10.799999
+        ],
+        "layer": "Edge.Cuts",
+        "net": "/safety/REF_NOPEN",
+        "refs": [
+          "R523"
+        ],
+        "msg": "Board edge clearance violation (rule 'aiee_edge_clearance_floor' clearance 0.3000 mm; actual 0.0000 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              108.8,
+              10.799999
+            ],
+            "uuid": "86afe93d-3df5-4741-ab5f-cbf18a0bd179"
+          },
+          {
+            "msg": "Pad 1 [/safety/REF_NOPEN] of R523 on F.Cu",
+            "pos": [
+              108.87,
+              103.12
+            ],
+            "uuid": "c085a7a8-86af-4304-938e-303c7d8e05b0"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          8.799999,
+          106.8
+        ],
+        "layer": "Edge.Cuts",
+        "net": "+5V_A",
+        "refs": [
+          "TP107"
+        ],
+        "msg": "Board edge clearance violation (rule 'aiee_edge_clearance_floor' clearance 0.3000 mm; actual 0.0000 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              8.799999,
+              106.8
+            ],
+            "uuid": "878aaab5-08c2-46a0-88ef-06aa70e92d16"
+          },
+          {
+            "msg": "Pad 1 [+5V_A] of TP107 on F.Cu",
+            "pos": [
+              9.37,
+              15.579999
+            ],
+            "uuid": "51859c3b-0350-4cba-8c5c-f19570ae5da3"
+          }
+        ]
+      }
+    ],
+    "transient_silk": [
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          106.8,
+          108.8
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R538"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              106.8,
+              108.8
+            ],
+            "uuid": "f45ac08e-0e8f-4f1d-95ce-3664e52550f3"
+          },
+          {
+            "msg": "Reference field of R538",
+            "pos": [
+              73.82,
+              109.105
+            ],
+            "uuid": "570b3dd7-444f-44c5-9dd0-0b12885706f3"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          108.8,
+          10.799999
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R339"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              108.8,
+              10.799999
+            ],
+            "uuid": "86afe93d-3df5-4741-ab5f-cbf18a0bd179"
+          },
+          {
+            "msg": "Reference field of R339",
+            "pos": [
+              109.62,
+              43.064998
+            ],
+            "uuid": "71a34c97-a6b0-4fc6-af14-db6a423e6bfc"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          108.8,
+          10.799999
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R339"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              108.8,
+              10.799999
+            ],
+            "uuid": "86afe93d-3df5-4741-ab5f-cbf18a0bd179"
+          },
+          {
+            "msg": "Segment of R339 on F.Silkscreen",
+            "pos": [
+              108.23,
+              43.889998
+            ],
+            "uuid": "02cd6d12-904d-4197-bfa1-12ad206cff75"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          108.8,
+          10.799999
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R339"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              108.8,
+              10.799999
+            ],
+            "uuid": "86afe93d-3df5-4741-ab5f-cbf18a0bd179"
+          },
+          {
+            "msg": "Segment of R339 on F.Silkscreen",
+            "pos": [
+              109.19,
+              45.209998
+            ],
+            "uuid": "9d56d080-1bd3-4362-b7bd-97f95844f3e7"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          8.799999,
+          106.8
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "U306"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              8.799999,
+              106.8
+            ],
+            "uuid": "878aaab5-08c2-46a0-88ef-06aa70e92d16"
+          },
+          {
+            "msg": "Segment of U306 on F.Silkscreen",
+            "pos": [
+              8.31,
+              58.769999
+            ],
+            "uuid": "3daa63b5-bd7d-46cb-ac11-a190ce98a04e"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          8.799999,
+          106.8
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "U306"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              8.799999,
+              106.8
+            ],
+            "uuid": "878aaab5-08c2-46a0-88ef-06aa70e92d16"
+          },
+          {
+            "msg": "Segment of U306 on F.Silkscreen",
+            "pos": [
+              13.47,
+              61.809999
+            ],
+            "uuid": "26cb3b46-6bbe-4e1a-8b4d-94b5baac0435"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          8.799999,
+          106.8
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "U306"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              8.799999,
+              106.8
+            ],
+            "uuid": "878aaab5-08c2-46a0-88ef-06aa70e92d16"
+          },
+          {
+            "msg": "Circle of U306 on F.Silkscreen",
+            "pos": [
+              8.98,
+              61.059999
+            ],
+            "uuid": "b137ddee-9712-4e2e-99c5-dc2a20c426b6"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          106.8,
+          108.8
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R537"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              106.8,
+              108.8
+            ],
+            "uuid": "f45ac08e-0e8f-4f1d-95ce-3664e52550f3"
+          },
+          {
+            "msg": "Reference field of R537",
+            "pos": [
+              64.87,
+              109.105
+            ],
+            "uuid": "41a39423-fe69-4b0b-92bc-1f02d7761169"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          108.8,
+          10.799999
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "C303"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              108.8,
+              10.799999
+            ],
+            "uuid": "86afe93d-3df5-4741-ab5f-cbf18a0bd179"
+          },
+          {
+            "msg": "Reference field of C303",
+            "pos": [
+              107.640001,
+              13.579998
+            ],
+            "uuid": "433b480f-f13d-49a5-9ef1-30ba860d9daf"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          108.8,
+          10.799999
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "C303"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              108.8,
+              10.799999
+            ],
+            "uuid": "86afe93d-3df5-4741-ab5f-cbf18a0bd179"
+          },
+          {
+            "msg": "Segment of C303 on F.Silkscreen",
+            "pos": [
+              107.920001,
+              14.404998
+            ],
+            "uuid": "7bb18e56-770a-4e4b-bd6e-5d6facad0225"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          108.8,
+          10.799999
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "C303"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              108.8,
+              10.799999
+            ],
+            "uuid": "86afe93d-3df5-4741-ab5f-cbf18a0bd179"
+          },
+          {
+            "msg": "Segment of C303 on F.Silkscreen",
+            "pos": [
+              107.920001,
+              15.824998
+            ],
+            "uuid": "23686c9a-2d12-43c2-bf08-7baaadc36457"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          108.8,
+          10.799999
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "C303"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              108.8,
+              10.799999
+            ],
+            "uuid": "86afe93d-3df5-4741-ab5f-cbf18a0bd179"
+          },
+          {
+            "msg": "Arc of C303 on F.Silkscreen",
+            "pos": [
+              108.720001,
+              14.714998
+            ],
+            "uuid": "5f231015-0a49-4e05-9dc7-4030e2dc85c8"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          108.8,
+          10.799999
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "C303"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              108.8,
+              10.799999
+            ],
+            "uuid": "86afe93d-3df5-4741-ab5f-cbf18a0bd179"
+          },
+          {
+            "msg": "Arc of C303 on F.Silkscreen",
+            "pos": [
+              108.720001,
+              15.514998
+            ],
+            "uuid": "f7528165-d7c5-484b-8b1b-1b705091d73f"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          108.8,
+          10.799999
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R320"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              108.8,
+              10.799999
+            ],
+            "uuid": "86afe93d-3df5-4741-ab5f-cbf18a0bd179"
+          },
+          {
+            "msg": "Reference field of R320",
+            "pos": [
+              109.62,
+              35.594999
+            ],
+            "uuid": "211c64d5-860a-478a-8022-4956346956d6"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          108.8,
+          10.799999
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R320"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              108.8,
+              10.799999
+            ],
+            "uuid": "86afe93d-3df5-4741-ab5f-cbf18a0bd179"
+          },
+          {
+            "msg": "Segment of R320 on F.Silkscreen",
+            "pos": [
+              108.23,
+              36.419999
+            ],
+            "uuid": "188f189a-0c6b-44cd-aae2-b91b05861e04"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          108.8,
+          10.799999
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R320"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              108.8,
+              10.799999
+            ],
+            "uuid": "86afe93d-3df5-4741-ab5f-cbf18a0bd179"
+          },
+          {
+            "msg": "Segment of R320 on F.Silkscreen",
+            "pos": [
+              109.19,
+              37.739999
+            ],
+            "uuid": "13286dfe-469b-430a-9418-e77b8d70370b"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          106.8,
+          108.8
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R532"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              106.8,
+              108.8
+            ],
+            "uuid": "f45ac08e-0e8f-4f1d-95ce-3664e52550f3"
+          },
+          {
+            "msg": "Reference field of R532",
+            "pos": [
+              20.12,
+              109.105
+            ],
+            "uuid": "66e3ab7d-baef-49df-9b5b-f5b91b85eb12"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          106.8,
+          108.8
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R534"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              106.8,
+              108.8
+            ],
+            "uuid": "f45ac08e-0e8f-4f1d-95ce-3664e52550f3"
+          },
+          {
+            "msg": "Reference field of R534",
+            "pos": [
+              38.02,
+              109.105
+            ],
+            "uuid": "294b7de5-5eb7-4da3-8c0b-3ab461293bcd"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          10.8,
+          106.8
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R531"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Arc on Edge.Cuts",
+            "pos": [
+              10.8,
+              106.8
+            ],
+            "uuid": "9d60508c-fc50-42f6-9f8d-5b3167420e09"
+          },
+          {
+            "msg": "Reference field of R531",
+            "pos": [
+              11.17,
+              109.105
+            ],
+            "uuid": "95970830-9430-466b-800f-6c7965d49fc3"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          108.8,
+          10.799999
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R523"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              108.8,
+              10.799999
+            ],
+            "uuid": "86afe93d-3df5-4741-ab5f-cbf18a0bd179"
+          },
+          {
+            "msg": "Reference field of R523",
+            "pos": [
+              109.62,
+              101.635
+            ],
+            "uuid": "6cdd5157-1934-4de4-ae52-1c6a2177e4b8"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          108.8,
+          10.799999
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R523"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              108.8,
+              10.799999
+            ],
+            "uuid": "86afe93d-3df5-4741-ab5f-cbf18a0bd179"
+          },
+          {
+            "msg": "Segment of R523 on F.Silkscreen",
+            "pos": [
+              108.23,
+              102.46
+            ],
+            "uuid": "2a8ad7a8-0b9a-4d48-a063-869cc9aa3c08"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          108.8,
+          10.799999
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R523"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              108.8,
+              10.799999
+            ],
+            "uuid": "86afe93d-3df5-4741-ab5f-cbf18a0bd179"
+          },
+          {
+            "msg": "Segment of R523 on F.Silkscreen",
+            "pos": [
+              109.19,
+              103.78
+            ],
+            "uuid": "3d810b8e-6fee-418b-bbbf-c5fdb3b42828"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          106.8,
+          108.8
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R535"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              106.8,
+              108.8
+            ],
+            "uuid": "f45ac08e-0e8f-4f1d-95ce-3664e52550f3"
+          },
+          {
+            "msg": "Reference field of R535",
+            "pos": [
+              46.970001,
+              109.105
+            ],
+            "uuid": "7e75463f-8edf-4ed1-856f-f8dda5586322"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          106.8,
+          108.8
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R536"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              106.8,
+              108.8
+            ],
+            "uuid": "f45ac08e-0e8f-4f1d-95ce-3664e52550f3"
+          },
+          {
+            "msg": "Reference field of R536",
+            "pos": [
+              55.920001,
+              109.105
+            ],
+            "uuid": "018343e8-15b8-4139-9507-98bbb05fa495"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          106.8,
+          108.8
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R533"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              106.8,
+              108.8
+            ],
+            "uuid": "f45ac08e-0e8f-4f1d-95ce-3664e52550f3"
+          },
+          {
+            "msg": "Reference field of R533",
+            "pos": [
+              29.07,
+              109.105
+            ],
+            "uuid": "da55912d-50cb-4653-852c-3c8a64ac9b64"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          106.8,
+          108.8
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R540"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              106.8,
+              108.8
+            ],
+            "uuid": "f45ac08e-0e8f-4f1d-95ce-3664e52550f3"
+          },
+          {
+            "msg": "Reference field of R540",
+            "pos": [
+              91.72,
+              109.105
+            ],
+            "uuid": "28df9114-2a2c-4e98-bbee-37cc5824cdf8"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          106.8,
+          108.8
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R541"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              106.8,
+              108.8
+            ],
+            "uuid": "f45ac08e-0e8f-4f1d-95ce-3664e52550f3"
+          },
+          {
+            "msg": "Reference field of R541",
+            "pos": [
+              100.670001,
+              109.105
+            ],
+            "uuid": "672c2520-9164-4cde-9478-0b7449379ec9"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          8.799999,
+          106.8
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "TP107"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              8.799999,
+              106.8
+            ],
+            "uuid": "878aaab5-08c2-46a0-88ef-06aa70e92d16"
+          },
+          {
+            "msg": "Reference field of TP107",
+            "pos": [
+              9.37,
+              13.931999
+            ],
+            "uuid": "3592dd2d-2674-45dd-a268-c22478b16831"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          8.799999,
+          106.8
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "TP107"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              8.799999,
+              106.8
+            ],
+            "uuid": "878aaab5-08c2-46a0-88ef-06aa70e92d16"
+          },
+          {
+            "msg": "Circle of TP107 on F.Silkscreen",
+            "pos": [
+              9.37,
+              15.579999
+            ],
+            "uuid": "8700e3e7-f32f-4c28-a9e5-028410b7daa8"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          106.8,
+          108.8
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R539"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              106.8,
+              108.8
+            ],
+            "uuid": "f45ac08e-0e8f-4f1d-95ce-3664e52550f3"
+          },
+          {
+            "msg": "Reference field of R539",
+            "pos": [
+              82.770001,
+              109.105
+            ],
+            "uuid": "27761c42-3385-4be1-8443-359d331e1a95"
+          }
+        ]
+      }
+    ],
+    "parity_count": 0,
+    "unconnected_count": 499,
+    "clean": false
+  },
+  "worker_notes": [
+    "stackup_freshness: verified 2026-08-06 (131 days ago); JLC template list churns (7628G vanished in <7 days) - re-probe getImpedanceTemplateSettingList before routing controlled impedance; recipe in stackups.yaml header"
+  ],
+  "unconnected_nets_skipped": true,
+  "stackup_freshness": {
+    "verified": "2026-08-06",
+    "age_days": 131,
+    "warning": "verified 2026-08-06 (131 days ago); JLC template list churns (7628G vanished in <7 days) - re-probe getImpedanceTemplateSettingList before routing controlled impedance; recipe in stackups.yaml header"
+  }
+}

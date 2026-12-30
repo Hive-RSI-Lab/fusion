@@ -1,0 +1,16 @@
+[
+ {"measure": "t_off_a", "max": 1e-06, "severity": "error", "msg": "Q3 off (VGS < 2.5 V) within 1 us of ARMED low, 10 nF gate (loop.yaml t_sw 417 ns)"},
+ {"measure": "t_off_b", "max": 1e-06, "severity": "error", "msg": "Q3 off (VGS < 2.5 V) within 1 us of ARMED crossing VIN_L, Qg 200 nC gate, slow 5 us ARMED fall"},
+ {"measure": "ipk_src_a", "max": 2.0, "severity": "error", "msg": "U403 OUT source peak <= 2 A (half the 4 A rating, loop.yaml i_headroom), 10 nF"},
+ {"measure": "ipk_snk_a", "min": -2.0, "severity": "error", "msg": "U403 OUT sink peak <= 2 A, 10 nF"},
+ {"measure": "ipk_src_b", "max": 2.0, "severity": "error", "msg": "U403 OUT source peak <= 2 A, Qg 200 nC"},
+ {"measure": "ipk_snk_b", "min": -2.0, "severity": "error", "msg": "U403 OUT sink peak <= 2 A, Qg 200 nC"},
+ {"measure": "ish_a", "max": 0.01, "severity": "error", "msg": "no shoot-through: pull-up and pull-down never both carry > 10 mA, fast edge"},
+ {"measure": "ish_b", "max": 0.01, "severity": "error", "msg": "no shoot-through: pull-up and pull-down never both carry > 10 mA, slow ARMED edge"},
+ {"measure": "vgs_post_a", "max": 1.5, "severity": "error", "msg": "Q3 stays off after the trip: drain dv/dt through Cgd keeps VGS < 1.5 V (VGS(th) min 2.5 V)"},
+ {"measure": "vgs_post_b", "max": 1.5, "severity": "error", "msg": "Q3 stays off after the trip, Qg 200 nC / 2 nF Cgd"},
+ {"measure": "vgs_on_a", "min": 10.0, "severity": "warning", "msg": "Q3 VGS > 10 V when armed"},
+ {"measure": "v_armed_hi", "min": 2.6, "severity": "warning", "msg": "ARMED high (latch + R417 + LED load) clears UCC27517 VIN_H 2.4 V max"},
+ {"measure": "vdd_min_a", "min": 11.0, "severity": "warning", "msg": "U403 VDD droop < 1 V at turn-on with C404 + C405"},
+ {"measure": "vdd_min_b", "min": 11.0, "severity": "warning", "msg": "U403 VDD droop < 1 V at turn-on, Qg 200 nC"}
+]

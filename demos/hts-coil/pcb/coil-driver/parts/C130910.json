@@ -1,0 +1,116 @@
+{
+ "mpn": "BAT54A,215",
+ "lcsc": "C130910",
+ "package": "SOT23",
+ "description": "Nexperia BAT54A Schottky barrier diode, dual common-anode pair, SOT23 (TO-236AB)",
+ "source_pdf": "parts/datasheets/C130910.pdf",
+ "operating_temp_c": [
+  -55,
+  150
+ ],
+ "operating_temp_source": "p3 Table 5: Tamb -55 to 150 C, Tj max 150 C",
+ "pinout": [
+  {
+   "pin": "1",
+   "name": "K1",
+   "type": "passive",
+   "notes": "cathode of diode 1 (p2 Table 2)"
+  },
+  {
+   "pin": "2",
+   "name": "K2",
+   "type": "passive",
+   "notes": "cathode of diode 2 (p2 Table 2)"
+  },
+  {
+   "pin": "3",
+   "name": "A1/A2",
+   "type": "passive",
+   "notes": "common anode (p2 Table 2)"
+  }
+ ],
+ "land_pattern": {
+  "package": "SOT23",
+  "pad_count": 3,
+  "pitch_mm": 1.9,
+  "pitches_mm": [
+   {
+    "pads": [
+     "1",
+     "2"
+    ],
+    "pitch_mm": 1.9
+   }
+  ],
+  "row_spacing_mm": 2.0,
+  "pin1": "1",
+  "pads_source": "BAT54A p7 Fig. 6 (reflow soldering footprint): pins 1 and 2 on one row 1.9 apart, pin 3 on the opposite row centred between them, rows 2.0 apart",
+  "notes": "Reflow footprint labels (3x each): 0.5, 0.6, 0.6, 0.7 and overall 1, outer 3.3/2.9, 3 high. The page names no separate land/resist/paste for these numbers, so pad_size_mm is not set (see OPEN). Body 2.8-3.0 x 1.2-1.4 (p6 package outline). No courtyard stated."
+ },
+ "exposed_pad": {
+  "present": false
+ },
+ "layout_notes": [
+  "Reflow footprint p7 Fig. 6; wave footprint p7 Fig. 7 is for wave soldering only.",
+  "Schottky: thermal runaway must be considered where reverse power loss is significant (p3 Table 6 note 1)."
+ ],
+ "abs_max": [
+  {
+   "param": "VR reverse voltage",
+   "value": 30,
+   "unit": "V"
+  },
+  {
+   "param": "IF forward current, Tamb=25 C",
+   "value": 200,
+   "unit": "mA"
+  },
+  {
+   "param": "IFRM repetitive peak forward current, tp<=1 s, duty<=0.5",
+   "value": 300,
+   "unit": "mA"
+  },
+  {
+   "param": "IFSM non-repetitive peak forward current, tp<10 ms",
+   "value": 600,
+   "unit": "mA"
+  },
+  {
+   "param": "Ptot total power dissipation per device, Tamb<=25 C, FR4 standard footprint",
+   "value": 250,
+   "unit": "mW"
+  },
+  {
+   "param": "Junction temperature",
+   "value": 150,
+   "unit": "C"
+  },
+  {
+   "param": "Storage temperature",
+   "value": "-65 to +150",
+   "unit": "C"
+  }
+ ],
+ "pin_ratings": [
+  {
+   "pins": [
+    "K1",
+    "K2"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "max": 30,
+   "ref": "A1/A2",
+   "source": "p3 Table 5 VR 30 V (each cathode against the common anode, reverse direction)"
+  },
+  {
+   "pins": [
+    "A1/A2"
+   ],
+   "kind": "current",
+   "level": "abs_max",
+   "max": 0.2,
+   "source": "p3 Table 5 IF 200 mA, one diode loaded (per-device total with both loaded not stated)"
+  }
+ ]
+}

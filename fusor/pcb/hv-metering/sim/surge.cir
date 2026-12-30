@@ -1,0 +1,34 @@
+* hv-metering: flashover that bypasses the ballast (B3 to tank).
+* sim_run injects .options rshunt=1e9 unless one is given; 1 G on every chain node
+* would load a 100M chain, so the shunt is set far above the chain impedance.
+.options rshunt=1e16
+* kA, ns current returns through the COM shunt: 2 kA peak damped sine,
+* 5 MHz, tau 200 ns, both polarities. Shunt R32||R33 (2 x 200R = 100R),
+* GDT2 90 V part modelled at its worst-case 600 V impulse breakdown,
+* R35 1k to MON_I, D2 SMBJ5.0CA, J_OUT unplugged (1 Meg).
+* GDT model: switch on |V| > 600 V, off below 10 V (extinguishes at current zero),
+* 5 mOhm on, 15 V arc voltage, 1.5 pF.
+.model DTVS D(IS=1e-12 N=1.5 BV=6.7 IBV=10m RS=0.04 CJO=1n)
+.model SGDT SW(VT=305 VH=295 RON=5m ROFF=1e12)
+Bsrc 0 com I = time > 1n ? 2000*exp(-(time-1n)/200n)*sin(6.2831853*5e6*(time-1n)) : 0
+* lead inductance of the COM lug and shunt loop
+* (lead inductance ignored: the current source drives COM directly)
+R32 com 0 200
+R33 com 0 200
+* GDT2: control = |v(com)|, arc voltage in series with the switch
+Bctl ctl 0 V = abs(v(com))
+Rctl ctl 0 1Meg
+Vsense com g1 DC 0
+Barc g1 g2 V = 15*tanh(i(Vsense)*10)
+S1 g2 0 ctl 0 SGDT
+Cgdt com 0 1.5p
+R35 com mon_i 1k
+D2a mon_i k2 DTVS
+D2b 0 k2 DTVS
+Rload mon_i 0 1Meg
+.tran 0.5n 3u 0 0.5n
+.meas tran vmon_max max v(mon_i)
+.meas tran vmon_min min v(mon_i)
+.meas tran vcom_max max v(com)
+.meas tran vcom_min min v(com)
+.end

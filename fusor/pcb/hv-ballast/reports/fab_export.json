@@ -1,0 +1,96 @@
+{
+ "script": "fab_export",
+ "status": "pass",
+ "board": "hv-ballast.kicad_pcb",
+ "name": "hv-ballast",
+ "layer_count": 2,
+ "copper_layers": [
+  "F.Cu",
+  "B.Cu"
+ ],
+ "layers_exported": [
+  "F.Cu",
+  "B.Cu",
+  "F.Silkscreen",
+  "B.Silkscreen",
+  "F.Mask",
+  "B.Mask",
+  "F.Paste",
+  "B.Paste",
+  "Edge.Cuts"
+ ],
+ "out_dir": "fab",
+ "gerber_dir": "fab/gerbers",
+ "pos_file": "fab/hv-ballast-pos.csv",
+ "ipc_netlist": "fab/gerbers/hv-ballast.ipc",
+ "files": [
+  {
+   "name": "hv-ballast-B_Cu.gbl",
+   "sha256": "a42175c5023723ebcce24369937f2f74c4da3425f723a2b75244858602f7c42c",
+   "bytes": 12790
+  },
+  {
+   "name": "hv-ballast-B_Mask.gbs",
+   "sha256": "5c0a8c125e6d0aa04f32add2e6ac2d042ddb6f480441dd4920ee98faaf21bb3e",
+   "bytes": 8081
+  },
+  {
+   "name": "hv-ballast-B_Paste.gbp",
+   "sha256": "1665a1636986ead481a22c423260ce5560eab55f619ac402590e7cd3de773e0e",
+   "bytes": 455
+  },
+  {
+   "name": "hv-ballast-B_Silkscreen.gbo",
+   "sha256": "e106cf6ffba68a3ee8d3cd03de5eef7eeded6af6126f207c92465297efcaf12f",
+   "bytes": 456
+  },
+  {
+   "name": "hv-ballast-Edge_Cuts.gm1",
+   "sha256": "040cbf8ddd5939f54d5cd53e7efdbc261597606b2b6765dfeab88698660ad960",
+   "bytes": 3581
+  },
+  {
+   "name": "hv-ballast-F_Cu.gtl",
+   "sha256": "280710ebf8766c0b1505c99855848a5e36965fb859f1523dc49c164442e09ab9",
+   "bytes": 19850
+  },
+  {
+   "name": "hv-ballast-F_Mask.gts",
+   "sha256": "ce9387e372bbee02d39ed373dafeb48aa53e0d4742003b9c0b6a315aa8eaff8f",
+   "bytes": 8081
+  },
+  {
+   "name": "hv-ballast-F_Paste.gtp",
+   "sha256": "5ed7634c54cf4c88f96fde2f94950beb6423475f2f26d220ef71628ae64fcfb1",
+   "bytes": 455
+  },
+  {
+   "name": "hv-ballast-F_Silkscreen.gto",
+   "sha256": "9e6a590a3ebcb25a95571e77c5a9c28e1cc5dccefd77ff0d171eebc8a82087ec",
+   "bytes": 267271
+  },
+  {
+   "name": "hv-ballast-job.gbrjob",
+   "sha256": "a78c1a715202209d2afaa31bcc89d95951fecbb2e76f3d8749c67ecdc357dc82",
+   "bytes": 2528
+  },
+  {
+   "name": "hv-ballast.drl",
+   "sha256": "953e5080f43331b6fe4dc269a042c68fb18d574e49a4090bb6228f135ff41b0e",
+   "bytes": 3380
+  },
+  {
+   "name": "hv-ballast.ipc",
+   "sha256": "1b6da9243448bd6b89d7662d883f9e6ebfd06768543fe00c92bab76a74e0fb10",
+   "bytes": 16031
+  }
+ ],
+ "gerber_zip": "fab/hv-ballast_gerbers.zip",
+ "gerber_zip_sha256": "4504a8535ffcce128ad84515db4f7e121f83a877379ff1344bfa32493ecfb20a",
+ "board_digest": "sexpr_no_uuid:2800daae8614413d586166d6bc9778e0d4e5c0b1e93f85e0139d74ab2d07fd57",
+ "gates_checked": [
+  "drc_routed",
+  "verify",
+  "dfm"
+ ]
+}

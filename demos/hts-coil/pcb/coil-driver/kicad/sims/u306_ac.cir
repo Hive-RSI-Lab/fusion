@@ -1,0 +1,54 @@
+* u306_ac: OPA2333 (U306A) x40 stage, AC: gain, bandwidth, peaking with the 1k + 10 nF on I1_MON.
+* covers: U306 R315 R316 R317 R318 R323 R337 C316 C318 C309
+* source netlist: kicad/coil-driver.net via sim_run --fragment
+* rename map: +3V3 -> P3V3, GND -> 0, /S1_P -> N_S1_P, /S1_N -> N_S1_N, /OC1_AMP -> N_OC1_AMP,
+*   /I1_MON -> N_I1_MON, /analog_front/X40_VCC -> X40_VCC, /analog_front/X40A_INN -> XA_INN, X40A_INP -> XA_INP
+* model provenance: generic agent-authored behavioural OPA2333 (OPA333 datasheet SBOS351):
+*   Aol 1e6 (120 dB, single pole 0.35 Hz) GBW 350 kHz, second pole 607 kHz (ASSUMED, about 60 deg
+*   phase margin at unity gain; UNVERIFIED), ro 2 kOhm (datasheet open loop output impedance),
+*   output swing 50 mV from V+ and 30 mV from V- (datasheet 30 typ / 50 max mV), Iq 17 uA per amp,
+*   input ESD diodes to both rails. Vos, bias, noise not modelled. Output clamp sits AFTER ro, 1 kS slope; the internal gain node is clamped to rails +-0.3 V so the
+*   integrator cannot wind up (a real part recovers from saturation in microseconds).
+* only ONE analysis per deck runs in this runner, so U306 uses three benches (u306_x40 tran,
+*   u306_ac, u306_dc).
+.options rshunt=1e9
+.param c2val=262p
+.subckt opa333 inp inn out vp vn
+G1 0 a inp inn 2.2222
+Ra a 0 450k
+Ca a 0 1u
+Bacl a 0 I = 1k*((v(a)-v(vp)-0.3)*u(v(a)-v(vp)-0.3) + (v(a)-v(vn)+0.3)*u(-0.3-v(a)+v(vn)))
+E2 b 0 a 0 1
+R2 b c 1k
+C2 c 0 {c2val}
+Ro c d 2k
+Rd d out 1m
+Bcl out vn I = 1k*((v(out)-v(vp)+0.05)*u(v(out)-v(vp)+0.05) + (v(out)-v(vn)-0.03)*u(0.03-v(out)+v(vn)))
+Bq vp vn I=34u
+Dp1 inp vp dclamp
+Dn1 vn inp dclamp
+Dp2 inn vp dclamp
+Dn2 vn inn dclamp
+.model dclamp D(IS=1e-14 N=1.0)
+.ends
+Vp3 P3V3 0 DC 3.3
+R337 P3V3 X40_VCC 10
+C318 X40_VCC 0 1uF
+C309 X40_VCC 0 100nF
+Vcma N_S1_N 0 DC 0
+Vdma N_S1_P N_S1_N DC 0.02 AC 1
+R315 N_S1_N XA_INN 4.99k ; 0.1%
+R316 XA_INN N_OC1_AMP 200k ; 0.1%
+R317 N_S1_P XA_PI 4.99k ; 0.1%
+Vi XA_PI XA_INP DC 0
+R318 XA_INP 0 200k ; 0.1%
+XU306A XA_INP XA_INN N_OC1_AMP X40_VCC 0 opa333
+R323 N_OC1_AMP N_I1_MON 1k ; 1%
+C316 N_I1_MON 0 10nF
+.ac dec 20 1 10Meg
+.measure ac g10 find vdb(n_oc1_amp) at=10
+.measure ac gpk max vdb(n_oc1_amp)
+.measure ac fbw when vdb(n_oc1_amp)=29.05 fall=1
+.measure ac imon1k find vdb(n_i1_mon) at=1k
+.measure ac fmon when vdb(n_i1_mon)=29.05 fall=1
+.end

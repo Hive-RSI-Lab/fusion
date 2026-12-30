@@ -1,0 +1,93 @@
+{
+ "script": "check_reset_drive",
+ "status": "violations",
+ "board": "controller.kicad_pcb",
+ "counts": {
+  "total": 1,
+  "by_severity": {
+   "error": 1
+  },
+  "by_source": {
+   "check_reset_drive": 1
+  }
+ },
+ "violations": [
+  {
+   "check": "check_reset_drive",
+   "severity": "error",
+   "pos": [
+    184.0,
+    173.45
+   ],
+   "layer": null,
+   "net": "/PUMP_G",
+   "refs": [
+    "Q6",
+    "U1"
+   ],
+   "msg": "U1 IO18 (pin 11, /PUMP_ON) drives Q6 (AO3400A) gate on /PUMP_G, and the chip drives that pin during power-up (GPIO18/19 glitch low then high for ~60 us each at power-up), toward the level that turns it on: no pull holds it off. Move the load to a pin with no power-up glitch (reset_states.yaml: unverified)",
+   "source": "check_reset_drive",
+   "items": [
+    {
+     "msg": "U1 IO18 (pin 11, /PUMP_ON) drives Q6 (AO3400A) gate on /PUMP_G, and the chip drives that pin during power-up (GPIO18/19 glitch low then high for ~60 us each at power-up), toward the level that turns it on: no pull holds it off. Move the load to a pin with no power-up glitch (reset_states.yaml: unverified)",
+     "pos": [
+      184.0,
+      173.45
+     ]
+    }
+   ],
+   "kind": "drive_glitch",
+   "pin": "IO18",
+   "part_pin": "G",
+   "glitch": "both",
+   "glitch_us": 60.0
+  }
+ ],
+ "checked": [
+  {
+   "netlist": "kicad/controller.net",
+   "mcus": [
+    "U1"
+   ],
+   "mcus_unknown": [],
+   "mcus_judged_no_row": [],
+   "loads": [
+    {
+     "mcu": "U1",
+     "pin": "10",
+     "name": "IO17",
+     "load": "Q5",
+     "kind": "gate",
+     "net": "/VALVE_G",
+     "source_v": 0.0,
+     "por": "0.00 V, low (VIL 0.99 / VIH 2.31 V; GND 10.1 k, GND 100 k)"
+    },
+    {
+     "mcu": "U1",
+     "pin": "11",
+     "name": "IO18",
+     "load": "Q6",
+     "kind": "gate",
+     "net": "/PUMP_G",
+     "source_v": 0.0,
+     "por": "0.00 V, low (VIL 0.99 / VIH 2.31 V; GND 10.1 k, GND 100 k)"
+    },
+    {
+     "mcu": "U1",
+     "pin": "20",
+     "name": "IO12",
+     "load": "Q4",
+     "kind": "gate",
+     "net": "/WARN_G",
+     "source_v": 0.0,
+     "por": "0.00 V, low (VIL 0.99 / VIH 2.31 V; GND 10.1 k, GND 100 k)"
+    }
+   ]
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T07:19:52+00:00",
+ "input": "kicad/controller.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:96a54585ea8123d3d4c0fcec52e85e29e2d9881ab1a6ddf1cd34df36178d0198"
+}

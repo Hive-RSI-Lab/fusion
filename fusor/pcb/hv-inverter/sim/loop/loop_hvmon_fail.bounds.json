@@ -1,0 +1,27 @@
+[
+ {
+  "measure": "t_trip_ms",
+  "max": 200.0,
+  "severity": "error",
+  "msg": "the bus OVP latches"
+ },
+ {
+  "measure": "bus_at_trip",
+  "min": 31.0,
+  "max": 32.2,
+  "severity": "error",
+  "msg": "at about 31.5 V (I_MON near 0)"
+ },
+ {
+  "measure": "hv_kv_max",
+  "max": 44.0,
+  "severity": "error",
+  "msg": "HV never above the 44 kV hardware limit"
+ },
+ {
+  "measure": "bridge_final",
+  "max": 0.01,
+  "severity": "error",
+  "msg": "after the trip SHUT is high: bridge stopped, HV bleeds down through the divider and load"
+ }
+]

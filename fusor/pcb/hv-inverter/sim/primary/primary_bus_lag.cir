@@ -1,0 +1,62 @@
+* hv-inverter: as primary_bus.cir, detuned case: 5 uH leakage, 0.8 ohm load.
+* The primary current lags, so the bus caps carry more ripple per watt.
+* Buck output modelled as its average: 35.2 V through L2 (10 uH, 3 mOhm) plus
+* the inductor's 4.8 A p-p triangle at 200 kHz (current source). Bus bank:
+* 3x 470 uF 63 V (C106569, 31 mOhm, 2.46 A at 100 kHz), 10x 100 uF 63 V
+* polymer (C46550453, 20 mOhm, 3.1 A), 4x 2.2 uF 100 V X7R (~1 uF at 35 V).
+* Bridge: IRFB4110 as 7 mOhm switches with body diodes, 1 us dead time.
+* DC block 2x 50 uF; primary as in primary_bank.cir (5 uH / 100 uH /
+* 1.6 uF), load set so the bridge delivers about 0.93 kW (HV-DESIGN 40 kV / 20 mA).
+.param vb=35.2 f=30.5k per={1/f} td=1u rr=0.8 ll=5u
+Vin in 0 {vb}
+Lb in bus0 10u IC=19
+Rb bus0 bus 3m
+Irip bus 0 PULSE(-2.4 2.4 0 3.6u 1.4u 0 5u)
+* L2 starts at its full-load current so the 1 kHz L2/bulk ring (damped in the
+* real board by the buck's current loop) does not swamp the 61 kHz ripple.
+* bus bank, each type lumped; branch currents are per type
+Celec ce 0 1410u
+Rce bus ce1 10.3m
+Lce ce1 ce 5n
+Cpol cp 0 1000u
+Rcp bus cp1 2m
+Lcp cp1 cp 2n
+Ccer cc 0 4u
+Rcc bus cc 1m
+* gate commands
+Vga ga 0 PULSE(0 5 0 50n 50n {per/2-td-100n} {per})
+Vgb gb 0 PULSE(0 5 {per/2} 50n 50n {per/2-td-100n} {per})
+.model SW SW(VT=2.5 VH=0.1 RON=7m ROFF=1meg)
+.model DB D(IS=1e-9 N=1.5 RS=5m TT=50n)
+S1 bus pa ga 0 SW
+D1 pa bus DB
+S4 pa rtn gb 0 SW
+D4 rtn pa DB
+S3 bus pb gb 0 SW
+D3 pb bus DB
+S2 pb rtn ga 0 SW
+D2 rtn pb DB
+Rsh rtn 0 2m
+Rcb pa cb1 2.1m
+Cb cb1 ac 100u
+Ll ac p {ll}
+Lm p m 100u
+Rlm m pb 5m
+Cr p pb 1.6u
+Vrr p pr 0
+Rr pr pb {rr}
+.ic v(ce)=35.2 v(cp)=35.2 v(cc)=35.2 v(bus)=35.2 v(cb1)=0 v(ac)=0
+.tran 20n 5m 4m 20n uic
+.measure tran i_elec_each RMS par('(v(bus)-v(ce1))/10.3m/3') from=4m to=5m
+.measure tran i_poly_each RMS par('(v(bus)-v(cp1))/2m/10') from=4m to=5m
+.measure tran i_cer_each RMS par('(v(bus)-v(cc))/1m/4') from=4m to=5m
+.measure tran i_l2_avg AVG i(Lb) from=4m to=5m
+* bus_pp: ripple on the bulk bank; bus_spike: the commutation spike at the
+* bridge node across the lumped ESL (the snubbers and local ceramics trim it)
+.measure tran bus_pp PP v(ce) from=4m to=5m
+.measure tran bus_spike MAX v(bus) from=4m to=5m
+.measure tran icb_rms RMS par('(v(pa)-v(cb1))/2.1m') from=4m to=5m
+.measure tran ish_pk MAX par('v(rtn)/2m') from=4m to=5m
+.measure tran p_load AVG par('v(pr,pb)*i(Vrr)')
+.measure tran p_in AVG par('35.2*i(Vin)*(-1)') from=4m to=5m
+.end

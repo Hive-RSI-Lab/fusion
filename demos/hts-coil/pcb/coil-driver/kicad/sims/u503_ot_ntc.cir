@@ -1,0 +1,143 @@
+* u503_ot_ntc: U503 heatsink overtemperature (OT, 80 C) and NTC-open windows on
+*   the /NTC node, the REF_BUF_2V5 buffer U505B, the R529/C510 ADC filter load,
+*   and the CMP_OT edge through D502 into TRIP_BUS and U510.
+* source netlist: kicad/coil-driver.net (sim_run --fragment, refs as below)
+*   U503 TLV7022: OUTA/OUTB=/CMP_OT, INA+=/safety/OT_P, INA-=/safety/REF_OT,
+*     INB+=/safety/NOPEN_P, INB-=/NTC, VCC=+5V_A, VEE=GND
+*   R519 10k /NTC-OT_P; R520 1M OT_P-/CMP_OT; R521 23.7k REF_BUF_2V5-REF_OT;
+*   R522 10k REF_OT-GND; R523 10k REF_NOPEN-NOPEN_P; R524 1M NOPEN_P-/CMP_OT;
+*   R525 1k REF_BUF_2V5-REF_NOPEN; R526 15k REF_NOPEN-GND; R527 10k +3V3-/CMP_OT;
+*   R528 3.3k REF_BUF_2V5-/NTC; R529 1k /NTC-/NTC_HS; C510 100n /NTC_HS-GND
+*   (/NTC_HS goes to the ESP ADC pin U201.6, boundary: high impedance)
+*   U505B OPA2333: INB+=REF_2V5, INB-=OUTB=/safety/REF_BUF_2V5
+*   J606 J_NTC pin 1=/NTC: off-board 10k B3950 NTC to GND (ledger safety-ntc-bias)
+*   D502 BAT54A: K1=/CMP_OT, K2=/LOOP_OK, A=/safety/TRIP_BUS; R542 +3V3-TRIP_BUS
+*   U510 74LVC2G14: 1A=TRIP_BUS, 1Y=2A=TRIP_BUS_I, 2Y=/safety/TRIP_RD_N
+*   R207 10k /CMP_OT-/mcu/CMP_OT_IO (ESP input, boundary 5 pF)
+* rename map (sim_run --fragment): +3V3 -> P3V3, +5V_A -> P5V_A,
+*   /CMP_OT -> N_CMP_OT, /NTC -> N_NTC, /NTC_HS -> N_NTC_HS, /LOOP_OK -> N_LOOP_OK,
+*   /safety/X -> N_SAFETY_X, REF_2V5 -> REF_2V5, GND -> 0;
+*   TC = heatsink temperature in C (stimulus node, 1 V = 1 C)
+* covers: U503 U505 R519 R520 R521 R522 R523 R524 R525 R526 R527 R528 R529 C510 D502 R542 U510
+* design intent (ledger design/calcs.d/safety.yaml):
+*   safety-ot-threshold: REF_OT = 2.5 x 10/33.7 = 0.7418 V (0.1 % divider,
+*   R528 0.1 %); with the 10k/1M hysteresis shift and TLV7022 offset the trip
+*   lands at 78.3-79.9 C; CMP_OT low when OT_P falls under it.
+*   safety-hyst-ot: 10k/1M from the 3.3 V pulled-up output, 1-4 C of band.
+*   safety-ntc-open: REF_NOPEN = 2.5 x 15/16 = 2.344 V (trips near -9 C); an
+*   open NTC pulls /NTC to 2.5 V and trips. requirements.md line 49: ASSUMED 0-40 C ambient,
+*   so a heatsink cold-soaked at 0 C must not trip NTC_OPEN (the ledger checks
+*   10 C only). requirements.md line 72: clean CMP_OT edge, no chatter.
+* stimulus (TC, C): pass 1 72->86->72 C at 1 C/ms (OT trip and release);
+*   pass 2 8->-20->8 C at 1 C/ms (NTC-open threshold on a cold heatsink);
+*   pass 3 74->88->74 C with 8 mV pk 20 kHz noise in the NTC return (fan/ground
+*   noise; must give one CMP_OT edge per crossing); at 81 ms the NTC opens
+*   (R x 1e7 in 1 us) at 25 C: CMP_OT and TRIP_RD_N must fall.
+*   At 1 C/ms the C510 load through R529 lags /NTC by about 1.5 mV (0.09 C);
+*   a real heatsink moves far slower, so trip temperatures read up to 0.1 C late.
+* model provenance: all generic, agent-authored, no vendor model.
+*   TLV7022 channel: as u501_coil_window (TI ZHCSGK4E: VIO +/-8 mV max, VHYS
+*     2/9/15 mV, tPHL 310 ns typ, VOL 350 mV at 3 mA -> 117 ohm), 2 pF inputs.
+*   OPA2333 (U505B): ideal VCVS gain 1e6, offset vos5b +/-10 uV (SBOS351).
+*   NTC: R = r25 x exp(beta x (1/(T+273.15) - 1/298.15)), r25 10k, beta 3950
+*     (ledger safety-ntc-bias). The NTC is off-board (J606); its own tolerance
+*     (typ 1 % R25, 1 % B: about 0.25 C and 0.5 C at 80 C) is NOT varied here:
+*     UNVERIFIED, no part number for the sensor.
+*   BAT54A, 74LVC2G14: as u501_coil_window. LOOP_OK held high (U507 out of scope).
+* tolerance sidecar: wca over the 1 % resistors, C510 10 % (X7R K), REF3325
+*   0.15 %, TLV7022 offset and hysteresis per channel, OPA2333 offset.
+.options reltol=1e-4
+* Comparator and OPA terms ride on *_k scale params centred on 100 with tol 0.01
+*   k=99..101 -> vos -8..+8 mV, vh 2..15 mV, vos5b -10..+10 uV.
+.param vref=2.5 tol_vref=0.0015
+.param vosa_k=100 tol_vosa_k=0.01
+.param vosb_k=100 tol_vosb_k=0.01
+.param vha_k=100 tol_vha_k=0.01
+.param vhb_k=100 tol_vhb_k=0.01
+.param vos5b_k=100 tol_vos5b_k=0.01
+.param r25=10k beta=3950
+
+.subckt tlv7022ch inp inn out vee params: vos=0 vh=9m
+Cinp inp vee 2p
+Cinn inn vee 2p
+Bdec sraw vee V={0.5+0.5*tanh(5e3*(V(inp)-V(inn)-vos+vh*(V(s)-0.5)))}
+Rs sraw s 1k
+Cs s vee 0.65n
+Bout out vee I={(0.5+0.5*tanh(20*(0.5-V(s))))*V(out,vee)/117}
+.ends
+
+.subckt lvc14 a y vcc gnd
+Cin a gnd 3.5p
+Bdec sraw gnd V={0.5+0.5*tanh(200*(V(a)-1.04-0.72*(1-V(s))))}
+Rs sraw s 1k
+Cs s gnd 3p
+By y gnd V={V(vcc)*(1-V(s))}
+.ends
+
+.model bat54 D(IS=9.8e-8 N=1.34 RS=1 CJO=10p BV=30)
+
+VP5 P5V_A 0 DC 5.0
+VP3 P3V3 0 DC 3.3
+Vref REF_2V5 0 DC {vref}
+VLOOP N_LOOP_OK 0 DC 3.3
+
+Eu505b N_SAFETY_REF_BUF_2V5 0 VALUE={1e6*(V(REF_2V5)+(vos5b_k-100)*10u-V(N_SAFETY_REF_BUF_2V5))}
+
+* heatsink temperature (C) and NTC open control
+VT TC 0 PWL(0 72 0.5m 72 14.5m 86 28.5m 72 29.5m 8 30m 8 46m -20 62m 8 63m 74 77m 88 79m 74 80m 25 82m 25)
+VOPEN KOPEN 0 PWL(0 0 81m 0 81.001m 1)
+Bntc N_NTC NB I={V(N_NTC,NB)/(r25*exp(beta*(1/(V(TC)+273.15)-1/298.15))*(1+1e7*V(KOPEN)))}
+Bnz NB 0 V={8m*sin(1.2566371e5*time)*(time>63m)*(time<79m)}
+
+R528 N_SAFETY_REF_BUF_2V5 N_NTC 3.3k ; 0.1%
+R529 N_NTC N_NTC_HS 1k ; 1%
+C510 N_NTC_HS 0 100n ; 10%
+
+R519 N_NTC N_SAFETY_OT_P 10k ; 1%
+R520 N_SAFETY_OT_P N_CMP_OT 1meg ; 1%
+R521 N_SAFETY_REF_BUF_2V5 N_SAFETY_REF_OT 23.7k ; 0.1%
+R522 N_SAFETY_REF_OT 0 10k ; 0.1%
+R525 N_SAFETY_REF_BUF_2V5 N_SAFETY_REF_NOPEN 1k ; 1%
+R526 N_SAFETY_REF_NOPEN 0 15k ; 1%
+R523 N_SAFETY_REF_NOPEN N_SAFETY_NOPEN_P 10k ; 1%
+R524 N_SAFETY_NOPEN_P N_CMP_OT 1meg ; 1%
+R527 P3V3 N_CMP_OT 10k ; 1%
+XU503A N_SAFETY_OT_P N_SAFETY_REF_OT N_CMP_OT 0 tlv7022ch vos={(vosa_k-100)*8m} vh={8.5m+(vha_k-100)*6.5m}
+XU503B N_SAFETY_NOPEN_P N_NTC N_CMP_OT 0 tlv7022ch vos={(vosb_k-100)*8m} vh={8.5m+(vhb_k-100)*6.5m}
+R207 N_CMP_OT N_MCU_CMP_OT_IO 10k
+Cio N_MCU_CMP_OT_IO 0 5p
+
+D502A N_SAFETY_TRIP_BUS N_CMP_OT bat54
+D502B N_SAFETY_TRIP_BUS N_LOOP_OK bat54
+R542 P3V3 N_SAFETY_TRIP_BUS 10k ; 1%
+Cbus N_SAFETY_TRIP_BUS 0 95p
+XU510A N_SAFETY_TRIP_BUS N_SAFETY_TRIP_BUS_I P3V3 0 lvc14
+XU510B N_SAFETY_TRIP_BUS_I N_SAFETY_TRIP_RD_N P3V3 0 lvc14
+Crd N_SAFETY_TRIP_RD_N 0 5p
+
+.tran 2u 82m 0 2u
+
+* OT: trip on the rising pass, release on the way down (C)
+.meas tran ot_trip_c FIND v(tc) WHEN v(n_cmp_ot)=1.65 FALL=1
+.meas tran ot_rel_c FIND v(tc) WHEN v(n_cmp_ot)=1.65 RISE=1
+.meas tran ot_hyst_c param='ot_trip_c-ot_rel_c'
+* NTC open on a cold heatsink: trip on the falling pass, release warming
+.meas tran no_trip_c FIND v(tc) WHEN v(n_cmp_ot)=1.65 FALL=2
+.meas tran no_rel_c FIND v(tc) WHEN v(n_cmp_ot)=1.65 RISE=2
+.meas tran no_hyst_c param='no_rel_c-no_trip_c'
+* noisy pass: one edge per crossing
+.meas tran t_f3 WHEN v(n_cmp_ot)=1.65 FALL=3
+.meas tran t_r3 WHEN v(n_cmp_ot)=1.65 RISE=3
+.meas tran rd_f3 WHEN v(n_safety_trip_rd_n)=1.65 FALL=3
+.meas tran rd_r3 WHEN v(n_safety_trip_rd_n)=1.65 RISE=3
+.meas tran ripple_gap_ms param='(t_r3-t_f3)*1000'
+.meas tran rd_gap_ms param='(rd_r3-rd_f3)*1000'
+* open NTC at 81 ms
+.meas tran t_f4 WHEN v(n_cmp_ot)=1.65 FALL=4
+.meas tran rd_f4 WHEN v(n_safety_trip_rd_n)=1.65 FALL=4
+.meas tran next_fall_ms param='t_f4*1000'
+.meas tran open_delay_us param='(rd_f4-81m)*1e6'
+.meas tran bus_low_v FIND v(n_safety_trip_bus) AT=81.9m
+.meas tran bus_idle_v FIND v(n_safety_trip_bus) AT=0.4m
+.meas tran ntc_25c_v FIND v(n_ntc) AT=80.9m
+.end

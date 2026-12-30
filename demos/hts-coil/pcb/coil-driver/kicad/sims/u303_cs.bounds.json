@@ -1,0 +1,14 @@
+[
+ {"measure":"vidle1","min":2.3,"severity":"error","msg":"ADC1_CS idles above VIH (0.7*DVDD = 2.19 V at 3.135 V) with the ESP pin tri-stated (1 uA leak)"},
+ {"measure":"vidle2","min":2.3,"severity":"error","msg":"ADC2_CS idles above VIH with the ESP pin tri-stated (1 uA leak)"},
+ {"measure":"vhold1","min":2.3,"severity":"error","msg":"CS stays high after the ESP releases a driven-high pin (pull-up holds it)"},
+ {"measure":"vlow1","max":0.5,"severity":"error","msg":"driven-low ADC1_CS under VIL (0.3*DVDD = 0.94 V) with margin"},
+ {"measure":"vlow2","max":0.5,"severity":"error","msg":"driven-low ADC2_CS under VIL with margin"},
+ {"measure":"tf1","max":2e-8,"severity":"error","msg":"CS fall 10-90 percent within 20 ns, well inside td(CSSC) 50 ns"},
+ {"measure":"tdf1","max":1e-8,"severity":"error","msg":"CS reaches the ADS1220 within 10 ns of the ESP edge"},
+ {"measure":"tr1","max":2e-8,"severity":"error","msg":"driven CS rise 10-90 percent within 20 ns (tw(CSH) 50 ns)"},
+ {"measure":"tr2","max":2e-8,"severity":"error","msg":"driven ADC2_CS rise 10-90 percent within 20 ns"},
+ {"measure":"vmax1","max":3.5,"severity":"error","msg":"no CS overshoot above DVDD+0.3 V (abs max)"},
+ {"measure":"tvih1","max":2e-8,"severity":"error","msg":"driven rise crosses VIH inside 20 ns, leaving most of the 50 ns tw(CSH)"},
+ {"measure":"trel","max":5e-8,"severity":"warning","msg":"if firmware tri-states CS while it is low (instead of driving it high), the rise to VIH is pull-up limited (R338 10k x about 7 pF) and misses the 50 ns tw(CSH) timing"}
+]

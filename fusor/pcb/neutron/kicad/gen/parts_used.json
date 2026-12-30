@@ -1,0 +1,1859 @@
+[
+ {
+  "role": "j.ctl",
+  "ref": "J1",
+  "lcsc": "C144395",
+  "value": "J_CTL XH-4",
+  "nets": {
+   "1": "+12_IN",
+   "2": "GND",
+   "3": "NEUTRON_PULSE",
+   "4": "GM_PULSE"
+  }
+ },
+ {
+  "role": "j.anode",
+  "ref": "J2",
+  "lcsc": null,
+  "value": "SHV centre (ANODE)",
+  "nets": {
+   "1": "ANODE"
+  }
+ },
+ {
+  "role": "j.shield",
+  "ref": "J3",
+  "lcsc": null,
+  "value": "SHV shield (GND)",
+  "nets": {
+   "1": "GND"
+  }
+ },
+ {
+  "role": "j.gma",
+  "ref": "J4",
+  "lcsc": null,
+  "value": "GM anode",
+  "nets": {
+   "1": "GM_ANODE"
+  }
+ },
+ {
+  "role": "j.gmk",
+  "ref": "J5",
+  "lcsc": null,
+  "value": "GM cathode (GND)",
+  "nets": {
+   "1": "GND"
+  }
+ },
+ {
+  "role": "h1",
+  "ref": "H1",
+  "lcsc": null,
+  "value": "M3",
+  "nets": {}
+ },
+ {
+  "role": "h2",
+  "ref": "H2",
+  "lcsc": null,
+  "value": "M3",
+  "nets": {}
+ },
+ {
+  "role": "h3",
+  "ref": "H3",
+  "lcsc": null,
+  "value": "M3",
+  "nets": {}
+ },
+ {
+  "role": "h4",
+  "ref": "H4",
+  "lcsc": null,
+  "value": "M3",
+  "nets": {}
+ },
+ {
+  "role": "p.drev",
+  "ref": "D1",
+  "lcsc": "C2480",
+  "value": "SS14",
+  "nets": {
+   "2": "+12_IN",
+   "1": "+12"
+  }
+ },
+ {
+  "role": "p.tvs",
+  "ref": "D2",
+  "lcsc": "C86819",
+  "value": "SMAJ15A",
+  "nets": {
+   "2": "GND",
+   "1": "+12"
+  }
+ },
+ {
+  "role": "p.cbulk",
+  "ref": "C1",
+  "lcsc": "C4747958",
+  "value": "47u 25V",
+  "nets": {
+   "1": "+12",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "p.cin",
+  "ref": "C2",
+  "lcsc": "C9807",
+  "value": "10u 25V",
+  "nets": {
+   "1": "+12",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "p.u5v",
+  "ref": "U1",
+  "lcsc": "C347258",
+  "value": "78L05",
+  "nets": {
+   "3": "+12",
+   "1": "+5V",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "p.c5in",
+  "ref": "C3",
+  "lcsc": "C5673",
+  "value": "1u",
+  "nets": {
+   "1": "+12",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "p.c5out",
+  "ref": "C4",
+  "lcsc": "C5673",
+  "value": "1u",
+  "nets": {
+   "1": "+5V",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "p.u3v3",
+  "ref": "U2",
+  "lcsc": "C5446",
+  "value": "XC6206 3.3V",
+  "nets": {
+   "3": "+5V",
+   "2": "+3V3",
+   "1": "GND"
+  }
+ },
+ {
+  "role": "p.c33in",
+  "ref": "C5",
+  "lcsc": "C5673",
+  "value": "1u",
+  "nets": {
+   "1": "+5V",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "p.c33out",
+  "ref": "C6",
+  "lcsc": "C5673",
+  "value": "1u",
+  "nets": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "p.ra",
+  "ref": "R1",
+  "lcsc": "C22859",
+  "value": "10",
+  "nets": {
+   "1": "+12",
+   "2": "+12A"
+  }
+ },
+ {
+  "role": "p.ca",
+  "ref": "C7",
+  "lcsc": "C9807",
+  "value": "10u 25V",
+  "nets": {
+   "1": "+12A",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "b1.u",
+  "ref": "U3",
+  "lcsc": "C16414",
+  "value": "UC3843B",
+  "nets": {
+   "1": "COMP1",
+   "2": "FB1",
+   "3": "ISENSE1",
+   "4": "RTCT1",
+   "5": "GND",
+   "6": "OUT1",
+   "7": "+12",
+   "8": "VREF1"
+  }
+ },
+ {
+  "role": "b1.cvcc",
+  "ref": "C8",
+  "lcsc": "C14663",
+  "value": "100n",
+  "nets": {
+   "1": "+12",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "b1.cvcc2",
+  "ref": "C9",
+  "lcsc": "C9807",
+  "value": "10u 25V",
+  "nets": {
+   "1": "+12",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "b1.cvref",
+  "ref": "C10",
+  "lcsc": "C14663",
+  "value": "100n",
+  "nets": {
+   "1": "VREF1",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "b1.rt",
+  "ref": "R2",
+  "lcsc": "C25804",
+  "value": "10k",
+  "nets": {
+   "1": "VREF1",
+   "2": "RTCT1"
+  }
+ },
+ {
+  "role": "b1.ct",
+  "ref": "C11",
+  "lcsc": "C107088",
+  "value": "3.3n",
+  "nets": {
+   "1": "RTCT1",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "b1.ccomp",
+  "ref": "C12",
+  "lcsc": "C100042",
+  "value": "10n",
+  "nets": {
+   "1": "COMP1",
+   "2": "FB1"
+  }
+ },
+ {
+  "role": "b1.dor",
+  "ref": "D3",
+  "lcsc": "C81598",
+  "value": "1N4148W",
+  "nets": {
+   "2": "COMP1",
+   "1": "EA1_OUT"
+  }
+ },
+ {
+  "role": "b1.rov1",
+  "ref": "R3",
+  "lcsc": "C2933710",
+  "value": "4.7M 1206",
+  "nets": {
+   "1": "VB1",
+   "2": "OV1A"
+  }
+ },
+ {
+  "role": "b1.rov2",
+  "ref": "R4",
+  "lcsc": "C2933710",
+  "value": "4.7M 1206",
+  "nets": {
+   "1": "OV1A",
+   "2": "OV1B"
+  }
+ },
+ {
+  "role": "b1.rov3",
+  "ref": "R5",
+  "lcsc": "C2933710",
+  "value": "4.7M 1206",
+  "nets": {
+   "1": "OV1B",
+   "2": "FB1"
+  }
+ },
+ {
+  "role": "b1.rovlo",
+  "ref": "R6",
+  "lcsc": "C23265",
+  "value": "91k",
+  "nets": {
+   "1": "FB1",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "b1.ris",
+  "ref": "R7",
+  "lcsc": "C21190",
+  "value": "1k",
+  "nets": {
+   "1": "CS1",
+   "2": "ISENSE1"
+  }
+ },
+ {
+  "role": "b1.cis",
+  "ref": "C13",
+  "lcsc": "C1620",
+  "value": "470p",
+  "nets": {
+   "1": "ISENSE1",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "b1.rsense",
+  "ref": "R8",
+  "lcsc": "C17903",
+  "value": "10 1206",
+  "nets": {
+   "1": "CS1",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "b1.rg",
+  "ref": "R9",
+  "lcsc": "C23345",
+  "value": "22",
+  "nets": {
+   "1": "OUT1",
+   "2": "GATE1"
+  }
+ },
+ {
+  "role": "b1.rgs",
+  "ref": "R10",
+  "lcsc": "C25804",
+  "value": "10k",
+  "nets": {
+   "1": "GATE1",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "b1.q",
+  "ref": "Q1",
+  "lcsc": "C411398",
+  "value": "STD3NK80ZT4",
+  "nets": {
+   "1": "GATE1",
+   "4": "SW1",
+   "3": "CS1"
+  }
+ },
+ {
+  "role": "b1.l",
+  "ref": "L1",
+  "lcsc": "C168102",
+  "value": "1mH",
+  "nets": {
+   "1": "+12",
+   "2": "SW1"
+  }
+ },
+ {
+  "role": "b1.d",
+  "ref": "D4",
+  "lcsc": "C412437",
+  "value": "US1M",
+  "nets": {
+   "2": "SW1",
+   "1": "VB1"
+  }
+ },
+ {
+  "role": "b1.cvb",
+  "ref": "C14",
+  "lcsc": "C76989",
+  "value": "10n 630V",
+  "nets": {
+   "1": "VB1",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "cw.ca1",
+  "ref": "C15",
+  "lcsc": "C1941",
+  "value": "1n 1kV",
+  "nets": {
+   "1": "SW1",
+   "2": "CWA1"
+  }
+ },
+ {
+  "role": "cw.cb1",
+  "ref": "C16",
+  "lcsc": "C1941",
+  "value": "1n 1kV",
+  "nets": {
+   "1": "VB1",
+   "2": "CWB1"
+  }
+ },
+ {
+  "role": "cw.dx1",
+  "ref": "D5",
+  "lcsc": "C412437",
+  "value": "US1M",
+  "nets": {
+   "2": "VB1",
+   "1": "CWA1"
+  }
+ },
+ {
+  "role": "cw.dy1",
+  "ref": "D6",
+  "lcsc": "C412437",
+  "value": "US1M",
+  "nets": {
+   "2": "CWA1",
+   "1": "CWB1"
+  }
+ },
+ {
+  "role": "cw.ca2",
+  "ref": "C17",
+  "lcsc": "C1941",
+  "value": "1n 1kV",
+  "nets": {
+   "1": "CWA1",
+   "2": "CWA2"
+  }
+ },
+ {
+  "role": "cw.cb2",
+  "ref": "C18",
+  "lcsc": "C1941",
+  "value": "1n 1kV",
+  "nets": {
+   "1": "CWB1",
+   "2": "CWB2"
+  }
+ },
+ {
+  "role": "cw.dx2",
+  "ref": "D7",
+  "lcsc": "C412437",
+  "value": "US1M",
+  "nets": {
+   "2": "CWB1",
+   "1": "CWA2"
+  }
+ },
+ {
+  "role": "cw.dy2",
+  "ref": "D8",
+  "lcsc": "C412437",
+  "value": "US1M",
+  "nets": {
+   "2": "CWA2",
+   "1": "CWB2"
+  }
+ },
+ {
+  "role": "cw.ca3",
+  "ref": "C19",
+  "lcsc": "C1941",
+  "value": "1n 1kV",
+  "nets": {
+   "1": "CWA2",
+   "2": "CWA3"
+  }
+ },
+ {
+  "role": "cw.cb3",
+  "ref": "C20",
+  "lcsc": "C1941",
+  "value": "1n 1kV",
+  "nets": {
+   "1": "CWB2",
+   "2": "CWB3"
+  }
+ },
+ {
+  "role": "cw.dx3",
+  "ref": "D9",
+  "lcsc": "C412437",
+  "value": "US1M",
+  "nets": {
+   "2": "CWB2",
+   "1": "CWA3"
+  }
+ },
+ {
+  "role": "cw.dy3",
+  "ref": "D10",
+  "lcsc": "C412437",
+  "value": "US1M",
+  "nets": {
+   "2": "CWA3",
+   "1": "CWB3"
+  }
+ },
+ {
+  "role": "cw.ca4",
+  "ref": "C21",
+  "lcsc": "C1941",
+  "value": "1n 1kV",
+  "nets": {
+   "1": "CWA3",
+   "2": "CWA4"
+  }
+ },
+ {
+  "role": "cw.cb4",
+  "ref": "C22",
+  "lcsc": "C1941",
+  "value": "1n 1kV",
+  "nets": {
+   "1": "CWB3",
+   "2": "CWB4"
+  }
+ },
+ {
+  "role": "cw.dx4",
+  "ref": "D11",
+  "lcsc": "C412437",
+  "value": "US1M",
+  "nets": {
+   "2": "CWB3",
+   "1": "CWA4"
+  }
+ },
+ {
+  "role": "cw.dy4",
+  "ref": "D12",
+  "lcsc": "C412437",
+  "value": "US1M",
+  "nets": {
+   "2": "CWA4",
+   "1": "CWB4"
+  }
+ },
+ {
+  "role": "cw.ca5",
+  "ref": "C23",
+  "lcsc": "C1941",
+  "value": "1n 1kV",
+  "nets": {
+   "1": "CWA4",
+   "2": "CWA5"
+  }
+ },
+ {
+  "role": "cw.cb5",
+  "ref": "C24",
+  "lcsc": "C1941",
+  "value": "1n 1kV",
+  "nets": {
+   "1": "CWB4",
+   "2": "HVRAW"
+  }
+ },
+ {
+  "role": "cw.dx5",
+  "ref": "D13",
+  "lcsc": "C412437",
+  "value": "US1M",
+  "nets": {
+   "2": "CWB4",
+   "1": "CWA5"
+  }
+ },
+ {
+  "role": "cw.dy5",
+  "ref": "D14",
+  "lcsc": "C412437",
+  "value": "US1M",
+  "nets": {
+   "2": "CWA5",
+   "1": "HVRAW"
+  }
+ },
+ {
+  "role": "rg.rd1",
+  "ref": "R11",
+  "lcsc": "C784255",
+  "value": "75M 1206",
+  "nets": {
+   "1": "HVRAW",
+   "2": "DV1"
+  }
+ },
+ {
+  "role": "rg.rd2",
+  "ref": "R12",
+  "lcsc": "C784255",
+  "value": "75M 1206",
+  "nets": {
+   "1": "DV1",
+   "2": "DV2"
+  }
+ },
+ {
+  "role": "rg.rd3",
+  "ref": "R13",
+  "lcsc": "C784255",
+  "value": "75M 1206",
+  "nets": {
+   "1": "DV2",
+   "2": "DV3"
+  }
+ },
+ {
+  "role": "rg.rd4",
+  "ref": "R14",
+  "lcsc": "C784255",
+  "value": "75M 1206",
+  "nets": {
+   "1": "DV3",
+   "2": "DV4"
+  }
+ },
+ {
+  "role": "rg.rd5",
+  "ref": "R15",
+  "lcsc": "C784255",
+  "value": "75M 1206",
+  "nets": {
+   "1": "DV4",
+   "2": "DV5"
+  }
+ },
+ {
+  "role": "rg.rd6",
+  "ref": "R16",
+  "lcsc": "C784255",
+  "value": "75M 1206",
+  "nets": {
+   "1": "DV5",
+   "2": "DV6"
+  }
+ },
+ {
+  "role": "rg.rd7",
+  "ref": "R17",
+  "lcsc": "C784255",
+  "value": "75M 1206",
+  "nets": {
+   "1": "DV6",
+   "2": "DV7"
+  }
+ },
+ {
+  "role": "rg.rd8",
+  "ref": "R18",
+  "lcsc": "C784255",
+  "value": "75M 1206",
+  "nets": {
+   "1": "DV7",
+   "2": "DV8"
+  }
+ },
+ {
+  "role": "rg.rd9",
+  "ref": "R19",
+  "lcsc": "C784255",
+  "value": "75M 1206",
+  "nets": {
+   "1": "DV8",
+   "2": "DV9"
+  }
+ },
+ {
+  "role": "rg.rd10",
+  "ref": "R20",
+  "lcsc": "C784255",
+  "value": "75M 1206",
+  "nets": {
+   "1": "DV9",
+   "2": "DV10"
+  }
+ },
+ {
+  "role": "rg.rd11",
+  "ref": "R21",
+  "lcsc": "C784255",
+  "value": "75M 1206",
+  "nets": {
+   "1": "DV10",
+   "2": "DV11"
+  }
+ },
+ {
+  "role": "rg.rd12",
+  "ref": "R22",
+  "lcsc": "C784255",
+  "value": "75M 1206",
+  "nets": {
+   "1": "DV11",
+   "2": "DV12"
+  }
+ },
+ {
+  "role": "rg.rb",
+  "ref": "R23",
+  "lcsc": "C4172",
+  "value": "1.5M",
+  "nets": {
+   "1": "TAP1",
+   "2": "RB1"
+  }
+ },
+ {
+  "role": "rg.rv",
+  "ref": "RV1",
+  "lcsc": "C49190461",
+  "value": "2M 25T (HV SET)",
+  "nets": {
+   "1": "RB1",
+   "2": "GND",
+   "3": "GND"
+  }
+ },
+ {
+  "role": "rg.u",
+  "ref": "U4",
+  "lcsc": "C116490",
+  "value": "MCP6001",
+  "nets": {
+   "4": "TAP1",
+   "3": "REF",
+   "1": "EA1_OUT",
+   "5": "+5V",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "rg.cu",
+  "ref": "C25",
+  "lcsc": "C14663",
+  "value": "100n",
+  "nets": {
+   "1": "+5V",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "rg.rpi1",
+  "ref": "R24",
+  "lcsc": "C2930153",
+  "value": "4.7M",
+  "nets": {
+   "1": "EA1_OUT",
+   "2": "PI1"
+  }
+ },
+ {
+  "role": "rg.cpi1",
+  "ref": "C26",
+  "lcsc": "C100042",
+  "value": "10n",
+  "nets": {
+   "1": "PI1",
+   "2": "TAP1"
+  }
+ },
+ {
+  "role": "rg.rpi2",
+  "ref": "R25",
+  "lcsc": "C2930153",
+  "value": "4.7M",
+  "nets": {
+   "1": "EA2_OUT",
+   "2": "PI2"
+  }
+ },
+ {
+  "role": "rg.cpi2",
+  "ref": "C27",
+  "lcsc": "C100042",
+  "value": "10n",
+  "nets": {
+   "1": "PI2",
+   "2": "TAP2"
+  }
+ },
+ {
+  "role": "rg.rref1",
+  "ref": "R26",
+  "lcsc": "C25804",
+  "value": "10k",
+  "nets": {
+   "1": "VREF1",
+   "2": "REF"
+  }
+ },
+ {
+  "role": "rg.rref2",
+  "ref": "R27",
+  "lcsc": "C25804",
+  "value": "10k",
+  "nets": {
+   "1": "REF",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "rg.cref",
+  "ref": "C28",
+  "lcsc": "C14663",
+  "value": "100n",
+  "nets": {
+   "1": "REF",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "hf.r1",
+  "ref": "R28",
+  "lcsc": "C2095568",
+  "value": "10M 3kV 2512",
+  "nets": {
+   "1": "HVRAW",
+   "2": "HVF1"
+  }
+ },
+ {
+  "role": "hf.c1",
+  "ref": "C29",
+  "lcsc": "C249176",
+  "value": "1n 3kV",
+  "nets": {
+   "1": "HVF1",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "hf.r2",
+  "ref": "R29",
+  "lcsc": "C2095568",
+  "value": "10M 3kV 2512",
+  "nets": {
+   "1": "HVF1",
+   "2": "HVF2"
+  }
+ },
+ {
+  "role": "hf.c2",
+  "ref": "C30",
+  "lcsc": "C249176",
+  "value": "1n 3kV",
+  "nets": {
+   "1": "HVF2",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "hf.rl1",
+  "ref": "R30",
+  "lcsc": "C2073729",
+  "value": "100M 3kV 2512",
+  "nets": {
+   "1": "HVF2",
+   "2": "HVL"
+  }
+ },
+ {
+  "role": "hf.rl2",
+  "ref": "R31",
+  "lcsc": "C2073729",
+  "value": "100M 3kV 2512",
+  "nets": {
+   "1": "HVL",
+   "2": "ANODE"
+  }
+ },
+ {
+  "role": "sg.ccpl",
+  "ref": "C31",
+  "lcsc": "C37635236",
+  "value": "3.3n 3kV PP film",
+  "nets": {
+   "1": "ANODE",
+   "2": "CPL"
+  }
+ },
+ {
+  "role": "sg.rin",
+  "ref": "R32",
+  "lcsc": "C2979786",
+  "value": "2.2k MELF 0207",
+  "nets": {
+   "1": "CPL",
+   "2": "CSA_IN"
+  }
+ },
+ {
+  "role": "sg.dclamp",
+  "ref": "D15",
+  "lcsc": "C145516",
+  "value": "BAV199",
+  "nets": {
+   "1": "GND",
+   "2": "+12A",
+   "3": "CSA_IN"
+  }
+ },
+ {
+  "role": "sg.u",
+  "ref": "U5",
+  "lcsc": "C146678",
+  "value": "TLC2272A",
+  "nets": {
+   "2": "CSA_IN",
+   "3": "VMID",
+   "1": "CSA_OUT",
+   "6": "SH_IN",
+   "5": "VMID",
+   "7": "SHAPED",
+   "8": "+12A",
+   "4": "GND"
+  }
+ },
+ {
+  "role": "sg.cu",
+  "ref": "C32",
+  "lcsc": "C14663",
+  "value": "100n",
+  "nets": {
+   "1": "+12A",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "sg.cf",
+  "ref": "C33",
+  "lcsc": "C91367",
+  "value": "10p C0G",
+  "nets": {
+   "1": "CSA_OUT",
+   "2": "CSA_IN"
+  }
+ },
+ {
+  "role": "sg.rf",
+  "ref": "R33",
+  "lcsc": "C169373",
+  "value": "100M 0805",
+  "nets": {
+   "1": "CSA_OUT",
+   "2": "CSA_IN"
+  }
+ },
+ {
+  "role": "sg.cd",
+  "ref": "C34",
+  "lcsc": "C1636",
+  "value": "1n C0G",
+  "nets": {
+   "1": "CSA_OUT",
+   "2": "SH_D"
+  }
+ },
+ {
+  "role": "sg.rd",
+  "ref": "R34",
+  "lcsc": "C21190",
+  "value": "1k",
+  "nets": {
+   "1": "SH_D",
+   "2": "SH_IN"
+  }
+ },
+ {
+  "role": "sg.rsf",
+  "ref": "R35",
+  "lcsc": "C25819",
+  "value": "47k",
+  "nets": {
+   "1": "SHAPED",
+   "2": "SH_IN"
+  }
+ },
+ {
+  "role": "sg.csf",
+  "ref": "C35",
+  "lcsc": "C91701",
+  "value": "22p C0G",
+  "nets": {
+   "1": "SHAPED",
+   "2": "SH_IN"
+  }
+ },
+ {
+  "role": "sg.rm1",
+  "ref": "R36",
+  "lcsc": "C25804",
+  "value": "10k",
+  "nets": {
+   "1": "+12A",
+   "2": "VMID"
+  }
+ },
+ {
+  "role": "sg.rm2",
+  "ref": "R37",
+  "lcsc": "C25804",
+  "value": "10k",
+  "nets": {
+   "1": "VMID",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "sg.cm",
+  "ref": "C36",
+  "lcsc": "C9807",
+  "value": "10u 25V",
+  "nets": {
+   "1": "VMID",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "cmp.u",
+  "ref": "U6",
+  "lcsc": "C67470",
+  "value": "LM393",
+  "nets": {
+   "2": "SHAPED",
+   "3": "THR",
+   "1": "CMP1",
+   "5": "GMP",
+   "6": "GTHR",
+   "7": "CMP2",
+   "8": "+12A",
+   "4": "GND"
+  }
+ },
+ {
+  "role": "cmp.cu",
+  "ref": "C37",
+  "lcsc": "C14663",
+  "value": "100n",
+  "nets": {
+   "1": "+12A",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "cmp.rv",
+  "ref": "RV2",
+  "lcsc": "C118954",
+  "value": "10k 25T (THRESHOLD)",
+  "nets": {
+   "1": "VMID",
+   "2": "THR",
+   "3": "THR_L"
+  }
+ },
+ {
+  "role": "cmp.rtl",
+  "ref": "R38",
+  "lcsc": "C25803",
+  "value": "100k",
+  "nets": {
+   "1": "THR_L",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "cmp.rhys",
+  "ref": "R39",
+  "lcsc": "C2930153",
+  "value": "4.7M",
+  "nets": {
+   "1": "CMP1",
+   "2": "THR"
+  }
+ },
+ {
+  "role": "cmp.rpu1",
+  "ref": "R40",
+  "lcsc": "C25804",
+  "value": "10k",
+  "nets": {
+   "1": "+3V3",
+   "2": "CMP1"
+  }
+ },
+ {
+  "role": "cmp.rgt1",
+  "ref": "R41",
+  "lcsc": "C22967",
+  "value": "27k",
+  "nets": {
+   "1": "+5V",
+   "2": "GTHR"
+  }
+ },
+ {
+  "role": "cmp.rgt2",
+  "ref": "R42",
+  "lcsc": "C4184",
+  "value": "20k",
+  "nets": {
+   "1": "GTHR",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "cmp.cgm",
+  "ref": "C38",
+  "lcsc": "C1620",
+  "value": "470p",
+  "nets": {
+   "1": "GMP",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "cmp.rgp1",
+  "ref": "R43",
+  "lcsc": "C25803",
+  "value": "100k",
+  "nets": {
+   "1": "+5V",
+   "2": "GMP"
+  }
+ },
+ {
+  "role": "cmp.rgp2",
+  "ref": "R44",
+  "lcsc": "C25803",
+  "value": "100k",
+  "nets": {
+   "1": "GMP",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "cmp.dgm",
+  "ref": "D16",
+  "lcsc": "C47546",
+  "value": "BAT54S",
+  "nets": {
+   "1": "GND",
+   "2": "+5V",
+   "3": "GMP"
+  }
+ },
+ {
+  "role": "cmp.cpk",
+  "ref": "C39",
+  "lcsc": "C694205",
+  "value": "10p 3kV",
+  "nets": {
+   "1": "GM_ANODE",
+   "2": "GMP"
+  }
+ },
+ {
+  "role": "cmp.rpu2",
+  "ref": "R45",
+  "lcsc": "C25804",
+  "value": "10k",
+  "nets": {
+   "1": "+3V3",
+   "2": "CMP2"
+  }
+ },
+ {
+  "role": "st1.u",
+  "ref": "U7",
+  "lcsc": "C123302",
+  "value": "74LVC1G123",
+  "nets": {
+   "1": "GND",
+   "2": "CMP1",
+   "3": "+3V3",
+   "4": "GND",
+   "5": "Q1",
+   "6": "CX1",
+   "7": "RCX1",
+   "8": "+3V3"
+  }
+ },
+ {
+  "role": "st1.cu",
+  "ref": "C40",
+  "lcsc": "C14663",
+  "value": "100n",
+  "nets": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "st1.rt",
+  "ref": "R46",
+  "lcsc": "C31850",
+  "value": "22k",
+  "nets": {
+   "1": "+3V3",
+   "2": "RCX1"
+  }
+ },
+ {
+  "role": "st1.ct",
+  "ref": "C41",
+  "lcsc": "C1636",
+  "value": "1n C0G",
+  "nets": {
+   "1": "CX1",
+   "2": "RCX1"
+  }
+ },
+ {
+  "role": "st1.rbt",
+  "ref": "R47",
+  "lcsc": "C23140",
+  "value": "33",
+  "nets": {
+   "1": "Q1",
+   "2": "NEUTRON_PULSE"
+  }
+ },
+ {
+  "role": "st2.u",
+  "ref": "U8",
+  "lcsc": "C123302",
+  "value": "74LVC1G123",
+  "nets": {
+   "1": "CMP2",
+   "2": "+3V3",
+   "3": "+3V3",
+   "4": "GND",
+   "5": "Q2",
+   "6": "CX2",
+   "7": "RCX2",
+   "8": "+3V3"
+  }
+ },
+ {
+  "role": "st2.cu",
+  "ref": "C42",
+  "lcsc": "C14663",
+  "value": "100n",
+  "nets": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "st2.rt",
+  "ref": "R48",
+  "lcsc": "C25803",
+  "value": "100k",
+  "nets": {
+   "1": "+3V3",
+   "2": "RCX2"
+  }
+ },
+ {
+  "role": "st2.ct",
+  "ref": "C43",
+  "lcsc": "C1636",
+  "value": "1n C0G",
+  "nets": {
+   "1": "CX2",
+   "2": "RCX2"
+  }
+ },
+ {
+  "role": "st2.rbt",
+  "ref": "R49",
+  "lcsc": "C23140",
+  "value": "33",
+  "nets": {
+   "1": "Q2",
+   "2": "GM_PULSE"
+  }
+ },
+ {
+  "role": "b2.u",
+  "ref": "U9",
+  "lcsc": "C16414",
+  "value": "UC3843B",
+  "nets": {
+   "1": "COMP2",
+   "2": "FB2",
+   "3": "ISENSE2",
+   "4": "RTCT2",
+   "5": "GND",
+   "6": "OUT2",
+   "7": "+12",
+   "8": "VREF2"
+  }
+ },
+ {
+  "role": "b2.cvcc",
+  "ref": "C44",
+  "lcsc": "C14663",
+  "value": "100n",
+  "nets": {
+   "1": "+12",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "b2.cvcc2",
+  "ref": "C45",
+  "lcsc": "C9807",
+  "value": "10u 25V",
+  "nets": {
+   "1": "+12",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "b2.cvref",
+  "ref": "C46",
+  "lcsc": "C14663",
+  "value": "100n",
+  "nets": {
+   "1": "VREF2",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "b2.rt",
+  "ref": "R50",
+  "lcsc": "C25804",
+  "value": "10k",
+  "nets": {
+   "1": "VREF2",
+   "2": "RTCT2"
+  }
+ },
+ {
+  "role": "b2.ct",
+  "ref": "C47",
+  "lcsc": "C107088",
+  "value": "3.3n",
+  "nets": {
+   "1": "RTCT2",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "b2.ccomp",
+  "ref": "C48",
+  "lcsc": "C100042",
+  "value": "10n",
+  "nets": {
+   "1": "COMP2",
+   "2": "FB2"
+  }
+ },
+ {
+  "role": "b2.dor",
+  "ref": "D17",
+  "lcsc": "C81598",
+  "value": "1N4148W",
+  "nets": {
+   "2": "COMP2",
+   "1": "EA2_OUT"
+  }
+ },
+ {
+  "role": "b2.rov1",
+  "ref": "R51",
+  "lcsc": "C2933710",
+  "value": "4.7M 1206",
+  "nets": {
+   "1": "VB2",
+   "2": "OV2A"
+  }
+ },
+ {
+  "role": "b2.rov2",
+  "ref": "R52",
+  "lcsc": "C2933710",
+  "value": "4.7M 1206",
+  "nets": {
+   "1": "OV2A",
+   "2": "FB2"
+  }
+ },
+ {
+  "role": "b2.rovlo",
+  "ref": "R53",
+  "lcsc": "C23242",
+  "value": "75k",
+  "nets": {
+   "1": "FB2",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "b2.ris",
+  "ref": "R54",
+  "lcsc": "C21190",
+  "value": "1k",
+  "nets": {
+   "1": "CS2",
+   "2": "ISENSE2"
+  }
+ },
+ {
+  "role": "b2.cis",
+  "ref": "C49",
+  "lcsc": "C1620",
+  "value": "470p",
+  "nets": {
+   "1": "ISENSE2",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "b2.rsense",
+  "ref": "R55",
+  "lcsc": "C17903",
+  "value": "10 1206",
+  "nets": {
+   "1": "CS2",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "b2.rg",
+  "ref": "R56",
+  "lcsc": "C23345",
+  "value": "22",
+  "nets": {
+   "1": "OUT2",
+   "2": "GATE2"
+  }
+ },
+ {
+  "role": "b2.rgs",
+  "ref": "R57",
+  "lcsc": "C25804",
+  "value": "10k",
+  "nets": {
+   "1": "GATE2",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "b2.q",
+  "ref": "Q2",
+  "lcsc": "C411398",
+  "value": "STD3NK80ZT4",
+  "nets": {
+   "1": "GATE2",
+   "4": "SW2",
+   "3": "CS2"
+  }
+ },
+ {
+  "role": "b2.l",
+  "ref": "L2",
+  "lcsc": "C168102",
+  "value": "1mH",
+  "nets": {
+   "1": "+12",
+   "2": "SW2"
+  }
+ },
+ {
+  "role": "b2.d",
+  "ref": "D18",
+  "lcsc": "C412437",
+  "value": "US1M",
+  "nets": {
+   "2": "SW2",
+   "1": "VB2"
+  }
+ },
+ {
+  "role": "b2.cvb",
+  "ref": "C50",
+  "lcsc": "C76989",
+  "value": "10n 630V",
+  "nets": {
+   "1": "VB2",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "gm.cp",
+  "ref": "C51",
+  "lcsc": "C1941",
+  "value": "1n 1kV",
+  "nets": {
+   "1": "SW2",
+   "2": "GA1"
+  }
+ },
+ {
+  "role": "gm.d1",
+  "ref": "D19",
+  "lcsc": "C412437",
+  "value": "US1M",
+  "nets": {
+   "2": "VB2",
+   "1": "GA1"
+  }
+ },
+ {
+  "role": "gm.d2",
+  "ref": "D20",
+  "lcsc": "C412437",
+  "value": "US1M",
+  "nets": {
+   "2": "GA1",
+   "1": "GMRAW"
+  }
+ },
+ {
+  "role": "gm.cs",
+  "ref": "C52",
+  "lcsc": "C1941",
+  "value": "1n 1kV",
+  "nets": {
+   "1": "GMRAW",
+   "2": "VB2"
+  }
+ },
+ {
+  "role": "gm.rd1",
+  "ref": "R58",
+  "lcsc": "C784255",
+  "value": "75M 1206",
+  "nets": {
+   "1": "GMRAW",
+   "2": "GD1"
+  }
+ },
+ {
+  "role": "gm.rd2",
+  "ref": "R59",
+  "lcsc": "C784255",
+  "value": "75M 1206",
+  "nets": {
+   "1": "GD1",
+   "2": "GD2"
+  }
+ },
+ {
+  "role": "gm.rd3",
+  "ref": "R60",
+  "lcsc": "C784255",
+  "value": "75M 1206",
+  "nets": {
+   "1": "GD2",
+   "2": "GD3"
+  }
+ },
+ {
+  "role": "gm.rd4",
+  "ref": "R61",
+  "lcsc": "C784255",
+  "value": "75M 1206",
+  "nets": {
+   "1": "GD3",
+   "2": "GD4"
+  }
+ },
+ {
+  "role": "gm.rb",
+  "ref": "R62",
+  "lcsc": "C137772",
+  "value": "1.8M",
+  "nets": {
+   "1": "TAP2",
+   "2": "RB2"
+  }
+ },
+ {
+  "role": "gm.rv",
+  "ref": "RV3",
+  "lcsc": "C118944",
+  "value": "1M 25T (GM SET)",
+  "nets": {
+   "1": "RB2",
+   "2": "GND",
+   "3": "GND"
+  }
+ },
+ {
+  "role": "gm.rf",
+  "ref": "R63",
+  "lcsc": "C2765412",
+  "value": "1M 3kV 2512",
+  "nets": {
+   "1": "GMRAW",
+   "2": "GMF"
+  }
+ },
+ {
+  "role": "gm.cf",
+  "ref": "C53",
+  "lcsc": "C3019067",
+  "value": "2.2n 2kV PP film",
+  "nets": {
+   "1": "GMF",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "gm.ra1",
+  "ref": "R64",
+  "lcsc": "C22107",
+  "value": "1.2M 1206",
+  "nets": {
+   "1": "GMF",
+   "2": "GR1"
+  }
+ },
+ {
+  "role": "gm.ra2",
+  "ref": "R65",
+  "lcsc": "C22107",
+  "value": "1.2M 1206",
+  "nets": {
+   "1": "GR1",
+   "2": "GR2"
+  }
+ },
+ {
+  "role": "gm.ra3",
+  "ref": "R66",
+  "lcsc": "C22107",
+  "value": "1.2M 1206",
+  "nets": {
+   "1": "GR2",
+   "2": "GR3"
+  }
+ },
+ {
+  "role": "gm.ra4",
+  "ref": "R67",
+  "lcsc": "C22107",
+  "value": "1.2M 1206",
+  "nets": {
+   "1": "GR3",
+   "2": "GM_ANODE"
+  }
+ },
+ {
+  "role": "rg.rd13",
+  "ref": "R68",
+  "lcsc": "C784255",
+  "value": "75M 1206",
+  "nets": {
+   "1": "DV12",
+   "2": "DV13"
+  }
+ },
+ {
+  "role": "rg.rd14",
+  "ref": "R69",
+  "lcsc": "C784255",
+  "value": "75M 1206",
+  "nets": {
+   "1": "DV13",
+   "2": "DV14"
+  }
+ },
+ {
+  "role": "rg.rd15",
+  "ref": "R70",
+  "lcsc": "C784255",
+  "value": "75M 1206",
+  "nets": {
+   "1": "DV14",
+   "2": "DV15"
+  }
+ },
+ {
+  "role": "rg.rd16",
+  "ref": "R71",
+  "lcsc": "C784255",
+  "value": "75M 1206",
+  "nets": {
+   "1": "DV15",
+   "2": "TAP1"
+  }
+ },
+ {
+  "role": "gm.rd5",
+  "ref": "R72",
+  "lcsc": "C784255",
+  "value": "75M 1206",
+  "nets": {
+   "1": "GD4",
+   "2": "TAP2"
+  }
+ },
+ {
+  "role": "bl.r1",
+  "ref": "R73",
+  "lcsc": "C2779503",
+  "value": "20M 3kV 2512",
+  "nets": {
+   "1": "HVRAW",
+   "2": "BL1"
+  }
+ },
+ {
+  "role": "bl.r2",
+  "ref": "R74",
+  "lcsc": "C2779503",
+  "value": "20M 3kV 2512",
+  "nets": {
+   "1": "BL1",
+   "2": "BL2"
+  }
+ },
+ {
+  "role": "bl.r3",
+  "ref": "R75",
+  "lcsc": "C2779503",
+  "value": "20M 3kV 2512",
+  "nets": {
+   "1": "BL2",
+   "2": "BL3"
+  }
+ },
+ {
+  "role": "bl.r4",
+  "ref": "R76",
+  "lcsc": "C2779503",
+  "value": "20M 3kV 2512",
+  "nets": {
+   "1": "BL3",
+   "2": "BL4"
+  }
+ },
+ {
+  "role": "bl.r5",
+  "ref": "R77",
+  "lcsc": "C2779503",
+  "value": "20M 3kV 2512",
+  "nets": {
+   "1": "BL4",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "sg.gdt",
+  "ref": "D21",
+  "lcsc": "C9235",
+  "value": "GDT 90V",
+  "nets": {
+   "1": "CPL",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "cmp.rhys2",
+  "ref": "R78",
+  "lcsc": "C2930153",
+  "value": "4.7M",
+  "nets": {
+   "1": "CMP2",
+   "2": "GMP"
+  }
+ },
+ {
+  "role": "gm.u",
+  "ref": "U10",
+  "lcsc": "C116490",
+  "value": "MCP6001",
+  "nets": {
+   "4": "TAP2",
+   "3": "REF2",
+   "1": "EA2_OUT",
+   "5": "+5V",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "gm.cu",
+  "ref": "C54",
+  "lcsc": "C14663",
+  "value": "100n",
+  "nets": {
+   "1": "+5V",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "gm.rref1",
+  "ref": "R79",
+  "lcsc": "C25804",
+  "value": "10k",
+  "nets": {
+   "1": "VREF2",
+   "2": "REF2"
+  }
+ },
+ {
+  "role": "gm.rref2",
+  "ref": "R80",
+  "lcsc": "C25804",
+  "value": "10k",
+  "nets": {
+   "1": "REF2",
+   "2": "GND"
+  }
+ },
+ {
+  "role": "gm.cref",
+  "ref": "C55",
+  "lcsc": "C14663",
+  "value": "100n",
+  "nets": {
+   "1": "REF2",
+   "2": "GND"
+  }
+ }
+]

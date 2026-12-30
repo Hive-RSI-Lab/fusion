@@ -1,0 +1,72 @@
+{
+ "script": "fp_verify",
+ "status": "pass",
+ "board": "TSSOP-8_L3.0-W3.0-P0.65-LS4.0-BL.kicad_mod",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "footprint": "TSSOP-8_L3.0-W3.0-P0.65-LS4.0-BL",
+ "footprint_file": "lib/aiee.pretty/TSSOP-8_L3.0-W3.0-P0.65-LS4.0-BL.kicad_mod",
+ "copper_pads": 8,
+ "total_pads": 8,
+ "measured_pitch_mm": 0.65,
+ "pitch_rows": [
+  {
+   "pads": "8..5 (4 pads)",
+   "pitch_mm": 0.65,
+   "expected_mm": 0.65,
+   "ok": true
+  },
+  {
+   "pads": "1..4 (4 pads)",
+   "pitch_mm": 0.65,
+   "expected_mm": 0.65,
+   "ok": true
+  }
+ ],
+ "measured_pad_size_mm": [
+  0.406,
+  1.0
+ ],
+ "pad_size_by_axis": null,
+ "two_terminal_land": null,
+ "measured_row_spacing_mm": [
+  3.8
+ ],
+ "has_courtyard": true,
+ "has_silk": true,
+ "land_pattern": {
+  "package": "SOT505-2",
+  "pad_count": 8,
+  "pitch_mm": 0.65,
+  "pin1": "1",
+  "notes": "datasheet gives only the package outline (p.11 Fig 9), no recommended footprint: pitch is outline e = 0.65; pad size, row spacing and courtyard not stated. Outline: D 2.9-3.1, E 2.9-3.1, HE 3.9-4.1, bp 0.22-0.38, Lp 0.33-0.47, L 0.5, A 1.1 max"
+ },
+ "mechanical": null,
+ "pin1": null,
+ "pad_numbering": {
+  "from": "direction",
+  "fit": true,
+  "direction": "ccw",
+  "family": "perimeter",
+  "token": "TSSOP"
+ },
+ "ball_map": null,
+ "coverage": {
+  "pin1": "judged",
+  "pad_numbering": "judged",
+  "pitch": "judged",
+  "pad_size": "not_stated",
+  "land_gap": "not_stated",
+  "ball_map": "not_stated"
+ },
+ "svg": "reports/fp_verify_U506_C458768.overlay.svg",
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-15T00:19:50+00:00",
+ "input": "lib/aiee.pretty/TSSOP-8_L3.0-W3.0-P0.65-LS4.0-BL.kicad_mod",
+ "input_digest": "sexpr_no_uuid:0a9bb666f3d4e02d83b91c9c70012f0c2399892bf1e5fe0b48b8e10e611d0f29"
+}

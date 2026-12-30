@@ -1,0 +1,515 @@
+{
+  "script": "gate",
+  "gate": "verify",
+  "phase": "P8",
+  "tool": "verify",
+  "input": "kicad/hv-metering.kicad_pcb",
+  "input_digest": "sexpr_no_uuid:bdcd676da960cb61ae652412496a59948bb067bcae569bbdfe82ed1ae5263cb0",
+  "status": "pass",
+  "criteria": {
+    "fail_severities": [
+      "error"
+    ],
+    "max_count": 0
+  },
+  "counts": {
+    "total": 8,
+    "by_severity": {
+      "warning": 8
+    },
+    "by_source": {
+      "check_body_clash": 1,
+      "check_esd": 7
+    },
+    "by_check": {
+      "check_return_path": 0,
+      "check_current": 0,
+      "check_decoupling": 0,
+      "check_diffpair": 0,
+      "check_creepage": 0,
+      "check_thermal": 0,
+      "check_silk": 0,
+      "check_route_style": 0,
+      "check_mating": 0,
+      "check_pdn": 0,
+      "check_ratings": 0,
+      "check_antenna": 0,
+      "check_backfeed": 0,
+      "check_body_clash": 1,
+      "check_bom_sync": 0,
+      "check_calcs": 0,
+      "check_cap_load": 0,
+      "check_connector_fit": 0,
+      "check_converter": 0,
+      "check_courtyard": 0,
+      "check_ddr_timing": 0,
+      "check_ep_paste": 0,
+      "check_esd": 7,
+      "check_fp_attr": 0,
+      "check_fp_geometry": 0,
+      "check_fp_package": 0,
+      "check_fw": 0,
+      "check_isolation": 0,
+      "check_kelvin": 0,
+      "check_ldo_esr": 0,
+      "check_length_groups": 0,
+      "check_mate_pins": 0,
+      "check_model_fit": 0,
+      "check_model_paths": 0,
+      "check_mounting": 0,
+      "check_net_tie": 0,
+      "check_pinouts": 0,
+      "check_power_path": 0,
+      "check_rail_budget": 0,
+      "check_reset_drive": 0,
+      "check_rf_match": 0,
+      "check_si": 0,
+      "check_stackup": 0,
+      "check_straps": 0,
+      "check_surge": 0,
+      "check_testpoints": 0,
+      "check_transformer": 0,
+      "check_usb_phy": 0,
+      "check_via_stubs": 0,
+      "check_vias": 0,
+      "check_wicking": 0,
+      "fp_verify": 0,
+      "mlcc_dcbias": 0,
+      "netlist_audit": 0
+    }
+  },
+  "failing_count": 0,
+  "failing": [],
+  "warnings_count": 8,
+  "warnings": [
+    {
+      "check": "check_body_clash",
+      "severity": "warning",
+      "pos": [
+        300.15,
+        68.25
+      ],
+      "layer": "F.Cu",
+      "net": null,
+      "refs": [
+        "J1"
+      ],
+      "msg": "J1: the 3D body stands 0.69 mm outside its own courtyard, so nothing placing a part beside it can see that much of it. Fix: draw the courtyard to the part's real outline in the library, or fix the model if the drawing disagrees",
+      "source": "check_body_clash",
+      "items": [
+        {
+          "msg": "J1: the 3D body stands 0.69 mm outside its own courtyard, so nothing placing a part beside it can see that much of it. Fix: draw the courtyard to the part's real outline in the library, or fix the model if the drawing disagrees",
+          "pos": [
+            300.15,
+            68.25
+          ]
+        }
+      ],
+      "kind": "body_past_courtyard",
+      "past_mm": 0.69
+    },
+    {
+      "check": "check_esd",
+      "severity": "warning",
+      "pos": [
+        305.61,
+        56.01
+      ],
+      "layer": null,
+      "net": "/MON_HV",
+      "refs": [
+        "D1",
+        "J1"
+      ],
+      "msg": "J1 pin 1 (/MON_HV): the clamp D1 is 16.2 mm of straight line from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+      "source": "check_esd",
+      "items": [
+        {
+          "msg": "J1 pin 1 (/MON_HV): the clamp D1 is 16.2 mm of straight line from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+          "pos": [
+            305.61,
+            56.01
+          ]
+        }
+      ],
+      "kind": "esd_clamp_far",
+      "mm": 16.15
+    },
+    {
+      "check": "check_esd",
+      "severity": "warning",
+      "pos": [
+        310.39,
+        56.01
+      ],
+      "layer": null,
+      "net": "/EARTH",
+      "refs": [
+        "D1"
+      ],
+      "msg": "D1: the nearest ground via is 13.8 mm away from its ground pad (> 2 mm): put a via to the ground plane at the pad (SLVA680 2.4)",
+      "source": "check_esd",
+      "items": [
+        {
+          "msg": "D1: the nearest ground via is 13.8 mm away from its ground pad (> 2 mm): put a via to the ground plane at the pad (SLVA680 2.4)",
+          "pos": [
+            310.39,
+            56.01
+          ]
+        }
+      ],
+      "kind": "esd_ground_far",
+      "ground_via_mm": 13.8
+    },
+    {
+      "check": "check_esd",
+      "severity": "warning",
+      "pos": [
+        295.07,
+        59.51
+      ],
+      "layer": null,
+      "net": "/MON_I",
+      "refs": [
+        "D2",
+        "J1",
+        "R35"
+      ],
+      "msg": "J1 pin 2 (/MON_I): R35 pin 2 is 25.9 mm from the pin, before the clamp D2 (27.6 mm) and off its path: route the connector to the clamp pin first, then on (SLVA680 2.3)",
+      "source": "check_esd",
+      "items": [
+        {
+          "msg": "J1 pin 2 (/MON_I): R35 pin 2 is 25.9 mm from the pin, before the clamp D2 (27.6 mm) and off its path: route the connector to the clamp pin first, then on (SLVA680 2.3)",
+          "pos": [
+            295.07,
+            59.51
+          ]
+        }
+      ],
+      "kind": "esd_branch_first"
+    },
+    {
+      "check": "check_esd",
+      "severity": "warning",
+      "pos": [
+        308.46,
+        72.01
+      ],
+      "layer": null,
+      "net": "/MON_I",
+      "refs": [
+        "D2",
+        "J1"
+      ],
+      "msg": "J1 pin 2 (/MON_I): 1 via(s) between the pin and the clamp D2 (~1.2 nH each): keep the line on one layer to the clamp",
+      "source": "check_esd",
+      "items": [
+        {
+          "msg": "J1 pin 2 (/MON_I): 1 via(s) between the pin and the clamp D2 (~1.2 nH each): keep the line on one layer to the clamp",
+          "pos": [
+            308.46,
+            72.01
+          ]
+        }
+      ],
+      "kind": "esd_via_first",
+      "vias": 1
+    },
+    {
+      "check": "check_esd",
+      "severity": "warning",
+      "pos": [
+        298.0,
+        64.12
+      ],
+      "layer": null,
+      "net": "/MON_I",
+      "refs": [
+        "D2",
+        "J1"
+      ],
+      "msg": "J1 pin 2 (/MON_I): the clamp D2 is 27.6 mm of track from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+      "source": "check_esd",
+      "items": [
+        {
+          "msg": "J1 pin 2 (/MON_I): the clamp D2 is 27.6 mm of track from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+          "pos": [
+            298.0,
+            64.12
+          ]
+        }
+      ],
+      "kind": "esd_clamp_far",
+      "mm": 27.57
+    },
+    {
+      "check": "check_esd",
+      "severity": "warning",
+      "pos": [
+        298.0,
+        68.9
+      ],
+      "layer": null,
+      "net": "/EARTH",
+      "refs": [
+        "D2"
+      ],
+      "msg": "D2: the nearest ground via is 13.3 mm away from its ground pad (> 2 mm): put a via to the ground plane at the pad (SLVA680 2.4)",
+      "source": "check_esd",
+      "items": [
+        {
+          "msg": "D2: the nearest ground via is 13.3 mm away from its ground pad (> 2 mm): put a via to the ground plane at the pad (SLVA680 2.4)",
+          "pos": [
+            298.0,
+            68.9
+          ]
+        }
+      ],
+      "kind": "esd_ground_far",
+      "ground_via_mm": 13.34
+    },
+    {
+      "check": "check_esd",
+      "severity": "warning",
+      "pos": [
+        288.93,
+        63.71
+      ],
+      "layer": null,
+      "net": "/COM",
+      "refs": [
+        "D2",
+        "J1"
+      ],
+      "msg": "J1 pin 2 (/MON_I): /COM runs 4.2 mm beside the connector-to-clamp stretch (D2), 8.57 mm away on F.Cu: an 8 kV strike couples ~7.9 V (M 0.21 nH, partial_free_space) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+      "source": "check_esd",
+      "items": [
+        {
+          "msg": "J1 pin 2 (/MON_I): /COM runs 4.2 mm beside the connector-to-clamp stretch (D2), 8.57 mm away on F.Cu: an 8 kV strike couples ~7.9 V (M 0.21 nH, partial_free_space) against its 3.6 V abs max (default (judgement: VDD + 0.3 of 3.3 V CMOS)): route it outside the 10.0 mm corridor or move the clamp to the connector (SLVA680 2.2)",
+          "pos": [
+            288.93,
+            63.71
+          ]
+        }
+      ],
+      "kind": "esd_corridor_coupled",
+      "victim": "/COM",
+      "coupled_v": 7.9,
+      "m_nh": 0.209,
+      "parallel_mm": 4.2,
+      "gap_mm": 8.57,
+      "limit_v": 3.6,
+      "limit_source": "default (judgement: VDD + 0.3 of 3.3 V CMOS)",
+      "corridor_mm": 10.0
+    }
+  ],
+  "coverage": {
+    "strict": false,
+    "required": [
+      "check_return_path",
+      "check_current",
+      "check_decoupling",
+      "check_diffpair",
+      "check_creepage",
+      "check_thermal",
+      "check_silk",
+      "check_route_style",
+      "check_mating",
+      "check_pdn",
+      "check_ratings",
+      "check_antenna",
+      "check_backfeed",
+      "check_body_clash",
+      "check_bom_sync",
+      "check_calcs",
+      "check_cap_load",
+      "check_connector_fit",
+      "check_converter",
+      "check_courtyard",
+      "check_ddr_timing",
+      "check_ep_paste",
+      "check_esd",
+      "check_fp_attr",
+      "check_fp_geometry",
+      "check_fp_package",
+      "check_fw",
+      "check_isolation",
+      "check_kelvin",
+      "check_ldo_esr",
+      "check_length_groups",
+      "check_mate_pins",
+      "check_model_fit",
+      "check_model_paths",
+      "check_mounting",
+      "check_net_tie",
+      "check_pinouts",
+      "check_power_path",
+      "check_rail_budget",
+      "check_reset_drive",
+      "check_rf_match",
+      "check_si",
+      "check_stackup",
+      "check_straps",
+      "check_surge",
+      "check_testpoints",
+      "check_transformer",
+      "check_usb_phy",
+      "check_via_stubs",
+      "check_vias",
+      "check_wicking",
+      "fp_verify",
+      "mlcc_dcbias",
+      "netlist_audit"
+    ],
+    "ran": [
+      "check_return_path",
+      "check_current",
+      "check_diffpair",
+      "check_creepage",
+      "check_thermal",
+      "check_silk",
+      "check_route_style",
+      "check_mating",
+      "check_ratings",
+      "check_antenna",
+      "check_backfeed",
+      "check_body_clash",
+      "check_bom_sync",
+      "check_calcs",
+      "check_cap_load",
+      "check_connector_fit",
+      "check_converter",
+      "check_courtyard",
+      "check_ddr_timing",
+      "check_ep_paste",
+      "check_esd",
+      "check_fp_attr",
+      "check_fp_geometry",
+      "check_fp_package",
+      "check_fw",
+      "check_isolation",
+      "check_kelvin",
+      "check_ldo_esr",
+      "check_length_groups",
+      "check_mate_pins",
+      "check_model_fit",
+      "check_model_paths",
+      "check_mounting",
+      "check_net_tie",
+      "check_pinouts",
+      "check_power_path",
+      "check_rail_budget",
+      "check_reset_drive",
+      "check_rf_match",
+      "check_si",
+      "check_stackup",
+      "check_straps",
+      "check_surge",
+      "check_testpoints",
+      "check_transformer",
+      "check_usb_phy",
+      "check_via_stubs",
+      "check_vias",
+      "check_wicking",
+      "fp_verify",
+      "mlcc_dcbias",
+      "netlist_audit"
+    ],
+    "passed": [
+      "check_silk",
+      "check_route_style",
+      "check_mating",
+      "check_ratings",
+      "check_body_clash",
+      "check_bom_sync",
+      "check_courtyard",
+      "check_ep_paste",
+      "check_esd",
+      "check_fp_attr",
+      "check_fp_geometry",
+      "check_model_fit",
+      "check_model_paths",
+      "check_mounting",
+      "check_stackup",
+      "check_testpoints",
+      "check_vias",
+      "check_wicking",
+      "netlist_audit"
+    ],
+    "failed": [],
+    "waived": [],
+    "not_applicable": {},
+    "skipped_error": {
+      "check_decoupling": "no decoupling",
+      "check_pdn": "no decoupling"
+    },
+    "nothing_to_judge": {
+      "check_return_path": "no high_speed entries in constraints",
+      "check_current": "no power entries in constraints and no switcher the table knows",
+      "check_diffpair": "no routed differential pair",
+      "check_creepage": "no voltages or voltage_pairs in constraints: every net reads as 0 V",
+      "check_thermal": "no thermal or ripple entries in constraints, and no power IC reference/thermal_parts.yaml knows",
+      "check_antenna": "no module reference/rf_modules.yaml knows, and no pcb_antennas row",
+      "check_backfeed": "no two rails whose sources are known can be on and off apart",
+      "check_calcs": "no design ledger at kicad/design, and 35 parts need a calc: write design/calcs.yaml (eng/README.md) for every value a calc sets",
+      "check_cap_load": "no op-amp found",
+      "check_connector_fit": "1 connector(s) on the board, none with an extraction or a stock lead to check against",
+      "check_converter": "no inductor on a switch node driven by one switcher IC",
+      "check_ddr_timing": "no ddr block in constraints",
+      "check_fp_package": "no part whose footprint and package could both be read (most: no record of the code (--live asks JLC))",
+      "check_fw": "no ESP32 on the board (no part's value, footprint or symbol names one)",
+      "check_isolation": "no isolation block in constraints",
+      "check_kelvin": "no shunt read by an amplifier and no sense_pads declared on this board",
+      "check_ldo_esr": "no ESR-compensated regulator from reference/ldo_output_cap.yaml",
+      "check_length_groups": "no length_groups in constraints",
+      "check_mate_pins": "no mating_pairs compared, no identical unkeyed connectors and no standard header on B.Cu",
+      "check_net_tie": "no net tie (net_tie_pad_groups) with two of a group's pads on the board",
+      "check_pinouts": "no connector the pinout table knows (JTAG or SWD header, Tag-Connect, Pmod, Qwiic, Arduino or Raspberry Pi header, 3.5 mm jack, XT30, barrel jack of stated polarity, or one named in constraints.json pinouts)",
+      "check_power_path": "no power path found to judge",
+      "check_rail_budget": "no load with a minimum supply on a rail from a source with a low-limit record",
+      "check_reset_drive": "no MCU on the board",
+      "check_rf_match": "no rf_match in constraints",
+      "check_si": "no net matches a signal class by name or si.nets",
+      "check_straps": "no MCU on the board",
+      "check_surge": "no surge.ports in constraints",
+      "check_transformer": "no transformer with a row in reference/transformers.yaml",
+      "check_usb_phy": "no connector with USB-named pins",
+      "check_via_stubs": "no high_speed, diff_pairs, rf or backdrill nets in constraints",
+      "fp_verify": "no placed footprint could have its pad numbering judged: none is a lettered ball grid and none has a record with land_pattern.pads or numbering",
+      "mlcc_dcbias": "no capacitor to ground on a rail with a known DC"
+    },
+    "not_judged": {
+      "check_creepage": [
+        "/HV_IN: a supply with no stated voltage, read as 0 V"
+      ],
+      "check_bom_sync": [
+        "packages: no package on record for C2073729, C510124, C54315, C921014; --live asks JLC"
+      ],
+      "check_connector_fit": [
+        "J1: no extraction"
+      ],
+      "check_fp_geometry": {
+        "a connector: LCSC's models number connectors by their own convention": [
+          "J1"
+        ]
+      },
+      "check_fp_package": {
+        "no record of the code (--live asks JLC)": 40
+      }
+    }
+  },
+  "record_result": {
+    "ok": true,
+    "recorded": true,
+    "workspace": ".",
+    "gate": "verify",
+    "status": "pass",
+    "attempts": 3,
+    "inputs": {
+      "pcb": "sexpr_no_uuid:bdcd676da960cb61ae652412496a59948bb067bcae569bbdfe82ed1ae5263cb0",
+      "constraints": "json_canonical:926947dd20ac0e2f000e22468ab917f837407be6f203352e7273dc3893717a33",
+      "decoupling": null,
+      "waivers": null
+    }
+  }
+}

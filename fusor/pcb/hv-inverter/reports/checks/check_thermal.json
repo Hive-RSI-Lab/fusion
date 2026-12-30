@@ -1,0 +1,52 @@
+{
+ "script": "check_thermal",
+ "status": "pass",
+ "board": "hv-inverter.kicad_pcb",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "checked": [],
+ "nothing_to_judge": "no thermal or ripple entries in constraints, and none of the 4 power IC(s) it found can be judged without one: candidates says what each lacks",
+ "not_judged": [
+  "U11 (LM5116): no_row: no reference/thermal_parts.yaml row (theta-JA by package, Tj max); give it a thermal entry with its loss to judge it",
+  "U13 (IR2110): no_row: no reference/thermal_parts.yaml row (theta-JA by package, Tj max); give it a thermal entry with its loss to judge it",
+  "U14 (IR2110): no_row: no reference/thermal_parts.yaml row (theta-JA by package, Tj max); give it a thermal entry with its loss to judge it"
+ ],
+ "candidates": [
+  {
+   "ref": "U11",
+   "part": "LM5116",
+   "reason": "no_row",
+   "seen_in": "thermal_parts.yaml families",
+   "detail": "no reference/thermal_parts.yaml row (theta-JA by package, Tj max)"
+  },
+  {
+   "ref": "U13",
+   "part": "IR2110",
+   "reason": "no_row",
+   "seen_in": "thermal_parts.yaml families",
+   "detail": "no reference/thermal_parts.yaml row (theta-JA by package, Tj max)"
+  },
+  {
+   "ref": "U14",
+   "part": "IR2110",
+   "reason": "no_row",
+   "seen_in": "thermal_parts.yaml families",
+   "detail": "no reference/thermal_parts.yaml row (theta-JA by package, Tj max)"
+  },
+  {
+   "ref": "U2",
+   "part": "AMS1117-5.0",
+   "reason": "ldo_no_load",
+   "detail": "no load on '+5V' has a stated current or a row (U21 (74LVC1G00), U19 (74LVC1G00), U5 (74LVC1G14), U18 (74LVC1G14), ...), so (Vin - Vout) x I can't be worked out (source_limits.yaml theta_ja 46 C/W)"
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T12:23:19+00:00",
+ "input": "kicad/hv-inverter.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:285ddff800d7ae41e023fc6ccf146bbad427e421e8d5bf176f8c59bc478b029e"
+}

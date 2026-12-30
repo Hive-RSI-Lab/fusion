@@ -1,0 +1,142 @@
+{
+ "mpn": "MX15EDGRC-3.5-04P-GN01-Cu-A",
+ "lcsc": "C5188297",
+ "package": "THT right-angle pluggable header, 1x4P, P=3.5mm",
+ "description": "Cixi Maixu MX15EDGRC 3.5 mm pitch 4-pole right-angle board-side pluggable terminal header (closed), PA66 UL94V-0 housing, Sn-plated brass pins",
+ "operating_temp_c": [
+  -40,
+  105
+ ],
+ "operating_temp_source": "C5188297.pdf (drawing titled MX15EDGRC-3.5-XXP) p1 NOTES3 item 2: -40C~+105C",
+ "source_pdf": "parts/datasheets/C5188297.pdf",
+ "pinout": [
+  {
+   "pin": "1",
+   "name": "1",
+   "type": "passive",
+   "notes": "contact position; the drawing prints no position numbers"
+  },
+  {
+   "pin": "2",
+   "name": "2",
+   "type": "passive",
+   "notes": "contact position; the drawing prints no position numbers"
+  },
+  {
+   "pin": "3",
+   "name": "3",
+   "type": "passive",
+   "notes": "contact position; the drawing prints no position numbers"
+  },
+  {
+   "pin": "4",
+   "name": "4",
+   "type": "passive",
+   "notes": "contact position; the drawing prints no position numbers"
+  }
+ ],
+ "decoupling": [],
+ "pin_requirements": [],
+ "land_pattern": {
+  "package": "MX15EDGRC-3.5-04P PCB Layout",
+  "pad_count": 4,
+  "pitch_mm": 3.5,
+  "drill_mm": 1.4,
+  "courtyard_mm": [
+   14.9,
+   9.2
+  ],
+  "wire_entry_local": "+Y",
+  "notes": "C5188297.pdf (drawing titled MX15EDGRC-3.5-XXP) p1 'PCB Layout': 4 holes dia 1.40 on one row, pitch 3.50, row span 3.5x(P-1)=10.5; outer holes 2.20 in from the body ends; hole row 1.20 in from the body back face. Body outline 3.50x(P-1)+4.40 = 14.9 wide x 9.20 deep (top view); courtyard_mm is that body outline, the drawing gives no courtyard margin. The mating face (mouth) is on the side away from the hole row, 8.0 mm from the row centreline (9.20 - 1.20): with the holes along X and the body toward +Y, the plug and its wires enter from +Y. No copper pad size and no pin-1 position given."
+ },
+ "mechanical": {
+  "pins": [
+   {
+    "w_mm": 0.8,
+    "t_mm": 0.8,
+    "hole_mm": 1.4,
+    "source": "C5188297.pdf (drawing titled MX15EDGRC-3.5-XXP) p1 front view (square pin 0.80) and PCB Layout (dia 1.40 hole)"
+   }
+  ],
+  "source": "C5188297.pdf (drawing titled MX15EDGRC-3.5-XXP) p1: top/front/side views and PCB Layout, single sheet drawing 22.09.14"
+ },
+ "layout_notes": [
+  "Right-angle header: the mouth faces away from the hole row, 8.0 mm from the row centreline (body depth 9.20, row 1.20 from the back face); place the mouth at the board edge or keep plug and wire clearance in front of it.",
+  "Pins 0.80 mm square, solder tail 3.50 +/-0.30 mm below the body seat; hole dia 1.40 mm.",
+  "Body height above board 7.10 mm (one side view) / 7.50 mm (other side view).",
+  "No locating posts or pegs drawn."
+ ],
+ "abs_max": [
+  {
+   "param": "Rated voltage (UL)",
+   "value": 300,
+   "unit": "V"
+  },
+  {
+   "param": "Rated current per contact (UL)",
+   "value": 8,
+   "unit": "A"
+  },
+  {
+   "param": "Withstanding voltage, 1 min",
+   "value": "AC 2000",
+   "unit": "V"
+  },
+  {
+   "param": "Rated voltage (IEC, pollution degree 3 / OVC III)",
+   "value": 160,
+   "unit": "V"
+  },
+  {
+   "param": "Rated voltage (IEC, pollution degree 2 / OVC III)",
+   "value": 160,
+   "unit": "V"
+  },
+  {
+   "param": "Rated voltage (IEC, pollution degree 2 / OVC II)",
+   "value": 250,
+   "unit": "V"
+  },
+  {
+   "param": "Rated current (IEC)",
+   "value": 7,
+   "unit": "A"
+  },
+  {
+   "param": "Rated impulse voltage (IEC)",
+   "value": 2.5,
+   "unit": "kV"
+  },
+  {
+   "param": "Operating temperature",
+   "value": "-40 to +105",
+   "unit": "C"
+  }
+ ],
+ "pin_ratings": [
+  {
+   "pins": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "kind": "current",
+   "level": "abs_max",
+   "max": 8,
+   "source": "C5188297.pdf (drawing titled MX15EDGRC-3.5-XXP) p1 NOTES1 UL 300V/8A (IEC 7A)"
+  },
+  {
+   "pins": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "max": 300,
+   "source": "C5188297.pdf (drawing titled MX15EDGRC-3.5-XXP) p1 NOTES1 UL 300V/8A"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+[
+ {
+  "measure": "bus_final",
+  "min": 35.0,
+  "max": 35.4,
+  "severity": "error",
+  "msg": "bus held at the R_CEIL ceiling (35.22 V by hand)"
+ },
+ {
+  "measure": "bus_max",
+  "max": 35.4,
+  "severity": "error",
+  "msg": "the ceiling holds with no overshoot"
+ },
+ {
+  "measure": "hv_kv",
+  "min": 46.0,
+  "max": 49.0,
+  "severity": "error",
+  "msg": "about 48 kV true at no load: the double-fault bound, under the 50 kV feedthrough rating"
+ },
+ {
+  "measure": "bovp_margin_final",
+  "max": -1.0,
+  "severity": "error",
+  "msg": "the bus OVP (31.5 V at light load) would trip well before the ceiling: it is the single-fault bound"
+ }
+]

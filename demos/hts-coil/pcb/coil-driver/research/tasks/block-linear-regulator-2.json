@@ -1,0 +1,160 @@
+{
+ "id": "block-linear-regulator-2",
+ "slot": "block:B4",
+ "kind": "block",
+ "token": "linear-regulator",
+ "phase": "P2",
+ "status": "closed",
+ "outcome": "verified",
+ "opened": "2026-12-14T18:12:01",
+ "closed": "2026-12-14T18:37:06",
+ "coverage_report": "log/coverage-P2.json",
+ "gap": {
+  "slot": "block:B4",
+  "kind": "block",
+  "topology": "linear-regulator",
+  "operating_point": {
+   "vin_v": 12.0,
+   "vout_v": 5.0,
+   "iout_a": 0.04,
+   "pdiss_w": 0.28,
+   "board_layers": 4,
+   "cooling_kind": "natural-convection",
+   "cout_stability_kind": "ceramic-stable",
+   "tab_net_kind": "none",
+   "variant_kind": "fixed"
+  },
+  "missing": [
+   {
+    "class": "thermal-via",
+    "min_level": "topology"
+   },
+   {
+    "class": "decoupling",
+    "min_level": "topology"
+   }
+  ],
+  "reasons": [
+   "no record satisfies the class at this operating point and maturity floor"
+  ],
+  "related_records": [
+   "linear-regulator-1117-output-cap-esr-window",
+   "linear-regulator-copper-is-the-heatsink",
+   "linear-regulator-esr-zero-compensation",
+   "linear-regulator-live-tab-thermal-vias"
+  ],
+  "principle_parents": [
+   "inamp-supply-decoupling-and-local-ground",
+   "mcu-decoupler-is-the-local-source",
+   "mcu-supply-pin-pair-decoupling",
+   "precision-buffer-pin-decoupling-and-input-routing"
+  ],
+  "task": "research block 'linear-regulator': populate thermal-via, decoupling (application delta only - principle parents exist)"
+ },
+ "checklist_needed": false,
+ "caps": {
+  "depth_per_gap": 4,
+  "attempt_factor": 3
+ },
+ "sources": [
+  {
+   "n": 1,
+   "url": "https://www.ti.com/lit/ds/symlink/lp2985.pdf",
+   "final_url": "https://www.ti.com/lit/ds/symlink/lp2985.pdf",
+   "host": "www.ti.com",
+   "domain": "ti.com",
+   "domain_kind": "vendor",
+   "tier": "vendor-layout",
+   "declared_tier": "vendor-layout",
+   "about": "LP2985",
+   "file": "research/sources/lp2985.pdf",
+   "sha256": "29a9758cb28a12c1990cb8dba96cb792554906f00fe625aa310bc6cd6ea3f26f",
+   "bytes": 10385978,
+   "content_type": "application/pdf",
+   "pages": 43,
+   "fetched": "2026-12-14T18:13:17",
+   "via": "http",
+   "note": "LP2985 class low-noise LDO SOT-23-5: cap requirements, bypass pin, layout and thermal sections",
+   "deduplicated": false,
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "url": "https://www.ti.com/lit/an/sbva076a/sbva076a.pdf",
+   "final_url": "https://www.ti.com/lit/fs/sbva076a/sbva076a.pdf?ts=1797290192440",
+   "host": "www.ti.com",
+   "domain": "ti.com",
+   "domain_kind": "vendor",
+   "tier": "vendor-appnote",
+   "declared_tier": "vendor-appnote",
+   "about": "TI LDO board-layout thermal",
+   "file": "research/sources/sbva076a.pdf",
+   "sha256": "b2c3b028920441343e2d89126608606cd85a3afd4ff69a1888b5e92576c5e6db",
+   "bytes": 492692,
+   "content_type": "application/pdf",
+   "pages": 8,
+   "fetched": "2026-12-14T18:16:32",
+   "via": "http",
+   "note": "LP2985 p5 footnote points here: layout effect on LDO theta_JA incl. vias, for the B4 SOT-23-5 thermal-via record",
+   "deduplicated": false,
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "url": "https://www.ti.com/lit/an/slvae85a/slvae85a.pdf",
+   "final_url": "https://www.ti.com/lit/an/slvae85a/slvae85a.pdf",
+   "host": "www.ti.com",
+   "domain": "ti.com",
+   "domain_kind": "vendor",
+   "tier": "vendor-appnote",
+   "declared_tier": "vendor-appnote",
+   "about": "TI SLVAE85 LDO board layout thermal (SOT-23 TLV755P)",
+   "file": "research/sources/slvae85a.pdf",
+   "sha256": "db5b9c175dae7a65d8ce35ae220b6ca8d0f0221d04ece3b714386de9d2864859",
+   "bytes": 4486371,
+   "content_type": "application/pdf",
+   "pages": 30,
+   "fetched": "2026-12-14T18:16:57",
+   "via": "http",
+   "note": "Measured theta_JA vs copper/vias for a no-pad SOT-23 LDO, for the B4 thermal-via record (replaces the mis-numbered sbva076a)",
+   "deduplicated": false,
+   "fallback": null
+  }
+ ],
+ "attempts": [
+  {
+   "ts": "2026-12-14T18:16:22",
+   "url": "https://ww1.microchip.com/downloads/en/AppNotes/00792b.pdf",
+   "kind": "blocked_by_host",
+   "detail": "HTTP 403 from www.microchip.com (akamai challenge)",
+   "host": "www.microchip.com",
+   "http_status": 403,
+   "challenge": "akamai"
+  }
+ ],
+ "verdicts": {
+  "linear-regulator-lp2985-low-noise-cap-set": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Re-read lp2985.pdf p3, p4, p14, p20, p21, p24, p29: pinout and VIN 1 uF / VOUT 2.2 uF table with 50 percent derating footnote (p3); ROC COUT legacy 2.2 min, new 1 min/2.2 nom, new ESR 0-1 ohm, 100 nF MLCC footnote (p4); Fig 5-38 legacy VOUT >= 2.5 V stable region floor about 0.004 ohm, ceiling about 0.55 ohm above about 30 mA (p14); 2.2 uF ceramic 10-20 mohm, keep 2.2 uF over temperature, X7R/X5R/C0G, no Y5V (p20); CIN 1 cm, clean analog ground, no ESR limit, new die 0.5 ohm source rule, COUT 1 cm, 10 nF bypass under 100 nA leakage (p21); Fig 7-2 1 uF/2.2 uF/10 nF (p24); Fig 7-25 CIN, COUT, CBYPASS on the GND plane at pin 2 (p29). Ferrite reading labelled as author reading.",
+   "ts": "2026-12-14T18:26:45"
+  },
+  "linear-regulator-no-tab-sot23-lead-copper-vias": {
+   "verdict": "verified",
+   "by": "second-reader",
+   "date": "2026-12-14",
+   "note": "Re-read SLVAE85A p27 at 800 dpi: Fig A-54/A-56 show two GND via fields at the SOT-23, 4x3 on one side and 6x3 on the other, 30 small vias, consistent with the record's about 29; top copper block round the device in A-53. p9: no vias on JEDEC high-K for padless parts, 1-2 vias add little, Enhanced/Saturated ~33% lower via top copper; p10 Fig 3-4 231/227/156/155/108/104 C/W, 54.9% SOT-23; p12 copper and vias saturate, vias round/under padless parts. LP2985 p3 GND pin 2, no pad; p5 205.4/178.6 C/W 2s2p, 35-55% footnote; p22 PD eq, via-array advice for pad devices; p29 wide traces, Fig 7-25 GND plane joins pin 2, CIN, COUT, CBYPASS. Arithmetic 0.28 W -> 50-58 C, 0.4 W -> 71-82 C checks.",
+   "ts": "2026-12-14T18:36:50"
+  }
+ },
+ "queue_entry": "2026-12-14-research-task-block-linear-regulator-2-2",
+ "updated": "2026-12-14T18:37:06",
+ "accepted_drafts": null,
+ "summary": {
+  "verified": 2,
+  "refuted": 0,
+  "checklists": 0,
+  "sources": 3
+ }
+}

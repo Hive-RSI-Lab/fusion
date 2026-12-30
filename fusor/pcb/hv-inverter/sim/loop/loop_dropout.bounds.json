@@ -1,0 +1,40 @@
+[
+ {
+  "measure": "latch_pre",
+  "max": 1.0,
+  "severity": "error",
+  "msg": "no trip while running at 20 mA"
+ },
+ {
+  "measure": "im_pre",
+  "min": 1.9,
+  "max": 2.1,
+  "severity": "error",
+  "msg": "20 mA before the dropout"
+ },
+ {
+  "measure": "t_bus_ms",
+  "min": 0.0,
+  "max": 5.0,
+  "severity": "error",
+  "msg": "bus OVP latches within 5 ms of the dropout"
+ },
+ {
+  "measure": "hv_kv_max",
+  "max": 44.0,
+  "severity": "error",
+  "msg": "HV never above 44 kV true"
+ },
+ {
+  "measure": "bridge_final",
+  "max": 0.01,
+  "severity": "error",
+  "msg": "then the bridge is stopped (SHUT high; firmware must cycle HV_EN to restart)"
+ },
+ {
+  "measure": "il_final",
+  "max": 0.1,
+  "severity": "error",
+  "msg": "and the buck delivers nothing; the output bleeds down through the 3 Gohm divider and load"
+ }
+]

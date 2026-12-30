@@ -1,0 +1,587 @@
+{
+  "power": [
+    {
+      "net": "VBUS",
+      "current_a": 2.5,
+      "dt_c": 10,
+      "plane_fed": false,
+      "loads": {
+        "U101": 0.4,
+        "L101": 1.2,
+        "U103": 0.01,
+        "F601": 0.5,
+        "U102": 0,
+        "TP102": 0
+      },
+      "overrides": [
+        {
+          "near": [
+            101.33,
+            47.69
+          ],
+          "radius_mm": 0.4,
+          "current_a": 1.5
+        },
+        {
+          "near": [
+            94.7,
+            64.3
+          ],
+          "radius_mm": 0.4,
+          "current_a": 0.5
+        },
+        {
+          "near": [
+            89.75,
+            69.4
+          ],
+          "radius_mm": 0.4,
+          "current_a": 1.0
+        },
+        {
+          "near": [
+            98.85,
+            44.15
+          ],
+          "radius_mm": 0.4,
+          "current_a": 0.5
+        },
+        {
+          "near": [
+            88.3,
+            72.0
+          ],
+          "radius_mm": 0.4,
+          "current_a": 0.5
+        }
+      ]
+    },
+    {
+      "net": "+3V3",
+      "current_a": 0.6,
+      "dt_c": 10,
+      "plane_fed": true
+    },
+    {
+      "net": "+12V",
+      "current_a": 0.4,
+      "dt_c": 10,
+      "plane_fed": false,
+      "loads": {
+        "J610": 0.3,
+        "U104": 0.04,
+        "U403": 0.01
+      }
+    },
+    {
+      "net": "+12V_A",
+      "current_a": 0.01
+    },
+    {
+      "net": "+5V_A",
+      "current_a": 0.05,
+      "plane_fed": false
+    },
+    {
+      "net": "+3V3_A",
+      "current_a": 0.02
+    },
+    {
+      "net": "HEAT_P",
+      "current_a": 1.5,
+      "dt_c": 10,
+      "pdn": false,
+      "loads": {
+        "F601": 0.5,
+        "J609": 0.5
+      }
+    },
+    {
+      "net": "/power/BST_SW",
+      "current_a": 1.4,
+      "min_width_mm": 0.5,
+      "pdn": false,
+      "switch_node": {
+        "ref": "U103",
+        "layer": "F.Cu",
+        "keep_away": [
+          "U301",
+          "U302",
+          "U303",
+          "U304",
+          "U305",
+          "U306",
+          "J601",
+          "J602"
+        ],
+        "keep_away_mm": 15.0
+      }
+    },
+    {
+      "net": "/power/LDO5_IN",
+      "current_a": 0.05,
+      "dt_c": 10,
+      "plane_fed": false
+    }
+  ],
+  "diff_pairs": [
+    {
+      "p": "/USB_DP",
+      "n": "/USB_DN",
+      "base": "USB",
+      "impedance_ohm": 90,
+      "gap_mm": 0.6332,
+      "max_skew_mm": 2,
+      "max_uncoupled_mm": 12.0,
+      "operating_point": {
+        "source_kind": "usb"
+      },
+      "_note_uncoupled": "12 mm, not the 5 mm default: pcb-flow reference/interfaces/usb-fs.md calls 5.0 a tidiness bar (ASSUMED); the USB full-speed skew budget is about 69 mm. Fan-out at U201 and J101 needs about 9.5 mm uncoupled."
+    },
+    {
+      "p": "/S1_P",
+      "n": "/S1_N",
+      "kind": "sense",
+      "gap_mm": 0.2
+    },
+    {
+      "p": "/S2_P",
+      "n": "/S2_N",
+      "kind": "sense",
+      "gap_mm": 0.2
+    },
+    {
+      "p": "/COIL_P",
+      "n": "/COIL_CT",
+      "kind": "sense",
+      "gap_mm": 0.2
+    },
+    {
+      "p": "/COIL_CT",
+      "n": "/COIL_N",
+      "kind": "sense",
+      "gap_mm": 0.2
+    },
+    {
+      "p": "/Q1G",
+      "n": "/Q1S",
+      "kind": "sense",
+      "gap_mm": 0.2
+    },
+    {
+      "p": "/Q2G",
+      "n": "/Q2S",
+      "kind": "sense",
+      "gap_mm": 0.2
+    },
+    {
+      "p": "/io/VBAT_P",
+      "n": "/io/VBAT_N",
+      "kind": "sense",
+      "gap_mm": 0.2
+    }
+  ],
+  "voltages": [
+    {
+      "net": "VBUS",
+      "voltage": 5.0,
+      "max": 5.5,
+      "min": 4.5
+    },
+    {
+      "net": "+12V",
+      "voltage": 12.0,
+      "max": 12.6,
+      "min": 11.34
+    },
+    {
+      "net": "+12V_A",
+      "voltage": 12.0,
+      "max": 12.6,
+      "min": 11.34
+    },
+    {
+      "net": "HEAT_P",
+      "voltage": 5.0,
+      "max": 5.5
+    },
+    {
+      "net": "/power/LDO5_IN",
+      "voltage": 9.3,
+      "max": 12.6,
+      "min": 8.84
+    },
+    {
+      "net": "/safety/SP_ZERO",
+      "voltage": 3.3,
+      "max": 3.5
+    },
+    {
+      "net": "/CMP_COIL",
+      "voltage": 3.3,
+      "max": 3.5
+    },
+    {
+      "net": "/CMP_OC",
+      "voltage": 3.3,
+      "max": 3.5
+    },
+    {
+      "net": "/CMP_OT",
+      "voltage": 3.3,
+      "max": 3.5
+    },
+    {
+      "net": "/analog_front/RTD_BIAS",
+      "voltage": 2.0,
+      "max": 2.06
+    }
+  ],
+  "surge": {
+    "environment": "residential",
+    "ports": {
+      "J101": {
+        "kind": "dc_power",
+        "cable_m": 2,
+        "nets": [
+          "VBUS"
+        ]
+      }
+    }
+  },
+  "testpoints": {
+    "nets": [
+      "+*",
+      "GND",
+      "VBUS",
+      "/ARMED",
+      "/loop/CLAMP_G",
+      "/safety/TRIP_BUS",
+      "/safety/WDOG_OK_N",
+      "/safety/POR_OK_N",
+      "/DAC_OUT",
+      "/OC1_AMP",
+      "/OC2_AMP",
+      "/INA1_OUT",
+      "/analog_front/INA2_OUT",
+      "/safety/REF_THR_3V5",
+      "/io/FAN_TACH"
+    ],
+    "min_coverage_pct": 90,
+    "fixture": false
+  },
+  "design_intent": {
+    "modules": [
+      {
+        "ref": "U201",
+        "is": "ESP32-S3-WROOM-1-N8",
+        "why": "brief 3.3: firmware is written to this module and its GPIO map"
+      }
+    ]
+  },
+  "ambient_c": 40,
+  "ambient_min_c": 10,
+  "coating": "soldermask",
+  "placement": {
+    "edges": [
+      {
+        "ref": "J601",
+        "edge": "bottom"
+      },
+      {
+        "ref": "J602",
+        "edge": "bottom"
+      },
+      {
+        "ref": "J603",
+        "edge": "bottom"
+      },
+      {
+        "ref": "J607",
+        "edge": "bottom"
+      },
+      {
+        "ref": "J605",
+        "edge": "left"
+      },
+      {
+        "ref": "J604",
+        "edge": "left"
+      },
+      {
+        "ref": "J606",
+        "edge": "left"
+      },
+      {
+        "ref": "J608",
+        "edge": "left"
+      },
+      {
+        "ref": "J101",
+        "edge": "right"
+      },
+      {
+        "ref": "J609",
+        "edge": "right"
+      },
+      {
+        "ref": "J610",
+        "edge": "right"
+      },
+      {
+        "ref": "U201",
+        "edge": "top"
+      }
+    ],
+    "groups": [
+      {
+        "name": "coil_front",
+        "anchor": "U303",
+        "members": [
+          "U301",
+          "U302",
+          "U305"
+        ]
+      },
+      {
+        "name": "shunt_front",
+        "anchor": "U304",
+        "members": [
+          "U306"
+        ]
+      },
+      {
+        "name": "boost",
+        "anchor": "U103",
+        "members": [
+          "L101",
+          "D101"
+        ]
+      },
+      {
+        "name": "latch",
+        "anchor": "U506",
+        "members": [
+          "U507",
+          "U508",
+          "U509"
+        ]
+      }
+    ],
+    "separation": [
+      {
+        "a": [
+          "U103",
+          "L101",
+          "D101"
+        ],
+        "b": [
+          "U301",
+          "U302",
+          "U303",
+          "U304",
+          "U305",
+          "U306",
+          "J601",
+          "J602"
+        ],
+        "min_mm": 15
+      },
+      {
+        "a": [
+          "U201"
+        ],
+        "b": [
+          "U301",
+          "U302",
+          "U303",
+          "U304"
+        ],
+        "min_mm": 15
+      }
+    ],
+    "sides": [
+      {
+        "ref": "J101",
+        "side": "front",
+        "reason": "USB-C plugs from the top-side edge"
+      },
+      {
+        "ref": "U201",
+        "side": "front",
+        "reason": "antenna clear of copper on the top edge"
+      }
+    ],
+    "fixed": [
+      "H601",
+      "H602",
+      "H603",
+      "H604"
+    ]
+  },
+  "blocks": [
+    {
+      "topology": "boost",
+      "block": "B3",
+      "name": "U103 boost 5->12V, MT3608 / TPS61085 class",
+      "operating_point": {
+        "vin_v": 5.0,
+        "vout_v": 12.0,
+        "iout_a": 0.4,
+        "pdiss_w": 0.85,
+        "board_layers": 4,
+        "switching_kind": "hard",
+        "rectifier_kind": "diode",
+        "integration_kind": "integrated-fet",
+        "source_kind": "usb"
+      }
+    },
+    {
+      "topology": "linear-regulator",
+      "block": "B2",
+      "name": "U101 +3V3 LDO from VBUS",
+      "operating_point": {
+        "vin_v": 5.0,
+        "vout_v": 3.3,
+        "iout_a": 0.4,
+        "pdiss_w": 0.78,
+        "board_layers": 4,
+        "source_kind": "usb",
+        "cooling_kind": "natural-convection",
+        "cout_stability_kind": "ceramic-stable",
+        "tab_net_kind": "vout",
+        "variant_kind": "fixed"
+      }
+    },
+    {
+      "topology": "linear-regulator",
+      "block": "B4",
+      "name": "U104 +5V_A LDO from +12V",
+      "operating_point": {
+        "vin_v": 12.0,
+        "vout_v": 5.0,
+        "iout_a": 0.04,
+        "pdiss_w": 0.28,
+        "board_layers": 4,
+        "cooling_kind": "natural-convection",
+        "cout_stability_kind": "ceramic-stable",
+        "tab_net_kind": "none",
+        "variant_kind": "fixed"
+      }
+    },
+    {
+      "topology": "inamp",
+      "block": "B7",
+      "name": "U301/U302 INA333 coil taps, CM 3.2 V on +5V_A",
+      "operating_point": {
+        "vin_v": 5.0,
+        "board_layers": 4,
+        "vs_v": 5.0,
+        "f_signal_hz": 2000,
+        "inamp_arch_kind": "three-opamp",
+        "gain_split_kind": "single-rg"
+      }
+    },
+    {
+      "topology": "series-voltage-reference",
+      "block": "B10",
+      "name": "U305 REF3025 2.5 V",
+      "operating_point": {
+        "vin_v": 5.0,
+        "vout_v": 2.5,
+        "iout_a": 0.001,
+        "board_layers": 4,
+        "ambient_max_c": 40,
+        "initial_accuracy_max_pct": 0.2,
+        "iout_ua": 500,
+        "load_kind": "switched-cap",
+        "output_cap_kind": "datasheet-defined"
+      }
+    },
+    {
+      "topology": "mcu",
+      "block": "B6",
+      "name": "U201 ESP32-S3-WROOM-1 module",
+      "operating_point": {
+        "vin_v": 3.3,
+        "iout_a": 0.35,
+        "board_layers": 4,
+        "ambient_max_c": 40,
+        "boot_kind": "external-strap",
+        "debug_kind": "usb-jtag",
+        "reset_kind": "external-rc"
+      }
+    }
+  ],
+  "io_supply": {
+    "U303": "DVDD",
+    "U304": "DVDD"
+  },
+  "planes": [
+    {
+      "net": "GND",
+      "layer": "In1.Cu"
+    },
+    {
+      "net": "+3V3",
+      "layer": "In2.Cu"
+    }
+  ],
+  "teardrops": {
+    "enabled": true
+  },
+  "esd": {
+    "clamps": [
+      "D301",
+      "D302",
+      "D303",
+      "D604"
+    ],
+    "exempt_nets": [
+      "/power/CC1",
+      "/power/CC2",
+      "/TAP_SHLD",
+      "/HALL_RAW",
+      "/S1_P",
+      "/S1_N",
+      "/S2_P",
+      "/S2_N",
+      "/Q1G",
+      "/Q2G",
+      "/Q3G",
+      "/Q1S",
+      "/Q2S",
+      "/io/HEAT1_RTN",
+      "/io/HEAT2_RTN",
+      "/io/FAN_RTN",
+      "/io/FAN_PWM_OUT",
+      "/io/VBAT_N"
+    ]
+  },
+  "power_paths": [
+    {
+      "net": "VBUS",
+      "from": "J101",
+      "to": "L101",
+      "current_a": 1.2,
+      "dt_c": 10,
+      "why": "USB-C VBUS feeds the MT3608 boost through L101 (boost input current at full load)"
+    },
+    {
+      "net": "VBUS",
+      "from": "J101",
+      "to": "U101",
+      "current_a": 0.4,
+      "dt_c": 10,
+      "why": "3V3 LDO input"
+    },
+    {
+      "net": "VBUS",
+      "from": "J101",
+      "to": "F601",
+      "current_a": 0.75,
+      "dt_c": 10,
+      "why": "heater PTC F601 hold current; above it the PTC trips"
+    }
+  ]
+}

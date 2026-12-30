@@ -1,0 +1,1067 @@
+{
+ "script": "datasheet_extract",
+ "status": "extracted",
+ "source_pdf": "parts/datasheets/C144198.pdf",
+ "lcsc": "C144198",
+ "n_pages": 50,
+ "text_chars": 83430,
+ "pages_trimmed": 29,
+ "text_by_page": [
+  {
+   "page": 0,
+   "text": "\u00a9 2009 Microchip Technology Inc. DS22039D-page 1\nMCP4725\nFeatures\n\u2022 12-Bit Resolution\n\u2022 On-Board Non-Volatile Memory (EEPROM)\n\u2022 \u00b10.2 LSB DNL (typical)\n\u2022 External A0 Address Pin \n\u2022 Normal or Power-Down Mode \n\u2022 Fast Settling Time: 6 \u00b5s (typical)\n\u2022 External Voltage Reference (V\nDD)\n\u2022 Rail-to-Rail Output\n\u2022 Low Power Consumption\n\u2022 Single-Supply Operation: 2.7V to 5.5V \n\u2022I\n2CTM Interface:\n- Eight Available Addresses\n- Standard (100 kbps), Fast (400 kbps), and \nHigh-Speed (3.4 Mbps) Modes\n\u2022 Small 6-lead SOT-23 Package\n\u2022 Extended Temperature Range: -40\u00b0C to +125\u00b0C\nApplications\n\u2022 Set Point or Offset Trimming\n\u2022 Sensor Calibration\n\u2022 Closed-Loop Servo Control\n\u2022 Low Power Portable Instrumentation\n\u2022 PC Peripherals\n\u2022 Data Acquisition Systems \nBlock Diagram\nDESCRIPTION\nThe MCP4725 is a low-power, high accuracy, single\nchannel, 12-bit buffered voltage output Digital-to-\nAnalog Convertor (DAC) with non-volatile memory\n(EEPROM). Its on-board prec ision output amplifier\nallows it to achieve rail-to-rail analog output swing.\nThe DAC input and configuration data can be\nprogrammed to the non-volatile memory (EEPROM) by\nthe user using I\n2C interface command. The non-volatile\nmemory feature enables the DAC device to hold the\nDAC input code during power-off time, and the DAC\noutput is available immediately after power-up. This\nfeature is very useful when the DAC device is used as\na supporting device for other devices in the network.\nThe device includes a Power-On-Reset (POR) circuit to\nensure reliable power-up and an on-board charge\npump for the EEPROM programming voltage. The\nDAC reference is driven from V\nDD directly. In power-\ndown mode, the output amplifier can be configured to\npresent a known low, medium, or high resistance\noutput load.\nThe MCP4725 has an external A0 address bit selection\npin. This A0 pin can be tied to VDD or VSS of the user\u2019s\napplication board.\nThe MCP4725 has a two-wire I 2C\u2122 compatible serial\ninterface for standard (100 kHz), fast (400 kHz), or high\nspeed (3.4 MHz) mode.\nThe MCP4725 is an ideal DAC device where design\nsimplicity and small footprint is desired, and for\napplications requiring the DAC device settings to be\nsaved during power-off time.\nThe device is available in a small 6-pin SOT-23\npackage.\nPackage Type\nResistive\nPower-on\nReset\nCharge\nPump\nEEPROM\nI2C Interface Logic\nInput\nRegister\nDAC Register\nOp\nAmp\nPower-down\nControl\nVDD\nVSS\nSCL SDA\nVOUT\nA0\nString DAC \n3 VDD\nSCL\nSDA\n VSS\nA0\nSOT-23-6\nVOUT\n2\n1\n4\n5\n6\nMCP4725\n12-Bit Digital-to-Analog Converter with EEPROM Memory\n in SOT-23-6"
+  },
+  {
+   "page": 1,
+   "first_line": "MCP4725",
+   "chars": 66
+  },
+  {
+   "page": 2,
+   "text": "\u00a9 2009 Microchip Technology Inc. DS22039D-page 3\nMCP4725\n1.0 ELECTRICAL \nCHARACTERISTICS\nAbsolute Maximum Ratings\u2020\nVDD...................................................................................6.5V\nAll inputs and outputs w.r.t VSS .................\u20130.3V to VDD+0.3V\nCurrent at Input Pins ....................................................\u00b12 mA\nCurrent at Supply Pins ...............................................\u00b150 mA\nCurrent at Output Pins ...............................................\u00b125 mA\nStorage Temperature ...................................-65\u00b0C to +150\u00b0C\nAmbient Temp. with Power Applied .............-55\u00b0C to +125\u00b0C\nESD protection on all pins ................ \u2265 6k V  H B M ,  \u2265 400V MM\nMaximum Junction Temperature (T\nJ) ......................... +150\u00b0C\n\u2020 Notice: Stresses above those listed under \u201cMaximum\nratings\u201d may cause permanent damage to the device. This is\na stress rating only and functional operation of the device at\nthese or any other conditions  above those indicated in the\noperation listings of this specification is not implied. Exposure\nto maximum rating conditions for extended periods may affect\ndevice reliability\nELECTRICAL CHARACTERISTICS\nElectrical Specifications: Unless otherwise indicated, all parameters apply at VDD = + 2.7V to 5.5V, VSS = 0V,\nRL = 5 k\u2126 from VOUT to VSS, CL = 100 pF, TA = -40\u00b0C to +125\u00b0C. Typical values are at +25\u00b0C.\nParameter Sym Min Typ Max Units Conditions \nPower Requirements \nOperating Voltage V DD 2.7 5.5 V \nSupply Current I DD \u2014 210 400 \u00b5A Digital input pins are \ngrounded, Output pin (VOUT) \nis not connected (unloaded),\nCode = 000h\nPower-Down Current I DDP \u20140 . 0 6 2 . 0  \u00b5 A  V DD = 5.5V\nPower-On-Reset \nThreshold Voltage\nVPOR \u20142 \u2014 V\nDC Accuracy\nResolution n 12 \u2014 \u2014 Bits Code Range = 000h to FFFh\nINL Error INL \u2014 \u00b12 \u00b114.5 LSB Note 1\nDNL DNL -0.75 \u00b10.2 \u00b10.75 LSB Note 1\nOffset Error V OS 0.02 0.75 % of FSR Code = 000h \nOffset Error Drift \u0394VOS/\u00b0C \u2014 \u00b11 \u2014 ppm/\u00b0C -45\u00b0C to +25\u00b0C\n\u2014 \u00b12 \u2014 ppm/\u00b0C +25\u00b0C to +85\u00b0C\nGain Error G E -2 -0.1 2 % of FSR Code = FFFh,\nOffset error is not included.\nGain Error Drift \u0394GE/\u00b0C \u2014 -3 \u2014 ppm/\u00b0C \nOutput Amplifier \nPhase Margin pM \u2014 66 \u2014 Degree(\u00b0) C L = 400 pF, RL = \u221e \nCapacitive Load Stability C L \u2014 \u2014 1000 pF R L = 5 k\u2126, Note 2\nSlew Rate SR \u2014 0.55 \u2014 V/\u00b5s \nShort Circuit Current I SC \u20141 5 2 4 m A  V DD = 5V, VOUT = Grounded\nOutput Voltage Settling \nTime \nTS \u20146 \u2014 \u00b5 s Note 3\nNote 1: Test Code Range: 100 to 4000.\n2: This parameter is ensure by design and not 100% tested.\n3: Within 1/2 LSB of the final value when code changes from 1/4 to 3/4 (400h to C00h) of full scale range.\n4: Logic state of external address selection pin (A0 pin)."
+  },
+  {
+   "page": 3,
+   "text": "MCP4725\nDS22039D-page 4 \u00a9 2009 Microchip Technology Inc.\nPower Up Time T PU \u20142 . 5 \u2014 \u00b5 s V DD = 5V\n\u20145 \u2014 \u00b5 s V DD = 3V\nExit Power-down Mode, \n(Started from falling edge of \nACK pulse)\nDC Output Impedance R\nOUT \u20141  \u2014 \u03a9 Normal mode (VOUT to VSS)\n\u20141 \u2014 k \u03a9 Power-Down Mode 1\n(VOUT to VSS) \n\u20141 0 0 \u2014 k \u03a9 Power-Down Mode 2\n(VOUT to VSS) \n\u20145 0 0 \u2014 k \u03a9 Power-Down Mode 3\n(VOUT to VSS) \nSupply Voltage Power-up \nRamp Rate for EEPROM \nloading\nVDD_RAMP 1 \u2014 \u2014 V/ms Validation only.\nDynamic Performance \nMajor Code Transition \nGlitch \n\u2014 45 \u2014 nV-s 1 LSB change around major \ncarry (from 800h to 7FFh) \n(Note 2) \nDigital Feedthrough \u2014 <10 \u2014 nV-s Note 2\nDigital Interface \nOutput Low Voltage V OL \u2014 \u2014 0.4 V I OL = 3 mA \nInput High Voltage\n(SDA and SCL Pins)\nVIH 0.7V DD \u2014\u2014 V  \nInput Low Voltage\n(SDA and SCL Pins)\nVIL \u2014  \u20140 . 3 V DD V \nInput High Voltage\n(A0 Pin)\nVA0-Hi 0.8VDD \u2014\u2014 Note 4\nInput Low Voltage\n(A0 Pin)\nVA0-IL \u2014 \u2014 0.2V DD Note 4\nInput Leakage I LI \u2014 \u2014 \u00b11 \u00b5A SCL = SDA = A0 = V SS or \nSCL = SDA = A0 = VDD\nPin Capacitance C PIN \u2014\u2014 3 p F  Note 2\nEEPROM \nEEPROM Write Time T\nWRITE \u20142 5 5 0 m s\nData Retention \u2014 200 \u2014 Years At +25\u00b0C, (Note 2)\nEndurance 1 \u2014 \u2014 Million \nCycles\nAt +25\u00b0C, (Note 2)\nELECTRICAL CHARACTERISTICS (CONTINUED)\nElectrical Specifications: Unless otherwise indicated, all parameters apply at VDD = + 2.7V to 5.5V, VSS = 0V,\nRL = 5 k\u2126 from VOUT to VSS, CL = 100 pF, TA = -40\u00b0C to +125\u00b0C. Typical values are at +25\u00b0C.\nParameter Sym Min Typ Max Units Conditions \nNote 1: Test Code Range: 100 to 4000.\n2: This parameter is ensure by design and not 100% tested.\n3: Within 1/2 LSB of the final value when code changes from 1/4 to 3/4 (400h to C00h) of full scale range.\n4: Logic state of external address selection pin (A0 pin)."
+  },
+  {
+   "page": 4,
+   "first_line": "\u00a9 2009 Microchip Technology Inc. DS22039D-page 5",
+   "chars": 453
+  },
+  {
+   "page": 5,
+   "first_line": "MCP4725",
+   "chars": 66
+  },
+  {
+   "page": 6,
+   "first_line": "\u00a9 2009 Microchip Technology Inc. DS22039D-page 7",
+   "chars": 1332
+  },
+  {
+   "page": 7,
+   "first_line": "MCP4725",
+   "chars": 1047
+  },
+  {
+   "page": 8,
+   "first_line": "\u00a9 2009 Microchip Technology Inc. DS22039D-page 9",
+   "chars": 1071
+  },
+  {
+   "page": 9,
+   "first_line": "MCP4725",
+   "chars": 921
+  },
+  {
+   "page": 10,
+   "first_line": "\u00a9 2009 Microchip Technology Inc. DS22039D-page 11",
+   "chars": 231
+  },
+  {
+   "page": 11,
+   "first_line": "MCP4725",
+   "chars": 68
+  },
+  {
+   "page": 12,
+   "text": "\u00a9 2009 Microchip Technology Inc. DS22039D-page 13\nMCP4725\n3.0 PIN DESCRIPTIONS\nThe descriptions of the pins are listed in Table 3-1.\n3.1 Analog Output Voltage (V OUT)\nVOUT is an analog output voltage from the DAC device.\nDAC output amplifier drives this pin with a range of VSS\nto VDD. \n3.2 Supply Voltage (V DD or VSS)\nVDD is the power supply pin for the device. The voltage\nat the VDD pin is used as the supply input as well as the\nDAC reference input. The power supply at the VDD pin\nshould be clean as possible for a good DAC\nperformance. \nThis pin requires an appropriate bypass capacitor of\nabout 0.1 \u00b5F (ceramic) to ground. An additional 10 \u00b5F\ncapacitor (tantalum) in parallel is also recommended to\nfurther attenuate high frequency noise present in\napplication boards. The supply voltage (V\nDD) must be\nmaintained in the 2.7V to 5.5V range for specified\noperation. \nV\nSS is the ground pin and the current return path of the\ndevice. The user must connect the VSS pin to a ground\nplane through a low impedance connection. If an\nanalog ground path is available in the application PCB\n(printed circuit board), it is highly recommended that\nthe V\nSS pin be tied to the analog ground path or\nisolated within an analog ground plane of the circuit\nboard.\n3.3  Serial Data Pin (SDA)\nSDA is the serial data pin of the I2C interface. The SDA\npin is used to write or read the DAC register and\nEEPROM data. The SDA pin is an open-drain N-chan\nnel driver. Therefore, it needs a pull-up resistor from the\nV\nDD line to the SDA pin. Except for START and STOP\nconditions, the data on the SDA pin must be stable\nduring the high period of t he clock. The high or low\nstate of the SDA pin can only change when the clock\nsignal on the SCL pin is low. Refer to Section 7.0 \u201cI2C\nSerial Interface Communication\u201d for more details of\nI2C Serial Interface communication.\n3.4 Serial Clock Pin (SCL)\nSCL is the serial clock pin of the I 2C interface. The\nMCP4725 acts only as a slave and the SCL pin accepts\nonly external serial clocks. The input data from the\nMaster device is shifted into the SDA pin on the rising\nedges of the SCL clock and output from the MCP4725\noccurs at the falling edges of the SCL clock. The SCL\npin is an open-drain N-channel driver. Therefore, it\nneeds a pull-up resistor from the V\nDD line to the SCL\npin. Refer to Section 7.0 \u201cI2C Serial Interface Com-\nmunication\u201d for more details of I 2C Serial Interface\ncommunication.\n3.5 Device Address Selection Pin (A0)\nThis pin is used to select the A0 address bit by the user.\nThe user can tie this pin to V SS (logic \u20180\u2019), or VDD\n(logic \u20181\u2019), or can be actively driven by the digital logic\nlevels, such as the I2C Master Output. See Section 7.2\n\u201cDevice Addressing\u201d for more details of the address\nbits.\nTABLE 3-1: PIN FUNCTION TABLE\nMCP4725\nName Description\nSOT-23\n1V OUT Analog Output Voltage \n2V SS Ground Reference \n3V DD Supply Voltage\n4S D A I 2C Serial Data\n5S C L I 2C Serial Clock Input\n6A 0 I 2C Address Bit Selection pin (A0 bit). This pin can be tied to VSS or VDD, or can be \nactively driven by the digital logic levels. The logic state of this pin determines what \nthe A0 bit of the I2C address bits should be."
+  },
+  {
+   "page": 13,
+   "first_line": "MCP4725",
+   "chars": 67
+  },
+  {
+   "page": 14,
+   "text": "\u00a9 2009 Microchip Technology Inc. DS22039D-page 15\nMCP4725\n4.0 TERMINOLOGY\n4.1 Resolution\nThe resolution is the number of DAC output states that\ndivide the full scale range. For the 12-bit DAC, the\nresolution is 2\n12 or the DAC code ranges from 0 to\n4095.\n4.2 LSB\nThe least significant bit or the ideal voltage difference\nbetween two successive codes. \nEQUATION 4-1:\n4.3 Integral Nonlinearity (INL) or \nRelative Accuracy\nINL error is the maximum deviation between an actual\ncode transition point and its corresponding ideal\ntransition point (straight line). Figure 2-5 shows the INL\ncurve of the MCP4725. The end-point method is used\nfor the calculation. The INL error at a given input DAC\ncode is calculated as:\nEQUATION 4-2:\n        \nFIGURE 4-1: INL Accuracy.\n4.4 Differential Nonlinearity (DNL) \nDifferential nonlinearity error ( Figure 4-2) is the\nmeasure of step size between codes in actual transfer\nfunction. The ideal step si ze between codes is 1 LSB.\nA DNL error of zero would imply that every code is\nexactly 1 LSB wide. If the DNL error is less than 1 LSB,\nthe DAC guarantees monotonic output and no missing\ncodes. The DNL error between any two adjacent codes\nis calculated as follows:\nEQUATION 4-3:\nLSB Ideal\nVREF\n2n------------- VFull Scale VZero Scale\u2013()\n2n 1\u2013\n------------------------------------------------------------------==\nWhere: \nVREF = The reference voltage = V DD in the \nMCP4725. This VREF is the ideal \nfull scale voltage range\nn = The number of digital input bits.\n(n = 12 for MCP4725)\nINL VOUT VIdeal\u2013()\nLSB---------------------------------------=\nWhere: \nVIdeal = Code*LSB \nVOUT = The output voltage measured at \nthe given input code\n010001000\nAnalog\nOutput\n(LSB)\nDAC Input Code\n011 111100 101\n1\n2\n3\n4\n5\n6\n0\n7\n110\nIdeal Transfer Function\nActual Transfer Function\nINL = < -1 LSB\nINL = 0.5 LSB\nINL = - 1 LSB\nDNL \u0394VOUT LSB\u2013\nLSB----------------------------------=\nWhere: \n\u0394VOUT = The measured DAC output \nvoltage difference between two \nadjacent input codes."
+  },
+  {
+   "page": 15,
+   "text": "MCP4725\nDS22039D-page 16 \u00a9 2009 Microchip Technology Inc.\n  \nFIGURE 4-2: DNL Accuracy.\n4.5 Offset Error\nOffset error (Figure 4-3) is the deviation from zero volt-\nage output when the digital input code is zero. This\nerror affects all codes by the same amount. In the\nMCP4725, the offset error is not trimmed at the factory.\nHowever, it can be calibrated by software in application\ncircuits.\nFIGURE 4-3: Offset Error.\n4.6 Gain Error\nGain error (see Figure 4-4) is the difference between\nthe actual full scale output voltage from the ideal output\nvoltage on the transfer curve. The gain error is\ncalculated after nullifying the offset error, or full scale\nerror minus the offset error. \nThe gain error indicates how well the slope of the actual\ntransfer function matches the slope of the ideal transfer\nfunction. The gain error is usually expressed as percent\nof full scale range (% of FSR) or in LSB.\nIn the MCP4725, the gain error is not calibrated at the\nfactory and most of the gain error is contributed by the\noutput op amp saturation near the code range beyond\n4000. For the applications which need the gain error\nspecification less than 1% maximum, the user may\nconsider using the DAC code range between 100 and\n4000 instead of using full code range (code 0 to 4095).\nThe DAC output of the code range between 100 and\n4000 is much linear than full scale range (0 to 4095).\nThe gain error can be calibrated by software in\napplications.\n4.7 Full Scale Error (FSE)\nFull scale error ( Figure 4-4) is the sum of offset error\nplus gain error. It is the difference between the ideal\nand measured DAC output voltage with all bits set to\none (DAC input code = FFFh). \nEQUATION 4-4:\nFIGURE 4-4: Gain Error and Full Scale \nError.\n4.8 Gain Error Drift\nGain error drift is the variat ion in gain error due to a\nchange in ambient temperatur e. The gain error drift is\ntypically expressed in ppm/oC.\n010001000\nAnalog\nOutput\n(LSB)\nDAC Input Code\n011 111100 101\n1\n2\n3\n4\n5\n6\n0\n7\nDNL = 2LSB\nDNL = 0.5 LSB\n110\nIdeal Transfer Function\nActual Transfer Function\nAnalog\nOutput\nIdeal Transfer Function\nActual Transfer Function\nDAC Input Code0\nOffset\nError\nFSE VOUT VIdeal\u2013()\nLSB---------------------------------------=\nWhere: \nVIdeal =( V REF) (1 - 2-n) - VOFFSET \nVREF = The reference voltage.\nVREF = VDD in the MCP4725\nAnalog\nOutput\nActual Transfer Function\nActual Transfer Function\nDAC Input Code0\nGain Error \nIdeal Transfer Function\nafter Offset Error Removed\nFull Scale\n Error "
+  },
+  {
+   "page": 16,
+   "text": "\u00a9 2009 Microchip Technology Inc. DS22039D-page 17\nMCP4725\n4.9 Offset Error Drift\nOffset error drift is the variation in offset error due to a\nchange in ambient temperature. The offset error drift is\ntypically expressed in ppm/oC.\n4.10 Settling Time\nThe Settling time is the time delay required for the DAC\noutput to settle to its new output value from the start of\ncode transition, within specified accuracy. In the\nMCP4725, the settling time is a measure of the time\ndelay until the DAC output reaches its final value\n(within 0.5 LSB) when the DAC code changes from\n400h to C00h. \n4.11 Major-Code Transition Glitch\nMajor-code transition glitch is the impulse energy\ninjected into the DAC analog output when the code in\nthe DAC register changes state. It is normally specified\nas the area of the glitch in nV-Sec. and is measured\nwhen the digital code is changed by 1 LSB at the major\ncarry transition (Example: 011...111 to 100... 000, or\n100... 000 to 011 ... 111). \n4.12 Digital Feedthrough\nDigital feedthrough is the glitch that appears at the\nanalog output caused by coupling from the digital input\npins of the device. It is specified in nV-Sec. and is\nmeasured with a full scale change on the digital input\npins (Example: 000... 000 to 111... 111, or 111... 111 to\n000... 000). The digital feedthrough is measured when\nthe DAC is not being written to the register."
+  },
+  {
+   "page": 17,
+   "first_line": "MCP4725",
+   "chars": 67
+  },
+  {
+   "page": 18,
+   "text": "\u00a9 2009 Microchip Technology Inc. DS22039D-page 19\nMCP4725\n5.0 GENERAL DESCRIPTION\nThe MCP4725 is a single channel buffered voltage\noutput 12-bit DAC with non-volatile memory\n(EEPROM). The user can st ore configuration register\nbits (2 bits) and DAC input data (12 bits) in non-volatile\nEEPROM (14 bits) memory. \nWhen the device is powered on first, it loads the DAC\ncode from the EEPROM and outputs the analog output\naccordingly with the programmed settings. The user\ncan reprogram the EEPROM or DAC register any time. \nThe device uses a resistor string architecture. DAC\u2019s\noutput is buffered with a low power precision amplifier.\nThis output amplifier provides low offset voltage and\nlow noise, as well as rail-to-rail output. The amplifier\ncan also provide high source currents (V\nOUT pin to\nVSS). \nThe DAC can be configured to normal or power saving\npower-down mode by setting the configuration register\nbits. \nThe device uses a two-wire I 2C compatible serial\ninterface and operates from a single power supply\nranging from 2.7V to 5.5V.\n5.1 Output Voltage\nThe input coding to the MCP4725 device is unsigned\nbinary. The output voltage range is from 0V to VDD. The\noutput voltage is given in Equation 5-1:\nEQUATION 5-1:\n5.1.1 OUTPUT AMPLIFIER\nThe DAC output is buffered with a low-power, precision\nCMOS amplifier. This amp lifier provides low offset\nvoltage and low noise. The output stage enables the\ndevice to operate with output voltages close to the\npower supply rails. Refer to Section 1.0 \u201cElectrical\nCharacteristics\u201d for range and load conditions.\nThe output amplifier can drive the resistive and high\ncapacitive loads without osc illation. The amplifier can\nprovide maximum load current as high as 25 mA which\nis enough for most of a programmable voltage\nreference applications.\n5.1.2 DRIVING RESISTIVE AND \nCAPACITIVE LOADS\nThe MCP4725 output stage is capable of driving loads\nup to 1000 pF in parallel with 5 k \u2126 load resistance.\nFigure 2-15 shows the VOUT vs. Resistive Load. VOUT\ndrops slowly as the load resistance decreases after\nabout 3.5 k\u2126. \n5.2 LSB SIZE\nOne LSB is defined as the ideal voltage difference\nbetween two successive codes. (see Equation 4-1).\nTable 5-1 shows an example of the LSB size over full\nscale range (VDD).\nTABLE 5-1: LSB SIZES FOR MCP4725 \n(EXAMPLE)\n5.3 Voltage Reference \nThe MCP4725 device uses the V DD as its voltage\nreference. Any variation or noises on the V DD line can\naffect directly on the DAC output. The VDD needs to be\nas clean as possible for accurate DAC performance. \n5.4 Reset Conditions\nIn the Reset conditions, the device uploads the\nEEPROM data into the DAC register. The device can\nbe reset by two independent events: (a) by POR or (b)\nby I\n2C General Call Reset Command. \nThe factory defaul t settings for the EEPROM prior to\nshipment are shown in Table 5-3 (set for a middle scale\noutput). The user can rewrite or read the DAC register\nor EEPROM anytime after the Power-On-Reset event.\n5.4.1 POWER-ON-RESET \nThe device\u2019s internal Po wer-On-Reset (POR) circuit\nensures that the device powers up in a defined state. \nIf the power supply voltage is less than the POR thresh-\nold (VPOR = 2V, typical), all circuits are disabled and\nthere will be no DAC output. When the V DD increases\nabove the VPOR, the device takes a reset state. During\nthe reset period, the device uploads all configuration\nand DAC input codes from EEPROM. The DAC output\nwill be the same as for the value last stored in the\nEEPROM. This enables the device returns to the same\nstate that it was at the last write to the EEPROM before\nit was powered off. \nVOUT\nVREF Dn\u00d7()\n4096-------------------------------=\nWhere: \nVREF =V DD\nDn =  Input code\nFull Scale \nRange\n(VDD)\nLSB\nSize Condition\n3.0V 0.73 mV 3V / 4096\n5.0V 1.22 mV 5V / 4096"
+  },
+  {
+   "page": 19,
+   "text": "MCP4725\nDS22039D-page 20 \u00a9 2009 Microchip Technology Inc.\n5.4.2 V DD RAMP RATE AND EEPROM\nThe MCP4725 uploads the EEPROM data to the DAC\nregister during power-up se quence. However, if the\nVDD ramp rate is too slow ( <1 V/ms), the device may\nnot be able to load the EEPROM data to the DAC\nregister. Therefore, the DAC output that is correspond-\ning to the current EEPROM data may not available to\nthe output pin. It is highly recommended to send a Gen-\neral Call Reset Command (see Section 7.3.1 \u201cGen-\neral call reset\u201d ) after power-up. This command will\nreset the device at a stable VDD and make the DAC out-\nput available immediately using the EEPROM data. \n5.5 Normal and Power-Down Modes\nThe device has two modes of operation: Normal mode\nand power-down mode. The mode is selected by\nprogramming the power-down bits (PD1 and PD0) in\nthe Configuration register. The user can also program\nthe two power-down bits in non-volatile EEPROM\nmemory.\nWhen the normal mode is selected, the device\noperates a normal digital-to-analog conversion. If the\npower-down mode is selected, the device enters a\npower saving condition by shutting down most of the\ninternal circuits. During the power-down mode, all\ninternal circuits except the I\n2C interface are disabled\nand there is no data conversion event, and no VOUT is\navailable. The device also switches the output stage\nfrom the output of the amplifier to a known resistive\nload. The value of the resistive load is determined by\nthe state of the power-down bits (PD1 and PD0).\nTable 5-2 shows the outcome of the power-down bit\nand the resistive load. \nDuring the power-down mode, the device draws about\n60 nA (typical). Although most of internal circuits are\nshutdown, the serial interface remains active in order\nto receive the I\n2C command. \nThe device exits the power-down mode immediately\nwhen (a) it receives a ne w write command for normal\nmode or (b) it receives an I 2C General Call Wake-Up\nCommand.\nWhen the DAC operation mode is changed from\npower-down to normal mode, the output settling time\ntakes less than 10 \u00b5s, but greater than the standard\nActive mode settling time (6 \u00b5s, typical).\nTABLE 5-2: POWER-DOWN BITS\n \nFIGURE 5-1: Output Stage for Power-\nDown Mode.\nPD1 PD0 Function\n00 Normal Mode\n01 1k \u2126 resistor to ground (1)\n10 100 k\u2126 resistor to ground (1)\n11 500 k\u2126 resistor to ground (1)\nNote 1: In the power-down mode: VOUT is off and \nmost of internal circuits are disabled.\n1k \u2126 100 k\u2126 500 k\u2126\nPower-Down\nControl Circuit\nResistive\nLoad\nVOUT\nOP\nAmp\nResistive String DAC"
+  },
+  {
+   "page": 20,
+   "text": "\u00a9 2009 Microchip Technology Inc. DS22039D-page 21\nMCP4725\n5.6 Non-Volatile EEPROM Memory\nThe MCP4725 device has a 14-bit wide EEPROM\nmemory to store configuration bit (2 bits) and DAC\ninput data (12 bits). These bits are readable and re-\nwritable with I\n2C interface commands. The device has\nan on-chip charge pump circuit to write the EEPROM\nmemory bits without using an external program\nvoltage. \nThe EEPROM writing operation is initiated when the\ndevice receives an EEPROM write command (C2 = 0,\nC1 = 1, C0 = 1).  The configuration and writing data bits\nare transferred to the EEPROM memory block. A\nstatus bit, RDY/BSY\n, stays low during the EEPROM\nwriting and goes high as  the write operation is\ncompleted. While the RDY/BSY  bit is low (during the\nEEPROM writing), any new write command is ignored\n(for EEPROM or DAC register). Table 5-3 shows the\nEEPROM bits and factor y default settings. Table 5-4\nshows the DAC input register bits of the MCP4725.\n \nTABLE 5-4: DAC REGISTER  \nTABLE 5-3: EEPROM MEMORY AN D FACTORY DEFAULT SETTINGS\n(TOTAL NUMBER OF BITS: 14 BITS)\nBit\nName PD1 PD0 D11 D10 D9 D8 D7 D6 D5 D4 D3 D2 D1 D0\nBit\nFunction\nPower-Down\nSelect\n(2 bits)\nDAC Input Data (12 bits)\nFactory\nDefault\nValue\n00  \n(1) 1 (2) 00000000000\nNote 1: See Table 5-2 for details.\n2: Bit D11 = \u20181\u2019 (while all other bits are \u201c0\u201d) enables the device to output 0.5 * VDD (= middle scale output).\nBit\nName C2 C1 C0 RDY/\nBSY P O RP D 1 P D 0 D 1 1 D 1 0 D 9D 8D 7D 6D 5D 4D 3D 2D 1D 0\nBit\nFunction\nCommand\nType (1)\nPower-\nDown \nSelect\nData (12 bits)\nNote 1: Write EEPROM status indication bit (0:EEPROM write is not completed. 1:EEPROM write is complete.)"
+  },
+  {
+   "page": 21,
+   "first_line": "MCP4725",
+   "chars": 67
+  },
+  {
+   "page": 22,
+   "text": "\u00a9 2009 Microchip Technology Inc. DS22039D-page 23\nMCP4725\n6.0 THEORY OF OPERATION\nWhen the device is connected to the I 2C bus line, the\ndevice is working as a slave device. The Master (MCU)\ncan write/read the DAC in put register or EEPROM\nusing the I 2C interface command. The MCP4725\ndevice address contains four fixed bits (1100 = device\ncode) and three address bits (A2, A1, A0). The A2 and\nA1 bits are hard-wired during manufacturing, and A0 bit\nis determined by the logic state of A0 pin. The A0 pin\ncan be connected to VDD or VSS, or actively driven by\ndigital logic levels.\nThe following sections describe the communication\nprotocol to send or read the data code and write/read\nthe EEPROM using the I2C interface. See Section 7.0\n\u201cI2C Serial Interface Communication\u201d. \n6.1 Write Commands\nThe write commands are used to load the configuration\nbits and DAC input code to the DAC register, or to write\nto the EEPROM of the dev ice. The write command\ntypes are defined by using three write command type\nbits (C2, C1, C0). Table 6-2 shows the write command\ntypes and their functions. There are three command\ntypes for the MCP4725. The four \u201creserved\u201d commands\nin Table 6-2 are for future use. The MCP4725 ignores\nthe \u201creserved\u201d commands. Write command protocol\nexamples are shown in Figure 6-1 and Figure 6-2. \nThe input data code is coded as shown in Table 6-1.\nThe MSB of the data is always transmitted first and the\nformat is unipolar binary.\nTABLE 6-1: INPUT DATA CODING\n6.1.1 WRITE COMMAND FOR FAST \nMODE (C2 = 0, C1 = 0, C0 = X, \nX = DON\u2019T CARE)\nThe fast write command is used to update the DAC\nregister. The data in the EEPROM of the device is not\naffected by this command. This command updates\nPower-Down mode selection bits (PD1 and PD0) and\n12 bits of the DAC input code in the DAC register.\nFigure 6-1 shows an example of the fast write\ncommand for the MCP4725 device. \n6.1.2 WRITE COMMAND FOR DAC INPUT \nREGISTER (C2 = 0, C1 = 1, C0 = 0)\nIn MCP4725, this command performs the same\nfunction as the Fast Mode command in Section 6.1.1\n\u201cWrite Command for Fast mode (C2 = 0, C1 = 0,\nC0 = X, X = Don\u2019t Care)\u201d. Figure 6-2 shows the write\ncommand protocol for the MCP4725. \nAs shown in Figure 6-2, the D11 - D0 bits in the third\nand fourth bytes are DAC input data. The last 4 bits (X,\nX, X, X) in the fourth byte are don\u2019t care bits. \nThe device executes the Master\u2019s write command after\nreceiving the last byte (4th byte). The Master can send\na STOP bit to terminate the current sequence, or send\na Repeated START bit followed by an address byte. If\nthe device receives three data bytes continuously after\nthe 4th byte, it updates fr om the 2nd to the 4th data\nbytes with the last three input data bytes.\nThe contents of the register are updated at the end of\nthe 4th byte. The device ignores any partially received\ndata bytes if the I\n2C communication with the Master\nends before completing the 4th byte.\n6.1.3 WRITE COMMAND FOR DAC INPUT \nREGISTER AND EEPROM                      \n(C2 = 0, C1 = 1, C0 = 1)\nWhen the device receives th is command, it (a) loads\nthe configuration and data bits to the DAC register, and\n(b) also writes the EEPR OM. When the device is\nwriting the EEPROM, the RDY/BSY\n bit goes low and\nstays low until the EEPR OM write operation is\ncompleted. The state of the RDY/BSY  bit can be\nmonitored by a read command. Figure 6-2 shows the\ndetails of the this write command protocol and\nFigure 6-3 shows the details of the read command. \nInput Code Nominal Output Voltage \n(V)\n111111111111 (FFFh) V\nDD - 1 LSB\n111111111110 (FFEh) V DD - 2 LSB\n000000000010 (002h) 2 LSB\n000000000001 (001h) 1 LSB\n000000000000 (000h) 0"
+  },
+  {
+   "page": 23,
+   "text": "MCP4725\nDS22039D-page 24 \u00a9 2009 Microchip Technology Inc.\nTABLE 6-2: WRITE COMMAND TYPE\n  \nFIGURE 6-1: Fast Mode Write Command.\nC\n2\nC\n1 C0 Command Name\n                                                           Function\n0 0 X Fast Mode This command is used to change the DAC register. EEPROM is not \naffected\n00X \u201c \u201c\n0 1 0 Write DAC Register Load configuration bits and data code to the DAC Register\n0 1 1 Write DAC Register\nand \nEEPROM\n(a) Load configuration bits and data code to the DAC Register and\n(b) also write the EEPROM\n1 0 0 Reserved Reserved for future use\n1 0 1 Reserved Reserved for future use\n1 1 0 Reserved Reserved for future use\n1 1 1 Reserved Reserved for future use\nNote 1: X = Dont\u2019 Care. Fast Mode does not use C0 bit.\n2: The MCP4725 ignores the \u201cReserved\u201d commands.\n1st byte (Device Addressing)\nDevice Code Address\nR/W\nACK (MCP4725)\n2nd byte 3rd byte\nDAC Register Data (12 bits)\nACK (MCP4725)\nRepeat bytes of 2nd and 3rd bytes\n Write DAC Register using Fast Mode Write Command: (C2, C1) = (0, 0) \nFast Mode Command (C2, C1 = 0, 0)\nACK (MCP4725)\nPower Down SelectSTART Bit\n2nd byte 3rd byte\nRead/Write Command\nSTOP Bit\nSTOP Bit\nsee Note 1\n see Note 2\nACK (MCP4725)\n see Note 2\nNote 1: A2 and A1 bits are programmed at the factory by hard-wired, and A0 bit is determined by the logic state\nof A0 pin. \n2: The device updates VOUT at the falling edge of the ACK pulse of the 3rd byte.\n1100A 2 0 A1 A0 0 0 PD1 PD0 D11 D8 D10 D9 D7 D6 D5 D4 D3 D0 D2 D1\n0 0 PD1 PD0 D11 D8 D10 D9 D7 D6 D5 D4 D3 D0 D2 D1\nBits\nACK (MCP4725)"
+  },
+  {
+   "page": 24,
+   "text": "\u00a9 2009 Microchip Technology Inc. DS22039D-page 25\nMCP4725\n  \nFIGURE 6-2: Write Commands for DAC Input Register and EEPROM.\n(A) Write DAC Register: (C2, C1, C0) = (0,1,0) or \n(B) Write DAC Register and EEPROM: (C2, C1, C0) = (0,1,1) \n1st byte (Device Addressing)\nACK (MCP4725)\n2nd byte 3rd byte\nACK (MCP4725)\n4th byte\nD3 D2 D0D11 1 0 0 A2 A1 A0 0 C2 C1 C0 X X PD1 PD0 X X X X X D11 D10 D9 D8 D7 D6 D5 D4\nSTART Bit\nDAC Register Data (12 bits)\nSTOP Bit\nPower Down Selection\nUnusedUnused UnusedDevice Code Address Bits R/W\nWrite Command Type:\nWrite DAC Register: (C2 = 0, C1 = 1, C0 = 0)\nWrite DAC Register and EEPROM: (C2 = 0, C1 = 1, C0 = 1). See Note 1\n\u2022 The device updates the V OUT after this ACK pulse is issued.\n\u2022 For EEPROM Write:\n- The Charge Pump initiates the EEPROM writing sequence at the falling edge of this ACK pulse.\n- The RDY/BSY  bit (pin) goes \u201clow\u201d at the falling edge of this ACK pulse and back to \u201chigh\u201d immediately after \nthe EEPROM write is completed.\nACK (MCP4725)\n2nd byte 3rd byte\nACK (MCP4725)\n4th byte\nD3 D2 D0D1C2 C1 C0 X X PD1 PD0 X X X X X D11 D10 D9 D8 D7 D6 D5 D4\nSTOP\nBit\nRepeat Bytes of 2nd - 4th bytes\nNote 1: RDY/BSY bit stays \u201clow\u201d during the EEPROM write. Any new write command including repeat bytes during the\nEEPROM write mode is ignored.\nThe RDY/BSY bit sets to \u201chigh\u201d after the EEPROM write is completed."
+  },
+  {
+   "page": 25,
+   "text": "MCP4725\nDS22039D-page 26 \u00a9 2009 Microchip Technology Inc.\n6.2 READ COMMAND\nIf the R/W  bit is set to a logic \u201chigh\u201d, then the device\noutputs on SDA pin, the DAC register and EEPROM\ndata. Figure 6-3 shows an example of reading the\nregister and EEPROM data. The 2nd byte in Figure 6-\n3 indicates the current condition of the device\noperation. The RDY/BSY\n bit indicates EEPROM\nwriting status. The RDY/BSY  bit stays low during\nEEPROM writng and high  when the writing is\ncompleted.\nFIGURE 6-3: Read Command and Output Data Format.\n1st byte\nACK (MCP4725)\n2nd byte 3rd byte\nACK (Master)\n4th byte\nD3 D2 D0D11 1 0 0 A2 A1 A0 1 RDY/ XXX P D 1 P D 0 X XX X XD11 D10 D9 D8 D7 D6 D5 D4\nSTART Bit\nDevice Code Address Bits\nR/W\n5th byte 6th byte\nD7 D6 D4D5 D3 D2 D1 D0X PD1 PD0 X D11 D10 D9 D8\nSTOP\nBit\nNote 1: Bytes 2 - 6 are repeated in repeat bytes after byte 6. \n2: X is don\u2019t care bit.\nRead Command\nDAC register Data (12 bits) \nin DAC Register\nCurrent Settings \nSee Note 2\nEEPROM Write Status Indicate Bit \n(1: Completed, 0: Incomplete) \nBSY\nEEPROM Data\nPOR\nACK (Master)\nACK (Master)"
+  },
+  {
+   "page": 26,
+   "text": "\u00a9 2009 Microchip Technology Inc. DS22039D-page 27\nMCP4725\n7.0 I 2C SERIAL INTERFACE \nCOMMUNICATION\n7.1 OVERVIEW\nThe MCP4725 device uses a two-wire I 2C serial\ninterface that can operate on a standard, fast or high\nspeed mode. A device that sends data onto the bus is\ndefined as transmitter, and a device receiving data as\nreceiver. The bus has to be controlled by a master\ndevice which generates the serial clock (SCL), controls\nthe bus access and generates the START and STOP\nconditions. The MCP4725 device works as slave. Both\nmaster and slave can operate as transmitter or\nreceiver, but the master device determines which mode\nis activated. An exampl e of hardware connection\ndiagram is shown in Figure 8-1. Communication is\ninitiated by the master (m icrocontroller) which sends\nthe START bit, followed by the slave address byte. The\nfirst byte transmitted is always the slave address byte,\nwhich contains the device code, the address bits, and\nthe R/W\n bit. The device code for the MCP4725 device\nis 1100. \nWhen the device receives a read command (R/W = 1),\nit  transmits the contents of the DAC input register and\nEEPROM. A non-acknowledge (NAK) or repeated\nSTART bit can be transmitted at any time. See\nFigure 6-3 for the read operation example. If writing to\nthe device (R/W = 0), the device will expect write com-\nmand type bits in the following byte. See Figure 6-1\nand Figure 6-2 for the write operation examples. \nThe MCP4725 supports all three I\n2C operating modes:\n\u2022 Standard Mode: bit rates up to 100 kbit/s\n\u2022 Fast Mode: bit rates up to 400 kbit/s\n\u2022 High Speed Mode (HS mode): bit rates up to \n3.4 Mbit/s\nRefer to the Phillips I\n2C document for more details of\nthe I2C specifications.\n7.2 Device Addressing\nThe address byte is the first byte received following the\nSTART condition from the master device. The first part\nof the address byte consists of a 4-bit device code\nwhich is set to 1100 for the MCP4725. The device code\nis followed by three address bits (A2, A1, A0) which are\nprogrammed as follows:\n\u2022 The choice of A2 and A1 bits are provided by the \ncustomer as part of the ordering process. These \nbits are then programmed (hard-wired) during \nmanufacturing\n\u2022 The A2 and A1 are programmed to \u201800\u2019 (default), \nif not requested by customer\n\u2022 A0 bit is determined by the logic state of A0 pin. \nThe A0 pin can be tied to V\nDD or VSS, or can be \nactively driven by digital logic levels. The \nadvantage of using the A0 pin is that the users \ncan control the A0 bit on their application PCB \ncircuit and also two identical MCP4725 devices \ncan be used on the same bus line.\nWhen the device receives an address byte, it compares\nthe logic state of the A0 pin with the A0 address bit\nreceived before responding with the acknowledge bit.\nThe logic state of the A0 pin needs to be set prior to the\ninterface communication.\n \nFIGURE 7-1: Device Addressing.\nSTART bit Read/Write bit\nAddress Byte\nR/W ACK\nAcknowledge bit\nSlave Address\n1 1 0 0\nSlave Address for MCP4725\nA2 A1 A0\nNote: A2 and A1: Programmed (hard-wired) at the factory.\nPlease Contact Microchip Technology Inc. for A2 and\nA1 programming options.\nA0: Use the logic level state of A0 pin.\nDevice Code Address Bits"
+  },
+  {
+   "page": 27,
+   "first_line": "MCP4725",
+   "chars": 3225
+  },
+  {
+   "page": 28,
+   "first_line": "\u00a9 2009 Microchip Technology Inc. DS22039D-page 29",
+   "chars": 991
+  },
+  {
+   "page": 29,
+   "first_line": "MCP4725",
+   "chars": 2407
+  },
+  {
+   "page": 30,
+   "first_line": "\u00a9 2009 Microchip Technology Inc. DS22039D-page 31",
+   "chars": 2452
+  },
+  {
+   "page": 31,
+   "first_line": "MCP4725",
+   "chars": 156
+  },
+  {
+   "page": 32,
+   "text": "\u00a9 2009 Microchip Technology Inc. DS22039D-page 33\nMCP4725\n8.0 TYPICAL APPLICATIONS\nThe MCP4725 device is one of Microchip\u2019s latest DAC\ndevice family with non-volatile EEPROM memory. The\ndevice is a general purpose resistive string DAC\nintended to be used in applications where a precision,\nand low power DAC with moderate bandwidth is\nrequired.\nSince the device includes non-volatile EEPROM\nmemory, the user can use this device for applications\nthat require the output to re turn to the previous set-up\nvalue on subsequent power-ups.\nApplications generally suited for the MCP4725 device\nfamily include:\n\u2022 Set Point or Offset Trimming\n\u2022 Sensor Calibration\n\u2022 Portable Instrumentation (Battery Powered)\n\u2022 Motor Speed Control\n8.1 Connecting to I 2C BUS using\nPull-Up Resistors\nThe SCL and SDA pins of the MCP4725 are open-drain\nconfigurations. These pins require a pull-up resistor as\nshown in Figure 8-1. The value of these pull-up\nresistors depends on the operating speed (standard,\nfast, and high speed) and loading capacitance of the\nI\n2C bus line. Higher value of pull-up resistor consumes\nless power, but increases the signal transition time\n(higher RC time constant) on the bus. Therefore, it can\nlimit the bus operating speed. The lower resistor value,\non the other hand, consumes higher power, but allows\nhigher operating speed. If the bus line has higher\ncapacitance due to long bus line or high number of\ndevices connected to the bus, a smaller pull-up resistor\nis needed to compensate the long RC time constant.\nThe pull-up resistor is typically chosen between 1 k \u2126\nand 10 k \u2126 ranges for standard and fast modes, and\nless than 1 k\u2126 for high speed mode.\nFIGURE 8-1: I2C Bus Interface \nConnection with A0 pin tied to VSS.\nTwo devices with the same A2 and A1 address bits can\nbe connected to the same I 2C bus by utilizing the A0\naddress pin (Example: A0 pin of device A is tied to VDD,\nand the other device\u2019s pin is tied to VSS).\n8.1.1 DEVICE CONNECTION TEST\nThe user can test the presence of the MCP4725 on the\nI2C bus line without performing the data conversion.\nThis test can be achieved by checking an acknowledge\nresponse from the MCP4725 after sending a read or\nwrite command. Here is an example using Figure 8-2:\n(a) Set the R/W\n bit \u201cHIGH\u201d in the address byte. \n(b) If the MCP4725 is connected to the I 2C bus line, it\nwill then acknowledge by pulling SDA bus LOW\nduring the ACK clock and then release the bus\nback to the I\n2C Master. \n(c) A STOP or repeated START bit can then be issued\nfrom the Master and I 2C communication can\ncontinue.\nFIGURE 8-2:  I2C Bus Connection Test.\nMCP4725\nVOUT A0\nSCLVSS\n1\n2\n3 4\n5\n6\nVDD SDA\n10 \u00b5F0.1 \u00b5F\nR R\nAnalog\nVDD\nVDD\nTo MCU\n(MASTER)\nOutput\nNote 1: R is the pull-up resistor. Typically\n1 ~ 10 k\u2126\n2: A0 can be tied to V SS, VDD or driven by\nMCU\n123456789SCL\nSDA 11 0 0A 2 A 1 A 0 1\nSTART\nBit\nAddress Byte\nAddress bits Device bits \nR/W \nSTART\nBit\nMCP4725 ACK\nResponse "
+  },
+  {
+   "page": 33,
+   "text": "MCP4725\nDS22039D-page 34 \u00a9 2009 Microchip Technology Inc.\n8.2 Using Non-Volatile EEPROM \nMemory\nThe user can store the DAC input code (12 bits) and\npower-down configuration bits (2 bits) in the internal\nnon-volatile EEPROM memory using the I 2C write\ncommand. The user can also read the EEPROM data\nusing the I2C read command. When the device is first\npowered after power is shut down, the device uploads\nthe EEPROM contents to the DAC register\nautomatically and provides the DAC output\nimmediately. This feature is very useful in applications\nwhere the DAC device is used to provide set point or\ncalibration data for other devices in the application\nsystem. The DAC will not lose the important system\noperational parameters due to the system power failure\nincidents. See Section 5.6 \u201cNon-Volatile EEPROM\nMemory\u201d for more details of the non-volatile EEPROM\nmemory.\n8.3 Power Supply Considerations\nThe power supply to the device is used for both V DD\nand DAC reference voltage. Any noise induced on the\nV\nDD line can affect on the DAC performance. Typical\napplication will require a bypass capacitor in order to\nfilter out high frequency noise on the V DD line. The\nnoise can be induced onto the power supply\u2019s traces or\nas a result of changes on the DAC output. The bypass\ncapacitor helps to minimize the effect of these noise\nsources on signal integrity. Figure 8-1 shows an\nexample of using two bypass capacitors (a 10 \u00b5F\ntantalum capacitor and a 0.1 \u00b5F ceramic capacitor) in\nparallel on the V DD line. These capacitors should be\nplaced as close to the V DD pin as possible (within\n4m m ) .  \nThe power source should be as clean as possible. If the\napplication circuit has separate digital and analog\npower supplies, the V\nDD and VSS pins of the MCP4725\nshould reside on the analog plane.\n8.4 Layout Considerations\nInductively-coupled AC transients and digital switching\nnoise from other devic es can affect on DAC\nperformance and DAC output signal integrity. Careful\nboard layout will minimize these effects. Bench testing\nhas shown that a multi-layer board utilizing a low-\ninductance ground plane, isolated inputs, isolated\noutputs and proper decoupling are critical to achieving\nthe performance that the MCP4725 is capable of\nproviding. Particularly harsh environments may require\nshielding of critical signals. Separate digital and analog\nground planes are recommended. In this case, the V\nSS\npin and the ground pins of the V DD capacitors of the\nMCP4725 should be terminated to the analog ground\nplane.\n8.5 Application Examples\nThe MCP4725 is a rail-to-rail output DAC designed to\noperate with a V\nDD range of 2.7V to 5.5V. Its output\namplifier is robust enough to drive common, small-\nsignal loads directly, thus eliminating the cost and size\nof an external buffer for most applications.\n8.5.1 DC SET POINT OR CALIBRATION\nA common application for the MCP4725 is a digitally-\ncontrolled set point or a calibration of variable\nparameters such as sensor offset or bias point.\nExample 8-1 shows an example of the set point setting.\nSince the MCP4725 is a 12-bit DAC and uses the V\nDD\nsupply as a reference source, it provides a VDD/4096 of\nresolution per step."
+  },
+  {
+   "page": 34,
+   "text": "\u00a9 2009 Microchip Technology Inc. DS22039D-page 35\nMCP4725\n8.5.2 DECREASING THE OUTPUT STEP \nSIZE\nCalibrating the threshold of a diode, transistor or\nresistor may require a very small step size in the DAC\noutput voltage. These applications may require about\n200 \u00b5V of step resolution within 0.8V of range.\nOne method of achieving this small step resolution is\nusing a voltage divider at the DAC output. An example\nis shown in Example 8-1. The step size of the DAC\noutput is scaled down by the factor of the ratio of the\nvoltage divider. Note that the bypass capacitor on the\noutput of the voltage divider plays a critical function in\nattenuating the output noise of the DAC and the\ninduced noise from the environment. \n  \nEXAMPLE 8-1: Set Point Or Threshold Calibration.\nTo MCU\n(MASTER)\nR R\nVDD\nComparator\nR1\nR2 0.1 \u00b5F\nVTRIP\nRSENSE\nMCP4725\nVDD\nVOUT A0\nSCLVSS\n1\n2\n3 4\n5\n6\nVDD SDA\n10 \u00b5F0.1 \u00b5F\nVDD\nDn Input Code (0 to 4095)=\nVOUT VDD\nDn\n4096------------\u00d7=\nVTRIP VOUT\nR2\nR1 R2+-------------------\u239d\u23a0\n\u239b\u239e=\nLight\n(Ceramic) (Tantalum)"
+  },
+  {
+   "page": 35,
+   "first_line": "MCP4725",
+   "chars": 922
+  },
+  {
+   "page": 36,
+   "first_line": "\u00a9 2009 Microchip Technology Inc. DS22039D-page 37",
+   "chars": 1037
+  },
+  {
+   "page": 37,
+   "first_line": "MCP4725",
+   "chars": 1196
+  },
+  {
+   "page": 38,
+   "first_line": "\u00a9 2009 Microchip Technology Inc. DS22039D-page 39",
+   "chars": 547
+  },
+  {
+   "page": 39,
+   "first_line": "MCP4725",
+   "chars": 67
+  },
+  {
+   "page": 40,
+   "first_line": "\u00a9 2009 Microchip Technology Inc. DS22039D-page 41",
+   "chars": 866
+  },
+  {
+   "page": 41,
+   "first_line": "MCP4725",
+   "chars": 67
+  },
+  {
+   "page": 42,
+   "first_line": "\u00a9 2009 Microchip Technology Inc. DS22039D-page 43",
+   "chars": 892
+  },
+  {
+   "page": 43,
+   "first_line": "MCP4725",
+   "chars": 12160
+  },
+  {
+   "page": 44,
+   "text": "\u00a9 2009 Microchip Technology Inc. DS22039D-page 45\nMCP4725\nAPPENDIX A: REVISION HISTORY\nRevision D (June 2009)\nThe following is the list of modifications:\n1. Added  VDD_RAMP parameter in Section\n\u201cELECTRICAL CHARACTERISTICS\u201d  and\ndescription in Section 5.4.2 \u201cVDD Ramp Rate\nand EEPROM\u201d.\nRevision C (November 2007)\nThe following is the list of modifications:\n1. Corrected Address Options on Product\nIdentification System page.\nRevision B (October 2007)\nThe following is the list of modifications:\n1. Added characterization graphs to document.\n2. Numerous edits throughout.\n3. Add new package marking address options.\nUpdated package marking information and\npackage outline drawings.\n4. Added adress options to  Product Identification\nSystem page.\nRevision A (April 2007)\n\u2022 Original Release of this Document."
+  },
+  {
+   "page": 45,
+   "first_line": "MCP4725",
+   "chars": 67
+  },
+  {
+   "page": 46,
+   "first_line": "\u00a9 2009 Microchip Technology Inc. DS22039D-page 47",
+   "chars": 1018
+  },
+  {
+   "page": 47,
+   "first_line": "MCP4725",
+   "chars": 67
+  },
+  {
+   "page": 48,
+   "text": "\u00a9 2009 Microchip Technology Inc. DS22039D-page 49\nInformation contained in this  publication regarding device\napplications and the like is provided only for your convenience\nand may be superseded by updates. It is your responsibility to\nensure that your application me ets with your specifications.\nMICROCHIP MAKES NO REPRESENTATIONS OR\nWARRANTIES OF ANY KIND WHETHER EXPRESS OR\nIMPLIED, WRITTEN OR ORAL, STATUTORY OR\nOTHERWISE, RELATED TO THE INFORMATION,\nINCLUDING BUT NOT LIMITED TO ITS CONDITION,\nQUALITY , PERFORMANCE, MERCHANTABILITY OR\nFITNESS FOR PURPOSE . Microchip disclaims all liability\narising from this information and its use. Use of Microchip\ndevices in life support and/or safety applications is entirely at\nthe buyer\u2019s risk, and the buyer agrees to defend, indemnify and\nhold harmless Microchip from any and all damages, claims,\nsuits, or expenses resulting fr om such use. No licenses are\nconveyed, implicitly or ot herwise, under any Microchip\nintellectual property rights.\nTrademarks\nThe Microchip name and logo, the Microchip logo, dsPIC, \nKEELOQ, KEELOQ logo, MPLAB, PIC, PICmicro, PICSTART, \nrfPIC and UNI/O are registered trademarks of Microchip \nTechnology Incorporated in the U.S.A. and other countries.\nFilterLab, Hampshire, HI-TECH C, Linear Active Thermistor, \nMXDEV, MXLAB, SEEVAL and The Embedded Control \nSolutions Company are registered trademarks of Microchip \nTechnology Incorporated in the U.S.A.\nAnalog-for-the-Digital Age, Application Maestro, CodeGuard, \ndsPICDEM, dsPICDEM.net, dsPICworks, dsSPEAK, ECAN, \nECONOMONITOR, FanSense, HI-TIDE, In-Circuit Serial \nProgramming, ICSP, ICEPIC, Mindi, MiWi, MPASM, MPLAB \nCertified logo, MPLIB, MPLINK, mTouch, nanoWatt XLP , \nOmniscient Code Generation, PICC, PICC-18, PICkit, \nPICDEM, PICDEM.net, PICtail, PIC\n32 logo, REAL ICE, rfLAB, \nSelect Mode, Total Endurance, TSHARC, WiperLock and \nZENA are trademarks of Microchip Technology Incorporated \nin the U.S.A. and other countries.\nSQTP is a service mark of Microchip Technology Incorporated \nin the U.S.A.\nAll other trademarks mentioned herein are property of their \nrespective companies.\n\u00a9 2009, Microchip Technology Incorporated, Printed in the \nU.S.A., All Rights Reserved.\n Printed on recycled paper.\nNote the following details of the code protection feature on Microchip devices:\n\u2022 Microchip products meet the specification cont ained in their particular Microchip Data Sheet.\n\u2022 Microchip believes that its family of products is one of the mo st secure families of its kind on the market today, when used in the \nintended manner and under normal conditions.\n\u2022 There are dishonest and possibly illegal meth ods used to breach the code protection feature. All of these methods, to our \nknowledge, require using the Microchip products in a manner outside the operating specifications contained in Microchip\u2019s Data \nSheets. Most likely, the person doing so is engaged in theft of intellectual property.\n\u2022 Microchip is willing to work with the customer  who is concerned about the integrity of their code.\n\u2022 Neither Microchip nor any other semiconduc tor manufacturer can guarantee the security of their code. Code protection does not \nmean that we are guaranteeing the product as \u201cunbreakable.\u201d\nCode protection is constantly evolving. We at Microchip are committed to continuously improving the code protection features of our\nproducts. Attempts to break Microchip\u2019s code protection feature may be a violation of the Digital Millennium Copyright Act. If such acts\nallow unauthorized access to your software or other copyrighted work, you may have a right to sue for relief under that Act.\nMicrochip received ISO/TS-16949:2002 certification for its worldwide \nheadquarters, design and wafer fabrication facilities in Chandler and \nTempe, Arizona; Gresham, Oregon and design centers in California \nand India. The Company\u2019s quality system processes and procedures \nare for its PIC\n\u00ae MCUs and dsPIC\u00ae DSCs, KEELOQ\u00ae code hopping \ndevices, Serial EEPROMs, microperipherals, nonvolatile memory and \nanalog products. In addition, Microchip\u2019s quality system for the design \nand manufacture of development systems is ISO 9001:2000 certified.\n"
+  },
+  {
+   "page": 49,
+   "text": "DS22039D-page 50 \u00a9 2009 Microchip Technology Inc.\nAMERICAS\nCorporate Office\n2355 West Chandler Blvd.\nChandler, AZ  85224-6199\nTel:  480-792-7200  \nFax:  480-792-7277\nTechnical Support: \nhttp://support.microchip.com\nWeb Address: \nwww.microchip.com\nAtlanta\nDuluth, GA \nTel: 678-957-9614 \nFax: 678-957-1455\nBoston\nWestborough, MA  \nTel: 774-760-0087 \nFax: 774-760-0088\nChicago\nItasca, IL  \nTel: 630-285-0071 \nFax: 630-285-0075\nCleveland\nIndependence, OH \nTel: 216-447-0464 \nFax: 216-447-0643\nDallas\nAddison, TX \nTel: 972-818-7423  \nFax: 972-818-2924\nDetroit\nFarmington Hills, MI \nTel: 248-538-2250\nFax: 248-538-2260\nKokomo\nKokomo, IN \nTel: 765-864-8360\nFax: 765-864-8387\nLos Angeles\nMission Viejo, CA \nTel: 949-462-9523  \nFax: 949-462-9608\nSanta Clara\nSanta Clara, CA \nTel: 408-961-6444\nFax: 408-961-6445\nToronto\nMississauga, Ontario, \nCanada\nTel: 905-673-0699  \nFax:  905-673-6509\nASIA/PACIFIC\nAsia Pacific Office\nSuites 3707-14, 37th Floor\nTower 6, The Gateway\nHarbour City, Kowloon\nHong Kong\nTel: 852-2401-1200\nFax: 852-2401-3431\nAustralia - Sydney\nTel: 61-2-9868-6733\nFax: 61-2-9868-6755\nChina - Beijing\nTel: 86-10-8528-2100 \nFax: 86-10-8528-2104\nChina - Chengdu\nTel: 86-28-8665-5511\nFax: 86-28-8665-7889\nChina - Hong Kong SAR\nTel: 852-2401-1200  \nFax: 852-2401-3431\nChina - Nanjing\nTel: 86-25-8473-2460\nFax: 86-25-8473-2470\nChina - Qingdao\nTel: 86-532-8502-7355\nFax: 86-532-8502-7205\nChina - Shanghai\nTel: 86-21-5407-5533  \nFax: 86-21-5407-5066\nChina - Shenyang\nTel: 86-24-2334-2829\nFax: 86-24-2334-2393\nChina - Shenzhen\nTel: 86-755-8203-2660 \nFax: 86-755-8203-1760\nChina - Wuhan\nTel: 86-27-5980-5300\nFax: 86-27-5980-5118\nChina - Xiamen\nTel: 86-592-2388138 \nFax: 86-592-2388130\nChina - Xian\nTel: 86-29-8833-7252\nFax: 86-29-8833-7256\nChina - Zhuhai\nTel: 86-756-3210040 \nFax: 86-756-3210049\nASIA/PACIFIC\nIndia - Bangalore\nTel: 91-80-3090-4444 \nFax: 91-80-3090-4080\nIndia - New Delhi\nTel: 91-11-4160-8631\nFax: 91-11-4160-8632\nIndia - Pune\nTel: 91-20-2566-1512\nFax: 91-20-2566-1513\nJapan - Yokohama\nTel: 81-45-471- 6166  \nFax: 81-45-471-6122\nKorea - Daegu\nTel: 82-53-744-4301\nFax: 82-53-744-4302\nKorea - Seoul\nTel: 82-2-554-7200\nFax: 82-2-558-5932 or \n82-2-558-5934\nMalaysia - Kuala Lumpur\nTel: 60-3-6201-9857\nFax: 60-3-6201-9859\nMalaysia - Penang\nTel: 60-4-227-8870\nFax: 60-4-227-4068\nPhilippines - Manila\nTel: 63-2-634-9065\nFax: 63-2-634-9069\nSingapore\nTel:  65-6334-8870\nFax: 65-6334-8850\nTaiwan - Hsin Chu\nTel: 886-3-6578-300\nFax: 886-3-6578-370\nTaiwan - Kaohsiung\nTel: 886-7-536-4818\nFax: 886-7-536-4803\nTaiwan - Taipei\nTel: 886-2-2500-6610  \nFax: 886-2-2508-0102\nThailand - Bangkok\nTel: 66-2-694-1351\nFax: 66-2-694-1350\nEUROPE\nAustria - Wels\nTel: 43-7242-2244-39\nFax: 43-7242-2244-393\nDenmark - Copenhagen\nTel: 45-4450-2828 \nFax: 45-4485-2829\nFrance - Paris\nTel: 33-1-69-53-63-20  \nFax: 33-1-69-30-90-79\nGermany - Munich\nTel: 49-89-627-144-0 \nFax: 49-89-627-144-44\nItaly - Milan \nTel: 39-0331-742611  \nFax: 39-0331-466781\nNetherlands - Drunen\nTel: 31-416-690399 \nFax: 31-416-690340\nSpain - Madrid\nTel: 34-91-708-08-90\nFax: 34-91-708-08-91\nUK - Wokingham\nTel: 44-118-921-5869\nFax: 44-118-921-5820\nWORLDWIDE SALES AND SERVICE\n03/26/09"
+  }
+ ],
+ "schema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hwde datasheet extraction",
+  "type": "object",
+  "required": [
+   "mpn",
+   "pinout"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "mpn": {
+    "type": "string",
+    "minLength": 1
+   },
+   "lcsc": {
+    "type": "string"
+   },
+   "package": {
+    "type": "string"
+   },
+   "description": {
+    "type": "string"
+   },
+   "operating_temp_c": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "minItems": 2,
+    "maxItems": 2
+   },
+   "operating_temp_source": {
+    "type": "string"
+   },
+   "output_voltage": {
+    "type": "number",
+    "exclusiveMinimum": 0
+   },
+   "pinout": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pin",
+      "name",
+      "type"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1
+      },
+      "type": {
+       "type": "string",
+       "enum": [
+        "power_in",
+        "power_out",
+        "ground",
+        "input",
+        "output",
+        "bidirectional",
+        "passive",
+        "analog",
+        "clock",
+        "nc",
+        "open_collector",
+        "tristate",
+        "unspecified"
+       ]
+      },
+      "notes": {
+       "type": "string"
+      },
+      "self_driven": {
+       "type": "boolean"
+      },
+      "internal_v": {
+       "type": "number"
+      },
+      "supply": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "decoupling": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "value": {
+       "type": "string",
+       "minLength": 1
+      },
+      "placement": {
+       "type": "string"
+      },
+      "notes": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "land_pattern": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "pad_count"
+    ],
+    "properties": {
+     "package": {
+      "type": "string"
+     },
+     "pad_count": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "pitch_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "pitches_mm": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "pads",
+        "pitch_mm"
+       ],
+       "properties": {
+        "pads": {
+         "oneOf": [
+          {
+           "type": "string",
+           "minLength": 1
+          },
+          {
+           "type": "array",
+           "minItems": 2,
+           "items": {
+            "type": "string"
+           }
+          }
+         ]
+        },
+        "pitch_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      }
+     },
+     "pads": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "number",
+        "at_mm"
+       ],
+       "properties": {
+        "number": {
+         "type": "string",
+         "minLength": 1
+        },
+        "at_mm": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "size_mm": {
+         "type": "array",
+         "items": {
+          "oneOf": [
+           {
+            "type": "number",
+            "minimum": 0
+           },
+           {
+            "type": "array",
+            "items": {
+             "type": "number",
+             "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "source": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "pads_source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     },
+     "numbering": {
+      "enum": [
+       "ccw_top"
+      ]
+     },
+     "pad_size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "row_spacing_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "gap_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_length_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_width_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "drill_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "annulus_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "courtyard_excess_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "courtyard_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "wire_entry_local": {
+      "type": "string",
+      "enum": [
+       "+X",
+       "-X",
+       "+Y",
+       "-Y"
+      ],
+      "description": "connector wire/cable entry direction in footprint-local coords (KiCad y down)"
+     },
+     "pin1": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]{0,7}$",
+      "description": "pad or ball name that is pin 1 (default '1'; 'A1' on a ball grid, even when that ball is depopulated). A name, not a description: put where pin 1 is in notes"
+     },
+     "notes": {
+      "type": "string"
+     }
+    }
+   },
+   "exposed_pad": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "present": {
+      "type": "boolean"
+     },
+     "connect_to": {
+      "type": "string"
+     },
+     "thermal_vias": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     }
+    },
+    "required": [
+     "present"
+    ]
+   },
+   "mechanical": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "pins": {
+      "type": "array",
+      "description": "THT leads: which pads they go through and their cross-section",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "pads": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "pad numbers (default: every numbered plated hole)"
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "the drawing's recommended finished hole"
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "entry": {
+      "type": "object",
+      "description": "a horizontal connector's mating end, read by check_mating for its mouth direction (#952)",
+      "additionalProperties": false,
+      "required": [
+       "contacts_at"
+      ],
+      "properties": {
+       "contacts_at": {
+        "enum": [
+         "back",
+         "mouth"
+        ],
+        "description": "which end of the housing the contact tails (the signal pads) are at, from the drawing: back (most connectors) or mouth (Molex 104031 inner-lead microSD, many push-push card sockets)"
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "posts": {
+      "type": "array",
+      "description": "locating posts / bosses / snap pegs that need their own (usually unplated) holes",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "count"
+       ],
+       "properties": {
+        "count": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "overhang_mm"
+      ],
+      "description": "where the drawing puts the PCB edge",
+      "properties": {
+       "overhang_mm": {
+        "type": "number",
+        "description": "how far the body's front stands past the PCB edge line (negative: set back behind it)"
+       },
+       "tol_mm": {
+        "type": "number",
+        "minimum": 0
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     }
+    }
+   },
+   "layout_notes": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "abs_max": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "param",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "param": {
+       "type": "string"
+      },
+      "value": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "unit": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_ratings": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "voltage",
+        "current",
+        "power"
+       ]
+      },
+      "level": {
+       "type": "string",
+       "enum": [
+        "abs_max",
+        "recommended"
+       ]
+      },
+      "min": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "max": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "ref": {
+       "type": "string"
+      },
+      "source": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_requirements": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "id",
+      "pin",
+      "to",
+      "kinds",
+      "source"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "minLength": 1
+      },
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "to": {
+       "type": "string",
+       "minLength": 1
+      },
+      "kinds": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string",
+        "enum": [
+         "C",
+         "L",
+         "R"
+        ]
+       }
+      },
+      "value": {
+       "type": "string"
+      },
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      },
+      "when": {
+       "type": "string",
+       "enum": [
+        "connected"
+       ]
+      },
+      "source": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "source_pdf": {
+    "type": "string"
+   },
+   "layout_implications": {
+    "type": "object"
+   }
+  }
+ },
+ "template": {
+  "mpn": "",
+  "lcsc": "",
+  "package": "",
+  "pinout": [
+   {
+    "pin": "1",
+    "name": "",
+    "type": "unspecified"
+   }
+  ],
+  "decoupling": [],
+  "pin_requirements": [],
+  "land_pattern": {
+   "pad_count": 0
+  },
+  "layout_notes": [],
+  "abs_max": []
+ },
+ "note": "Fill the template from text_by_page and the PDF pages, then re-run with --validate. Pages without schema-relevant keywords are stubs {page, first_line, chars} - read those PDF pages directly if needed, or re-run with --full-text. If text_chars is ~0 the PDF is image-only; read the rendered pages directly (--render DIR writes them as PNGs, OCR'd when tesseract is installed). Read the mechanical drawing into `mechanical` (pin and post cross-sections, where the PCB edge falls) for check_connector_fit, and for a side-entry connector which end the contact tails are at (mechanical.entry.contacts_at) for check_mating.",
+ "rendered": {
+  "renderer": "/usr/bin/pdftoppm",
+  "ocr": "/usr/bin/tesseract",
+  "dir": "parts/C144198.pages",
+  "rendered": [
+   {
+    "page": 1,
+    "why": "image_only",
+    "png": "parts/C144198.pages/page-002.png",
+    "ocr_chars": 66
+   },
+   {
+    "page": 5,
+    "why": "image_only",
+    "png": "parts/C144198.pages/page-006.png",
+    "ocr_chars": 66
+   },
+   {
+    "page": 11,
+    "why": "image_only",
+    "png": "parts/C144198.pages/page-012.png",
+    "ocr_chars": 68
+   },
+   {
+    "page": 13,
+    "why": "image_only",
+    "png": "parts/C144198.pages/page-014.png",
+    "ocr_chars": 67
+   },
+   {
+    "page": 17,
+    "why": "image_only",
+    "png": "parts/C144198.pages/page-018.png",
+    "ocr_chars": 67
+   },
+   {
+    "page": 21,
+    "why": "image_only",
+    "png": "parts/C144198.pages/page-022.png",
+    "ocr_chars": 67
+   },
+   {
+    "page": 31,
+    "why": "image_only",
+    "png": "parts/C144198.pages/page-032.png",
+    "ocr_chars": 156
+   },
+   {
+    "page": 39,
+    "why": "image_only",
+    "png": "parts/C144198.pages/page-040.png",
+    "ocr_chars": 67
+   },
+   {
+    "page": 41,
+    "why": "image_only",
+    "png": "parts/C144198.pages/page-042.png",
+    "ocr_chars": 67
+   },
+   {
+    "page": 44,
+    "why": "drawing",
+    "png": "parts/C144198.pages/page-045.png"
+   },
+   {
+    "page": 45,
+    "why": "image_only",
+    "png": "parts/C144198.pages/page-046.png",
+    "ocr_chars": 67
+   },
+   {
+    "page": 47,
+    "why": "image_only",
+    "png": "parts/C144198.pages/page-048.png",
+    "ocr_chars": 67
+   }
+  ],
+  "pages": [
+   {
+    "page": 0,
+    "why": "keyword",
+    "words": [
+     "footprint"
+    ],
+    "render": false
+   },
+   {
+    "page": 1,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 5,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 11,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 13,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 17,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 21,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 31,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 39,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 41,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 44,
+    "why": "drawing",
+    "words": [
+     "package outline",
+     "outline drawing",
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 45,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 47,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   }
+  ],
+  "note": "Rendered the 1 page naming a land pattern or a package drawing; listed, not rendered, the 1 page with only a general word (panel, hole, dimension, mounting, drawing, footprint): --render-all renders those too. --part SOT-23: no drawing page names it, so none was dropped; try the package code the drawing pages use (TI's DBV0005A, say)."
+ }
+}

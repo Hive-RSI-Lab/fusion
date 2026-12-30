@@ -1,0 +1,145 @@
+{
+ "mpn": "BAV99,215",
+ "lcsc": "C2500",
+ "package": "SOT23",
+ "description": "Nexperia BAV99 high-speed switching diode, dual series pair, SOT23 (TO-236AB)",
+ "source_pdf": "parts/datasheets/C2500.pdf",
+ "operating_temp_c": [
+  -65,
+  150
+ ],
+ "operating_temp_source": "p3 Table 5: Tamb -65 to 150 C, Tj max 150 C",
+ "pinout": [
+  {
+   "pin": "1",
+   "name": "A1",
+   "type": "passive",
+   "notes": "anode of diode 1 (p2 Table 2)"
+  },
+  {
+   "pin": "2",
+   "name": "K2",
+   "type": "passive",
+   "notes": "cathode of diode 2 (p2 Table 2)"
+  },
+  {
+   "pin": "3",
+   "name": "K1/A2",
+   "type": "passive",
+   "notes": "cathode of diode 1 and anode of diode 2, the series midpoint (p2 Table 2)"
+  }
+ ],
+ "land_pattern": {
+  "package": "SOT23",
+  "pad_count": 3,
+  "pitch_mm": 1.9,
+  "pitches_mm": [
+   {
+    "pads": [
+     "1",
+     "2"
+    ],
+    "pitch_mm": 1.9
+   }
+  ],
+  "row_spacing_mm": 2.0,
+  "pin1": "1",
+  "pads_source": "BAV99 p7 Fig. 8 (reflow soldering footprint): pins 1 and 2 on one row 1.9 apart, pin 3 on the opposite row centred between them, rows 2.0 apart",
+  "notes": "Reflow footprint labels (3x each): 0.5, 0.6, 0.6, 0.7 and overall 1, outer 3.3/2.9, 3 high. The page names no separate land/resist/paste for these numbers, so pad_size_mm is not set (see OPEN). Body 2.8-3.0 x 1.2-1.4 (p6 package outline). No courtyard stated."
+ },
+ "exposed_pad": {
+  "present": false
+ },
+ "layout_notes": [
+  "Reflow footprint p7 Fig. 8; wave footprint p7 Fig. 9 (lands 1.2 x 1.4, 2.6 row-to-row) is for wave soldering only."
+ ],
+ "abs_max": [
+  {
+   "param": "VR reverse voltage, per diode",
+   "value": 100,
+   "unit": "V"
+  },
+  {
+   "param": "VRRM repetitive peak reverse voltage",
+   "value": 100,
+   "unit": "V"
+  },
+  {
+   "param": "IF forward current, single diode loaded",
+   "value": 215,
+   "unit": "mA"
+  },
+  {
+   "param": "IF forward current, double diode loaded",
+   "value": 125,
+   "unit": "mA"
+  },
+  {
+   "param": "IFRM repetitive peak forward current",
+   "value": 500,
+   "unit": "mA"
+  },
+  {
+   "param": "IFSM non-repetitive peak forward current tp=1 us",
+   "value": 4,
+   "unit": "A"
+  },
+  {
+   "param": "IFSM tp=1 ms",
+   "value": 1,
+   "unit": "A"
+  },
+  {
+   "param": "IFSM tp=1 s",
+   "value": 0.5,
+   "unit": "A"
+  },
+  {
+   "param": "Ptot total power dissipation per device, Tamb<=25 C, FR4 standard footprint",
+   "value": 250,
+   "unit": "mW"
+  },
+  {
+   "param": "Junction temperature",
+   "value": 150,
+   "unit": "C"
+  },
+  {
+   "param": "Storage temperature",
+   "value": "-65 to +150",
+   "unit": "C"
+  }
+ ],
+ "pin_ratings": [
+  {
+   "pins": [
+    "K1/A2"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "max": 100,
+   "ref": "A1",
+   "source": "p3 Table 5 VR 100 V (diode 1: cathode K1 against anode A1, reverse direction)"
+  },
+  {
+   "pins": [
+    "K2"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "max": 100,
+   "ref": "K1/A2",
+   "source": "p3 Table 5 VR 100 V (diode 2: cathode K2 against anode A2, reverse direction)"
+  },
+  {
+   "pins": [
+    "A1",
+    "K2"
+   ],
+   "kind": "current",
+   "level": "abs_max",
+   "max": 0.125,
+   "source": "p3 Table 5 IF 125 mA, both diodes loaded (215 mA with one diode loaded)"
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "script": "sim_run",
+ "status": "pass",
+ "board": "primary",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "input": "sim/primary",
+ "engine": {
+  "dll": "~/tools/hive-tools/kicad-10.0.6/lib/libngspice.so",
+  "ngspice_version": 45
+ },
+ "timeout_s": 60.0,
+ "testbenches": [
+  {
+   "name": "input_caps",
+   "cir": "sim/primary/input_caps.cir",
+   "bounds": 7,
+   "elapsed_s": 1.247,
+   "measures": {
+    "ie_a": 1.10969,
+    "ip_a": 1.68129,
+    "ie_b": 1.47063,
+    "ip_b": 2.28167,
+    "vin_pp_a": 0.004433803,
+    "vin_pp_b": 0.006684947,
+    "vin_spike_b": 48.54409
+   },
+   "status": "pass"
+  },
+  {
+   "name": "primary_bank",
+   "cir": "sim/primary/primary_bank.cir",
+   "bounds": 7,
+   "elapsed_s": 2.341,
+   "measures": {
+    "p1": 904.033,
+    "p2": 895.7852,
+    "p3": 891.2262,
+    "p4": 875.7478,
+    "ratio_100u": 1.01437,
+    "ratio_280u": 1.00512,
+    "ratio_10u": 0.982633,
+    "icb_rms_100u": 29.3506,
+    "icb_rms_10u": 29.0598,
+    "vcb_pp_100u": 4.600438,
+    "vcb_pp_10u": 42.077,
+    "ilm_dc_cap": 0.009525694,
+    "ilm_dc_nocap": 19.53494,
+    "ilm_pk_cap": 2.549787,
+    "fres_khz": 9.18879,
+    "fres_lo_khz": 11.2539
+   },
+   "status": "pass"
+  },
+  {
+   "name": "primary_bus",
+   "cir": "sim/primary/primary_bus.cir",
+   "bounds": 7,
+   "elapsed_s": 1.819,
+   "measures": {
+    "i_elec_each": 1.13856,
+    "i_poly_each": 1.20901,
+    "i_cer_each": 1.74876,
+    "i_l2_avg": 26.79091,
+    "bus_pp": 0.033431,
+    "bus_spike": 36.17256,
+    "icb_rms": 29.3856,
+    "ish_pk": 38.76836,
+    "p_load": 899.8377,
+    "p_in": 943.0401
+   },
+   "status": "pass"
+  },
+  {
+   "name": "primary_bus_lag",
+   "cir": "sim/primary/primary_bus_lag.cir",
+   "bounds": 7,
+   "elapsed_s": 1.936,
+   "measures": {
+    "i_elec_each": 1.82413,
+    "i_poly_each": 1.95247,
+    "i_cer_each": 2.51813,
+    "i_l2_avg": 20.09841,
+    "bus_pp": 0.04444776,
+    "bus_spike": 36.58035,
+    "icb_rms": 29.4853,
+    "ish_pk": 40.11319,
+    "p_load": 662.0944,
+    "p_in": 707.4641
+   },
+   "status": "pass"
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T12:26:03+00:00",
+ "input_digest": "dir_text:938e1ec0a20238d5f0e73bb9e68bc1718027a3d735b5c018f7e29b6878cd39ea"
+}

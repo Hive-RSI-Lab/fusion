@@ -1,0 +1,58 @@
+{
+ "script": "check_cap_load",
+ "status": "pass",
+ "board": "controller.kicad_pcb",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "checked": [
+  {
+   "netlist": "kicad/controller.net",
+   "opamps": [
+    "U16",
+    "U20",
+    "U8"
+   ],
+   "outputs": [
+    {
+     "ref": "U8",
+     "pin": "1",
+     "output": "OUTA",
+     "net": "/HV_MON_L",
+     "load_net": "/HV_MON_ADC",
+     "cl_f": 1e-08,
+     "load": [
+      "C27 10 nF"
+     ],
+     "riso_ohm": 1000.0,
+     "riso_ref": "R26",
+     "noise_gain": 2.5,
+     "noise_gain_from": "1 + R23/R22"
+    },
+    {
+     "ref": "U8",
+     "pin": "7",
+     "output": "OUTB",
+     "net": "/I_MON_L",
+     "load_net": "/I_MON_ADC",
+     "cl_f": 1e-08,
+     "load": [
+      "C33 10 nF"
+     ],
+     "riso_ohm": 1000.0,
+     "riso_ref": "R33",
+     "noise_gain": 2.5,
+     "noise_gain_from": "1 + R30/R29"
+    }
+   ]
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T07:19:44+00:00",
+ "input": "kicad/controller.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:96a54585ea8123d3d4c0fcec52e85e29e2d9881ab1a6ddf1cd34df36178d0198"
+}

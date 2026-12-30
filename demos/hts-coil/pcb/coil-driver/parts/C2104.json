@@ -1,0 +1,92 @@
+{
+  "mpn": "BZT52C15",
+  "lcsc": "C2104",
+  "package": "SOD-123",
+  "description": "JSCJ BZT52C15 15 V zener diode, SOD-123",
+  "source_pdf": "parts/datasheets/C2104.pdf",
+  "operating_temp_c": [
+    -55,
+    150
+  ],
+  "operating_temp_source": "p1 Maximum Ratings: TJ,TSTG -55 to +150 C",
+  "pinout": [
+    {
+      "pin": "1",
+      "name": "K",
+      "type": "passive",
+      "notes": "cathode, the banded end (JSCJ BZT52C2V4-BZT52C43 Rev 2.1 p1). The PDF gives no pad numbers. Pad number from the board: the footprint silk draws the band at pad 1, and the symbol has K on 1."
+    },
+    {
+      "pin": "2",
+      "name": "A",
+      "type": "passive",
+      "notes": "anode, the unbanded end. The PDF gives no pad numbers. Pad number from the board: the footprint silk draws the band at pad 1, and the symbol has K on 1."
+    }
+  ],
+  "land_pattern": {
+    "package": "SOD-123",
+    "pad_count": 2,
+    "gap_mm": 2.44,
+    "pad_length_mm": 0.8,
+    "pads_source": "JSCJ Rev 2.1 p4 SOD-123 Suggested Pad Layout (image): 3.24 centre to centre, pad 0.8 along the line; pad height label not legible, so pad_width_mm is not set; note says the layout is for reference only, tolerance +-0.05",
+    "notes": "Package p4: body D 1.5-1.7, E 2.6-2.8, E1 (over leads) 3.55-3.85."
+  },
+  "exposed_pad": {
+    "present": false
+  },
+  "layout_notes": [],
+  "abs_max": [
+    {
+      "param": "Zener voltage VZ at IZT=5 mA (BZT52C15)",
+      "value": "13.8 to 15.6",
+      "unit": "V"
+    },
+    {
+      "param": "Reverse current IR (BZT52C15) at VR=10.5 V",
+      "value": "0.1 max",
+      "unit": "uA"
+    },
+    {
+      "param": "Forward voltage VF at IF=10 mA",
+      "value": 0.9,
+      "unit": "V"
+    },
+    {
+      "param": "PD power dissipation",
+      "value": 500,
+      "unit": "mW"
+    },
+    {
+      "param": "RthJA",
+      "value": 250,
+      "unit": "C/W"
+    },
+    {
+      "param": "Operating and storage junction temperature",
+      "value": "-55 to +150",
+      "unit": "C"
+    }
+  ],
+  "pin_ratings": [
+    {
+      "pins": [
+        "K"
+      ],
+      "kind": "power",
+      "level": "abs_max",
+      "max": 0.5,
+      "ref": "A",
+      "source": "p1 Maximum Ratings: PD 500 mW (Note 1: ceramic PCB per Features; RthJA 250 C/W)"
+    },
+    {
+      "pins": [
+        "K"
+      ],
+      "kind": "voltage",
+      "level": "recommended",
+      "max": 13.8,
+      "ref": "A",
+      "source": "p2 electrical table: VZ min 13.8 V at 5 mA, so the zener stays off below this. A limit for staying off, not a maker's voltage rating"
+    }
+  ]
+}

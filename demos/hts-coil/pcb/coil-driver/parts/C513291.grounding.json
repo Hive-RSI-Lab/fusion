@@ -1,0 +1,885 @@
+{
+ "script": "datasheet_extract",
+ "status": "extracted",
+ "source_pdf": "parts/datasheets/C513291.pdf",
+ "lcsc": "C513291",
+ "n_pages": 24,
+ "text_chars": 38816,
+ "pages_trimmed": 8,
+ "text_by_page": [
+  {
+   "page": 0,
+   "first_line": "74LVC1G123",
+   "chars": 2178
+  },
+  {
+   "page": 1,
+   "text": "Nexperia 74LVC1G123\nSingle retriggerable monostable multivibrator; Schmitt trigger inputs\n3.  Ordering information\nTable 1. Ordering information\nPackageType number\nTemperature range Name Description Version\n74LVC1G123DP -40 \u00b0C to +125 \u00b0C TSSOP8 plastic thin shrink small outline package; 8 leads;\nbody width 3 mm; lead length 0.5 mm\nSOT505-2\n74LVC1G123DC -40 \u00b0C to +125 \u00b0C VSSOP8 plastic very thin shrink small outline package;\n8 leads; body width 2.3 mm\nSOT765-1\n74LVC1G123GT -40 \u00b0C to +125 \u00b0C XSON8 plastic extremely thin small outline package;\nno leads; 8 terminals; body 1 \u00d7 1.95 \u00d7 0.5 mm\nSOT833-1\n74LVC1G123GN -40 \u00b0C to +125 \u00b0C XSON8 extremely thin small outline package; no leads;\n8 terminals; body 1.2 \u00d7 1.0 \u00d7 0.35 mm\nSOT1116\n74LVC1G123GS -40 \u00b0C to +125 \u00b0C XSON8 extremely thin small outline package; no leads;\n8 terminals; body 1.35 \u00d7 1.0 \u00d7 0.35 mm\nSOT1203\n4.  Marking\nTable 2. Marking codes\nType number Marking code[1]\n74LVC1G123DP Y3\n74LVC1G123DC Y3\n74LVC1G123GT Y3\n74LVC1G123GN Y3\n74LVC1G123GS Y3\n[1] The pin 1 indicator is located on the lower left corner of the device, below the marking code.\n5.  Functional diagram\nQ\nREXT/CEXT\nCEXT\nQ\nR\n6\nA\nB\nCLR\n7\n5\n1\n2\n3\naaa-001871\nFig. 1. Logic symbol\n74LVC1G123 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 8 \u2014 14 August 2023 2 / 24"
+  },
+  {
+   "page": 2,
+   "text": "Nexperia 74LVC1G123\nSingle retriggerable monostable multivibrator; Schmitt trigger inputs\naaa-001872\nA\nR\nR\nCL\nCL\nVCC\nVCC\nCL\nB\nQ\nVCC\nCL\nCL\nRR\nCLR\nREXT/CEXT\nCEXT\nFig. 2. Logic diagram\n6.  Pinning information\n6.1.  Pinning\n74LVC1G123\nA VCC\nB REXT/CEXT\nCLR CEXT\nGND Q\naaa-001873\n1\n2\n3\n4\n6\n5\n8\n7\nFig. 3. Pin configuration SOT505-2 (TSSOP8) and\nSOT765-1 (VSSOP8)\n74LVC1G123\nCEXT\nREXT/CEXT\nVCC\nQ\nCLR\nB\nA\nGND\naaa-001874\n3 6\n2 7\n1 8\n4 5\nTransparent top view\nFig. 4. Pin configuration SOT833-1, SOT1116 and\nSOT1203 (XSON8)\n74LVC1G123 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 8 \u2014 14 August 2023 3 / 24"
+  },
+  {
+   "page": 3,
+   "text": "Nexperia 74LVC1G123\nSingle retriggerable monostable multivibrator; Schmitt trigger inputs\n6.2.  Pin description\nTable 3. Pin description\nSymbol Pin Description\nA 1 negative-edge triggered input\nB 2 positive-edge triggered input\nCLR 3 direct reset LOW and positive-edge triggered input\nGND 4 ground (0 V)\nQ 5 active HIGH output\nCEXT 6 external capacitor connection\nREXT/CEXT 7 external resistor and capacitor connection\nVCC 8 supply voltage\n7.  Functional description\nTable 4. Function table\nH = HIGH voltage level; L = LOW voltage level; X = don\u2019t care; \u2191 = LOW-to-HIGH transition; \u2193 = HIGH-to-LOW transition;\n = one HIGH level output pulse.\nInput Output\nCLR A B Q\nL X X L\nX H X L[1]\nX X L L[1]\nH L \u2191\nH \u2193 H\n\u2191 L H\n[1] If the monostable was triggered before this condition was established, the pulse continues as programmed.\n8.  Limiting values\nTable 5. Limiting values\nIn accordance with the Absolute Maximum Rating System (IEC 60134). Voltages are referenced to GND (ground = 0 V).\nSymbol Parameter Conditions Min Max Unit\nVCC supply voltage -0.5 +6.5 V\nVI input voltage [1] -0.5 +6.5 V\nActive mode [1] -0.5 VCC + 0.5 VVO output voltage\nPower-down mode; VCC = 0 V [1] -0.5 +6.5 V\nIIK input clamping current VI < 0 V -50 - mA\nIOK output clamping current VO < 0 V or VO > VCC - \u00b150 mA\nIO output current VO = 0 V to VCC - \u00b150 mA\nICC supply current - 100 mA\nIGND ground current -100 - mA\nTstg storage temperature -65 +150 \u00b0C\n74LVC1G123 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 8 \u2014 14 August 2023 4 / 24"
+  },
+  {
+   "page": 4,
+   "text": "Nexperia 74LVC1G123\nSingle retriggerable monostable multivibrator; Schmitt trigger inputs\nSymbol Parameter Conditions Min Max Unit\nPtot total power dissipation Tamb = -40 \u00b0C to +125 \u00b0C [2] - 250 mW\n[1] The input and output voltage ratings may be exceeded if the input and output current ratings are observed.\n[2] For SOT505-2 (TSSOP8) package: Ptot derates linearly with 4.6 mW/K above 96 \u00b0C.\nFor SOT765-1 (VSSOP8) package: Ptot derates linearly with 4.9 mW/K above 99 \u00b0C.\nFor SOT833-1 (XSON8) package: Ptot derates linearly with 3.1 mW/K above 68 \u00b0C.\nFor SOT1116 (XSON8) package: Ptot derates linearly with 4.2 mW/K above 90 \u00b0C.\nFor SOT1203 (XSON8) package: Ptot derates linearly with 3.6 mW/K above 81 \u00b0C.\n9.  Recommended operating conditions\nTable 6. Operating conditions\nSymbol Parameter Conditions Min Max Unit\nVCC supply voltage 1.65 5.5 V\nVI input voltage 0 5.5 V\nActive mode 0 VCC VVO output voltage\nPower-down mode; VCC = 0 V 0 5.5 V\nTamb ambient temperature -40 +125 \u00b0C\n\u0394t/\u0394V input transition rise and fall rate VCC = 1.65 V to 5.5 V - 1 ms/V\n10.  Static characteristics\nTable 7. Static characteristics\nAt recommended operating conditions; voltages are referenced to GND (ground = 0 V).\nSymbol Parameter Conditions Min Typ[1] Max Unit\nTamb = -40 \u00b0C to +85 \u00b0C\nVI = VT+ or VT-\nIO = -100 \u03bcA; VCC = 1.65 V to 5.5 V VCC - 0.1 - - V\nIO = -4 mA; VCC = 1.65 V 1.2 - - V\nIO = -8 mA; VCC = 2.3 V 1.9 - - V\nIO = -12 mA; VCC = 2.7 V 2.2 - - V\nIO = -24 mA; VCC = 3.0 V 2.4 - - V\nVOH HIGH-level\noutput voltage\nIO = -32 mA; VCC = 4.5 V 3.8 - - V\nVI = VT+ or VT-\nIO = 100 \u03bcA; VCC = 1.65 V to 5.5 V - - 0.1 V\nIO = 4 mA; VCC = 1.65 V - - 0.45 V\nIO = 8 mA; VCC = 2.3 V - - 0.3 V\nIO = 12 mA; VCC = 2.7 V - - 0.4 V\nIO = 24 mA; VCC = 3.0 V - - 0.55 V\nVOL LOW-level\noutput voltage\nIO = 32 mA; VCC = 4.5 V - - 0.55 V\nII input leakage\ncurrent\nVI = 5.5 V or GND; VCC = 0 V to 5.5 V - - \u00b12 \u03bcA\nIOFF power-off\nleakage current\nVI or VO = 5.5 V; VCC = 0 V - - \u00b12 \u03bcA\n74LVC1G123 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 8 \u2014 14 August 2023 5 / 24"
+  },
+  {
+   "page": 5,
+   "first_line": "Nexperia 74LVC1G123",
+   "chars": 1579
+  },
+  {
+   "page": 6,
+   "first_line": "Nexperia 74LVC1G123",
+   "chars": 1468
+  },
+  {
+   "page": 7,
+   "first_line": "Nexperia 74LVC1G123",
+   "chars": 1995
+  },
+  {
+   "page": 8,
+   "first_line": "Nexperia 74LVC1G123",
+   "chars": 1536
+  },
+  {
+   "page": 9,
+   "text": "Nexperia 74LVC1G123\nSingle retriggerable monostable multivibrator; Schmitt trigger inputs\n-40 \u00b0C to +85 \u00b0C -40 \u00b0C to +125 \u00b0CSymbol Parameter Conditions\nMin Typ[1] Max Min Max\nUnit\nA, B; see Fig. 7\nCEXT = 100 pF; REXT = 5 k\u03a9\nVCC = 1.65 V to 1.95 V - 174 - - - ns\nVCC = 2.3 V to 2.7 V - 59 - - - ns\nCEXT = 100 pF; REXT = 1 k\u03a9\nVCC = 3.0 V to 3.6 V - 32 - - - ns\nVCC = 4.5 V to 5.5 V - 20 - - - ns\nCEXT = 100 \u03bcF; REXT = 5 k\u03a9\nVCC = 1.65 V to 1.95 V - 14 - - - ms\nVCC = 2.3 V to 2.7 V - 10 - - - ms\nCEXT = 100 \u03bcF; REXT = 1 k\u03a9\nVCC = 3.0 V to 3.6 V - 10 - - - ms\ntrtrig retrigger time\nVCC = 4.5 V to 5.5 V - 8 - - - ms\nsee Fig. 11, Fig. 12 and Fig. 13\nVCC = 2.0 V 5 - - - - k\u03a9\nRext external\nresistance\nVCC \u2265 3.0 V 1 - - - - k\u03a9\nCext external\ncapacitance\nVCC = 5.0 V; see Fig. 11, Fig. 12 and Fig. 13 - - - - - pF\nVI = GND to VCC; CEXT = 0 pF;\nREXT = 5 k\u03a9\nVCC = 1.8 V - 35 - - - pF\nVCC = 2.5 V - 35 - - - pF\nREXT = 1 k\u03a9\nVCC = 3.3 V - 27 - - - pF\nCPD power\ndissipation\ncapacitance\nVCC = 5.0 V - 29 - - - pF\n[1] Typical values are measured at Tamb = 25 \u00b0C and VCC = 1.8 V, 2.5 V, 3.3 V and 5.0 V respectively.\n[2] tpd is the same as tPHL and tPLH\n[3] For other REXT and CEXT combinations see Fig. 11, Fig. 12 and Fig. 13. If CEXT > 10 nF, the next formula is valid.\ntW = K x REXT x CEXT, where:\ntW = typical output pulse width in ns;\nREXT = external resistor in k\u03a9;\nCEXT = external capacitor in pF;\nK = constant = 1; see Fig. 14 for typical \"K\" factor as function of VCC.\n74LVC1G123 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 8 \u2014 14 August 2023 10 / 24"
+  },
+  {
+   "page": 10,
+   "first_line": "Nexperia 74LVC1G123",
+   "chars": 827
+  },
+  {
+   "page": 11,
+   "first_line": "Nexperia 74LVC1G123",
+   "chars": 606
+  },
+  {
+   "page": 12,
+   "text": "Nexperia 74LVC1G123\nSingle retriggerable monostable multivibrator; Schmitt trigger inputs\naaa-001882\nVCC\nREXT\nCEXT\nto CEXT\n(pin 6)\nto REXT/CEXT\n(pin 7)\nFig. 10. Timing component connections\n109\ntW\n(ns)\n10\naaa-000298\n102\n103\n104\n105\n106\n107\n108\nCEXT (pF)\n1 10610510410 103102\n(1)\n(2)\n(3)\n(4)\nVCC = 1.8 V; Tamb = 25 \u00b0C.\n(1) REXT = 200 k\u03a9\n(2) REXT = 100 k\u03a9\n(3) REXT = 10 k\u03a9\n(4) REXT = 5 k\u03a9\nFig. 11. Typical output pulse width as a function of the\nexternal capacitor value\n109\ntW\n(ns)\n10\naaa-000299\n102\n103\n104\n105\n106\n107\n108\nCEXT (pF)\n1 10610510410 103102\n(1)\n(2)\n(3)\n(4)\n(5)\nVCC = 3.3 V; Tamb = 25 \u00b0C.\n(1) REXT = 200 k\u03a9\n(2) REXT = 100 k\u03a9\n(3) REXT = 10 k\u03a9\n(4) REXT = 5 k\u03a9\n(5) REXT = 1 k\u03a9\nFig. 12. Typical output pulse width as a function of the\nexternal capacitor value\n74LVC1G123 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 8 \u2014 14 August 2023 13 / 24"
+  },
+  {
+   "page": 13,
+   "text": "Nexperia 74LVC1G123\nSingle retriggerable monostable multivibrator; Schmitt trigger inputs\n109\ntW\n(ns)\n10\naaa-000300\n102\n103\n104\n105\n106\n107\n108\nCEXT (pF)\n1 10610510410 103102\n(1)\n(2)\n(3)\n(4)\n(5)\nVCC = 5.0 V; Tamb = 25 \u00b0C.\n(1) REXT = 200 k\u03a9\n(2) REXT = 100 k\u03a9\n(3) REXT = 10 k\u03a9\n(4) REXT = 5 k\u03a9\n(5) REXT = 1 k\u03a9\nFig. 13. Typical output pulse width as a function of the\nexternal capacitor value\naaa-000301\n(2)\n(3)\nVCC (V)\n0 642\n1.0\n0.9\n1.1\n1.2\n'K'\nfactor\n0.8\n(1)\nREXT = 10 k\u03a9; Tamb = 25 \u00b0C.\n(1) CEXT = 1000 pF\n(2) CEXT = 0.01 \u03bcF\n(3) CEXT = 0.1 \u03bcF\nFig. 14. Typical \u2018K\u2019 factor as function of VCC\naaa-001943\nVCC (V)\n1.5 5.54.52.5 3.5\n(1)\n(2)\n(3)\n(4)\n1\n10-1\n10\ntrtrig\n(\u00b5s)\n10-2\n10-3\nTamb = 25 \u00b0C.\n(1) CEXT = 0.01 \u03bcF\n(2) CEXT = 1000 pF\n(3) CEXT = 100 pF\n(4) CEXT = 10 pF\nFig. 15. Minimum retrigger time as function of the supply voltage\n74LVC1G123 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 8 \u2014 14 August 2023 14 / 24"
+  },
+  {
+   "page": 14,
+   "text": "Nexperia 74LVC1G123\nSingle retriggerable monostable multivibrator; Schmitt trigger inputs\naaa-000303\n1.15\n1.25\n1.05\n1.35\n1.45\n'K'\nfactor\n0.95\nCEXT (pF)\n102 106105103 104\n(1)\n(2)\n(3)\n(4)\nREXT = 10 k\u03a9; Tamb = 25 \u00b0C.\n(1) VCC = 1.8 V\n(2) VCC = 2.5 V\n(3) VCC = 3.3 V\n(4) VCC = 5.0 V\nFig. 16. Typical \u2018K\u2019 factor as function of CEXT\n74LVC1G123 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 8 \u2014 14 August 2023 15 / 24"
+  },
+  {
+   "page": 15,
+   "first_line": "Nexperia 74LVC1G123",
+   "chars": 1268
+  },
+  {
+   "page": 16,
+   "text": "Nexperia 74LVC1G123\nSingle retriggerable monostable multivibrator; Schmitt trigger inputs\n12.  Package outline\nUNIT A1 \nA \nmax. A2 A3 bp L HE Lp w y v c e D(1) E(1) Z(1) \u03b8 \n REFERENCES OUTLINE \nVERSION \nEUROPEAN \nPROJECTION ISSUE DATE \n IEC  JEDEC  JEITA \nmm 0.15 \n0.00 \n0.95 \n0.75 \n0.38 \n0.22 \n0.18 \n0.08 \n3.1 \n2.9 \n3.1 \n2.9 0.65 4.1 \n3.9 \n0.70 \n0.35 \n8\u00b0 \n0\u00b0 0.13 0.1 0.2 0.5 \nDIMENSIONS (mm are the original dimensions) \nNote \n1. Plastic or metal protrusions of 0.15 mm maximum per side are not included. \n0.47 \n0.33 \n SOT505-2 - - -  02-01-16 \nw M bp \nD \nZ \ne \n0.25 \n1 4 \n8 5 \n\u03b8 \nA2 \nA1 \nLp \n(A3) \ndetail X \nA \nL \nHE \nE \nc \nv M A \nX A \ny \n2.5 5 mm 0 \nscale \nTSSOP8: plastic thin shrink small outline package; 8 leads; body width 3 mm; lead length 0.5 mm SOT505-2 \n1.1 \npin 1 index \nFig. 18. Package outline SOT505-2 (TSSOP8)\n74LVC1G123 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 8 \u2014 14 August 2023 17 / 24"
+  },
+  {
+   "page": 17,
+   "text": "Nexperia 74LVC1G123\nSingle retriggerable monostable multivibrator; Schmitt trigger inputs\nReferencesOutline\nversion\nEuropean\nprojection Issue date\nIEC JEDEC JEITA\nSOT765-1 MO-187\nsot765-1_po\n07-06-02\n16-05-31\nUnit\nmm\nmax\nnom\nmin\n0.15 0.27 0.23 2.1\n0.5\n0.4\nA\nmax.\nDimensions (mm are the original dimensions)\nNote\n1. Plastic or metal protrusions of 0.15 mm maximum per side are not included.\n2. Plastic or metal protrusions of 0.25 mm maximum per side are not included.\nVSSOP8: plastic very thin shrink small outline package; 8 leads; body width 2.3 mm SOT765-1\nA1 A2\n0.85\nA3 bp c D(1) E(2) e HE L\n0.4\nLp Q v w\n1 0.12 0.10.2 0.08\ny Z(1)\n3.0 0.152.2 0.190.00 0.17 0.08 1.9 0.10.60 0\u00b0\n3.2 0.402.4 0.21 8\u00b0\n\u03b8\n0\nscale\n5 mm\ndetail X\nA\ny\ne\nX\nv A\nbp\nw\nD\nZ\n1 4\n8 5\n\u03b8\nA2\nA1\nQ\nLp\n(A3)\nA\nL\nHE\nE\nc\npin 1 index\nFig. 19. Package outline SOT765-1 (VSSOP8)\n74LVC1G123 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 8 \u2014 14 August 2023 18 / 24"
+  },
+  {
+   "page": 18,
+   "text": "Nexperia 74LVC1G123\nSingle retriggerable monostable multivibrator; Schmitt trigger inputs\nterminal 1 \nindex area\nREFERENCESOUTLINE \nVERSION\nEUROPEAN \nPROJECTION ISSUE DATE\nIEC JEDEC JEITA\nSOT833-1 - - -MO-252- - -\nSOT833-1\n07-11-14 \n07-12-07\nDIMENSIONS (mm are the original dimensions)\nXSON8: plastic extremely thin small outline package; no leads; 8 terminals; body 1 x 1.95 x 0.5 mm\nD\nE\ne1\ne\nA1\nb\nLL1\ne1 e1\n0 1 2 mm\nscale\nNotes \n1. Including plating thickness. \n2. Can be visible in some manufacturing processes.\nUNIT\nmm 0.25 \n0.17\n2.0 \n1.9\n0.35 \n0.27\nA1 \nmax b E\n1.05 \n0.95\nD e e1 L\n0.40 \n0.32\nL1\n0.50.6\nA(1) \nmax\n0.5 0.04\n1\n8\n2\n7\n3\n6\n4\n5\n8\u00d7 \n(2)\n4\u00d7 \n(2)\nA\nFig. 20. Package outline SOT833-1 (XSON8)\n74LVC1G123 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 8 \u2014 14 August 2023 19 / 24"
+  },
+  {
+   "page": 19,
+   "text": "Nexperia 74LVC1G123\nSingle retriggerable monostable multivibrator; Schmitt trigger inputs\nReferencesOutline \nversion\nEuropean \nprojection Issue date\nIEC JEDEC JEITA\nSOT1116    \nsot1116_po\n10-04-02 \n10-04-07\nUnit\nmm\nmax \nnom \nmin\n0.35 0.04 1.25 \n1.20 \n1.15\n1.05 \n1.00 \n0.95\n0.55 0.3\n0.40 \n0.35 \n0.32\nA(1)\nDimensions\nNote \n1. Including plating thickness. \n2. Visible depending upon used manufacturing technology.\nXSON8: extremely thin small outline package; no leads; \n8 terminals; body 1.2 x 1.0 x 0.35 mm SOT1116\nA1 b\n0.20 \n0.15 \n0.12\nD E e e1 L\n0.35 \n0.30 \n0.27\nL1\n0 0.5 1 mm\nscale\nterminal 1 \nindex area\nE\nD\n(4\u00d7)(2)\n(8\u00d7)(2)\nA1 A\ne1 e1 e1\ne\nLL1\nb\n4321\n5678\nFig. 21. Package outline SOT1116 (XSON8)\n74LVC1G123 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 8 \u2014 14 August 2023 20 / 24"
+  },
+  {
+   "page": 20,
+   "text": "Nexperia 74LVC1G123\nSingle retriggerable monostable multivibrator; Schmitt trigger inputs\nReferencesOutline \nversion\nEuropean \nprojection Issue date\nIEC JEDEC JEITA\nSOT1203    \nsot1203_po\n10-04-02 \n10-04-06\nUnit\nmm\nmax \nnom \nmin\n0.35 0.04 1.40 \n1.35 \n1.30\n1.05 \n1.00 \n0.95\n0.55 0.35\n0.40 \n0.35 \n0.32\nA(1)\nDimensions\nNote \n1. Including plating thickness. \n2. Visible depending upon used manufacturing technology.\nXSON8: extremely thin small outline package; no leads; \n8 terminals; body 1.35 x 1.0 x 0.35 mm SOT1203\nA1 b\n0.20 \n0.15 \n0.12\nD E e e1 L\n0.35 \n0.30 \n0.27\nL1\n0 0.5 1 mm\nscale\nterminal 1 \nindex area\nE\nD\n(4\u00d7)(2)\n(8\u00d7)(2)\nAA1\ne\nLL1\nb\ne1 e1 e1\n1\n8\n2\n7\n3\n6\n4\n5\nFig. 22. Package outline SOT1203 (XSON8)\n74LVC1G123 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 8 \u2014 14 August 2023 21 / 24"
+  },
+  {
+   "page": 21,
+   "text": "Nexperia 74LVC1G123\nSingle retriggerable monostable multivibrator; Schmitt trigger inputs\n13.  Abbreviations\nTable 12. Abbreviations\nAcronym Description\nCDM Charged Device Model\nCMOS Complementary Metal-Oxide Semiconductor\nDUT Device Under Test\nESD ElectroStatic Discharge\nHBM Human Body Model\nTTL Transistor-Transistor Logic\n14.  Revision history\nTable 13. Revision history\nDocument ID Release date Data sheet status Change notice Supersedes\n74LVC1G123 v.8 20230814 Product data sheet - 74LVC1G123 v.7\nModifications: \u2022 Section 2: ESD specification updated according to the latest JEDEC standard.\n74LVC1G123 v.7 20210420 Product data sheet - 74LVC1G123 v.6\nModifications: \u2022 Type number 74LVC1G123GF (SOT1089/XSON8) removed.\n\u2022 Section 8: Derating values for Ptot total power dissipation have been updated.\n74LVC1G123 v.6 20181102 Product data sheet - 74LVC1G123 v.5\nModifications: \u2022 The format of this data sheet has been redesigned to comply with the identity guidelines of\nNexperia.\n\u2022 Legal texts have been adapted to the new company name where appropriate.\n\u2022 Type numbers 74LVC1G123GD (SOT996-2/XSON8) removed.\n74LVC1G123 v.5 20160614 Product data sheet - 74LVC1G123 v.4\nModifications: \u2022 Fig. 19, package outline drawing for SOT765-1 has changed\n74LVC1G123 v.4 20131127 Product data sheet - 74LVC1G123 v.3\nModifications: \u2022 74LVC1G123GM (XQFN8) removed.\n74LVC1G123 v.3 20130329 Product data sheet - 74LVC1G123 v.2\nModifications: \u2022 For type number 74LVC1G123GD XSON8U has changed to XSON8.\n74LVC1G123 v.2 20120801 Product data sheet - 74LVC1G123 v.1\nModifications: \u2022 VHYS conditions and limits corrected (errata).\n74LVC1G123 v.1 20120123 Product data sheet - -\n74LVC1G123 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 8 \u2014 14 August 2023 22 / 24"
+  },
+  {
+   "page": 22,
+   "text": "Nexperia 74LVC1G123\nSingle retriggerable monostable multivibrator; Schmitt trigger inputs\n15.  Legal information\nData sheet status\nDocument status\n[1][2]\nProduct\nstatus [3]\nDefinition\nObjective [short]\ndata sheet\nDevelopment This document contains data from\nthe objective specification for\nproduct development.\nPreliminary [short]\ndata sheet\nQualification This document contains data from\nthe preliminary specification.\nProduct [short]\ndata sheet\nProduction This document contains the product\nspecification.\n[1] Please consult the most recently issued document before initiating or\ncompleting a design.\n[2] The term 'short data sheet' is explained in section \"Definitions\".\n[3] The product status of device(s) described in this document may have\nchanged since this document was published and may differ in case of\nmultiple devices. The latest product status information is available on\nthe internet at https://www.nexperia.com.\nDefinitions\nDraft \u2014 The document is a draft version only. The content is still under\ninternal review and subject to formal approval, which may result in\nmodifications or additions. Nexperia does not give any representations or\nwarranties as to the accuracy or completeness of information included herein\nand shall have no liability for the consequences of use of such information.\nShort data sheet \u2014 A short data sheet is an extract from a full data sheet\nwith the same product type number(s) and title. A short data sheet is\nintended for quick reference only and should not be relied upon to contain\ndetailed and full information. For detailed and full information see the relevant\nfull data sheet, which is available on request via the local Nexperia sales\noffice. In case of any inconsistency or conflict with the short data sheet, the\nfull data sheet shall prevail.\nProduct specification \u2014 The information and data provided in a Product\ndata sheet shall define the specification of the product as agreed between\nNexperia and its customer, unless Nexperia and customer have explicitly\nagreed otherwise in writing. In no event however, shall an agreement be\nvalid in which the Nexperia product is deemed to offer functions and qualities\nbeyond those described in the Product data sheet.\nDisclaimers\nLimited warranty and liability \u2014 Information in this document is believed\nto be accurate and reliable. However, Nexperia does not give any\nrepresentations or warranties, expressed or implied, as to the accuracy\nor completeness of such information and shall have no liability for the\nconsequences of use of such information. Nexperia takes no responsibility\nfor the content in this document if provided by an information source outside\nof Nexperia.\nIn no event shall Nexperia be liable for any indirect, incidental, punitive,\nspecial or consequential damages (including - without limitation - lost\nprofits, lost savings, business interruption, costs related to the removal\nor replacement of any products or rework charges) whether or not such\ndamages are based on tort (including negligence), warranty, breach of\ncontract or any other legal theory.\nNotwithstanding any damages that customer might incur for any reason\nwhatsoever, Nexperia\u2019s aggregate and cumulative liability towards customer\nfor the products described herein shall be limited in accordance with the\nTerms and conditions of commercial sale of Nexperia.\nRight to make changes \u2014 Nexperia reserves the right to make changes\nto information published in this document, including without limitation\nspecifications and product descriptions, at any time and without notice. This\ndocument supersedes and replaces all information supplied prior to the\npublication hereof.\nSuitability for use \u2014 Nexperia products are not designed, authorized or\nwarranted to be suitable for use in life support, life-critical or safety-critical\nsystems or equipment, nor in applications where failure or malfunction\nof an Nexperia product can reasonably be expected to result in personal\ninjury, death or severe property or environmental damage. Nexperia and its\nsuppliers accept no liability for inclusion and/or use of Nexperia products in\nsuch equipment or applications and therefore such inclusion and/or use is at\nthe customer\u2019s own risk.\nQuick reference data \u2014 The Quick reference data is an extract of the\nproduct data given in the Limiting values and Characteristics sections of this\ndocument, and as such is not complete, exhaustive or legally binding.\nApplications \u2014 Applications that are described herein for any of these\nproducts are for illustrative purposes only. Nexperia makes no representation\nor warranty that such applications will be suitable for the specified use\nwithout further testing or modification.\nCustomers are responsible for the design and operation of their applications\nand products using Nexperia products, and Nexperia accepts no liability for\nany assistance with applications or customer product design. It is customer\u2019s\nsole responsibility to determine whether the Nexperia product is suitable\nand fit for the customer\u2019s applications and products planned, as well as\nfor the planned application and use of customer\u2019s third party customer(s).\nCustomers should provide appropriate design and operating safeguards to\nminimize the risks associated with their applications and products.\nNexperia does not accept any liability related to any default, damage, costs\nor problem which is based on any weakness or default in the customer\u2019s\napplications or products, or the application or use by customer\u2019s third party\ncustomer(s). Customer is responsible for doing all necessary testing for the\ncustomer\u2019s applications and products using Nexperia products in order to\navoid a default of the applications and the products or of the application or\nuse by customer\u2019s third party customer(s). Nexperia does not accept any\nliability in this respect.\nLimiting values \u2014 Stress above one or more limiting values (as defined in\nthe Absolute Maximum Ratings System of IEC 60134) will cause permanent\ndamage to the device. Limiting values are stress ratings only and (proper)\noperation of the device at these or any other conditions above those\ngiven in the Recommended operating conditions section (if present) or the\nCharacteristics sections of this document is not warranted. Constant or\nrepeated exposure to limiting values will permanently and irreversibly affect\nthe quality and reliability of the device.\nTerms and conditions of commercial sale \u2014 Nexperia products are\nsold subject to the general terms and conditions of commercial sale, as\npublished at http://www.nexperia.com/profile/terms, unless otherwise agreed\nin a valid written individual agreement. In case an individual agreement is\nconcluded only the terms and conditions of the respective agreement shall\napply. Nexperia hereby expressly objects to applying the customer\u2019s general\nterms and conditions with regard to the purchase of Nexperia products by\ncustomer.\nNo offer to sell or license \u2014 Nothing in this document may be interpreted\nor construed as an offer to sell products that is open for acceptance or the\ngrant, conveyance or implication of any license under any copyrights, patents\nor other industrial or intellectual property rights.\nExport control \u2014 This document as well as the item(s) described herein\nmay be subject to export control regulations. Export might require a prior\nauthorization from competent authorities.\nNon-automotive qualified products \u2014 Unless this data sheet expressly\nstates that this specific Nexperia product is automotive qualified, the\nproduct is not suitable for automotive use. It is neither qualified nor tested in\naccordance with automotive testing or application requirements. Nexperia\naccepts no liability for inclusion and/or use of non-automotive qualified\nproducts in automotive equipment or applications.\nIn the event that customer uses the product for design-in and use in\nautomotive applications to automotive specifications and standards,\ncustomer (a) shall use the product without Nexperia\u2019s warranty of the\nproduct for such automotive applications, use and specifications, and (b)\nwhenever customer uses the product for automotive applications beyond\nNexperia\u2019s specifications such use shall be solely at customer\u2019s own risk,\nand (c) customer fully indemnifies Nexperia for any liability, damages or failed\nproduct claims resulting from customer design and use of the product for\nautomotive applications beyond Nexperia\u2019s standard warranty and Nexperia\u2019s\nproduct specifications.\nTranslations \u2014 A non-English (translated) version of a document is for\nreference only. The English version shall prevail in case of any discrepancy\nbetween the translated and English versions.\nTrademarks\nNotice: All referenced brands, product names, service names and\ntrademarks are the property of their respective owners.\n74LVC1G123 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 8 \u2014 14 August 2023 23 / 24"
+  },
+  {
+   "page": 23,
+   "text": "Nexperia 74LVC1G123\nSingle retriggerable monostable multivibrator; Schmitt trigger inputs\nContents\n1.  General description......................................................1\n2.  Features and benefits .................................................. 1\n3.  Ordering information....................................................2\n4.  Marking.......................................................................... 2\n5.  Functional diagram.......................................................2\n6.  Pinning information......................................................3\n6.1.  Pinning.........................................................................3\n6.2.  Pin description.............................................................4\n7.  Functional description................................................. 4\n8.  Limiting values............................................................. 4\n9.  Recommended operating conditions..........................5\n10.  Static characteristics..................................................5\n10.1.  Waveform transfer characteristics............................. 7\n11.  Dynamic characteristics.............................................8\n11.1.  Waveforms, graphs and test circuit..........................11\n12.  Package outline........................................................ 17\n13.  Abbreviations............................................................22\n14.  Revision history........................................................22\n15.  Legal information ......................................................23\n\u00a9 Nexperia B.V. 2023. All rights reserved\nFor more information, please visit: http://www.nexperia.com\nFor sales office addresses, please send an email to: salesaddresses@nexperia.com\nDate of release: 14 August 2023\n74LVC1G123 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2023. All rights reserved\nProduct data sheet Rev. 8 \u2014 14 August 2023 24 / 24"
+  }
+ ],
+ "schema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hwde datasheet extraction",
+  "type": "object",
+  "required": [
+   "mpn",
+   "pinout"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "mpn": {
+    "type": "string",
+    "minLength": 1
+   },
+   "lcsc": {
+    "type": "string"
+   },
+   "package": {
+    "type": "string"
+   },
+   "description": {
+    "type": "string"
+   },
+   "operating_temp_c": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "minItems": 2,
+    "maxItems": 2
+   },
+   "operating_temp_source": {
+    "type": "string"
+   },
+   "output_voltage": {
+    "type": "number",
+    "exclusiveMinimum": 0
+   },
+   "pinout": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pin",
+      "name",
+      "type"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1
+      },
+      "type": {
+       "type": "string",
+       "enum": [
+        "power_in",
+        "power_out",
+        "ground",
+        "input",
+        "output",
+        "bidirectional",
+        "passive",
+        "analog",
+        "clock",
+        "nc",
+        "open_collector",
+        "tristate",
+        "unspecified"
+       ]
+      },
+      "notes": {
+       "type": "string"
+      },
+      "self_driven": {
+       "type": "boolean"
+      },
+      "internal_v": {
+       "type": "number"
+      },
+      "supply": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "decoupling": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "value": {
+       "type": "string",
+       "minLength": 1
+      },
+      "placement": {
+       "type": "string"
+      },
+      "notes": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "land_pattern": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "pad_count"
+    ],
+    "properties": {
+     "package": {
+      "type": "string"
+     },
+     "pad_count": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "pitch_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "pitches_mm": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "pads",
+        "pitch_mm"
+       ],
+       "properties": {
+        "pads": {
+         "oneOf": [
+          {
+           "type": "string",
+           "minLength": 1
+          },
+          {
+           "type": "array",
+           "minItems": 2,
+           "items": {
+            "type": "string"
+           }
+          }
+         ]
+        },
+        "pitch_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      }
+     },
+     "pads": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "number",
+        "at_mm"
+       ],
+       "properties": {
+        "number": {
+         "type": "string",
+         "minLength": 1
+        },
+        "at_mm": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "size_mm": {
+         "type": "array",
+         "items": {
+          "oneOf": [
+           {
+            "type": "number",
+            "minimum": 0
+           },
+           {
+            "type": "array",
+            "items": {
+             "type": "number",
+             "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "source": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "pads_source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     },
+     "numbering": {
+      "enum": [
+       "ccw_top"
+      ]
+     },
+     "pad_size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "row_spacing_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "gap_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_length_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_width_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "drill_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "annulus_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "courtyard_excess_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "courtyard_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "wire_entry_local": {
+      "type": "string",
+      "enum": [
+       "+X",
+       "-X",
+       "+Y",
+       "-Y"
+      ],
+      "description": "connector wire/cable entry direction in footprint-local coords (KiCad y down)"
+     },
+     "pin1": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]{0,7}$",
+      "description": "pad or ball name that is pin 1 (default '1'; 'A1' on a ball grid, even when that ball is depopulated). A name, not a description: put where pin 1 is in notes"
+     },
+     "notes": {
+      "type": "string"
+     }
+    }
+   },
+   "exposed_pad": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "present": {
+      "type": "boolean"
+     },
+     "connect_to": {
+      "type": "string"
+     },
+     "thermal_vias": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     }
+    },
+    "required": [
+     "present"
+    ]
+   },
+   "mechanical": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "pins": {
+      "type": "array",
+      "description": "THT leads: which pads they go through and their cross-section",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "pads": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "pad numbers (default: every numbered plated hole)"
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "the drawing's recommended finished hole"
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "entry": {
+      "type": "object",
+      "description": "a horizontal connector's mating end, read by check_mating for its mouth direction (#952)",
+      "additionalProperties": false,
+      "required": [
+       "contacts_at"
+      ],
+      "properties": {
+       "contacts_at": {
+        "enum": [
+         "back",
+         "mouth"
+        ],
+        "description": "which end of the housing the contact tails (the signal pads) are at, from the drawing: back (most connectors) or mouth (Molex 104031 inner-lead microSD, many push-push card sockets)"
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "posts": {
+      "type": "array",
+      "description": "locating posts / bosses / snap pegs that need their own (usually unplated) holes",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "count"
+       ],
+       "properties": {
+        "count": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "overhang_mm"
+      ],
+      "description": "where the drawing puts the PCB edge",
+      "properties": {
+       "overhang_mm": {
+        "type": "number",
+        "description": "how far the body's front stands past the PCB edge line (negative: set back behind it)"
+       },
+       "tol_mm": {
+        "type": "number",
+        "minimum": 0
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     }
+    }
+   },
+   "layout_notes": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "abs_max": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "param",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "param": {
+       "type": "string"
+      },
+      "value": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "unit": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_ratings": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "voltage",
+        "current",
+        "power"
+       ]
+      },
+      "level": {
+       "type": "string",
+       "enum": [
+        "abs_max",
+        "recommended"
+       ]
+      },
+      "min": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "max": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "ref": {
+       "type": "string"
+      },
+      "source": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_requirements": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "id",
+      "pin",
+      "to",
+      "kinds",
+      "source"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "minLength": 1
+      },
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "to": {
+       "type": "string",
+       "minLength": 1
+      },
+      "kinds": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string",
+        "enum": [
+         "C",
+         "L",
+         "R"
+        ]
+       }
+      },
+      "value": {
+       "type": "string"
+      },
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      },
+      "when": {
+       "type": "string",
+       "enum": [
+        "connected"
+       ]
+      },
+      "source": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "source_pdf": {
+    "type": "string"
+   },
+   "layout_implications": {
+    "type": "object"
+   }
+  }
+ },
+ "template": {
+  "mpn": "",
+  "lcsc": "",
+  "package": "",
+  "pinout": [
+   {
+    "pin": "1",
+    "name": "",
+    "type": "unspecified"
+   }
+  ],
+  "decoupling": [],
+  "pin_requirements": [],
+  "land_pattern": {
+   "pad_count": 0
+  },
+  "layout_notes": [],
+  "abs_max": []
+ },
+ "note": "Fill the template from text_by_page and the PDF pages, then re-run with --validate. Pages without schema-relevant keywords are stubs {page, first_line, chars} - read those PDF pages directly if needed, or re-run with --full-text. If text_chars is ~0 the PDF is image-only; read the rendered pages directly (--render DIR writes them as PNGs, OCR'd when tesseract is installed). Read the mechanical drawing into `mechanical` (pin and post cross-sections, where the PCB edge falls) for check_connector_fit, and for a side-entry connector which end the contact tails are at (mechanical.entry.contacts_at) for check_mating.",
+ "rendered": {
+  "renderer": "/usr/bin/pdftoppm",
+  "ocr": "/usr/bin/tesseract",
+  "dir": "parts/C513291.pages",
+  "rendered": [
+   {
+    "page": 16,
+    "why": "drawing",
+    "png": "parts/C513291.pages/page-017.png"
+   },
+   {
+    "page": 17,
+    "why": "drawing",
+    "png": "parts/C513291.pages/page-018.png"
+   },
+   {
+    "page": 18,
+    "why": "drawing",
+    "png": "parts/C513291.pages/page-019.png"
+   },
+   {
+    "page": 19,
+    "why": "drawing",
+    "png": "parts/C513291.pages/page-020.png"
+   },
+   {
+    "page": 20,
+    "why": "drawing",
+    "png": "parts/C513291.pages/page-021.png"
+   },
+   {
+    "page": 21,
+    "why": "drawing",
+    "png": "parts/C513291.pages/page-022.png"
+   },
+   {
+    "page": 23,
+    "why": "drawing",
+    "png": "parts/C513291.pages/page-024.png"
+   }
+  ],
+  "pages": [
+   {
+    "page": 16,
+    "why": "drawing",
+    "words": [
+     "package outline",
+     "dimension"
+    ],
+    "render": true
+   },
+   {
+    "page": 17,
+    "why": "drawing",
+    "words": [
+     "package outline",
+     "dimension"
+    ],
+    "render": true
+   },
+   {
+    "page": 18,
+    "why": "drawing",
+    "words": [
+     "package outline",
+     "dimension"
+    ],
+    "render": true
+   },
+   {
+    "page": 19,
+    "why": "drawing",
+    "words": [
+     "package outline",
+     "dimension"
+    ],
+    "render": true
+   },
+   {
+    "page": 20,
+    "why": "drawing",
+    "words": [
+     "package outline",
+     "dimension"
+    ],
+    "render": true
+   },
+   {
+    "page": 21,
+    "why": "drawing",
+    "words": [
+     "package outline",
+     "outline drawing",
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 23,
+    "why": "drawing",
+    "words": [
+     "package outline"
+    ],
+    "render": true
+   }
+  ],
+  "note": "--part 74LVC1G123DP: no drawing page names it, so none was dropped; try the package code the drawing pages use (TI's DBV0005A, say)."
+ }
+}

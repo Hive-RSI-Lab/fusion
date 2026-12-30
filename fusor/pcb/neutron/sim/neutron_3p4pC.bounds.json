@@ -1,0 +1,49 @@
+[
+ {
+  "measure": "csa_step",
+  "min": 0.3,
+  "max": 0.36,
+  "severity": "error",
+  "msg": "3.4 pC gives ~0.33 V at the charge amp"
+ },
+ {
+  "measure": "sh_amp",
+  "min": 3.3,
+  "max": 4.1,
+  "severity": "error",
+  "msg": "shaped peak for 3.4 pC ~3.7 V, linear (100 x the 34 fC case)"
+ },
+ {
+  "measure": "sh_min",
+  "min": 0.5,
+  "severity": "error",
+  "msg": "no saturation at the top of the range: SHAPED stays > 0.5 V above the 0 V rail (rail-to-rail output reaches ~0.1 V)"
+ },
+ {
+  "measure": "out_width",
+  "min": 1.8e-05,
+  "max": 2.8e-05,
+  "severity": "error",
+  "msg": "NEUTRON_PULSE is the 22 us 74LVC1G123 holdoff (22k x 1 nF); spec needs >= 1 us at the far end of the cable"
+ },
+ {
+  "measure": "out_high",
+  "min": 2.4,
+  "severity": "error",
+  "msg": "the pulse must reach a valid 3.3 V logic high at the controller"
+ },
+ {
+  "measure": "cmp_width",
+  "min": 5e-07,
+  "max": 1.5e-05,
+  "severity": "error",
+  "msg": "one clean comparator pulse (4.7M hysteresis), shorter than the holdoff"
+ },
+ {
+  "measure": "t_peak",
+  "min": 2.5e-06,
+  "max": 5e-06,
+  "severity": "error",
+  "msg": "peak 2.5-5 us: the 1 us CR-RC is slowed by the TLC2272A closed-loop bandwidth at gain 47 (2.2 MHz/48); 1.5-3 MHz GBW gives 3.2-4.6 us"
+ }
+]

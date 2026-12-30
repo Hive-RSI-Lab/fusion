@@ -1,0 +1,96 @@
+schema: eng-ledger/1
+subject: coil-driver/mcu
+entries:
+- id: mcu-en-rc
+  req: 'ESP32-S3 EN power-on delay: EN must rise after +3V3 settles (Espressif WROOM-1
+    Fig. 7: 10k pull-up to 3V3, 1 uF to GND); about 10 ms, short enough not to stretch
+    boot'
+  calc: rc
+  args:
+    r: '@R201'
+    c: '@C203'
+    fraction: 0.632
+  sets:
+    R201: 10k
+    C203: 1u
+  limits:
+  - key: tau_s
+    min: 0.005
+    why: EN must stay low until the LDL1117 +3V3 output has settled (well under
+      5 ms)
+  - key: tau_s
+    max: 0.05
+    why: a longer delay only slows boot and the reset button release
+  result:
+    tau_s: 0.01
+    fc_hz: 15.9155
+    t_s: 0.00999672
+  margin:
+    tau_s: 0.8
+  decision: accept
+- id: mcu-pwr-led
+  req: 'Power LED D201 (KT-0805G green, Vf 2.6-3.1 V) on +3V3 through R202: about
+    2 mA at the lowest Vf, never above the 5 mA test current'
+  calc: led_r
+  args:
+    vs: 3.3
+    vf: 2.6
+    i: 0.002
+    r: '@R202'
+  sets:
+    R202: 330
+  limits:
+  - key: i_a
+    max: 0.005
+    why: KT-0805G test current 5 mA; keep the +3V3 budget small
+  - key: i_a
+    min: 0.001
+    why: visible at the typical Vf
+  result:
+    r_for_i_ohm: 350.0
+    i_a: 0.00212121
+    p_r_w: 0.00148485
+    i_err: 0.0606061
+  margin:
+    i_a: 1.1212
+  decision: accept
+- id: mcu-pwr-led-vfmax
+  req: Power LED D201 still lit at the highest Vf (3.1 V) through R202
+  calc: led_r
+  args:
+    vs: 3.3
+    vf: 3.1
+    i: 0.0006
+    r: '@R202'
+  sets:
+    R202: 330
+  limits:
+  - key: i_a
+    min: 0.0005
+    why: 430 mcd at 5 mA gives about 50 mcd at 0.6 mA, still visible indoors
+  result:
+    r_for_i_ohm: 333.333
+    i_a: 0.000606061
+    p_r_w: 0.000121212
+    i_err: 0.010101
+  margin:
+    i_a: 0.2121
+  decision: accept
+- id: mcu-fixed
+  fixed:
+    C201: 22u
+    R203: 10k
+    R204: 100k
+    R205: 10k
+    R206: 10k
+    R207: 10k
+    R208: 10k
+  why: 'C201 22 uF on the module 3V3 pin is the Espressif WROOM-1 application circuit
+    value (Fig. 7, with the 100 nF C202) for the 355 mA TX bursts. R203 10k pull-up
+    on FAN_PWM (GPIO40) and R204 100k pull-down on WDOG_KICK (GPIO15) are the blocks.md
+    MCU pin notes: the fan stays powered while the ESP is in reset, and a floating
+    kick line cannot clock the watchdog. Both are weak against the ESP push-pull
+    outputs (0.33 mA and 33 uA at 3.3 V). R205-R208 10k in series with the four
+    trip inputs (CMP_COIL, CMP_OC, CMP_OT, LOOP_OK; U201 pins 24/25/34/35) limit
+    a GPIO mis-set as an output to 0.33 mA, so it cannot hold the open-drain trip
+    bus high (schematic review W1); the ESP input leakage (<50 nA) drops <0.5 mV.'

@@ -1,0 +1,114 @@
+{
+ "script": "fab_export",
+ "status": "pass",
+ "board": "controller.kicad_pcb",
+ "name": "controller",
+ "layer_count": 4,
+ "copper_layers": [
+  "F.Cu",
+  "In1.Cu",
+  "In2.Cu",
+  "B.Cu"
+ ],
+ "layers_exported": [
+  "F.Cu",
+  "In1.Cu",
+  "In2.Cu",
+  "B.Cu",
+  "F.Silkscreen",
+  "B.Silkscreen",
+  "F.Mask",
+  "B.Mask",
+  "F.Paste",
+  "B.Paste",
+  "Edge.Cuts"
+ ],
+ "out_dir": "fab",
+ "gerber_dir": "fab/gerbers",
+ "pos_file": "fab/controller-pos.csv",
+ "ipc_netlist": "fab/gerbers/controller.ipc",
+ "files": [
+  {
+   "name": "controller-B_Cu.gbl",
+   "sha256": "9f1b0ede5506c903a771d56825538608701b677636d2b9dc5d8b9eaa7186ad5a",
+   "bytes": 59206
+  },
+  {
+   "name": "controller-B_Mask.gbs",
+   "sha256": "416ae60f794dc7a6f61ce073fbf0c1c7723a02f5ddb2402fdafebfa65ccfc95b",
+   "bytes": 2764
+  },
+  {
+   "name": "controller-B_Paste.gbp",
+   "sha256": "8261de4b95cce734deb9dcd1be4505735185685976f46bb3af794bf87139acf5",
+   "bytes": 455
+  },
+  {
+   "name": "controller-B_Silkscreen.gbo",
+   "sha256": "4da6d6d5fc3a462f8a1b11c39322ecb3514890606e9dfc74d2c7df2b5d46de50",
+   "bytes": 6356
+  },
+  {
+   "name": "controller-Edge_Cuts.gm1",
+   "sha256": "4a122d087f0fadc1f235c256e5b482af4174d538b4bb1da1ede68c36ca74d341",
+   "bytes": 1211
+  },
+  {
+   "name": "controller-F_Cu.gtl",
+   "sha256": "ce6ad0bb5c022202a6f97da12b9d91a31d1eb694aa57818d84768282565875dc",
+   "bytes": 204995
+  },
+  {
+   "name": "controller-F_Mask.gts",
+   "sha256": "15582f9ea09d9c17c592b114e3d936140a2e518d0dec6968843ddcdbfb86b71b",
+   "bytes": 28459
+  },
+  {
+   "name": "controller-F_Paste.gtp",
+   "sha256": "7b4e0a7fbb02ff1020b65fa6af615dd9cc2df1d88a012189d8f084f9c3c4c8ba",
+   "bytes": 26122
+  },
+  {
+   "name": "controller-F_Silkscreen.gto",
+   "sha256": "3f49bc6ac7510a80df98cc2058001656a0cd8f86f18e01e2e6143d0f7bdf83fa",
+   "bytes": 337029
+  },
+  {
+   "name": "controller-In1_Cu.g1",
+   "sha256": "404e62750abbfcda66d1d212a6df985aa4b0e70e49092cee9e9082c44fa88de9",
+   "bytes": 467955
+  },
+  {
+   "name": "controller-In2_Cu.g2",
+   "sha256": "2a0a8b52573f979089a521a00de29e05ccc1b5b10b25ee8b6e5905153859d927",
+   "bytes": 642312
+  },
+  {
+   "name": "controller-job.gbrjob",
+   "sha256": "913ab3833bd17afb89c24a8e21bb8801125f2e194568a74f6ff960cf96c70f0e",
+   "bytes": 3713
+  },
+  {
+   "name": "controller.drl",
+   "sha256": "33045dc9097b6d5d57983971ae6f2950baf87bf7330c9d163bf4953dc3a87b50",
+   "bytes": 9528
+  },
+  {
+   "name": "controller.ipc",
+   "sha256": "8ccff3b6fb9741080f0860865d6dc709ac3d89d92f11526a2fe7f825582c3b71",
+   "bytes": 82483
+  }
+ ],
+ "gerber_zip": "fab/controller_gerbers.zip",
+ "gerber_zip_sha256": "a0256a1bacd7a5f924fa7fc9f9926ce5c8dd330ad5782725eedd030c9e2e3d56",
+ "board_digest": "sexpr_no_uuid:96a54585ea8123d3d4c0fcec52e85e29e2d9881ab1a6ddf1cd34df36178d0198",
+ "gates_checked": [
+  "drc_routed",
+  "dfm"
+ ],
+ "via_fill": {
+  "note": "VIA-FILL.md",
+  "filled_vias": 0,
+  "in_pad": 1
+ }
+}

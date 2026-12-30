@@ -1,0 +1,84 @@
+{
+ "script": "planes_gen",
+ "status": "pass",
+ "board": "neutron.kicad_pcb",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "facts": {
+  "plan_source": "constraints",
+  "zones_added": 2,
+  "zones": [
+   {
+    "net": "/GND",
+    "layer": "B.Cu",
+    "region": [
+     25.08,
+     99.905,
+     203.88,
+     149.305
+    ],
+    "priority": 0,
+    "status": "added",
+    "area_mm2": 8546.481,
+    "islands": 1
+   },
+   {
+    "net": "/GND",
+    "layer": "F.Cu",
+    "region": [
+     182.48,
+     98.505,
+     203.88,
+     131.905
+    ],
+    "priority": 0,
+    "status": "added",
+    "area_mm2": 436.363,
+    "islands": 2
+   }
+  ],
+  "thermal_vias": 0,
+  "thermal_pads": [
+   {
+    "ref": "D2",
+    "pad": "2",
+    "net": "/GND",
+    "vias": 0,
+    "note": "not an exposed pad (check_paste rule); a via in its mask opening wicks the joint; grid skipped"
+   },
+   {
+    "ref": "D21",
+    "pad": "2",
+    "net": "/GND",
+    "vias": 0,
+    "note": "not an exposed pad (check_paste rule); a via in its mask opening wicks the joint; grid skipped"
+   },
+   {
+    "ref": "R77",
+    "pad": "2",
+    "net": "/GND",
+    "vias": 0,
+    "note": "not an exposed pad (check_paste rule); a via in its mask opening wicks the joint; grid skipped"
+   },
+   {
+    "ref": "U1",
+    "pad": "2",
+    "net": "/GND",
+    "vias": 0,
+    "note": "not an exposed pad (check_paste rule); a via in its mask opening wicks the joint; grid skipped"
+   }
+  ],
+  "layer_types": {},
+  "added_for_reference": [],
+  "notes": []
+ },
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T08:12:25+00:00",
+ "input": "~/projects/fusion/fusor/pcb/neutron/kicad/neutron.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:edf600dc51d30a85e1966ab6a8b965f3b11ab8b8306be27b7fb9307b09cf3096"
+}

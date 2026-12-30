@@ -1,0 +1,25 @@
+* controller: HV_ENABLE watchdog. GPIO11 (WDOG_KICK) toggles every 1 ms
+* (rising edge every 2 ms) into 74LVC1G123 B (A low, CLR high). Rext 100k
+* to 3V3, Cext 1 uF X7R. Datasheet (Nexperia rev 8, table 8 note 3):
+* tW = K x Rext x Cext with K = 1 for Cext > 10 nF -> 100 ms.
+* Behavioural model of the one-shot: each trigger edge discharges Cext
+* through the internal switch, Cext then recharges through Rext and Q
+* stays high while V(Rext/Cext) < (1 - 1/e) x VCC (gives K = 1).
+* Q AND GPIO7 (HV_ENABLE request) -> the HV gate. Kicks stop at 200 ms
+* (MCU hang); the gate must drop ~100 ms later.
+V33 n33 0 DC 3.3
+VREQ nreq 0 DC 3.3
+* edge pulses: 2 us discharge at each rising edge of the kick, until 200 ms
+VEDGE nedge0 0 PULSE(0 1 1m 10n 10n 2u 2m)
+BEDGE nedge 0 V=V(nedge0)*(time<0.2 ? 1 : 0)
+RX n33 nrc 100k
+CX nrc 0 1u IC=3.3
+SDIS nrc 0 nedge 0 SWD
+.model SWD SW(VT=0.5 VH=0.1 RON=5 ROFF=1e12)
+BQ nq 0 V=3.3*(0.5-0.5*tanh((V(nrc)-0.632*3.3)*200))
+BGATE ngate 0 V=V(nq)*V(nreq)/3.3
+.tran 10u 0.4 UIC
+.measure tran gate_min_kicked MIN v(ngate) FROM=0.01 TO=0.199
+.measure tran t_fall WHEN v(ngate)=1.65 FALL=LAST
+.measure tran t_hold PARAM='t_fall-0.199'
+.end

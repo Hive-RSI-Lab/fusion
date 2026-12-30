@@ -1,0 +1,94 @@
+{
+ "script": "fab_export",
+ "status": "pass",
+ "board": "neutron.kicad_pcb",
+ "name": "neutron",
+ "layer_count": 2,
+ "copper_layers": [
+  "F.Cu",
+  "B.Cu"
+ ],
+ "layers_exported": [
+  "F.Cu",
+  "B.Cu",
+  "F.Silkscreen",
+  "B.Silkscreen",
+  "F.Mask",
+  "B.Mask",
+  "F.Paste",
+  "B.Paste",
+  "Edge.Cuts"
+ ],
+ "out_dir": "fab",
+ "gerber_dir": "fab/gerbers",
+ "pos_file": "fab/neutron-pos.csv",
+ "ipc_netlist": "fab/gerbers/neutron.ipc",
+ "files": [
+  {
+   "name": "neutron-B_Cu.gbl",
+   "sha256": "15c0c20ad13dbb57bb5f6243307e6c379eb19a771205a235af3ddff14310575d",
+   "bytes": 76455
+  },
+  {
+   "name": "neutron-B_Mask.gbs",
+   "sha256": "e1be76a459ce26690432c91b33309a8c8d53f6db9d4f861fa659df46a68ab9e3",
+   "bytes": 1725
+  },
+  {
+   "name": "neutron-B_Paste.gbp",
+   "sha256": "9fbb1ae1849d989725c3524cf3d08154699f78087283097b8d364f5fc3b79412",
+   "bytes": 452
+  },
+  {
+   "name": "neutron-B_Silkscreen.gbo",
+   "sha256": "5317cd22b9ca632869603de793ae489d36e824e0c4a80fb0ba10638666d839e0",
+   "bytes": 453
+  },
+  {
+   "name": "neutron-Edge_Cuts.gm1",
+   "sha256": "75574e1ea91ded2b9c1c4ee3961b8a8f92873fec97ee58d74c32bc7a3151b413",
+   "bytes": 1096
+  },
+  {
+   "name": "neutron-F_Cu.gtl",
+   "sha256": "3b20ebb518caf3b9445c7e7b4d10d9ae30f51eb185cb9f8b58cf34fd629b6fb5",
+   "bytes": 123662
+  },
+  {
+   "name": "neutron-F_Mask.gts",
+   "sha256": "721b9f9197e191013cc4feac40f318dc7d6f9b638d333f2d9a8ca9483014598f",
+   "bytes": 20610
+  },
+  {
+   "name": "neutron-F_Paste.gtp",
+   "sha256": "6872e40220b1da96d3d18ebcc0d404407fe3ac5edf0d1bd0991231d8105490ac",
+   "bytes": 19322
+  },
+  {
+   "name": "neutron-F_Silkscreen.gto",
+   "sha256": "c6a36ab543932e4a3f59421a5f96882d21ac9b345de206fcbcdb4ed3dcb5b2c2",
+   "bytes": 354144
+  },
+  {
+   "name": "neutron-job.gbrjob",
+   "sha256": "a9038482ed04f28f1eb3db9f613140b1feac55ad8269d4c7f4fdd33159603c01",
+   "bytes": 2561
+  },
+  {
+   "name": "neutron.drl",
+   "sha256": "12ce212b2445a15b91877a752bf66239a45d1af3618ccbf783b9da44eaed4722",
+   "bytes": 2004
+  },
+  {
+   "name": "neutron.ipc",
+   "sha256": "7cd357259a69d31a0755c64da6a2354ec770d65247e7becb6c09eb70abcd07c0",
+   "bytes": 33939
+  }
+ ],
+ "gerber_zip": "fab/neutron_gerbers.zip",
+ "gerber_zip_sha256": "789acc7256fc01824d24645e59ad45c9b29d4386ebadd1ef42e37439aec9236f",
+ "board_digest": "sexpr_no_uuid:806b0026aaf8a07d13ddab685dda8143adea681dad3fde8fbc72916b0a02e61b",
+ "gates_checked": [
+  "drc_routed"
+ ]
+}

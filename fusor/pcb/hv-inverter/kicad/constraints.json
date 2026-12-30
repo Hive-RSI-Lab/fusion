@@ -1,0 +1,579 @@
+{
+  "_comment": "hv-inverter: 48 V -> LM5116 buck (0-35.5 V bus, R_CEIL) -> 4-FET bridge at 30 kHz -> J_PRI. 1 kW class: about 21 A from +48V, about 28 A on the bus and the primary at the 35.5 V ceiling. 2 oz outer copper; the high-current nets are F.Cu pours (PRI_B also a B.Cu strip to J4); B.Cu is the GND plane.",
+  "power": [
+    {
+      "net": "+48V",
+      "current_a": 21,
+      "dt_c": 30,
+      "plane_fed": true,
+      "tap_current_a": 1.0
+    },
+    {
+      "net": "/BUS",
+      "current_a": 28,
+      "dt_c": 30,
+      "plane_fed": true,
+      "tap_current_a": 0.5
+    },
+    {
+      "net": "/BK_SW",
+      "current_a": 30,
+      "dt_c": 30,
+      "switch_node": {
+        "ref": "U11",
+        "layer": "F.Cu"
+      },
+      "plane_fed": true,
+      "tap_current_a": 1.0
+    },
+    {
+      "net": "/BK_CS",
+      "current_a": 14,
+      "dt_c": 30,
+      "pdn": false,
+      "plane_fed": true,
+      "tap_current_a": 0.2,
+      "sense_pads": {
+        "U11.12": "R34.1"
+      }
+    },
+    {
+      "net": "/PRI_A",
+      "current_a": 28,
+      "dt_c": 30,
+      "pdn": false,
+      "plane_fed": true,
+      "tap_current_a": 0.5
+    },
+    {
+      "net": "/PRI_B",
+      "current_a": 28,
+      "dt_c": 30,
+      "pdn": false,
+      "plane_fed": true,
+      "tap_current_a": 0.5
+    },
+    {
+      "net": "/PRI_AC",
+      "current_a": 28,
+      "dt_c": 30,
+      "pdn": false,
+      "plane_fed": true,
+      "tap_current_a": 0.5
+    },
+    {
+      "net": "/BR_RTN",
+      "current_a": 28,
+      "dt_c": 30,
+      "pdn": false,
+      "plane_fed": true,
+      "tap_current_a": 0.2
+    },
+    {
+      "net": "+12V",
+      "current_a": 0.4,
+      "dt_c": 10
+    },
+    {
+      "net": "+5V",
+      "current_a": 0.1,
+      "dt_c": 10
+    },
+    {
+      "net": "/AUX_SW",
+      "current_a": 0.5,
+      "min_width_mm": 0.5,
+      "switch_node": {
+        "ref": "U1",
+        "layer": "F.Cu"
+      }
+    }
+  ],
+  "voltages": [
+    {
+      "net": "+48V",
+      "voltage": 60
+    },
+    {
+      "net": "/BUS",
+      "voltage": 40
+    },
+    {
+      "net": "/BK_SW",
+      "voltage": 60
+    },
+    {
+      "net": "/BK_HB",
+      "voltage": 72
+    },
+    {
+      "net": "/BK_HO",
+      "voltage": 72
+    },
+    {
+      "net": "/PRI_A",
+      "voltage": 40
+    },
+    {
+      "net": "/PRI_B",
+      "voltage": 40
+    },
+    {
+      "net": "/PRI_AC",
+      "voltage": 60
+    },
+    {
+      "net": "/A_VB",
+      "voltage": 52
+    },
+    {
+      "net": "/B_VB",
+      "voltage": 52
+    },
+    {
+      "net": "/A_HO",
+      "voltage": 52
+    },
+    {
+      "net": "/B_HO",
+      "voltage": 52
+    },
+    {
+      "net": "/A_HG",
+      "voltage": 52
+    },
+    {
+      "net": "/B_HG",
+      "voltage": 52
+    },
+    {
+      "net": "+12V",
+      "voltage": 13
+    },
+    {
+      "net": "+5V",
+      "voltage": 5.25
+    }
+  ],
+  "planes": [
+    {
+      "net": "+48V",
+      "layer": "F.Cu",
+      "region": [
+        3,
+        3,
+        51.2,
+        37.6
+      ],
+      "priority": 1,
+      "connect": "solid",
+      "min_island_mm2": 2
+    },
+    {
+      "net": "/BK_SW",
+      "layer": "F.Cu",
+      "region": [
+        51.6,
+        22,
+        77.5,
+        38
+      ],
+      "priority": 2,
+      "connect": "solid",
+      "min_island_mm2": 2
+    },
+    {
+      "net": "/BUS",
+      "layer": "F.Cu",
+      "region": [
+        79.5,
+        3,
+        131,
+        36
+      ],
+      "priority": 1,
+      "connect": "solid",
+      "min_island_mm2": 2
+    },
+    {
+      "net": "/BK_CS",
+      "layer": "F.Cu",
+      "region": [
+        66.5,
+        36,
+        71.5,
+        40.5
+      ],
+      "priority": 3,
+      "connect": "solid",
+      "min_island_mm2": 2
+    },
+    {
+      "net": "+48V",
+      "layer": "F.Cu",
+      "region": [
+        14,
+        36,
+        28.5,
+        52
+      ],
+      "priority": 1,
+      "connect": "solid"
+    },
+    {
+      "net": "+48V",
+      "layer": "F.Cu",
+      "region": [
+        3,
+        52,
+        28.5,
+        86
+      ],
+      "priority": 1,
+      "connect": "solid"
+    },
+    {
+      "net": "/BUS",
+      "layer": "F.Cu",
+      "region": [
+        131,
+        3,
+        189,
+        20
+      ],
+      "priority": 1,
+      "connect": "solid"
+    },
+    {
+      "net": "/PRI_B",
+      "layer": "F.Cu",
+      "region": [
+        99.2,
+        36,
+        106.3,
+        57.6
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "/PRI_B",
+      "layer": "B.Cu",
+      "region": [
+        99.0,
+        36,
+        107.5,
+        80
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "/PRI_B",
+      "layer": "B.Cu",
+      "region": [
+        99.0,
+        71,
+        165,
+        80
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "/PRI_B",
+      "layer": "B.Cu",
+      "region": [
+        155,
+        71,
+        165,
+        110
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "/PRI_B",
+      "layer": "B.Cu",
+      "region": [
+        155,
+        99,
+        189,
+        110
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "/PRI_A",
+      "layer": "F.Cu",
+      "region": [
+        123.2,
+        36,
+        142,
+        57.6
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "/PRI_A",
+      "layer": "F.Cu",
+      "region": [
+        123.2,
+        36,
+        125.3,
+        59.6
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "/PRI_A",
+      "layer": "F.Cu",
+      "region": [
+        133,
+        20,
+        152,
+        91
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "/BR_RTN",
+      "layer": "F.Cu",
+      "region": [
+        101.6,
+        57.6,
+        131,
+        68
+      ],
+      "priority": 1,
+      "connect": "solid"
+    },
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "region": [
+        63,
+        43.2,
+        78,
+        50.4
+      ],
+      "priority": 3,
+      "connect": "solid"
+    },
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "region": [
+        110.5,
+        64.3,
+        120.5,
+        70.5
+      ],
+      "priority": 3,
+      "connect": "solid"
+    },
+    {
+      "net": "/PRI_AC",
+      "layer": "F.Cu",
+      "region": [
+        172,
+        20,
+        190,
+        96
+      ],
+      "priority": 1,
+      "connect": "solid"
+    },
+    {
+      "net": "GND",
+      "layer": "B.Cu",
+      "region": [
+        0,
+        0,
+        190,
+        120
+      ],
+      "priority": 0,
+      "connect": "solid"
+    }
+  ],
+  "placement": {
+    "edges": [
+      {
+        "ref": "J1",
+        "edge": "left",
+        "pos": 0.167
+      },
+      {
+        "ref": "J2",
+        "edge": "left",
+        "pos": 0.383
+      },
+      {
+        "ref": "J3",
+        "edge": "right",
+        "pos": 0.375
+      },
+      {
+        "ref": "J4",
+        "edge": "right",
+        "pos": 0.867
+      },
+      {
+        "ref": "J5",
+        "edge": "bottom",
+        "pos": 0.253
+      },
+      {
+        "ref": "J6",
+        "edge": "bottom",
+        "pos": 0.505
+      }
+    ],
+    "fixed": [
+      "J1",
+      "J2",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "D1",
+      "Q5",
+      "Q6",
+      "R34",
+      "U11",
+      "L2",
+      "C42",
+      "C43",
+      "C44",
+      "Q9",
+      "Q7",
+      "Q10",
+      "Q8",
+      "C59",
+      "J3",
+      "J4",
+      "R49",
+      "U14",
+      "U13",
+      "C5",
+      "C6",
+      "C45",
+      "C46",
+      "C47",
+      "C48",
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "C73",
+      "C76",
+      "C77",
+      "C78",
+      "C79",
+      "C80",
+      "C81",
+      "C82",
+      "C83",
+      "C84",
+      "C85",
+      "C86",
+      "C87"
+    ],
+    "keepouts": [
+      {
+        "rect": [
+          44.5,
+          16,
+          55.5,
+          32.5
+        ],
+        "side": "back",
+        "reason": "Q5 TO-220 body lies flat under the board (tab down on the heatsink plate): no THT pads or back-side parts"
+      },
+      {
+        "rect": [
+          59.5,
+          16,
+          70.5,
+          32.5
+        ],
+        "side": "back",
+        "reason": "Q6 TO-220 body lies flat under the board (tab down on the heatsink plate): no THT pads or back-side parts"
+      },
+      {
+        "rect": [
+          94.5,
+          16,
+          105.5,
+          32.5
+        ],
+        "side": "back",
+        "reason": "Q9 TO-220 body lies flat under the board (tab down on the heatsink plate): no THT pads or back-side parts"
+      },
+      {
+        "rect": [
+          118.5,
+          16,
+          129.5,
+          32.5
+        ],
+        "side": "back",
+        "reason": "Q7 TO-220 body lies flat under the board (tab down on the heatsink plate): no THT pads or back-side parts"
+      },
+      {
+        "rect": [
+          94.5,
+          39,
+          105.5,
+          55.5
+        ],
+        "side": "back",
+        "reason": "Q10 TO-220 body lies flat under the board (tab down on the heatsink plate): no THT pads or back-side parts"
+      },
+      {
+        "rect": [
+          118.5,
+          39,
+          129.5,
+          55.5
+        ],
+        "side": "back",
+        "reason": "Q8 TO-220 body lies flat under the board (tab down on the heatsink plate): no THT pads or back-side parts"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "topology": "buck",
+      "block": "B1",
+      "name": "U11 LM5116 bus buck",
+      "operating_point": {
+        "vin_v": 48,
+        "vin_max_v": 60,
+        "vout_v": 35.5,
+        "iout_a": 28,
+        "pdiss_w": 8,
+        "board_layers": 2,
+        "switching_kind": "hard",
+        "rectifier_kind": "sync",
+        "integration_kind": "controller",
+        "source_kind": "dc-adapter",
+        "inductor": "L2",
+        "inductor_isat_a": 65
+      }
+    }
+  ],
+  "package_ratings": [
+    {
+      "ref": "U11",
+      "clearance_mm": 0.2,
+      "layer": "F.Cu",
+      "why": "LM5116 (TI, 100 V rated) has 0.65 mm pitch HTSSOP-20 pins: VIN, HB, HO, SW sit next to low-voltage pins by design; the part's own rating covers its pin gap (0.307 mm), as for the LM5069 example in rules_gen"
+    }
+  ]
+}

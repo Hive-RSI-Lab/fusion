@@ -1,0 +1,290 @@
+{
+ "script": "route_critical",
+ "status": "violations",
+ "board": "coil-driver.kicad_pcb",
+ "counts": {
+  "total": 1,
+  "by_severity": {
+   "error": 1
+  },
+  "by_source": {
+   "route_critical": 1
+  }
+ },
+ "violations": [
+  {
+   "check": "route_critical",
+   "severity": "error",
+   "pos": null,
+   "layer": null,
+   "net": "VBUS",
+   "refs": [],
+   "msg": "critical power net VBUS failed to route: multipoint: 1 pad(s) unconnected",
+   "source": "route_critical",
+   "items": [
+    {
+     "msg": "critical power net VBUS failed to route: multipoint: 1 pad(s) unconnected",
+     "pos": null
+    }
+   ],
+   "kind": "critical_route_failed",
+   "reason": "multipoint: 1 pad(s) unconnected",
+   "layers_used": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "static_share": null,
+   "iteration_retry": true
+  }
+ ],
+ "facts": {
+  "routed": [
+   {
+    "kind": "power",
+    "nets": [
+     "+3V3"
+    ],
+    "plane_carried": true,
+    "current_a": 0.6,
+    "plane_layers": [
+     "In2.Cu"
+    ],
+    "note": "plane is the trunk; SMD pads stitched by stitch_vias, PTH pads via thermal spokes",
+    "width_normalization": {
+     "widened": 7,
+     "crumbs_removed": 6,
+     "blocked": [],
+     "necked": [
+      {
+       "net": "VBUS",
+       "layer": "F.Cu",
+       "start": [
+        99.2,
+        52.4
+       ],
+       "end": [
+        102.2,
+        52.4
+       ],
+       "neck_mm": 0.55,
+       "neck_len_mm": 1.26
+      }
+     ]
+    }
+   },
+   {
+    "kind": "power",
+    "nets": [
+     "/power/BST_SW"
+    ],
+    "current_a": 1.4,
+    "width_mm": 1.11,
+    "ipc_min_mm": 0.74,
+    "neckdown": false,
+    "layers_used": [
+     "F.Cu"
+    ],
+    "krt": {
+     "successful": 0,
+     "failed": 0
+    }
+   },
+   {
+    "kind": "power",
+    "nets": [
+     "HEAT_P"
+    ],
+    "current_a": 1.5,
+    "width_mm": 1.2,
+    "ipc_min_mm": 0.8,
+    "neckdown": false,
+    "layers_used": [
+     "F.Cu"
+    ],
+    "krt": {
+     "successful": 0,
+     "failed": 1,
+     "multipoint_pads_connected": 14,
+     "multipoint_pads_total": 15,
+     "total_vias": 0,
+     "total_time": 0.25
+    },
+    "krt_retry": {
+     "nets": [
+      "VBUS"
+     ],
+     "static_share": null,
+     "max_iterations": 4000000,
+     "kept": true
+    }
+   },
+   {
+    "kind": "power",
+    "nets": [
+     "+12V"
+    ],
+    "current_a": 0.4,
+    "width_mm": 0.3,
+    "ipc_min_mm": 0.2,
+    "neckdown": true,
+    "layers_used": [
+     "F.Cu"
+    ],
+    "krt": {
+     "successful": 0,
+     "failed": 0
+    }
+   },
+   {
+    "kind": "power",
+    "nets": [
+     "+12V_A"
+    ],
+    "current_a": 0.01,
+    "width_mm": 0.3,
+    "ipc_min_mm": 0.005,
+    "neckdown": true,
+    "layers_used": [
+     "F.Cu"
+    ],
+    "krt": {
+     "successful": 0,
+     "failed": 0
+    }
+   },
+   {
+    "kind": "power",
+    "nets": [
+     "+5V_A"
+    ],
+    "current_a": 0.05,
+    "width_mm": 0.3,
+    "ipc_min_mm": 0.025,
+    "neckdown": true,
+    "layers_used": [
+     "F.Cu"
+    ],
+    "krt": {
+     "successful": 0,
+     "failed": 0
+    }
+   },
+   {
+    "kind": "power",
+    "nets": [
+     "+3V3_A"
+    ],
+    "current_a": 0.02,
+    "width_mm": 0.3,
+    "ipc_min_mm": 0.01,
+    "neckdown": true,
+    "layers_used": [
+     "F.Cu"
+    ],
+    "krt": {
+     "successful": 0,
+     "failed": 0
+    }
+   },
+   {
+    "kind": "power",
+    "nets": [
+     "/power/LDO5_IN"
+    ],
+    "current_a": 0.05,
+    "width_mm": 0.3,
+    "ipc_min_mm": 0.025,
+    "neckdown": true,
+    "layers_used": [
+     "F.Cu"
+    ],
+    "krt": {
+     "successful": 0,
+     "failed": 0
+    }
+   }
+  ],
+  "skipped": [
+   {
+    "kind": "diff",
+    "count": 1,
+    "why": "not in --only/plan"
+   },
+   {
+    "kind": "diff",
+    "count": 7,
+    "pairs": [
+     [
+      "/S1_P",
+      "/S1_N"
+     ],
+     [
+      "/S2_P",
+      "/S2_N"
+     ],
+     [
+      "/COIL_P",
+      "/COIL_CT"
+     ],
+     [
+      "/COIL_CT",
+      "/COIL_N"
+     ],
+     [
+      "/Q1G",
+      "/Q1S"
+     ],
+     [
+      "/Q2G",
+      "/Q2S"
+     ],
+     [
+      "/io/VBAT_P",
+      "/io/VBAT_N"
+     ]
+    ],
+    "why": "sense / low-frequency pair: routed for symmetry, not coupled to an impedance"
+   }
+  ],
+  "drc_delta": {
+   "before": {
+    "unconnected_items": 356
+   },
+   "after": {
+    "unconnected_items": 343
+   },
+   "new": {},
+   "new_warnings": {}
+  },
+  "diffpair_check": "pass",
+  "diffpair_facts": [],
+  "floors": {
+   "clearance": 0.125,
+   "track_width": 0.1016,
+   "via_diameter": 0.45,
+   "via_drill": 0.2,
+   "edge_clearance": 0.3,
+   "hole_to_hole": 0.5
+  },
+  "net_clearances": {
+   "+12V": 0.125,
+   "+12V_A": 0.125,
+   "+3V3": 0.125,
+   "+3V3_A": 0.125,
+   "+5V_A": 0.125,
+   "/USB_DN": 0.125,
+   "/USB_DP": 0.125,
+   "/power/BST_SW": 0.125,
+   "/power/LDO5_IN": 0.125,
+   "HEAT_P": 0.125,
+   "VBUS": 0.125
+  },
+  "board_updated": true,
+  "work_dir": "~/.cache/h2-tmp/aa741-rc/wp7"
+ },
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T07:42:02+00:00",
+ "input": "~/projects/fusion/demos/hts-coil/pcb/coil-driver/kicad/coil-driver.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:a5d16d7b68c007ce26c6a94d998ee8d8d8b9cd2b9d29289639a5f732ae49ba1c"
+}

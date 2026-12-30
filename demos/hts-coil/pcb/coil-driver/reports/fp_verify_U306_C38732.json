@@ -1,0 +1,110 @@
+{
+ "script": "fp_verify",
+ "status": "pass",
+ "board": "SOP-8_L4.9-W3.9-P1.27-LS6.0-BL.kicad_mod",
+ "counts": {
+  "total": 1,
+  "by_severity": {
+   "warning": 1
+  },
+  "by_source": {
+   "check.fp_verify": 1
+  }
+ },
+ "violations": [
+  {
+   "check": "fp_verify",
+   "severity": "warning",
+   "pos": null,
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "SOP-8_L4.9-W3.9-P1.27-LS6.0-BL"
+   ],
+   "msg": "pad size(s) [[0.63, 1.865]] mm != datasheet [0.6, 1.55] mm (tol 0.1; min/max of 1 distinct sizes)",
+   "source": "check.fp_verify",
+   "items": [
+    {
+     "msg": "pad size(s) [[0.63, 1.865]] mm != datasheet [0.6, 1.55] mm (tol 0.1; min/max of 1 distinct sizes)",
+     "pos": null
+    }
+   ],
+   "kind": "pad_size",
+   "expected_mm": [
+    0.6,
+    1.55
+   ],
+   "measured_mm": [
+    [
+     0.63,
+     1.865
+    ]
+   ],
+   "basis": "sorted"
+  }
+ ],
+ "footprint": "SOP-8_L4.9-W3.9-P1.27-LS6.0-BL",
+ "footprint_file": "lib/aiee.pretty/SOP-8_L4.9-W3.9-P1.27-LS6.0-BL.kicad_mod",
+ "copper_pads": 8,
+ "total_pads": 8,
+ "measured_pitch_mm": 1.26,
+ "pitch_rows": [
+  {
+   "pads": "8..5 (4 pads)",
+   "pitch_mm": 1.26,
+   "expected_mm": 1.27,
+   "ok": true
+  },
+  {
+   "pads": "1..4 (4 pads)",
+   "pitch_mm": 1.26,
+   "expected_mm": 1.27,
+   "ok": true
+  }
+ ],
+ "measured_pad_size_mm": [
+  0.63,
+  1.865
+ ],
+ "pad_size_by_axis": null,
+ "two_terminal_land": null,
+ "measured_row_spacing_mm": [
+  5.36
+ ],
+ "has_courtyard": true,
+ "has_silk": true,
+ "land_pattern": {
+  "package": "SOIC-8 (D, R-PDSO-G8)",
+  "pad_count": 8,
+  "pitch_mm": 1.27,
+  "pad_size_mm": [
+   0.6,
+   1.55
+  ],
+  "row_spacing_mm": 5.4,
+  "pin1": "1",
+  "numbering": "ccw_top",
+  "notes": "PDF p.32 Land Pattern Data D (R-PDSO-G8) 4211283-2/E: example board layout pads 0.60 x 1.55 (long axis across the rows), 6x1.27 pitch, 5.40 row centre-to-centre, non-solder-mask-defined with 0.07 mask clearance all around. Stencil openings 8x0.55 x 1.50, same pitch/row. Body (p.31, 4040047-3/M): 4.80-5.00 long x 3.80-4.00 wide, 5.80-6.20 over leads, 1.75 max height, leads 0.31-0.51 wide, JEDEC MS-012 AA. Pin 1 at the index corner (p.5 top-view dot). No courtyard stated."
+ },
+ "mechanical": null,
+ "pin1": null,
+ "pad_numbering": {
+  "from": "numbering",
+  "fit": true
+ },
+ "ball_map": null,
+ "coverage": {
+  "pin1": "judged",
+  "pad_numbering": "judged",
+  "pitch": "judged",
+  "pad_size": "judged",
+  "land_gap": "not_stated",
+  "ball_map": "not_stated"
+ },
+ "svg": "reports/fp_verify_U306_C38732.overlay.svg",
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-15T00:19:48+00:00",
+ "input": "lib/aiee.pretty/SOP-8_L4.9-W3.9-P1.27-LS6.0-BL.kicad_mod",
+ "input_digest": "sexpr_no_uuid:fef628bb4e86fcd0ee7cfbcfde04432040b6b5aebf59727f367445a98b5f110a"
+}

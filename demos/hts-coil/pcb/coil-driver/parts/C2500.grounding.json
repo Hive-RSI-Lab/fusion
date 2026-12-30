@@ -1,0 +1,775 @@
+{
+ "script": "datasheet_extract",
+ "status": "extracted",
+ "source_pdf": "parts/datasheets/C2500.pdf",
+ "lcsc": "C2500",
+ "n_pages": 10,
+ "text_chars": 17996,
+ "pages_trimmed": 2,
+ "text_by_page": [
+  {
+   "page": 0,
+   "first_line": "BAV99",
+   "chars": 767
+  },
+  {
+   "page": 1,
+   "text": "Nexperia BAV99\nHigh-speed switching diode\n5.  Pinning information\nTable 2. Pinning information\nPin Symbol Description Simplified outline Graphic symbol\n1 A1 anode (diode 1)\n2 K2 cathode (diode 2)\n3 K1, A2 cathode (diode 1) and\nanode (diode 2)\n1 2\n3\nSOT23 006aaa763\nA1 K2\nK1, A2\n6.  Ordering information\nTable 3. Ordering information\nPackageType number\nName Description Version\nBAV99 SOT23 plastic, surface-mounted package; 3 terminals; 1.9 mm\npitch; 2.9 mm x 1.3 mm x 1 mm body\nSOT23\n7.  Marking\nTable 4. Marking codes\nType number Marking code[1]\nBAV99 A7%\n[1] % = placeholder for manufacturing site code\nBAV99 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2022. All rights reserved\nProduct data sheet 1 July 2022 2 / 10"
+  },
+  {
+   "page": 2,
+   "text": "Nexperia BAV99\nHigh-speed switching diode\n8.  Limiting values\nTable 5. Limiting values\nIn accordance with the Absolute Maximum Rating System (IEC 60134).\nSymbol Parameter Conditions Min Max Unit\nPer diode\nVR reverse voltage - 100 V\nVRRM repetitive peak reverse\nvoltage\n- 100 V\nsingle diode loaded - 215 mAIF forward current\ndouble diode loaded - 125 mA\nIFRM repetitive peak forward\ncurrent\n- 500 mA\ntp = 1 \u00b5s; square wave; Tj(init) = 25 \u00b0C - 4 A\ntp = 1 ms; square wave; Tj(init) = 25 \u00b0C - 1 A\nIFSM non-repetitive peak\nforward current\ntp = 1 s; square wave; Tj(init) = 25 \u00b0C - 0.5 A\nPer device; one diode loaded\nPtot total power dissipation Tamb \u2264  25 \u00b0C [1] - 250 mW\nTj junction temperature - 150 \u00b0C\nTamb ambient temperature -65 150 \u00b0C\nTstg storage temperature -65 150 \u00b0C\n[1] Device mounted on an FR4 Printed-Circuit Board (PCB), single-sided copper, tin-plated and standard footprint.\n9.  Thermal characteristics\nTable 6. Thermal characteristics\nSymbol Parameter Conditions Min Typ Max Unit\nRth(j-a) thermal resistance from\njunction to ambient\nsingle diode loaded; in free air [1] - - 500 K/W\nRth(j-sp) thermal resistance from\njunction to solder point\n- - 360 K/W\n[1] Device mounted on an FR4 PCB, single-sided copper, tin-plated and standard footprint.\nBAV99 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2022. All rights reserved\nProduct data sheet 1 July 2022 3 / 10"
+  },
+  {
+   "page": 3,
+   "text": "Nexperia BAV99\nHigh-speed switching diode\n10.  Characteristics\nTable 7. Characteristics\nSymbol Parameter Conditions Min Typ Max Unit\nPer diode\nIF = 1 mA; Tamb = 25 \u00b0C - - 715 mV\nIF = 10 mA; Tamb = 25 \u00b0C - - 855 mV\nIF = 50 mA; Tamb = 25 \u00b0C - - 1 V\nVF forward voltage\nIF = 150 mA; Tamb = 25 \u00b0C - - 1.25 V\nVR = 25 V; Tamb = 25 \u00b0C - - 30 nA\nVR = 80 V; Tamb = 25 \u00b0C - - 0.5 \u00b5A\nVR = 25 V; Tj = 150 \u00b0C - - 30 \u00b5A\nIR reverse current\nVR = 80 V; Tj = 150 \u00b0C - - 50 \u00b5A\nCd diode capacitance VR = 0 V; f = 1 MHz; Tamb = 25 \u00b0C - - 1.5 pF\ntrr reverse recovery time IF = 10 mA; IR = 10 mA; IR(meas) = 1 mA;\nRL = 100 \u03a9; Tamb = 25 \u00b0C\n- - 4 ns\nVFRM peak forward recovery\nvoltage\nIF = 10 mA; tr = 20 ns; Tamb = 25 \u00b0C - - 1.75 V\n006aab132\n1\n10\n102\n103\nIF\n(mA)\n10-1\nVF (V)\n0 1.41.00.4 0.80.2 1.20.6\n(1) (2) (3) (4)\n(1) Tamb = 150 \u00b0C\n(2) Tamb = 85 \u00b0C\n(3) Tamb = 25 \u00b0C\n(4) Tamb = -40 \u00b0C\nFig. 1. Forward current as a function of forward\nvoltage; typical values\n006aab133102\nIR\n(\u00b5A)\nVR (V)\n0 1008040 6020\n10\n1\n10-1\n10-2\n10-3\n10-4\n10-5\n(1)\n(2)\n(3)\n(4)\n(1) Tamb = 150 \u00b0C\n(2) Tamb = 85 \u00b0C\n(3) Tamb = 25 \u00b0C\n(4) Tamb = -40 \u00b0C\nFig. 2. Reverse current as a function of reverse\nvoltage; typical values\nBAV99 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2022. All rights reserved\nProduct data sheet 1 July 2022 4 / 10"
+  },
+  {
+   "page": 4,
+   "text": "Nexperia BAV99\nHigh-speed switching diode\n0 8 16124\n0.8\n0.6\n0\n0.4\n0.2\nmbg446\nVR (V)\nCd\n(pF)\nf = 1 MHz; Tamb = 25 \u00b0C\nFig. 3. Diode capacitance as a function of reverse\nvoltage; typical values\nmbg704\n10\n1\n102\nIFSM\n(A)\n10-1\ntp (\u00b5s)\n1 10410310 102\nBased on square wave currents.\nTj(init) = 25 \u00b0C\nFig. 4. Non-repetitive peak forward current as a\nfunction of pulse duration; typical values\n11.  Test information\ntrr\n(1)\n+ IF\nt\noutput signal\ntr tp\nt\n10 %\n90 %VR\ninput signal\nV = VR + IF \u00d7 RS\nRS = 50 \u03a9 IF\nD.U.T.\nRi  = 50 \u03a9\nSAMPLING \nOSCILLOSCOPE\nmga881\n(1) IR = 1 mA\nInput signal: reverse pulse rise time tr = 0.6 ns; reverse voltage pulse duration tp = 100 ns; duty cycle \u03b4 = 0.05\nOscilloscope: rise time tr = 0.35 ns\nFig. 5. Reverse recovery time test circuit and waveforms\ntr\nt\ntp\n10 %\n90 %\nI\ninput  signal\nRS   = 50 \u03a9\nI\nRi  = 50 \u03a9\nOSCILLOSCOPE\n1 k\u03a9 450 \u03a9 \nD.U.T.\nmga882\nVFR\nt\noutput  signal\nV\nInput signal: forward pulse rise time tr = 20 ns; forward current pulse duration tp \u2265 100 ns; duty cycle \u03b4 \u2264 0.005\nFig. 6. Forward recovery voltage test circuit and waveforms\nBAV99 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2022. All rights reserved\nProduct data sheet 1 July 2022 5 / 10"
+  },
+  {
+   "page": 5,
+   "text": "Nexperia BAV99\nHigh-speed switching diode\n12.  Package outline\n18-03-12Dimensions in mm\n0.45\n0.15\n1.9\n1.1\n0.9\n3.0\n2.8\n2.5\n2.1\n1.4\n1.2\n0.48\n0.38\n0.15\n0.09\n1 2\n3\nFig. 7. Package outline SOT23\nBAV99 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2022. All rights reserved\nProduct data sheet 1 July 2022 6 / 10"
+  },
+  {
+   "page": 6,
+   "text": "Nexperia BAV99\nHigh-speed switching diode\n13.  Soldering\nsolder lands\nsolder resist\noccupied area\nsolder paste\nsot023_fr\n0.5\n(3\u00d7)\n0.6\n(3\u00d7)\n0.6\n(3\u00d7)\n0.7\n(3\u00d7)\n3\n1\n3.3\n2.9\n1.7\n1.9\n2\nDimensions in mm\nFig. 8. Reflow soldering footprint for SOT23\nsolder lands\nsolder resist\noccupied area\npreferred transport direction during soldering\nsot023_fw\n2.8\n4.5\n1.4\n4.6\n1.4\n(2\u00d7)\n1.2\n(2\u00d7)\n2.2\n2.6\nDimensions in mm\nFig. 9. Wave soldering footprint for SOT23\nBAV99 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2022. All rights reserved\nProduct data sheet 1 July 2022 7 / 10"
+  },
+  {
+   "page": 7,
+   "first_line": "Nexperia BAV99",
+   "chars": 982
+  },
+  {
+   "page": 8,
+   "text": "Nexperia BAV99\nHigh-speed switching diode\n15.  Legal information\nData sheet status\nDocument status\n[1][2]\nProduct\nstatus [3]\nDefinition\nObjective [short]\ndata sheet\nDevelopment This document contains data from\nthe objective specification for\nproduct development.\nPreliminary [short]\ndata sheet\nQualification This document contains data from\nthe preliminary specification.\nProduct [short]\ndata sheet\nProduction This document contains the product\nspecification.\n[1] Please consult the most recently issued document before initiating or\ncompleting a design.\n[2] The term 'short data sheet' is explained in section \"Definitions\".\n[3] The product status of device(s) described in this document may have\nchanged since this document was published and may differ in case of\nmultiple devices. The latest product status information is available on\nthe internet at https://www.nexperia.com.\nDefinitions\nDraft \u2014 The document is a draft version only. The content is still under\ninternal review and subject to formal approval, which may result in\nmodifications or additions. Nexperia does not give any representations or\nwarranties as to the accuracy or completeness of information included herein\nand shall have no liability for the consequences of use of such information.\nShort data sheet \u2014 A short data sheet is an extract from a full data sheet\nwith the same product type number(s) and title. A short data sheet is\nintended for quick reference only and should not be relied upon to contain\ndetailed and full information. For detailed and full information see the relevant\nfull data sheet, which is available on request via the local Nexperia sales\noffice. In case of any inconsistency or conflict with the short data sheet, the\nfull data sheet shall prevail.\nProduct specification \u2014 The information and data provided in a Product\ndata sheet shall define the specification of the product as agreed between\nNexperia and its customer, unless Nexperia and customer have explicitly\nagreed otherwise in writing. In no event however, shall an agreement be\nvalid in which the Nexperia product is deemed to offer functions and qualities\nbeyond those described in the Product data sheet.\nDisclaimers\nLimited warranty and liability \u2014 Information in this document is believed\nto be accurate and reliable. However, Nexperia does not give any\nrepresentations or warranties, expressed or implied, as to the accuracy\nor completeness of such information and shall have no liability for the\nconsequences of use of such information. Nexperia takes no responsibility\nfor the content in this document if provided by an information source outside\nof Nexperia.\nIn no event shall Nexperia be liable for any indirect, incidental, punitive,\nspecial or consequential damages (including - without limitation - lost\nprofits, lost savings, business interruption, costs related to the removal\nor replacement of any products or rework charges) whether or not such\ndamages are based on tort (including negligence), warranty, breach of\ncontract or any other legal theory.\nNotwithstanding any damages that customer might incur for any reason\nwhatsoever, Nexperia\u2019s aggregate and cumulative liability towards customer\nfor the products described herein shall be limited in accordance with the\nTerms and conditions of commercial sale of Nexperia.\nRight to make changes \u2014 Nexperia reserves the right to make changes\nto information published in this document, including without limitation\nspecifications and product descriptions, at any time and without notice. This\ndocument supersedes and replaces all information supplied prior to the\npublication hereof.\nSuitability for use \u2014 Nexperia products are not designed, authorized or\nwarranted to be suitable for use in life support, life-critical or safety-critical\nsystems or equipment, nor in applications where failure or malfunction\nof an Nexperia product can reasonably be expected to result in personal\ninjury, death or severe property or environmental damage. Nexperia and its\nsuppliers accept no liability for inclusion and/or use of Nexperia products in\nsuch equipment or applications and therefore such inclusion and/or use is at\nthe customer\u2019s own risk.\nQuick reference data \u2014 The Quick reference data is an extract of the\nproduct data given in the Limiting values and Characteristics sections of this\ndocument, and as such is not complete, exhaustive or legally binding.\nApplications \u2014 Applications that are described herein for any of these\nproducts are for illustrative purposes only. Nexperia makes no representation\nor warranty that such applications will be suitable for the specified use\nwithout further testing or modification.\nCustomers are responsible for the design and operation of their applications\nand products using Nexperia products, and Nexperia accepts no liability for\nany assistance with applications or customer product design. It is customer\u2019s\nsole responsibility to determine whether the Nexperia product is suitable\nand fit for the customer\u2019s applications and products planned, as well as\nfor the planned application and use of customer\u2019s third party customer(s).\nCustomers should provide appropriate design and operating safeguards to\nminimize the risks associated with their applications and products.\nNexperia does not accept any liability related to any default, damage, costs\nor problem which is based on any weakness or default in the customer\u2019s\napplications or products, or the application or use by customer\u2019s third party\ncustomer(s). Customer is responsible for doing all necessary testing for the\ncustomer\u2019s applications and products using Nexperia products in order to\navoid a default of the applications and the products or of the application or\nuse by customer\u2019s third party customer(s). Nexperia does not accept any\nliability in this respect.\nLimiting values \u2014 Stress above one or more limiting values (as defined in\nthe Absolute Maximum Ratings System of IEC 60134) will cause permanent\ndamage to the device. Limiting values are stress ratings only and (proper)\noperation of the device at these or any other conditions above those\ngiven in the Recommended operating conditions section (if present) or the\nCharacteristics sections of this document is not warranted. Constant or\nrepeated exposure to limiting values will permanently and irreversibly affect\nthe quality and reliability of the device.\nTerms and conditions of commercial sale \u2014 Nexperia products are\nsold subject to the general terms and conditions of commercial sale, as\npublished at http://www.nexperia.com/profile/terms, unless otherwise agreed\nin a valid written individual agreement. In case an individual agreement is\nconcluded only the terms and conditions of the respective agreement shall\napply. Nexperia hereby expressly objects to applying the customer\u2019s general\nterms and conditions with regard to the purchase of Nexperia products by\ncustomer.\nNo offer to sell or license \u2014 Nothing in this document may be interpreted\nor construed as an offer to sell products that is open for acceptance or the\ngrant, conveyance or implication of any license under any copyrights, patents\nor other industrial or intellectual property rights.\nExport control \u2014 This document as well as the item(s) described herein\nmay be subject to export control regulations. Export might require a prior\nauthorization from competent authorities.\nNon-automotive qualified products \u2014 Unless this data sheet expressly\nstates that this specific Nexperia product is automotive qualified, the\nproduct is not suitable for automotive use. It is neither qualified nor tested in\naccordance with automotive testing or application requirements. Nexperia\naccepts no liability for inclusion and/or use of non-automotive qualified\nproducts in automotive equipment or applications.\nIn the event that customer uses the product for design-in and use in\nautomotive applications to automotive specifications and standards,\ncustomer (a) shall use the product without Nexperia\u2019s warranty of the\nproduct for such automotive applications, use and specifications, and (b)\nwhenever customer uses the product for automotive applications beyond\nNexperia\u2019s specifications such use shall be solely at customer\u2019s own risk,\nand (c) customer fully indemnifies Nexperia for any liability, damages or failed\nproduct claims resulting from customer design and use of the product for\nautomotive applications beyond Nexperia\u2019s standard warranty and Nexperia\u2019s\nproduct specifications.\nTranslations \u2014 A non-English (translated) version of a document is for\nreference only. The English version shall prevail in case of any discrepancy\nbetween the translated and English versions.\nTrademarks\nNotice: All referenced brands, product names, service names and\ntrademarks are the property of their respective owners.\nBAV99 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2022. All rights reserved\nProduct data sheet 1 July 2022 9 / 10"
+  },
+  {
+   "page": 9,
+   "text": "Nexperia BAV99\nHigh-speed switching diode\nContents\n1.  General description......................................................1\n2.  Features and benefits .................................................. 1\n3.  Applications.................................................................. 1\n4.  Quick reference data ....................................................1\n5.  Pinning information......................................................2\n6.  Ordering information....................................................2\n7.  Marking.......................................................................... 2\n8.  Limiting values............................................................. 3\n9.  Thermal characteristics............................................... 3\n10.  Characteristics............................................................4\n11.  Test information..........................................................5\n12.  Package outline.......................................................... 6\n13.  Soldering..................................................................... 7\n14.  Revision history..........................................................8\n15.  Legal information ........................................................9\n\u00a9 Nexperia B.V. 2022. All rights reserved\nFor more information, please visit: http://www.nexperia.com\nFor sales office addresses, please send an email to: salesaddresses@nexperia.com\nDate of release: 1 July 2022\nBAV99 All information provided in this document is subject to legal disclaimers. \u00a9 Nexperia B.V. 2022. All rights reserved\nProduct data sheet 1 July 2022 10 / 10"
+  }
+ ],
+ "schema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hwde datasheet extraction",
+  "type": "object",
+  "required": [
+   "mpn",
+   "pinout"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "mpn": {
+    "type": "string",
+    "minLength": 1
+   },
+   "lcsc": {
+    "type": "string"
+   },
+   "package": {
+    "type": "string"
+   },
+   "description": {
+    "type": "string"
+   },
+   "operating_temp_c": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "minItems": 2,
+    "maxItems": 2
+   },
+   "operating_temp_source": {
+    "type": "string"
+   },
+   "output_voltage": {
+    "type": "number",
+    "exclusiveMinimum": 0
+   },
+   "pinout": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pin",
+      "name",
+      "type"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1
+      },
+      "type": {
+       "type": "string",
+       "enum": [
+        "power_in",
+        "power_out",
+        "ground",
+        "input",
+        "output",
+        "bidirectional",
+        "passive",
+        "analog",
+        "clock",
+        "nc",
+        "open_collector",
+        "tristate",
+        "unspecified"
+       ]
+      },
+      "notes": {
+       "type": "string"
+      },
+      "self_driven": {
+       "type": "boolean"
+      },
+      "internal_v": {
+       "type": "number"
+      },
+      "supply": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "decoupling": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "value": {
+       "type": "string",
+       "minLength": 1
+      },
+      "placement": {
+       "type": "string"
+      },
+      "notes": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "land_pattern": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "pad_count"
+    ],
+    "properties": {
+     "package": {
+      "type": "string"
+     },
+     "pad_count": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "pitch_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "pitches_mm": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "pads",
+        "pitch_mm"
+       ],
+       "properties": {
+        "pads": {
+         "oneOf": [
+          {
+           "type": "string",
+           "minLength": 1
+          },
+          {
+           "type": "array",
+           "minItems": 2,
+           "items": {
+            "type": "string"
+           }
+          }
+         ]
+        },
+        "pitch_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      }
+     },
+     "pads": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "number",
+        "at_mm"
+       ],
+       "properties": {
+        "number": {
+         "type": "string",
+         "minLength": 1
+        },
+        "at_mm": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "size_mm": {
+         "type": "array",
+         "items": {
+          "oneOf": [
+           {
+            "type": "number",
+            "minimum": 0
+           },
+           {
+            "type": "array",
+            "items": {
+             "type": "number",
+             "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "source": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "pads_source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     },
+     "numbering": {
+      "enum": [
+       "ccw_top"
+      ]
+     },
+     "pad_size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "row_spacing_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "gap_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_length_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_width_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "drill_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "annulus_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "courtyard_excess_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "courtyard_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "wire_entry_local": {
+      "type": "string",
+      "enum": [
+       "+X",
+       "-X",
+       "+Y",
+       "-Y"
+      ],
+      "description": "connector wire/cable entry direction in footprint-local coords (KiCad y down)"
+     },
+     "pin1": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]{0,7}$",
+      "description": "pad or ball name that is pin 1 (default '1'; 'A1' on a ball grid, even when that ball is depopulated). A name, not a description: put where pin 1 is in notes"
+     },
+     "notes": {
+      "type": "string"
+     }
+    }
+   },
+   "exposed_pad": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "present": {
+      "type": "boolean"
+     },
+     "connect_to": {
+      "type": "string"
+     },
+     "thermal_vias": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     }
+    },
+    "required": [
+     "present"
+    ]
+   },
+   "mechanical": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "pins": {
+      "type": "array",
+      "description": "THT leads: which pads they go through and their cross-section",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "pads": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "pad numbers (default: every numbered plated hole)"
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "the drawing's recommended finished hole"
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "entry": {
+      "type": "object",
+      "description": "a horizontal connector's mating end, read by check_mating for its mouth direction (#952)",
+      "additionalProperties": false,
+      "required": [
+       "contacts_at"
+      ],
+      "properties": {
+       "contacts_at": {
+        "enum": [
+         "back",
+         "mouth"
+        ],
+        "description": "which end of the housing the contact tails (the signal pads) are at, from the drawing: back (most connectors) or mouth (Molex 104031 inner-lead microSD, many push-push card sockets)"
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "posts": {
+      "type": "array",
+      "description": "locating posts / bosses / snap pegs that need their own (usually unplated) holes",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "count"
+       ],
+       "properties": {
+        "count": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "overhang_mm"
+      ],
+      "description": "where the drawing puts the PCB edge",
+      "properties": {
+       "overhang_mm": {
+        "type": "number",
+        "description": "how far the body's front stands past the PCB edge line (negative: set back behind it)"
+       },
+       "tol_mm": {
+        "type": "number",
+        "minimum": 0
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     }
+    }
+   },
+   "layout_notes": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "abs_max": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "param",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "param": {
+       "type": "string"
+      },
+      "value": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "unit": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_ratings": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "voltage",
+        "current",
+        "power"
+       ]
+      },
+      "level": {
+       "type": "string",
+       "enum": [
+        "abs_max",
+        "recommended"
+       ]
+      },
+      "min": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "max": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "ref": {
+       "type": "string"
+      },
+      "source": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_requirements": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "id",
+      "pin",
+      "to",
+      "kinds",
+      "source"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "minLength": 1
+      },
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "to": {
+       "type": "string",
+       "minLength": 1
+      },
+      "kinds": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string",
+        "enum": [
+         "C",
+         "L",
+         "R"
+        ]
+       }
+      },
+      "value": {
+       "type": "string"
+      },
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      },
+      "when": {
+       "type": "string",
+       "enum": [
+        "connected"
+       ]
+      },
+      "source": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "source_pdf": {
+    "type": "string"
+   },
+   "layout_implications": {
+    "type": "object"
+   }
+  }
+ },
+ "template": {
+  "mpn": "",
+  "lcsc": "",
+  "package": "",
+  "pinout": [
+   {
+    "pin": "1",
+    "name": "",
+    "type": "unspecified"
+   }
+  ],
+  "decoupling": [],
+  "pin_requirements": [],
+  "land_pattern": {
+   "pad_count": 0
+  },
+  "layout_notes": [],
+  "abs_max": []
+ },
+ "note": "Fill the template from text_by_page and the PDF pages, then re-run with --validate. Pages without schema-relevant keywords are stubs {page, first_line, chars} - read those PDF pages directly if needed, or re-run with --full-text. If text_chars is ~0 the PDF is image-only; read the rendered pages directly (--render DIR writes them as PNGs, OCR'd when tesseract is installed). Read the mechanical drawing into `mechanical` (pin and post cross-sections, where the PCB edge falls) for check_connector_fit, and for a side-entry connector which end the contact tails are at (mechanical.entry.contacts_at) for check_mating.",
+ "rendered": {
+  "renderer": "/usr/bin/pdftoppm",
+  "ocr": "/usr/bin/tesseract",
+  "dir": "parts/C2500.pages",
+  "rendered": [
+   {
+    "page": 5,
+    "why": "drawing",
+    "png": "parts/C2500.pages/page-006.png"
+   },
+   {
+    "page": 6,
+    "why": "drawing",
+    "png": "parts/C2500.pages/page-007.png"
+   },
+   {
+    "page": 9,
+    "why": "drawing",
+    "png": "parts/C2500.pages/page-010.png"
+   }
+  ],
+  "pages": [
+   {
+    "page": 2,
+    "why": "keyword",
+    "words": [
+     "footprint"
+    ],
+    "render": false
+   },
+   {
+    "page": 5,
+    "why": "drawing",
+    "words": [
+     "package outline",
+     "dimension"
+    ],
+    "render": true
+   },
+   {
+    "page": 6,
+    "why": "drawing",
+    "words": [
+     "soldering footprint",
+     "dimension",
+     "footprint"
+    ],
+    "render": true
+   },
+   {
+    "page": 9,
+    "why": "drawing",
+    "words": [
+     "package outline"
+    ],
+    "render": true
+   }
+  ],
+  "note": "Rendered the 3 pages naming a land pattern or a package drawing; listed, not rendered, the 1 page with only a general word (panel, hole, dimension, mounting, drawing, footprint): --render-all renders those too."
+ }
+}

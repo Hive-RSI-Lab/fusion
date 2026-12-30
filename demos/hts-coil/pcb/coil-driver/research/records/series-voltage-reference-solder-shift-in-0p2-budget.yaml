@@ -1,0 +1,55 @@
+id: series-voltage-reference-solder-shift-in-0p2-budget
+classes: [sourcing]
+applies:
+  topologies: [series-voltage-reference]
+  packages: [SOT-23-3]
+  interfaces: []
+  parts: []
+rule:
+  budget_line: "at a 0.1-1 pct initial-accuracy requirement, carry assembly (solder/board-stress) shift as its own error-budget line - do not fold it into the datasheet initial accuracy"
+  size_basis: "REF30E SOT-23-3 solder-shift histogram reaches 0.08-0.10 pct; plain REF30 has no published solder-shift data"
+  placement: "keep a SOT-23-3 reference away from board edges, screw holes and large components"
+  enforced_by: null
+prose: >
+  Datasheet initial accuracy is measured before the part is soldered. TI
+  SBVS032K p12 Fig 6-15 Solder Shift Histogram (REF30E typicals, REF3050E):
+  shift spreads from about -0.02 to +0.10 pct, with roughly 28 pct of units in
+  the 0.04-0.06 bin and about 9 pct in 0.08-0.10 - as large as the whole REF30E
+  +/-0.1 pct grade and up to half of a 0.2 pct budget. The plain REF30
+  typical-characteristics section (pp 15-18) shows no solder-shift figure, so
+  the shift of the 0.2 pct grade is unpublished. Microchip DS21653C p9 Sec 4.1.4:
+  PCB mechanical stress shifts the output, SOT-23-3 is more prone to assembly
+  stress than TO-92, mount in low-stress areas away from edges, screw holes and
+  large components. Disagreement: the library record
+  series-voltage-reference-solder-shift-and-grade says a design at about 0.1
+  pct or looser absorbs solder shift as a minor term; this source puts the
+  shift at 40-50 pct of a 0.2 pct budget, so at 0.2 pct it is not minor unless
+  the design is ratiometric (as this slot's ADC and thresholds are) or
+  calibrated after assembly.
+sources:
+  - file: research/sources/ref30.pdf
+    page: 12
+    note: "Fig 6-15 Solder Shift Histogram in REF30E typical characteristics (REF3050E): population bins approx -0.02..0 22 pct, 0..0.02 22 pct, 0.02..0.04 16 pct, 0.04..0.06 28 pct, 0.06..0.08 3 pct, 0.08..0.10 9 pct"
+  - file: research/sources/ref30.pdf
+    page: 1
+    note: "Features: REF30E initial accuracy +/-0.1 pct, 15 ppm/C; REF30 +/-0.2 pct, 75 ppm/C; 'REF30E is drop-in replacement of REF30'; both SOT-23-3"
+  - file: research/sources/ref30.pdf
+    page: 15
+    note: "Sec 6.8 Typical Characteristics REF30: Figs 6-30 to 6-52 cover temperature drift, output vs temperature, load and line regulation, IQ, PSRR, transients, noise and long-term stability; no solder-shift histogram for the REF30 (non-E) grade on pp 15-18"
+  - file: research/sources/21653c.pdf
+    page: 9
+    note: "Sec 4.1.4 Printed Circuit Board Layout Considerations: mechanical stress from the PCB shifts the output voltage; SOT-23-3 is more prone to assembly stress than TO-92; mount in low-stress areas away from board edges, screw holes and large components"
+status: active
+origin: research:block-series-voltage-reference-1
+level: topology
+envelope:
+  initial_accuracy_max_pct: {min: 0.1, max: 1.0}
+maturity: verified
+generalizes: [series-voltage-reference-orderable-number-is-the-spec]
+envelope_note: >
+  Matters more the tighter the requirement. At 0.1 pct and below the library
+  record series-voltage-reference-solder-shift-and-grade governs. From 0.1 to 1
+  pct a shift of up to about 0.1 pct is 10-100 pct of the budget, so it needs
+  its own line. Above about 1 pct the same shift is under a tenth of the budget
+  and can be dropped.
+verification: {by: "second-reader", date: "2026-12-14", note: "Re-read ref30.pdf p1, p12, p15-18 and 21653c.pdf p9 visually. p12 Fig 6-15 Solder Shift Histogram sits under 6.7 REF30E typicals (REF3050E). Bins: -0.02..0 ~22 pct, 0..0.02 ~22, 0.02..0.04 ~15.5, 0.04..0.06 ~28, 0.06..0.08 ~3, 0.08..0.10 ~9. That matches the note, and the extent reaches 0.10 pct. pp15-18 (REF30 typicals, Figs 6-30..6-52) have no solder-shift figure. A full-text search of all 37 pages finds 'Solder Shift' only on p12, so 'unpublished for REF30' holds. p1 'REF30E is drop-in replacement of REF30' is verbatim. Microchip p9 4.1.4 matches: PCB stress shifts the output, SOT-23-3 is more prone than TO-92, mount away from edges, screw holes and large components. The dispute stands on p12. The library record's envelope_note assumes a fixed ~0.02-0.04 pct shift that a 0.1 pct-or-looser design absorbs as minor. This SOT-23-3 page shows shift out to 0.08-0.10 pct, which is 40-50 pct of a 0.2 pct budget. That is the ~9 pct tail; about 60 pct of units fall within 0.04 pct. The rule correctly says 'reaches'. The page gives no sample size, board or profile."}

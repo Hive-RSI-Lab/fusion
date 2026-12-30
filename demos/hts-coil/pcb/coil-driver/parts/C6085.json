@@ -1,0 +1,201 @@
+{
+  "mpn": "74LVC2G14GW",
+  "lcsc": "C6085",
+  "package": "TSSOP6 (Nexperia SOT363-2, SC-88A / MO-203), body 2.0 x 1.25 mm, 0.65 mm pitch",
+  "description": "Dual inverting Schmitt trigger, 5.5 V tolerant inputs, IOFF, 1.65-5.5 V",
+  "operating_temp_c": [
+    -40,
+    125
+  ],
+  "operating_temp_source": "Nexperia 74LVC2G14 Rev. 14 (18 Aug 2023) p.4 Table 6: Tamb -40 to +125 C",
+  "source_pdf": "parts/datasheets/C6085.pdf",
+  "pinout": [
+    {
+      "pin": "1",
+      "name": "1A",
+      "type": "input",
+      "notes": "data input, Schmitt trigger"
+    },
+    {
+      "pin": "2",
+      "name": "GND",
+      "type": "ground",
+      "notes": "ground (0 V)"
+    },
+    {
+      "pin": "3",
+      "name": "2A",
+      "type": "input",
+      "notes": "data input, Schmitt trigger"
+    },
+    {
+      "pin": "4",
+      "name": "2Y",
+      "type": "output",
+      "notes": "data output (inverted 2A)"
+    },
+    {
+      "pin": "5",
+      "name": "VCC",
+      "type": "power_in",
+      "notes": "supply 1.65-5.5 V"
+    },
+    {
+      "pin": "6",
+      "name": "1Y",
+      "type": "output",
+      "notes": "data output (inverted 1A)"
+    }
+  ],
+  "pin_requirements": [],
+  "land_pattern": {
+    "package": "SOT363-2",
+    "pad_count": 6,
+    "pitch_mm": 0.65,
+    "pin1": "1",
+    "notes": "datasheet gives only the package outline (p.10 Fig 12), no recommended footprint: pitch is outline e = 0.65 (e1 = 1.3); pad size, row spacing and courtyard not stated. Outline: D 1.8-2.2, E 1.15-1.35, HE 1.8-2.4, bp 0.15-0.30, Lp 0.26-0.46, A 0.8-1.1"
+  },
+  "exposed_pad": {
+    "present": false
+  },
+  "layout_notes": [
+    "Datasheet has no layout or decoupling section",
+    "Unlimited input rise and fall times (sec 2); VT+ 1.30-2.20 V, VT- 0.60-1.50 V, VH 0.40-1.20 V at VCC 3.0 V, -40 to 85 C (Table 8)",
+    "Inputs 5.5 V tolerant regardless of VCC; IOFF partial power-down (sec 1, 2)",
+    "Slow input edges add dissipation Padd = fi x (tr + tf) x dICC(AV) x VCC (sec 14, Fig 9 typ dICC(AV) vs VCC); dICC max 500 uA at VI = VCC-0.6 V (Table 7)"
+  ],
+  "abs_max": [
+    {
+      "param": "VCC supply voltage",
+      "value": "-0.5~6.5",
+      "unit": "V"
+    },
+    {
+      "param": "VI input voltage (1A, 2A)",
+      "value": "-0.5~6.5",
+      "unit": "V"
+    },
+    {
+      "param": "IIK input clamping current, VI < 0 V",
+      "value": -50,
+      "unit": "mA"
+    },
+    {
+      "param": "VO output voltage (1Y, 2Y), active mode",
+      "value": "-0.5~VCC+0.5",
+      "unit": "V"
+    },
+    {
+      "param": "VO output voltage (1Y, 2Y), power-down VCC = 0 V",
+      "value": "-0.5~6.5",
+      "unit": "V"
+    },
+    {
+      "param": "IOK output clamping current",
+      "value": 50,
+      "unit": "mA"
+    },
+    {
+      "param": "IO output current, VO = 0 V to VCC",
+      "value": 50,
+      "unit": "mA"
+    },
+    {
+      "param": "ICC supply current",
+      "value": 100,
+      "unit": "mA"
+    },
+    {
+      "param": "IGND ground current",
+      "value": -100,
+      "unit": "mA"
+    },
+    {
+      "param": "Ptot total power dissipation (TSSOP6 derates 3.7 mW/K above 83 C)",
+      "value": 250,
+      "unit": "mW"
+    },
+    {
+      "param": "Tstg storage temperature",
+      "value": "-65~150",
+      "unit": "C"
+    }
+  ],
+  "pin_ratings": [
+    {
+      "pins": [
+        "VCC"
+      ],
+      "kind": "voltage",
+      "level": "abs_max",
+      "min": -0.5,
+      "max": 6.5,
+      "source": "Nexperia 74LVC2G14 Rev. 14 (18 Aug 2023) p.4 Table 5: VCC -0.5 to +6.5 V"
+    },
+    {
+      "pins": [
+        "VCC"
+      ],
+      "kind": "voltage",
+      "level": "recommended",
+      "min": 1.65,
+      "max": 5.5,
+      "source": "Nexperia 74LVC2G14 Rev. 14 (18 Aug 2023) p.4 Table 6: VCC 1.65 to 5.5 V"
+    },
+    {
+      "pins": [
+        "1A",
+        "2A"
+      ],
+      "kind": "voltage",
+      "level": "abs_max",
+      "min": -0.5,
+      "max": 6.5,
+      "source": "Nexperia 74LVC2G14 Rev. 14 (18 Aug 2023) p.4 Table 5: VI -0.5 to +6.5 V"
+    },
+    {
+      "pins": [
+        "1A",
+        "2A"
+      ],
+      "kind": "voltage",
+      "level": "recommended",
+      "min": 0,
+      "max": 5.5,
+      "source": "Nexperia 74LVC2G14 Rev. 14 (18 Aug 2023) p.4 Table 6: VI 0 to 5.5 V"
+    },
+    {
+      "pins": [
+        "1Y",
+        "2Y"
+      ],
+      "kind": "voltage",
+      "level": "abs_max",
+      "min": -0.5,
+      "max": "VCC+0.5",
+      "source": "Nexperia 74LVC2G14 Rev. 14 (18 Aug 2023) p.4 Table 5: VO active mode -0.5 to VCC + 0.5 V"
+    },
+    {
+      "pins": [
+        "1Y",
+        "2Y"
+      ],
+      "kind": "voltage",
+      "level": "recommended",
+      "min": 0,
+      "max": "VCC",
+      "source": "Nexperia 74LVC2G14 Rev. 14 (18 Aug 2023) p.4 Table 6: VO active mode 0 to VCC"
+    },
+    {
+      "pins": [
+        "1Y",
+        "2Y"
+      ],
+      "kind": "current",
+      "level": "abs_max",
+      "min": -0.05,
+      "max": 0.05,
+      "source": "Nexperia 74LVC2G14 Rev. 14 (18 Aug 2023) p.4 Table 5: IO +-50 mA"
+    }
+  ]
+}

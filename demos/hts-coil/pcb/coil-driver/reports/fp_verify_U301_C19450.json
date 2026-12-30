@@ -1,0 +1,71 @@
+{
+ "script": "fp_verify",
+ "status": "pass",
+ "board": "MSOP-8_L3.0-W3.0-P0.65-LS5.0-BL.kicad_mod",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "footprint": "MSOP-8_L3.0-W3.0-P0.65-LS5.0-BL",
+ "footprint_file": "lib/aiee.pretty/MSOP-8_L3.0-W3.0-P0.65-LS5.0-BL.kicad_mod",
+ "copper_pads": 8,
+ "total_pads": 8,
+ "measured_pitch_mm": 0.65,
+ "pitch_rows": [
+  {
+   "pads": "8..5 (4 pads)",
+   "pitch_mm": 0.65,
+   "expected_mm": 0.65,
+   "ok": true
+  },
+  {
+   "pads": "1..4 (4 pads)",
+   "pitch_mm": 0.65,
+   "expected_mm": 0.65,
+   "ok": true
+  }
+ ],
+ "measured_pad_size_mm": [
+  0.364,
+  1.692
+ ],
+ "pad_size_by_axis": null,
+ "two_terminal_land": null,
+ "measured_row_spacing_mm": [
+  4.3
+ ],
+ "has_courtyard": true,
+ "has_silk": true,
+ "land_pattern": {
+  "package": "MSOP-8 (DGK, S-PDSO-G8, JEDEC MO-187 AA)",
+  "pad_count": 8,
+  "pitch_mm": 0.65,
+  "pin1": "1",
+  "numbering": "ccw_top",
+  "pads_source": "TI SBOS445 (July 2008) p.21 DGK (S-PDSO-G8) mechanical data, drawing 4073329/E 05/06 (package outline only)",
+  "notes": "This datasheet revision has NO recommended land pattern, only the package outline: lead pitch 0.65, lead width 0.25-0.38, foot length 0.40-0.70, body 2.90-3.10 x 2.90-3.10 (excl. flash; interlead flash up to 0.50 per side, end flash 0.15), tip-to-tip span 4.75-5.05, height 1.10 max, standoff 0.05-0.15. Pins 1-4 on one side, 5-8 opposite, pin 1 at the dot. Pad size, row spacing and courtyard not stated: use a standard MSOP-8 0.65 mm land and check it against these numbers."
+ },
+ "mechanical": null,
+ "pin1": null,
+ "pad_numbering": {
+  "from": "numbering",
+  "fit": true
+ },
+ "ball_map": null,
+ "coverage": {
+  "pin1": "judged",
+  "pad_numbering": "judged",
+  "pitch": "judged",
+  "pad_size": "not_stated",
+  "land_gap": "not_stated",
+  "ball_map": "not_stated"
+ },
+ "svg": "reports/fp_verify_U301_C19450.overlay.svg",
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-15T00:19:48+00:00",
+ "input": "lib/aiee.pretty/MSOP-8_L3.0-W3.0-P0.65-LS5.0-BL.kicad_mod",
+ "input_digest": "sexpr_no_uuid:b6c972e579d1159186819dd7e91a22f19db7ea8fa54f50a856db8fd5916a066e"
+}

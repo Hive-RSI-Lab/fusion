@@ -1,0 +1,58 @@
+id: series-voltage-reference-sot23-0p2-class-grade-ladder
+classes: [sourcing]
+applies:
+  topologies: [series-voltage-reference]
+  packages: [SOT-23-3]
+  interfaces: []
+  parts: []
+rule:
+  ladder_2v5_sot23_3: "same footprint and pin order: REF30E +/-0.1 pct 15 ppm/C; REF30 +/-0.2 pct 75 ppm/C; MCP1525 +/-1 pct 50 ppm/C"
+  at_0p2_pct_requirement: "REF3025AIDBZR meets it at the limit with no margin; REF3025EAIDBZR halves it; a 1 pct lookalike breaks it five-fold"
+  not_monotonic: "the better grade is not better on every row - REF30E long-term stability 40 ppm typ (0-1000 h) vs REF30 24 ppm typ; REF30 tempco 75 ppm/C max vs MCP1525 50 ppm/C max"
+  enforced_by: null
+prose: >
+  In the 2.5 V SOT-23-3 class the parts that drop onto one footprint span a
+  ten-to-one accuracy ladder. TI SBVS032K p8: REF3025 output 2.495 / 2.5 /
+  2.505 V, initial accuracy 0.2 pct max; p9: drift 75 ppm/C max -40 to +125 C
+  (65 to +85 C, 50 over 0-70 C, box method), thermal hysteresis 25 typ / 100 ppm
+  max, long-term stability 24 ppm typ 0-1000 h. p5/p7: REF3025E 2.4975 to
+  2.5025 V (+/-0.1 pct), 15 ppm/C max -40 to +125 C, but long-term stability 40
+  ppm typ 0-1000 h - the enhanced grade is not better on every row. Microchip
+  DS21653C p2: MCP1525 2.475 / 2.5 / 2.525 V (+/-1 pct), 50 ppm/C max -40 to
+  +85 C, hysteresis 115 ppm typ - a lower tempco than REF30 at five times the
+  initial error. For a 0.2 pct requirement (this slot) the plain REF3025 sits
+  exactly on the limit, so it is acceptable only where the design is ratiometric
+  or calibrated; the E grade gives 2x margin; a 1 pct part never fits. Compare
+  row by row with the full orderable number - the ladder is ordered by initial
+  accuracy only, and the tempco and long-term rows reorder it.
+sources:
+  - file: research/sources/ref30.pdf
+    page: 8
+    note: "Sec 6.6 REF30 electrical table, REF3025 (2.5V) block: VOUT 2.495 min / 2.5 typ / 2.505 max V, initial accuracy 0.2 pct max, noise 28 uVpp 10 Hz-1 kHz, line regulation 120/325 uV/V"
+  - file: research/sources/ref30.pdf
+    page: 9
+    note: "Sec 6.6 REF30xx continued: dVOUT/dT 20/50 (0-70 C), 28/60 (-30..85), 30/65 (-40..85), 35/75 (-40..125) ppm/C typ/max (box method, note 2); load regulation 3/100 ppm 0-25 mA; thermal hysteresis 25 typ / 100 max ppm; long-term stability 24 ppm (0-1000 h), 15 ppm (1000-2000 h); dropout 1 typ / 50 max mV; IQ 42/50 uA"
+  - file: research/sources/ref30.pdf
+    page: 5
+    note: "Sec 6.5 REF30E table, REF3025E (2.5V) block: VOUT 2.4975 / 2.5 / 2.5025 V, initial accuracy -0.1 / +0.1 pct; conditions VIN = VOUT + 300 mV, CIN 0.1 uF, COUT 1 uF"
+  - file: research/sources/ref30.pdf
+    page: 7
+    note: "Sec 6.5 REF30xxE continued: dVOUT/dT 5/15 (0-70), 6/20 (-40..85), 5/15 (-40..125) ppm/C typ/max; long-term stability 40 ppm (0-1000 h), 15 ppm (1000-2000 h) typ"
+  - file: research/sources/21653c.pdf
+    page: 2
+    note: "DC Electrical Specifications: MCP1525 VOUT 2.475 / 2.5 / 2.525 V; output voltage drift 27 typ / 50 max ppm/C -40..85 C (box method, note 1); output voltage hysteresis 115 ppm typ; long-term stability 2 ppm/hr typ at 125 C"
+status: active
+origin: research:block-series-voltage-reference-1
+level: topology
+envelope:
+  initial_accuracy_max_pct: {min: 0.1, max: 1.0}
+maturity: verified
+generalizes: [series-voltage-reference-orderable-number-is-the-spec]
+envelope_note: >
+  Scales with the initial-accuracy requirement. At or below 0.1 pct the SOIC
+  precision grades of series-voltage-reference-solder-shift-and-grade govern and
+  no part on this ladder except REF30E fits. From 0.1 to 1 pct the requirement
+  sits between the rungs, so a footprint-identical swap can silently break it
+  (a 1 pct part at any requirement under 1 pct). Above 1 pct every rung meets
+  the requirement and the ladder stops mattering for accuracy.
+verification: {by: "second-reader", date: "2026-12-14", note: "Re-read ref30.pdf p5, p7, p8, p9 and 21653c.pdf p2 visually. p8 REF3025: 2.495/2.5/2.505 V, initial accuracy 0.2 pct max, 28 uVpp 10 Hz-1 kHz, line reg 120/325 uV/V. p9 REF30xx: drift 20/50, 28/60, 30/65, 35/75 ppm/C typ/max (box method), thermal hysteresis 25/100 ppm, long-term 24 ppm (0-1000 h) and 15 ppm (1000-2000 h). p5 REF3025E: 2.4975/2.5/2.5025 V, -0.1/+0.1 pct. p7 REF30xxE: 5/15, 6/20, 5/15 ppm/C and long-term 40 ppm then 15 ppm typ. So the non-monotonic long-term row holds. MCP1525 p2: 2.475/2.5/2.525 V, TCVOUT 27/50 ppm/C over -40..85 (box), VHYS 115 ppm typ, long-term 2 ppm/hr typ after 1008 h at 125 C. The REF30-vs-MCP1525 tempco comparison is over different ranges (75 at -40..125 vs 50 at -40..85). On the matched -40..85 range REF30 is 65 ppm/C, so 'lower tempco than REF30' still holds. The ladder and the 0.2 pct reading (REF30 on the limit, E 2x margin, 1 pct part never fits) follow from these rows."}

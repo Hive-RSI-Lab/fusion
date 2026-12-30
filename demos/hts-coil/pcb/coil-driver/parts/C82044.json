@@ -1,0 +1,36 @@
+{
+  "mpn": "ESD5Z5.0T1G",
+  "lcsc": "C82044",
+  "package": "SOD-523",
+  "description": "Single-line unidirectional TVS/ESD diode, VRWM 5.0 V, IEC 61000-4-2 level 4 (onsemi ESD5Z2.5T1G series)",
+  "source_pdf": "parts/datasheets/C82044.pdf",
+  "operating_temp_c": [-55, 150],
+  "operating_temp_source": "p2 Maximum Ratings: TJ, Tstg -55 to +150 C",
+  "pinout": [
+    {"pin": "1", "name": "C", "type": "passive", "notes": "cathode, polarity band (p1 pinout, package drawing note: PIN 1 CATHODE)"},
+    {"pin": "2", "name": "A", "type": "passive", "notes": "anode, to GND"}
+  ],
+  "decoupling": [],
+  "pin_requirements": [],
+  "land_pattern": {
+    "package": "SOD-523",
+    "pad_count": 2,
+    "pin1": "1",
+    "notes": "SOD-523 (case 502); library footprint aiee:SOD-523F_L1.2-W0.8-LS1.7-RD from lib_pull. Pin 1 is the cathode band."
+  },
+  "exposed_pad": {"present": false},
+  "layout_notes": [
+    "Place at the connector pin, before any other path to an IC pin; short return to the GND plane (AND8308/D practice, p1 Applications)."
+  ],
+  "abs_max": [
+    {"param": "IEC 61000-4-2 contact", "value": 30, "unit": "kV", "notes": "p2 Maximum Ratings, contact and air +/-30 kV"},
+    {"param": "Junction and storage temperature", "value": "-55 to +150", "unit": "C"}
+  ],
+  "electrical": {
+    "VRWM_V": 5.0, "IR_max_uA_at_VRWM": 0.05, "VBR_min_V": 6.2, "VC_at_5A_V": 11.6, "VC_at_IPPmax_V": 18.6, "IPP_A": 9.4, "C_max_pF": 80,
+    "source": "p2 Electrical Characteristics table, row ESD5Z5.0T1G/T5G (text layer prints the IR unit as mA; LCSC lists 50 nA)"
+  },
+  "pin_ratings": [
+    {"pins": ["C"], "kind": "voltage", "level": "recommended", "max": 5.0, "ref": "A", "source": "p2 VRWM 5.0 V"}
+  ]
+}

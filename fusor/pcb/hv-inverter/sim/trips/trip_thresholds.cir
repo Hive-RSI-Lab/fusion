@@ -1,0 +1,93 @@
+* hv-inverter trip comparator thresholds (LM393 halves at 12 V, open collector, 10k pull-ups to 5 V)
+* Reference: TL431 at 2.495 V. Each comparator has its own pull-up here so each threshold is read alone;
+* on the board all outputs are wired-OR onto TRIP_n. Inputs ramp slowly; each .measure reads the input
+* at the instant its output falls through 2.5 V.
+*   (ovp_kv, ovp48_kv: true kV, using the TIA calibration 2.938 V at 60 kV)
+*   OVP        : HV_MON vs 2.5 V x 22k/(22k+R_OVP), R_OVP 3.48k -> 2.159 V. HV_MON reads 2 % low (sim/tia:
+*                2.938 V at 60 kV), so this is 44.0 kV true. Later option R_OVP 1.37k -> 2.353 V = 48 kV true.
+*   bus OVP    : V_bus x 11k/(158k+11k) (R_BUSOVP 158k) vs BOVP_TH = (REF x 100k + V(I_MON) x 22.1k)/122.1k
+*                (22.1k REF-BOVP_TH, 100k I_MON-BOVP_TH, 10n): trips at 31.46 V + 2.78 x V(I_MON) (+0.278 V/mA).
+*                Own divider, own comparator, no part shared with the HV_MON divider or TIA. Run at I_MON 0, 1, 2 V,
+*                plus HV_MON stuck at 0 V at light load (the kV loop pushes the bus to the 35.2 V R_CEIL ceiling).
+*   OCP        : 2 mohm shunt via 1k/1n vs 2.5 V x 1k/25k = 99.8 mV -> 49.9 A
+*   hard OC    : I_MON/2 (10k/10k) vs 2.5 V x 14.0k/25.0k = 1.397 V -> I_MON 2.79 V (27.9 mA)
+*   aux UVLO   : 12 V x 10k/42.4k vs REF -> trips when +12 V < 10.58 V
+.subckt cmp inp inn out
+* open-collector behavioural LM393: about 100 ohm to GND when inn > inp, 1 mV soft edge
+B1 out 0 I='v(out)/100*0.5*(1+tanh((v(inn)-v(inp))*2000))'
+.ends
+V5 v5 0 5
+Vref ref 0 2.495
+* ---- OVP, R_OVP = 3.48k (fitted) ----
+Vhv hvmon 0 PWL(0 2.0 1 2.6)
+R_OVP ref ovpth 3.48k
+Rovp2 ovpth 0 22k
+Covp ovpth 0 100n
+X1 ovpth hvmon o_ovp cmp
+Rp1 v5 o_ovp 10k
+* ---- OVP variant, R_OVP = 1.37k (48 kV true; after the lead wrap and a new survey) ----
+R_OVP48 ref ovp48 1.37k
+Rovp48 ovp48 0 22k
+X2 ovp48 hvmon o_ovp48 cmp
+Rp2 v5 o_ovp48 10k
+* ---- bus OVP, load-compensated: three copies at I_MON 0, 1.0, 2.0 V (0, 10, 20 mA) ----
+Vbus vbus 0 PWL(0 30 1 38)
+.subckt busovp vbus vim ref v5 out
+R_BUSOVP vbus busdiv 158k
+Rbus2 busdiv 0 11k
+Cbus busdiv 0 10n
+Rb1 ref th 22.1k
+Rb2 vim th 100k
+Cb th 0 10n
+X3 th busdiv out cmp
+Rp3 v5 out 10k
+.ends
+Vim0 vim0 0 0
+Vim1 vim1 0 1.0
+Vim2 vim2 0 2.0
+XB0 vbus vim0 ref v5 o_bus0 busovp
+XB1 vbus vim1 ref v5 o_bus1 busovp
+XB2 vbus vim2 ref v5 o_bus2 busovp
+* ---- HV_MON stuck at 0 V, light load (0.4 mA, I_MON 0.04 V): the kV loop drives the bus to the ceiling ----
+Vbstk vbstk 0 PWL(0 0 30m 35.2 1 35.2)
+Vimstk vimstk 0 0.04
+XBS vbstk vimstk ref v5 o_stk busovp
+* ---- OCP ----
+Ibr 0 sh PWL(0 30 1 70)
+Rsh sh 0 2m
+Rf1 sh ocpf 1k
+Cf1 ocpf 0 1n
+Rocp1 ref ocpth 24k
+Rocp2 ocpth 0 1k
+X4 ocpth ocpf o_ocp cmp
+Rp4 v5 o_ocp 10k
+* ---- hard OC ----
+Vim imon 0 PWL(0 2.5 1 3.0)
+Rh1 imon imh 10k
+Rh2 imh 0 10k
+Rh3 ref hoth 11.0k
+Rh4 hoth 0 14.0k
+X5 hoth imh o_hoc cmp
+Rp5 v5 o_hoc 10k
+* ---- aux UVLO (12 V falling) ----
+V12 v12 0 PWL(0 12 1 9.5)
+Ru1 v12 uv 32.4k
+Ru2 uv 0 10k
+X6 uv ref o_uv cmp
+Rp6 v5 o_uv 10k
+.tran 100u 1 0 200u
+.measure tran ovp_v FIND v(hvmon) WHEN v(o_ovp)=2.5 FALL=1
+.measure tran ovp_kv param='ovp_v/2.938*60'
+.measure tran ovp48_v FIND v(hvmon) WHEN v(o_ovp48)=2.5 FALL=1
+.measure tran ovp48_kv param='ovp48_v/2.938*60'
+.measure tran busovp0_v FIND v(vbus) WHEN v(o_bus0)=2.5 FALL=1
+.measure tran busovp1_v FIND v(vbus) WHEN v(o_bus1)=2.5 FALL=1
+.measure tran busovp2_v FIND v(vbus) WHEN v(o_bus2)=2.5 FALL=1
+.measure tran busovp_slope_v_per_ma param='(busovp2_v-busovp0_v)/20'
+.measure tran stuck_trip_bus FIND v(vbstk) WHEN v(o_stk)=2.5 FALL=1
+.measure tran stuck_out_final AVG v(o_stk) from=0.5 to=1
+.measure tran ocp_mv FIND par('v(sh)*1000') WHEN v(o_ocp)=2.5 FALL=1
+.measure tran ocp_a param='ocp_mv/2'
+.measure tran hardoc_v FIND v(imon) WHEN v(o_hoc)=2.5 FALL=1
+.measure tran uvlo_v FIND v(v12) WHEN v(o_uv)=2.5 FALL=1
+.end

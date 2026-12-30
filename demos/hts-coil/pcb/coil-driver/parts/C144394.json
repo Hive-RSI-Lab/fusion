@@ -1,0 +1,119 @@
+{
+ "mpn": "B3B-XH-A",
+ "lcsc": "C144394",
+ "package": "THT vertical (top entry) shrouded header, 1x3P, P=2.5mm",
+ "description": "JST XH series 3-circuit through-hole shrouded header, top entry, no boss; PA66 UL94V-0 natural wafer, tin-plated brass posts",
+ "operating_temp_c": [
+  -25,
+  85
+ ],
+ "operating_temp_source": "parts/datasheets/C144394.pdf (JST XH connector catalog) p1 Specifications: temperature range -25C to +85C (including temperature rise in applying electrical current)",
+ "source_pdf": "parts/datasheets/C144394.pdf",
+ "pinout": [
+  {
+   "pin": "1",
+   "name": "1",
+   "type": "passive",
+   "notes": "circuit position; the catalog drawing prints no circuit numbers for the header"
+  },
+  {
+   "pin": "2",
+   "name": "2",
+   "type": "passive",
+   "notes": "circuit position; the catalog drawing prints no circuit numbers for the header"
+  },
+  {
+   "pin": "3",
+   "name": "3",
+   "type": "passive",
+   "notes": "circuit position; the catalog drawing prints no circuit numbers for the header"
+  }
+ ],
+ "decoupling": [],
+ "pin_requirements": [],
+ "land_pattern": {
+  "package": "JST XH top entry through-hole, 3 circuits",
+  "pad_count": 3,
+  "pitch_mm": 2.5,
+  "drill_mm": 0.9,
+  "courtyard_mm": [
+   9.9,
+   5.75
+  ],
+  "notes": "p1 PC board layout (viewed from soldering side), top entry type: pitch 2.5 +/-0.05, hole dia 0.9 +0.1/-0 (3 circuits or more); finished hole may be up to 1.0. Layout shows (2.5min) from the outer hole centre to the outline end and (3.4min) from the hole row to one outline side. p3 B?B-XH-A: body 9.9 long (B) x 5.75 deep, pin span A=5.0, outer pin 2.45 from the body end, pin row (2.35) from one body face (so 3.40 from the other). courtyard_mm is the body outline; the catalog gives no courtyard margin. Top entry: the plug mates straight down, so wire_entry_local (in-plane) does not apply and is left out. No copper pad size and no pin-1 position given."
+ },
+ "mechanical": {
+  "pins": [
+   {
+    "w_mm": 0.64,
+    "t_mm": 0.64,
+    "hole_mm": 0.9,
+    "source": "parts/datasheets/C144394.pdf (JST XH connector catalog) p3 (post square 0.64) and p1 PC board layout (dia 0.9 +0.1/-0 (3 circuits or more); finished hole may be up to 1.0)"
+   }
+  ],
+  "source": "parts/datasheets/C144394.pdf (JST XH connector catalog) p1 PC board layout and p3 B?B-XH-A top entry drawing and dimension table"
+ },
+ "layout_notes": [
+  "Top entry header: the plug mates vertically; mated mounting height 9.8 mm, header body height 7 mm above the board (p1 side view).",
+  "Posts 0.64 mm square, tail 3.4 mm below the body seat (p3).",
+  "Hole dia 0.9 +0.1/-0 (3 circuits or more); finished hole may be up to 1.0 (p1); pitch 2.5 +/-0.05.",
+  "Applicable PC board thickness 1.6 mm (p1 Specifications).",
+  "B?B-XH-A has no boss or locating peg; the boss variant is B?B-XH-AM (p1), not this part."
+ ],
+ "abs_max": [
+  {
+   "param": "Current rating, AC/DC (AWG #22)",
+   "value": 3,
+   "unit": "A"
+  },
+  {
+   "param": "Voltage rating, AC/DC",
+   "value": 250,
+   "unit": "V"
+  },
+  {
+   "param": "Withstanding voltage, 1 min",
+   "value": "AC 1000",
+   "unit": "V"
+  },
+  {
+   "param": "Contact resistance, initial, max",
+   "value": 10,
+   "unit": "mOhm"
+  },
+  {
+   "param": "Insulation resistance, min",
+   "value": 1000,
+   "unit": "MOhm"
+  },
+  {
+   "param": "Operating temperature",
+   "value": "-25 to +85",
+   "unit": "C"
+  }
+ ],
+ "pin_ratings": [
+  {
+   "pins": [
+    "1",
+    "2",
+    "3"
+   ],
+   "kind": "current",
+   "level": "abs_max",
+   "max": 3,
+   "source": "p1 Specifications: current rating 3 A AC/DC (AWG #22)"
+  },
+  {
+   "pins": [
+    "1",
+    "2",
+    "3"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "max": 250,
+   "source": "p1 Specifications: voltage rating 250 V AC/DC"
+  }
+ ]
+}

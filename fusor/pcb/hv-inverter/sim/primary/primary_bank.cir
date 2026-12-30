@@ -1,0 +1,56 @@
+* hv-inverter: DC-block bank size against leakage and reflected load (C59/C73)
+* Four identical primaries, each driven by an ideal full-bridge square wave
+* (+-35.2 V, 30.5 kHz per output, 1 us dead time, about 0.94 duty):
+*   x1: 2x C3D 50 uF (100 uF, ESR 2.1 mOhm)  - the fitted bank
+*   x2: 280 uF                               - the review's suggestion
+*   x3: no cap (short)                       - the reference
+*   x4: 10 uF                                - rev1's part, for comparison
+* Primary model (referred to the 4-turn side): leakage 3 uH, magnetizing
+* 100 uH, secondary self-capacitance x 230^2 = 1.6 uF, CW load as 1.2 ohm.
+* Tuned below the Ll/Cr resonance as HV-DESIGN s.3 says; this draws about
+* 27 A average from the bus (the HV-DESIGN point at 40 kV / 20 mA). The
+* leakage is not measured yet: primary_bus_lag.cir covers 5 uH.
+* x5/x6: 2 % duty imbalance with and without the 100 uF bank: DC in Lm.
+.param vb=35.2 f=30.5k per={1/f} td=1u ll=3u lm=100u cr=1.6u rr=1.2
+Vpa pa 0 PULSE(0 {vb} 0 50n 50n {per/2-td-100n} {per})
+Vpb pb 0 PULSE(0 {vb} {per/2} 50n 50n {per/2-td-100n} {per})
+Bdrv drv 0 V=v(pa)-v(pb)
+* imbalanced drive: A half-cycle 2 % longer than B's
+Vqa qa 0 PULSE(0 {vb} 0 50n 50n {1.02*(per/2-td)-100n} {per})
+Vqb qb 0 PULSE(0 {vb} {per/2} 50n 50n {0.98*(per/2-td)-100n} {per})
+Bimb imb 0 V=v(qa)-v(qb)
+.subckt prim in cb=100u esr=2.1m
+Rs in a 7m
+Rc a b {esr}
+Cb b c {cb}
+Ll c p {ll}
+Lm p m {lm}
+Rlm m 0 5m
+Cr p 0 {cr}
+Rr p 0 {rr}
+.ends
+X1 drv prim cb=100u esr=2.1m
+X2 drv prim cb=280u esr=1m
+X3 drv prim cb=1 esr=1u
+X4 drv prim cb=10u esr=8m
+X5 imb prim cb=100u esr=2.1m
+X6 imb prim cb=1 esr=1u
+.ic v(x1.b)=0 v(x2.b)=0 v(x3.b)=0 v(x4.b)=0 v(x5.b)=0 v(x6.b)=0
+.tran 20n 4m 3m 20n uic
+.measure tran p1 AVG par('v(x1.p)*v(x1.p)/1.2') from=3m to=4m
+.measure tran p2 AVG par('v(x2.p)*v(x2.p)/1.2') from=3m to=4m
+.measure tran p3 AVG par('v(x3.p)*v(x3.p)/1.2') from=3m to=4m
+.measure tran p4 AVG par('v(x4.p)*v(x4.p)/1.2') from=3m to=4m
+.measure tran ratio_100u param='p1/p3'
+.measure tran ratio_280u param='p2/p3'
+.measure tran ratio_10u param='p4/p3'
+.measure tran icb_rms_100u RMS par('(v(x1.a)-v(x1.b))/2.1m') from=3m to=4m
+.measure tran icb_rms_10u RMS par('(v(x4.a)-v(x4.b))/8m') from=3m to=4m
+.measure tran vcb_pp_100u PP par('v(x1.b)-v(x1.c)') from=3m to=4m
+.measure tran vcb_pp_10u PP par('v(x4.b)-v(x4.c)') from=3m to=4m
+.measure tran ilm_dc_cap AVG par('v(x5.m)/5m') from=3m to=4m
+.measure tran ilm_dc_nocap AVG par('v(x6.m)/5m') from=3m to=4m
+.measure tran ilm_pk_cap MAX par('abs(v(x5.m)/5m)') from=3m to=4m
+.measure tran fres_khz param='1/(6.2832*sqrt(3u*100u))/1000'
+.measure tran fres_lo_khz param='1/(6.2832*sqrt(2u*100u))/1000'
+.end

@@ -1,0 +1,63 @@
+* u104_stab: TPS70950 (+5V_A from the 12 V dropper) output-capacitor window.
+* source netlist: kicad/coil-driver.net (U104 pin 5 OUT = +5V_A; C113 10 uF at the pin,
+*   C114 1 uF, C307 1 uF, 10 x 100 nF C301-305 C501-505 on the same net)
+* rename map (sim_run --fragment): +5V_A -> P5V_A, GND -> 0
+* covers: U104 C113 C114 C307 C111
+* design intent: the TPS709 datasheet (TI SBVS186G section 8.1.1) needs an
+*   effective COUT >= 1.5 uF for VOUT >= 1.5 V, at most 47 uF, ESR 0-0.2 Ohm.
+*   U104 was changed from the LP2985-50 (16 V VIN) to the TPS70950 (30 V VIN)
+*   after the P4 schematic re-review W2; C113 stays 10 uF X5R 25 V 0805 (C15850).
+*   Taken as 60 % left at 5 V (25 V part) and -20 % tolerance: about 4.8 uF
+*   alone, over the 1.5 uF floor on its own. The parallel bank on +5V_A (C114,
+*   C307, ten 100 nF) brings the total to about 6.3 uF. Worst-low corner here: C113 10u*0.6*0.8,
+*   C114 and C307 1u*0.8*0.8 (50 V X5R 0603 at 5 V, tolerance -20 %),
+*   100 nF x10 at 0.9*0.8 each (all derate factors ASSUMED, UNVERIFIED; no
+*   vendor DC-bias curve was opened). The high corner (no derating, +20 %
+*   tolerance) is measured as ctotmax_uf against the 47 uF ceiling. Bench
+*   bounds the low total at >= 1.5 uF (kept at the old 2.2 uF as margin),
+*   phase margin >= 45 deg with the assumed model, and checks that C113 alone
+*   stays over 2.2 uF on its own.
+* model provenance: generic agent-authored. One gm stage (gmA 1.5 S) with one
+*   internal pole at 150 kHz, load 50 mA (ledger power.yaml, +5V_A). gmA and
+*   pole are ASSUMED (UNVERIFIED): chosen so the loop crosses near 80 kHz at
+*   3 uF; the datasheet gives no loop-gain plot. Caps: 3 mOhm ESR, 1 nH ESL
+*   (inside the 0-0.2 Ohm ESR window); the far bank sits behind a 10 mOhm
+*   trace (ASSUMED). Input side (C111 1 uF) is not exercised.
+.options rshunt=1e9
+.param k113=0.6 kbank=0.8 ktol=0.8 gma=1.5
+.param c113e={10u*k113*ktol}
+.param c114e={1u*kbank*ktol}
+.param c307e={1u*kbank*ktol}
+.param c100e={10*0.1u*0.9*ktol}
+.param ctot={c113e+c114e+c307e+c100e}
+.param ctotmax={(10u+1u+1u+10*0.1u)*1.2}
+Vref nref 0 DC 5
+Eea e1 0 nref fb 1
+Rp e1 e2 1061
+Cp e2 0 1n
+Gpass 0 P5V_A e2 0 {gma}
+Iload P5V_A 0 DC 0.05
+C113 P5V_A a113 {c113e}
+R113 a113 b113 3m
+L113 b113 0 1n
+Rtr P5V_A far 10m
+C114 far a114 {c114e}
+R114 a114 b114 3m
+L114 b114 0 1n
+C307 far a307 {c307e}
+R307 a307 b307 3m
+L307 b307 0 1n
+C100 far a100 {c100e}
+R100 a100 b100 10m
+L100 b100 0 1n
+Lbrk P5V_A fb 1G
+Cinj fbi fb 1G
+Vac fbi 0 DC 0 AC 1
+.ac dec 50 100 100Meg
+.meas ac ugf WHEN vdb(p5v_a)=0 FALL=1
+.meas ac pmr FIND vp(p5v_a) WHEN vdb(p5v_a)=0 FALL=1
+.meas ac pm param='pmr*180/3.14159265'
+.meas ac ctot_uf param='ctot*1e6'
+.meas ac c113_uf param='c113e*1e6'
+.meas ac ctotmax_uf param='ctotmax*1e6'
+.end

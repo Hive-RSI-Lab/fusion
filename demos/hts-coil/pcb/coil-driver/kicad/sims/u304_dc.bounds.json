@@ -1,0 +1,32 @@
+[
+ {
+  "measure": "ia_hi",
+  "max": 0.01,
+  "severity": "error",
+  "msg": "U304 pin fault current under 10 mA (abs max) at 12 V common mode with AVDD up"
+ },
+ {
+  "measure": "ia_lo",
+  "min": -0.01,
+  "severity": "error",
+  "msg": "U304 pin fault current under 10 mA at -1 V common mode"
+ },
+ {
+  "measure": "ib_hi",
+  "max": 0.01,
+  "severity": "error",
+  "msg": "with AVDD dead the 12 V fault current into one U304 pin through 2.2k stays under the 10 mA abs max (was 11.3 mA with 1k)"
+ },
+ {
+  "measure": "va_hi",
+  "max": 5.3,
+  "severity": "warning",
+  "msg": "pin reaches above AVDD+0.3 V at a 12 V fault (diode drop on 2.2k); fine only if the abs max is the 10 mA current limit, not a hard voltage limit (datasheet reading UNVERIFIED)"
+ },
+ {
+  "measure": "va_lo",
+  "min": -0.3,
+  "severity": "warning",
+  "msg": "pin goes below AVSS-0.3 V at -1 V common mode; fine only if the abs max is the 10 mA current limit (UNVERIFIED)"
+ }
+]

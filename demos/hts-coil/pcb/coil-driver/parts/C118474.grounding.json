@@ -1,0 +1,828 @@
+{
+ "script": "datasheet_extract",
+ "status": "extracted",
+ "source_pdf": "parts/datasheets/C118474.pdf",
+ "lcsc": "C118474",
+ "n_pages": 26,
+ "text_chars": 46991,
+ "pages_trimmed": 12,
+ "text_by_page": [
+  {
+   "page": 0,
+   "text": "General Description\nThe MAX31865 is an easy-to-use resistance-to-digital \nconverter optimized for platinum resistance temperature \ndetectors (RTDs). An external resistor sets the sensitivity \nfor the RTD being used and a precision delta-sigma ADC \nconverts the ratio of the RTD resistance to the reference \nresistance into digital form. The MAX31865\u2019s inputs are \nprotected against overvoltage faults as large as Q45V. \nProgrammable detection of RTD and cable open and \nshort conditions is included.\nApplications\n \u25cf Industrial Equipment\n \u25cf Medical Equipment\n \u25cf Instrumentation\nBenefits and Features\n \u25cf Integration Lowers System Cost, Simplifies Design \nEfforts, and Reduces Design Cycle Time\n\u2022 Simple Conversion of Platinum RTD Resistance to \nDigital Value\n\u2022 Handles 100\u2126 to 1k\u2126 (at 0\u00b0C) Platinum RTDs \n(PT100 to PT1000)\n\u2022 Compatible with 2-, 3-, and 4-Wire Sensor Connections\n\u2022 SPI-Compatible Interface\n\u2022 20-Pin TQFN and SSOP Packages\n \u25cf High Accuracy Facilitates Meeting Error Budgets\n\u2022 15-Bit ADC Resolution; Nominal Temperature \nResolution 0.03125NC (Varies Due to RTD Nonlin-\nearity)\n\u2022 Total Accuracy Over All Operating Conditions: \n0.5NC (0.05% of Full Scale) max\n\u2022 Fully Differential VREF Inputs\n\u2022 21ms (max) Conversion Time\n \u25cf Integrated Fault Detection Increases System \nReliability\n\u2022 \u00b145V Input Protection\n\u2022 Fault Detection (Open RTD Element, RTD Shorted to \nOut-of-Range Voltage, or Short Across RTD Element)\nOrdering Information appears at end of data sheet.\nTypical Application Circuits continued at end of data sheet.\n19-6478; Rev 3; 7/15\nMAX31865\nBIAS\nREFIN+\nDVDD\nVDD\nGND1\nGND2\nDGND\nREFIN-DRDY\nISENSORSDI\nSCLKHOST\nINTERFACE\nCS\nSDO\nN.C.\nFORCE-\nRREF\nRTD\nRCABLE\nRCABLE\n0.1\u00b5F\nVDD\nFORCE+\nFORCE2\nRTDIN+\nRTDIN-\nCI*\nRCABLE\nRCABLE\n0.1\u00b5F\nVDD\n4-WIRE SENSOR CONNECTION\n*CI = 10nF FOR 1k\u2126 RTD\n 100nF FOR 100\u2126 RTD\nTypical Application Circuits\nMAX31865 RTD-to-Digital Converter"
+  },
+  {
+   "page": 1,
+   "text": "Voltage Range on VDD Relative to GND1 ............-0.3V to +4.0V\nVoltage Range on BIAS, REFIN+, \nREFIN-, ISENSOR .................................-0.3V to (VDD + 0.3V)\nVoltage Range on FORCE+, FORCE2, \nFORCE-, RTDIN+, RTDIN- Relative to GND1 ....-50V to +50V\nVoltage Range on DVDD Relative to DGND  ........-0.3V to +4.0V\nVoltage Range on All Digital Pins \nRelative to DGND .............................-0.3V to (VDVDD + 0.3V)\nContinuous Power Dissipation (TA = +70NC) \nTQFN (derate 34.5mW/NC above +70NC)...............2758.6mW\n SSOP (derate 11.9mW/\u00b0C above +70\u00b0 C)...............952.4mW\nESD Protection (all pins, Human Body Model)  ...................\u00b12kV\nOperating Temperature Range ........................ -40NC to +125NC\nJunction Temperature .....................................................+150NC\nStorage Temperature Range ............................-65NC to +150NC\nSoldering Temperature (reflow) ......................................+260NC\nLead Temperature (soldering,10s) .................................+300NC\n(Note 1)\nTQFN \nJunction-to-Ambient Thermal Resistance (qJA) ..........29\u00b0C/W \nJunction-to-Case Thermal Resistance (qJC) .................2\u00b0C/W\nSSOP\n Junction-to-Ambient Thermal Resistance (qJA) ..........84\u00b0C/W\n Junction-to-Case Thermal Resistance (qJC) ...............32\u00b0C/W\n(TA = -40NC to +125NC, unless otherwise noted.) (Notes 2 and 3)\n(3.0V P VDD P 3.6V, TA = -40NC to +125 NC, unless otherwise noted. Typical values are T A= +25NC, VDD = VDVDD = 3.3V.) (Notes 2 \nand 3)\nPARAMETER SYMBOL CONDITIONS MIN TYP MAX UNITS\nVDD VDD 3.0 3.3 3.6 V\nDVDD VDVDD 3.0 3.3 3.6 V\nInput Logic 0 VIL CS, SDI, SCLK -0.3 0.3 x \nVDVDD\nV\nInput Logic 1 VIH CS, SDI, SCLK 0.7 x \nVDVDD\nVDVDD \n+ 0.3 V\nAnalog Voltages \n(FORCE+,FORCE2, FORCE-, \nRTDIN+, RTDIN-)\nNormal conversion results 0 VBIAS V\nReference Resistor RREF 350 10k I\nCable Resistance RCABLE Per lead 0 50 I\nPARAMETER SYMBOL CONDITIONS MIN TYP MAX UNITS\nADC Resolution No missing codes 15 Bits\nADC Full-Scale Input Voltage\n(RTDIN+ - RTDIN-)\nREFIN+ - \nREFIN- V\nStresses beyond those listed under \u201cAbsolute Maximum Ratings\u201d may cause permanent damage to the device. These are stress ratings only, and functional operation \nof the device at these or any other conditions beyond those indicated in the operational sections of the specifications is not implied. Exposure to absolute maximum \nrating conditions for extended periods may affect device reliability.\nAbsolute Maximum Ratings\nPackage Thermal Characteristics\nNote 1: Package thermal resistances were obtained using the method described in JEDEC specification JESD51-7, using a four-layer \nboard. For detailed information on package thermal considerations, refer to www.maximintegrated.com/thermal-tutorial.\nRecommended DC Operating Conditions\nElectrical Characteristics\nMAX31865 RTD-to-Digital Converter\nwww.maximintegrated.com\nMaxim Integrated  \u2502 2"
+  },
+  {
+   "page": 2,
+   "first_line": "(3.0V P VDD P 3.6V, TA = -40NC to +125 NC, unless otherwise noted. Typical values are T A= +25NC, VDD = VDVDD = 3.3V.) (",
+   "chars": 1654
+  },
+  {
+   "page": 3,
+   "text": "Note 2: All voltages are referenced to ground when common. Currents entering the IC are specified positive.\nNote 3: Limits are 100% production tested at T A= +25\u00b0C and/or TA= +85\u00b0C. Limits over the operating temperature range and  \nrelevant supply voltage range are guaranteed by design and characterization. Typical values are not guaranteed.\nNote 4: For 15-bit settling, a wait of at least 10.5 time constants of the input RC network is required. Max startup time is calculated \nwith a 10k\u03c9 reference resistor and a 0.1\u00b5F capacitor across the RTD inputs.\nNote 5: The first conversion after enabling continuous conversion mode takes a time equal to the single conversion time for the \nrespective notch frequency. \nNote 6: Specified with no load on the bias pin as the sum of analog and digital currents. No active communication. If the RTD \ninput voltage is greater than the input reference voltage, then an additional 400\u00b5A I DD can be expected.\nNote 7: All timing specifications are guaranteed by design.\nNote 8: Measured at VIH = 0.7V x VDVDD or VIL = 0.3 x VDVDD and 10ms maximum rise and fall times.\nNote 9: Measured with 50pF load.\nNote 10: Measured at VOH = 0.7 x VDVDD or VOL = 0.3 x VDVDD. Measured from the 50% point of SCLK to the VOH minimum of SDO.\n(3.0V P VDD P 3.6V, TA = -40NC to +125 NC, unless otherwise noted. Typical values are T A= +25NC, VDD = VDVDD = 3.3V.) (Notes 3 \nand 7) (Figure 1 and Figure 2)\nPARAMETER SYMBOL CONDITIONS MIN TYP MAX UNITS\nData to SCLK Setup tDC (Notes 8, 9) 35 ns\nSCLK to Data Hold tCDH (Notes 8, 9) 35 ns\nSCLK to Data Valid tCDD (Notes 8, 9, 10) 80 ns \nSCLK Low Time tCL (Note 9) 100 ns\nSCLK High Time tCH (Note 9) 100 ns\nSCLK Frequency tCLK (Note 9) DC 5.0 MHz\nSCLK Rise and Fall tR, tF (Note 9) 200 ns\nCS to SCLK Setup tCC (Note 9) 400 ns \nSCLK to CS Hold tCCH (Note 9) 100 ns \nCS Inactive Time tCWH (Note 9) 400 ns \nCS to Output High-Z tCDZ (Notes 8, 9) 40 ns \nAddress 01h or 02h Decoded to \nDRDY High tDRDYH After RTD register read access (Note 9) 50 ns\nAC Electrical Characteristics: SPI Interface\nMAX31865 RTD-to-Digital Converter\nwww.maximintegrated.com\nMaxim Integrated  \u2502 4"
+  },
+  {
+   "page": 4,
+   "first_line": "Figure 1. Timing Diagram: SPI Read Data Transfer",
+   "chars": 505
+  },
+  {
+   "page": 5,
+   "text": "(VDD = VDVDD = 3.3V, TA = +25\u00b0C, unless otherwise noted.)\nADC CONVERSION ERROR vs. RTD RESISTANCE\n(400\u2126 RREF, 4-WIRE CONNECTION)\nMAX31865 toc06\nRRTD (\u2126)\nERROR (\u2126)\n30025020015010050\n-0.244\n0\n0.244\n\u02dc \u00b10.1\u00b0C\nERROR\n0.488\n-0.488\n0 350\n+25\u00b0C\n-40\u00b0C\n+100\u00b0C\nADC CONVERSION ERROR vs. RTD RESISTANCE\n(4k\u2126 RREF, 4-WIRE CONNECTION)\nMAX31865 toc05\nRRTD (\u2126)\nERROR (\u2126)\n30002500200015001000500\n-0.244\n0\n0.244\n\u02dc \u00b10.1\u00b0C\nERROR\n0.488\n-0.488\n0 3500\n+25\u00b0C\n-40\u00b0C\n+100\u00b0C\nSINC FILTER OPERATION \nINPUT FREQUENCY vs. NOISE RESPONSE\nMAX31865 toc04\nINPUT NOISE FREQUENCY (Hz)\nNOISE RESPONSE (dB)\n1309050\n-80\n-60\n-40\n-20\n0\n20\n-100\n10 170\n60Hz50Hz\nLEAKAGE CURRENT PER PIN vs. TEMPERATURE\n (1 VOLT APPLIED TO FORCE+, FORCE2, RTDIN+, RTDIN- PINS)\nMAX31865 toc03\nTEMPERATURE (\u00b0C)\nCURRENT (nA)\n12510075\n20\n40\n60\n80\n100\n120\n140\n0\n50 150\nSUPPLY CURRENT vs. TEMPERATURE \n(ADC NORMALLY OFF MODE)\nMAX31865 toc02\nTEMPERATURE (\u00b0C)\nIDD (mA)\n100500\n1\n2\n3\n4\n0\n-50 150\nANALOG IDD\n(BIAS PIN UNLOADED)\nDIGITAL IDD\nSUPPLY CURRENT vs. TEMPERATURE \n(ADC AUTO CONVERSION MODE)\nMAX31865 toc01\nTEMPERATURE (\u00b0C)\nIDD (mA)\n100500\n1\n2\n3\n4\n0\n-50 150\nANALOG IDD\n(BIAS PIN UNLOADED)\nDIGITAL IDD\nTypical Operating Characteristics\nMAX31865 RTD-to-Digital Converter\nMaxim Integrated  \u2502 6\nwww.maximintegrated.com"
+  },
+  {
+   "page": 6,
+   "text": "MAX31865\nTQFN\n(5mm x 5mm)\nTOP VIEW\n19\n20 EP+\n18\n17\n7\n6\n8\nREFIN+\nISENSOR\nFORCE+\n9\nBIAS\nSDO\nSCLK\nSDI\nDGND\n1 2\nDRDY\n4 5\n15 14 12 11\nDVDD\nVDD\nFORCE-\nRTDIN-\nRTDIN+\nFORCE2\nREFIN- CS\n3\n13\nN.C.\n16 10 GND2GND1\n20\n19\n18\n17\n16\n15\n13\n1\n2\n3\n4\n5\n6\n8\nN.C.\nGND\nDGND\nSDOBIAS\nV\nDD\nDVDD\nDRDY\nTOP VIEW\nMAX31865\nCS\nSCLK\nGND2FORCE+\nREFIN-\n147 SDIISENSOR\n1110 RTDIN-RTDIN+\n129 FORCE-FORCE2\nREFIN+\nSSOP\n+\nPin Configurations\nMAX31865 RTD-to-Digital Converter\nwww.maximintegrated.com\nMaxim Integrated  \u2502 7"
+  },
+  {
+   "page": 7,
+   "text": "PIN\nNAME FUNCTION\nTQFN SSOP\n1 4 BIAS Bias Voltage Output (VBIAS)\n2 5 REFIN+ Positive Reference Voltage Input. Connect to BIAS. Connect the reference resistor between \nREFIN+ and REFIN-.\n3 6 REFIN- Negative Reference Voltage Input. Connect the reference resistor between REFIN+ and REFIN-.\n4 7 ISENSOR Low Side of RREF. Connect to REFIN-.\n5 8 FORCE+ High-Side RTD Drive. Connect to FORCE2 when using the 3-wire connection configuration. \nProtected to \u00b145V.\n6 9 FORCE2\nPositive Input Used in 3-Wire Only. When in the 3-wire connection configuration, connect to \nFORCE+. When in the 2-wire or 4-wire connection configuration, connect to ground. Protected to \n\u00b145V.\n7 10 RTDIN+ Positive RTD Input. Protected to \u00b145V.\n8 11 RTDIN- Negative RTD Input. Protected to \u00b145V.\n9 12 FORCE- Low-Side RTD Return. Protected to \u00b145V.\n10 13 GND2 Analog Ground. Connect to GND1.\n11 14 SDI Serial-Data Input\n12 15 SCLK Serial-Data Clock Input\n13 16 CS Active-Low Chip Select. Set CS low to enable the serial interface.\n14 17 SDO Serial-Data Output\n15 18 DGND Digital Ground\n16 19 GND1 Analog Ground. Connect to GND2.\n17 20 N.C. Do Not Connect\n18 1 DRDY\nActive-Low, Push-Pull, Data-Ready Output. DRDY goes low when a new conversion result is \navailable in the data register. When a read operation of an RTD resistance data register occurs, \nDRDY returns high.\n19 2 DVDD Digital Supply Voltage Input. Connect to a 3.3V power supply. Bypass to DGND with a 0.1\u00b5F \nbypass capacitor.\n20 3 VDD\nAnalog Supply Voltage Input. Connect to a 3.3V power supply. Bypass to GND1 with a 0.1\u00b5F \nbypass capacitor.\n\u2014 \u2014 EP Exposed Pad (Bottom Side of Package). Connect to GND1. Applies to TQFN package only.\nPin Description\nMAX31865 RTD-to-Digital Converter\nwww.maximintegrated.com\nMaxim Integrated  \u2502 8"
+  },
+  {
+   "page": 8,
+   "first_line": "DATA REGISTERS",
+   "chars": 452
+  },
+  {
+   "page": 9,
+   "first_line": "Detailed Description",
+   "chars": 3767
+  },
+  {
+   "page": 10,
+   "text": "Linearizing Temperature Data\nFor a temperature range of -100 NC to +100 NC, a good \napproximation of temperature can be made by simply \nusing the RTD data as shown below:\nTemperature (NC) \u2248 (ADC code/32) \u2013 256\nThis equation gives 0 NC error at 0 NC, -1.75 NC error \nat -100 NC, and -1.4 NC error at +100 NC (assuming an \nIEC751 RTD and R REF equal to four times the 0 NC \nRTD resistance). For high precision, use the Callendar-\nVan Dusen equation (in the Temperature Conversion  \nsection) or a lookup table to correct the RTD\u2019s predictable \nnonlinearity.\nUsing Thermistors\nOther resistive sensors, such as thermistors (NTCs or \nPTCs) may be used. Select an R REF that is greater than \nor equal to the sensor\u2019s maximum resistance over the \ntemperature range of interest. The output data is the ratio \nof the sensor resistance to the reference resistance.\nAnalog-to-Digital Converter (ADC)\nThe ADC has fully differential analog inputs, RTDIN+ \nand RTDIN-, and fully differential reference inputs, \nREFIN+ and REFIN-. The output code represents the \nratio between the analog input voltage and the reference \nvoltage. A negative input voltage produces an output code \nof 0. An input voltage greater than the reference voltage \nproduces a full-scale output.\nInput noise is attenuated by a third-order digital \u201csinc\u201d \nfilter. Noise from 50Hz or 60Hz power sources (including \nharmonics of the ac power\u2019s fundamental frequency) is \nattenuated by 82dB.\nFault Detection and Input Protection\nThe MAX31865 detects a variety of faults that can occur \nwith the external RTD and 2-, 3-, or 4-wire cables. Some \nfaults are detected on every conversion, while others are \ndetected only when a fault detection cycle is requested by \nthe master. During a fault detection cycle the MAX31865 \nhas the ability to disconnect the FORCE- input from its \nGND2 return path by means of and internal analog switch.\nThe conditions that generate a fault are listed below, see \nFigure 4 for a fault detection flowchart.\n\u2022 Detected at any point in time\n Overvoltage (> V DD) or undervoltage (< GND1) con -\ndition on FORCE+, FORCE2, RTDIN+, RTDIN-, or \nFORCE- pins\n\u2022 Detected every ADC conversion\n Greater than or equal to threshold high conversion result\n Less than or equal to threshold low conversion result\n\u2022 Detected on demand by initiating a Fault Detection \nCycle (Configuration Register bits (D[3:2])\n V REFIN- > 0.85 x VBIAS\n V REFIN- < 0.85 x VBIAS when FORCE- input switch is \nopen\n V RTDIN- < 0.85 x VBIAS when FORCE- input switch is \nopen\nFORCE+, FORCE2, FORCE-, RTDIN+, and RTDIN- are \nprotected against input voltages up to Q45V. Signals \napplied to these pins are gated by analog switches that \nopen when the applied voltage is typically greater than \nVDD + 100mV or less than GND1 - 400mV. Note that \nwhen a voltage fault occurs, the protection circuits may \nallow approximately 350 FA of current flow. This fault-\ninduced leakage current does not cause any damage to \nthe MAX31865.\nWhen an overvoltage or undervoltage condition is \ndetected, bit D2 of the Fault Status register is set and the \nADC halts conversion updates until the fault is no longer \ndetected, at which point conversions resume.\nMAX31865 RTD-to-Digital Converter\nwww.maximintegrated.com\nMaxim Integrated  \u2502 11"
+  },
+  {
+   "page": 11,
+   "text": "Figure 4. Fault Detection Flowcharts\n \nMASTER-INITIATED FAULT-DETECTION CYCLE - AUTOMATIC MODE \nMASTER-INITIATED FAULT-DETECTION CYCLE - MANUAL MODE \nN\nIS FORCE+,\nFORCE2, FORCE-,\nRTDIN+, RTDIN-,\nPINS > VDD OR <\nGND\n \n \nPROTECT PINS AGAINST\n\u00b145V     \nY\nSET BIT D2 OF FAULT\nSTATUS REGISTER\nADC HALTS UPDATES\nSET BIT D0 OF RTD DATA\nLSB REGISTER\nEVERY CONVERSION FAULT DETECTIONMONITOR PINS\nALWAYS ACTIVE FAULT DETECTION\nFAULT DETECTION \nMASTER WRITES\n100X010Xb TO\nCONFIGURATION\nREGISTER \nNNIS VREFIN-\n>\n0.85 x VBIAS\n100\u00b5s\nDELAY\nFORCE-INPUT\nSWITCH\nREMAINS\nCLOSED\nOPEN\nFORCE-\nINPUT\nSWITCH \n \nFORCE-INPUT\nSWITCH\nCLOSED\nCONFIGURATION\nREGISTER SET TO\n100X000Xb TO \nEND FAULT\nDETECTION\nCYCLE \nIS VREFIN-\n<\n0.85 x VBIAS\nIS RTDIN-\n<\n0.85 x VBIAS\nN\nSET BIT D5 OF FAULT\nSTATUS REGISTER\nSET BIT D0 OF RTD DATA\nLSB REGISTER\n100\u00b5s\nDELAY\n100\u00b5s\nDELAY\n210\u00b5s\nDELAY\nY\nSET BIT D4 OF FAULT\nSTATUS REGISTER\nSET BIT D0 OF RTD DATA\nLSB REGISTER\nY\nSET BIT D3 OF FAULT\nSTATUS REGISTER\nSET BIT D0 OF RTD DATA\nLSB REGISTER\nY\nY\n100\u00b5s\nDELAY\nOPEN\nFORCE-\nINPUT\nSWITCH \nMASTER WRITES\n100X100Xb TO\nCONFIGURATION\nREGISTER \nNIS VREFIN-\n>\n0.85 x VBIAS\n100\u00b5s\nDELAY\nFORCE-INPUT\nSWITCH\nREMAINS\nCLOSED\nDID\nMASTER WRITE\n100X110Xb TO\nCONFIGURATION\nREGISTER\n100\u00b5s\nDELAY\n100\u00b5s\nDELAY\nY\nSET BIT D5 OF FAULT\nSTATUS REGISTER\nSET BIT D0 OF RTD DATA\nLSB REGISTER\nNIS VREFIN-\n<\n0.85 x VBIAS\nSET BIT D4 OF FAULT\nSTATUS REGISTER\nSET BIT D0 OF RTD DATA\nLSB REGISTER\nY\nN\nFORCE-INPUT\nSWITCH\nCLOSED\nCONFIGURATION\nREGISTER SET TO\n100X000Xb TO \nEND FAULT\nDETECTION\nCYCLE \nIS RTDIN-\n<\n0.85 x VBIAS\nN\nSET BIT D3 OF FAULT\nSTATUS REGISTER\nSET BIT D0 OF RTD DATA\nLSB REGISTER\nY\nPERFORM\nCONVERSION\nNN \nIS\nRTD RESISTANCE\nVALUE > HIGH\nTHRESHOLD\nREGISTER \nY\n \nSET BIT D7 OF FAULT\nSTATUS REGISTER\nIS\nRTD RESISTANCE\nVALUE < LOW\nTHRESHOLD\nREGISTER \nCONVERSION\nINITIATED \nY\nSET BIT D6 OF FAULT\nSTATUS REGISTER\nSET BIT D0 OF RTD DATA\nLSB REGISTER\nMAX31865 RTD-to-Digital Converter\nwww.maximintegrated.com\nMaxim Integrated  \u2502 12"
+  },
+  {
+   "page": 12,
+   "text": "Internal Registers\nCommunication is through eight 8-bit registers that \ncontain conversion, status, and configuration data. \nAll programming is done by selecting the appropriate \naddress of the desired register location. Table 1 illustrates \nthe addresses for the registers.\nThe registers are accessed using the 0Xh addresses for \nreads and the 8Xh addresses for writes. Data is read from \nor written to the registers MSB first.\nConfiguration Register (00h)\nThe configuration register selects the conversion mode \n(automatic or triggered by the 1-shot command), enables \nand disables BIAS pin output voltage V BIAS, initiates \n1-shot conversions, selects the RTD connection (either \n3-wire or 2-wire/4-wire), initiates a full fault detection \ncycle, clears the Fault Status register, and selects the \nfilter notch frequencies. The effects of the configuration \nbits are described below.\nBIAS (D7)\nWhen no conversions are being performed, V BIAS may \nbe disabled to reduce power dissipation. Write 1 to this \nbit to enable V BIAS before beginning a single (1-Shot) \nconversion. When automatic (continuous) conversion \nmode is selected, VBIAS remains on continuously.\nConversion Mode (D6)\nWrite 1 to this bit to select automatic conversion mode, in \nwhich conversions occur continuously at a 50/60Hz rate. \nWrite 0 to this bit to exit automatic conversion mode and \nenter the \u201cNormally Off\u201d mode. 1-shot conversions may be \ninitiated from this mode.\n1-Shot (D5)\nWhen the conversion mode is set to \u201cNormally Off\u201d, write \n1 to this bit to start a conversion. This causes a single \nresistance conversion to take place. The conversion \nis triggered when CS goes high after writing a 1 to \nthis bit. Note that if a multibyte write is performed, the \nconversion is triggered when CS goes high at the end \nof the transaction. If V BIAS is on (as selected by the \nConfiguration Register), the RTD voltage is sampled \nwhen CS goes high and the conversion begins. Note \nthat if V BIAS is off (to reduce supply current between \nconversions), any filter capacitors at the RTDIN inputs \nneed to charge before an accurate conversion can be \nperformed. Therefore, enable VBIAS and wait at least 10.5 \ntime constants of the input RC network plus an additional \n1ms before initiating the conversion. Note that a single \nconversion requires approximately 52ms in 60Hz filter \nmode or 62.5ms in 50Hz filter mode to complete. 1-Shot \nis a self-clearing bit.\nTable 1. Register Addresses and POR State\nTable 2. Configuration Register Definition\nREGISTER NAME READ ADDRESS (HEX) WRITE ADDRESS (HEX) POR STATE READ/WRITE\nConfiguration 00h 80h 00h R/W\nRTD MSBs 01h \u2014 00h R\nRTD LSBs 02h \u2014 00h R\nHigh Fault Threshold MSB 03h 83h FFh R/W\nHigh Fault Threshold LSB 04h 84h FFh R/W\nLow Fault Threshold MSB 05h 85h 00h R/W\nLow Fault Threshold LSB 06h 86h 00h R/W\nFault Status 07h \u2014 00h R\nD7 D6 D5 D4 D3 D2 D1 D0\nVBIAS\n1 = ON\n0 = OFF\nConversion \nmode\n1 = Auto\n0 = Normally off\n1-shot\n1 = 1-shot\n(auto-clear)\n3-wire\n1 = 3-wire RTD\n0 = 2-wire or  \n4-wire\nFault Detection\nCycle Control\n(see Table 3)\nFault Status \nClear\n1 = Clear\n(auto-clear)\n50/60Hz filter \nselect\n1 = 50Hz\n0 = 60Hz\nMAX31865 RTD-to-Digital Converter\nwww.maximintegrated.com\nMaxim Integrated  \u2502 13"
+  },
+  {
+   "page": 13,
+   "first_line": "3-Wire (D4)",
+   "chars": 3793
+  },
+  {
+   "page": 14,
+   "first_line": "RTD Resistance Registers (01h\u221202h)",
+   "chars": 1187
+  },
+  {
+   "page": 15,
+   "text": "Fault Threshold Registers (03h\u201306h)\nThe High Fault Threshold and Low Fault Threshold \nregisters select the trip thresholds for RTD fault detection. \nThe results of RTD conversions are compared with the \nvalues in these registers to generate the \u201cFault\u201d (D[7:6]) \nbits in the Fault Status register. The RTD Data Registers, \nHigh Fault Threshold Registers, and Low Fault Threshold \nRegisters all have the same format.\nThe RTD High bit in the Fault Status Register is set if the \nRTD resistance register value is greater than or equal to \nthe value in the High Fault Threshold register. The POR \nvalue of the High Fault Threshold register is FFFFh.\nThe RTD Low bit in the Fault Status Register is set if the \nRTD resistance value is less than or equal to the value in \nthe Low Fault Threshold register. The POR value of the \nLow Fault Threshold register is 0000h.\nFault Status Register (07h)\nThe Fault Status register latches any detected fault bits; \nwriting a 1 to the Fault Status Clear bit in the Configuration \nRegister returns all fault status bits to 0.\nSerial Interface\nThe MAX31865 supports SPI modes 1 and 3. Four \npins are used for SPI-compatible communications: SDO \n(serial-data out), SDI (serial-data in), CS (chip select), \nand SCLK (serial clock). SDI and SDO are the serial-\ndata input and output pins for the devices, respectively. \nThe CS input initiates and terminates a data transfer. \nSCLK synchronizes data movement between the master \n(microcontroller) and the slave (MAX31865).\nThe serial clock (SCLK), which is generated by the \nmicrocontroller, is active only when CS is low and dur-\ning address and data transfer to any device on the SPI \nTable 7. Fault Status Register Definition\nTable 6. Fault Threshold Registers Definition\nX = Don\u2019t care\nX = Don\u2019t care\nREGISTER HIGH FAULT THRESHOLD MSB (03h) REGISTER HIGH FAULT THRESHOLD LSB (04h) REGISTER\nLOW FAULT THRESHOLD MSB (05h) REGISTER LOW FAULT THRESHOLD LSB (06h) REGISTER\nBit D7 D6 D5 D4 D3 D2 D1 D0 D7 D6 D5 D4 D3 D2 D1 D0\nRTD \nResistance \nData\nMSB \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 LSB X\nBit \nWeighting 214 213 212 211 210 29 28 27 26 25 24 23 22 21 20 \u2014\nDecimal \nValue 16384 8192 4096 2048 1024 512 256 128 64 32 16 8 4 2 1 \u2014\nD7 D6 D5 D4 D3 D2 D1 D0\nRTD High \nThreshold\nRTD Low \nThreshold\nREFIN- > \n0.85 x VBIAS\nREFIN- < 0.85 x VBIAS \n(FORCE- open)\nRTDIN- < 0.85 x \nVBIAS (FORCE- open)\nOvervoltage/ \nundervoltage fault x x\nMAX31865 RTD-to-Digital Converter\nwww.maximintegrated.com\nMaxim Integrated  \u2502 16"
+  },
+  {
+   "page": 16,
+   "text": "bus. The inactive clock polarity is programmable in \nsome microcontrollers. The MAX31865 automatically \naccommodates either clock polarity by sampling SCLK \nwhen CS becomes active to determine the polarity of the \ninactive clock. Input data (SDI) is latched on the internal \nstrobe edge and output data (SDO) is shifted out on \nthe shift edge (see Table 8 and Figure 5). There is one \nclock for each bit transferred. Address and data bits are \ntransferred in groups of eight, MSB first.\nAddress and Data Bytes\nAddress and data bytes are shifted MSB-first into the \nserial-data input (SDI) and out of the serial-data output \n(SDO). Any transfer requires the address of the byte to \nspecify a write or a read, followed by one or more bytes of \ndata. Data is transferred out of the SDO for a read opera-\ntion and into the SDI for a write operation. The address \nbyte is always the first byte transferred after CS is driven \nlow. The MSB (A7) of this byte determines whether the \nfollowing byte is written or read. If A7 is 0, one or more \nbyte reads follow the address byte. If A7 is 1, one or more \nbyte writes follow the address byte.\nFor a single-byte transfer, 1 byte is read or written and \nthen CS is driven high (see Figure 6 and Figure 7). For \na multiple-byte transfer, multiple bytes can be read or \nwritten after the address has been written (see Figure 8). \nThe address continues to increment through all memory \nlocations as long as CS remains low. If data continues to \nbe clocked in or out, the address loops from 7Fh/FFh to \n00h/80h. Invalid memory addresses report an FFh value. \nAttempting to write to a read-only register results in no \nchange to that register\u2019s contents.\nFigure 5. Serial Clock as a Function of Microcontroller Clock Polarity (CPOL)\nTable 8. Function Table\nNote: CPHA bit polarity must be set to 1.\n*CPOL is the clock polarity bit that is set in the control register of the microcontroller.\n**SDO remains at high impedance until 8 bits of data are ready to be shifted out during a read.\nMODE CS SCLK SDI SDO\nDisable Reset High Input disabled Input disabled High impedance\nWrite Low CPOL = 1*, SCLK rising Data bit latch High impedanceCPOL = 0, SCLK falling\nRead Low CPOL = 1, SCLK falling X Next data bit shift**CPOL = 0, SCLK rising\nSHIFT\nSHIFT INTERNAL STROBE\nINTERNAL STROBE\nCPOL = 1\nCPOL = 0\nSCLK\nSCLK\nNOTE: CPOL IS A BIT THAT IS SET IN THE MICROCONTROLLER\u2019S CONTROL REGISTER.\nCS\nCS\nMAX31865 RTD-to-Digital Converter\nwww.maximintegrated.com\nMaxim Integrated  \u2502 17"
+  },
+  {
+   "page": 17,
+   "first_line": "Figure 6. SPI Single-Byte Read",
+   "chars": 446
+  },
+  {
+   "page": 18,
+   "text": "DRDY\nThe DRDY output goes low when a new conversion result \nis available in the RTD Data Registers. When a read-\noperation of the RTD Data Registers completes, DRDY \nreturns high.\nApplications Information\nFor operation in noisy environments, a filter capacitor \nmay be placed across the RTDIN+ and RTDIN- inputs. \nAfter an overvoltage or undervoltage fault, after a fault \ndetection cycle, or after enabling V BIAS, always allow for \nthe settling time of the input filter before restarting the \nADC. A delay time of at least five time constants plus an \nadditional 1ms (for the protection devices to stabilize) is \nrecommended to achieve specified accuracy.\nConverting RTD Data Register  \nValues to Temperature\nThe ratiometric ADC conversion results found in the RTD \nData Registers can be converted to temperature with a \nfew calculations.\nFirst, the Resistance of the RTD needs to be determined \nwith the following equation:\nRRTD = (ADC Code x R REF)/215\nFigure 9. DRDY Operation\nSDO\nRTD DATA\nRTD DATA\nADDRESS\nRTD REGISTER\nCONTENTS \nDRDY\nCS\nSDI\nCONVERSION n CONVERSION n+1 CONVERSION n+2\nMAX31865 RTD-to-Digital Converter\nwww.maximintegrated.com\nMaxim Integrated  \u2502 19"
+  },
+  {
+   "page": 19,
+   "first_line": "ADC Code = 15-bit ADC results from RTD Data registers",
+   "chars": 1705
+  },
+  {
+   "page": 20,
+   "text": "Detecting RTDIN+ Cable Faults\nIn the 3- and 4-wire RTD connection configuration, a \nbroken or disconnected RTDIN+ cable results in an \nunbiased ADC+ input into the MAX31865. This causes \nunpredictable ADC conversion results, which can be \ninfluenced by PCB layout, external circuit noise, and \nambient temperature. This cable fault condition can go \nundetected depending upon the values set in the fault \nthreshold registers. If this condition is of interest, add a \n10M\u03c9 resistor from the RTDIN+ pin to the BIAS pin. Doing \nso results in a full-scale RTD resistance measurement if \nthe RTDIN+ lead is broken or disconnected.\nDecoding RTD and Cable Fault Conditions\nAn open RTD element or a short across the RTD element \nare detected on every conversion based on the resistance \ndata. An open RTD element results in a full-scale reading. \nSet the threshold for open RTD element detection using \nthe High Fault Threshold registers. If the conversion result \nis greater than or equal to the threshold value, the RTD \nHigh bit in the Fault Status register is set at the end of the \nconversion. An open RTD element can also be detected \non demand by testing for V REFIN- > 0.85 x V BIAS. A \nshorted RTD element produces a conversion result near \nzero. Set the threshold for shorted RTD detection in the \nLow Fault Threshold registers.\nTable 10, Table 11, and Table 12 summarize how RTD and \ncable faults are detected for 2-, 3-, and 4-wire setups and \nprovide a description for the most common cause.\nFault Status bits are latched until the Fault Clear bit in the \nConfiguration register is set. This allows intermittent faults \nto be captured.\nPower-Supply Decoupling\nTo achieve the best results when using the device, \ndecouple the VDD and DVDD power supplies with a 0.1\u00b5F \ncapacitor. Use a high-quality, ceramic, surface-mount \ncapacitor if possible. Surface-mount components mini -\nmize lead inductance, which improves performance, and \nceramic capacitors tend to have adequate high-frequency \nresponse for decoupling applications.\nTable 9. Temperature Example for PT100 with 400\u2126 RREF (continued)\nTEMPERATURE \n(\u00b0C)\nRTD RESISTANCE \n(\u03c9)\nRTD DATA REG \n(01h-02h) (hex) ADC CODE (dec) ADC CODE/32-256 \n(\u00b0C)\n275 203.11 81FEh 16639 263.97\n300 212.05 87B6h 17371 286.84\n325 220.92 8D64h 18098 309.56\n350 229.72 9304h 18818 332.06\n375 238.44 989Ah 19533 354.41\n400 247.09 9E24h 20242 376.56\n425 255.67 A3A2h 20945 398.53\n450 264.18 A914h 21642 420.31\n475 272.61 AE7Ah 22333 441.91\n500 280.98 B3D4h 23018 463.31\n525 289.27 B922h 23697 484.53\n550 297.49 BE64h 24370 505.56\nMAX31865 RTD-to-Digital Converter\nwww.maximintegrated.com\nMaxim Integrated  \u2502 21"
+  },
+  {
+   "page": 21,
+   "first_line": "Table 10. Decoding RTD Faults for 2-Wire Setups When Fault Bit in RTD Data LSB",
+   "chars": 1917
+  },
+  {
+   "page": 22,
+   "first_line": "Table 12. Decoding RTD Faults for 4-Wire Setups When Fault Bit in RTD Data LSB",
+   "chars": 1469
+  },
+  {
+   "page": 23,
+   "first_line": "MAX31865",
+   "chars": 567
+  },
+  {
+   "page": 24,
+   "text": "+Denotes a lead(Pb)-free/RoHS-compliant package.\nT = Tape and reel.\n*EP = Exposed pad.\nPART TEMP RANGE PIN-PACKAGE\nMAX31865AAP+ -40\u00b0C to +125\u00b0C 20 SSOP\nMAX31865AAP+T  -40\u00b0C to +125\u00b0C 20 SSOP\nMAX31865ATP+ -40\u00b0C to +125\u00b0C 20 TQFN-EP*\nMAX31865ATP+T -40\u00b0C to +125\u00b0C 20 TQFN-EP* PACKAGE \nTYPE\nPACKAGE \nCODE\nOUTLINE \nNO.\nLAND \nPATTERN NO.\n20 TQFN-EP T2055+5 21-0140 90-0010\n20 SSOP A20+1 21-0056   90-0094\nOrdering Information Package Information\nFor the latest package outline information and land patterns \n(footprints), go to www.maximintegrated.com/packages. Note \nthat a \u201c+\u201d, \u201c#\u201d, or \u201c-\u201d in the package code indicates RoHS status \nonly. Package drawings may show a different suffix character, but \nthe drawing pertains to the package regardless of RoHS status.\nMAX31865 RTD-to-Digital Converter\nwww.maximintegrated.com\nMaxim Integrated  \u2502 25"
+  },
+  {
+   "page": 25,
+   "first_line": "REVISION",
+   "chars": 1095
+  }
+ ],
+ "schema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hwde datasheet extraction",
+  "type": "object",
+  "required": [
+   "mpn",
+   "pinout"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "mpn": {
+    "type": "string",
+    "minLength": 1
+   },
+   "lcsc": {
+    "type": "string"
+   },
+   "package": {
+    "type": "string"
+   },
+   "description": {
+    "type": "string"
+   },
+   "operating_temp_c": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "minItems": 2,
+    "maxItems": 2
+   },
+   "operating_temp_source": {
+    "type": "string"
+   },
+   "output_voltage": {
+    "type": "number",
+    "exclusiveMinimum": 0
+   },
+   "pinout": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pin",
+      "name",
+      "type"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1
+      },
+      "type": {
+       "type": "string",
+       "enum": [
+        "power_in",
+        "power_out",
+        "ground",
+        "input",
+        "output",
+        "bidirectional",
+        "passive",
+        "analog",
+        "clock",
+        "nc",
+        "open_collector",
+        "tristate",
+        "unspecified"
+       ]
+      },
+      "notes": {
+       "type": "string"
+      },
+      "self_driven": {
+       "type": "boolean"
+      },
+      "internal_v": {
+       "type": "number"
+      },
+      "supply": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "decoupling": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "value": {
+       "type": "string",
+       "minLength": 1
+      },
+      "placement": {
+       "type": "string"
+      },
+      "notes": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "land_pattern": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "pad_count"
+    ],
+    "properties": {
+     "package": {
+      "type": "string"
+     },
+     "pad_count": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "pitch_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "pitches_mm": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "pads",
+        "pitch_mm"
+       ],
+       "properties": {
+        "pads": {
+         "oneOf": [
+          {
+           "type": "string",
+           "minLength": 1
+          },
+          {
+           "type": "array",
+           "minItems": 2,
+           "items": {
+            "type": "string"
+           }
+          }
+         ]
+        },
+        "pitch_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      }
+     },
+     "pads": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "number",
+        "at_mm"
+       ],
+       "properties": {
+        "number": {
+         "type": "string",
+         "minLength": 1
+        },
+        "at_mm": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "size_mm": {
+         "type": "array",
+         "items": {
+          "oneOf": [
+           {
+            "type": "number",
+            "minimum": 0
+           },
+           {
+            "type": "array",
+            "items": {
+             "type": "number",
+             "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "source": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "pads_source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     },
+     "numbering": {
+      "enum": [
+       "ccw_top"
+      ]
+     },
+     "pad_size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "row_spacing_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "gap_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_length_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_width_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "drill_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "annulus_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "courtyard_excess_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "courtyard_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "wire_entry_local": {
+      "type": "string",
+      "enum": [
+       "+X",
+       "-X",
+       "+Y",
+       "-Y"
+      ],
+      "description": "connector wire/cable entry direction in footprint-local coords (KiCad y down)"
+     },
+     "pin1": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]{0,7}$",
+      "description": "pad or ball name that is pin 1 (default '1'; 'A1' on a ball grid, even when that ball is depopulated). A name, not a description: put where pin 1 is in notes"
+     },
+     "notes": {
+      "type": "string"
+     }
+    }
+   },
+   "exposed_pad": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "present": {
+      "type": "boolean"
+     },
+     "connect_to": {
+      "type": "string"
+     },
+     "thermal_vias": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     }
+    },
+    "required": [
+     "present"
+    ]
+   },
+   "mechanical": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "pins": {
+      "type": "array",
+      "description": "THT leads: which pads they go through and their cross-section",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "pads": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "pad numbers (default: every numbered plated hole)"
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "the drawing's recommended finished hole"
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "entry": {
+      "type": "object",
+      "description": "a horizontal connector's mating end, read by check_mating for its mouth direction (#952)",
+      "additionalProperties": false,
+      "required": [
+       "contacts_at"
+      ],
+      "properties": {
+       "contacts_at": {
+        "enum": [
+         "back",
+         "mouth"
+        ],
+        "description": "which end of the housing the contact tails (the signal pads) are at, from the drawing: back (most connectors) or mouth (Molex 104031 inner-lead microSD, many push-push card sockets)"
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "posts": {
+      "type": "array",
+      "description": "locating posts / bosses / snap pegs that need their own (usually unplated) holes",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "count"
+       ],
+       "properties": {
+        "count": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "overhang_mm"
+      ],
+      "description": "where the drawing puts the PCB edge",
+      "properties": {
+       "overhang_mm": {
+        "type": "number",
+        "description": "how far the body's front stands past the PCB edge line (negative: set back behind it)"
+       },
+       "tol_mm": {
+        "type": "number",
+        "minimum": 0
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     }
+    }
+   },
+   "layout_notes": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "abs_max": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "param",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "param": {
+       "type": "string"
+      },
+      "value": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "unit": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_ratings": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "voltage",
+        "current",
+        "power"
+       ]
+      },
+      "level": {
+       "type": "string",
+       "enum": [
+        "abs_max",
+        "recommended"
+       ]
+      },
+      "min": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "max": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "ref": {
+       "type": "string"
+      },
+      "source": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_requirements": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "id",
+      "pin",
+      "to",
+      "kinds",
+      "source"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "minLength": 1
+      },
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "to": {
+       "type": "string",
+       "minLength": 1
+      },
+      "kinds": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string",
+        "enum": [
+         "C",
+         "L",
+         "R"
+        ]
+       }
+      },
+      "value": {
+       "type": "string"
+      },
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      },
+      "when": {
+       "type": "string",
+       "enum": [
+        "connected"
+       ]
+      },
+      "source": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "source_pdf": {
+    "type": "string"
+   },
+   "layout_implications": {
+    "type": "object"
+   }
+  }
+ },
+ "template": {
+  "mpn": "",
+  "lcsc": "",
+  "package": "",
+  "pinout": [
+   {
+    "pin": "1",
+    "name": "",
+    "type": "unspecified"
+   }
+  ],
+  "decoupling": [],
+  "pin_requirements": [],
+  "land_pattern": {
+   "pad_count": 0
+  },
+  "layout_notes": [],
+  "abs_max": []
+ },
+ "note": "Fill the template from text_by_page and the PDF pages, then re-run with --validate. Pages without schema-relevant keywords are stubs {page, first_line, chars} - read those PDF pages directly if needed, or re-run with --full-text. If text_chars is ~0 the PDF is image-only; read the rendered pages directly (--render DIR writes them as PNGs, OCR'd when tesseract is installed). Read the mechanical drawing into `mechanical` (pin and post cross-sections, where the PCB edge falls) for check_connector_fit, and for a side-entry connector which end the contact tails are at (mechanical.entry.contacts_at) for check_mating.",
+ "rendered": {
+  "renderer": "/usr/bin/pdftoppm",
+  "ocr": "/usr/bin/tesseract",
+  "dir": "parts/C118474.pages",
+  "rendered": [
+   {
+    "page": 20,
+    "why": "drawing",
+    "png": "parts/C118474.pages/page-021.png"
+   },
+   {
+    "page": 24,
+    "why": "drawing",
+    "png": "parts/C118474.pages/page-025.png"
+   }
+  ],
+  "pages": [
+   {
+    "page": 20,
+    "why": "drawing",
+    "words": [
+     "pcb layout"
+    ],
+    "render": true
+   },
+   {
+    "page": 24,
+    "why": "drawing",
+    "words": [
+     "land pattern",
+     "package outline",
+     "drawing",
+     "footprint"
+    ],
+    "render": true
+   }
+  ],
+  "note": "--part MAX31865: rendered only the 2 pages naming it, of 2."
+ }
+}

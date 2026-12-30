@@ -1,0 +1,1295 @@
+{
+ "script": "check_ratings",
+ "status": "violations",
+ "board": "hv-inverter.kicad_pcb",
+ "counts": {
+  "total": 40,
+  "by_severity": {
+   "warning": 39,
+   "error": 1
+  },
+  "by_source": {
+   "check_ratings": 40
+  }
+ },
+ "violations": [
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "+48V",
+   "refs": [
+    "D1"
+   ],
+   "msg": "D1 is reversed by 60 V (cathode +48V, anode GND), over its 58 V reverse rating [parts.json Reverse Stand-Off Voltage (Vrwm) = 58V; pad names], within its own 93.6 V clamp [parts.json Clamping Voltage = 93.6V; part number SMCJ58A: Vishay SMCJ 1500 W TVS (SMC) (Vishay SMCJ5.0 thru SMCJ188CA (Document Number 88394, Revision 07-May-07), Electrical Characteristics: V(BR) max at IT and VC at IPPM)]; if +48V is declared at the surge this TVS clamps, declare its nominal as `voltage` and the surge as `clamp_v` (with `breakdown_v`) so the parts behind it are judged at the clamp",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "D1 is reversed by 60 V (cathode +48V, anode GND), over its 58 V reverse rating [parts.json Reverse Stand-Off Voltage (Vrwm) = 58V; pad names], within its own 93.6 V clamp [parts.json Clamping Voltage = 93.6V; part number SMCJ58A: Vishay SMCJ 1500 W TVS (SMC) (Vishay SMCJ5.0 thru SMCJ188CA (Document Number 88394, Revision 07-May-07), Electrical Characteristics: V(BR) max at IT and VC at IPPM)]; if +48V is declared at the surge this TVS clamps, declare its nominal as `voltage` and the surge as `clamp_v` (with `breakdown_v`) so the parts behind it are judged at the clamp",
+     "pos": null
+    }
+   ],
+   "kind": "rating_reverse_polarity",
+   "pin": "D1.1",
+   "net_v": 60.0,
+   "limit_v": 58.0,
+   "rating": "parts.json Reverse Stand-Off Voltage (Vrwm) = 58V",
+   "clamp_v": 93.6
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "D4"
+   ],
+   "msg": "D4 (C12743): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "D4 (C12743): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "J5"
+   ],
+   "msg": "J5 (C492444): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "J5 (C492444): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "J6"
+   ],
+   "msg": "J6 (C475136): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "J6 (C475136): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "Q10"
+   ],
+   "msg": "Q10 (C2650): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "Q10 (C2650): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "Q5"
+   ],
+   "msg": "Q5 (C18209203): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "Q5 (C18209203): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "Q6"
+   ],
+   "msg": "Q6 (C18209203): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "Q6 (C18209203): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "Q7"
+   ],
+   "msg": "Q7 (C2650): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "Q7 (C2650): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "Q8"
+   ],
+   "msg": "Q8 (C2650): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "Q8 (C2650): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "Q9"
+   ],
+   "msg": "Q9 (C2650): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "Q9 (C2650): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "+12V",
+   "refs": [
+    "U1"
+   ],
+   "msg": "U1 (LM5017MRX/NOPB) sets its output with R4 88.7k / R5 10k on /AUX_FB, but its Vref isn't in reference/regulator_vref.yaml, so the output wasn't judged. Add a row with the datasheet's VFB",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "U1 (LM5017MRX/NOPB) sets its output with R4 88.7k / R5 10k on /AUX_FB, but its Vref isn't in reference/regulator_vref.yaml, so the output wasn't judged. Add a row with the datasheet's VFB",
+     "pos": null
+    }
+   ],
+   "kind": "rating_regulator_output_unjudged"
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U1"
+   ],
+   "msg": "U1 (C34355): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "U1 (C34355): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U10"
+   ],
+   "msg": "U10 (C398355): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "U10 (C398355): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U11"
+   ],
+   "msg": "U11 (C13755): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "U11 (C13755): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U12"
+   ],
+   "msg": "U12 (SG3525AP013TR) is a regulator, but its parts.json row and MPN don't say what it makes, so its output wasn't judged. Fill the row's Output Voltage, or give it an extraction with output_voltage",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "U12 (SG3525AP013TR) is a regulator, but its parts.json row and MPN don't say what it makes, so its output wasn't judged. Fill the row's Output Voltage, or give it an extraction with output_voltage",
+     "pos": null
+    }
+   ],
+   "kind": "rating_regulator_output_unjudged"
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U12"
+   ],
+   "msg": "U12 (C68323): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "U12 (C68323): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U13"
+   ],
+   "msg": "U13 (C2968): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "U13 (C2968): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U14"
+   ],
+   "msg": "U14 (C2968): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "U14 (C2968): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U15"
+   ],
+   "msg": "U15 (C7955): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "U15 (C7955): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U16"
+   ],
+   "msg": "U16 (C7955): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "U16 (C7955): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U17"
+   ],
+   "msg": "U17 (C7955): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "U17 (C7955): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U18"
+   ],
+   "msg": "U18 (C19829592): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "U18 (C19829592): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U19"
+   ],
+   "msg": "U19 (C8185): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "U19 (C8185): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U2"
+   ],
+   "msg": "U2 (C6187): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "U2 (C6187): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U20"
+   ],
+   "msg": "U20 (C458768): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "U20 (C458768): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U21"
+   ],
+   "msg": "U21 (C8185): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "U21 (C8185): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U22"
+   ],
+   "msg": "U22 (C42379244): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "U22 (C42379244): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U4"
+   ],
+   "msg": "U4 (C42379244): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "U4 (C42379244): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U5"
+   ],
+   "msg": "U5 (C19829592): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "U5 (C19829592): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U6"
+   ],
+   "msg": "U6 (C7394021): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "U6 (C7394021): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U7"
+   ],
+   "msg": "U7 (C7394021): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "U7 (C7394021): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U8"
+   ],
+   "msg": "U8 (C398355): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "U8 (C398355): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U9"
+   ],
+   "msg": "U9 (C398355): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "U9 (C398355): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "+48V",
+   "refs": [
+    "C1"
+   ],
+   "msg": "C1 is rated 63 V [parts.json] on +48V (60 V nominal), which D1 lets reach 71.2 V before it conducts, with no surge current: its breakdown max [D1: parts.json Clamping Voltage = 93.6V; part number SMCJ58A: Vishay SMCJ 1500 W TVS (SMC) (Vishay SMCJ5.0 thru SMCJ188CA (Document Number 88394, Revision 07-May-07), Electrical Characteristics: V(BR) max at IT and VC at IPPM)]",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "C1 is rated 63 V [parts.json] on +48V (60 V nominal), which D1 lets reach 71.2 V before it conducts, with no surge current: its breakdown max [D1: parts.json Clamping Voltage = 93.6V; part number SMCJ58A: Vishay SMCJ 1500 W TVS (SMC) (Vishay SMCJ5.0 thru SMCJ188CA (Document Number 88394, Revision 07-May-07), Electrical Characteristics: V(BR) max at IT and VC at IPPM)]",
+     "pos": null
+    }
+   ],
+   "kind": "rating_over_clamp",
+   "pin": null,
+   "net_v": 71.2,
+   "limit_v": 63.0,
+   "rating": "parts.json",
+   "level": "breakdown",
+   "clamp": [
+    "D1"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "+48V",
+   "refs": [
+    "C2"
+   ],
+   "msg": "C2 is rated 63 V [parts.json] on +48V (60 V nominal), which D1 lets reach 71.2 V before it conducts, with no surge current: its breakdown max [D1: parts.json Clamping Voltage = 93.6V; part number SMCJ58A: Vishay SMCJ 1500 W TVS (SMC) (Vishay SMCJ5.0 thru SMCJ188CA (Document Number 88394, Revision 07-May-07), Electrical Characteristics: V(BR) max at IT and VC at IPPM)]",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "C2 is rated 63 V [parts.json] on +48V (60 V nominal), which D1 lets reach 71.2 V before it conducts, with no surge current: its breakdown max [D1: parts.json Clamping Voltage = 93.6V; part number SMCJ58A: Vishay SMCJ 1500 W TVS (SMC) (Vishay SMCJ5.0 thru SMCJ188CA (Document Number 88394, Revision 07-May-07), Electrical Characteristics: V(BR) max at IT and VC at IPPM)]",
+     "pos": null
+    }
+   ],
+   "kind": "rating_over_clamp",
+   "pin": null,
+   "net_v": 71.2,
+   "limit_v": 63.0,
+   "rating": "parts.json",
+   "level": "breakdown",
+   "clamp": [
+    "D1"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "+48V",
+   "refs": [
+    "C3"
+   ],
+   "msg": "C3 is rated 63 V [parts.json] on +48V (60 V nominal), which D1 lets reach 71.2 V before it conducts, with no surge current: its breakdown max [D1: parts.json Clamping Voltage = 93.6V; part number SMCJ58A: Vishay SMCJ 1500 W TVS (SMC) (Vishay SMCJ5.0 thru SMCJ188CA (Document Number 88394, Revision 07-May-07), Electrical Characteristics: V(BR) max at IT and VC at IPPM)]",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "C3 is rated 63 V [parts.json] on +48V (60 V nominal), which D1 lets reach 71.2 V before it conducts, with no surge current: its breakdown max [D1: parts.json Clamping Voltage = 93.6V; part number SMCJ58A: Vishay SMCJ 1500 W TVS (SMC) (Vishay SMCJ5.0 thru SMCJ188CA (Document Number 88394, Revision 07-May-07), Electrical Characteristics: V(BR) max at IT and VC at IPPM)]",
+     "pos": null
+    }
+   ],
+   "kind": "rating_over_clamp",
+   "pin": null,
+   "net_v": 71.2,
+   "limit_v": 63.0,
+   "rating": "parts.json",
+   "level": "breakdown",
+   "clamp": [
+    "D1"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "+48V",
+   "refs": [
+    "C4"
+   ],
+   "msg": "C4 is rated 63 V [parts.json] on +48V (60 V nominal), which D1 lets reach 71.2 V before it conducts, with no surge current: its breakdown max [D1: parts.json Clamping Voltage = 93.6V; part number SMCJ58A: Vishay SMCJ 1500 W TVS (SMC) (Vishay SMCJ5.0 thru SMCJ188CA (Document Number 88394, Revision 07-May-07), Electrical Characteristics: V(BR) max at IT and VC at IPPM)]",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "C4 is rated 63 V [parts.json] on +48V (60 V nominal), which D1 lets reach 71.2 V before it conducts, with no surge current: its breakdown max [D1: parts.json Clamping Voltage = 93.6V; part number SMCJ58A: Vishay SMCJ 1500 W TVS (SMC) (Vishay SMCJ5.0 thru SMCJ188CA (Document Number 88394, Revision 07-May-07), Electrical Characteristics: V(BR) max at IT and VC at IPPM)]",
+     "pos": null
+    }
+   ],
+   "kind": "rating_over_clamp",
+   "pin": null,
+   "net_v": 71.2,
+   "limit_v": 63.0,
+   "rating": "parts.json",
+   "level": "breakdown",
+   "clamp": [
+    "D1"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "error",
+   "pos": null,
+   "layer": null,
+   "net": "+12V",
+   "refs": [
+    "F1"
+   ],
+   "msg": "F1 (PPTC) holds 0.2 A at 23 C, 0.197 A at 25 C (default 25 C: constraints carry no ambient_c; x0.98, typical Bourns/Littelfuse derating - the part's own table wins), against 0.4 A on +12V (constraints power[]): it trips in normal running",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "F1 (PPTC) holds 0.2 A at 23 C, 0.197 A at 25 C (default 25 C: constraints carry no ambient_c; x0.98, typical Bourns/Littelfuse derating - the part's own table wins), against 0.4 A on +12V (constraints power[]): it trips in normal running",
+     "pos": null
+    }
+   ],
+   "kind": "rating_over_current",
+   "limit_a": 0.19694117647058826,
+   "current_a": 0.4,
+   "ambient_c": 25.0
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R34",
+    "R49",
+    "U3"
+   ],
+   "msg": "3 two-terminal part(s) have no extraction and no voltage-rated attribute in parts.json: R34, R49, U3",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "3 two-terminal part(s) have no extraction and no voltage-rated attribute in parts.json: R34, R49, U3",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "R34",
+    "R49",
+    "U3"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C1",
+    "C13",
+    "C14",
+    "C16",
+    "C17",
+    "C19",
+    "C2",
+    "C3",
+    "C34",
+    "C35",
+    "C39",
+    "C4",
+    "C42",
+    "C43",
+    "C44",
+    "C45",
+    "C46",
+    "C47",
+    "C48",
+    "C5",
+    "C53",
+    "C55",
+    "C56",
+    "C58",
+    "C59",
+    "C6",
+    "C7",
+    "C72",
+    "C8",
+    "D1",
+    "D6",
+    "D7",
+    "R3",
+    "R33",
+    "R41",
+    "R43",
+    "R45",
+    "R47",
+    "R50",
+    "R67",
+    "R8"
+   ],
+   "msg": "41 part(s) were rated from a distributor's attribute, a part number's voltage code or family or a package table, with no datasheet read (C1, C13, C14, C16, C17, C19, C2, C3, ...). This doesn't block release. To make them verified: run `datasheet_extract --fetch <ws>` and extract each PDF. A part with no number at all: `parts_enrich`",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "41 part(s) were rated from a distributor's attribute, a part number's voltage code or family or a package table, with no datasheet read (C1, C13, C14, C16, C17, C19, C2, C3, ...). This doesn't block release. To make them verified: run `datasheet_extract --fetch <ws>` and extract each PDF. A part with no number at all: `parts_enrich`",
+     "pos": null
+    }
+   ],
+   "kind": "rating_no_datasheet_read",
+   "pins": [
+    "C1",
+    "C13",
+    "C14",
+    "C16",
+    "C17",
+    "C19",
+    "C2",
+    "C3",
+    "C34",
+    "C35",
+    "C39",
+    "C4",
+    "C42",
+    "C43",
+    "C44",
+    "C45",
+    "C46",
+    "C47",
+    "C48",
+    "C5",
+    "C53",
+    "C55",
+    "C56",
+    "C58",
+    "C59",
+    "C6",
+    "C7",
+    "C72",
+    "C8",
+    "D1",
+    "D6",
+    "D7",
+    "R3",
+    "R33",
+    "R41",
+    "R43",
+    "R45",
+    "R47",
+    "R50",
+    "R67",
+    "R8"
+   ]
+  }
+ ],
+ "parts_on_board": 184,
+ "extractions": [
+  "C14663",
+  "C14665",
+  "C8545"
+ ],
+ "keyed_by_mpn": {},
+ "net_volts": {
+  "+12V": {
+   "v": 13.0,
+   "src": "constraints"
+  },
+  "+48V": {
+   "v": 60.0,
+   "src": "constraints"
+  },
+  "+5V": {
+   "v": 5.25,
+   "src": "constraints"
+  },
+  "/+12V_F": {
+   "v": 12.0,
+   "src": "net name"
+  },
+  "/AUX_RON": {
+   "v": 60.0,
+   "src": "pull-up"
+  },
+  "/A_HG": {
+   "v": 52.0,
+   "src": "constraints"
+  },
+  "/A_HO": {
+   "v": 52.0,
+   "src": "constraints"
+  },
+  "/A_VB": {
+   "v": 52.0,
+   "src": "constraints"
+  },
+  "/BK_EN": {
+   "v": 5.25,
+   "src": "pull-up"
+  },
+  "/BK_HB": {
+   "v": 72.0,
+   "src": "constraints"
+  },
+  "/BK_HO": {
+   "v": 72.0,
+   "src": "constraints"
+  },
+  "/BK_SW": {
+   "v": 60.0,
+   "src": "constraints"
+  },
+  "/BR_RTN": {
+   "v": 0.0,
+   "src": "net name"
+  },
+  "/BUS": {
+   "v": 40.0,
+   "src": "constraints"
+  },
+  "/B_HG": {
+   "v": 52.0,
+   "src": "constraints"
+  },
+  "/B_HO": {
+   "v": 52.0,
+   "src": "constraints"
+  },
+  "/B_VB": {
+   "v": 52.0,
+   "src": "constraints"
+  },
+  "/HV_EN_N": {
+   "v": 5.25,
+   "src": "pull-up"
+  },
+  "/PRI_A": {
+   "v": 40.0,
+   "src": "constraints"
+  },
+  "/PRI_AC": {
+   "v": 60.0,
+   "src": "constraints"
+  },
+  "/PRI_B": {
+   "v": 40.0,
+   "src": "constraints"
+  },
+  "/SD": {
+   "v": 13.0,
+   "src": "pull-up"
+  },
+  "/TRIP_N": {
+   "v": 5.25,
+   "src": "pull-up"
+  },
+  "GND": {
+   "v": 0.0,
+   "src": "net name"
+  }
+ },
+ "pins_checked": 17,
+ "parts_rated_unextracted": [
+  "C1",
+  "C13",
+  "C14",
+  "C16",
+  "C17",
+  "C19",
+  "C2",
+  "C3",
+  "C34",
+  "C35",
+  "C39",
+  "C4",
+  "C42",
+  "C43",
+  "C44",
+  "C45",
+  "C46",
+  "C47",
+  "C48",
+  "C5",
+  "C53",
+  "C55",
+  "C56",
+  "C58",
+  "C59",
+  "C6",
+  "C7",
+  "C72",
+  "C8",
+  "D1",
+  "D6",
+  "D7",
+  "F1",
+  "R3",
+  "R33",
+  "R41",
+  "R43",
+  "R45",
+  "R47",
+  "R50",
+  "R67",
+  "R8"
+ ],
+ "pins_covered_by_rule": [],
+ "pins_by_position": {},
+ "pins_by_number_why": {},
+ "reversed_inputs": [],
+ "clamped_rails": {
+  "+48V": {
+   "vbr": 71.2,
+   "vc": 93.6,
+   "by": [
+    "D1"
+   ],
+   "src": [
+    "D1: parts.json Clamping Voltage = 93.6V; part number SMCJ58A: Vishay SMCJ 1500 W TVS (SMC) (Vishay SMCJ5.0 thru SMCJ188CA (Document Number 88394, Revision 07-May-07), Electrical Characteristics: V(BR) max at IT and VC at IPPM)"
+   ],
+   "judged": [
+    "C1",
+    "C2",
+    "C3",
+    "C34",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "R3"
+   ]
+  }
+ },
+ "pins_on_unknown_nets": 17,
+ "not_judged": [
+  "D4 (C12743): no ratings row - no datasheet extraction, so it was not judged",
+  "J5 (C492444): no ratings row - no datasheet extraction, so it was not judged",
+  "J6 (C475136): no ratings row - no datasheet extraction, so it was not judged",
+  "Q10 (C2650): no ratings row - no datasheet extraction, so it was not judged",
+  "Q5 (C18209203): no ratings row - no datasheet extraction, so it was not judged",
+  "Q6 (C18209203): no ratings row - no datasheet extraction, so it was not judged",
+  "Q7 (C2650): no ratings row - no datasheet extraction, so it was not judged",
+  "Q8 (C2650): no ratings row - no datasheet extraction, so it was not judged",
+  "Q9 (C2650): no ratings row - no datasheet extraction, so it was not judged",
+  "R34 (C695817): no ratings row - a two-terminal part with no extraction and no voltage field on its parts row, so it was not judged",
+  "R49 (C695817): no ratings row - a two-terminal part with no extraction and no voltage field on its parts row, so it was not judged",
+  "U1 (C34355): no ratings row - no datasheet extraction, so it was not judged",
+  "U10 (C398355): no ratings row - no datasheet extraction, so it was not judged",
+  "U11 (C13755): no ratings row - no datasheet extraction, so it was not judged",
+  "U12 (C68323): no ratings row - no datasheet extraction, so it was not judged",
+  "U13 (C2968): no ratings row - no datasheet extraction, so it was not judged",
+  "U14 (C2968): no ratings row - no datasheet extraction, so it was not judged",
+  "U15 (C7955): no ratings row - no datasheet extraction, so it was not judged",
+  "U16 (C7955): no ratings row - no datasheet extraction, so it was not judged",
+  "U17 (C7955): no ratings row - no datasheet extraction, so it was not judged",
+  "U18 (C19829592): no ratings row - no datasheet extraction, so it was not judged",
+  "U19 (C8185): no ratings row - no datasheet extraction, so it was not judged",
+  "U2 (C6187): no ratings row - no datasheet extraction, so it was not judged",
+  "U20 (C458768): no ratings row - no datasheet extraction, so it was not judged",
+  "U21 (C8185): no ratings row - no datasheet extraction, so it was not judged",
+  "U22 (C42379244): no ratings row - no datasheet extraction, so it was not judged",
+  "U3 (C23892): no ratings row - a two-terminal part with no extraction and no voltage field on its parts row, so it was not judged",
+  "U4 (C42379244): no ratings row - no datasheet extraction, so it was not judged",
+  "U5 (C19829592): no ratings row - no datasheet extraction, so it was not judged",
+  "U6 (C7394021): no ratings row - no datasheet extraction, so it was not judged",
+  "U7 (C7394021): no ratings row - no datasheet extraction, so it was not judged",
+  "U8 (C398355): no ratings row - no datasheet extraction, so it was not judged",
+  "U9 (C398355): no ratings row - no datasheet extraction, so it was not judged"
+ ],
+ "parts_not_compared": null,
+ "ambient": {
+  "c": 25.0,
+  "min_c": null,
+  "src": "default 25 C: constraints carry no ambient_c"
+ },
+ "fuses": [
+  {
+   "ref": "F1",
+   "kind": "PPTC",
+   "rated_a": 0.2,
+   "rated_v": 30.0,
+   "op_a": 0.4,
+   "op_v": 13.0,
+   "ambient_c": 25.0,
+   "hold_at_ambient_a": 0.1969,
+   "k": 0.985
+  }
+ ],
+ "operating_range": {
+  "parts_checked": 105,
+  "ranges": {
+   "-40..105": 10,
+   "-40..125": 11,
+   "-40..150": 2,
+   "-40..85": 2,
+   "-55..110": 2,
+   "-55..125": 2,
+   "-55..150": 1,
+   "-55..155": 65,
+   "-55..175": 6,
+   "0..70": 4
+  }
+ },
+ "suspect_datasheets": {},
+ "unassessed_datasheets": [],
+ "listing_comparison": [
+  {
+   "lcsc": "C14663",
+   "rating": "rated",
+   "listing_v": 50.0,
+   "datasheet_v": 50.0,
+   "agree": true,
+   "side": null
+  },
+  {
+   "lcsc": "C14665",
+   "rating": "rated",
+   "listing_v": 50.0,
+   "datasheet_v": 50.0,
+   "agree": true,
+   "side": null
+  },
+  {
+   "lcsc": "C8545",
+   "rating": "drain_source",
+   "listing_v": 60.0,
+   "datasheet_v": 60.0,
+   "agree": true,
+   "side": null
+  }
+ ],
+ "listing_not_compared": {},
+ "held_verified": [],
+ "ledger": "~/.cache/h2-tmp/ad6f1A/stage/hv-inverter/ledger.json",
+ "ledger_counts": {
+  "rating": {
+   "verified": 17,
+   "listed": 41,
+   "failed": 1,
+   "unknown": 125
+  },
+  "pinout": {
+   "verified": 29,
+   "listed": 0,
+   "failed": 0,
+   "unknown": 155
+  }
+ },
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T05:22:05+00:00",
+ "input": "kicad/hv-inverter.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:ca99a0aa7d33cd3e16b2a88524016e1b9d2f74aad604d6257871cbb64b2600da"
+}

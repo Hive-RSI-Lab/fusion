@@ -1,0 +1,2810 @@
+{
+  "script": "gate",
+  "gate": "verify",
+  "phase": "P8",
+  "tool": "verify",
+  "input": "kicad/hv-ballast.kicad_pcb",
+  "input_digest": "sexpr_no_uuid:2800daae8614413d586166d6bc9778e0d4e5c0b1e93f85e0139d74ab2d07fd57",
+  "status": "pass",
+  "criteria": {
+    "fail_severities": [
+      "error"
+    ],
+    "max_count": 0
+  },
+  "counts": {
+    "total": 105,
+    "by_severity": {
+      "warning": 105
+    },
+    "by_source": {
+      "check_ratings": 105
+    },
+    "by_check": {
+      "check_return_path": 0,
+      "check_current": 0,
+      "check_decoupling": 0,
+      "check_diffpair": 0,
+      "check_creepage": 0,
+      "check_thermal": 0,
+      "check_silk": 0,
+      "check_route_style": 0,
+      "check_mating": 0,
+      "check_pdn": 0,
+      "check_ratings": 105,
+      "check_antenna": 0,
+      "check_backfeed": 0,
+      "check_body_clash": 0,
+      "check_bom_sync": 0,
+      "check_calcs": 0,
+      "check_cap_load": 0,
+      "check_connector_fit": 0,
+      "check_converter": 0,
+      "check_courtyard": 0,
+      "check_ddr_timing": 0,
+      "check_ep_paste": 0,
+      "check_esd": 0,
+      "check_fp_attr": 0,
+      "check_fp_geometry": 0,
+      "check_fp_package": 0,
+      "check_fw": 0,
+      "check_isolation": 0,
+      "check_kelvin": 0,
+      "check_ldo_esr": 0,
+      "check_length_groups": 0,
+      "check_mate_pins": 0,
+      "check_model_fit": 0,
+      "check_model_paths": 0,
+      "check_mounting": 0,
+      "check_net_tie": 0,
+      "check_pinouts": 0,
+      "check_power_path": 0,
+      "check_rail_budget": 0,
+      "check_reset_drive": 0,
+      "check_rf_match": 0,
+      "check_si": 0,
+      "check_stackup": 0,
+      "check_straps": 0,
+      "check_surge": 0,
+      "check_testpoints": 0,
+      "check_transformer": 0,
+      "check_usb_phy": 0,
+      "check_via_stubs": 0,
+      "check_vias": 0,
+      "check_wicking": 0,
+      "fp_verify": 0,
+      "mlcc_dcbias": 0,
+      "netlist_audit": 0
+    }
+  },
+  "failing_count": 0,
+  "failing": [],
+  "warnings_count": 105,
+  "warnings": [
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R1"
+      ],
+      "msg": "R1 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R1 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R10"
+      ],
+      "msg": "R10 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R10 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R100"
+      ],
+      "msg": "R100 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R100 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R101"
+      ],
+      "msg": "R101 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R101 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R102"
+      ],
+      "msg": "R102 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R102 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R103"
+      ],
+      "msg": "R103 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R103 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R104"
+      ],
+      "msg": "R104 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R104 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R105"
+      ],
+      "msg": "R105 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R105 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R11"
+      ],
+      "msg": "R11 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R11 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R12"
+      ],
+      "msg": "R12 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R12 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R13"
+      ],
+      "msg": "R13 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R13 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R14"
+      ],
+      "msg": "R14 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R14 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R15"
+      ],
+      "msg": "R15 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R15 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R16"
+      ],
+      "msg": "R16 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R16 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R17"
+      ],
+      "msg": "R17 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R17 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R18"
+      ],
+      "msg": "R18 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R18 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R19"
+      ],
+      "msg": "R19 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R19 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R2"
+      ],
+      "msg": "R2 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R2 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R20"
+      ],
+      "msg": "R20 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R20 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R21"
+      ],
+      "msg": "R21 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R21 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R22"
+      ],
+      "msg": "R22 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R22 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R23"
+      ],
+      "msg": "R23 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R23 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R24"
+      ],
+      "msg": "R24 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R24 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R25"
+      ],
+      "msg": "R25 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R25 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R26"
+      ],
+      "msg": "R26 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R26 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R27"
+      ],
+      "msg": "R27 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R27 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R28"
+      ],
+      "msg": "R28 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R28 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R29"
+      ],
+      "msg": "R29 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R29 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R3"
+      ],
+      "msg": "R3 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R3 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R30"
+      ],
+      "msg": "R30 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R30 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R31"
+      ],
+      "msg": "R31 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R31 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R32"
+      ],
+      "msg": "R32 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R32 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R33"
+      ],
+      "msg": "R33 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R33 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R34"
+      ],
+      "msg": "R34 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R34 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R35"
+      ],
+      "msg": "R35 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R35 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R36"
+      ],
+      "msg": "R36 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R36 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R37"
+      ],
+      "msg": "R37 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R37 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R38"
+      ],
+      "msg": "R38 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R38 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R39"
+      ],
+      "msg": "R39 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R39 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R4"
+      ],
+      "msg": "R4 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R4 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R40"
+      ],
+      "msg": "R40 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R40 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R41"
+      ],
+      "msg": "R41 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R41 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R42"
+      ],
+      "msg": "R42 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R42 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R43"
+      ],
+      "msg": "R43 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R43 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R44"
+      ],
+      "msg": "R44 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R44 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R45"
+      ],
+      "msg": "R45 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R45 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R46"
+      ],
+      "msg": "R46 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R46 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R47"
+      ],
+      "msg": "R47 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R47 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R48"
+      ],
+      "msg": "R48 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R48 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R49"
+      ],
+      "msg": "R49 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R49 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R5"
+      ],
+      "msg": "R5 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R5 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R50"
+      ],
+      "msg": "R50 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R50 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R51"
+      ],
+      "msg": "R51 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R51 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R52"
+      ],
+      "msg": "R52 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R52 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R53"
+      ],
+      "msg": "R53 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R53 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R54"
+      ],
+      "msg": "R54 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R54 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R55"
+      ],
+      "msg": "R55 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R55 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R56"
+      ],
+      "msg": "R56 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R56 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R57"
+      ],
+      "msg": "R57 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R57 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R58"
+      ],
+      "msg": "R58 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R58 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R59"
+      ],
+      "msg": "R59 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R59 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R6"
+      ],
+      "msg": "R6 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R6 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R60"
+      ],
+      "msg": "R60 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R60 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R61"
+      ],
+      "msg": "R61 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R61 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R62"
+      ],
+      "msg": "R62 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R62 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R63"
+      ],
+      "msg": "R63 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R63 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R64"
+      ],
+      "msg": "R64 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R64 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R65"
+      ],
+      "msg": "R65 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R65 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R66"
+      ],
+      "msg": "R66 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R66 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R67"
+      ],
+      "msg": "R67 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R67 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R68"
+      ],
+      "msg": "R68 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R68 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R69"
+      ],
+      "msg": "R69 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R69 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R7"
+      ],
+      "msg": "R7 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R7 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R70"
+      ],
+      "msg": "R70 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R70 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R71"
+      ],
+      "msg": "R71 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R71 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R72"
+      ],
+      "msg": "R72 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R72 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R73"
+      ],
+      "msg": "R73 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R73 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R74"
+      ],
+      "msg": "R74 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R74 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R75"
+      ],
+      "msg": "R75 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R75 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R76"
+      ],
+      "msg": "R76 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R76 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R77"
+      ],
+      "msg": "R77 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R77 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R78"
+      ],
+      "msg": "R78 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R78 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R79"
+      ],
+      "msg": "R79 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R79 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R8"
+      ],
+      "msg": "R8 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R8 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R80"
+      ],
+      "msg": "R80 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R80 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R81"
+      ],
+      "msg": "R81 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R81 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R82"
+      ],
+      "msg": "R82 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R82 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R83"
+      ],
+      "msg": "R83 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R83 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R84"
+      ],
+      "msg": "R84 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R84 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R85"
+      ],
+      "msg": "R85 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R85 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R86"
+      ],
+      "msg": "R86 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R86 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R87"
+      ],
+      "msg": "R87 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R87 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R88"
+      ],
+      "msg": "R88 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R88 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R89"
+      ],
+      "msg": "R89 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R89 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R9"
+      ],
+      "msg": "R9 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R9 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R90"
+      ],
+      "msg": "R90 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R90 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R91"
+      ],
+      "msg": "R91 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R91 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R92"
+      ],
+      "msg": "R92 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R92 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R93"
+      ],
+      "msg": "R93 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R93 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R94"
+      ],
+      "msg": "R94 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R94 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R95"
+      ],
+      "msg": "R95 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R95 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R96"
+      ],
+      "msg": "R96 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R96 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R97"
+      ],
+      "msg": "R97 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R97 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R98"
+      ],
+      "msg": "R98 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R98 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R99"
+      ],
+      "msg": "R99 (C121824): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "R99 (C121824): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    }
+  ],
+  "coverage": {
+    "strict": false,
+    "required": [
+      "check_return_path",
+      "check_current",
+      "check_decoupling",
+      "check_diffpair",
+      "check_creepage",
+      "check_thermal",
+      "check_silk",
+      "check_route_style",
+      "check_mating",
+      "check_pdn",
+      "check_ratings",
+      "check_antenna",
+      "check_backfeed",
+      "check_body_clash",
+      "check_bom_sync",
+      "check_calcs",
+      "check_cap_load",
+      "check_connector_fit",
+      "check_converter",
+      "check_courtyard",
+      "check_ddr_timing",
+      "check_ep_paste",
+      "check_esd",
+      "check_fp_attr",
+      "check_fp_geometry",
+      "check_fp_package",
+      "check_fw",
+      "check_isolation",
+      "check_kelvin",
+      "check_ldo_esr",
+      "check_length_groups",
+      "check_mate_pins",
+      "check_model_fit",
+      "check_model_paths",
+      "check_mounting",
+      "check_net_tie",
+      "check_pinouts",
+      "check_power_path",
+      "check_rail_budget",
+      "check_reset_drive",
+      "check_rf_match",
+      "check_si",
+      "check_stackup",
+      "check_straps",
+      "check_surge",
+      "check_testpoints",
+      "check_transformer",
+      "check_usb_phy",
+      "check_via_stubs",
+      "check_vias",
+      "check_wicking",
+      "fp_verify",
+      "mlcc_dcbias",
+      "netlist_audit"
+    ],
+    "ran": [
+      "check_return_path",
+      "check_current",
+      "check_diffpair",
+      "check_creepage",
+      "check_thermal",
+      "check_silk",
+      "check_route_style",
+      "check_mating",
+      "check_ratings",
+      "check_antenna",
+      "check_backfeed",
+      "check_body_clash",
+      "check_bom_sync",
+      "check_calcs",
+      "check_cap_load",
+      "check_connector_fit",
+      "check_converter",
+      "check_courtyard",
+      "check_ddr_timing",
+      "check_ep_paste",
+      "check_esd",
+      "check_fp_attr",
+      "check_fp_geometry",
+      "check_fp_package",
+      "check_fw",
+      "check_isolation",
+      "check_kelvin",
+      "check_ldo_esr",
+      "check_length_groups",
+      "check_mate_pins",
+      "check_model_fit",
+      "check_model_paths",
+      "check_mounting",
+      "check_net_tie",
+      "check_pinouts",
+      "check_power_path",
+      "check_rail_budget",
+      "check_reset_drive",
+      "check_rf_match",
+      "check_si",
+      "check_stackup",
+      "check_straps",
+      "check_surge",
+      "check_testpoints",
+      "check_transformer",
+      "check_usb_phy",
+      "check_via_stubs",
+      "check_vias",
+      "check_wicking",
+      "fp_verify",
+      "mlcc_dcbias",
+      "netlist_audit"
+    ],
+    "passed": [
+      "check_silk",
+      "check_route_style",
+      "check_body_clash",
+      "check_bom_sync",
+      "check_connector_fit",
+      "check_courtyard",
+      "check_ep_paste",
+      "check_fp_attr",
+      "check_model_fit",
+      "check_model_paths",
+      "check_mounting",
+      "check_stackup",
+      "check_testpoints",
+      "netlist_audit"
+    ],
+    "failed": [],
+    "waived": [],
+    "not_applicable": {},
+    "skipped_error": {
+      "check_decoupling": "no decoupling",
+      "check_pdn": "no decoupling"
+    },
+    "nothing_to_judge": {
+      "check_return_path": "no high_speed entries in constraints",
+      "check_current": "no power entries in constraints and no switcher the table knows",
+      "check_diffpair": "no routed differential pair",
+      "check_creepage": "no voltages or voltage_pairs in constraints: every net reads as 0 V",
+      "check_thermal": "no thermal or ripple entries in constraints, and no power IC reference/thermal_parts.yaml knows",
+      "check_mating": "no connector reference/connector_mating.yaml knows",
+      "check_ratings": "no net on the board has a known voltage; passive with no voltage field on its parts row (105 of 105 parts not compared)",
+      "check_antenna": "no module reference/rf_modules.yaml knows, and no pcb_antennas row",
+      "check_backfeed": "no two rails whose sources are known can be on and off apart",
+      "check_calcs": "no design ledger at kicad/design, and 105 parts need a calc: write design/calcs.yaml (eng/README.md) for every value a calc sets",
+      "check_cap_load": "no op-amp found",
+      "check_converter": "no inductor on a switch node driven by one switcher IC",
+      "check_ddr_timing": "no ddr block in constraints",
+      "check_esd": "no external connector (a J, P, CN, X or USB ref, or constraints esd.connectors) on the board",
+      "check_fp_geometry": "no footprint could be compared with a part record, a stock KiCad or an LCSC model footprint",
+      "check_fp_package": "no part whose footprint and package could both be read (most: no record of the code (--live asks JLC))",
+      "check_fw": "no ESP32 on the board (no part's value, footprint or symbol names one)",
+      "check_isolation": "no isolation block in constraints",
+      "check_kelvin": "no shunt read by an amplifier and no sense_pads declared on this board",
+      "check_ldo_esr": "no ESR-compensated regulator from reference/ldo_output_cap.yaml",
+      "check_length_groups": "no length_groups in constraints",
+      "check_mate_pins": "no mating_pairs compared, no identical unkeyed connectors and no standard header on B.Cu",
+      "check_net_tie": "no net tie (net_tie_pad_groups) with two of a group's pads on the board",
+      "check_pinouts": "no connector the pinout table knows (JTAG or SWD header, Tag-Connect, Pmod, Qwiic, Arduino or Raspberry Pi header, 3.5 mm jack, XT30, barrel jack of stated polarity, or one named in constraints.json pinouts)",
+      "check_power_path": "no power path found to judge",
+      "check_rail_budget": "no load with a minimum supply on a rail from a source with a low-limit record",
+      "check_reset_drive": "no MCU on the board",
+      "check_rf_match": "no rf_match in constraints",
+      "check_si": "no net matches a signal class by name or si.nets",
+      "check_straps": "no MCU on the board",
+      "check_surge": "no surge.ports in constraints",
+      "check_transformer": "no transformer with a row in reference/transformers.yaml",
+      "check_usb_phy": "no connector with USB-named pins",
+      "check_via_stubs": "no high_speed, diff_pairs, rf or backdrill nets in constraints",
+      "check_vias": "the board has no vias",
+      "check_wicking": "no via and no SMD pad on the board",
+      "fp_verify": "no placed footprint could have its pad numbering judged: none is a lettered ball grid and none has a record with land_pattern.pads or numbering",
+      "mlcc_dcbias": "no capacitor to ground on a rail with a known DC"
+    },
+    "not_judged": {
+      "check_ratings": [
+        "R1 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R10 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R100 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R101 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R102 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R103 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R104 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R105 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R11 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R12 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R13 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R14 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R15 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R16 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R17 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R18 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R19 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R2 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R20 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R21 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R22 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R23 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R24 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R25 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R26 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R27 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R28 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R29 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R3 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R30 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R31 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R32 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R33 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R34 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R35 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R36 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R37 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R38 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R39 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R4 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R40 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R41 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R42 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R43 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R44 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R45 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R46 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R47 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R48 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R49 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R5 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R50 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R51 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R52 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R53 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R54 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R55 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R56 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R57 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R58 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R59 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R6 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R60 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R61 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R62 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R63 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R64 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R65 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R66 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R67 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R68 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R69 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R7 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R70 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R71 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R72 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R73 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R74 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R75 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R76 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R77 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R78 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R79 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R8 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R80 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R81 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R82 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R83 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R84 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R85 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R86 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R87 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R88 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R89 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R9 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R90 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R91 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R92 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R93 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R94 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R95 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R96 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R97 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R98 (C121824): no ratings row - no datasheet extraction, so it was not judged",
+        "R99 (C121824): no ratings row - no datasheet extraction, so it was not judged"
+      ],
+      "check_bom_sync": [
+        "fab: no BOM or CPL file found (BOM.csv, CPL.csv, BOM-full.csv, *bom*.csv, *cpl*.csv or *-pos.csv, in the fab dir or a folder in it), so the BOM and CPL legs did not run",
+        "parts: no parts.json found, so classes come from board attrs and the schematic only"
+      ],
+      "check_fp_geometry": {
+        "its LCSC model is not cached (not fetched yet, or EasyEDA has none: fp_geometry_coverage --fill-cache)": [
+          "R76",
+          "R51",
+          "R1",
+          "R63",
+          "R28",
+          "R92",
+          "R22",
+          "R48",
+          "R30",
+          "R77",
+          "R101",
+          "R25",
+          "R75",
+          "R17",
+          "R81",
+          "R10",
+          "R67",
+          "R24",
+          "R57",
+          "R45",
+          "R70",
+          "R99",
+          "R14",
+          "R85",
+          "R91",
+          "R29",
+          "R42",
+          "R33",
+          "R19",
+          "R80",
+          "R15",
+          "R83",
+          "R4",
+          "R102",
+          "R66",
+          "R7",
+          "R98",
+          "R50",
+          "R87",
+          "R21",
+          "R88",
+          "R32",
+          "R23",
+          "R100",
+          "R58",
+          "R38",
+          "R12",
+          "R90",
+          "R86",
+          "R72",
+          "R49",
+          "R65",
+          "R103",
+          "R3",
+          "R96",
+          "R16",
+          "R9",
+          "R105",
+          "R35",
+          "R27",
+          "R62",
+          "R78",
+          "R97",
+          "R47",
+          "R39",
+          "R84",
+          "R61",
+          "R8",
+          "R5",
+          "R64",
+          "R41",
+          "R37",
+          "R11",
+          "R89",
+          "R94",
+          "R6",
+          "R34",
+          "R69",
+          "R56",
+          "R46",
+          "R13",
+          "R55",
+          "R52",
+          "R36",
+          "R2",
+          "R26",
+          "R71",
+          "R40",
+          "R18",
+          "R20",
+          "R31",
+          "R53",
+          "R60",
+          "R43",
+          "R95",
+          "R59",
+          "R73",
+          "R54",
+          "R68",
+          "R93",
+          "R44",
+          "R79",
+          "R74",
+          "R82",
+          "R104"
+        ]
+      },
+      "check_fp_package": {
+        "no record of the code (--live asks JLC)": 105
+      }
+    }
+  },
+  "record_result": {
+    "ok": true,
+    "recorded": true,
+    "workspace": ".",
+    "gate": "verify",
+    "status": "pass",
+    "attempts": 1,
+    "inputs": {
+      "pcb": "sexpr_no_uuid:2800daae8614413d586166d6bc9778e0d4e5c0b1e93f85e0139d74ab2d07fd57",
+      "constraints": "json_canonical:be3c75981e01dbe037f745ed814b94777e6ba9d40725877427967139240b6bca",
+      "decoupling": null,
+      "waivers": null
+    }
+  }
+}

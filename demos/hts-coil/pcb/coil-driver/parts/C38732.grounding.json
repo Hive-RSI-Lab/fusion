@@ -1,0 +1,1019 @@
+{
+ "script": "datasheet_extract",
+ "status": "extracted",
+ "source_pdf": "parts/datasheets/C38732.pdf",
+ "lcsc": "C38732",
+ "n_pages": 33,
+ "text_chars": 39361,
+ "pages_trimmed": 13,
+ "text_by_page": [
+  {
+   "page": 0,
+   "first_line": "0.1-Hz TO 10-Hz NOISE",
+   "chars": 2495
+  },
+  {
+   "page": 1,
+   "text": "OPA333\nOPA2333\nSBOS351D \u2013 MARCH 2006 \u2013 REVISED NOVEMBER 2013 www.ti.com\nThis integrated circuit can be damaged by ESD. Texas Instruments recommends that all integrated circuits be handled with\nappropriate precautions. Failure to observe proper handling and installation procedures can cause damage.\nESD damage can range from subtle performance degradation to complete device failure. Precision integrated circuits may be more\nsusceptible to damage because very small parametric changes could cause the device not to meet its published specifications.\nORDERING INFORMATION (1)\n(1) For the most current package and ordering information see the Package Option Addendum at the end of this document, or visit the\ndevice product folder at www.ti.com.\nABSOLUTE MAXIMUM RATINGS (1)\nVALUE UNIT\nSupply +7 V\nVoltage\nSignal input terminals (2) \u20130.3 to (V+) + 0.3 V\nSignal input terminals (2) \u00b110 mA\nCurent\nOutput short-circuit (3) Continuous mA\nOperating, TA \u201340 to +150 \u00b0C\nTemperature Storage, Tstg \u201365 to +150 \u00b0C\nJunction, TJ +150 \u00b0C\nHuman body model (HBM) 4000 V\nElectrostatic discharge (ESD) ratings Charged device model (CDM) 1000 V\nMachine model (MM) 400 V\n(1) Stresses above these ratings may cause permanent damage. Exposure to absolute maximum conditions for extended periods may\ndegrade device reliability. These are stress ratings only, and functional operation of the device at these or any other conditions beyond\nthose specified is not supported.\n(2) Input terminals are diode-clamped to the power-supply rails. Input signals that can swing more than 0.3 V beyond the supply rails should\nbe current limited to 10 mA or less.\n(3) Short-circuit to ground, one amplifier per package.\n2 Submit Documentation Feedback Copyright \u00a9 2006\u20132013, Texas Instruments Incorporated\nProduct Folder Links: OPA333 OPA2333"
+  },
+  {
+   "page": 2,
+   "first_line": "OPA333",
+   "chars": 1961
+  },
+  {
+   "page": 3,
+   "text": "OPA333\nOPA2333\nSBOS351D \u2013 MARCH 2006 \u2013 REVISED NOVEMBER 2013 www.ti.com\nTHERMAL INFORMATION: OPA333\nOPA333\nTHERMAL METRIC (1) D (SOIC) DBV (SOT23) DCK (SC70) UNITS\n8 PINS 5 PINS 5 PINS\n\u03b8JA Junction-to-ambient thermal resistance 140.1 220.8 298.4\n\u03b8JCtop Junction-to-case (top) thermal resistance 89.8 97.5 65.4\n\u03b8JB Junction-to-board thermal resistance 80.6 61.7 97.1\n\u00b0C/W\n\u03c8JT Junction-to-top characterization parameter 28.7 7.6 0.8\n\u03c8JB Junction-to-board characterization parameter 80.1 61.1 95.5\n\u03b8JCbot Junction-to-case (bottom) thermal resistance N/A N/A N/A\n(1) For more information about traditional and new thermal metrics, see the IC Package Thermal Metrics application report, SPRA953.\nTHERMAL INFORMATION: OPA2333\nOPA2333\nTHERMAL METRIC (1) D (SOIC) DGK (MSOP) DRB (DFN) UNITS\n8 PINS 8 PINS 8 PINS\n\u03b8JA Junction-to-ambient thermal resistance 124.0 180.3 46.7\n\u03b8JCtop Junction-to-case (top) thermal resistance 73.7 48.1 26.3\n\u03b8JB Junction-to-board thermal resistance 64.4 100.9 22.2\n\u00b0C/W\n\u03c8JT Junction-to-top characterization parameter 18.0 2.4 1.6\n\u03c8JB Junction-to-board characterization parameter 63.9 99.3 22.3\n\u03b8JCbot Junction-to-case (bottom) thermal resistance N/A N/A 10.1\n(1) For more information about traditional and new thermal metrics, see the IC Package Thermal Metrics application report, SPRA953.\n4 Submit Documentation Feedback Copyright \u00a9 2006\u20132013, Texas Instruments Incorporated\nProduct Folder Links: OPA333 OPA2333"
+  },
+  {
+   "page": 4,
+   "text": "1\n2\n3\n4\n8\n7\n6\n5\nV+\nOUT\u25a1B\n/c45IN\u25a1B\n+IN\u25a1B\nOUT\u25a1A\n/c45IN\u25a1A\n+IN\u25a1A\nV/c45\nExposed\nThermal\nDie\u25a1Pad\non\nUnderside\n(2)\n1\n2\n3\n4\n8\n7\n6\n5\nV+\nOUT\u25a1B\n/c45IN\u25a1B\n+IN\u25a1B\nOUT\u25a1A\n/c45IN\u25a1A\n+IN\u25a1A\nV/c45\nA\nB\n1\n2\n3\n4\n8\n7\n6\n5\nNC\n(1)\nV+\nOUT\nNC\n(1)\nNC\n(1)\n/c45IN\n+IN\nV/c45\n1\n2\n3\n5\n4\nV+\nOUT\n+IN\nV/c45\n/c45IN\n1\n2\n3\n5\n4\nV+\n/c45IN\nOUT\nV/c45\n+IN\nOPA333\nOPA2333\nwww.ti.com SBOS351D \u2013 MARCH 2006 \u2013 REVISED NOVEMBER 2013\nPIN CONFIGURATIONS: OPA333\nDBV PACKAGE DCK PACKAGESOT23-5 SC70-5(TOP VIEW) (TOP VIEW)\nD PACKAGE\nSO-8\n(TOP VIEW)\n(1) NC denotes no internal connection.\nPIN CONFIGURATIONS: OPA2333\nDRB PACKAGE D AND DGK PACKAGES\nDFN-8 (SON-8) SO-8 AND MSOP-8 (VSSOP-8)\n(TOP VIEW) (TOP VIEW)\n(2) Connect thermal die pad to V\u2013.\nCopyright \u00a9 2006\u20132013, Texas Instruments Incorporated Submit Documentation Feedback 5\nProduct Folder Links: OPA333 OPA2333"
+  },
+  {
+   "page": 5,
+   "first_line": "OPA333",
+   "chars": 1045
+  },
+  {
+   "page": 6,
+   "first_line": "Output Swing (V)",
+   "chars": 1385
+  },
+  {
+   "page": 7,
+   "first_line": "2 V/div0",
+   "chars": 1152
+  },
+  {
+   "page": 8,
+   "first_line": "Voltage\u25a1Noise\u25a1(nV/ )",
+   "chars": 990
+  },
+  {
+   "page": 9,
+   "text": "5 k/c87\nOPA333\n10 mA max\n+5 V\nVIN\nVOUT\nIOVERLOAD\nCurrent-limiting resistor\nrequired if input voltage\nexceeds supply rails by\n/c1790.5 V.\nOPA333\nOPA2333\nSBOS351D \u2013 MARCH 2006 \u2013 REVISED NOVEMBER 2013 www.ti.com\nDETAILED DESCRIPTION\nThe OPA333 and OPA2333 are unity-gain stable and free from unexpected output phase reversal. These\ndevices use a proprietary auto-calibration technique to provide low offset voltage and very low drift over time and\ntemperature. For lowest offset voltage and precision performance, optimize circuit layout and mechanical\nconditions. Avoid temperature gradients that create thermoelectric (Seebeck) effects in the thermocouple\njunctions formed from connecting dissimilar conductors. Cancel these thermally-generated potentials by assuring\nthey are equal on both input terminals. Other layout and design considerations include:\n\u2022 Use low thermoelectric-coefficient conditions (avoid dissimilar metals).\n\u2022 Thermally isolate components from power supplies or other heat sources.\n\u2022 Shield op amp and input circuitry from air currents, such as cooling fans.\nFollowing these guidelines reduces the likelihood of junctions being at different temperatures, which can cause\nthermoelectric voltages of 0.1 \u03bcV/\u00b0C or higher, depending on materials used.\nOPERATING VOLTAGE\nThe OPA333 and OPA2333 op amps operate over a power-supply range of +1.8 V to +5.5 V (\u00b10.9 V to \u00b12.75 V).\nParameters that vary over supply voltage or temperature are shown in the Typical Characteristics section.\nCAUTION\nSupply voltages higher than +7 V (absolute maximum) can permanently damage the\ndevice.\nINPUT VOLTAGE\nThe OPA333 and OPA2333 input common-mode voltage range extends 0.1 V beyond the supply rails. The\nOPA333 is designed to cover the full range without the troublesome transition region found in some other rail-to-\nrail amplifiers.\nTypically, input bias current is approximately 70 pA; however, input voltages exceeding the power supplies can\ncause excessive current to flow into or out of the input pins. Momentary voltages greater than the power supply\ncan be tolerated if the input current is limited to 10 mA. This limitation is easily accomplished with an input\nresistor, as shown in Figure 18.\nFigure 18. Input Current Protection\n10 Submit Documentation Feedback Copyright \u00a9 2006\u20132013, Texas Instruments Incorporated\nProduct Folder Links: OPA333 OPA2333"
+  },
+  {
+   "page": 10,
+   "text": "VOUT\nR = 20 k /c87P\nOp Amp V = GND/c45\nOPA333\nVIN\nV+ = +5 V\n/c45 5 V\nAdditional\nNegative\nSupply\nOPA333\nOPA2333\nwww.ti.com SBOS351D \u2013 MARCH 2006 \u2013 REVISED NOVEMBER 2013\nINTERNAL OFFSET CORRECTION\nThe OPA333 and OPA2333 op amps use an auto-calibration technique with a time-continuous, 350-kHz op amp\nin the signal path. This amplifier is zero-corrected every 8 \u03bcs using a proprietary technique. Upon power-up, the\namplifier requires approximately 100 \u03bcs to achieve specified VOS accuracy. This design has no aliasing or flicker\nnoise.\nACHIEVING OUTPUT SWING TO THE OP AMP NEGATIVE RAIL\nSome applications require output voltage swings from 0 V to a positive full-scale voltage (such as +2.5 V) with\nexcellent accuracy. With most single-supply op amps, problems arise when the output signal approaches 0 V,\nnear the lower output swing limit of a single-supply op amp. A good, single-supply op amp may swing close to\nsingle-supply ground, but will not reach ground. The output of the OPA333 and OPA2333 can be made to swing\nto, or slightly below, ground on a single-supply power source. This swing is acheived with the use of the use of\nanother resistor and an additional, more negative power supply than the op amp negative supply. A pull-down\nresistor can be connected between the output and the additional negative supply to pull the output down below\nthe value that the output would otherwise achieve, as shown in Figure 19.\nFigure 19. VOUT Range to Ground\nThe OPA333 and OPA2333 have an output stage that allows the output voltage to be pulled to the negative\nsupply rail, or slightly below, using the technique previously described. This technique only works with some\ntypes of output stages. The OPA333 and OPA2333 are characterized to perform with this technique; the\nrecommended resistor value is approximately 20 k\u2126. Note that this configuration increases the current\nconsumption by several hundreds of microamps. Accuracy is excellent down to 0 V and as low as \u20132 mV.\nLimiting and nonlinearity occurs below \u20132 mV, but excellent accuracy returns after the output is again driven\nabove \u20132 mV. Lowering the resistance of the pull-down resistor allows the op amp to swing even further below\nthe negative rail. Resistances as low as 10 k\u2126 can be used to achieve excellent accuracy down to \u201310 mV.\nCopyright \u00a9 2006\u20132013, Texas Instruments Incorporated Submit Documentation Feedback 11\nProduct Folder Links: OPA333 OPA2333"
+  },
+  {
+   "page": 11,
+   "first_line": "OPA333",
+   "chars": 1407
+  },
+  {
+   "page": 12,
+   "first_line": "V1",
+   "chars": 920
+  },
+  {
+   "page": 13,
+   "first_line": "R1",
+   "chars": 970
+  },
+  {
+   "page": 14,
+   "text": "OPA333\nOPA2333\nwww.ti.com SBOS351D \u2013 MARCH 2006 \u2013 REVISED NOVEMBER 2013\nLAYOUT GUIDELINES\nGENERAL LAYOUT GUIDELINES\nAttention to good layout practices is always recommended. Keep traces short and when possible, use a printed\ncircuit board (PCB) ground plane with surface-mount components placed as close to the device pins as possible.\nPlace a 0.1-\u03bcF capacitor closely across the supply pins. Apply these guidelines throughout the analog circuit to\nimprove performance and provide benefits, such as reducing the electromagnetic interference (EMI)\nsusceptibility.\nOperational amplifiers vary in susceptibility to radio frequency interference (RFI). RFI can generally be identified\nas a variation in offset voltage or dc signal levels with changes in the interfering RF signal. The OPA333 is\nspecifically designed to minimize susceptibility to RFI and demonstrates remarkably low sensitivity compared to\nprevious generation devices. Strong RF fields may still cause varying offset levels.\nDFN PACKAGE\nThe OPA2333 is offered in an DFN-8 package (also known as SON). The DFN is a QFN package with lead\ncontacts on only two sides of the bottom of the package. This leadless package maximizes board space and\nenhances thermal and electrical characteristics through an exposed pad.\nDFN packages are physically small, have a smaller routing area, improved thermal performance, and improved\nelectrical parasitics. Additionally, the absence of external leads eliminates bent-lead issues.\nThe DFN package can be easily mounted using standard PCB assembly techniques. See Application Reports\nSLUA271, QFN/SON PCB Attachment and SCBA017, Quad Flatpack No-Lead Logic Packages, both available\nfor download at www.ti.com.\nNOTE\nThe exposed leadframe die pad on the bottom of the package should be connected to V\u2013\nor left unconnected.\nDFN LAYOUT GUIDELINES\nSolder the exposed leadframe die pad on the DFN package to a thermal pad on the PCB. A mechanical drawing\nshowing an example layout is attached at the end of this data sheet. Refinements to this layout may be\nnecessary based on assembly process requirements. Mechanical drawings located at the end of this data sheet\nlist the physical dimensions for the package and pad. The five holes in the landing pattern are optional, and are\nintended for use with thermal vias that connect the leadframe die pad to the heatsink area on the PCB.\nSoldering the exposed pad significantly improves board-level reliability during temperature cycling, key push,\npackage shear, and similar board-level tests. Even with applications that have low-power dissipation, the\nexposed pad must be soldered to the PCB to provide structural integrity and long-term reliability.\nCopyright \u00a9 2006\u20132013, Texas Instruments Incorporated Submit Documentation Feedback 15\nProduct Folder Links: OPA333 OPA2333"
+  },
+  {
+   "page": 15,
+   "text": "OPA333\nOPA2333\nSBOS351D \u2013 MARCH 2006 \u2013 REVISED NOVEMBER 2013 www.ti.com\nREVISION HISTORY\nNOTE: Page numbers for previous revisions may differ from page numbers in the current version.\nChanges from Revision C (May 2007) to Revision D Page\n\u2022 Changed data sheet format to most current standard look and feel .................................................................................... 1\n\u2022 Added OPA2333 DFN-8 pinout to front page ....................................................................................................................... 1\n\u2022 Changed 2nd signal input terminals parameter in the Absolute Maximum Ratings from \"voltage\" to \"current\" (typo) ........ 2\n\u2022 Added OPA333 thermal information table ............................................................................................................................ 4\n\u2022 Added OPA2333 thermal information table .......................................................................................................................... 4\n\u2022 Added Table 1 ...................................................................................................................................................................... 6\n16 Submit Documentation Feedback Copyright \u00a9 2006\u20132013, Texas Instruments Incorporated\nProduct Folder Links: OPA333 OPA2333"
+  },
+  {
+   "page": 16,
+   "text": "PACKAGE OPTION ADDENDUM\nwww.ti.com 8-Nov-2014\nAddendum-Page 1\nPACKAGING INFORMATION\nOrderable Device Status\n(1)\nPackage Type Package\nDrawing\nPins Package\nQty\nEco Plan\n(2)\nLead/Ball Finish\n(6)\nMSL Peak Temp\n(3)\nOp Temp (\u00b0C) Device Marking\n(4/5)\nSamples\nOPA2333AID ACTIVE SOIC D 8 75 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 O2333A\nOPA2333AIDG4 ACTIVE SOIC D 8 75 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 O2333A\nOPA2333AIDGKR ACTIVE VSSOP DGK 8 2500 Green (RoHS\n& no Sb/Br)\nCU NIPDAUAG Level-2-260C-UNLIM -40 to 125 OBAQ\nOPA2333AIDGKRG4 ACTIVE VSSOP DGK 8 2500 Green (RoHS\n& no Sb/Br)\nCU NIPDAUAG Level-2-260C-UNLIM -40 to 125 OBAQ\nOPA2333AIDGKT ACTIVE VSSOP DGK 8 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAUAG Level-2-260C-UNLIM -40 to 125 OBAQ\nOPA2333AIDGKTG4 ACTIVE VSSOP DGK 8 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAUAG Level-2-260C-UNLIM -40 to 125 OBAQ\nOPA2333AIDR ACTIVE SOIC D 8 2500 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 O2333A\nOPA2333AIDRBR ACTIVE SON DRB 8 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 BQZ\nOPA2333AIDRBRG4 ACTIVE SON DRB 8 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 BQZ\nOPA2333AIDRBT ACTIVE SON DRB 8 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 BQZ\nOPA2333AIDRBTG4 ACTIVE SON DRB 8 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-2-260C-1 YEAR -40 to 125 BQZ\nOPA2333AIDRG4 ACTIVE SOIC D 8 2500 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 O2333A\nOPA333AID ACTIVE SOIC D 8 75 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 O333A\nOPA333AIDBVR ACTIVE SOT-23 DBV 5 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 OAXQ\nOPA333AIDBVRG4 ACTIVE SOT-23 DBV 5 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 OAXQ\nOPA333AIDBVT ACTIVE SOT-23 DBV 5 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 OAXQ\nOPA333AIDBVTG4 ACTIVE SOT-23 DBV 5 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 OAXQ\n"
+  },
+  {
+   "page": 17,
+   "text": "PACKAGE OPTION ADDENDUM\nwww.ti.com 8-Nov-2014\nAddendum-Page 2\nOrderable Device Status\n(1)\nPackage Type Package\nDrawing\nPins Package\nQty\nEco Plan\n(2)\nLead/Ball Finish\n(6)\nMSL Peak Temp\n(3)\nOp Temp (\u00b0C) Device Marking\n(4/5)\nSamples\nOPA333AIDCKR ACTIVE SC70 DCK 5 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 BQY\nOPA333AIDCKRG4 ACTIVE SC70 DCK 5 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 BQY\nOPA333AIDCKT ACTIVE SC70 DCK 5 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 BQY\nOPA333AIDCKTG4 ACTIVE SC70 DCK 5 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 BQY\nOPA333AIDG4 ACTIVE SOIC D 8 75 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 O333A\nOPA333AIDR ACTIVE SOIC D 8 2500 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 O333A\nOPA333AIDRG4 ACTIVE SOIC D 8 2500 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 O333A\n \n(1) The marketing status values are defined as follows:\nACTIVE: Product device recommended for new designs.\nLIFEBUY: TI has announced that the device will be discontinued, and a lifetime-buy period is in effect.\nNRND: Not recommended for new designs. Device is in production to support existing customers, but TI does not recommend using this part in a new design.\nPREVIEW: Device has been announced but is not in production. Samples may or may not be available.\nOBSOLETE: TI has discontinued the production of the device.\n \n(2) Eco Plan - The planned eco-friendly classification: Pb-Free (RoHS), Pb-Free (RoHS Exempt), or Green (RoHS & no Sb/Br) - please check http://www.ti.com/productcontent for the latest availability\ninformation and additional product content details.\nTBD:  The Pb-Free/Green conversion plan has not been defined.\nPb-Free (RoHS): TI's terms \"Lead-Free\" or \"Pb-Free\" mean semiconductor products that are compatible with the current RoHS requirements for all 6 substances,  including the requirement that\nlead not exceed 0.1% by weight in homogeneous materials. Where designed to be soldered at high temperatures, TI Pb-Free products are suitable for use in specified lead-free processes.\nPb-Free (RoHS Exempt): This component has a RoHS exemption for either 1) lead-based flip-chip solder bumps used between the die and package, or 2) lead-based  die adhesive used between\nthe die and leadframe. The component is otherwise considered Pb-Free (RoHS compatible) as defined above.\nGreen (RoHS & no Sb/Br): TI defines \"Green\" to mean Pb-Free (RoHS compatible), and free of Bromine (Br)  and Antimony (Sb) based flame retardants (Br or Sb do not exceed 0.1% by weight\nin homogeneous material)\n \n(3) MSL, Peak Temp. - The Moisture Sensitivity Level rating according to the JEDEC industry standard classifications, and peak solder temperature.\n \n(4) There may be additional marking, which relates to the logo, the lot trace code information, or the environmental category on the device.\n \n(5) Multiple Device Markings will be inside parentheses. Only one Device Marking contained in parentheses and separated by a \"~\" will appear on a device. If a line is indented then it is a continuation\nof the previous line and the two combined represent the entire Device Marking for that device."
+  },
+  {
+   "page": 18,
+   "first_line": "PACKAGE OPTION ADDENDUM",
+   "chars": 1455
+  },
+  {
+   "page": 19,
+   "text": "TAPE AND REEL INFORMATION\n*All dimensions are nominal\nDevice Package\nType\nPackage\nDrawing\nPins SPQ Reel\nDiameter\n(mm)\nReel\nWidth\nW1 (mm)\nA0\n(mm)\nB0\n(mm)\nK0\n(mm)\nP1\n(mm)\nW\n(mm)\nPin1\nQuadrant\nOPA2333AIDGKR VSSOP DGK 8 2500 330.0 12.4 5.3 3.4 1.4 8.0 12.0 Q1\nOPA2333AIDGKT VSSOP DGK 8 250 330.0 12.4 5.3 3.4 1.4 8.0 12.0 Q1\nOPA2333AIDR SOIC D 8 2500 330.0 12.4 6.4 5.2 2.1 8.0 12.0 Q1\nOPA2333AIDRBR SON DRB 8 3000 330.0 12.4 3.3 3.3 1.1 8.0 12.0 Q2\nOPA2333AIDRBT SON DRB 8 250 180.0 12.4 3.3 3.3 1.1 8.0 12.0 Q2\nOPA333AIDBVR SOT-23 DBV 5 3000 179.0 8.4 3.2 3.2 1.4 4.0 8.0 Q3\nOPA333AIDBVR SOT-23 DBV 5 3000 178.0 9.0 3.3 3.2 1.4 4.0 8.0 Q3\nOPA333AIDBVT SOT-23 DBV 5 250 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nOPA333AIDCKR SC70 DCK 5 3000 179.0 8.4 2.2 2.5 1.2 4.0 8.0 Q3\nOPA333AIDCKT SC70 DCK 5 250 179.0 8.4 2.2 2.5 1.2 4.0 8.0 Q3\nOPA333AIDR SOIC D 8 2500 330.0 12.4 6.4 5.2 2.1 8.0 12.0 Q1\nPACKAGE MATERIALS INFORMATION\nwww.ti.com 11-Sep-2014\nPack Materials-Page 1"
+  },
+  {
+   "page": 20,
+   "text": "*All dimensions are nominal\nDevice Package Type Package Drawing Pins SPQ Length (mm) Width (mm) Height (mm)\nOPA2333AIDGKR VSSOP DGK 8 2500 364.0 364.0 27.0\nOPA2333AIDGKT VSSOP DGK 8 250 364.0 364.0 27.0\nOPA2333AIDR SOIC D 8 2500 367.0 367.0 35.0\nOPA2333AIDRBR SON DRB 8 3000 367.0 367.0 35.0\nOPA2333AIDRBT SON DRB 8 250 210.0 185.0 35.0\nOPA333AIDBVR SOT-23 DBV 5 3000 203.0 203.0 35.0\nOPA333AIDBVR SOT-23 DBV 5 3000 180.0 180.0 18.0\nOPA333AIDBVT SOT-23 DBV 5 250 180.0 180.0 18.0\nOPA333AIDCKR SC70 DCK 5 3000 203.0 203.0 35.0\nOPA333AIDCKT SC70 DCK 5 250 203.0 203.0 35.0\nOPA333AIDR SOIC D 8 2500 367.0 367.0 35.0\nPACKAGE MATERIALS INFORMATION\nwww.ti.com 11-Sep-2014\nPack Materials-Page 2"
+  },
+  {
+   "page": 21,
+   "first_line": "MECHANICAL DATA",
+   "chars": 467
+  },
+  {
+   "page": 22,
+   "text": "LAND PATTERN DATA\n\nPLASTIC SMALL OUTLINE\n\nDBV (R-PDSO-G5)\nExample Board Layout Stencil Openings\nBased on a stencil thickness\nof 127mm (.005inch).\neo ;\nZO *\n, \\\n[ \\\n\u2014|\u2014 J\u2014{-__ }_P- e tt \u2014f-\u2014}-_}-\u2014}--p--} te\nJ\u2122--\u2014--\n|\n'\n\u2014\ni os,\na [ 7 ONY\n, ' \\\n/ | \u2014_\u2014\\\u2014 Solder Mask Opening\n' \\\n\\ Tt Pac Geometry\n/\n\\ /\n~ All Around va\nae a\nLe BA\n\nNOTES:\n\nAll linear dimensions are in millimeters.\n\nThis drawing is subject to change without notice.\n\nCustomers should place a note on the circuit board fabrication drawing not to alter the center solder mask defined pad.\n\nPublication IPC-7351 is recommended for alternate designs.\n\nLaser cutting apertures with trapezoidal walls and also rounding corners will offer better paste release. Customers should\nExample stencil design based on a 50% volumetric\n\ncontact their board assembly site for stencil design recommendations\nmetal load solder paste. Refer to IPC\u20147525 for other stencil recommendations.\n\nTEXAS\nINSTRUMENTS\n\nwww.ti.com\n\n%\n",
+   "ocr": true
+  },
+  {
+   "page": 23,
+   "text": "MECHANICAL DATA\n\nDCK (R\u2014PDSO-G5) PLASTIC SMALL\u2014OUTLINE PACKAGE\n2,15\n1,85\n5 4 |\nHH f\n* 2,40\n! 1,40 1,80\ni 710 Gauge Plane\nPin | Seating Plane\nIndex Area 3\n\u201c + a a Seating Plane JN\n0,10 7\n0,00\n4093553-3/G 01/2007\nNOTES: All linear dimensions are in millimeters.\n\nThis drawing is subject to change without notice.\n\nA\nB.\nC. Body dimensions do not include mold flash or protrusion. Mold flash and protrusion shall not exceed 0.15 per side.\nD\n\nFalls within JEDEC MO-\u2014203 variation AA.\n\nbag TEXAS\nINSTRUMENTS\n\nwww.ti.com\n",
+   "ocr": true
+  },
+  {
+   "page": 24,
+   "text": "LAND PATTERN DATA\n\nDCK (\n\nR-PDSO-\n\nD)\n1\n\nG\n>\nNY\n\nPLASTIC SMALL OUTLINE\n\nNOTES:\n\nExample Board Layout\n\n|_\u2014\u2014\u2018Silder Mask Opening\n\n\\\n\\\n\nee Phd Geometry\n\nAll linear dimensions are in millimeters.\nThis drawing is subject to change without notice.\n\nStencil Openings\nBased on a stencil thickness\n\nof 127mm (.005inch).\n\nCustomers should place a note on the circuit board fabrication drawing not to alter the center solder mask defined pad.\n\nPublication IPC-7351 is recommended for alternate designs.\n\nLaser cutting apertures with trapezoidal walls and also rounding corners will offer better paste release.\n\ncontact their board assembly site for stencil design recommendations.\n\nCustomers should\nExample stencil design based on a 50% volumetric\n\nmetal load solder paste. Refer to IPC-7525 for other stencil recommendations.\n\n4 Texas\nINSTRUMENTS\n\nwww.ti.com\n",
+   "ocr": true
+  },
+  {
+   "page": 25,
+   "first_line": "MECHANICAL DATA",
+   "chars": 616
+  },
+  {
+   "page": 26,
+   "text": "LAND PATTERN DATA\n\nDGK (S\u2014PDSO-G8)\n\nPLASTIC SMALL OUTLINE PACKAGE\n\nExample Board Layout\n\n|\n|\n| (5) 7\n|\n|\n|\nPKG H\n\u00abTT (4,4)\n|\n|\n[ 1 H 4|\u2014-\u2014-\u2014-\u2014\n7 \\ 1\n! NSE |\n| PKG\n} \u00a2\n7\n| Example\n, Non Soldermask Defined Pad\n> ae\n\nExample\nSolder Mask Opening\n\nV [= (0,45) - (See Note E)\n\n(1,45)\n\n| |r Geometry\n\n(See Note C)\n\n| 1\n\nIF (0,05) /\nN All Around ,\n~ WA\n~LL\n\nExample Stencil Openings\nBased on a stencil thickness\nof 127mm (.005inch).\n\n(See Note D)\n\n8X(0,45) =| kK, |-- (0.65) TYP.\n\nell\n8X(1,45)\na\n\nlid\n|\n|\n|\n|\n\nme)\neA --\nro)\n\n4221236/A 11/13\n\nNOTES:\n\nRefer to IPC\u20147525 for other stencil recommendations.\n\nA. All linear dimensions are in millimeters.\n\nB. This drawing is subject to change without notice.\n\nC. Publication IPC\u20147351 is recommended for alternate designs.\n\nD. Laser cutting apertures with trapezoidal walls and also rounding corners will offer better paste release. Customers should\ncontact their board assembly site for stencil design recommendations.\n\nE.\n\nCustomers should contact their board fabrication site for solder mask tolerances between and around signal pads.\n\n43 Texas\nINSTRUMENTS\n\nwww.ti.com\n\n",
+   "ocr": true
+  },
+  {
+   "page": 27,
+   "text": "MECHANICAL DATA\n\nDRB (S\u2014PVSON\u2014NB8) PLASTIC SMALL OUTLINE NO-\u2014LEAD\n\nl\u00a2 3,15 \u00bb\n2,85 (Al\n\nPIN 1 INDEX AREA |\nTOP AND BOTTOM\n\n[ 0,20 REF.\n\n\u00a2 SEATING PLANE\n\n0,00\n\nSIZE AND SHAPE\nSHOWN ON SEPARATE SHEET\n\nLd\nAnan\n\nT\n8 5 0,37 ENE\n8X 05 |* [a0 @\n\nBottom View\n\n4203482-2/K 06/12\n\nNOTES: A. All linear dimensions are in millimeters. Dimensioning and tolerancing per ASME Y14.5M\u20141994.\n\nB. This drawing is subject to change without notice.\n\nC. Small Outline No\u2014Lead (SON) package configuration.\n\nD. The package thermal pad must be soldered to the board for thermal and mechanical performance.\nE.\n\nSee the additional figure in the Product Data Sheet for details regarding the exposed thermal pad features and dimensions.\n\n45 Texas\nINSTRUMENTS\n\nwww.ti.com\n",
+   "ocr": true
+  },
+  {
+   "page": 28,
+   "text": "THERMAL PAD MECHANICAL DATA\n\nDRB_ (S\u2014PVSON-N8) PLASTIC SMALL OUTLINE NO-LEAD\nTHERMAL INFORMATION\n\nThis package incorporates an exposed thermal pad that is designed to be attached directly to an external\nheatsink. The thermal pad must be soldered directly to the printed circuit board (PCB). After soldering, the\n\nPCB can be used as a heatsink. In addition, through the use of thermal vias, the thermal pad can be attached\ndirectly to the appropriate copper plane shown in the electrical schematic for the device, or alternatively, can be\nattached to a special heatsink structure designed into the PCB. This design optimizes the heat transfer from the\nintegrated circuit (IC).\n\nFor information on the Quad Flatpack No\u2014Lead (QFN) package and its advantages, refer to Application Report,\nQFN/SON PCB Attachment, Texas Instruments Literature No. SLUA271. This document is available at www.ti.com.\n\nThe exposed thermal pad dimensions for this package are shown in the following illustration.\n\nPIN 1 ORIENTATION FEATURE MAY VARY\u2014 | U U U) U)\n\nExposed Thermal Pad\n| |\n\n1,65+0,10 +\n\n|\n\naoe\n\nIt\u2014 2,40+0,10 \u2014>\n\nBottom View\n\nExposed Thermal Pad Dimensions\n4206340-3/P 07/14\n\nNOTE: All linear dimensions are in millimeters\n\n43 Texas\nINSTRUMENTS\n\nwww.ti.com\n",
+   "ocr": true
+  },
+  {
+   "page": 29,
+   "text": "LAND PATTERN DATA\n\nDRB (S\u2014PVSON\u2014N8)\n\nPLASTIC SMALL OUTLINE NO\u2014LEAD\n\nExample Board Layout Example Stencil Design\n0,125mm Stencil Thickness\n(Note E)\n\u2014| |+\u20146x0,65 03\u2014-| -- \u2014+| [60,65\nNote 0 +444 +4 a 7 oe) ty U + 7\n\\E\u2014 2,40 \u2014\u2014\u2014s] , \u2014=b 4x1,0 -$=\u2014\nO 1,65 2,95 2,95\nO O | 0,25 J 4x0,65\nSON N { | Fe 9.25\n/ \\\nL- - - - -\u2014-y- - 0,8 +--++- - ----\u2014-\u2014-\u2014- tf\n\\ j N\nWw\u201d NS i\n| N\ni NN 66% Printed Solder Coverage by Area\ni NS\ni \\\ni Example _~\ni Non Solder Mask Defined Pad \\ Center Pad Layout\nj a _ (Note D)\ni \u2014\ni _~ NY\nj \u2018N 5x90,3\ny RO175 Example\n/ Solder Mask Opening \u00a9\ni \\ Note F. { 0,5\n! \\ 1.0 \u00a9\n| \u2019 ra ae \\\n\\ +] 0,07 / Note C jt\n\\ { a around / O \u00a9\n\\ 0,35 / 0,75 ~~\nNS 4 15 \u2014=|\nSe a\n4207048-3/L 07/14\n\nNOTES: A.\n\n[08\n\nAll linear dimensions are in millimeters.\nThis drawing is subject to change without notice.\nPublication IPC\u20147351 is recommended for alternate designs.\nThis package is designed to be soldered to a thermal pad on the board. Refer to Application Note, QFN\nPackages, Texas Instruments Literature No. SLUA271, and also the Product Data Sheets\n\n. These documents are available at\n\nfor specific thermal information, via requirements, and recommended board layout.\nCustomers should\n\nwww.ticom <http: //www.ticom>.\nLaser cutting apertures with trapezoidal walls and also rounding corners will offer better paste release.\nRefer to IPC 7525 for stencil design considerations.\n\nE. \u2018\ncontact their board assembly site for stencil design recommendations.\nF. Customers should contact their board fabrication site for solder mask tolerances\n5 Texas\nINSTRUMENTS\n\nwww.ti.com\n",
+   "ocr": true
+  },
+  {
+   "page": 30,
+   "first_line": "MECHANICAL DATA",
+   "chars": 507
+  },
+  {
+   "page": 31,
+   "text": "LAND PATTERN DATA\n\nPLASTIC SMALL OUTLINE\n\nD (R-PDSO-G8)\nExample Board Layout Stenflote yes\n(Note C)\n\u2014=| -*\u20148x0,55\n\u2014=| p= 6x1,27\n| [~\u20146\" ,27\nee 6x1.50 TTPO\n5,40 5,40\naN\nrete EHH\n| N27\ni\n|\n|\nj Example\n1 Non Soldermask Defined Pad Example\nPad Geometry\n(See Note C)\nH i Example\n| 1 _ Solder Mask Opening\n\\ j (See Note E)\n0,07 !\n, All Around /\n\\, A\n\\ L\nee - =-\n4211283-2/E 08/12\nNOTES: A. All linear dimensions are in millimeters.\nB. This drawing is subject to change without notice.\nC. Publication IPC\u20147351 is recommended for alternate designs.\nD. Laser cutting apertures with trapezoidal walls and also rounding corners will offer better paste release. Customers should\ncontact their board assembly site for stencil design recommendations. Refer to IPC-7525 for other stencil recommendations.\nE. Customers should contact their board fabrication site for solder mask tolerances between and around signal pads.\n\nWB Texas\nINSTRUMENTS\n\nwww.ti.com\n",
+   "ocr": true
+  },
+  {
+   "page": 32,
+   "text": "IMPORTANT NOTICE\nTexas Instruments Incorporated and its subsidiaries (TI) reserve the right to make corrections, enhancements, improvements and other\nchanges to its semiconductor products and services per JESD46, latest issue, and to discontinue any product or service per JESD48, latest\nissue. Buyers should obtain the latest relevant information before placing orders and should verify that such information is current and\ncomplete. All semiconductor products (also referred to herein as \u201ccomponents\u201d) are sold subject to TI\u2019s terms and conditions of sale\nsupplied at the time of order acknowledgment.\nTI warrants performance of its components to the specifications applicable at the time of sale, in accordance with the warranty in TI\u2019s terms\nand conditions of sale of semiconductor products. Testing and other quality control techniques are used to the extent TI deems necessary\nto support this warranty. Except where mandated by applicable law, testing of all parameters of each component is not necessarily\nperformed.\nTI assumes no liability for applications assistance or the design of Buyers\u2019products. Buyers are responsible for their products and\napplications using TI components. To minimize the risks associated with Buyers\u2019products and applications, Buyers should provide\nadequate design and operating safeguards.\nTI does not warrant or represent that any license, either express or implied, is granted under any patent right, copyright, mask work right, or\nother intellectual property right relating to any combination, machine, or process in which TI components or services are used. Information\npublished by TI regarding third-party products or services does not constitute a license to use such products or services or a warranty or\nendorsement thereof. Use of such information may require a license from a third party under the patents or other intellectual property of the\nthird party, or a license from TI under the patents or other intellectual property of TI.\nReproduction of significant portions of TI information in TI data books or data sheets is permissible only if reproduction is without alteration\nand is accompanied by all associated warranties, conditions, limitations, and notices. TI is not responsible or liable for such altered\ndocumentation. Information of third parties may be subject to additional restrictions.\nResale of TI components or services with statements different from or beyond the parameters stated by TI for that component or service\nvoids all express and any implied warranties for the associated TI component or service and is an unfair and deceptive business practice.\nTI is not responsible or liable for any such statements.\nBuyer acknowledges and agrees that it is solely responsible for compliance with all legal, regulatory and safety-related requirements\nconcerning its products, and any use of TI components in its applications, notwithstanding any applications-related information or support\nthat may be provided by TI. Buyer represents and agrees that it has all the necessary expertise to create and implement safeguards which\nanticipate dangerous consequences of failures, monitor failures and their consequences, lessen the likelihood of failures that might cause\nharm and take appropriate remedial actions. Buyer will fully indemnify TI and its representatives against any damages arising out of the use\nof any TI components in safety-critical applications.\nIn some cases, TI components may be promoted specifically to facilitate safety-related applications. With such components, TI\u2019s goal is to\nhelp enable customers to design and create their own end-product solutions that meet applicable functional safety standards and\nrequirements. Nonetheless, such components are subject to these terms.\nNo TI components are authorized for use in FDA Class III (or similar life-critical medical equipment) unless authorized officers of the parties\nhave executed a special agreement specifically governing such use.\nOnly those TI components which TI has specifically designated as military grade or \u201cenhanced plastic\u201d are designed and intended for use in\nmilitary/aerospace applications or environments. Buyer acknowledges and agrees that any military or aerospace use of TI components\nwhich have not been so designated is solely at the Buyer's risk, and that Buyer is solely responsible for compliance with all legal and\nregulatory requirements in connection with such use.\nTI has specifically designated certain components as meeting ISO/TS16949 requirements, mainly for automotive use. In any case of use of\nnon-designated products, TI will not be responsible for any failure to meet ISO/TS16949.\nProducts Applications\nAudio www.ti.com/audio Automotive and Transportation www.ti.com/automotive\nAmplifiers amplifier.ti.com Communications and Telecom www.ti.com/communications\nData Converters dataconverter.ti.com Computers and Peripherals www.ti.com/computers\nDLP\u00ae Products www.dlp.com Consumer Electronics www.ti.com/consumer-apps\nDSP dsp.ti.com Energy and Lighting www.ti.com/energy\nClocks and Timers www.ti.com/clocks Industrial www.ti.com/industrial\nInterface interface.ti.com Medical www.ti.com/medical\nLogic logic.ti.com Security www.ti.com/security\nPower Mgmt power.ti.com Space, Avionics and Defense www.ti.com/space-avionics-defense\nMicrocontrollers microcontroller.ti.com Video and Imaging www.ti.com/video\nRFID www.ti-rfid.com\nOMAP Applications Processors www.ti.com/omap TI E2E Community e2e.ti.com\nWireless Connectivity www.ti.com/wirelessconnectivity\nMailing Address: Texas Instruments, Post Office Box 655303, Dallas, Texas 75265\nCopyright \u00a9 2014, Texas Instruments Incorporated"
+  }
+ ],
+ "schema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hwde datasheet extraction",
+  "type": "object",
+  "required": [
+   "mpn",
+   "pinout"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "mpn": {
+    "type": "string",
+    "minLength": 1
+   },
+   "lcsc": {
+    "type": "string"
+   },
+   "package": {
+    "type": "string"
+   },
+   "description": {
+    "type": "string"
+   },
+   "operating_temp_c": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "minItems": 2,
+    "maxItems": 2
+   },
+   "operating_temp_source": {
+    "type": "string"
+   },
+   "output_voltage": {
+    "type": "number",
+    "exclusiveMinimum": 0
+   },
+   "pinout": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pin",
+      "name",
+      "type"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1
+      },
+      "type": {
+       "type": "string",
+       "enum": [
+        "power_in",
+        "power_out",
+        "ground",
+        "input",
+        "output",
+        "bidirectional",
+        "passive",
+        "analog",
+        "clock",
+        "nc",
+        "open_collector",
+        "tristate",
+        "unspecified"
+       ]
+      },
+      "notes": {
+       "type": "string"
+      },
+      "self_driven": {
+       "type": "boolean"
+      },
+      "internal_v": {
+       "type": "number"
+      },
+      "supply": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "decoupling": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "value": {
+       "type": "string",
+       "minLength": 1
+      },
+      "placement": {
+       "type": "string"
+      },
+      "notes": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "land_pattern": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "pad_count"
+    ],
+    "properties": {
+     "package": {
+      "type": "string"
+     },
+     "pad_count": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "pitch_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "pitches_mm": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "pads",
+        "pitch_mm"
+       ],
+       "properties": {
+        "pads": {
+         "oneOf": [
+          {
+           "type": "string",
+           "minLength": 1
+          },
+          {
+           "type": "array",
+           "minItems": 2,
+           "items": {
+            "type": "string"
+           }
+          }
+         ]
+        },
+        "pitch_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      }
+     },
+     "pads": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "number",
+        "at_mm"
+       ],
+       "properties": {
+        "number": {
+         "type": "string",
+         "minLength": 1
+        },
+        "at_mm": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "size_mm": {
+         "type": "array",
+         "items": {
+          "oneOf": [
+           {
+            "type": "number",
+            "minimum": 0
+           },
+           {
+            "type": "array",
+            "items": {
+             "type": "number",
+             "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "source": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "pads_source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     },
+     "numbering": {
+      "enum": [
+       "ccw_top"
+      ]
+     },
+     "pad_size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "row_spacing_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "gap_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_length_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_width_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "drill_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "annulus_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "courtyard_excess_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "courtyard_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "wire_entry_local": {
+      "type": "string",
+      "enum": [
+       "+X",
+       "-X",
+       "+Y",
+       "-Y"
+      ],
+      "description": "connector wire/cable entry direction in footprint-local coords (KiCad y down)"
+     },
+     "pin1": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]{0,7}$",
+      "description": "pad or ball name that is pin 1 (default '1'; 'A1' on a ball grid, even when that ball is depopulated). A name, not a description: put where pin 1 is in notes"
+     },
+     "notes": {
+      "type": "string"
+     }
+    }
+   },
+   "exposed_pad": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "present": {
+      "type": "boolean"
+     },
+     "connect_to": {
+      "type": "string"
+     },
+     "thermal_vias": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     }
+    },
+    "required": [
+     "present"
+    ]
+   },
+   "mechanical": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "pins": {
+      "type": "array",
+      "description": "THT leads: which pads they go through and their cross-section",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "pads": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "pad numbers (default: every numbered plated hole)"
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "the drawing's recommended finished hole"
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "entry": {
+      "type": "object",
+      "description": "a horizontal connector's mating end, read by check_mating for its mouth direction (#952)",
+      "additionalProperties": false,
+      "required": [
+       "contacts_at"
+      ],
+      "properties": {
+       "contacts_at": {
+        "enum": [
+         "back",
+         "mouth"
+        ],
+        "description": "which end of the housing the contact tails (the signal pads) are at, from the drawing: back (most connectors) or mouth (Molex 104031 inner-lead microSD, many push-push card sockets)"
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "posts": {
+      "type": "array",
+      "description": "locating posts / bosses / snap pegs that need their own (usually unplated) holes",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "count"
+       ],
+       "properties": {
+        "count": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "overhang_mm"
+      ],
+      "description": "where the drawing puts the PCB edge",
+      "properties": {
+       "overhang_mm": {
+        "type": "number",
+        "description": "how far the body's front stands past the PCB edge line (negative: set back behind it)"
+       },
+       "tol_mm": {
+        "type": "number",
+        "minimum": 0
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     }
+    }
+   },
+   "layout_notes": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "abs_max": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "param",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "param": {
+       "type": "string"
+      },
+      "value": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "unit": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_ratings": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "voltage",
+        "current",
+        "power"
+       ]
+      },
+      "level": {
+       "type": "string",
+       "enum": [
+        "abs_max",
+        "recommended"
+       ]
+      },
+      "min": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "max": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "ref": {
+       "type": "string"
+      },
+      "source": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_requirements": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "id",
+      "pin",
+      "to",
+      "kinds",
+      "source"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "minLength": 1
+      },
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "to": {
+       "type": "string",
+       "minLength": 1
+      },
+      "kinds": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string",
+        "enum": [
+         "C",
+         "L",
+         "R"
+        ]
+       }
+      },
+      "value": {
+       "type": "string"
+      },
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      },
+      "when": {
+       "type": "string",
+       "enum": [
+        "connected"
+       ]
+      },
+      "source": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "source_pdf": {
+    "type": "string"
+   },
+   "layout_implications": {
+    "type": "object"
+   }
+  }
+ },
+ "template": {
+  "mpn": "",
+  "lcsc": "",
+  "package": "",
+  "pinout": [
+   {
+    "pin": "1",
+    "name": "",
+    "type": "unspecified"
+   }
+  ],
+  "decoupling": [],
+  "pin_requirements": [],
+  "land_pattern": {
+   "pad_count": 0
+  },
+  "layout_notes": [],
+  "abs_max": []
+ },
+ "note": "Fill the template from text_by_page and the PDF pages, then re-run with --validate. Pages without schema-relevant keywords are stubs {page, first_line, chars} - read those PDF pages directly if needed, or re-run with --full-text. If text_chars is ~0 the PDF is image-only; read the rendered pages directly (--render DIR writes them as PNGs, OCR'd when tesseract is installed). Read the mechanical drawing into `mechanical` (pin and post cross-sections, where the PCB edge falls) for check_connector_fit, and for a side-entry connector which end the contact tails are at (mechanical.entry.contacts_at) for check_mating.",
+ "rendered": {
+  "renderer": "/usr/bin/pdftoppm",
+  "ocr": "/usr/bin/tesseract",
+  "dir": "parts/C38732.pages",
+  "rendered": [
+   {
+    "page": 14,
+    "why": "drawing",
+    "png": "parts/C38732.pages/page-015.png"
+   },
+   {
+    "page": 21,
+    "why": "image_only",
+    "png": "parts/C38732.pages/page-022.png",
+    "ocr_chars": 467
+   },
+   {
+    "page": 22,
+    "why": "image_only",
+    "png": "parts/C38732.pages/page-023.png",
+    "ocr_chars": 965
+   },
+   {
+    "page": 23,
+    "why": "image_only",
+    "png": "parts/C38732.pages/page-024.png",
+    "ocr_chars": 514
+   },
+   {
+    "page": 24,
+    "why": "image_only",
+    "png": "parts/C38732.pages/page-025.png",
+    "ocr_chars": 849
+   },
+   {
+    "page": 25,
+    "why": "image_only",
+    "png": "parts/C38732.pages/page-026.png",
+    "ocr_chars": 616
+   },
+   {
+    "page": 26,
+    "why": "image_only",
+    "png": "parts/C38732.pages/page-027.png",
+    "ocr_chars": 1108
+   },
+   {
+    "page": 27,
+    "why": "image_only",
+    "png": "parts/C38732.pages/page-028.png",
+    "ocr_chars": 741
+   },
+   {
+    "page": 28,
+    "why": "image_only",
+    "png": "parts/C38732.pages/page-029.png",
+    "ocr_chars": 1245
+   },
+   {
+    "page": 29,
+    "why": "image_only",
+    "png": "parts/C38732.pages/page-030.png",
+    "ocr_chars": 1565
+   },
+   {
+    "page": 30,
+    "why": "image_only",
+    "png": "parts/C38732.pages/page-031.png",
+    "ocr_chars": 507
+   },
+   {
+    "page": 31,
+    "why": "image_only",
+    "png": "parts/C38732.pages/page-032.png",
+    "ocr_chars": 940
+   }
+  ],
+  "pages": [
+   {
+    "page": 14,
+    "why": "drawing",
+    "words": [
+     "mechanical drawing",
+     "physical dimension",
+     "hole",
+     "dimension",
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 16,
+    "why": "keyword",
+    "words": [
+     "drawing"
+    ],
+    "render": false
+   },
+   {
+    "page": 17,
+    "why": "keyword",
+    "words": [
+     "drawing"
+    ],
+    "render": false
+   },
+   {
+    "page": 19,
+    "why": "keyword",
+    "words": [
+     "dimension",
+     "drawing"
+    ],
+    "render": false
+   },
+   {
+    "page": 20,
+    "why": "keyword",
+    "words": [
+     "dimension",
+     "drawing"
+    ],
+    "render": false
+   },
+   {
+    "page": 21,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 22,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 23,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 24,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 25,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 26,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 27,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 28,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 29,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 30,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 31,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   }
+  ],
+  "note": "Rendered the 1 page naming a land pattern or a package drawing; listed, not rendered, the 4 pages with only a general word (panel, hole, dimension, mounting, drawing, footprint): --render-all renders those too. --part OPA2333AIDR: no drawing page names it, so none was dropped; try the package code the drawing pages use (TI's DBV0005A, say)."
+ }
+}

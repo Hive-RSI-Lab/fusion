@@ -1,0 +1,64 @@
+* r553_por: +5V_A undervoltage reset. R553/R554 divide +5V_A into the U509
+*   TPS3106 SENSE input; its open-drain RSTSENSE (tied with RSTVDD) pulls
+*   /safety/POR_OK_N low, which clears the U508 latch.
+* source netlist: kicad/coil-driver.net (sim_run --fragment, refs as below)
+*   R553 100k +5V_A-/safety/POR_SENSE; R554 15k POR_SENSE-GND
+*   U509 TPS3106K33: SENSE=POR_SENSE, RSTSENSE=RSTVDD=/safety/POR_OK_N, VDD=+3V3,
+*     MR not connected, GND=GND
+*   R552 10k +3V3-/safety/POR_OK_N; POR_OK_N also to U508 CLR (boundary 5 pF)
+*     and D503 K2 (diode-AND into TRIP_BUS, not modelled: covered with D502 in
+*     u502/u503 benches, same part and bus)
+* rename map (sim_run --fragment): +3V3 -> P3V3, +5V_A -> P5V_A,
+*   /safety/X -> N_SAFETY_X, GND -> 0
+* covers: R553 R554 U509 R552
+* design intent (ledger design/calcs.d/safety.yaml):
+*   safety-tps-sense-ok: at the lowest good +5V_A, 4.825 V (old LP2985-50 floor; TPS70950 min 4.89 V, SBVS186G p.6),
+*     SENSE must be at least 0.595 V = VIT-(S) 0.58 V max + VHYS 15 mV typ, so
+*     POR_OK releases.
+*   safety-tps-sense-trip: by +5V_A = 3.75 V SENSE must be under VIT-(S) min
+*     0.50 V, so the latch is held tripped before the thresholds lose accuracy.
+*   Brief targets: trip by 3.77 V, release by 4.64 V.
+* stimulus: +5V_A 5.0 V, down to 3.5 V from 0.5 to 2 ms, held, back to 5.0 V
+*   from 2.5 to 4 ms (1 V/ms; the TPS3106 SENSE comparator delay is microseconds,
+*   so trip voltages read under 1 mV late).
+* model provenance: generic, agent-authored, no vendor model.
+*   TPS3106 SENSE comparator: falling threshold VIT-(S) = 0.54 V +/- 0.04 V
+*     (0.50-0.58 V over -40..125 C, TI SBVS044 as quoted in the ledger), rising
+*     threshold VIT- + VHYS, VHYS 15 mV typ (no min/max given: fixed here,
+*     UNVERIFIED). Decision tanh gain 2e3, 1 us state lag; open drain 100 ohm.
+*   The reset delay time after release (tD) is NOT modelled: this bench reads
+*     thresholds, not timing (UNVERIFIED).
+* tolerance sidecar: wca over R553/R554/R552 1 % and the VIT- spread.
+.options reltol=1e-4
+* VIT- spread rides on vit_k centred on 100 with tol 0.01: k=99..101 -> 0.50..0.58 V
+.param vit_k=100 tol_vit_k=0.01
+.param vhys=15m
+
+.subckt tps3106s sense out gnd params: vit=0.54 vhys=15m
+Csn sense gnd 2p
+Bdec sraw gnd V={0.5+0.5*tanh(2e3*(V(sense)-vit-vhys*(1-V(s))))}
+Rs sraw s 1k
+Cs s gnd 1n
+Bout out gnd I={(0.5+0.5*tanh(20*(0.5-V(s))))*V(out,gnd)/100}
+.ends
+
+VP3 P3V3 0 DC 3.3
+VP5 P5V_A 0 PWL(0 5.0 0.5m 5.0 2m 3.5 2.5m 3.5 4m 5.0 4.5m 5.0)
+
+R553 P5V_A N_SAFETY_POR_SENSE 100k ; 1%
+R554 N_SAFETY_POR_SENSE 0 15k ; 1%
+XU509 N_SAFETY_POR_SENSE N_SAFETY_POR_OK_N 0 tps3106s vit={0.54+(vit_k-100)*0.04} vhys={vhys}
+R552 P3V3 N_SAFETY_POR_OK_N 10k ; 1%
+Cclr N_SAFETY_POR_OK_N 0 5p
+
+.tran 1u 4.5m 0 1u
+
+* +5V_A where POR_OK_N falls (trip) and rises again (release)
+.meas tran por_trip_v FIND v(p5v_a) WHEN v(n_safety_por_ok_n)=1.65 FALL=1
+.meas tran por_rel_v FIND v(p5v_a) WHEN v(n_safety_por_ok_n)=1.65 RISE=1
+.meas tran por_hyst_mv param='(por_rel_v-por_trip_v)*1000'
+.meas tran sense_4825_v FIND v(n_safety_por_sense) WHEN v(p5v_a)=4.825 RISE=1
+.meas tran sense_3750_v FIND v(n_safety_por_sense) WHEN v(p5v_a)=3.75 FALL=1
+.meas tran ok_hi_v FIND v(n_safety_por_ok_n) AT=0.4m
+.meas tran ok_lo_v FIND v(n_safety_por_ok_n) AT=2.4m
+.end

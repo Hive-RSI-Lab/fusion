@@ -1,0 +1,236 @@
+{
+  "mpn": "74LVC1G123DP",
+  "lcsc": "C513291",
+  "package": "TSSOP8 (Nexperia SOT505-2), body 3 x 3 mm, 0.65 mm pitch, 1.1 mm max height",
+  "description": "Single retriggerable monostable multivibrator, Schmitt-trigger inputs, REXT/CEXT timing, direct reset, 5.5 V tolerant inputs, IOFF, 1.65-5.5 V",
+  "operating_temp_c": [
+    -40,
+    125
+  ],
+  "operating_temp_source": "Nexperia 74LVC1G123 Rev. 8 (14 Aug 2023) p.5 Table 6: Tamb -40 to +125 C",
+  "source_pdf": "parts/datasheets/C513291.pdf",
+  "pinout": [
+    {
+      "pin": "1",
+      "name": "/A",
+      "type": "input",
+      "notes": "negative-edge triggered input (A overbar, Table 3); B must be HIGH and /CLR HIGH to trigger (Table 4)"
+    },
+    {
+      "pin": "2",
+      "name": "B",
+      "type": "input",
+      "notes": "positive-edge triggered input; /A must be LOW and /CLR HIGH to trigger (Table 4)"
+    },
+    {
+      "pin": "3",
+      "name": "/CLR",
+      "type": "input",
+      "notes": "direct reset LOW (Q=L, inhibits triggering) and positive-edge triggered input with /A LOW, B HIGH (Table 3, 4)"
+    },
+    {
+      "pin": "4",
+      "name": "GND",
+      "type": "ground",
+      "notes": "ground (0 V)"
+    },
+    {
+      "pin": "5",
+      "name": "Q",
+      "type": "output",
+      "notes": "active HIGH output pulse"
+    },
+    {
+      "pin": "6",
+      "name": "CEXT",
+      "type": "passive",
+      "notes": "external capacitor connection (Fig 10: CEXT between pin 6 and pin 7)"
+    },
+    {
+      "pin": "7",
+      "name": "REXT/CEXT",
+      "type": "analog",
+      "notes": "external resistor and capacitor connection (Fig 10: REXT from VCC to pin 7)"
+    },
+    {
+      "pin": "8",
+      "name": "VCC",
+      "type": "power_in",
+      "notes": "supply 1.65-5.5 V"
+    }
+  ],
+  "pin_requirements": [
+    {
+      "id": "REXT",
+      "pin": "REXT/CEXT",
+      "to": "VCC",
+      "kinds": [
+        "R"
+      ],
+      "min": 1000,
+      "source": "Nexperia 74LVC1G123 Rev. 8 (14 Aug 2023) p.13 Fig 10 timing component connections: REXT from VCC to REXT/CEXT (pin 7); p.10 Table 9 Rext min 1 kohm at VCC >= 3.0 V (5 kohm at VCC = 2.0 V)"
+    },
+    {
+      "id": "CEXT",
+      "pin": "CEXT",
+      "to": "REXT/CEXT",
+      "kinds": [
+        "C"
+      ],
+      "source": "Nexperia 74LVC1G123 Rev. 8 (14 Aug 2023) p.13 Fig 10 timing component connections: CEXT between CEXT (pin 6) and REXT/CEXT (pin 7); Table 9 gives no Cext min/max"
+    }
+  ],
+  "land_pattern": {
+    "package": "SOT505-2",
+    "pad_count": 8,
+    "pitch_mm": 0.65,
+    "pin1": "1",
+    "notes": "datasheet gives only the package outline (p.17 Fig 18), no recommended footprint: pitch is outline e = 0.65; pad size, row spacing and courtyard not stated. Outline: D 2.9-3.1, E 2.9-3.1, HE 3.9-4.1, bp 0.22-0.38, Lp 0.33-0.47, L 0.5, A 1.1 max"
+  },
+  "exposed_pad": {
+    "present": false
+  },
+  "layout_notes": [
+    "Datasheet has no layout or decoupling section",
+    "Timing: tW = K x REXT x CEXT (ns, kohm, pF), valid for CEXT > 10 nF; K = 1 (Table 9 note 3); Fig 16 typical K vs CEXT (REXT 10k, 25 C) reads about 1.0 at CEXT 1 uF for VCC 1.8-5.0 V (graph read, typical only)",
+    "Spec point REXT 10k / CEXT 0.1 uF: tW typ 1.0 ms, max 1.05 ms, VCC 1.65-5.5 V, -40 to +125 C (Table 9); no spec point above 0.1 uF",
+    "Rext min 1 kohm at VCC >= 3.0 V, 5 kohm at VCC = 2.0 V; no Cext limit stated (Table 9)",
+    "Retriggerable: each valid trigger restarts tW; trtrig typ 10 ms at CEXT 100 uF / REXT 1k, VCC 3.0-3.6 V (Table 9, Fig 15)",
+    "Input transition rate max 1 ms/V (Table 6); Schmitt inputs, VH typ 183 mV at VCC 3.0-3.6 V (Table 8)",
+    "Inputs 5.5 V tolerant; IOFF partial power-down; power-on-reset on outputs (sec 1, 2)",
+    "Active ICC (REXT/CEXT = 0.5 VCC) max 240 uA at VCC 3 V (Table 7)"
+  ],
+  "abs_max": [
+    {
+      "param": "VCC supply voltage",
+      "value": "-0.5~6.5",
+      "unit": "V"
+    },
+    {
+      "param": "VI input voltage (/A, B, /CLR)",
+      "value": "-0.5~6.5",
+      "unit": "V"
+    },
+    {
+      "param": "IIK input clamping current, VI < 0 V",
+      "value": -50,
+      "unit": "mA"
+    },
+    {
+      "param": "VO output voltage (Q), active mode",
+      "value": "-0.5~VCC+0.5",
+      "unit": "V"
+    },
+    {
+      "param": "VO output voltage (Q), power-down VCC = 0 V",
+      "value": "-0.5~6.5",
+      "unit": "V"
+    },
+    {
+      "param": "IOK output clamping current",
+      "value": 50,
+      "unit": "mA"
+    },
+    {
+      "param": "IO output current, VO = 0 V to VCC",
+      "value": 50,
+      "unit": "mA"
+    },
+    {
+      "param": "ICC supply current",
+      "value": 100,
+      "unit": "mA"
+    },
+    {
+      "param": "IGND ground current",
+      "value": -100,
+      "unit": "mA"
+    },
+    {
+      "param": "Ptot total power dissipation (TSSOP8 derates 4.6 mW/K above 96 C)",
+      "value": 250,
+      "unit": "mW"
+    },
+    {
+      "param": "Tstg storage temperature",
+      "value": "-65~150",
+      "unit": "C"
+    }
+  ],
+  "pin_ratings": [
+    {
+      "pins": [
+        "VCC"
+      ],
+      "kind": "voltage",
+      "level": "abs_max",
+      "min": -0.5,
+      "max": 6.5,
+      "source": "Nexperia 74LVC1G123 Rev. 8 (14 Aug 2023) p.4 Table 5: VCC -0.5 to +6.5 V"
+    },
+    {
+      "pins": [
+        "VCC"
+      ],
+      "kind": "voltage",
+      "level": "recommended",
+      "min": 1.65,
+      "max": 5.5,
+      "source": "Nexperia 74LVC1G123 Rev. 8 (14 Aug 2023) p.5 Table 6: VCC 1.65 to 5.5 V"
+    },
+    {
+      "pins": [
+        "/A",
+        "B",
+        "/CLR"
+      ],
+      "kind": "voltage",
+      "level": "abs_max",
+      "min": -0.5,
+      "max": 6.5,
+      "source": "Nexperia 74LVC1G123 Rev. 8 (14 Aug 2023) p.4 Table 5: VI input voltage -0.5 to +6.5 V"
+    },
+    {
+      "pins": [
+        "/A",
+        "B",
+        "/CLR"
+      ],
+      "kind": "voltage",
+      "level": "recommended",
+      "min": 0,
+      "max": 5.5,
+      "source": "Nexperia 74LVC1G123 Rev. 8 (14 Aug 2023) p.5 Table 6: VI input voltage 0 to 5.5 V"
+    },
+    {
+      "pins": [
+        "Q"
+      ],
+      "kind": "voltage",
+      "level": "abs_max",
+      "min": -0.5,
+      "max": "VCC+0.5",
+      "source": "Nexperia 74LVC1G123 Rev. 8 (14 Aug 2023) p.4 Table 5: VO active mode -0.5 to VCC + 0.5 V"
+    },
+    {
+      "pins": [
+        "Q"
+      ],
+      "kind": "voltage",
+      "level": "recommended",
+      "min": 0,
+      "max": "VCC",
+      "source": "Nexperia 74LVC1G123 Rev. 8 (14 Aug 2023) p.5 Table 6: VO active mode 0 to VCC"
+    },
+    {
+      "pins": [
+        "Q"
+      ],
+      "kind": "current",
+      "level": "abs_max",
+      "min": -0.05,
+      "max": 0.05,
+      "source": "Nexperia 74LVC1G123 Rev. 8 (14 Aug 2023) p.4 Table 5: IO +-50 mA"
+    }
+  ]
+}

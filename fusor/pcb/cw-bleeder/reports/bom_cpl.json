@@ -1,0 +1,332 @@
+{
+ "script": "bom_cpl",
+ "status": "pass",
+ "board": "cw-bleeder.kicad_pcb",
+ "n_parts": 10,
+ "n_placed": 10,
+ "bom": "fab/BOM.csv",
+ "bom_full": "fab/BOM-full.csv",
+ "cpl": "fab/CPL.csv",
+ "prebuy": "fab/prebuy.csv",
+ "build_qty": 6,
+ "distributor_boms": {
+  "digikey": "fab/cw-bleeder_BOM_digikey.csv",
+  "mouser": "fab/cw-bleeder_BOM_mouser.csv",
+  "cost": "fab/cw-bleeder_BOM_cost.json",
+  "boards": 1,
+  "lines": 1,
+  "priced": {
+   "digikey": true,
+   "mouser": false
+  },
+  "missing_mpn": [],
+  "warnings": [
+   "mouser: prices not looked up (no HWDE_MOUSER_API_KEY)"
+  ]
+ },
+ "stock": {
+  "status": "pass",
+  "boards": 6,
+  "checked_at": "2026-12-14T23:05:00+00:00",
+  "counts": {
+   "ok": 1
+  },
+  "rows": [
+   {
+    "lcsc": "C2073729",
+    "need": 60,
+    "mpn": "CRHV2512AF100MFKE5",
+    "value": "100M 3kV",
+    "checked_at": "2026-12-14T23:04:58+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C2073729",
+     "model": "CRHV2512AF100MFKE5",
+     "brand": "Vishay Intertech",
+     "library": "extended",
+     "stock": 901,
+     "can_sell": 888,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 100M\u03a9 1W 3kV Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 2512 Chip Resistor - Surface Mount ROHS",
+     "package": "2512"
+    },
+    "lcsc_record": {
+     "code": "C2073729",
+     "model": "CRHV2512AF100MFKE5",
+     "brand": "VISHAY",
+     "stock": 901
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN CRHV2512AF100MFKE5 vs JLC model CRHV2512AF100MFKE5"
+    },
+    "available": 888,
+    "status": "ok",
+    "why": "888 available at JLC, need 60; BOM MPN CRHV2512AF100MFKE5 vs JLC model CRHV2512AF100MFKE5",
+    "refs": [
+     "R1",
+     "R2",
+     "R3",
+     "R4",
+     "R5",
+     "R6",
+     "R7",
+     "R8",
+     "R9",
+     "R10"
+    ],
+    "comment": "100M 3kV"
+   }
+  ],
+  "blocking": [],
+  "global_sourcing": [],
+  "ledger": "~/projects/fusion/fusor/pcb/cw-bleeder/ledger.json"
+ },
+ "bom_rows": [
+  {
+   "Comment": "100M 3kV",
+   "Designator": "R1,R2,R3,R4,R5,R6,R7,R8,R9,R10",
+   "Footprint": "R2512",
+   "LCSC": "C2073729"
+  }
+ ],
+ "prebuy_rows": [],
+ "bom_full_rows": [
+  {
+   "Comment": "100M 3kV",
+   "Designator": "R1,R2,R3,R4,R5,R6,R7,R8,R9,R10",
+   "Qty Per Board": "10",
+   "Footprint": "R2512",
+   "MPN": "CRHV2512AF100MFKE5",
+   "LCSC": "C2073729",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "",
+   "Designator": "H1,H2",
+   "Qty Per Board": "2",
+   "Footprint": "",
+   "MPN": "",
+   "LCSC": "",
+   "Assembly Class": "board_feature",
+   "Instructions": "Realised in copper - nothing to buy or place."
+  }
+ ],
+ "cpl_rows": [
+  {
+   "Designator": "R1",
+   "Mid X": "28.2000",
+   "Mid Y": "-14.0000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R2",
+   "Mid X": "28.2000",
+   "Mid Y": "-23.0000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R3",
+   "Mid X": "28.2000",
+   "Mid Y": "-32.0000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R4",
+   "Mid X": "28.2000",
+   "Mid Y": "-41.0000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R5",
+   "Mid X": "28.2000",
+   "Mid Y": "-50.0000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R6",
+   "Mid X": "54.2000",
+   "Mid Y": "-50.0000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R7",
+   "Mid X": "54.2000",
+   "Mid Y": "-41.0000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R8",
+   "Mid X": "54.2000",
+   "Mid Y": "-32.0000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R9",
+   "Mid X": "54.2000",
+   "Mid Y": "-23.0000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R10",
+   "Mid X": "54.2000",
+   "Mid Y": "-14.0000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  }
+ ],
+ "assembly_classes": {
+  "H1": "board_feature",
+  "H2": "board_feature",
+  "R1": "smt_placed",
+  "R2": "smt_placed",
+  "R3": "smt_placed",
+  "R4": "smt_placed",
+  "R5": "smt_placed",
+  "R6": "smt_placed",
+  "R7": "smt_placed",
+  "R8": "smt_placed",
+  "R9": "smt_placed",
+  "R10": "smt_placed"
+ },
+ "class_counts": {
+  "smt_placed": 10,
+  "board_feature": 2
+ },
+ "not_placed": [],
+ "rotation_audit": [
+  {
+   "ref": "R1",
+   "package": "R2512",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R2",
+   "package": "R2512",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R3",
+   "package": "R2512",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R4",
+   "package": "R2512",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R5",
+   "package": "R2512",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R6",
+   "package": "R2512",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R7",
+   "package": "R2512",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R8",
+   "package": "R2512",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R9",
+   "package": "R2512",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R10",
+   "package": "R2512",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  }
+ ],
+ "bottom_preview": null,
+ "n_rotation_corrections": 0,
+ "rotation_from_table": [],
+ "easyeda_cache": "parts/easyeda",
+ "model_fetch_failed": [],
+ "easyeda_rate_limited": null,
+ "missing_lcsc": [],
+ "missing_lcsc_unplaced": [
+  "H1",
+  "H2"
+ ],
+ "unsourced": [],
+ "off_lcsc": [],
+ "unplaced_smt": [],
+ "qty_mismatch": [],
+ "attr_mismatch": [],
+ "violations": [],
+ "bom_complete": true,
+ "castellated_pads": 0,
+ "castellated_refs": []
+}

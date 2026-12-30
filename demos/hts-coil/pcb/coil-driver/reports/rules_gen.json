@@ -1,0 +1,292 @@
+{
+  "script": "rules_gen",
+  "status": "pass",
+  "capability_class": "4layer_1oz",
+  "stackup": "JLC04161H-1080B",
+  "copper_oz": 1.0,
+  "material": "fr4",
+  "rule_count": 42,
+  "rule_names": [
+    "aiee_track_width_floor",
+    "aiee_clearance_floor",
+    "aiee_via_drill_floor",
+    "aiee_via_diameter_floor",
+    "aiee_annular_floor",
+    "aiee_edge_clearance_floor",
+    "aiee_hole_to_hole_floor",
+    "aiee_silk_width_floor",
+    "aiee_fpwaive_hole_clearance_USB_C_SMD_MC_311D",
+    "aiee_fpwaive_hole_clearance_USB_C_GCT_USB4105",
+    "aiee_fpwaive_hole_clearance_USB_C_SMD_TYPE_C_16PIN_2MD_073",
+    "aiee_pwr_width_VBUS",
+    "aiee_pwr_width_3V3",
+    "aiee_pwr_width_12V",
+    "aiee_pwr_width_12V_A",
+    "aiee_pwr_width_5V_A",
+    "aiee_pwr_width_3V3_A",
+    "aiee_pwr_width_HEAT_P",
+    "aiee_pwr_width_power_BST_SW",
+    "aiee_pwr_width_power_LDO5_IN",
+    "aiee_pwr_neck_VBUS_C102",
+    "aiee_pwr_neck_VBUS_C103",
+    "aiee_pwr_neck_VBUS_C104",
+    "aiee_pwr_neck_VBUS_C107",
+    "aiee_pwr_neck_VBUS_F601",
+    "aiee_pwr_neck_VBUS_J101",
+    "aiee_pwr_neck_VBUS_U101",
+    "aiee_pwr_neck_VBUS_U102",
+    "aiee_pwr_neck_VBUS_U103",
+    "aiee_pwr_neck_power_BST_SW_U103",
+    "aiee_sw_novia_power_BST_SW",
+    "aiee_sw_layer_power_BST_SW",
+    "aiee_sw_away_power_BST_SW_U301",
+    "aiee_sw_away_power_BST_SW_U302",
+    "aiee_sw_away_power_BST_SW_U303",
+    "aiee_sw_away_power_BST_SW_U304",
+    "aiee_sw_away_power_BST_SW_U305",
+    "aiee_sw_away_power_BST_SW_U306",
+    "aiee_sw_away_power_BST_SW_J601",
+    "aiee_sw_away_power_BST_SW_J602",
+    "aiee_diff_gap_USB",
+    "aiee_diff_outer_only_USB"
+  ],
+  "renamed_rules": [],
+  "kept_rules": [],
+  "power": [
+    {
+      "net": "VBUS",
+      "current_a": 2.5,
+      "dt_c": 10.0,
+      "min_width_mm": 1.45,
+      "netclass": "Pwr_1p45mm",
+      "class_width_mm": 1.45
+    },
+    {
+      "net": "+3V3",
+      "current_a": 0.6,
+      "dt_c": 10.0,
+      "plane_fed": true,
+      "tap_current_a": 0.5,
+      "trunk_width_mm": 0.3,
+      "plane_declared": true,
+      "min_width_mm": 0.25,
+      "netclass": "Pwr_0p25mm",
+      "class_width_mm": 0.25
+    },
+    {
+      "net": "+12V",
+      "current_a": 0.4,
+      "dt_c": 10.0,
+      "min_width_mm": 0.2,
+      "netclass": "Default",
+      "class_width_mm": 0.2
+    },
+    {
+      "net": "+12V_A",
+      "current_a": 0.01,
+      "dt_c": 10.0,
+      "min_width_mm": 0.005,
+      "netclass": "Default",
+      "class_width_mm": 0.2
+    },
+    {
+      "net": "+5V_A",
+      "current_a": 0.05,
+      "dt_c": 10.0,
+      "min_width_mm": 0.025,
+      "netclass": "Default",
+      "class_width_mm": 0.2
+    },
+    {
+      "net": "+3V3_A",
+      "current_a": 0.02,
+      "dt_c": 10.0,
+      "min_width_mm": 0.01,
+      "netclass": "Default",
+      "class_width_mm": 0.2
+    },
+    {
+      "net": "HEAT_P",
+      "current_a": 1.5,
+      "dt_c": 10.0,
+      "min_width_mm": 0.8,
+      "netclass": "Pwr_0p8mm",
+      "class_width_mm": 0.8
+    },
+    {
+      "net": "/power/BST_SW",
+      "current_a": 1.4,
+      "dt_c": 10.0,
+      "declared_min_width_mm": 0.5,
+      "min_width_mm": 0.74,
+      "netclass": "Pwr_0p74mm",
+      "class_width_mm": 0.74
+    },
+    {
+      "net": "/power/LDO5_IN",
+      "current_a": 0.05,
+      "dt_c": 10.0,
+      "min_width_mm": 0.025,
+      "netclass": "Default",
+      "class_width_mm": 0.2
+    }
+  ],
+  "diff_pairs": [
+    {
+      "pair": [
+        "/USB_DP",
+        "/USB_DN"
+      ],
+      "impedance_ohm": 90,
+      "width_mm": 0.3888,
+      "gap_mm": 0.2444
+    }
+  ],
+  "impedance": [],
+  "stripline_layers": {},
+  "hv_rules": [],
+  "footprint_waivers": [
+    {
+      "name": "aiee_fpwaive_hole_clearance_USB_C_SMD_MC_311D",
+      "footprint": "*:USB-C-SMD_MC-311D",
+      "min_mm": 0.18,
+      "issue": 813
+    },
+    {
+      "name": "aiee_fpwaive_hole_clearance_USB_C_GCT_USB4105",
+      "footprint": "*:USB_C_GCT_USB4105*",
+      "min_mm": 0.19,
+      "issue": null
+    },
+    {
+      "name": "aiee_fpwaive_hole_clearance_USB_C_SMD_TYPE_C_16PIN_2MD_073",
+      "footprint": "*:USB-C-SMD_TYPE-C-16PIN-2MD-073",
+      "min_mm": 0.18,
+      "issue": 813
+    }
+  ],
+  "isolation_rules": [],
+  "package_rules": [],
+  "necks": [
+    {
+      "net": "VBUS",
+      "ref": "C102",
+      "pad_short_mm": 0.8,
+      "neck_mm": 0.8,
+      "width_mm": 1.45,
+      "rule": "aiee_pwr_neck_VBUS_C102"
+    },
+    {
+      "net": "VBUS",
+      "ref": "C103",
+      "pad_short_mm": 0.8,
+      "neck_mm": 0.8,
+      "width_mm": 1.45,
+      "rule": "aiee_pwr_neck_VBUS_C103"
+    },
+    {
+      "net": "VBUS",
+      "ref": "C104",
+      "pad_short_mm": 0.8,
+      "neck_mm": 0.8,
+      "width_mm": 1.45,
+      "rule": "aiee_pwr_neck_VBUS_C104"
+    },
+    {
+      "net": "VBUS",
+      "ref": "C107",
+      "pad_short_mm": 0.8,
+      "neck_mm": 0.8,
+      "width_mm": 1.45,
+      "rule": "aiee_pwr_neck_VBUS_C107"
+    },
+    {
+      "net": "VBUS",
+      "ref": "F601",
+      "pad_short_mm": 1.19,
+      "neck_mm": 1.19,
+      "width_mm": 1.45,
+      "rule": "aiee_pwr_neck_VBUS_F601"
+    },
+    {
+      "net": "VBUS",
+      "ref": "J101",
+      "pad_short_mm": 0.55,
+      "neck_mm": 0.55,
+      "width_mm": 1.45,
+      "rule": "aiee_pwr_neck_VBUS_J101"
+    },
+    {
+      "net": "VBUS",
+      "ref": "U101",
+      "pad_short_mm": 0.98,
+      "neck_mm": 0.98,
+      "width_mm": 1.45,
+      "rule": "aiee_pwr_neck_VBUS_U101"
+    },
+    {
+      "net": "VBUS",
+      "ref": "U102",
+      "pad_short_mm": 0.532,
+      "neck_mm": 0.532,
+      "width_mm": 1.45,
+      "rule": "aiee_pwr_neck_VBUS_U102"
+    },
+    {
+      "net": "VBUS",
+      "ref": "U103",
+      "pad_short_mm": 0.532,
+      "neck_mm": 0.532,
+      "width_mm": 1.45,
+      "rule": "aiee_pwr_neck_VBUS_U103"
+    },
+    {
+      "net": "/power/BST_SW",
+      "ref": "U103",
+      "pad_short_mm": 0.532,
+      "neck_mm": 0.532,
+      "width_mm": 0.74,
+      "rule": "aiee_pwr_neck_power_BST_SW_U103"
+    }
+  ],
+  "sense_widths": [],
+  "switch_nodes": [
+    {
+      "net": "/power/BST_SW",
+      "ref": "U103",
+      "layer": "F.Cu",
+      "width_mm": 0.74,
+      "keep_away": [
+        "U301",
+        "U302",
+        "U303",
+        "U304",
+        "U305",
+        "U306",
+        "J601",
+        "J602"
+      ],
+      "keep_away_mm": 15.0
+    }
+  ],
+  "class_clearance_rules": [],
+  "zone_clearance_overridden": [],
+  "warnings": [],
+  "pcb": "kicad/coil-driver.kicad_pcb",
+  "classes": [
+    "Pwr_0p25mm",
+    "Pwr_0p74mm",
+    "Pwr_0p8mm",
+    "Pwr_1p45mm",
+    "Diff90"
+  ],
+  "class_clearances": {
+    "Pwr_0p25mm": 0.1016,
+    "Pwr_0p74mm": 0.1016,
+    "Pwr_0p8mm": 0.1016,
+    "Pwr_1p45mm": 0.1016,
+    "Diff90": 0.1016
+  },
+  "out_dru": "kicad/coil-driver.kicad_dru",
+  "pro": "kicad/coil-driver.kicad_pro"
+}

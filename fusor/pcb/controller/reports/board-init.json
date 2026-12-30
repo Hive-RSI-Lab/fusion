@@ -1,0 +1,3787 @@
+{
+  "script": "board_init",
+  "status": "violations",
+  "board": "kicad/controller.kicad_pcb",
+  "stackup": "JLC04161H-1080B",
+  "layers": 4,
+  "fab_profile": "4layer_1oz",
+  "copper_oz": 1.0,
+  "material": "fr4",
+  "vendor": "jlcpcb",
+  "fab_floors": {
+    "min_clearance": 0.1016,
+    "min_track_width": 0.1016,
+    "min_via_diameter": 0.45,
+    "min_through_hole_diameter": 0.2,
+    "min_via_annular_width": 0.1,
+    "min_hole_to_hole": 0.5,
+    "min_copper_edge_clearance": 0.3
+  },
+  "components": 190,
+  "nets": 139,
+  "outline_bbox": [
+    100.0,
+    100.0,
+    200.0,
+    180.0
+  ],
+  "mounting_holes": 4,
+  "mounting_hole_fp": "MountingHole:MountingHole_3.2mm_M3",
+  "mounting_hole_net": null,
+  "mounting_hole_inset": 3.0,
+  "mounting_holes_skipped": null,
+  "corner_radius": 1.0,
+  "outline_origin": [
+    100.0,
+    100.0
+  ],
+  "origin_source": "given",
+  "aux_origin": [
+    100.0,
+    180.0
+  ],
+  "cutouts": [],
+  "footprint_waivers": [],
+  "self_check": {
+    "drc": {
+      "total": 537,
+      "by_severity": {
+        "error": 475,
+        "warning": 62
+      },
+      "by_source": {
+        "drc": 112,
+        "unconnected": 425
+      }
+    },
+    "setup_violations": [
+      {
+        "check": "hole_clearance",
+        "severity": "error",
+        "pos": [
+          196.31,
+          101.805
+        ],
+        "layer": null,
+        "net": "/LOOP_MID",
+        "refs": [
+          "H2",
+          "J4"
+        ],
+        "msg": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "PTH pad 3 [/LOOP_MID] of J4",
+            "pos": [
+              196.31,
+              101.805
+            ],
+            "uuid": "de8caf5d-84be-4104-8e7f-0cea5e557bd5"
+          },
+          {
+            "msg": "NPTH pad of H2",
+            "pos": [
+              197.0,
+              103.0
+            ],
+            "uuid": "56e3223f-79e8-4df7-83af-dca589f89ac3"
+          }
+        ]
+      },
+      {
+        "check": "hole_clearance",
+        "severity": "error",
+        "pos": [
+          196.31,
+          101.805
+        ],
+        "layer": null,
+        "net": "/LOOP_MID",
+        "refs": [
+          "H2",
+          "J4"
+        ],
+        "msg": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "PTH pad 3 [/LOOP_MID] of J4",
+            "pos": [
+              196.31,
+              101.805
+            ],
+            "uuid": "de8caf5d-84be-4104-8e7f-0cea5e557bd5"
+          },
+          {
+            "msg": "NPTH pad of H2",
+            "pos": [
+              197.0,
+              103.0
+            ],
+            "uuid": "56e3223f-79e8-4df7-83af-dca589f89ac3"
+          }
+        ]
+      },
+      {
+        "check": "hole_clearance",
+        "severity": "error",
+        "pos": [
+          196.31,
+          101.805
+        ],
+        "layer": null,
+        "net": "/LOOP_MID",
+        "refs": [
+          "H2",
+          "J4"
+        ],
+        "msg": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "PTH pad 3 [/LOOP_MID] of J4",
+            "pos": [
+              196.31,
+              101.805
+            ],
+            "uuid": "de8caf5d-84be-4104-8e7f-0cea5e557bd5"
+          },
+          {
+            "msg": "NPTH pad of H2",
+            "pos": [
+              197.0,
+              103.0
+            ],
+            "uuid": "56e3223f-79e8-4df7-83af-dca589f89ac3"
+          }
+        ]
+      },
+      {
+        "check": "hole_clearance",
+        "severity": "error",
+        "pos": [
+          196.31,
+          101.805
+        ],
+        "layer": null,
+        "net": "/LOOP_MID",
+        "refs": [
+          "H2",
+          "J4"
+        ],
+        "msg": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "PTH pad 3 [/LOOP_MID] of J4",
+            "pos": [
+              196.31,
+              101.805
+            ],
+            "uuid": "de8caf5d-84be-4104-8e7f-0cea5e557bd5"
+          },
+          {
+            "msg": "NPTH pad of H2",
+            "pos": [
+              197.0,
+              103.0
+            ],
+            "uuid": "56e3223f-79e8-4df7-83af-dca589f89ac3"
+          }
+        ]
+      },
+      {
+        "check": "clearance",
+        "severity": "error",
+        "pos": [
+          129.71,
+          101.304999
+        ],
+        "layer": "F.Cu",
+        "net": "GND",
+        "refs": [
+          "J2"
+        ],
+        "msg": "Clearance violation ( clearance 0.2000 mm; actual 0.1002 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Pad A1B12 [GND] of J2 on F.Cu",
+            "pos": [
+              129.71,
+              101.304999
+            ],
+            "uuid": "b4323e41-3b3e-48d8-9862-8ff29d1f16e0"
+          },
+          {
+            "msg": "Pad A4B9 [/VBUS] of J2 on F.Cu",
+            "pos": [
+              130.51,
+              101.304999
+            ],
+            "uuid": "68849d38-1c3e-409f-8ea2-9965e60ae5a2"
+          }
+        ]
+      },
+      {
+        "check": "clearance",
+        "severity": "error",
+        "pos": [
+          130.51,
+          101.304999
+        ],
+        "layer": "F.Cu",
+        "net": "/VBUS",
+        "refs": [
+          "B8",
+          "J2"
+        ],
+        "msg": "Clearance violation ( clearance 0.2000 mm; actual 0.1499 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Pad A4B9 [/VBUS] of J2 on F.Cu",
+            "pos": [
+              130.51,
+              101.304999
+            ],
+            "uuid": "68849d38-1c3e-409f-8ea2-9965e60ae5a2"
+          },
+          {
+            "msg": "Pad B8 [unconnected-(J2-SBU2-PadB8)] of J2 on F.Cu",
+            "pos": [
+              131.16,
+              101.304999
+            ],
+            "uuid": "4e49c71f-61d9-43ac-9281-39dfea0e515b"
+          }
+        ]
+      },
+      {
+        "check": "clearance",
+        "severity": "error",
+        "pos": [
+          136.11,
+          101.304999
+        ],
+        "layer": "F.Cu",
+        "net": "GND",
+        "refs": [
+          "J2"
+        ],
+        "msg": "Clearance violation ( clearance 0.2000 mm; actual 0.1000 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Pad B1A12 [GND] of J2 on F.Cu",
+            "pos": [
+              136.11,
+              101.304999
+            ],
+            "uuid": "8ee2831d-5288-43a6-ad32-9de72da76aa0"
+          },
+          {
+            "msg": "Pad B4A9 [/VBUS] of J2 on F.Cu",
+            "pos": [
+              135.31,
+              101.304999
+            ],
+            "uuid": "cf0328e4-4f55-4e55-b72e-e5e2f4c1fe60"
+          }
+        ]
+      },
+      {
+        "check": "clearance",
+        "severity": "error",
+        "pos": [
+          135.31,
+          101.304999
+        ],
+        "layer": "F.Cu",
+        "net": "/VBUS",
+        "refs": [
+          "B5",
+          "J2"
+        ],
+        "msg": "Clearance violation ( clearance 0.2000 mm; actual 0.1498 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Pad B4A9 [/VBUS] of J2 on F.Cu",
+            "pos": [
+              135.31,
+              101.304999
+            ],
+            "uuid": "cf0328e4-4f55-4e55-b72e-e5e2f4c1fe60"
+          },
+          {
+            "msg": "Pad B5 [/CC2] of J2 on F.Cu",
+            "pos": [
+              134.66,
+              101.304999
+            ],
+            "uuid": "57a60f59-9e7d-450a-95da-68e906ba9441"
+          }
+        ]
+      },
+      {
+        "check": "hole_clearance",
+        "severity": "error",
+        "pos": [
+          101.66,
+          103.824999
+        ],
+        "layer": null,
+        "net": "GND",
+        "refs": [
+          "H1"
+        ],
+        "msg": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "PTH pad 1 [GND] of H1",
+            "pos": [
+              101.66,
+              103.824999
+            ],
+            "uuid": "6593bbe6-b1b8-4d8b-8731-7fd7a6b3445e"
+          },
+          {
+            "msg": "NPTH pad of H1",
+            "pos": [
+              103.0,
+              103.0
+            ],
+            "uuid": "3c131bef-da1d-427a-bc34-b9401bccf45f"
+          }
+        ]
+      },
+      {
+        "check": "hole_clearance",
+        "severity": "error",
+        "pos": [
+          101.66,
+          103.824999
+        ],
+        "layer": null,
+        "net": "GND",
+        "refs": [
+          "H1"
+        ],
+        "msg": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "PTH pad 1 [GND] of H1",
+            "pos": [
+              101.66,
+              103.824999
+            ],
+            "uuid": "6593bbe6-b1b8-4d8b-8731-7fd7a6b3445e"
+          },
+          {
+            "msg": "NPTH pad of H1",
+            "pos": [
+              103.0,
+              103.0
+            ],
+            "uuid": "3c131bef-da1d-427a-bc34-b9401bccf45f"
+          }
+        ]
+      },
+      {
+        "check": "hole_clearance",
+        "severity": "error",
+        "pos": [
+          101.66,
+          103.824999
+        ],
+        "layer": null,
+        "net": "GND",
+        "refs": [
+          "H1"
+        ],
+        "msg": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "PTH pad 1 [GND] of H1",
+            "pos": [
+              101.66,
+              103.824999
+            ],
+            "uuid": "6593bbe6-b1b8-4d8b-8731-7fd7a6b3445e"
+          },
+          {
+            "msg": "NPTH pad of H1",
+            "pos": [
+              103.0,
+              103.0
+            ],
+            "uuid": "3c131bef-da1d-427a-bc34-b9401bccf45f"
+          }
+        ]
+      },
+      {
+        "check": "hole_clearance",
+        "severity": "error",
+        "pos": [
+          101.66,
+          103.824999
+        ],
+        "layer": null,
+        "net": "GND",
+        "refs": [
+          "H1"
+        ],
+        "msg": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "PTH pad 1 [GND] of H1",
+            "pos": [
+              101.66,
+              103.824999
+            ],
+            "uuid": "6593bbe6-b1b8-4d8b-8731-7fd7a6b3445e"
+          },
+          {
+            "msg": "NPTH pad of H1",
+            "pos": [
+              103.0,
+              103.0
+            ],
+            "uuid": "3c131bef-da1d-427a-bc34-b9401bccf45f"
+          }
+        ]
+      },
+      {
+        "check": "courtyards_overlap",
+        "severity": "error",
+        "pos": [
+          101.66,
+          103.824999
+        ],
+        "layer": null,
+        "net": null,
+        "refs": [
+          "H1"
+        ],
+        "msg": "Courtyards overlap",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Footprint H1",
+            "pos": [
+              101.66,
+              103.824999
+            ],
+            "uuid": "3e868ddc-f823-421c-9e22-507af382276d"
+          },
+          {
+            "msg": "Footprint H1",
+            "pos": [
+              103.0,
+              103.0
+            ],
+            "uuid": "7a1f49b2-b47c-460a-9ce2-d92da9d052c6"
+          }
+        ]
+      },
+      {
+        "check": "npth_inside_courtyard",
+        "severity": "error",
+        "pos": [
+          103.0,
+          103.0
+        ],
+        "layer": null,
+        "net": null,
+        "refs": [
+          "H1"
+        ],
+        "msg": "NPTH inside courtyard",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "NPTH pad of H1",
+            "pos": [
+              103.0,
+              103.0
+            ],
+            "uuid": "3c131bef-da1d-427a-bc34-b9401bccf45f"
+          },
+          {
+            "msg": "Footprint H1",
+            "pos": [
+              101.66,
+              103.824999
+            ],
+            "uuid": "3e868ddc-f823-421c-9e22-507af382276d"
+          }
+        ]
+      },
+      {
+        "check": "pth_inside_courtyard",
+        "severity": "error",
+        "pos": [
+          101.66,
+          103.824999
+        ],
+        "layer": null,
+        "net": "GND",
+        "refs": [
+          "H1"
+        ],
+        "msg": "PTH inside courtyard",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "PTH pad 1 [GND] of H1",
+            "pos": [
+              101.66,
+              103.824999
+            ],
+            "uuid": "6593bbe6-b1b8-4d8b-8731-7fd7a6b3445e"
+          },
+          {
+            "msg": "Footprint H1",
+            "pos": [
+              103.0,
+              103.0
+            ],
+            "uuid": "7a1f49b2-b47c-460a-9ce2-d92da9d052c6"
+          }
+        ]
+      },
+      {
+        "check": "courtyards_overlap",
+        "severity": "error",
+        "pos": [
+          103.529999,
+          180.505
+        ],
+        "layer": null,
+        "net": null,
+        "refs": [
+          "H4",
+          "R54"
+        ],
+        "msg": "Courtyards overlap",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Footprint R54",
+            "pos": [
+              103.529999,
+              180.505
+            ],
+            "uuid": "99abebbc-ced2-45a6-bd52-96ecf1c59679"
+          },
+          {
+            "msg": "Footprint H4",
+            "pos": [
+              103.0,
+              177.0
+            ],
+            "uuid": "f1dd59b4-7a04-463a-8bf4-81e254c06269"
+          }
+        ]
+      },
+      {
+        "check": "courtyards_overlap",
+        "severity": "error",
+        "pos": [
+          197.0,
+          103.0
+        ],
+        "layer": null,
+        "net": null,
+        "refs": [
+          "H2",
+          "J4"
+        ],
+        "msg": "Courtyards overlap",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Footprint H2",
+            "pos": [
+              197.0,
+              103.0
+            ],
+            "uuid": "a7589efb-975e-4248-a07d-d3b0c9aa0e88"
+          },
+          {
+            "msg": "Footprint J4",
+            "pos": [
+              193.77,
+              101.805
+            ],
+            "uuid": "fc1d632f-da87-42cc-884e-50e2e14a17fc"
+          }
+        ]
+      },
+      {
+        "check": "pth_inside_courtyard",
+        "severity": "error",
+        "pos": [
+          196.31,
+          101.805
+        ],
+        "layer": null,
+        "net": "/LOOP_MID",
+        "refs": [
+          "H2",
+          "J4"
+        ],
+        "msg": "PTH inside courtyard",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "PTH pad 3 [/LOOP_MID] of J4",
+            "pos": [
+              196.31,
+              101.805
+            ],
+            "uuid": "de8caf5d-84be-4104-8e7f-0cea5e557bd5"
+          },
+          {
+            "msg": "Footprint H2",
+            "pos": [
+              197.0,
+              103.0
+            ],
+            "uuid": "a7589efb-975e-4248-a07d-d3b0c9aa0e88"
+          }
+        ]
+      },
+      {
+        "check": "npth_inside_courtyard",
+        "severity": "error",
+        "pos": [
+          197.0,
+          103.0
+        ],
+        "layer": null,
+        "net": null,
+        "refs": [
+          "H2",
+          "J4"
+        ],
+        "msg": "NPTH inside courtyard",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "NPTH pad of H2",
+            "pos": [
+              197.0,
+              103.0
+            ],
+            "uuid": "56e3223f-79e8-4df7-83af-dca589f89ac3"
+          },
+          {
+            "msg": "Footprint J4",
+            "pos": [
+              193.77,
+              101.805
+            ],
+            "uuid": "fc1d632f-da87-42cc-884e-50e2e14a17fc"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": "/NEU_IN",
+        "refs": [
+          "R63"
+        ],
+        "msg": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0730 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Pad 1 [/NEU_IN] of R63 on F.Cu",
+            "pos": [
+              183.33,
+              180.505
+            ],
+            "uuid": "e26fa32a-9ce2-492f-bb10-bf5972df60e8"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": "/NEU_CL",
+        "refs": [
+          "R63"
+        ],
+        "msg": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0730 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Pad 2 [/NEU_CL] of R63 on F.Cu",
+            "pos": [
+              184.83,
+              180.505
+            ],
+            "uuid": "736abf76-2995-4b9b-bfd7-522641af4ea5"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": "/P2_MID",
+        "refs": [
+          "R62"
+        ],
+        "msg": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0730 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Pad 1 [/P2_MID] of R62 on F.Cu",
+            "pos": [
+              174.38,
+              180.505
+            ],
+            "uuid": "ba8b257e-d9d7-430b-b815-d6955ead07f9"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": "/VAC_P2",
+        "refs": [
+          "R62"
+        ],
+        "msg": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0730 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Pad 2 [/VAC_P2] of R62 on F.Cu",
+            "pos": [
+              175.88,
+              180.505
+            ],
+            "uuid": "e844186d-5f94-4548-a313-a88e37c16ccd"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": "/P1_MID",
+        "refs": [
+          "R58"
+        ],
+        "msg": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0730 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Pad 1 [/P1_MID] of R58 on F.Cu",
+            "pos": [
+              138.58,
+              180.505
+            ],
+            "uuid": "6e66cb50-d760-4a2a-be56-06998fd25f3a"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": "/VAC_P1",
+        "refs": [
+          "R58"
+        ],
+        "msg": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0730 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Pad 2 [/VAC_P1] of R58 on F.Cu",
+            "pos": [
+              140.08,
+              180.505
+            ],
+            "uuid": "6775ea35-97c3-4e0e-b6c0-a97609a4399d"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": "/P2_SIG",
+        "refs": [
+          "R60"
+        ],
+        "msg": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0730 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Pad 1 [/P2_SIG] of R60 on F.Cu",
+            "pos": [
+              156.48,
+              180.505
+            ],
+            "uuid": "f965ead8-420a-4c72-b4d6-10a89bc174c5"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": "/P2_MID",
+        "refs": [
+          "R60"
+        ],
+        "msg": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0730 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Pad 2 [/P2_MID] of R60 on F.Cu",
+            "pos": [
+              157.98,
+              180.505
+            ],
+            "uuid": "ae20bd24-43c9-47fb-96b5-4f85c126a4f2"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          101.0,
+          101.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": "GND",
+        "refs": [
+          "H1"
+        ],
+        "msg": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0766 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Arc on Edge.Cuts",
+            "pos": [
+              101.0,
+              101.0
+            ],
+            "uuid": "0ee7f225-04f9-4efe-96c2-55fb70b461a4"
+          },
+          {
+            "msg": "PTH pad 1 [GND] of H1",
+            "pos": [
+              101.66,
+              103.824999
+            ],
+            "uuid": "6593bbe6-b1b8-4d8b-8731-7fd7a6b3445e"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          100.0,
+          179.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": "GND",
+        "refs": [
+          "J7"
+        ],
+        "msg": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0000 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              100.0,
+              179.0
+            ],
+            "uuid": "1da9f437-bd03-4b08-bf42-b81f81757f81"
+          },
+          {
+            "msg": "PTH pad 2 [GND] of J7",
+            "pos": [
+              99.61,
+              120.395
+            ],
+            "uuid": "6578f745-7659-4136-97c3-f5f3d3c44e9e"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": "/WARN_G",
+        "refs": [
+          "R54"
+        ],
+        "msg": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0730 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Pad 1 [/WARN_G] of R54 on F.Cu",
+            "pos": [
+              102.779999,
+              180.505
+            ],
+            "uuid": "e46b5714-bae7-4d4b-97ff-6ba5dab5459b"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": "GND",
+        "refs": [
+          "R54"
+        ],
+        "msg": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0730 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Pad 2 [GND] of R54 on F.Cu",
+            "pos": [
+              104.279999,
+              180.505
+            ],
+            "uuid": "3d7a84c9-fcae-496e-a3c1-e78add292c57"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": "/P2_PWR",
+        "refs": [
+          "R59"
+        ],
+        "msg": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0730 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Pad 1 [/P2_PWR] of R59 on F.Cu",
+            "pos": [
+              147.53,
+              180.505
+            ],
+            "uuid": "28b93bb4-d3a1-4f37-817e-7d6c1fc7ac09"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": "/P2_SIG",
+        "refs": [
+          "R59"
+        ],
+        "msg": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0730 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Pad 2 [/P2_SIG] of R59 on F.Cu",
+            "pos": [
+              149.03,
+              180.505
+            ],
+            "uuid": "c284d7a0-3e56-4886-915d-cfce6c89e9bb"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": "/P1_SIG",
+        "refs": [
+          "R56"
+        ],
+        "msg": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0730 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Pad 1 [/P1_SIG] of R56 on F.Cu",
+            "pos": [
+              120.68,
+              180.505
+            ],
+            "uuid": "9930f1a0-e12d-4dd4-985e-2e1c9d358823"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": "/P1_MID",
+        "refs": [
+          "R56"
+        ],
+        "msg": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0730 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Pad 2 [/P1_MID] of R56 on F.Cu",
+            "pos": [
+              122.18,
+              180.505
+            ],
+            "uuid": "718dca65-10fc-4dc7-ac27-f4402d85da9f"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": "/P1_MID",
+        "refs": [
+          "R57"
+        ],
+        "msg": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0730 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Pad 1 [/P1_MID] of R57 on F.Cu",
+            "pos": [
+              129.63,
+              180.505
+            ],
+            "uuid": "e8f9e8bc-58cb-42cb-8c39-710013bae3b0"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": "GND",
+        "refs": [
+          "R57"
+        ],
+        "msg": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0730 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Pad 2 [GND] of R57 on F.Cu",
+            "pos": [
+              131.13,
+              180.505
+            ],
+            "uuid": "6c246668-8abf-4b6a-a93b-4148b6a60749"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": "/P2_MID",
+        "refs": [
+          "R61"
+        ],
+        "msg": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0730 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Pad 1 [/P2_MID] of R61 on F.Cu",
+            "pos": [
+              165.43,
+              180.505
+            ],
+            "uuid": "6aca7c79-225a-4a87-9f40-8ee2f5edc604"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": "GND",
+        "refs": [
+          "R61"
+        ],
+        "msg": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0730 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Pad 2 [GND] of R61 on F.Cu",
+            "pos": [
+              166.93,
+              180.505
+            ],
+            "uuid": "87004f6f-934d-4efb-839c-3dbbeff009d2"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": "/P1_PWR",
+        "refs": [
+          "R55"
+        ],
+        "msg": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0730 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Pad 1 [/P1_PWR] of R55 on F.Cu",
+            "pos": [
+              111.73,
+              180.505
+            ],
+            "uuid": "dcbe9bfc-4ac0-452c-ab76-5dd6364fe67c"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": "/P1_SIG",
+        "refs": [
+          "R55"
+        ],
+        "msg": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0730 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Pad 2 [/P1_SIG] of R55 on F.Cu",
+            "pos": [
+              113.23,
+              180.505
+            ],
+            "uuid": "ae270d13-8e4f-44d2-873e-540f6fafa31a"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          200.0,
+          101.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": "/LOOP_IN",
+        "refs": [
+          "J4"
+        ],
+        "msg": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.1400 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              200.0,
+              101.0
+            ],
+            "uuid": "64baedc7-5787-45b7-8275-cd044d9b80a5"
+          },
+          {
+            "msg": "PTH pad 4 [/LOOP_IN] of J4",
+            "pos": [
+              201.39,
+              101.805
+            ],
+            "uuid": "9855d380-8aae-42d6-9d28-68b20f34267b"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": "/NEU_CL",
+        "refs": [
+          "R64"
+        ],
+        "msg": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0730 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Pad 1 [/NEU_CL] of R64 on F.Cu",
+            "pos": [
+              192.28,
+              180.505
+            ],
+            "uuid": "05fba269-b07d-4dae-908d-2c894bad5091"
+          }
+        ]
+      },
+      {
+        "check": "copper_edge_clearance",
+        "severity": "error",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": "GND",
+        "refs": [
+          "R64"
+        ],
+        "msg": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0730 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Pad 2 [GND] of R64 on F.Cu",
+            "pos": [
+              193.78,
+              180.505
+            ],
+            "uuid": "02f813e6-8408-4204-889d-54a19f07bb27"
+          }
+        ]
+      },
+      {
+        "check": "hole_to_hole",
+        "severity": "error",
+        "pos": [
+          103.0,
+          103.0
+        ],
+        "layer": null,
+        "net": "GND",
+        "refs": [
+          "H1"
+        ],
+        "msg": "Drilled hole too close to other hole (board setup constraints min 0.5000 mm; actual 0.0000 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "NPTH pad of H1",
+            "pos": [
+              103.0,
+              103.0
+            ],
+            "uuid": "3c131bef-da1d-427a-bc34-b9401bccf45f"
+          },
+          {
+            "msg": "PTH pad 1 [GND] of H1",
+            "pos": [
+              101.66,
+              103.824999
+            ],
+            "uuid": "6593bbe6-b1b8-4d8b-8731-7fd7a6b3445e"
+          }
+        ]
+      },
+      {
+        "check": "hole_to_hole",
+        "severity": "error",
+        "pos": [
+          197.0,
+          103.0
+        ],
+        "layer": null,
+        "net": "/LOOP_MID",
+        "refs": [
+          "H2",
+          "J4"
+        ],
+        "msg": "Drilled hole too close to other hole (board setup constraints min 0.5000 mm; actual 0.0000 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "NPTH pad of H2",
+            "pos": [
+              197.0,
+              103.0
+            ],
+            "uuid": "56e3223f-79e8-4df7-83af-dca589f89ac3"
+          },
+          {
+            "msg": "PTH pad 3 [/LOOP_MID] of J4",
+            "pos": [
+              196.31,
+              101.805
+            ],
+            "uuid": "de8caf5d-84be-4104-8e7f-0cea5e557bd5"
+          }
+        ]
+      },
+      {
+        "check": "solder_mask_bridge",
+        "severity": "error",
+        "pos": [
+          103.0,
+          103.0
+        ],
+        "layer": null,
+        "net": "GND",
+        "refs": [
+          "H1"
+        ],
+        "msg": "Front solder mask aperture bridges items with different nets",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "NPTH pad of H1",
+            "pos": [
+              103.0,
+              103.0
+            ],
+            "uuid": "3c131bef-da1d-427a-bc34-b9401bccf45f"
+          },
+          {
+            "msg": "PTH pad 1 [GND] of H1",
+            "pos": [
+              101.66,
+              103.824999
+            ],
+            "uuid": "6593bbe6-b1b8-4d8b-8731-7fd7a6b3445e"
+          }
+        ]
+      },
+      {
+        "check": "solder_mask_bridge",
+        "severity": "error",
+        "pos": [
+          103.0,
+          103.0
+        ],
+        "layer": null,
+        "net": "GND",
+        "refs": [
+          "H1"
+        ],
+        "msg": "Rear solder mask aperture bridges items with different nets",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "NPTH pad of H1",
+            "pos": [
+              103.0,
+              103.0
+            ],
+            "uuid": "3c131bef-da1d-427a-bc34-b9401bccf45f"
+          },
+          {
+            "msg": "PTH pad 1 [GND] of H1",
+            "pos": [
+              101.66,
+              103.824999
+            ],
+            "uuid": "6593bbe6-b1b8-4d8b-8731-7fd7a6b3445e"
+          }
+        ]
+      },
+      {
+        "check": "solder_mask_bridge",
+        "severity": "error",
+        "pos": [
+          197.0,
+          103.0
+        ],
+        "layer": null,
+        "net": "/LOOP_MID",
+        "refs": [
+          "H2",
+          "J4"
+        ],
+        "msg": "Front solder mask aperture bridges items with different nets",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "NPTH pad of H2",
+            "pos": [
+              197.0,
+              103.0
+            ],
+            "uuid": "56e3223f-79e8-4df7-83af-dca589f89ac3"
+          },
+          {
+            "msg": "PTH pad 3 [/LOOP_MID] of J4",
+            "pos": [
+              196.31,
+              101.805
+            ],
+            "uuid": "de8caf5d-84be-4104-8e7f-0cea5e557bd5"
+          }
+        ]
+      },
+      {
+        "check": "solder_mask_bridge",
+        "severity": "error",
+        "pos": [
+          197.0,
+          103.0
+        ],
+        "layer": null,
+        "net": "/LOOP_MID",
+        "refs": [
+          "H2",
+          "J4"
+        ],
+        "msg": "Rear solder mask aperture bridges items with different nets",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "NPTH pad of H2",
+            "pos": [
+              197.0,
+              103.0
+            ],
+            "uuid": "56e3223f-79e8-4df7-83af-dca589f89ac3"
+          },
+          {
+            "msg": "PTH pad 3 [/LOOP_MID] of J4",
+            "pos": [
+              196.31,
+              101.805
+            ],
+            "uuid": "de8caf5d-84be-4104-8e7f-0cea5e557bd5"
+          }
+        ]
+      },
+      {
+        "check": "silk_overlap",
+        "severity": "warning",
+        "pos": [
+          101.66,
+          99.674999
+        ],
+        "layer": null,
+        "net": null,
+        "refs": [
+          "H1"
+        ],
+        "msg": "Silkscreen clearance",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Reference field of H1",
+            "pos": [
+              101.66,
+              99.674999
+            ],
+            "uuid": "16c48883-4b93-45cc-863b-7195bd329092"
+          },
+          {
+            "msg": "Reference field of H1",
+            "pos": [
+              103.0,
+              98.85
+            ],
+            "uuid": "ca6b9bed-c968-455d-b7e7-8e5211e28b25"
+          }
+        ]
+      },
+      {
+        "check": "silk_over_copper",
+        "severity": "warning",
+        "pos": [
+          111.37,
+          100.505
+        ],
+        "layer": "F.Silkscreen",
+        "net": "/VIN_RAW",
+        "refs": [
+          "J1"
+        ],
+        "msg": "Silkscreen clipped by solder mask",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment of J1 on F.Silkscreen",
+            "pos": [
+              111.37,
+              100.505
+            ],
+            "uuid": "f3ca72c2-6b4d-4d77-b579-0be555eed6db"
+          },
+          {
+            "msg": "PTH pad 1 [/VIN_RAW] of J1",
+            "pos": [
+              113.91,
+              101.675
+            ],
+            "uuid": "8e7cc543-5a3d-435d-a95c-52585b725362"
+          }
+        ]
+      },
+      {
+        "check": "silk_over_copper",
+        "severity": "warning",
+        "pos": [
+          114.62,
+          100.505
+        ],
+        "layer": "F.Silkscreen",
+        "net": "/VIN_RAW",
+        "refs": [
+          "J1"
+        ],
+        "msg": "Silkscreen clipped by solder mask",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment of J1 on F.Silkscreen",
+            "pos": [
+              114.62,
+              100.505
+            ],
+            "uuid": "ee10f0dc-41e8-4c6e-a04c-fe1d33ef89e6"
+          },
+          {
+            "msg": "PTH pad 1 [/VIN_RAW] of J1",
+            "pos": [
+              113.91,
+              101.675
+            ],
+            "uuid": "8e7cc543-5a3d-435d-a95c-52585b725362"
+          }
+        ]
+      },
+      {
+        "check": "silk_over_copper",
+        "severity": "warning",
+        "pos": [
+          114.62,
+          100.505
+        ],
+        "layer": "F.Silkscreen",
+        "net": "GND",
+        "refs": [
+          "J1"
+        ],
+        "msg": "Silkscreen clipped by solder mask",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment of J1 on F.Silkscreen",
+            "pos": [
+              114.62,
+              100.505
+            ],
+            "uuid": "ee10f0dc-41e8-4c6e-a04c-fe1d33ef89e6"
+          },
+          {
+            "msg": "PTH pad 2 [GND] of J1",
+            "pos": [
+              118.99,
+              101.675
+            ],
+            "uuid": "26371383-c9a0-4e31-b3ec-195301504ea3"
+          }
+        ]
+      },
+      {
+        "check": "silk_over_copper",
+        "severity": "warning",
+        "pos": [
+          121.53,
+          100.505
+        ],
+        "layer": "F.Silkscreen",
+        "net": "GND",
+        "refs": [
+          "J1"
+        ],
+        "msg": "Silkscreen clipped by solder mask",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment of J1 on F.Silkscreen",
+            "pos": [
+              121.53,
+              100.505
+            ],
+            "uuid": "c967fa75-5e5b-4028-9e56-fea04276ea54"
+          },
+          {
+            "msg": "PTH pad 2 [GND] of J1",
+            "pos": [
+              118.99,
+              101.675
+            ],
+            "uuid": "26371383-c9a0-4e31-b3ec-195301504ea3"
+          }
+        ]
+      },
+      {
+        "check": "silk_over_copper",
+        "severity": "warning",
+        "pos": [
+          165.21,
+          119.094999
+        ],
+        "layer": "F.Silkscreen",
+        "net": "+12V",
+        "refs": [
+          "J10"
+        ],
+        "msg": "Silkscreen clipped by solder mask",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment of J10 on F.Silkscreen",
+            "pos": [
+              165.21,
+              119.094999
+            ],
+            "uuid": "9ce51d2e-5bc4-4d9d-86c8-2770d8c65373"
+          },
+          {
+            "msg": "PTH pad 1 [+12V] of J10",
+            "pos": [
+              164.5,
+              120.264999
+            ],
+            "uuid": "429741f6-6af4-4851-b95e-957b34aad655"
+          }
+        ]
+      },
+      {
+        "check": "silk_over_copper",
+        "severity": "warning",
+        "pos": [
+          165.21,
+          119.094999
+        ],
+        "layer": "F.Silkscreen",
+        "net": "/VALVE_LS",
+        "refs": [
+          "J10"
+        ],
+        "msg": "Silkscreen clipped by solder mask",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment of J10 on F.Silkscreen",
+            "pos": [
+              165.21,
+              119.094999
+            ],
+            "uuid": "9ce51d2e-5bc4-4d9d-86c8-2770d8c65373"
+          },
+          {
+            "msg": "PTH pad 2 [/VALVE_LS] of J10",
+            "pos": [
+              169.58,
+              120.264999
+            ],
+            "uuid": "0ae7e2b4-65f3-4060-ae45-2a5a1ac9a4de"
+          }
+        ]
+      },
+      {
+        "check": "silk_over_copper",
+        "severity": "warning",
+        "pos": [
+          172.12,
+          119.094999
+        ],
+        "layer": "F.Silkscreen",
+        "net": "/VALVE_LS",
+        "refs": [
+          "J10"
+        ],
+        "msg": "Silkscreen clipped by solder mask",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment of J10 on F.Silkscreen",
+            "pos": [
+              172.12,
+              119.094999
+            ],
+            "uuid": "753819cb-1a5b-484a-b568-b1a6656a9679"
+          },
+          {
+            "msg": "PTH pad 2 [/VALVE_LS] of J10",
+            "pos": [
+              169.58,
+              120.264999
+            ],
+            "uuid": "0ae7e2b4-65f3-4060-ae45-2a5a1ac9a4de"
+          }
+        ]
+      },
+      {
+        "check": "silk_over_copper",
+        "severity": "warning",
+        "pos": [
+          161.96,
+          119.094999
+        ],
+        "layer": "F.Silkscreen",
+        "net": "+12V",
+        "refs": [
+          "J10"
+        ],
+        "msg": "Silkscreen clipped by solder mask",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment of J10 on F.Silkscreen",
+            "pos": [
+              161.96,
+              119.094999
+            ],
+            "uuid": "c3e25dcd-b275-4c70-bc73-c8ffa1f45c34"
+          },
+          {
+            "msg": "PTH pad 1 [+12V] of J10",
+            "pos": [
+              164.5,
+              120.264999
+            ],
+            "uuid": "429741f6-6af4-4851-b95e-957b34aad655"
+          }
+        ]
+      },
+      {
+        "check": "silk_over_copper",
+        "severity": "warning",
+        "pos": [
+          181.76,
+          119.094999
+        ],
+        "layer": "F.Silkscreen",
+        "net": "/PUMP_COM",
+        "refs": [
+          "J11"
+        ],
+        "msg": "Silkscreen clipped by solder mask",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment of J11 on F.Silkscreen",
+            "pos": [
+              181.76,
+              119.094999
+            ],
+            "uuid": "f965bfcb-0d6c-4f14-b269-e53a613e51b4"
+          },
+          {
+            "msg": "PTH pad 1 [/PUMP_COM] of J11",
+            "pos": [
+              181.05,
+              120.264999
+            ],
+            "uuid": "55a111ae-d7b7-480b-99a1-d208d8aa38a7"
+          }
+        ]
+      },
+      {
+        "check": "silk_over_copper",
+        "severity": "warning",
+        "pos": [
+          181.76,
+          119.094999
+        ],
+        "layer": "F.Silkscreen",
+        "net": "/PUMP_NO",
+        "refs": [
+          "J11"
+        ],
+        "msg": "Silkscreen clipped by solder mask",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment of J11 on F.Silkscreen",
+            "pos": [
+              181.76,
+              119.094999
+            ],
+            "uuid": "f965bfcb-0d6c-4f14-b269-e53a613e51b4"
+          },
+          {
+            "msg": "PTH pad 2 [/PUMP_NO] of J11",
+            "pos": [
+              186.13,
+              120.264999
+            ],
+            "uuid": "09dd740f-650d-4878-b8f4-226546a6bbc6"
+          }
+        ]
+      },
+      {
+        "check": "silk_over_copper",
+        "severity": "warning",
+        "pos": [
+          178.51,
+          119.094999
+        ],
+        "layer": "F.Silkscreen",
+        "net": "/PUMP_COM",
+        "refs": [
+          "J11"
+        ],
+        "msg": "Silkscreen clipped by solder mask",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment of J11 on F.Silkscreen",
+            "pos": [
+              178.51,
+              119.094999
+            ],
+            "uuid": "53e02a64-5467-42ca-8ac6-055de0bba5fd"
+          },
+          {
+            "msg": "PTH pad 1 [/PUMP_COM] of J11",
+            "pos": [
+              181.05,
+              120.264999
+            ],
+            "uuid": "55a111ae-d7b7-480b-99a1-d208d8aa38a7"
+          }
+        ]
+      },
+      {
+        "check": "silk_over_copper",
+        "severity": "warning",
+        "pos": [
+          188.67,
+          119.094999
+        ],
+        "layer": "F.Silkscreen",
+        "net": "/PUMP_NO",
+        "refs": [
+          "J11"
+        ],
+        "msg": "Silkscreen clipped by solder mask",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment of J11 on F.Silkscreen",
+            "pos": [
+              188.67,
+              119.094999
+            ],
+            "uuid": "5f740370-363a-474a-b62e-ea2b0593999f"
+          },
+          {
+            "msg": "PTH pad 2 [/PUMP_NO] of J11",
+            "pos": [
+              186.13,
+              120.264999
+            ],
+            "uuid": "09dd740f-650d-4878-b8f4-226546a6bbc6"
+          }
+        ]
+      },
+      {
+        "check": "silk_over_copper",
+        "severity": "warning",
+        "pos": [
+          195.06,
+          119.094999
+        ],
+        "layer": "F.Silkscreen",
+        "net": "/+24V_AUX",
+        "refs": [
+          "J12"
+        ],
+        "msg": "Silkscreen clipped by solder mask",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment of J12 on F.Silkscreen",
+            "pos": [
+              195.06,
+              119.094999
+            ],
+            "uuid": "3ebcd67a-69fe-40d5-861d-2e90fe913bdd"
+          },
+          {
+            "msg": "PTH pad 1 [/+24V_AUX] of J12",
+            "pos": [
+              197.6,
+              120.264999
+            ],
+            "uuid": "c0625336-d410-4d5e-b256-9967c8caca82"
+          }
+        ]
+      },
+      {
+        "check": "silk_over_copper",
+        "severity": "warning",
+        "pos": [
+          198.31,
+          119.094999
+        ],
+        "layer": "F.Silkscreen",
+        "net": "/+24V_AUX",
+        "refs": [
+          "J12"
+        ],
+        "msg": "Silkscreen clipped by solder mask",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment of J12 on F.Silkscreen",
+            "pos": [
+              198.31,
+              119.094999
+            ],
+            "uuid": "515f5193-d601-40aa-9081-e229298d8063"
+          },
+          {
+            "msg": "PTH pad 1 [/+24V_AUX] of J12",
+            "pos": [
+              197.6,
+              120.264999
+            ],
+            "uuid": "c0625336-d410-4d5e-b256-9967c8caca82"
+          }
+        ]
+      }
+    ],
+    "transient_silk": [
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R63"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Segment of R63 on F.Silkscreen",
+            "pos": [
+              182.69,
+              181.165
+            ],
+            "uuid": "24000920-bc8b-4bda-8495-76061fd47bb0"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R63"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Segment of R63 on F.Silkscreen",
+            "pos": [
+              185.47,
+              181.165
+            ],
+            "uuid": "00c7be6a-a751-4872-95ed-ccfd35b4c524"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R62"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Segment of R62 on F.Silkscreen",
+            "pos": [
+              173.74,
+              181.165
+            ],
+            "uuid": "8f97c4ce-21ed-402b-b4a0-5338676f9cee"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R62"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Segment of R62 on F.Silkscreen",
+            "pos": [
+              176.52,
+              181.165
+            ],
+            "uuid": "a839d670-6dd4-4d0d-a09e-89d89057a9c2"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R58"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Segment of R58 on F.Silkscreen",
+            "pos": [
+              137.94,
+              181.165
+            ],
+            "uuid": "caafef3f-d0f8-4881-b7a3-7f3767157c6b"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R58"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Segment of R58 on F.Silkscreen",
+            "pos": [
+              140.72,
+              181.165
+            ],
+            "uuid": "3380b7ed-8105-4b71-a12e-6e5e08dbbe93"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R60"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Segment of R60 on F.Silkscreen",
+            "pos": [
+              155.84,
+              181.165
+            ],
+            "uuid": "d39b0a4d-d1f1-4fbc-b993-0a3e5604d9ce"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R60"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Segment of R60 on F.Silkscreen",
+            "pos": [
+              158.62,
+              181.165
+            ],
+            "uuid": "40719e12-b9da-4c64-b2cb-8df5382cf916"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          101.0,
+          101.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "H1"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Arc on Edge.Cuts",
+            "pos": [
+              101.0,
+              101.0
+            ],
+            "uuid": "0ee7f225-04f9-4efe-96c2-55fb70b461a4"
+          },
+          {
+            "msg": "Reference field of H1",
+            "pos": [
+              101.66,
+              99.674999
+            ],
+            "uuid": "16c48883-4b93-45cc-863b-7195bd329092"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          100.0,
+          179.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "J7"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              100.0,
+              179.0
+            ],
+            "uuid": "1da9f437-bd03-4b08-bf42-b81f81757f81"
+          },
+          {
+            "msg": "Reference field of J7",
+            "pos": [
+              99.61,
+              118.27
+            ],
+            "uuid": "ae3d71c4-647e-4640-a9fd-47990bcb5142"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          100.0,
+          179.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "J7"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              100.0,
+              179.0
+            ],
+            "uuid": "1da9f437-bd03-4b08-bf42-b81f81757f81"
+          },
+          {
+            "msg": "Segment of J7 on F.Silkscreen",
+            "pos": [
+              91.99,
+              128.855
+            ],
+            "uuid": "0887311a-d46b-4455-bf3f-c3c207ed8965"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          100.0,
+          179.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "J7"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              100.0,
+              179.0
+            ],
+            "uuid": "1da9f437-bd03-4b08-bf42-b81f81757f81"
+          },
+          {
+            "msg": "Segment of J7 on F.Silkscreen",
+            "pos": [
+              91.99,
+              130.015
+            ],
+            "uuid": "7adcf81c-5c30-4027-8c90-97ad1ef08ed8"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          100.0,
+          179.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "J7"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              100.0,
+              179.0
+            ],
+            "uuid": "1da9f437-bd03-4b08-bf42-b81f81757f81"
+          },
+          {
+            "msg": "Segment of J7 on F.Silkscreen",
+            "pos": [
+              91.99,
+              131.295
+            ],
+            "uuid": "c82b971d-821c-44b9-b719-4566285b4f3d"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          100.0,
+          179.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "J7"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              100.0,
+              179.0
+            ],
+            "uuid": "1da9f437-bd03-4b08-bf42-b81f81757f81"
+          },
+          {
+            "msg": "Segment of J7 on F.Silkscreen",
+            "pos": [
+              99.21,
+              126.565
+            ],
+            "uuid": "08d7923b-2b5e-4237-bbba-f264fa6b535d"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          100.0,
+          179.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "J7"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              100.0,
+              179.0
+            ],
+            "uuid": "1da9f437-bd03-4b08-bf42-b81f81757f81"
+          },
+          {
+            "msg": "Segment of J7 on F.Silkscreen",
+            "pos": [
+              99.91,
+              126.565
+            ],
+            "uuid": "41edd909-91da-411f-a7c5-11ad0b17b36c"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          100.0,
+          179.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "J7"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              100.0,
+              179.0
+            ],
+            "uuid": "1da9f437-bd03-4b08-bf42-b81f81757f81"
+          },
+          {
+            "msg": "Segment of J7 on F.Silkscreen",
+            "pos": [
+              99.91,
+              128.795
+            ],
+            "uuid": "e5246d37-d5c2-4887-8b5c-7d9ca5abd971"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          101.0,
+          100.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "J1"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              101.0,
+              100.0
+            ],
+            "uuid": "cc6eff5b-ed53-4afc-a4f6-0a3c647b5808"
+          },
+          {
+            "msg": "Reference field of J1",
+            "pos": [
+              116.45,
+              99.6
+            ],
+            "uuid": "53251d9f-3cab-4737-b5ed-f35b51fea8c5"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          101.0,
+          100.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "J2"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              101.0,
+              100.0
+            ],
+            "uuid": "cc6eff5b-ed53-4afc-a4f6-0a3c647b5808"
+          },
+          {
+            "msg": "Reference field of J2",
+            "pos": [
+              132.91,
+              99.829999
+            ],
+            "uuid": "7e711ad2-43cf-4f93-8fd7-c1d6bb42cd11"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R54"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Segment of R54 on F.Silkscreen",
+            "pos": [
+              102.139999,
+              181.165
+            ],
+            "uuid": "a7d7c2c5-0186-4f75-b6ef-ed9038d98330"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R54"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Segment of R54 on F.Silkscreen",
+            "pos": [
+              104.919999,
+              181.165
+            ],
+            "uuid": "acfd2c88-4cad-4da3-a653-4ff2b8fabfad"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R59"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Segment of R59 on F.Silkscreen",
+            "pos": [
+              146.89,
+              181.165
+            ],
+            "uuid": "e6da2cee-75cb-4194-9e87-ae8fa5468f37"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R59"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Segment of R59 on F.Silkscreen",
+            "pos": [
+              149.67,
+              181.165
+            ],
+            "uuid": "48005f72-bcd8-408f-a0ba-54f887d5afc0"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R56"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Segment of R56 on F.Silkscreen",
+            "pos": [
+              120.04,
+              181.165
+            ],
+            "uuid": "3ac34d2c-83f1-4ade-8062-15c6a405fef8"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R56"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Segment of R56 on F.Silkscreen",
+            "pos": [
+              122.82,
+              181.165
+            ],
+            "uuid": "ddcd5619-e08a-48fc-80f1-eaa8627c0d2d"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          101.0,
+          100.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "J3"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              101.0,
+              100.0
+            ],
+            "uuid": "cc6eff5b-ed53-4afc-a4f6-0a3c647b5808"
+          },
+          {
+            "msg": "Reference field of J3",
+            "pos": [
+              160.77,
+              99.649999
+            ],
+            "uuid": "588dc430-1776-4614-84b2-4b53aab7958f"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          200.0,
+          101.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "J12"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              200.0,
+              101.0
+            ],
+            "uuid": "64baedc7-5787-45b7-8275-cd044d9b80a5"
+          },
+          {
+            "msg": "Reference field of J12",
+            "pos": [
+              200.14,
+              118.189999
+            ],
+            "uuid": "08985060-51d0-446d-9915-1ba4b09f22c7"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          200.0,
+          101.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "J12"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              200.0,
+              101.0
+            ],
+            "uuid": "64baedc7-5787-45b7-8275-cd044d9b80a5"
+          },
+          {
+            "msg": "Segment of J12 on F.Silkscreen",
+            "pos": [
+              195.06,
+              128.844999
+            ],
+            "uuid": "ad5e9a4b-3455-45ce-b6ad-c973a3334735"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          200.0,
+          101.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "J12"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              200.0,
+              101.0
+            ],
+            "uuid": "64baedc7-5787-45b7-8275-cd044d9b80a5"
+          },
+          {
+            "msg": "Segment of J12 on F.Silkscreen",
+            "pos": [
+              195.06,
+              130.014999
+            ],
+            "uuid": "94061e24-9708-421d-8f1d-c1af9daf12b0"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          200.0,
+          101.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "J12"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              200.0,
+              101.0
+            ],
+            "uuid": "64baedc7-5787-45b7-8275-cd044d9b80a5"
+          },
+          {
+            "msg": "Segment of J12 on F.Silkscreen",
+            "pos": [
+              195.06,
+              131.294999
+            ],
+            "uuid": "37a32aa5-42c2-4dfc-882a-88bb1fba4f6f"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          200.0,
+          101.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "J12"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              200.0,
+              101.0
+            ],
+            "uuid": "64baedc7-5787-45b7-8275-cd044d9b80a5"
+          },
+          {
+            "msg": "Segment of J12 on F.Silkscreen",
+            "pos": [
+              198.31,
+              119.094999
+            ],
+            "uuid": "515f5193-d601-40aa-9081-e229298d8063"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R57"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Segment of R57 on F.Silkscreen",
+            "pos": [
+              128.99,
+              181.165
+            ],
+            "uuid": "ce39d124-131f-4c6a-86f5-9eb02563f8ed"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R57"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Segment of R57 on F.Silkscreen",
+            "pos": [
+              131.77,
+              181.165
+            ],
+            "uuid": "0b132e60-16fd-4b66-84f5-234a9066d276"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R61"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Segment of R61 on F.Silkscreen",
+            "pos": [
+              164.79,
+              181.165
+            ],
+            "uuid": "6b82c45a-2a24-4e59-9390-41681f0a7462"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R61"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Segment of R61 on F.Silkscreen",
+            "pos": [
+              167.57,
+              181.165
+            ],
+            "uuid": "4b48276e-9af0-4942-8f1a-af06284a58f5"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R55"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Segment of R55 on F.Silkscreen",
+            "pos": [
+              111.09,
+              181.165
+            ],
+            "uuid": "9b18ee41-3888-4d79-bc9c-e8f07adf12b6"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R55"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Segment of R55 on F.Silkscreen",
+            "pos": [
+              113.87,
+              181.165
+            ],
+            "uuid": "f8547d63-054c-429a-81be-9c8d4cf3ae54"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          101.0,
+          100.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "J4"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              101.0,
+              100.0
+            ],
+            "uuid": "cc6eff5b-ed53-4afc-a4f6-0a3c647b5808"
+          },
+          {
+            "msg": "Reference field of J4",
+            "pos": [
+              193.77,
+              99.68
+            ],
+            "uuid": "4c8142df-abbb-412a-ae13-d47f3603626e"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          200.0,
+          101.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "J4"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              200.0,
+              101.0
+            ],
+            "uuid": "64baedc7-5787-45b7-8275-cd044d9b80a5"
+          },
+          {
+            "msg": "Segment of J4 on F.Silkscreen",
+            "pos": [
+              183.61,
+              110.265
+            ],
+            "uuid": "6715b10f-705e-4884-be8c-0f2592ae41e2"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          200.0,
+          101.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "J4"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              200.0,
+              101.0
+            ],
+            "uuid": "64baedc7-5787-45b7-8275-cd044d9b80a5"
+          },
+          {
+            "msg": "Segment of J4 on F.Silkscreen",
+            "pos": [
+              183.61,
+              111.425
+            ],
+            "uuid": "a21acadc-54e3-4203-8370-51c64a4e6e28"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          200.0,
+          101.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "J4"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              200.0,
+              101.0
+            ],
+            "uuid": "64baedc7-5787-45b7-8275-cd044d9b80a5"
+          },
+          {
+            "msg": "Segment of J4 on F.Silkscreen",
+            "pos": [
+              183.61,
+              112.705
+            ],
+            "uuid": "28fd8cc4-d69c-48ef-8d0e-5d3663e6f8ec"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          199.0,
+          101.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "J4"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Arc on Edge.Cuts",
+            "pos": [
+              199.0,
+              101.0
+            ],
+            "uuid": "3f919cca-3ad8-432c-a9d9-4050ee7c8931"
+          },
+          {
+            "msg": "Segment of J4 on F.Silkscreen",
+            "pos": [
+              197.02,
+              100.505
+            ],
+            "uuid": "e49e2c7f-9990-444f-8108-e29d8a25d345"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R64"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Segment of R64 on F.Silkscreen",
+            "pos": [
+              191.64,
+              181.165
+            ],
+            "uuid": "a4bc8bfb-150a-4235-aa5e-035ed81ac4b7"
+          }
+        ]
+      },
+      {
+        "check": "silk_edge_clearance",
+        "severity": "warning",
+        "pos": [
+          199.0,
+          180.0
+        ],
+        "layer": "Edge.Cuts",
+        "net": null,
+        "refs": [
+          "R64"
+        ],
+        "msg": "Silkscreen clipped by board edge",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment on Edge.Cuts",
+            "pos": [
+              199.0,
+              180.0
+            ],
+            "uuid": "fe1e80e7-9cd6-4ce2-9be7-280fd9c2f825"
+          },
+          {
+            "msg": "Segment of R64 on F.Silkscreen",
+            "pos": [
+              194.42,
+              181.165
+            ],
+            "uuid": "f5a03e92-edf3-4979-a36c-ca368e4af95f"
+          }
+        ]
+      },
+      {
+        "check": "silk_overlap",
+        "severity": "warning",
+        "pos": [
+          198.06,
+          172.815
+        ],
+        "layer": "F.Silkscreen",
+        "net": null,
+        "refs": [
+          "H3",
+          "R48"
+        ],
+        "msg": "Silkscreen clearance",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment of R48 on F.Silkscreen",
+            "pos": [
+              198.06,
+              172.815
+            ],
+            "uuid": "4b3c519b-64c8-4949-9490-6013666bd0ff"
+          },
+          {
+            "msg": "Reference field of H3",
+            "pos": [
+              197.0,
+              172.85
+            ],
+            "uuid": "f7d78999-ab28-4acd-a654-c489f3d476c2"
+          }
+        ]
+      },
+      {
+        "check": "silk_overlap",
+        "severity": "warning",
+        "pos": [
+          197.1,
+          172.815
+        ],
+        "layer": "F.Silkscreen",
+        "net": null,
+        "refs": [
+          "H3",
+          "R48"
+        ],
+        "msg": "Silkscreen clearance",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Segment of R48 on F.Silkscreen",
+            "pos": [
+              197.1,
+              172.815
+            ],
+            "uuid": "6be0e467-4f36-407b-ad5e-c1f274f1c8d7"
+          },
+          {
+            "msg": "Reference field of H3",
+            "pos": [
+              197.0,
+              172.85
+            ],
+            "uuid": "f7d78999-ab28-4acd-a654-c489f3d476c2"
+          }
+        ]
+      },
+      {
+        "check": "silk_over_copper",
+        "severity": "warning",
+        "pos": [
+          103.529999,
+          179.02
+        ],
+        "layer": null,
+        "net": null,
+        "refs": [
+          "H4",
+          "R54"
+        ],
+        "msg": "Silkscreen clipped by solder mask",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Reference field of R54",
+            "pos": [
+              103.529999,
+              179.02
+            ],
+            "uuid": "4a07e1ec-cb07-441f-bd60-ab3fabfe5b81"
+          },
+          {
+            "msg": "NPTH pad of H4",
+            "pos": [
+              103.0,
+              177.0
+            ],
+            "uuid": "a3cd42fb-9c15-4680-9b19-7ec855938235"
+          }
+        ]
+      },
+      {
+        "check": "silk_over_copper",
+        "severity": "warning",
+        "pos": [
+          197.0,
+          172.85
+        ],
+        "layer": "F.Cu",
+        "net": "/HV_ON_CMP",
+        "refs": [
+          "H3",
+          "R48"
+        ],
+        "msg": "Silkscreen clipped by solder mask",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Reference field of H3",
+            "pos": [
+              197.0,
+              172.85
+            ],
+            "uuid": "f7d78999-ab28-4acd-a654-c489f3d476c2"
+          },
+          {
+            "msg": "Pad 1 [/HV_ON_CMP] of R48 on F.Cu",
+            "pos": [
+              197.74,
+              172.155
+            ],
+            "uuid": "6bd0212e-3d0b-46b2-9942-6e56cb440cff"
+          }
+        ]
+      }
+    ],
+    "parity_count": 0,
+    "unconnected_count": 425,
+    "clean": false
+  },
+  "worker_notes": [
+    "stackup_freshness: verified 2026-08-06 (130 days ago); JLC template list churns (7628G vanished in <7 days) - re-probe getImpedanceTemplateSettingList before routing controlled impedance; recipe in stackups.yaml header"
+  ],
+  "unconnected_nets_skipped": false,
+  "stackup_freshness": {
+    "verified": "2026-08-06",
+    "age_days": 130,
+    "warning": "verified 2026-08-06 (130 days ago); JLC template list churns (7628G vanished in <7 days) - re-probe getImpedanceTemplateSettingList before routing controlled impedance; recipe in stackups.yaml header"
+  }
+}

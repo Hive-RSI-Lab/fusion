@@ -1,0 +1,582 @@
+{
+  "script": "board_init",
+  "status": "violations",
+  "board": "kicad/cw-bleeder.kicad_pcb",
+  "stackup": "JLC2313_1.6",
+  "layers": 2,
+  "fab_profile": "2layer_1oz",
+  "copper_oz": 1.0,
+  "material": "fr4",
+  "vendor": "jlcpcb",
+  "fab_floors": {
+    "min_clearance": 0.127,
+    "min_track_width": 0.127,
+    "min_via_diameter": 0.6,
+    "min_through_hole_diameter": 0.3,
+    "min_via_annular_width": 0.15,
+    "min_hole_to_hole": 0.5,
+    "min_copper_edge_clearance": 0.3
+  },
+  "components": 12,
+  "nets": 11,
+  "outline_bbox": [
+    10.2,
+    5.0,
+    72.2,
+    59.0
+  ],
+  "mounting_holes": 0,
+  "mounting_hole_fp": null,
+  "mounting_hole_net": null,
+  "mounting_hole_inset": null,
+  "mounting_holes_skipped": null,
+  "corner_radius": 2.0,
+  "outline_origin": [
+    10.2,
+    5.0
+  ],
+  "origin_source": "kept from cw-bleeder.kicad_pcb",
+  "aux_origin": [
+    10.2,
+    59.0
+  ],
+  "cutouts": [
+    [
+      40.2,
+      5.0,
+      42.2,
+      47.0
+    ]
+  ],
+  "footprint_waivers": [],
+  "self_check": {
+    "drc": {
+      "total": 26,
+      "by_severity": {
+        "error": 26
+      },
+      "by_source": {
+        "drc": 15,
+        "unconnected": 11
+      }
+    },
+    "setup_violations": [
+      {
+        "check": "creepage",
+        "severity": "error",
+        "pos": [
+          34.725,
+          21.93
+        ],
+        "layer": null,
+        "net": "/B",
+        "refs": [
+          "H1",
+          "H2"
+        ],
+        "msg": "Creepage violation (rule 'oil_hv_A_B' creepage 20.0000 mm; actual 6.5500 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "PTH pad 1 [/B] of H2",
+            "pos": [
+              34.725,
+              21.93
+            ],
+            "uuid": "2c484ebf-81f5-455a-b00b-492133541a47"
+          },
+          {
+            "msg": "PTH pad 1 [/A] of H1",
+            "pos": [
+              19.575,
+              21.93
+            ],
+            "uuid": "2a7b912e-24ea-4890-8e1f-119122cc1113"
+          }
+        ]
+      },
+      {
+        "check": "creepage",
+        "severity": "error",
+        "pos": [
+          15.955,
+          44.609999
+        ],
+        "layer": "F.Cu",
+        "net": "/N6",
+        "refs": [
+          "R3",
+          "R7"
+        ],
+        "msg": "Creepage violation (rule 'oil_hv_N2_N6' creepage 8.0000 mm; actual 6.6140 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Pad 1 [/N6] of R7 on F.Cu",
+            "pos": [
+              15.955,
+              44.609999
+            ],
+            "uuid": "17464568-6770-4bb2-a530-5639a99832bc"
+          },
+          {
+            "msg": "Pad 1 [/N2] of R3 on F.Cu",
+            "pos": [
+              15.955,
+              34.54
+            ],
+            "uuid": "ec35cdbe-033d-48b9-a638-d10915d07fa0"
+          }
+        ]
+      },
+      {
+        "check": "creepage",
+        "severity": "error",
+        "pos": [
+          22.095,
+          44.609999
+        ],
+        "layer": "F.Cu",
+        "net": "/N7",
+        "refs": [
+          "R3",
+          "R7"
+        ],
+        "msg": "Creepage violation (rule 'oil_hv_N2_N7' creepage 10.0000 mm; actual 8.2058 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Pad 2 [/N7] of R7 on F.Cu",
+            "pos": [
+              22.095,
+              44.609999
+            ],
+            "uuid": "805cdd46-18ae-4444-8f1a-0eacbacb41cb"
+          },
+          {
+            "msg": "Pad 1 [/N2] of R3 on F.Cu",
+            "pos": [
+              15.955,
+              34.54
+            ],
+            "uuid": "ec35cdbe-033d-48b9-a638-d10915d07fa0"
+          }
+        ]
+      },
+      {
+        "check": "creepage",
+        "severity": "error",
+        "pos": [
+          34.725,
+          21.93
+        ],
+        "layer": "F.Cu",
+        "net": "/B",
+        "refs": [
+          "H2",
+          "R4"
+        ],
+        "msg": "Creepage violation (rule 'oil_hv_N3_B' creepage 14.0000 mm; actual 7.3212 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "PTH pad 1 [/B] of H2",
+            "pos": [
+              34.725,
+              21.93
+            ],
+            "uuid": "2c484ebf-81f5-455a-b00b-492133541a47"
+          },
+          {
+            "msg": "Pad 1 [/N3] of R4 on F.Cu",
+            "pos": [
+              30.005,
+              34.54
+            ],
+            "uuid": "fc2a53d5-8500-4771-8fd5-a0810a2db80c"
+          }
+        ]
+      },
+      {
+        "check": "creepage",
+        "severity": "error",
+        "pos": [
+          36.145,
+          44.609999
+        ],
+        "layer": "F.Cu",
+        "net": "/N8",
+        "refs": [
+          "R4",
+          "R8"
+        ],
+        "msg": "Creepage violation (rule 'oil_hv_N3_N8' creepage 10.0000 mm; actual 8.2058 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Pad 2 [/N8] of R8 on F.Cu",
+            "pos": [
+              36.145,
+              44.609999
+            ],
+            "uuid": "641a2080-5af0-4f5b-8a73-d3d0d1d17f81"
+          },
+          {
+            "msg": "Pad 1 [/N3] of R4 on F.Cu",
+            "pos": [
+              30.005,
+              34.54
+            ],
+            "uuid": "fc2a53d5-8500-4771-8fd5-a0810a2db80c"
+          }
+        ]
+      },
+      {
+        "check": "creepage",
+        "severity": "error",
+        "pos": [
+          22.095,
+          44.609999
+        ],
+        "layer": "F.Cu",
+        "net": "/N7",
+        "refs": [
+          "R3",
+          "R7"
+        ],
+        "msg": "Creepage violation (rule 'oil_hv_N3_N7' creepage 8.0000 mm; actual 6.6140 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Pad 2 [/N7] of R7 on F.Cu",
+            "pos": [
+              22.095,
+              44.609999
+            ],
+            "uuid": "805cdd46-18ae-4444-8f1a-0eacbacb41cb"
+          },
+          {
+            "msg": "Pad 2 [/N3] of R3 on F.Cu",
+            "pos": [
+              22.095,
+              34.54
+            ],
+            "uuid": "cf328fbc-6173-4ef7-a5aa-00f2b75aa52d"
+          }
+        ]
+      },
+      {
+        "check": "creepage",
+        "severity": "error",
+        "pos": [
+          64.245,
+          44.609999
+        ],
+        "layer": "F.Cu",
+        "net": "/B",
+        "refs": [
+          "R10",
+          "R6"
+        ],
+        "msg": "Creepage violation (rule 'oil_hv_N5_B' creepage 10.0000 mm; actual 8.2058 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Pad 2 [/B] of R10 on F.Cu",
+            "pos": [
+              64.245,
+              44.609999
+            ],
+            "uuid": "2df1f26c-fbab-4fe4-a7a8-046948226e9b"
+          },
+          {
+            "msg": "Pad 1 [/N5] of R6 on F.Cu",
+            "pos": [
+              58.105,
+              34.54
+            ],
+            "uuid": "6f10c653-efcf-479b-ace9-957c8c6d94f8"
+          }
+        ]
+      },
+      {
+        "check": "creepage",
+        "severity": "error",
+        "pos": [
+          58.105,
+          44.609999
+        ],
+        "layer": "F.Cu",
+        "net": "/N9",
+        "refs": [
+          "R10",
+          "R6"
+        ],
+        "msg": "Creepage violation (rule 'oil_hv_N5_N9' creepage 8.0000 mm; actual 6.6140 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Pad 1 [/N9] of R10 on F.Cu",
+            "pos": [
+              58.105,
+              44.609999
+            ],
+            "uuid": "0cb2f365-3eea-40f4-8eca-6df434a8f03b"
+          },
+          {
+            "msg": "Pad 1 [/N5] of R6 on F.Cu",
+            "pos": [
+              58.105,
+              34.54
+            ],
+            "uuid": "6f10c653-efcf-479b-ace9-957c8c6d94f8"
+          }
+        ]
+      },
+      {
+        "check": "creepage",
+        "severity": "error",
+        "pos": [
+          64.245,
+          44.609999
+        ],
+        "layer": "F.Cu",
+        "net": "/B",
+        "refs": [
+          "R10",
+          "R6"
+        ],
+        "msg": "Creepage violation (rule 'oil_hv_N6_B' creepage 8.0000 mm; actual 6.6140 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Pad 2 [/B] of R10 on F.Cu",
+            "pos": [
+              64.245,
+              44.609999
+            ],
+            "uuid": "2df1f26c-fbab-4fe4-a7a8-046948226e9b"
+          },
+          {
+            "msg": "Pad 2 [/N6] of R6 on F.Cu",
+            "pos": [
+              64.245,
+              34.54
+            ],
+            "uuid": "20b68e93-2a37-422a-a2ed-82d8ffa1d16d"
+          }
+        ]
+      },
+      {
+        "check": "creepage",
+        "severity": "error",
+        "pos": [
+          36.145,
+          34.54
+        ],
+        "layer": "F.Cu",
+        "net": "/N4",
+        "refs": [
+          "H2",
+          "R4"
+        ],
+        "msg": "Creepage violation (rule 'oil_hv_N4_B' creepage 12.0000 mm; actual 6.6098 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Pad 2 [/N4] of R4 on F.Cu",
+            "pos": [
+              36.145,
+              34.54
+            ],
+            "uuid": "989254cd-93ad-49ff-922b-293f6aabf41e"
+          },
+          {
+            "msg": "PTH pad 1 [/B] of H2",
+            "pos": [
+              34.725,
+              21.93
+            ],
+            "uuid": "2c484ebf-81f5-455a-b00b-492133541a47"
+          }
+        ]
+      },
+      {
+        "check": "creepage",
+        "severity": "error",
+        "pos": [
+          44.055,
+          44.609999
+        ],
+        "layer": "F.Cu",
+        "net": "/N8",
+        "refs": [
+          "R5",
+          "R9"
+        ],
+        "msg": "Creepage violation (rule 'oil_hv_N4_N8' creepage 8.0000 mm; actual 6.6140 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Pad 1 [/N8] of R9 on F.Cu",
+            "pos": [
+              44.055,
+              44.609999
+            ],
+            "uuid": "dd9d5479-6fb6-442f-a7e2-d763095640d3"
+          },
+          {
+            "msg": "Pad 1 [/N4] of R5 on F.Cu",
+            "pos": [
+              44.055,
+              34.54
+            ],
+            "uuid": "baa437f2-4592-4ed6-8133-c4993cc20f00"
+          }
+        ]
+      },
+      {
+        "check": "creepage",
+        "severity": "error",
+        "pos": [
+          50.195,
+          44.609999
+        ],
+        "layer": "F.Cu",
+        "net": "/N9",
+        "refs": [
+          "R5",
+          "R9"
+        ],
+        "msg": "Creepage violation (rule 'oil_hv_N4_N9' creepage 10.0000 mm; actual 8.2058 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Pad 2 [/N9] of R9 on F.Cu",
+            "pos": [
+              50.195,
+              44.609999
+            ],
+            "uuid": "19b51ff8-807a-4bd1-95f1-6bd4a27799f2"
+          },
+          {
+            "msg": "Pad 1 [/N4] of R5 on F.Cu",
+            "pos": [
+              44.055,
+              34.54
+            ],
+            "uuid": "baa437f2-4592-4ed6-8133-c4993cc20f00"
+          }
+        ]
+      },
+      {
+        "check": "clearance",
+        "severity": "error",
+        "pos": [
+          46.254999,
+          19.39
+        ],
+        "layer": "F.Cu",
+        "net": "/A",
+        "refs": [
+          "H2",
+          "R1"
+        ],
+        "msg": "Clearance violation (rule 'oil_hv_A_B' clearance 10.0000 mm; actual 6.6187 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "Pad 1 [/A] of R1 on F.Cu",
+            "pos": [
+              46.254999,
+              19.39
+            ],
+            "uuid": "c61ddf4d-ffe3-4669-9cd5-c8d5be5c96ec"
+          },
+          {
+            "msg": "PTH pad 1 [/B] of H2",
+            "pos": [
+              34.725,
+              21.93
+            ],
+            "uuid": "2c484ebf-81f5-455a-b00b-492133541a47"
+          }
+        ]
+      },
+      {
+        "check": "clearance",
+        "severity": "error",
+        "pos": [
+          34.725,
+          21.93
+        ],
+        "layer": null,
+        "net": "/B",
+        "refs": [
+          "H1",
+          "H2"
+        ],
+        "msg": "Clearance violation (rule 'oil_hv_A_B' clearance 10.0000 mm; actual 6.5500 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "PTH pad 1 [/B] of H2",
+            "pos": [
+              34.725,
+              21.93
+            ],
+            "uuid": "2c484ebf-81f5-455a-b00b-492133541a47"
+          },
+          {
+            "msg": "PTH pad 1 [/A] of H1",
+            "pos": [
+              19.575,
+              21.93
+            ],
+            "uuid": "2a7b912e-24ea-4890-8e1f-119122cc1113"
+          }
+        ]
+      },
+      {
+        "check": "clearance",
+        "severity": "error",
+        "pos": [
+          34.725,
+          21.93
+        ],
+        "layer": null,
+        "net": "/B",
+        "refs": [
+          "H1",
+          "H2"
+        ],
+        "msg": "Clearance violation (rule 'oil_hv_A_B' clearance 10.0000 mm; actual 6.5500 mm)",
+        "source": "drc",
+        "items": [
+          {
+            "msg": "PTH pad 1 [/B] of H2",
+            "pos": [
+              34.725,
+              21.93
+            ],
+            "uuid": "2c484ebf-81f5-455a-b00b-492133541a47"
+          },
+          {
+            "msg": "PTH pad 1 [/A] of H1",
+            "pos": [
+              19.575,
+              21.93
+            ],
+            "uuid": "2a7b912e-24ea-4890-8e1f-119122cc1113"
+          }
+        ]
+      }
+    ],
+    "transient_silk": [],
+    "parity_count": 0,
+    "unconnected_count": 11,
+    "clean": false
+  },
+  "worker_notes": [],
+  "unconnected_nets_skipped": false
+}

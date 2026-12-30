@@ -1,0 +1,53 @@
+id: series-voltage-reference-orderable-number-is-the-spec
+classes: [sourcing]
+applies:
+  topologies: [series-voltage-reference]
+  packages: []
+  interfaces: []
+  parts: []
+rule:
+  identity: "a reference's accuracy, tempco, output-cap stability range and drive belong to the FULL orderable number at a named datasheet revision - not to the base part number, the footprint or the pinout"
+  bom_line: "carry the full orderable number (grade letter included) and the datasheet revision the budget was taken from"
+  substitute_check: "a footprint- and pinout-identical alternate is a new part: re-check accuracy, tempco box, output-cap window and source current before accepting it"
+  enforced_by: null
+prose: >
+  Nothing printed on the footprint tells two references apart. TI SBVS032K p2
+  Device Comparison Table: one base name per voltage, two orderable parts -
+  REF3025AIDBZR (REF30: +/-0.2 pct, 75 ppm/C max -40 to +125 C, 42 uA) and
+  REF3025EAIDBZR (REF30E: +/-0.1 pct, 15 ppm/C, 27 uA) - the only difference
+  in the ordering code is the E; p28 shows they are told apart on the reel only
+  by the marking (R30C vs 30EEC) and differ even in lead finish (NIPDAUAG vs SN).
+  The spec also moves with the document: p27 revision history, Rev J to Rev K
+  (Dec 2025), "Updated REF30E specifications to meet performance at release to
+  market" - a budget taken from a preview revision is not the shipping part.
+  Across vendors the same holds: Microchip MCP1525 (DS21653C p1, p8) is a 2.5 V
+  reference in SOT-23-3 with the SAME pin order as REF30 (p3 of SBVS032K: 1 IN,
+  2 OUT, 3 GND; MCP1525: 1 VIN, 2 VOUT, 3 VSS) but +/-1 pct initial accuracy -
+  five times REF30's. So pinout and footprint compatibility is a fit check, not
+  a spec check, and a BOM line without the full orderable number cannot be
+  audited against the error budget.
+sources:
+  - file: research/sources/ref30.pdf
+    page: 2
+    note: "Sec 4 Device Comparison Table: REF3025AIDBZR (REF30 column) and REF3025EAIDBZR (REF30E column) both 2.5 V; Specification comparison table: REF30 +/-0.2 pct, 75/65/50 ppm/C max over -40..125 / -40..85 / 0..70 C, IQ 42 uA; REF30E +/-0.1 pct, 15/20/15 ppm/C, IQ 27 uA"
+  - file: research/sources/ref30.pdf
+    page: 28
+    note: "Package Option Addendum (dated 11-Jul-2026): REF3025AIDBZR marking R30C, lead finish NIPDAUAG; REF3025EAIDBZR marking 30EEC, lead finish SN; both SOT-23 (DBZ) 3 pins, MSL Level-1-260C-UNLIM, -40 to 125 C"
+  - file: research/sources/ref30.pdf
+    page: 27
+    note: "Sec 10 Revision History: Rev J (July 2025) added preview REF30E; Rev K (Dec 2025) 'Updated REF30E specifications to meet performance at release to market', deleted 'Product Preview' tag on REF30E orderables"
+  - file: research/sources/ref30.pdf
+    page: 3
+    note: "Fig 5-1 DBZ 3-pin SOT-23 top view and Table 5-1: pin 1 IN, pin 2 OUT, pin 3 GND"
+  - file: research/sources/21653c.pdf
+    page: 1
+    note: "MCP1525/41 front page: initial accuracy +/-1 pct max, 50 ppm/C max, +/-2 mA output drive, SOT-23-3 package drawing with VIN pin 1, VOUT pin 2, VSS pin 3"
+  - file: research/sources/21653c.pdf
+    page: 8
+    note: "Table 3-1 pin function table: SOT-23-3 pin 1 VIN, pin 2 VOUT, pin 3 VSS (TO-92 order is reversed: 3 VIN, 2 VOUT, 1 VSS)"
+status: active
+origin: research:block-series-voltage-reference-1
+level: principle
+maturity: verified
+generalizes: []
+verification: {by: "second-reader", date: "2026-12-14", note: "Re-read ref30.pdf p2, p3, p27, p28 and 21653c.pdf p1, p8 visually. p2 Device Comparison lists REF3025AIDBZR (REF30) and REF3025EAIDBZR (REF30E) for 2.5 V; spec table REF30 +/-0.2 pct, 75 ppm/C (-40..125), IQ 42 uA vs REF30E +/-0.1 pct, 15 ppm/C, 27 uA. The second REF30 drift row on p2 prints '65 (-40 to +125 C)', a datasheet typo; p9 confirms 65 is the -40..85 C value, so the note's reading is correct. p28 addendum (11-Jul-2026): REF3025AIDBZR R30C NIPDAUAG, REF3025EAIDBZR 30EEC SN, both SOT-23 (DBZ) 3 pins, Level-1-260C-UNLIM. p27 Rev J (Jul 2025) to Rev K (Dec 2025) quote is verbatim. p3 pins 1 IN, 2 OUT, 3 GND; MCP1525 p1 drawing and p8 Table 3-1 SOT-23-3 give 1 VIN, 2 VOUT, 3 VSS (TO-92 reversed), with +/-1 pct and 50 ppm/C on p1, which is 5x REF30. The rule's output-cap and drive claims are not shown on this record's cited pages. They are supported elsewhere in the same ledger file: p1 has REF30 25 mA vs REF30E +/-10 mA and says REF30 needs no load cap, and p7 gives REF30E CL 0.1-22 uF."}

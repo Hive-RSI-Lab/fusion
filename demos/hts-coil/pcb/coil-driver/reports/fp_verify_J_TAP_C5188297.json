@@ -1,0 +1,121 @@
+{
+ "script": "fp_verify",
+ "status": "pass",
+ "board": "CONN-TH_4P-P3.50_MX15EDGRC-3.5-04P-GN01-CU-A.kicad_mod",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "footprint": "CONN-TH_4P-P3.50_MX15EDGRC-3.5-04P-GN01-CU-A",
+ "footprint_file": "lib/aiee.pretty/CONN-TH_4P-P3.50_MX15EDGRC-3.5-04P-GN01-CU-A.kicad_mod",
+ "copper_pads": 4,
+ "total_pads": 4,
+ "measured_pitch_mm": 3.5,
+ "pitch_rows": [
+  {
+   "pads": "1..4 (4 pads)",
+   "pitch_mm": 3.5,
+   "expected_mm": 3.5,
+   "ok": true
+  }
+ ],
+ "measured_pad_size_mm": [
+  2.1,
+  2.1
+ ],
+ "pad_size_by_axis": null,
+ "two_terminal_land": null,
+ "measured_row_spacing_mm": null,
+ "has_courtyard": true,
+ "has_silk": true,
+ "land_pattern": {
+  "package": "MX15EDGRC-3.5-04P PCB Layout",
+  "pad_count": 4,
+  "pitch_mm": 3.5,
+  "drill_mm": 1.4,
+  "courtyard_mm": [
+   14.9,
+   9.2
+  ],
+  "wire_entry_local": "+Y",
+  "notes": "C5188297.pdf (drawing titled MX15EDGRC-3.5-XXP) p1 'PCB Layout': 4 holes dia 1.40 on one row, pitch 3.50, row span 3.5x(P-1)=10.5; outer holes 2.20 in from the body ends; hole row 1.20 in from the body back face. Body outline 3.50x(P-1)+4.40 = 14.9 wide x 9.20 deep (top view); courtyard_mm is that body outline, the drawing gives no courtyard margin. The mating face (mouth) is on the side away from the hole row, 8.0 mm from the row centreline (9.20 - 1.20): with the holes along X and the body toward +Y, the plug and its wires enter from +Y. No copper pad size and no pin-1 position given."
+ },
+ "mechanical": {
+  "pins": [
+   {
+    "pad": "1",
+    "drill": [
+     1.4,
+     1.4
+    ],
+    "lead": [
+     0.8,
+     0.8
+    ],
+    "gap_mm": 0.269
+   },
+   {
+    "pad": "2",
+    "drill": [
+     1.4,
+     1.4
+    ],
+    "lead": [
+     0.8,
+     0.8
+    ],
+    "gap_mm": 0.269
+   },
+   {
+    "pad": "3",
+    "drill": [
+     1.4,
+     1.4
+    ],
+    "lead": [
+     0.8,
+     0.8
+    ],
+    "gap_mm": 0.269
+   },
+   {
+    "pad": "4",
+    "drill": [
+     1.4,
+     1.4
+    ],
+    "lead": [
+     0.8,
+     0.8
+    ],
+    "gap_mm": 0.269
+   }
+  ],
+  "posts": []
+ },
+ "pin1": null,
+ "pad_numbering": null,
+ "ball_map": null,
+ "not_judged": [
+  {
+   "check": "pad_numbering",
+   "why": "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+  }
+ ],
+ "coverage": {
+  "pin1": "judged",
+  "pad_numbering": "not_judged",
+  "pitch": "judged",
+  "pad_size": "not_stated",
+  "land_gap": "not_stated",
+  "ball_map": "not_stated"
+ },
+ "svg": "reports/fp_verify_J_TAP_C5188297.overlay.svg",
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-15T00:19:51+00:00",
+ "input": "lib/aiee.pretty/CONN-TH_4P-P3.50_MX15EDGRC-3.5-04P-GN01-CU-A.kicad_mod",
+ "input_digest": "sexpr_no_uuid:55cd4c68a5154671d5a2ddae9daf2bdac0fb6755c4ba00bf19209588fb639b4b"
+}

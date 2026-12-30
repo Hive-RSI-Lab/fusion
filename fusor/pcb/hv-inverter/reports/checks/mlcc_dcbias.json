@@ -1,0 +1,2460 @@
+{
+ "script": "mlcc_dcbias",
+ "status": "violations",
+ "board": "hv-inverter.net",
+ "counts": {
+  "total": 3,
+  "by_severity": {
+   "info": 3
+  },
+  "by_source": {
+   "mlcc_dcbias": 3
+  }
+ },
+ "violations": [
+  {
+   "check": "mlcc_dcbias",
+   "severity": "info",
+   "pos": null,
+   "layer": null,
+   "net": "+12V",
+   "refs": [
+    "C13"
+   ],
+   "msg": "C13 (10uF 25V, 0805 X5R assumed) at 13 V keeps about 33%: 3.31 uF typical, 2.26 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+   "source": "mlcc_dcbias",
+   "items": [
+    {
+     "msg": "C13 (10uF 25V, 0805 X5R assumed) at 13 V keeps about 33%: 3.31 uF typical, 2.26 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+     "pos": null
+    }
+   ],
+   "kind": "cap_dc_bias_low",
+   "c_nom": 9.999999999999999e-06,
+   "c_eff": 3.307033922828691e-06,
+   "c_eff_low": 2.26227990103488e-06,
+   "vdc": 13.0
+  },
+  {
+   "check": "mlcc_dcbias",
+   "severity": "info",
+   "pos": null,
+   "layer": null,
+   "net": "+12V",
+   "refs": [
+    "C14"
+   ],
+   "msg": "C14 (10uF 25V, 0805 X5R assumed) at 13 V keeps about 33%: 3.31 uF typical, 2.26 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+   "source": "mlcc_dcbias",
+   "items": [
+    {
+     "msg": "C14 (10uF 25V, 0805 X5R assumed) at 13 V keeps about 33%: 3.31 uF typical, 2.26 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+     "pos": null
+    }
+   ],
+   "kind": "cap_dc_bias_low",
+   "c_nom": 9.999999999999999e-06,
+   "c_eff": 3.307033922828691e-06,
+   "c_eff_low": 2.26227990103488e-06,
+   "vdc": 13.0
+  },
+  {
+   "check": "mlcc_dcbias",
+   "severity": "info",
+   "pos": null,
+   "layer": null,
+   "net": "+12V",
+   "refs": [
+    "C16"
+   ],
+   "msg": "C16 (22uF 25V, 1206 X5R assumed) at 13 V keeps about 37%: 8.15 uF typical, 5.68 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+   "source": "mlcc_dcbias",
+   "items": [
+    {
+     "msg": "C16 (22uF 25V, 1206 X5R assumed) at 13 V keeps about 37%: 8.15 uF typical, 5.68 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+     "pos": null
+    }
+   ],
+   "kind": "cap_dc_bias_low",
+   "c_nom": 2.2e-05,
+   "c_eff": 8.152710714173829e-06,
+   "c_eff_low": 5.684098908604672e-06,
+   "vdc": 13.0
+  }
+ ],
+ "temp_c": 25.0,
+ "rails": {
+  "+12V": {
+   "volts": 13.0,
+   "source": "constraints"
+  },
+  "+48V": {
+   "volts": 60.0,
+   "source": "constraints"
+  },
+  "+5V": {
+   "volts": 5.25,
+   "source": "constraints"
+  },
+  "/+12V_F": {
+   "volts": 12.0,
+   "source": "net name"
+  },
+  "/A_HG": {
+   "volts": 52.0,
+   "source": "constraints"
+  },
+  "/A_HO": {
+   "volts": 52.0,
+   "source": "constraints"
+  },
+  "/A_VB": {
+   "volts": 52.0,
+   "source": "constraints"
+  },
+  "/BK_HB": {
+   "volts": 72.0,
+   "source": "constraints"
+  },
+  "/BK_HO": {
+   "volts": 72.0,
+   "source": "constraints"
+  },
+  "/BK_SW": {
+   "volts": 60.0,
+   "source": "constraints"
+  },
+  "/BR_RTN": {
+   "volts": 0.0,
+   "source": "net name"
+  },
+  "/BUS": {
+   "volts": 40.0,
+   "source": "constraints"
+  },
+  "/B_HG": {
+   "volts": 52.0,
+   "source": "constraints"
+  },
+  "/B_HO": {
+   "volts": 52.0,
+   "source": "constraints"
+  },
+  "/B_VB": {
+   "volts": 52.0,
+   "source": "constraints"
+  },
+  "/PRI_A": {
+   "volts": 40.0,
+   "source": "constraints"
+  },
+  "/PRI_AC": {
+   "volts": 60.0,
+   "source": "constraints"
+  },
+  "/PRI_B": {
+   "volts": 40.0,
+   "source": "constraints"
+  },
+  "GND": {
+   "volts": 0.0,
+   "source": "net name"
+  }
+ },
+ "rail_totals": {
+  "+12V": {
+   "c_nom": 4.57e-05,
+   "c_eff": 1.7259e-05,
+   "c_eff_low": 1.2277e-05,
+   "refs": [
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C35",
+    "C49",
+    "C53",
+    "C54",
+    "C56",
+    "C57",
+    "C61",
+    "C64",
+    "C66"
+   ]
+  },
+  "+48V": {
+   "c_nom": 0.0024888,
+   "c_eff": 0.002485009,
+   "c_eff_low": 0.002483862,
+   "refs": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C34",
+    "C74",
+    "C75",
+    "C76",
+    "C77",
+    "C78",
+    "C79",
+    "C80",
+    "C81"
+   ]
+  },
+  "+5V": {
+   "c_nom": 2.28e-05,
+   "c_eff": 1.8015e-05,
+   "c_eff_low": 1.5764e-05,
+   "refs": [
+    "C17",
+    "C20",
+    "C27",
+    "C30",
+    "C33",
+    "C67",
+    "C68",
+    "C69",
+    "C70"
+   ]
+  },
+  "/BUS": {
+   "c_nom": 0.0020188,
+   "c_eff": 0.00201662,
+   "c_eff_low": 0.002015653,
+   "refs": [
+    "C42",
+    "C43",
+    "C44",
+    "C45",
+    "C46",
+    "C47",
+    "C48",
+    "C82",
+    "C83",
+    "C84",
+    "C85",
+    "C86",
+    "C87"
+   ]
+  }
+ },
+ "floors": {},
+ "ceilings": {},
+ "not_judged": [
+  "+12V: fed by U1, no effective-capacitance floor stated (constraints power[].min_cout or the regulator's pin_requirements row)",
+  "+5V: fed by U2, no effective-capacitance floor stated (constraints power[].min_cout or the regulator's pin_requirements row)",
+  "/BUS: fed by U11, no effective-capacitance floor stated (constraints power[].min_cout or the regulator's pin_requirements row)"
+ ],
+ "capacitors": [
+  {
+   "ref": "C1",
+   "nets": [
+    "+48V",
+    "GND"
+   ],
+   "value": "470uF 63V",
+   "footprint": "aiee:CAP-TH_BD12.5-P5.00-D0.6-FD",
+   "rated_v": 63.0,
+   "c_nom": 0.00047,
+   "vdc": 60.0,
+   "temp_c": 25.0,
+   "kind": "electrolytic",
+   "dielectric": null,
+   "package": null,
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 0.00047,
+   "c_eff_low": 0.00047,
+   "fraction": 1.0,
+   "curve": "none",
+   "rail": "+48V"
+  },
+  {
+   "ref": "C2",
+   "nets": [
+    "+48V",
+    "GND"
+   ],
+   "value": "470uF 63V",
+   "footprint": "aiee:CAP-TH_BD12.5-P5.00-D0.6-FD",
+   "rated_v": 63.0,
+   "c_nom": 0.00047,
+   "vdc": 60.0,
+   "temp_c": 25.0,
+   "kind": "electrolytic",
+   "dielectric": null,
+   "package": null,
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 0.00047,
+   "c_eff_low": 0.00047,
+   "fraction": 1.0,
+   "curve": "none",
+   "rail": "+48V"
+  },
+  {
+   "ref": "C3",
+   "nets": [
+    "+48V",
+    "GND"
+   ],
+   "value": "470uF 63V",
+   "footprint": "aiee:CAP-TH_BD12.5-P5.00-D0.6-FD",
+   "rated_v": 63.0,
+   "c_nom": 0.00047,
+   "vdc": 60.0,
+   "temp_c": 25.0,
+   "kind": "electrolytic",
+   "dielectric": null,
+   "package": null,
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 0.00047,
+   "c_eff_low": 0.00047,
+   "fraction": 1.0,
+   "curve": "none",
+   "rail": "+48V"
+  },
+  {
+   "ref": "C4",
+   "nets": [
+    "+48V",
+    "GND"
+   ],
+   "value": "470uF 63V",
+   "footprint": "aiee:CAP-TH_BD12.5-P5.00-D0.6-FD",
+   "rated_v": 63.0,
+   "c_nom": 0.00047,
+   "vdc": 60.0,
+   "temp_c": 25.0,
+   "kind": "electrolytic",
+   "dielectric": null,
+   "package": null,
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 0.00047,
+   "c_eff_low": 0.00047,
+   "fraction": 1.0,
+   "curve": "none",
+   "rail": "+48V"
+  },
+  {
+   "ref": "C5",
+   "nets": [
+    "+48V",
+    "GND"
+   ],
+   "value": "2.2uF 100V",
+   "footprint": "aiee:C1210",
+   "rated_v": 100.0,
+   "c_nom": 2.2e-06,
+   "vdc": 60.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "1210",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 1.263653630727837e-06,
+   "c_eff_low": 9.767957926265351e-07,
+   "fraction": 0.5743880139671986,
+   "curve": "generic",
+   "rail": "+48V"
+  },
+  {
+   "ref": "C6",
+   "nets": [
+    "+48V",
+    "GND"
+   ],
+   "value": "2.2uF 100V",
+   "footprint": "aiee:C1210",
+   "rated_v": 100.0,
+   "c_nom": 2.2e-06,
+   "vdc": 60.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "1210",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 1.263653630727837e-06,
+   "c_eff_low": 9.767957926265351e-07,
+   "fraction": 0.5743880139671986,
+   "curve": "generic",
+   "rail": "+48V"
+  },
+  {
+   "ref": "C7",
+   "nets": [
+    "+48V",
+    "GND"
+   ],
+   "value": "1uF 100V",
+   "footprint": "aiee:C1206",
+   "rated_v": 100.0,
+   "c_nom": 1e-06,
+   "vdc": 60.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "1206",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 5.48759595521503e-07,
+   "c_eff_low": 4.184673316157624e-07,
+   "fraction": 0.548759595521503,
+   "curve": "generic",
+   "rail": "+48V"
+  },
+  {
+   "ref": "C8",
+   "nets": [
+    "+48V",
+    "GND"
+   ],
+   "value": "2.2uF 100V",
+   "footprint": "aiee:C1210",
+   "rated_v": 100.0,
+   "c_nom": 2.2e-06,
+   "vdc": 60.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "1210",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 1.263653630727837e-06,
+   "c_eff_low": 9.767957926265351e-07,
+   "fraction": 0.5743880139671986,
+   "curve": "generic",
+   "rail": "+48V"
+  },
+  {
+   "ref": "C9",
+   "nets": [
+    "/AUX_VCC",
+    "GND"
+   ],
+   "value": "1uF 25V",
+   "footprint": "aiee:C0603",
+   "rated_v": 25.0,
+   "vdc": null,
+   "c_nom": 1e-06
+  },
+  {
+   "ref": "C10",
+   "nets": [
+    "/AUX_BST",
+    "/AUX_SW"
+   ],
+   "value": "10n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-08
+  },
+  {
+   "ref": "C11",
+   "nets": [
+    "+12V",
+    "/AUX_RIP"
+   ],
+   "value": "3n3",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 3.3e-09
+  },
+  {
+   "ref": "C12",
+   "nets": [
+    "/AUX_FB",
+    "/AUX_RIP"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C13",
+   "nets": [
+    "+12V",
+    "GND"
+   ],
+   "value": "10uF 25V",
+   "footprint": "aiee:C0805",
+   "rated_v": 25.0,
+   "c_nom": 9.999999999999999e-06,
+   "vdc": 13.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "0805",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 3.307033922828691e-06,
+   "c_eff_low": 2.26227990103488e-06,
+   "fraction": 0.33070339228286916,
+   "curve": "generic",
+   "rail": "+12V"
+  },
+  {
+   "ref": "C14",
+   "nets": [
+    "+12V",
+    "GND"
+   ],
+   "value": "10uF 25V",
+   "footprint": "aiee:C0805",
+   "rated_v": 25.0,
+   "c_nom": 9.999999999999999e-06,
+   "vdc": 13.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "0805",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 3.307033922828691e-06,
+   "c_eff_low": 2.26227990103488e-06,
+   "fraction": 0.33070339228286916,
+   "curve": "generic",
+   "rail": "+12V"
+  },
+  {
+   "ref": "C15",
+   "nets": [
+    "+12V",
+    "GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 13.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 9.11032028469751e-08,
+   "c_eff_low": 8.583403185247277e-08,
+   "fraction": 0.9110320284697508,
+   "curve": "generic",
+   "rail": "+12V"
+  },
+  {
+   "ref": "C16",
+   "nets": [
+    "+12V",
+    "GND"
+   ],
+   "value": "22uF 25V",
+   "footprint": "aiee:C1206",
+   "rated_v": 25.0,
+   "c_nom": 2.2e-05,
+   "vdc": 13.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "1206",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 8.152710714173829e-06,
+   "c_eff_low": 5.684098908604672e-06,
+   "fraction": 0.37057775973517404,
+   "curve": "generic",
+   "rail": "+12V"
+  },
+  {
+   "ref": "C17",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "value": "22uF 25V",
+   "footprint": "aiee:C1206",
+   "rated_v": 25.0,
+   "c_nom": 2.2e-05,
+   "vdc": 5.25,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "1206",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 1.7227749919896156e-05,
+   "c_eff_low": 1.4984885449732335e-05,
+   "fraction": 0.7830795418134616,
+   "curve": "generic",
+   "rail": "+5V"
+  },
+  {
+   "ref": "C18",
+   "nets": [
+    "/REF",
+    "GND"
+   ],
+   "value": "10uF 25V",
+   "footprint": "aiee:C0805",
+   "rated_v": 25.0,
+   "vdc": null,
+   "c_nom": 9.999999999999999e-06
+  },
+  {
+   "ref": "C19",
+   "nets": [
+    "/HV_EN_N",
+    "GND"
+   ],
+   "value": "10n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-08
+  },
+  {
+   "ref": "C20",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 5.25,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 9.84322764767529e-08,
+   "c_eff_low": 9.737890044576523e-08,
+   "fraction": 0.984322764767529,
+   "curve": "generic",
+   "rail": "+5V"
+  },
+  {
+   "ref": "C21",
+   "nets": [
+    "/REF",
+    "GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C22",
+   "nets": [
+    "/SP_F",
+    "GND"
+   ],
+   "value": "1uF 25V",
+   "footprint": "aiee:C0603",
+   "rated_v": 25.0,
+   "vdc": null,
+   "c_nom": 1e-06
+  },
+  {
+   "ref": "C23",
+   "nets": [
+    "/V_SP",
+    "GND"
+   ],
+   "value": "1uF 25V",
+   "footprint": "aiee:C0603",
+   "rated_v": 25.0,
+   "vdc": null,
+   "c_nom": 1e-06
+  },
+  {
+   "ref": "C24",
+   "nets": [
+    "/REF",
+    "GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C25",
+   "nets": [
+    "/IL_F",
+    "GND"
+   ],
+   "value": "1uF 25V",
+   "footprint": "aiee:C0603",
+   "rated_v": 25.0,
+   "vdc": null,
+   "c_nom": 1e-06
+  },
+  {
+   "ref": "C26",
+   "nets": [
+    "/I_SP",
+    "GND"
+   ],
+   "value": "1uF 25V",
+   "footprint": "aiee:C0603",
+   "rated_v": 25.0,
+   "vdc": null,
+   "c_nom": 1e-06
+  },
+  {
+   "ref": "C27",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 5.25,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 9.84322764767529e-08,
+   "c_eff_low": 9.737890044576523e-08,
+   "fraction": 0.984322764767529,
+   "curve": "generic",
+   "rail": "+5V"
+  },
+  {
+   "ref": "C28",
+   "nets": [
+    "/TIA_O",
+    "/TIA_X"
+   ],
+   "value": "1n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-09
+  },
+  {
+   "ref": "C29",
+   "nets": [
+    "/IMON_F",
+    "GND"
+   ],
+   "value": "10n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-08
+  },
+  {
+   "ref": "C30",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 5.25,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 9.84322764767529e-08,
+   "c_eff_low": 9.737890044576523e-08,
+   "fraction": 0.984322764767529,
+   "curve": "generic",
+   "rail": "+5V"
+  },
+  {
+   "ref": "C31",
+   "nets": [
+    "/KV_INV",
+    "/N"
+   ],
+   "value": "330nF",
+   "footprint": "aiee:C1206",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 3.3e-07
+  },
+  {
+   "ref": "C32",
+   "nets": [
+    "/MA_INV",
+    "/N"
+   ],
+   "value": "330nF",
+   "footprint": "aiee:C1206",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 3.3e-07
+  },
+  {
+   "ref": "C33",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 5.25,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 9.84322764767529e-08,
+   "c_eff_low": 9.737890044576523e-08,
+   "fraction": 0.984322764767529,
+   "curve": "generic",
+   "rail": "+5V"
+  },
+  {
+   "ref": "C34",
+   "nets": [
+    "+48V",
+    "GND"
+   ],
+   "value": "1uF 100V",
+   "footprint": "aiee:C1206",
+   "rated_v": 100.0,
+   "c_nom": 1e-06,
+   "vdc": 60.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "1206",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 5.48759595521503e-07,
+   "c_eff_low": 4.184673316157624e-07,
+   "fraction": 0.548759595521503,
+   "curve": "generic",
+   "rail": "+48V"
+  },
+  {
+   "ref": "C35",
+   "nets": [
+    "+12V",
+    "GND"
+   ],
+   "value": "1uF 25V",
+   "footprint": "aiee:C0603",
+   "rated_v": 25.0,
+   "c_nom": 1e-06,
+   "vdc": 13.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 6.181874370891245e-07,
+   "c_eff_low": 4.892849816351115e-07,
+   "fraction": 0.6181874370891245,
+   "curve": "generic",
+   "rail": "+12V"
+  },
+  {
+   "ref": "C36",
+   "nets": [
+    "/BK_VCC",
+    "GND"
+   ],
+   "value": "1uF 25V",
+   "footprint": "aiee:C0603",
+   "rated_v": 25.0,
+   "vdc": null,
+   "c_nom": 1e-06
+  },
+  {
+   "ref": "C37",
+   "nets": [
+    "/BK_RAMP",
+    "GND"
+   ],
+   "value": "2.2nF C0G",
+   "footprint": "aiee:C0805",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 2.2000000000000003e-09
+  },
+  {
+   "ref": "C38",
+   "nets": [
+    "/BK_SS",
+    "GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C39",
+   "nets": [
+    "/BK_HB",
+    "/BK_SW"
+   ],
+   "value": "1uF 100V",
+   "footprint": "aiee:C1206",
+   "rated_v": 100.0,
+   "c_nom": 1e-06,
+   "vdc": 12.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "1206",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 9.681557465783167e-07,
+   "c_eff_low": 9.473402792669308e-07,
+   "fraction": 0.9681557465783167,
+   "curve": "generic",
+   "rail": null
+  },
+  {
+   "ref": "C40",
+   "nets": [
+    "/BK_FB",
+    "/BK_RC"
+   ],
+   "value": "2n2",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 2.2000000000000003e-09
+  },
+  {
+   "ref": "C41",
+   "nets": [
+    "/BK_COMP",
+    "/BK_FB"
+   ],
+   "value": "100p",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-10
+  },
+  {
+   "ref": "C42",
+   "nets": [
+    "/BUS",
+    "GND"
+   ],
+   "value": "470uF 63V",
+   "footprint": "aiee:CAP-TH_BD12.5-P5.00-D0.6-FD",
+   "rated_v": 63.0,
+   "c_nom": 0.00047,
+   "vdc": 40.0,
+   "temp_c": 25.0,
+   "kind": "electrolytic",
+   "dielectric": null,
+   "package": null,
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 0.00047,
+   "c_eff_low": 0.00047,
+   "fraction": 1.0,
+   "curve": "none",
+   "rail": "/BUS"
+  },
+  {
+   "ref": "C43",
+   "nets": [
+    "/BUS",
+    "GND"
+   ],
+   "value": "470uF 63V",
+   "footprint": "aiee:CAP-TH_BD12.5-P5.00-D0.6-FD",
+   "rated_v": 63.0,
+   "c_nom": 0.00047,
+   "vdc": 40.0,
+   "temp_c": 25.0,
+   "kind": "electrolytic",
+   "dielectric": null,
+   "package": null,
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 0.00047,
+   "c_eff_low": 0.00047,
+   "fraction": 1.0,
+   "curve": "none",
+   "rail": "/BUS"
+  },
+  {
+   "ref": "C44",
+   "nets": [
+    "/BUS",
+    "GND"
+   ],
+   "value": "470uF 63V",
+   "footprint": "aiee:CAP-TH_BD12.5-P5.00-D0.6-FD",
+   "rated_v": 63.0,
+   "c_nom": 0.00047,
+   "vdc": 40.0,
+   "temp_c": 25.0,
+   "kind": "electrolytic",
+   "dielectric": null,
+   "package": null,
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 0.00047,
+   "c_eff_low": 0.00047,
+   "fraction": 1.0,
+   "curve": "none",
+   "rail": "/BUS"
+  },
+  {
+   "ref": "C45",
+   "nets": [
+    "/BUS",
+    "GND"
+   ],
+   "value": "2.2uF 100V",
+   "footprint": "aiee:C1210",
+   "rated_v": 100.0,
+   "c_nom": 2.2e-06,
+   "vdc": 40.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "1210",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 1.6549740773309683e-06,
+   "c_eff_low": 1.4133722907724902e-06,
+   "fraction": 0.7522609442413491,
+   "curve": "generic",
+   "rail": "/BUS"
+  },
+  {
+   "ref": "C46",
+   "nets": [
+    "/BUS",
+    "GND"
+   ],
+   "value": "2.2uF 100V",
+   "footprint": "aiee:C1210",
+   "rated_v": 100.0,
+   "c_nom": 2.2e-06,
+   "vdc": 40.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "1210",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 1.6549740773309683e-06,
+   "c_eff_low": 1.4133722907724902e-06,
+   "fraction": 0.7522609442413491,
+   "curve": "generic",
+   "rail": "/BUS"
+  },
+  {
+   "ref": "C47",
+   "nets": [
+    "/BUS",
+    "GND"
+   ],
+   "value": "2.2uF 100V",
+   "footprint": "aiee:C1210",
+   "rated_v": 100.0,
+   "c_nom": 2.2e-06,
+   "vdc": 40.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "1210",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 1.6549740773309683e-06,
+   "c_eff_low": 1.4133722907724902e-06,
+   "fraction": 0.7522609442413491,
+   "curve": "generic",
+   "rail": "/BUS"
+  },
+  {
+   "ref": "C48",
+   "nets": [
+    "/BUS",
+    "GND"
+   ],
+   "value": "2.2uF 100V",
+   "footprint": "aiee:C1210",
+   "rated_v": 100.0,
+   "c_nom": 2.2e-06,
+   "vdc": 40.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "1210",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 1.6549740773309683e-06,
+   "c_eff_low": 1.4133722907724902e-06,
+   "fraction": 0.7522609442413491,
+   "curve": "generic",
+   "rail": "/BUS"
+  },
+  {
+   "ref": "C49",
+   "nets": [
+    "+12V",
+    "GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 13.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 9.11032028469751e-08,
+   "c_eff_low": 8.583403185247277e-08,
+   "fraction": 0.9110320284697508,
+   "curve": "generic",
+   "rail": "+12V"
+  },
+  {
+   "ref": "C50",
+   "nets": [
+    "/SG_VREF",
+    "GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C51",
+   "nets": [
+    "/SG_CT",
+    "GND"
+   ],
+   "value": "1n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-09
+  },
+  {
+   "ref": "C52",
+   "nets": [
+    "/SG_SS",
+    "GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C53",
+   "nets": [
+    "+12V",
+    "/BR_RTN"
+   ],
+   "value": "1uF 25V",
+   "footprint": "aiee:C0603",
+   "rated_v": 25.0,
+   "c_nom": 1e-06,
+   "vdc": 13.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 6.181874370891245e-07,
+   "c_eff_low": 4.892849816351115e-07,
+   "fraction": 0.6181874370891245,
+   "curve": "generic",
+   "rail": "+12V"
+  },
+  {
+   "ref": "C54",
+   "nets": [
+    "+12V",
+    "GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 13.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 9.11032028469751e-08,
+   "c_eff_low": 8.583403185247277e-08,
+   "fraction": 0.9110320284697508,
+   "curve": "generic",
+   "rail": "+12V"
+  },
+  {
+   "ref": "C55",
+   "nets": [
+    "/A_VB",
+    "/PRI_A"
+   ],
+   "value": "1uF 100V",
+   "footprint": "aiee:C1206",
+   "rated_v": 100.0,
+   "c_nom": 1e-06,
+   "vdc": 12.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "1206",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 9.681557465783167e-07,
+   "c_eff_low": 9.473402792669308e-07,
+   "fraction": 0.9681557465783167,
+   "curve": "generic",
+   "rail": null
+  },
+  {
+   "ref": "C56",
+   "nets": [
+    "+12V",
+    "/BR_RTN"
+   ],
+   "value": "1uF 25V",
+   "footprint": "aiee:C0603",
+   "rated_v": 25.0,
+   "c_nom": 1e-06,
+   "vdc": 13.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 6.181874370891245e-07,
+   "c_eff_low": 4.892849816351115e-07,
+   "fraction": 0.6181874370891245,
+   "curve": "generic",
+   "rail": "+12V"
+  },
+  {
+   "ref": "C57",
+   "nets": [
+    "+12V",
+    "GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 13.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 9.11032028469751e-08,
+   "c_eff_low": 8.583403185247277e-08,
+   "fraction": 0.9110320284697508,
+   "curve": "generic",
+   "rail": "+12V"
+  },
+  {
+   "ref": "C58",
+   "nets": [
+    "/B_VB",
+    "/PRI_B"
+   ],
+   "value": "1uF 100V",
+   "footprint": "aiee:C1206",
+   "rated_v": 100.0,
+   "c_nom": 1e-06,
+   "vdc": 12.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "1206",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 9.681557465783167e-07,
+   "c_eff_low": 9.473402792669308e-07,
+   "fraction": 0.9681557465783167,
+   "curve": "generic",
+   "rail": null
+  },
+  {
+   "ref": "C60",
+   "nets": [
+    "/TRIP_N",
+    "GND"
+   ],
+   "value": "100p",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-10
+  },
+  {
+   "ref": "C61",
+   "nets": [
+    "+12V",
+    "GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 13.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 9.11032028469751e-08,
+   "c_eff_low": 8.583403185247277e-08,
+   "fraction": 0.9110320284697508,
+   "curve": "generic",
+   "rail": "+12V"
+  },
+  {
+   "ref": "C62",
+   "nets": [
+    "/OVP_TH",
+    "GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C63",
+   "nets": [
+    "/BUSDIV",
+    "GND"
+   ],
+   "value": "10n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-08
+  },
+  {
+   "ref": "C64",
+   "nets": [
+    "+12V",
+    "GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 13.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 9.11032028469751e-08,
+   "c_eff_low": 8.583403185247277e-08,
+   "fraction": 0.9110320284697508,
+   "curve": "generic",
+   "rail": "+12V"
+  },
+  {
+   "ref": "C65",
+   "nets": [
+    "/OCP_F",
+    "GND"
+   ],
+   "value": "1n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-09
+  },
+  {
+   "ref": "C66",
+   "nets": [
+    "+12V",
+    "GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 13.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 9.11032028469751e-08,
+   "c_eff_low": 8.583403185247277e-08,
+   "fraction": 0.9110320284697508,
+   "curve": "generic",
+   "rail": "+12V"
+  },
+  {
+   "ref": "C67",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 5.25,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 9.84322764767529e-08,
+   "c_eff_low": 9.737890044576523e-08,
+   "fraction": 0.984322764767529,
+   "curve": "generic",
+   "rail": "+5V"
+  },
+  {
+   "ref": "C68",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 5.25,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 9.84322764767529e-08,
+   "c_eff_low": 9.737890044576523e-08,
+   "fraction": 0.984322764767529,
+   "curve": "generic",
+   "rail": "+5V"
+  },
+  {
+   "ref": "C69",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 5.25,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 9.84322764767529e-08,
+   "c_eff_low": 9.737890044576523e-08,
+   "fraction": 0.984322764767529,
+   "curve": "generic",
+   "rail": "+5V"
+  },
+  {
+   "ref": "C70",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 5.25,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 9.84322764767529e-08,
+   "c_eff_low": 9.737890044576523e-08,
+   "fraction": 0.984322764767529,
+   "curve": "generic",
+   "rail": "+5V"
+  },
+  {
+   "ref": "C71",
+   "nets": [
+    "/BOVP_TH",
+    "GND"
+   ],
+   "value": "10n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-08
+  },
+  {
+   "ref": "C72",
+   "nets": [
+    "/SD",
+    "GND"
+   ],
+   "value": "1n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-09
+  },
+  {
+   "ref": "C74",
+   "nets": [
+    "+48V",
+    "GND"
+   ],
+   "value": "100nF 100V",
+   "footprint": "aiee:C0603",
+   "rated_v": 100.0,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 60.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 6.03196963917137e-08,
+   "c_eff_low": 4.735435392058626e-08,
+   "fraction": 0.603196963917137,
+   "curve": "generic",
+   "rail": "+48V"
+  },
+  {
+   "ref": "C75",
+   "nets": [
+    "+48V",
+    "GND"
+   ],
+   "value": "100nF 100V",
+   "footprint": "aiee:C0603",
+   "rated_v": 100.0,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 60.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 6.03196963917137e-08,
+   "c_eff_low": 4.735435392058626e-08,
+   "fraction": 0.603196963917137,
+   "curve": "generic",
+   "rail": "+48V"
+  },
+  {
+   "ref": "C76",
+   "nets": [
+    "+48V",
+    "GND"
+   ],
+   "value": "100uF 63V polymer",
+   "footprint": "aiee:CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "rated_v": 63.0,
+   "c_nom": 9.999999999999999e-05,
+   "vdc": 60.0,
+   "temp_c": 25.0,
+   "kind": "electrolytic",
+   "dielectric": null,
+   "package": null,
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.999999999999999e-05,
+   "c_eff_low": 9.999999999999999e-05,
+   "fraction": 1.0,
+   "curve": "none",
+   "rail": "+48V"
+  },
+  {
+   "ref": "C77",
+   "nets": [
+    "+48V",
+    "GND"
+   ],
+   "value": "100uF 63V polymer",
+   "footprint": "aiee:CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "rated_v": 63.0,
+   "c_nom": 9.999999999999999e-05,
+   "vdc": 60.0,
+   "temp_c": 25.0,
+   "kind": "electrolytic",
+   "dielectric": null,
+   "package": null,
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.999999999999999e-05,
+   "c_eff_low": 9.999999999999999e-05,
+   "fraction": 1.0,
+   "curve": "none",
+   "rail": "+48V"
+  },
+  {
+   "ref": "C78",
+   "nets": [
+    "+48V",
+    "GND"
+   ],
+   "value": "100uF 63V polymer",
+   "footprint": "aiee:CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "rated_v": 63.0,
+   "c_nom": 9.999999999999999e-05,
+   "vdc": 60.0,
+   "temp_c": 25.0,
+   "kind": "electrolytic",
+   "dielectric": null,
+   "package": null,
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.999999999999999e-05,
+   "c_eff_low": 9.999999999999999e-05,
+   "fraction": 1.0,
+   "curve": "none",
+   "rail": "+48V"
+  },
+  {
+   "ref": "C79",
+   "nets": [
+    "+48V",
+    "GND"
+   ],
+   "value": "100uF 63V polymer",
+   "footprint": "aiee:CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "rated_v": 63.0,
+   "c_nom": 9.999999999999999e-05,
+   "vdc": 60.0,
+   "temp_c": 25.0,
+   "kind": "electrolytic",
+   "dielectric": null,
+   "package": null,
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.999999999999999e-05,
+   "c_eff_low": 9.999999999999999e-05,
+   "fraction": 1.0,
+   "curve": "none",
+   "rail": "+48V"
+  },
+  {
+   "ref": "C80",
+   "nets": [
+    "+48V",
+    "GND"
+   ],
+   "value": "100uF 63V polymer",
+   "footprint": "aiee:CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "rated_v": 63.0,
+   "c_nom": 9.999999999999999e-05,
+   "vdc": 60.0,
+   "temp_c": 25.0,
+   "kind": "electrolytic",
+   "dielectric": null,
+   "package": null,
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.999999999999999e-05,
+   "c_eff_low": 9.999999999999999e-05,
+   "fraction": 1.0,
+   "curve": "none",
+   "rail": "+48V"
+  },
+  {
+   "ref": "C81",
+   "nets": [
+    "+48V",
+    "GND"
+   ],
+   "value": "100uF 63V polymer",
+   "footprint": "aiee:CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "rated_v": 63.0,
+   "c_nom": 9.999999999999999e-05,
+   "vdc": 60.0,
+   "temp_c": 25.0,
+   "kind": "electrolytic",
+   "dielectric": null,
+   "package": null,
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.999999999999999e-05,
+   "c_eff_low": 9.999999999999999e-05,
+   "fraction": 1.0,
+   "curve": "none",
+   "rail": "+48V"
+  },
+  {
+   "ref": "C82",
+   "nets": [
+    "/BUS",
+    "GND"
+   ],
+   "value": "100uF 63V polymer",
+   "footprint": "aiee:CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "rated_v": 63.0,
+   "c_nom": 9.999999999999999e-05,
+   "vdc": 40.0,
+   "temp_c": 25.0,
+   "kind": "electrolytic",
+   "dielectric": null,
+   "package": null,
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.999999999999999e-05,
+   "c_eff_low": 9.999999999999999e-05,
+   "fraction": 1.0,
+   "curve": "none",
+   "rail": "/BUS"
+  },
+  {
+   "ref": "C83",
+   "nets": [
+    "/BUS",
+    "GND"
+   ],
+   "value": "100uF 63V polymer",
+   "footprint": "aiee:CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "rated_v": 63.0,
+   "c_nom": 9.999999999999999e-05,
+   "vdc": 40.0,
+   "temp_c": 25.0,
+   "kind": "electrolytic",
+   "dielectric": null,
+   "package": null,
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.999999999999999e-05,
+   "c_eff_low": 9.999999999999999e-05,
+   "fraction": 1.0,
+   "curve": "none",
+   "rail": "/BUS"
+  },
+  {
+   "ref": "C84",
+   "nets": [
+    "/BUS",
+    "GND"
+   ],
+   "value": "100uF 63V polymer",
+   "footprint": "aiee:CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "rated_v": 63.0,
+   "c_nom": 9.999999999999999e-05,
+   "vdc": 40.0,
+   "temp_c": 25.0,
+   "kind": "electrolytic",
+   "dielectric": null,
+   "package": null,
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.999999999999999e-05,
+   "c_eff_low": 9.999999999999999e-05,
+   "fraction": 1.0,
+   "curve": "none",
+   "rail": "/BUS"
+  },
+  {
+   "ref": "C85",
+   "nets": [
+    "/BUS",
+    "GND"
+   ],
+   "value": "100uF 63V polymer",
+   "footprint": "aiee:CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "rated_v": 63.0,
+   "c_nom": 9.999999999999999e-05,
+   "vdc": 40.0,
+   "temp_c": 25.0,
+   "kind": "electrolytic",
+   "dielectric": null,
+   "package": null,
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.999999999999999e-05,
+   "c_eff_low": 9.999999999999999e-05,
+   "fraction": 1.0,
+   "curve": "none",
+   "rail": "/BUS"
+  },
+  {
+   "ref": "C86",
+   "nets": [
+    "/BUS",
+    "GND"
+   ],
+   "value": "100uF 63V polymer",
+   "footprint": "aiee:CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "rated_v": 63.0,
+   "c_nom": 9.999999999999999e-05,
+   "vdc": 40.0,
+   "temp_c": 25.0,
+   "kind": "electrolytic",
+   "dielectric": null,
+   "package": null,
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.999999999999999e-05,
+   "c_eff_low": 9.999999999999999e-05,
+   "fraction": 1.0,
+   "curve": "none",
+   "rail": "/BUS"
+  },
+  {
+   "ref": "C87",
+   "nets": [
+    "/BUS",
+    "GND"
+   ],
+   "value": "100uF 63V polymer",
+   "footprint": "aiee:CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "rated_v": 63.0,
+   "c_nom": 9.999999999999999e-05,
+   "vdc": 40.0,
+   "temp_c": 25.0,
+   "kind": "electrolytic",
+   "dielectric": null,
+   "package": null,
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.999999999999999e-05,
+   "c_eff_low": 9.999999999999999e-05,
+   "fraction": 1.0,
+   "curve": "none",
+   "rail": "/BUS"
+  },
+  {
+   "ref": "C88",
+   "nets": [
+    "/BR_RTN",
+    "/PRI_A_SN"
+   ],
+   "value": "2.2nF 100V C0G",
+   "footprint": "aiee:C0805",
+   "rated_v": 100.0,
+   "vdc": null,
+   "c_nom": 2.2000000000000003e-09
+  },
+  {
+   "ref": "C89",
+   "nets": [
+    "/BR_RTN",
+    "/PRI_B_SN"
+   ],
+   "value": "2.2nF 100V C0G",
+   "footprint": "aiee:C0805",
+   "rated_v": 100.0,
+   "vdc": null,
+   "c_nom": 2.2000000000000003e-09
+  }
+ ],
+ "dc_unknown": [
+  "C9",
+  "C10",
+  "C11",
+  "C12",
+  "C18",
+  "C19",
+  "C21",
+  "C22",
+  "C23",
+  "C24",
+  "C25",
+  "C26",
+  "C28",
+  "C29",
+  "C31",
+  "C32",
+  "C36",
+  "C37",
+  "C38",
+  "C40",
+  "C41",
+  "C50",
+  "C51",
+  "C52",
+  "C60",
+  "C62",
+  "C63",
+  "C65",
+  "C71",
+  "C72",
+  "C88",
+  "C89"
+ ],
+ "known_unknowns": [
+  {
+   "ref": "C13",
+   "what": "dielectric",
+   "why": "not named in value or parts.json: X5R assumed for >= 1 uF"
+  },
+  {
+   "ref": "C14",
+   "what": "dielectric",
+   "why": "not named in value or parts.json: X5R assumed for >= 1 uF"
+  },
+  {
+   "ref": "C16",
+   "what": "dielectric",
+   "why": "not named in value or parts.json: X5R assumed for >= 1 uF"
+  },
+  {
+   "ref": "C17",
+   "what": "dielectric",
+   "why": "not named in value or parts.json: X5R assumed for >= 1 uF"
+  },
+  {
+   "ref": "C34",
+   "what": "dielectric",
+   "why": "not named in value or parts.json: X5R assumed for >= 1 uF"
+  },
+  {
+   "ref": "C35",
+   "what": "dielectric",
+   "why": "not named in value or parts.json: X5R assumed for >= 1 uF"
+  },
+  {
+   "ref": "C45",
+   "what": "dielectric",
+   "why": "not named in value or parts.json: X5R assumed for >= 1 uF"
+  },
+  {
+   "ref": "C46",
+   "what": "dielectric",
+   "why": "not named in value or parts.json: X5R assumed for >= 1 uF"
+  },
+  {
+   "ref": "C47",
+   "what": "dielectric",
+   "why": "not named in value or parts.json: X5R assumed for >= 1 uF"
+  },
+  {
+   "ref": "C48",
+   "what": "dielectric",
+   "why": "not named in value or parts.json: X5R assumed for >= 1 uF"
+  },
+  {
+   "ref": "C5",
+   "what": "dielectric",
+   "why": "not named in value or parts.json: X5R assumed for >= 1 uF"
+  },
+  {
+   "ref": "C53",
+   "what": "dielectric",
+   "why": "not named in value or parts.json: X5R assumed for >= 1 uF"
+  },
+  {
+   "ref": "C56",
+   "what": "dielectric",
+   "why": "not named in value or parts.json: X5R assumed for >= 1 uF"
+  },
+  {
+   "ref": "C6",
+   "what": "dielectric",
+   "why": "not named in value or parts.json: X5R assumed for >= 1 uF"
+  },
+  {
+   "ref": "C7",
+   "what": "dielectric",
+   "why": "not named in value or parts.json: X5R assumed for >= 1 uF"
+  },
+  {
+   "ref": "C74",
+   "what": "dielectric",
+   "why": "not named in value or parts.json: X5R assumed for >= 1 uF"
+  },
+  {
+   "ref": "C75",
+   "what": "dielectric",
+   "why": "not named in value or parts.json: X5R assumed for >= 1 uF"
+  },
+  {
+   "ref": "C8",
+   "what": "dielectric",
+   "why": "not named in value or parts.json: X5R assumed for >= 1 uF"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row LM5116MHX/NOPB",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row LM5017MRX/NOPB",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row SG3525AP013TR",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row IR2110STRPBF",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row LM393DR2G",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row TLV9062IDR",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row TL431AIDBZR",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 74LVC1G14GV",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 74LVC1G74DP,125",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row SN74LVC1G00DCKR",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row AMS1117-5.0",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row EL357N(C)(TA)-G",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 2N7002",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row LBAT54ALT1G",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row BAT54S,215",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row ES1D",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1N4148W",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row SMCJ58A",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row nSMD020-30V",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row IRFB4110PBF",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row FC-SE2920D-100M-60A",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row YNR6045-680M",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row ERJ1JM471W25OT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row B32774D4106K000",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row FS32X225K101EGG",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CL31B105KCHNNNE",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row ASR-K-3-2F",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row BH254V-20P",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row KF142V-5.08-4P",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row SN74LVC1G17DBVR(UMW)",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row IPP045N10N3G(UMW)",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF4701T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF7502T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF4700T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603KRX7R9BB104",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603JRNPO9BN101",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603KRX7R9BB103",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row TCC0805X5R106K250FT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603JRNPO9BN102",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603JRNPO9BN152",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row TCC0603X7R105K250CT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CGA1206X5R226M250NT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603KRX7R9BB222",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CL21C222JBFNNNE",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC1206KRX7R9BB334",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603KRX7R9BB332",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC1206KRX7R9BB104",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF100JT5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF1000T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF1003T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF1002T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row RCA0311KFLF",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF1213T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row FRC0603F1242TS",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row RC0603FR-0714KL",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF1503T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF1583T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF1602T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row FRC0603F1803TS",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF1001T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF2003T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF2202T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF2212T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row FRC0603F2493TS",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF2402T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row FRC0603F3242TS",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF3300T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row FRC0603F3481TS",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row RC0603FR-07499KL",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF4992T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row FRC0603F4421TS",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF6802T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row FRC0603F6981TS",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row FRC0603F7321TS",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row FRC0603F8062TS",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row FRC0603F8873TS",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row FRC0603F8872TS",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row RC1206FR-074R7L",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 25121WJ0472T4E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row PA63V100M8x12",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF220KT5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row MMSZ5245BT1G",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row C3D1U506KFAA382",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0805JKNPO0BN222",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603KRX7R0BB104",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T12:23:58+00:00",
+ "input": "kicad/hv-inverter.net",
+ "input_digest": "netlist_canonical:537acbd735f71368b9c350595f7e6fdf95d460c23ebd91d5ac198ecfcccfdf33"
+}

@@ -1,0 +1,74 @@
+{
+ "script": "fp_verify",
+ "status": "pass",
+ "board": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR.kicad_mod",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "footprint": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+ "footprint_file": "lib/aiee.pretty/SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR.kicad_mod",
+ "copper_pads": 3,
+ "total_pads": 3,
+ "measured_pitch_mm": 1.9,
+ "pitch_rows": [
+  {
+   "pads": "2..1 (2 pads)",
+   "pitch_mm": 1.9,
+   "expected_mm": 1.9,
+   "ok": true
+  }
+ ],
+ "measured_pad_size_mm": [
+  0.6,
+  1.07
+ ],
+ "pad_size_by_axis": null,
+ "two_terminal_land": null,
+ "measured_row_spacing_mm": null,
+ "has_courtyard": true,
+ "has_silk": true,
+ "land_pattern": {
+  "package": "SOT-23 (MR)",
+  "pad_count": 3,
+  "pitch_mm": 1.9,
+  "pitches_mm": [
+   {
+    "pads": [
+     "1",
+     "2"
+    ],
+    "pitch_mm": 1.9
+   }
+  ],
+  "pads_source": "Torex XC6206 ETR0305_004b p.13 Packaging Information SOT-23 (package outline only; the only reference pattern given, p.14, is for USP-6B)",
+  "pin1": "1",
+  "notes": "The datasheet gives NO recommended land pattern for SOT-23, only the outline (p.13, mm): body length 2.9+-0.2, body width 1.6 +0.2/-0.1, span over leads 2.8+-0.2, pin 1 to pin 2 1.9+-0.2, (0.95) pin to centreline (reference), lead width 0.4 +0.1/-0.05, lead thickness 0.15 +0.1/-0.05, height 1.1+-0.1, standoff 0~0.1, foot 0.2 min. Pin 3 sits opposite, centred between pins 1 and 2 (p.2 top view). Pad sizes and courtyard must come from a standard SOT-23-3 land."
+ },
+ "mechanical": null,
+ "pin1": null,
+ "pad_numbering": {
+  "from": "direction",
+  "fit": true,
+  "direction": "ccw",
+  "family": "perimeter",
+  "token": "SOT"
+ },
+ "ball_map": null,
+ "coverage": {
+  "pin1": "judged",
+  "pad_numbering": "judged",
+  "pitch": "judged",
+  "pad_size": "not_stated",
+  "land_gap": "not_stated",
+  "ball_map": "not_stated"
+ },
+ "svg": "reports/fp_verify_U105_C5446.overlay.svg",
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-15T00:19:47+00:00",
+ "input": "lib/aiee.pretty/SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR.kicad_mod",
+ "input_digest": "sexpr_no_uuid:157dbeb37d87d6fc6caf5a680ed83256378bd35b6e5a07f0ae2a7591149cc5ea"
+}

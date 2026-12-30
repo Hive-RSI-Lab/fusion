@@ -1,0 +1,603 @@
+{
+  "board": {
+    "name": "controller",
+    "outline_mm": [
+      100,
+      80
+    ],
+    "origin": [
+      100.0,
+      100.0
+    ],
+    "layers": 4
+  },
+  "notes": [
+    "Fusor controller rev 2. GND (logic) and GND_F (field, HV supply side) are isolated: AMC1311 x2, ISO7742F, TLP385 x2 across an L-shaped barrier band with a routed slot under the isolators. No net on this board is above 33 V; the pump's mains is switched off-board by a relay driven from J11. voltage_pairs GND-/GND_F 71 V = 50 V rms working peak across the field barrier, so check_creepage judges the barrier too (the barrier's own 8 mm target is check_isolation's).",
+    "blocks: fsw from the datasheets: LMR16030 RT 49.9k = 500 kHz (Table 1, eq. 5); LMR16006X fixed 0.7 MHz.",
+    "blocks inductor_isat_a: the lower of the two currents in JLC's part description (L1 C15857 '2.1A 2.4A', L2 C83472 '1.3A 1A'); Sunlord sheet not opened."
+  ],
+  "voltages": [
+    {
+      "net": "/VIN_RAW",
+      "voltage": 30
+    },
+    {
+      "net": "/VIN_F",
+      "voltage": 30
+    },
+    {
+      "net": "+24V",
+      "voltage": 30
+    },
+    {
+      "net": "/LOOP_IN",
+      "voltage": 33
+    },
+    {
+      "net": "/LOOP_OUT",
+      "voltage": 33
+    },
+    {
+      "net": "/LOOP_MID",
+      "voltage": 33
+    },
+    {
+      "net": "/K1_EN",
+      "voltage": 33
+    },
+    {
+      "net": "/CONT_OUT",
+      "voltage": 33
+    },
+    {
+      "net": "/K1_RET",
+      "voltage": 33
+    },
+    {
+      "net": "/K1_EN_DIV",
+      "voltage": 33
+    }
+  ],
+  "power": [
+    {
+      "net": "/VIN_RAW",
+      "current_a": 1.5,
+      "dt_c": 10,
+      "pdn": false
+    },
+    {
+      "net": "/VIN_F",
+      "current_a": 1.5,
+      "dt_c": 10,
+      "pdn": false
+    },
+    {
+      "net": "+24V",
+      "current_a": 1.5,
+      "dt_c": 10
+    },
+    {
+      "net": "+12V",
+      "current_a": 1.0,
+      "dt_c": 10
+    },
+    {
+      "net": "+3V3",
+      "current_a": 0.5,
+      "dt_c": 10
+    },
+    {
+      "net": "/LOOP_IN",
+      "current_a": 2.2,
+      "dt_c": 20,
+      "min_width_mm": 1.0
+    },
+    {
+      "net": "/LOOP_OUT",
+      "current_a": 2.2,
+      "dt_c": 20,
+      "min_width_mm": 0.8
+    },
+    {
+      "net": "/LOOP_MID",
+      "current_a": 2.2,
+      "dt_c": 20,
+      "min_width_mm": 0.8
+    },
+    {
+      "net": "/CONT_OUT",
+      "current_a": 1.0,
+      "dt_c": 20,
+      "min_width_mm": 0.8
+    },
+    {
+      "net": "/VALVE_PWR",
+      "current_a": 1.1,
+      "dt_c": 20,
+      "min_width_mm": 1.0
+    },
+    {
+      "net": "/VALVE_LS",
+      "current_a": 1.1,
+      "dt_c": 20,
+      "min_width_mm": 1.0
+    },
+    {
+      "net": "/PUMP_PWR",
+      "current_a": 0.5,
+      "dt_c": 20,
+      "min_width_mm": 0.8
+    },
+    {
+      "net": "/PUMP_LS",
+      "current_a": 0.5,
+      "dt_c": 20,
+      "min_width_mm": 0.8
+    },
+    {
+      "net": "/+24V_AUX",
+      "current_a": 1.1,
+      "dt_c": 20,
+      "min_width_mm": 0.8
+    }
+  ],
+  "planes": [
+    {
+      "layer": "In1.Cu",
+      "net": "GND",
+      "region": [
+        129.8,
+        100.0,
+        200.0,
+        180.0
+      ]
+    },
+    {
+      "layer": "In1.Cu",
+      "net": "GND",
+      "region": [
+        100.0,
+        100.0,
+        129.8,
+        121.2
+      ]
+    },
+    {
+      "layer": "In1.Cu",
+      "net": "/GND_F",
+      "region": [
+        100.0,
+        130.8,
+        120.2,
+        180.0
+      ]
+    },
+    {
+      "layer": "In2.Cu",
+      "net": "+3V3",
+      "region": [
+        129.8,
+        100.0,
+        200.0,
+        180.0
+      ]
+    },
+    {
+      "layer": "In2.Cu",
+      "net": "/GND_F",
+      "region": [
+        100.0,
+        130.8,
+        120.2,
+        180.0
+      ]
+    }
+  ],
+  "placement": {
+    "edges": [
+      {
+        "ref": "J1",
+        "edge": "left",
+        "pos": 0.175,
+        "rot": 270
+      },
+      {
+        "ref": "J7",
+        "edge": "top",
+        "pos": 0.17,
+        "rot": 180
+      },
+      {
+        "ref": "J8",
+        "edge": "top",
+        "pos": 0.335,
+        "rot": 180
+      },
+      {
+        "ref": "J2",
+        "edge": "top",
+        "pos": 0.68
+      },
+      {
+        "ref": "J5",
+        "edge": "top",
+        "pos": 0.84,
+        "rot": 180
+      },
+      {
+        "ref": "J4",
+        "edge": "right",
+        "pos": 0.2675,
+        "rot": 90
+      },
+      {
+        "ref": "J9",
+        "edge": "right",
+        "pos": 0.60625,
+        "rot": 90
+      },
+      {
+        "ref": "J6",
+        "edge": "right",
+        "pos": 0.8075,
+        "rot": 90
+      },
+      {
+        "ref": "J13",
+        "edge": "bottom",
+        "pos": 0.355,
+        "rot": 0
+      },
+      {
+        "ref": "J12",
+        "edge": "bottom",
+        "pos": 0.47,
+        "rot": 0
+      },
+      {
+        "ref": "J10",
+        "edge": "bottom",
+        "pos": 0.585,
+        "rot": 0
+      },
+      {
+        "ref": "J11",
+        "edge": "bottom",
+        "pos": 0.76,
+        "rot": 0
+      }
+    ],
+    "fixed": [
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "U1",
+      "J3",
+      "U10",
+      "U9",
+      "U7",
+      "U6",
+      "C23",
+      "C24",
+      "C22",
+      "R21",
+      "R20",
+      "C29",
+      "C30",
+      "C28",
+      "R28",
+      "R27",
+      "C36",
+      "R34",
+      "R35",
+      "R36",
+      "R43",
+      "Q2",
+      "R42",
+      "U4",
+      "C16",
+      "C17",
+      "C18",
+      "U19",
+      "Q7",
+      "R74",
+      "R75",
+      "R76",
+      "D22"
+    ],
+    "keepouts": [],
+    "sides": [
+      {
+        "ref": "U1",
+        "side": "front",
+        "reason": "module"
+      },
+      {
+        "ref": "K1",
+        "side": "front",
+        "reason": "TH relay"
+      }
+    ],
+    "seed_keepouts": [
+      {
+        "rect": [
+          100,
+          121.5,
+          129.5,
+          180
+        ],
+        "side": "both",
+        "reason": "field region + 8 mm isolation barrier (logic parts out)"
+      },
+      {
+        "rect": [
+          140,
+          93.5,
+          164,
+          101
+        ],
+        "side": "both",
+        "reason": "ESP32 antenna (module overhangs top edge 6.4 mm; clear all layers)"
+      }
+    ]
+  },
+  "isolation": {
+    "domains": {
+      "LOGIC": {
+        "nets": [
+          "+12V",
+          "+24V",
+          "+3V3",
+          "/+24V_AUX",
+          "/BEACON_DRV",
+          "/BEACON_G",
+          "/BEACON_HOLD",
+          "/BEACON_LS",
+          "/BEACON_OR",
+          "/BH_A",
+          "/BH_C",
+          "/BH_INP",
+          "/BH_REF",
+          "/BOOT",
+          "/BOOT12",
+          "/CB3",
+          "/CC1",
+          "/CC2",
+          "/CMP_INP",
+          "/CMP_REF",
+          "/CONT_OUT",
+          "/EN_D",
+          "/EN_R",
+          "/EN_READBACK",
+          "/ESP_EN",
+          "/FAULT_L",
+          "/FB12",
+          "/FB3",
+          "/FLT_LED",
+          "/GM_CL",
+          "/GM_IN",
+          "/GM_PULSE",
+          "/HS_A",
+          "/HS_D",
+          "/HV_ACTIVE",
+          "/HV_EN_REQ",
+          "/HV_GATE",
+          "/HV_GATE_G",
+          "/HV_INM",
+          "/HV_INP",
+          "/HV_MON_ADC",
+          "/HV_MON_L",
+          "/HV_ON_CMP",
+          "/HV_SET_L",
+          "/HV_VN",
+          "/HV_VP",
+          "/HV_WARN",
+          "/I_INM",
+          "/I_INP",
+          "/I_LIM_L",
+          "/I_MON_ADC",
+          "/I_MON_L",
+          "/I_VN",
+          "/I_VP",
+          "/K1_EN",
+          "/K1_EN_DIV",
+          "/LOOP_IN",
+          "/LOOP_MID",
+          "/LOOP_OUT",
+          "/LOOP_SENSE",
+          "/LS_D",
+          "/LS_OA",
+          "/LS_R",
+          "/NEU_CL",
+          "/NEU_IN",
+          "/NEU_PULSE",
+          "/NEU_PWR",
+          "/OPTO_A",
+          "/OPTO_K",
+          "/P1_MID",
+          "/P1_PWR",
+          "/P1_SIG",
+          "/P2_MID",
+          "/P2_PWR",
+          "/P2_SIG",
+          "/PUMP_G",
+          "/PUMP_LS",
+          "/PUMP_ON",
+          "/PUMP_PWR",
+          "/PWR_LED",
+          "/RT12",
+          "/SS12",
+          "/SW12",
+          "/SW3",
+          "/USB_DN",
+          "/USB_DP",
+          "/VAC_P1",
+          "/VAC_P2",
+          "/VALVE_G",
+          "/VALVE_LS",
+          "/VALVE_PWM",
+          "/VALVE_PWR",
+          "/VBUS",
+          "/VIN_F",
+          "/VIN_RAW",
+          "/WARN_G",
+          "/WARN_LS",
+          "/WDOG_KICK",
+          "/WDOG_Q",
+          "/WD_CX",
+          "/WD_RCX",
+          "GND",
+          "unconnected-(J2-SBU1-PadA8)",
+          "unconnected-(J2-SBU2-PadB8)",
+          "unconnected-(K1-Pad11)",
+          "unconnected-(K1-Pad6)",
+          "unconnected-(SW1-B-Pad2)",
+          "unconnected-(SW1-C-Pad3)",
+          "unconnected-(SW2-B-Pad2)",
+          "unconnected-(SW2-C-Pad3)",
+          "unconnected-(U1-IO3-Pad15)",
+          "unconnected-(U1-IO35-Pad28)",
+          "unconnected-(U1-IO36-Pad29)",
+          "unconnected-(U1-IO37-Pad30)",
+          "unconnected-(U1-IO38-Pad31)",
+          "unconnected-(U1-IO39-Pad32)",
+          "unconnected-(U1-IO40-Pad33)",
+          "unconnected-(U1-IO41-Pad34)",
+          "unconnected-(U1-IO42-Pad35)",
+          "unconnected-(U1-IO45-Pad26)",
+          "unconnected-(U1-IO46-Pad16)",
+          "unconnected-(U1-IO47-Pad24)",
+          "unconnected-(U1-IO48-Pad25)",
+          "unconnected-(U1-RXD0-Pad36)",
+          "unconnected-(U1-TXD0-Pad37)",
+          "unconnected-(U17-NC-Pad1)",
+          "unconnected-(U18-NC-Pad1)",
+          "/K1_PERMIT",
+          "/K1_PG",
+          "/K1_RB",
+          "/K1_RET"
+        ]
+      },
+      "FIELD": {
+        "nets": [
+          "/+12V_F",
+          "/+5V_F",
+          "/EN_GATE_F",
+          "/EN_HS",
+          "/EN_LED_A",
+          "/EN_LED_K",
+          "/EN_RB_F",
+          "/FAULT_N_F",
+          "/GND_F",
+          "/HS_G",
+          "/HV_DIV",
+          "/HV_MON_F",
+          "/HV_SET_F",
+          "/HV_SET_F0",
+          "/I_DIV",
+          "/I_LIM_F",
+          "/I_LIM_F0",
+          "/I_MON_F",
+          "/FAULT_N_F0"
+        ]
+      }
+    },
+    "barriers": [
+      {
+        "name": "field",
+        "between": [
+          "LOGIC",
+          "FIELD"
+        ],
+        "standard": "iec60664-1",
+        "grade": "basic",
+        "working_v_rms": 50,
+        "impulse_v": 1500,
+        "pollution_degree": 2,
+        "material_group": "IIIb",
+        "altitude_m": 2000,
+        "min_clearance_mm": 7.0,
+        "min_creepage_mm": 8.0,
+        "slot_earns_creepage": true,
+        "column": "general"
+      }
+    ],
+    "parts": {
+      "U6": {
+        "kind": "isolation_amplifier",
+        "grade": "reinforced",
+        "working_v_rms": 1000,
+        "impulse_v": 7000,
+        "withstand_v_rms": 5000,
+        "creepage_mm": 8.5,
+        "source": "AMC1311 DWV package, from memory (TI datasheet not re-read here): reinforced, 5000 Vrms, CPG/CLR 8.5 mm. Unverified."
+      },
+      "U7": {
+        "kind": "isolation_amplifier",
+        "grade": "reinforced",
+        "working_v_rms": 1000,
+        "impulse_v": 7000,
+        "withstand_v_rms": 5000,
+        "creepage_mm": 8.5,
+        "source": "as U6. Unverified."
+      },
+      "U9": {
+        "kind": "digital_isolator",
+        "grade": "reinforced",
+        "working_v_rms": 1000,
+        "impulse_v": 7000,
+        "withstand_v_rms": 5000,
+        "creepage_mm": 8.0,
+        "source": "ISO7742 DW (SOIC-16 wide) datasheet SLLSEU0, opened: 5000 Vrms reinforced option; package CPG/CLR > 8 mm. Land gap 7.3 mm (IPC nominal) on this footprint: the routed slot under it carries the creepage."
+      },
+      "U10": {
+        "kind": "optocoupler",
+        "grade": "reinforced",
+        "working_v_rms": 707,
+        "impulse_v": 8000,
+        "withstand_v_rms": 5000,
+        "creepage_mm": 8.0,
+        "source": "TLP385 datasheet, opened: 5000 Vrms, creepage 8.0 mm min, clearance 8.0 mm min, insulation thickness 0.4 mm."
+      },
+      "U19": {
+        "kind": "optocoupler",
+        "grade": "reinforced",
+        "working_v_rms": 707,
+        "impulse_v": 8000,
+        "withstand_v_rms": 5000,
+        "creepage_mm": 8.0,
+        "source": "as U10 (TLP385 high-side enable switch)."
+      }
+    }
+  },
+  "voltage_pairs": [
+    {
+      "a": "GND",
+      "b": "/GND_F",
+      "voltage": 71
+    }
+  ],
+  "blocks": [
+    {
+      "name": "buck_12v",
+      "topology": "buck",
+      "ic": "U2",
+      "operating_point": {
+        "vout_v": 12,
+        "fsw_khz": 500,
+        "inductor_isat_a": 2.1
+      }
+    },
+    {
+      "name": "buck_3v3",
+      "topology": "buck",
+      "ic": "U3",
+      "operating_point": {
+        "vout_v": 3.3,
+        "fsw_khz": 700,
+        "inductor_isat_a": 1.0
+      }
+    }
+  ]
+}

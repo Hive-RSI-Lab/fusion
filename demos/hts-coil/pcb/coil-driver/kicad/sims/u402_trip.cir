@@ -1,0 +1,140 @@
+* u402_trip: OPA2188 (U402) -IN current when a trip clamps the loops (tran).
+* source netlist: kicad/coil-driver.net, loop sheet.
+* rename map (sim_run --fragment): +12V -> P12V, +12V_A -> P12V_A,
+*   /ARMED -> N_ARMED, /DAC_OUT -> N_DAC_OUT, /loop/DAC_VOUT -> N_LOOP_DAC_VOUT,
+*   /loop/CLAMP_G -> N_LOOP_CLAMP_G, /loop/SETx -> N_LOOP_SETx,
+*   /loop/INNx -> N_LOOP_INNx, /loop/COMPx -> N_LOOP_COMPx, /loop/OUTx -> N_LOOP_OUTx,
+*   /QxG -> N_QxG, /Sx_P -> N_Sx_P, /loop/INMx -> inmx, GND -> 0. inn1p/inn2p =
+*   U402 pin 2/6 side of a 0 V ammeter (VAM1/VAM2) inserted at the pin;
+*   R422/R423 1k = the board series R from INNx to the -IN pin (INMx).
+* covers: U402 Q401 Q402 Q403 Q404 R403 R416 R417 R420 R421 R408 R409 R410 R411 C406 C407 R412 R413 R422 R423
+* design intent (blocks.md, requirements.md): a trip (ARMED low) turns Q404
+*   off, CLAMP_G rises through R416 100k to ~10 V, Q401 clamps the setpoint,
+*   Q402/Q403 short Q1G/Q2G to GND, R420/R421 1M drive each -IN so the
+*   integrator runs down. The op-amp output, held up behind R412 100 ohm by
+*   the gate short, falls fast and C406 + R409 pull -IN below V-: current
+*   flows out of -IN through the input ESD diode. OPA2188 abs max input
+*   current 10 mA; this bench holds it under 5 mA (2x margin).
+*   Start: both channels at 45 A on one coil (largest gate voltage, largest
+*   step). ch1 Q1 nominal (VTH 3.5 V); ch2 Q2 at the datasheet VGS(th) max
+*   corner (VTO 4.5 V, KP 8): its gate sits ~1 V higher, so its step is larger.
+*   Trip at 1 ms; re-arm at 4 ms with the setpoint still at 45 A (worst case).
+* model provenance: generic agent-authored. OPA2188 as u402_loop.cir, input
+*   ESD diodes to the rails with RS 1 ohm (worst case, UNVERIFIED; the
+*   OPA2188 input structure was not read). 2N7002: level-1 NMOS VTO 2.1 V,
+*   KP 0.3 (fast-clamp corner, ~0.4 ohm at 10 V; typical part 1-2 ohm),
+*   Cgs 25 p / Cgd 5 p (UNVERIFIED). IXTH80N075L2 as u402_loop.cir.
+* calibration (agent runs on copies, reverted): board values give
+*   i_inn1_min -3.68 mA, i_inn2_min -5.67 mA (ch2 fails 5 mA). Seed R409
+*   1k -> 100 ohm: i_inn1_min -18.7 mA (trips). rin 1k: -1.30 / -2.00 mA;
+*   rin 1k with C406/C407 47 nF: -1.34 / -2.06 mA. v_out1_trip is reported,
+*   not bounded: output runs down to 0.1 V 1.9 ms after the trip with 10 nF,
+*   8.7 ms with 47 nF (re-arm here is 3 ms after the trip, set by the bench).
+.options rshunt=1e9 savecurrents
+* board: C406/C407 47 nF; R422/R423 1k -IN series R
+.param cf=47n rin=1k
+.subckt OPA188 inp inn vp vn out
+G1 vn nint inp inn 1m
+Rint nint vn 3.16e9
+Cint nint vn 79.6p
+Vchi vp chi DC 0.25
+Dchi nint chi DCLMP
+Vclo clo vn DC 0.05
+Dclo clo nint DCLMP
+E2 n2 vn nint vn 1
+R2 n2 n3 1k
+C2 n3 vn 39.8p
+Bo vn out I=max(min((v(n3)-v(out))/120, 0.018), -0.018)
+Dp1 inp vp DESD
+Dp2 vn inp DESD
+Dn1 inn vp DESD
+Dn2 vn inn DESD
+.model DCLMP D(IS=1e-15 N=0.05)
+.model DESD D(IS=1e-14 RS=1)
+.ends
+.subckt IXTH d g s vto=3.5 kp=11.2
+Lg g gi 100n
+M1 d gi s s MLIN W=1 L=1
+Cgs gi s 4.5n
+Cgd gi d 1.5n
+Cds d s 2.5n
+.model MLIN NMOS(LEVEL=1 VTO={vto} KP={kp} LAMBDA=0.01 RD=3m RS=3m)
+.ends
+.subckt N7002 d g s
+M1 d g s s MSW W=1 L=1
+Cgs g s 25p
+Cgd g d 5p
+Cds d s 10p
+Dbd s d DBD
+.model MSW NMOS(LEVEL=1 VTO=2.1 KP=0.3 LAMBDA=0.01)
+.model DBD D(IS=1e-12 CJO=10p)
+.ends
+.model DZ15 D(BV=15 IBV=5m RS=10 CJO=50p)
+.model DSCH D(IS=1e-5 N=1.05 RS=2m CJO=4n VJ=0.5 M=0.5 BV=45)
+VP12 P12V 0 DC 12
+VP12A P12V_A 0 DC 12
+VDAC N_LOOP_DAC_VOUT 0 DC 3.1185
+R403 N_LOOP_DAC_VOUT N_DAC_OUT 1k
+XQ401 N_DAC_OUT N_LOOP_CLAMP_G 0 N7002
+VLAT nlat 0 PWL(0 3.3 1m 3.3 1.00001m 0 4m 0 4.00001m 3.3)
+* ARMED from the 74LVC1G74 latch (U506) through R545 330 ohm (ASSUMED path), R417 10k pull-down
+R545 nlat N_ARMED 330
+R417 N_ARMED 0 10k
+CARM N_ARMED 0 10p
+* safety clamp
+R416 P12V N_LOOP_CLAMP_G 100k
+XQ404 N_LOOP_CLAMP_G N_ARMED 0 N7002
+XQ402 N_Q1G N_LOOP_CLAMP_G 0 N7002
+XQ403 N_Q2G N_LOOP_CLAMP_G 0 N7002
+R420 N_LOOP_CLAMP_G N_LOOP_INN1 1meg
+R421 N_LOOP_CLAMP_G N_LOOP_INN2 1meg
+* channel 1
+R404 N_DAC_OUT N_LOOP_SET1 43.2k
+R405 N_LOOP_SET1 0 1.0k
+R408 N_S1_P N_LOOP_INN1 1k
+R409 N_LOOP_INN1 N_LOOP_COMP1 1k
+C406 N_LOOP_COMP1 N_LOOP_OUT1 {cf}
+R422 N_LOOP_INN1 inm1 {rin}
+VAM1 inm1 inn1p DC 0
+XU402A N_LOOP_SET1 inn1p P12V_A 0 N_LOOP_OUT1 OPA188
+R412 N_LOOP_OUT1 N_Q1G 100
+R414 N_Q1G N_S1_P 10k
+D401 N_S1_P N_Q1G DZ15
+XQ1 ND N_Q1G N_S1_P IXTH
+RSH1 N_S1_P 0 1.5m
+* channel 2
+R406 N_DAC_OUT N_LOOP_SET2 43.2k
+R407 N_LOOP_SET2 0 1.0k
+R410 N_S2_P N_LOOP_INN2 1k
+R411 N_LOOP_INN2 N_LOOP_COMP2 1k
+C407 N_LOOP_COMP2 N_LOOP_OUT2 {cf}
+R423 N_LOOP_INN2 inm2 {rin}
+VAM2 inm2 inn2p DC 0
+XU402B N_LOOP_SET2 inn2p P12V_A 0 N_LOOP_OUT2 OPA188
+R413 N_LOOP_OUT2 N_Q2G 100
+R415 N_Q2G N_S2_P 10k
+D402 N_S2_P N_Q2G DZ15
+XQ2 ND N_Q2G N_S2_P IXTH vto=4.5 kp=8.0
+RSH2 N_S2_P 0 1.5m
+* off-board coil path (Q3 on), shared drain
+VCELL NC 0 DC 3.2
+RLOOP NC NT 18.5m
+LCOIL NT ND 123u
+DFW1 ND NT DSCH
+DFW2 ND NT DSCH
+.tran 20n 6m 0 20n
+.meas tran i_inn1_min min i(vam1) from=1m to=3.9m
+.meas tran i_inn1_max max i(vam1) from=1m to=3.9m
+.meas tran i_inn2_min min i(vam2) from=1m to=3.9m
+.meas tran i_inn2_max max i(vam2) from=1m to=3.9m
+.meas tran i_inn1_rearm_min min i(vam1) from=4m to=6m
+.meas tran i_inn1_rearm_max max i(vam1) from=4m to=6m
+.meas tran i_inn2_rearm_min min i(vam2) from=4m to=6m
+.meas tran i_inn2_rearm_max max i(vam2) from=4m to=6m
+.meas tran v_clamp_g find v(n_loop_clamp_g) at=3.5m
+.meas tran v_set1_trip find v(n_loop_set1) at=3.5m
+.meas tran v_out1_trip find v(n_loop_out1) at=3.9m
+.meas tran v_s1_pre find v(n_s1_p) at=0.9m
+.meas tran t_s1_off when v(n_s1_p)=0.00675 fall=1 from=1m
+.meas tran t_s1_delay param='t_s1_off-1m'
+.end

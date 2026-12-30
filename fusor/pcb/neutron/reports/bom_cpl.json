@@ -1,0 +1,6477 @@
+{
+ "script": "bom_cpl",
+ "status": "pass",
+ "board": "neutron.kicad_pcb",
+ "n_parts": 169,
+ "n_placed": 169,
+ "bom": "fab/BOM.csv",
+ "bom_full": "fab/BOM-full.csv",
+ "cpl": "fab/CPL.csv",
+ "prebuy": "fab/prebuy.csv",
+ "build_qty": 1,
+ "distributor_boms": {
+  "digikey": "fab/neutron_BOM_digikey.csv",
+  "mouser": "fab/neutron_BOM_mouser.csv",
+  "cost": "fab/neutron_BOM_cost.json",
+  "boards": 1,
+  "lines": 61,
+  "priced": {
+   "digikey": true,
+   "mouser": false
+  },
+  "missing_mpn": [
+   "R1",
+   "R2,R10,R26,R27,R36,R37,R40,R45,R50,R57,R79,R80",
+   "R7,R34,R54",
+   "R9,R56",
+   "R24,R25,R39,R78",
+   "R38,R43,R44,R48",
+   "R41",
+   "R42",
+   "R46",
+   "R47,R49",
+   "R53"
+  ],
+  "warnings": [
+   "no MPN (left blank in the distributor BOMs): R1; R2,R10,R26,R27,R36,R37,R40,R45,R50,R57,R79,R80; R7,R34,R54; R9,R56; R24,R25,R39,R78; R38,R43,R44,R48; R41; R42; R46; R47,R49; R53",
+   "digikey: RST47UF25V035 (C1) not priced: no match",
+   "digikey: 0603CG100J500NT (C33) not priced: no match",
+   "digikey: 0603CG102J500NT (C34,C41,C43) not priced: no match",
+   "digikey: 0603CG220J500NT (C35) not priced: no match",
+   "digikey: FNR6045S102MT (L1,L2) not priced: no match",
+   "digikey: FRC1206F4704TS (R3,R4,R5,R51,R52) not priced: no match",
+   "digikey: 0603WAF9102T5E (R6) not priced: no match",
+   "digikey: 1206W4F100JT5E (R8,R55) not priced: no match",
+   "digikey: 1206W4F7505T5E (R11,R12,R13,R14,R15,R16,R17,R18,R19,R20,R21,R22,R58,R59,R60,R61,R68,R69,R70,R71,R72) not priced: no match",
+   "digikey: 0603WAF1504T5E (R23) not priced: no match",
+   "digikey: 0805W8F1006T5E (R33) not priced: no match",
+   "digikey: 0603WAF4702T5E (R35) not priced: no match",
+   "digikey: HV121WJ0105T4E (R63) not priced: no match",
+   "digikey: 1206W4F1204T5E (R64,R65,R66,R67) not priced: no match",
+   "digikey: HV121WJ0206T4E (R73,R74,R75,R76,R77) not priced: no match",
+   "digikey: S10B1E102KN0B0S0N0 (C29,C30) not priced: no match",
+   "digikey: MMKP332J3G1501 (C31) not priced: no match",
+   "digikey: PS222J3F1505 (C53) not priced: no match",
+   "mouser: prices not looked up (no HWDE_MOUSER_API_KEY)"
+  ]
+ },
+ "stock": {
+  "status": "pass",
+  "boards": 1,
+  "checked_at": "2026-12-16T08:15:29+00:00",
+  "counts": {
+   "ok": 57
+  },
+  "rows": [
+   {
+    "lcsc": "C4747958",
+    "need": 1,
+    "mpn": "RST47UF25V035",
+    "value": "47u 25V",
+    "checked_at": "2026-12-16T08:15:17+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C4747958",
+     "model": "RST47UF25V035",
+     "brand": "KNSCHA",
+     "library": "extended",
+     "stock": 182722,
+     "can_sell": 171762,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-40\u2103~+105\u2103 2000hrs@105\u2103 25V 46mA@120Hz 47uF 5.4mm 5mm \u00b120% SMD,D5xL5.4mm Aluminum Electrolytic Capacitors - SMD ROHS",
+     "package": "SMD,D5xL5.4mm"
+    },
+    "lcsc_record": {
+     "code": "C4747958",
+     "model": "RST47UF25V035",
+     "brand": "KNSCHA",
+     "stock": 163000
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN RST47UF25V035 vs JLC model RST47UF25V035"
+    },
+    "available": 171762,
+    "status": "ok",
+    "why": "171762 available at JLC, need 1; BOM MPN RST47UF25V035 vs JLC model RST47UF25V035",
+    "refs": [
+     "C1"
+    ],
+    "comment": "47u 25V"
+   },
+   {
+    "lcsc": "C9807",
+    "need": 5,
+    "mpn": "CL31A106KAHNNNE",
+    "value": "10u 25V",
+    "checked_at": "2026-12-16T08:15:17+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C9807",
+     "model": "CL31A106KAHNNNE",
+     "brand": "Samsung Electro-Mechanics",
+     "library": "extended",
+     "stock": 2006495,
+     "can_sell": 1846324,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "10uF 25V X5R \u00b110% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+     "package": "1206"
+    },
+    "lcsc_record": {
+     "code": "C9807",
+     "model": "CL31A106KAHNNNE",
+     "brand": "Samsung Electro-Mechanics",
+     "stock": 1711400
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN CL31A106KAHNNNE vs JLC model CL31A106KAHNNNE"
+    },
+    "available": 1846324,
+    "status": "ok",
+    "why": "1846324 available at JLC, need 5; BOM MPN CL31A106KAHNNNE vs JLC model CL31A106KAHNNNE",
+    "refs": [
+     "C2",
+     "C7",
+     "C9",
+     "C36",
+     "C45"
+    ],
+    "comment": "10u 25V"
+   },
+   {
+    "lcsc": "C5673",
+    "need": 4,
+    "mpn": "CL10A105KA8NNNC",
+    "value": "1u",
+    "checked_at": "2026-12-16T08:15:17+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C5673",
+     "model": "CL10A105KA8NNNC",
+     "brand": "Samsung Electro-Mechanics",
+     "library": "extended",
+     "stock": 6312461,
+     "can_sell": 6271476,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "1uF 25V X5R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C5673",
+     "model": "CL10A105KA8NNNC",
+     "brand": "Samsung Electro-Mechanics",
+     "stock": 6240730
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN CL10A105KA8NNNC vs JLC model CL10A105KA8NNNC"
+    },
+    "available": 6271476,
+    "status": "ok",
+    "why": "6271476 available at JLC, need 4; BOM MPN CL10A105KA8NNNC vs JLC model CL10A105KA8NNNC",
+    "refs": [
+     "C3",
+     "C4",
+     "C5",
+     "C6"
+    ],
+    "comment": "1u"
+   },
+   {
+    "lcsc": "C14663",
+    "need": 12,
+    "mpn": "CC0603KRX7R9BB104",
+    "value": "100n",
+    "checked_at": "2026-12-16T08:15:17+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C14663",
+     "model": "CC0603KRX7R9BB104",
+     "brand": "YAGEO",
+     "library": "basic",
+     "stock": 32621949,
+     "can_sell": 14693754,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "100nF 50V X7R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C14663",
+     "model": "CC0603KRX7R9BB104",
+     "brand": "YAGEO",
+     "stock": 4000
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN CC0603KRX7R9BB104 vs JLC model CC0603KRX7R9BB104"
+    },
+    "available": 14693754,
+    "status": "ok",
+    "why": "14693754 available at JLC, need 12; BOM MPN CC0603KRX7R9BB104 vs JLC model CC0603KRX7R9BB104",
+    "refs": [
+     "C8",
+     "C10",
+     "C25",
+     "C28",
+     "C32",
+     "C37",
+     "C40",
+     "C42",
+     "C44",
+     "C46",
+     "C54",
+     "C55"
+    ],
+    "comment": "100n"
+   },
+   {
+    "lcsc": "C107088",
+    "need": 2,
+    "mpn": "CC0603KRX7R9BB332",
+    "value": "3.3n",
+    "checked_at": "2026-12-16T08:15:17+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C107088",
+     "model": "CC0603KRX7R9BB332",
+     "brand": "YAGEO",
+     "library": "extended",
+     "stock": 236926,
+     "can_sell": 221749,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "3.3nF 50V X7R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C107088",
+     "model": "CC0603KRX7R9BB332",
+     "brand": "YAGEO",
+     "stock": 207200
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN CC0603KRX7R9BB332 vs JLC model CC0603KRX7R9BB332"
+    },
+    "available": 221749,
+    "status": "ok",
+    "why": "221749 available at JLC, need 2; BOM MPN CC0603KRX7R9BB332 vs JLC model CC0603KRX7R9BB332",
+    "refs": [
+     "C11",
+     "C47"
+    ],
+    "comment": "3.3n"
+   },
+   {
+    "lcsc": "C100042",
+    "need": 4,
+    "mpn": "CC0603KRX7R9BB103",
+    "value": "10n",
+    "checked_at": "2026-12-16T08:15:17+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C100042",
+     "model": "CC0603KRX7R9BB103",
+     "brand": "YAGEO",
+     "library": "extended",
+     "stock": 3431988,
+     "can_sell": 3090200,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "10nF 50V X7R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C100042",
+     "model": "CC0603KRX7R9BB103",
+     "brand": "YAGEO",
+     "stock": 2791900
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN CC0603KRX7R9BB103 vs JLC model CC0603KRX7R9BB103"
+    },
+    "available": 3090200,
+    "status": "ok",
+    "why": "3090200 available at JLC, need 4; BOM MPN CC0603KRX7R9BB103 vs JLC model CC0603KRX7R9BB103",
+    "refs": [
+     "C12",
+     "C26",
+     "C27",
+     "C48"
+    ],
+    "comment": "10n"
+   },
+   {
+    "lcsc": "C1620",
+    "need": 3,
+    "mpn": "0603B471K500NT",
+    "value": "470p",
+    "checked_at": "2026-12-16T08:15:18+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C1620",
+     "model": "0603B471K500NT",
+     "brand": "FH (Guangdong Fenghua Advanced Tech)",
+     "library": "basic",
+     "stock": 743863,
+     "can_sell": 664928,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "470pF 50V X7R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C1620",
+     "model": "0603B471K500NT",
+     "brand": "FH",
+     "stock": 454400
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 0603B471K500NT vs JLC model 0603B471K500NT"
+    },
+    "available": 664928,
+    "status": "ok",
+    "why": "664928 available at JLC, need 3; BOM MPN 0603B471K500NT vs JLC model 0603B471K500NT",
+    "refs": [
+     "C13",
+     "C38",
+     "C49"
+    ],
+    "comment": "470p"
+   },
+   {
+    "lcsc": "C76989",
+    "need": 2,
+    "mpn": "GRM31BR72J103KW01L",
+    "value": "10n 630V",
+    "checked_at": "2026-12-16T08:15:18+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C76989",
+     "model": "GRM31BR72J103KW01L",
+     "brand": "Murata Electronics",
+     "library": "extended",
+     "stock": 120064,
+     "can_sell": 118597,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "10nF 630V X7R \u00b110% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+     "package": "1206"
+    },
+    "lcsc_record": {
+     "code": "C76989",
+     "model": "GRM31BR72J103KW01L",
+     "brand": "muRata",
+     "stock": 117150
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN GRM31BR72J103KW01L vs JLC model GRM31BR72J103KW01L"
+    },
+    "available": 118597,
+    "status": "ok",
+    "why": "118597 available at JLC, need 2; BOM MPN GRM31BR72J103KW01L vs JLC model GRM31BR72J103KW01L",
+    "refs": [
+     "C14",
+     "C50"
+    ],
+    "comment": "10n 630V"
+   },
+   {
+    "lcsc": "C1941",
+    "need": 12,
+    "mpn": "1206B102K102NT",
+    "value": "1n 1kV",
+    "checked_at": "2026-12-16T08:15:18+00:00",
+    "notes": [
+     "JLC also lists C2175400, C2687445, C2830715, C35274, C481765 as 1206B102K102NT: its BOM review may match by MPN, so check it shows C1941"
+    ],
+    "jlc": {
+     "code": "C1941",
+     "model": "1206B102K102NT",
+     "brand": "FH (Guangdong Fenghua Advanced Tech)",
+     "library": "extended",
+     "stock": 63324,
+     "can_sell": 39433,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "1kV 1nF X7R \u00b110% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+     "package": "1206"
+    },
+    "lcsc_record": {
+     "code": "C1941",
+     "model": "1206B102K102NT",
+     "brand": "FH",
+     "stock": 34960
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 1206B102K102NT vs JLC model 1206B102K102NT"
+    },
+    "available": 39433,
+    "status": "ok",
+    "why": "39433 available at JLC, need 12; BOM MPN 1206B102K102NT vs JLC model 1206B102K102NT",
+    "refs": [
+     "C15",
+     "C16",
+     "C17",
+     "C18",
+     "C19",
+     "C20",
+     "C21",
+     "C22",
+     "C23",
+     "C24",
+     "C51",
+     "C52"
+    ],
+    "comment": "1n 1kV"
+   },
+   {
+    "lcsc": "C91367",
+    "need": 1,
+    "mpn": "0603CG100J500NT",
+    "value": "10p C0G",
+    "checked_at": "2026-12-16T08:15:18+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C91367",
+     "model": "0603CG100J500NT",
+     "brand": "FH (Guangdong Fenghua Advanced Tech)",
+     "library": "extended",
+     "stock": 185533,
+     "can_sell": 165528,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "10pF 50V C0G \u00b15% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C91367",
+     "model": "0603CG100J500NT",
+     "brand": "FH",
+     "stock": 147500
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 0603CG100J500NT vs JLC model 0603CG100J500NT"
+    },
+    "available": 165528,
+    "status": "ok",
+    "why": "165528 available at JLC, need 1; BOM MPN 0603CG100J500NT vs JLC model 0603CG100J500NT",
+    "refs": [
+     "C33"
+    ],
+    "comment": "10p C0G"
+   },
+   {
+    "lcsc": "C1636",
+    "need": 3,
+    "mpn": "0603CG102J500NT",
+    "value": "1n C0G",
+    "checked_at": "2026-12-16T08:15:18+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C1636",
+     "model": "0603CG102J500NT",
+     "brand": "FH (Guangdong Fenghua Advanced Tech)",
+     "library": "extended",
+     "stock": 54143,
+     "can_sell": 45575,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "1nF 50V C0G \u00b15% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C1636",
+     "model": "0603CG102J500NT",
+     "brand": "FH",
+     "stock": 41200
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 0603CG102J500NT vs JLC model 0603CG102J500NT"
+    },
+    "available": 45575,
+    "status": "ok",
+    "why": "45575 available at JLC, need 3; BOM MPN 0603CG102J500NT vs JLC model 0603CG102J500NT",
+    "refs": [
+     "C34",
+     "C41",
+     "C43"
+    ],
+    "comment": "1n C0G"
+   },
+   {
+    "lcsc": "C91701",
+    "need": 1,
+    "mpn": "0603CG220J500NT",
+    "value": "22p C0G",
+    "checked_at": "2026-12-16T08:15:19+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C91701",
+     "model": "0603CG220J500NT",
+     "brand": "FH (Guangdong Fenghua Advanced Tech)",
+     "library": "extended",
+     "stock": 236522,
+     "can_sell": 218895,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "22pF 50V C0G \u00b15% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C91701",
+     "model": "0603CG220J500NT",
+     "brand": "FH",
+     "stock": 206100
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 0603CG220J500NT vs JLC model 0603CG220J500NT"
+    },
+    "available": 218895,
+    "status": "ok",
+    "why": "218895 available at JLC, need 1; BOM MPN 0603CG220J500NT vs JLC model 0603CG220J500NT",
+    "refs": [
+     "C35"
+    ],
+    "comment": "22p C0G"
+   },
+   {
+    "lcsc": "C2480",
+    "need": 1,
+    "mpn": "SS14",
+    "value": "SS14",
+    "checked_at": "2026-12-16T08:15:19+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C2480",
+     "model": "SS14",
+     "brand": "MDD(Microdiode Semiconductor)",
+     "library": "basic",
+     "stock": 1976937,
+     "can_sell": 1841930,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+150\u2103 1A 25A 300uA@40V 40V 550mV@1A Independent SMA(DO-214AC) Schottky Diodes ROHS",
+     "package": "SMA(DO-214AC)"
+    },
+    "lcsc_record": {
+     "code": "C2480",
+     "model": "SS14",
+     "brand": "MDD(Microdiode Semiconductor)",
+     "stock": 1495100
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM value SS14 is JLC model SS14"
+    },
+    "available": 1841930,
+    "status": "ok",
+    "why": "1841930 available at JLC, need 1; BOM value SS14 is JLC model SS14",
+    "refs": [
+     "D1"
+    ],
+    "comment": "SS14"
+   },
+   {
+    "lcsc": "C86819",
+    "need": 1,
+    "mpn": "SMAJ15A",
+    "value": "SMAJ15A",
+    "checked_at": "2026-12-16T08:15:19+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C86819",
+     "model": "SMAJ15A/TR13",
+     "brand": "Brightking",
+     "library": "extended",
+     "stock": 170253,
+     "can_sell": 167622,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-65\u2103~+150\u2103 15V 16.4A 16.7V 1uA 24.4V 400W TVS Unidirectional SMA(DO-214AC) ESD and Surge Protection (TVS/ESD) ROHS",
+     "package": "SMA(DO-214AC)"
+    },
+    "lcsc_record": {
+     "code": "C86819",
+     "model": "SMAJ15A/TR13",
+     "brand": "Brightking",
+     "stock": 165100
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM value SMAJ15A in JLC model SMAJ15A/TR13"
+    },
+    "available": 167622,
+    "status": "ok",
+    "why": "167622 available at JLC, need 1; BOM value SMAJ15A in JLC model SMAJ15A/TR13",
+    "refs": [
+     "D2"
+    ],
+    "comment": "SMAJ15A"
+   },
+   {
+    "lcsc": "C81598",
+    "need": 2,
+    "mpn": "1N4148W",
+    "value": "1N4148W",
+    "checked_at": "2026-12-16T08:15:20+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C81598",
+     "model": "1N4148W",
+     "brand": "ST(Semtech)",
+     "library": "basic",
+     "stock": 3038489,
+     "can_sell": 2669182,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "150mA 1A 1V@50mA 1uA@75V 400mW 4ns 75V Independent SOD-123 Switching Diodes ROHS",
+     "package": "SOD-123"
+    },
+    "lcsc_record": {
+     "code": "C81598",
+     "model": "1N4148W",
+     "brand": "ST(Semtech)",
+     "stock": 1700150
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM value 1N4148W is JLC model 1N4148W"
+    },
+    "available": 2669182,
+    "status": "ok",
+    "why": "2669182 available at JLC, need 2; BOM value 1N4148W is JLC model 1N4148W",
+    "refs": [
+     "D3",
+     "D17"
+    ],
+    "comment": "1N4148W"
+   },
+   {
+    "lcsc": "C412437",
+    "need": 14,
+    "mpn": "US1M",
+    "value": "US1M",
+    "checked_at": "2026-12-16T08:15:20+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C412437",
+     "model": "US1M",
+     "brand": "MDD(Microdiode Semiconductor)",
+     "library": "basic",
+     "stock": 1281909,
+     "can_sell": 1185687,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+150\u2103 1 Independent 1.65V@1A 1A 1kV 30A 5uA@1kV 75ns SMA Fast Recovery / High Efficiency Diodes ROHS",
+     "package": "SMA"
+    },
+    "lcsc_record": {
+     "code": "C412437",
+     "model": "US1M",
+     "brand": "MDD(Microdiode Semiconductor)",
+     "stock": 934250
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM value US1M is JLC model US1M"
+    },
+    "available": 1185687,
+    "status": "ok",
+    "why": "1185687 available at JLC, need 14; BOM value US1M is JLC model US1M",
+    "refs": [
+     "D4",
+     "D5",
+     "D6",
+     "D7",
+     "D8",
+     "D9",
+     "D10",
+     "D11",
+     "D12",
+     "D13",
+     "D14",
+     "D18",
+     "D19",
+     "D20"
+    ],
+    "comment": "US1M"
+   },
+   {
+    "lcsc": "C145516",
+    "need": 1,
+    "mpn": "BAV199LT1G",
+    "value": "BAV199",
+    "checked_at": "2026-12-16T08:15:20+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C145516",
+     "model": "BAV199LT1G",
+     "brand": "onsemi",
+     "library": "extended",
+     "stock": 415065,
+     "can_sell": 413430,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-65\u2103~+150\u2103 1 Pair Series Connection 1.25V@150mA 215mA 2A 5uA@70V 70V SOT-23 Diodes - General Purpose ROHS",
+     "package": "SOT-23"
+    },
+    "lcsc_record": {
+     "code": "C145516",
+     "model": "BAV199LT1G",
+     "brand": "onsemi",
+     "stock": 415060
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN BAV199LT1G vs JLC model BAV199LT1G"
+    },
+    "available": 413430,
+    "status": "ok",
+    "why": "413430 available at JLC, need 1; BOM MPN BAV199LT1G vs JLC model BAV199LT1G",
+    "refs": [
+     "D15"
+    ],
+    "comment": "BAV199"
+   },
+   {
+    "lcsc": "C47546",
+    "need": 1,
+    "mpn": "BAT54S,215",
+    "value": "BAT54S",
+    "checked_at": "2026-12-16T08:15:20+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C47546",
+     "model": "BAT54S,215",
+     "brand": "Nexperia",
+     "library": "extended",
+     "stock": 453771,
+     "can_sell": 450559,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "1 Pair Series Connection 200mA 2uA@25V 30V 600mA 800mV@100mA SOT-23 Schottky Diodes ROHS",
+     "package": "SOT-23"
+    },
+    "lcsc_record": {
+     "code": "C47546",
+     "model": "BAT54S,215",
+     "brand": "Nexperia",
+     "stock": 453900
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN BAT54S,215 vs JLC model BAT54S,215"
+    },
+    "available": 450559,
+    "status": "ok",
+    "why": "450559 available at JLC, need 1; BOM MPN BAT54S,215 vs JLC model BAT54S,215",
+    "refs": [
+     "D16"
+    ],
+    "comment": "BAT54S"
+   },
+   {
+    "lcsc": "C9235",
+    "need": 1,
+    "mpn": "SMD4532-090NF",
+    "value": "GDT 90V",
+    "checked_at": "2026-12-16T08:15:20+00:00",
+    "notes": [
+     "JLC also lists C47345375, C782867 as SMD4532-090NF: its BOM review may match by MPN, so check it shows C9235"
+    ],
+    "jlc": {
+     "code": "C9235",
+     "model": "SMD4532-090NF",
+     "brand": "RUILON(Shenzhen Ruilongyuan Elec)",
+     "library": "extended",
+     "stock": 60600,
+     "can_sell": 54858,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-40\u2103~+90\u2103 0.5pF 2 2.7mm 3.2mm 3kA 4.5mm 600V 90V \u00b130% 1812 Gas Discharge Tube Arresters (GDT) ROHS",
+     "package": "1812"
+    },
+    "lcsc_record": {
+     "code": "C9235",
+     "model": "SMD4532-090NF",
+     "brand": "RUILON",
+     "stock": 51255
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN SMD4532-090NF vs JLC model SMD4532-090NF"
+    },
+    "available": 54858,
+    "status": "ok",
+    "why": "54858 available at JLC, need 1; BOM MPN SMD4532-090NF vs JLC model SMD4532-090NF",
+    "refs": [
+     "D21"
+    ],
+    "comment": "GDT 90V"
+   },
+   {
+    "lcsc": "C144395",
+    "need": 1,
+    "mpn": "B4B-XH-A(LF)(SN)",
+    "value": "J_CTL XH-4",
+    "checked_at": "2026-12-16T08:15:21+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C144395",
+     "model": "B4B-XH-A(LF)(SN)",
+     "brand": "JST",
+     "library": "extended",
+     "stock": 390788,
+     "can_sell": 395966,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-25\u2103~+85\u2103 1 12.4mm 1x4P 2.5mm 250V 3A 4 4P 5.75mm 7mm Brass Kinked Pin PA66 Through Hole Tin UL94V-0 White XH Plugin,P=2.5mm Wire To Board Connector ROHS",
+     "package": "Plugin,P=2.5mm"
+    },
+    "lcsc_record": {
+     "code": "C144395",
+     "model": "B4B-XH-A(LF)(SN)",
+     "brand": "JST",
+     "stock": 401640
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN B4B-XH-A(LF)(SN) vs JLC model B4B-XH-A(LF)(SN)"
+    },
+    "available": 395966,
+    "status": "ok",
+    "why": "395966 available at JLC, need 1; BOM MPN B4B-XH-A(LF)(SN) vs JLC model B4B-XH-A(LF)(SN)",
+    "refs": [
+     "J1"
+    ],
+    "comment": "J_CTL XH-4"
+   },
+   {
+    "lcsc": "C168102",
+    "need": 2,
+    "mpn": "FNR6045S102MT",
+    "value": "1mH",
+    "checked_at": "2026-12-16T08:15:21+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C168102",
+     "model": "FNR6045S102MT",
+     "brand": "cjiang (Changjiang Microelectronics Tech)",
+     "library": "extended",
+     "stock": 31666,
+     "can_sell": 31235,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "1mH 350mA 350mA 5.85\u03a9 Magnetic Shielded Inductor \u00b120% SMD,6x6mm Power Inductors ROHS",
+     "package": "SMD,6x6mm"
+    },
+    "lcsc_record": {
+     "code": "C168102",
+     "model": "FNR6045S102MT",
+     "brand": "cjiang",
+     "stock": 31660
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN FNR6045S102MT vs JLC model FNR6045S102MT"
+    },
+    "available": 31235,
+    "status": "ok",
+    "why": "31235 available at JLC, need 2; BOM MPN FNR6045S102MT vs JLC model FNR6045S102MT",
+    "refs": [
+     "L1",
+     "L2"
+    ],
+    "comment": "1mH"
+   },
+   {
+    "lcsc": "C411398",
+    "need": 2,
+    "mpn": "STD3NK80ZT4",
+    "value": "STD3NK80ZT4",
+    "checked_at": "2026-12-16T08:15:21+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C411398",
+     "model": "STD3NK80ZT4",
+     "brand": "STMicroelectronics",
+     "library": "extended",
+     "stock": 3965,
+     "can_sell": 3965,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+150\u2103 1 N-channel 11pF 19nC@10V 2.5A 4.5V 4.5\u03a9@10V 485pF 57pF 70W 800V N-Channel DPAK MOSFETs ROHS",
+     "package": "DPAK"
+    },
+    "lcsc_record": {
+     "code": "C411398",
+     "model": "STD3NK80ZT4",
+     "brand": "ST",
+     "stock": 3965
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM value STD3NK80ZT4 is JLC model STD3NK80ZT4"
+    },
+    "available": 3965,
+    "status": "ok",
+    "why": "3965 available at JLC, need 2; BOM value STD3NK80ZT4 is JLC model STD3NK80ZT4",
+    "refs": [
+     "Q1",
+     "Q2"
+    ],
+    "comment": "STD3NK80ZT4"
+   },
+   {
+    "lcsc": "C22859",
+    "need": 1,
+    "mpn": "",
+    "value": "10",
+    "checked_at": "2026-12-16T08:15:21+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C22859",
+     "model": "0603WAF100JT5E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "basic",
+     "stock": 4789447,
+     "can_sell": 3667700,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 100mW 10\u03a9 75V Thick Film Resistor \u00b11% \u00b1400ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C22859",
+     "model": "0603WAF100JT5E",
+     "brand": "UNI-ROYAL",
+     "stock": 457840
+    },
+    "match": {
+     "ok": true,
+     "why": "value 10 in JLC's description '-55\u2103~+155\u2103 100mW 10\u03a9 75V Thick Film Resistor \u00b11% \u00b1400ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS' (0603WAF100JT5E)"
+    },
+    "available": 3667700,
+    "status": "ok",
+    "why": "3667700 available at JLC, need 1; value 10 in JLC's description '-55\u2103~+155\u2103 100mW 10\u03a9 75V Thick Film Resistor \u00b11% \u00b1400ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS' (0603WAF100JT5E)",
+    "refs": [
+     "R1"
+    ],
+    "comment": "10"
+   },
+   {
+    "lcsc": "C25804",
+    "need": 12,
+    "mpn": "",
+    "value": "10k",
+    "checked_at": "2026-12-16T08:15:22+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C25804",
+     "model": "0603WAF1002T5E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "basic",
+     "stock": 42756989,
+     "can_sell": 32455604,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 100mW 10k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C25804",
+     "model": "0603WAF1002T5E",
+     "brand": "UNI-ROYAL",
+     "stock": 3710200
+    },
+    "match": {
+     "ok": true,
+     "why": "value 10k in JLC's description '-55\u2103~+155\u2103 100mW 10k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS' (0603WAF1002T5E)"
+    },
+    "available": 32455604,
+    "status": "ok",
+    "why": "32455604 available at JLC, need 12; value 10k in JLC's description '-55\u2103~+155\u2103 100mW 10k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS' (0603WAF1002T5E)",
+    "refs": [
+     "R2",
+     "R10",
+     "R26",
+     "R27",
+     "R36",
+     "R37",
+     "R40",
+     "R45",
+     "R50",
+     "R57",
+     "R79",
+     "R80"
+    ],
+    "comment": "10k"
+   },
+   {
+    "lcsc": "C2933710",
+    "need": 5,
+    "mpn": "FRC1206F4704TS",
+    "value": "4.7M 1206",
+    "checked_at": "2026-12-16T08:15:22+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C2933710",
+     "model": "FRC1206F4704TS",
+     "brand": "FOJAN",
+     "library": "extended",
+     "stock": 28884,
+     "can_sell": 28219,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 200V 250mW 4.7M\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 1206 Chip Resistor - Surface Mount ROHS",
+     "package": "1206"
+    },
+    "lcsc_record": {
+     "code": "C2933710",
+     "model": "FRC1206F4704TS",
+     "brand": "FOJAN",
+     "stock": 27500
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN FRC1206F4704TS vs JLC model FRC1206F4704TS"
+    },
+    "available": 28219,
+    "status": "ok",
+    "why": "28219 available at JLC, need 5; BOM MPN FRC1206F4704TS vs JLC model FRC1206F4704TS",
+    "refs": [
+     "R3",
+     "R4",
+     "R5",
+     "R51",
+     "R52"
+    ],
+    "comment": "4.7M 1206"
+   },
+   {
+    "lcsc": "C23265",
+    "need": 1,
+    "mpn": "0603WAF9102T5E",
+    "value": "91k",
+    "checked_at": "2026-12-16T08:15:22+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C23265",
+     "model": "0603WAF9102T5E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "extended",
+     "stock": 166325,
+     "can_sell": 119601,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 100mW 75V 91k\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C23265",
+     "model": "0603WAF9102T5E",
+     "brand": "UNI-ROYAL",
+     "stock": 76400
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 0603WAF9102T5E vs JLC model 0603WAF9102T5E"
+    },
+    "available": 119601,
+    "status": "ok",
+    "why": "119601 available at JLC, need 1; BOM MPN 0603WAF9102T5E vs JLC model 0603WAF9102T5E",
+    "refs": [
+     "R6"
+    ],
+    "comment": "91k"
+   },
+   {
+    "lcsc": "C21190",
+    "need": 3,
+    "mpn": "",
+    "value": "1k",
+    "checked_at": "2026-12-16T08:15:22+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C21190",
+     "model": "0603WAF1001T5E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "basic",
+     "stock": 32076175,
+     "can_sell": 25576292,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 100mW 1k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C21190",
+     "model": "0603WAF1001T5E",
+     "brand": "UNI-ROYAL",
+     "stock": 7542100
+    },
+    "match": {
+     "ok": true,
+     "why": "value 1k in JLC's description '-55\u2103~+155\u2103 100mW 1k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS' (0603WAF1001T5E)"
+    },
+    "available": 25576292,
+    "status": "ok",
+    "why": "25576292 available at JLC, need 3; value 1k in JLC's description '-55\u2103~+155\u2103 100mW 1k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS' (0603WAF1001T5E)",
+    "refs": [
+     "R7",
+     "R34",
+     "R54"
+    ],
+    "comment": "1k"
+   },
+   {
+    "lcsc": "C17903",
+    "need": 2,
+    "mpn": "1206W4F100JT5E",
+    "value": "10 1206",
+    "checked_at": "2026-12-16T08:15:22+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C17903",
+     "model": "1206W4F100JT5E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "basic",
+     "stock": 1200783,
+     "can_sell": 974828,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 10\u03a9 200V 250mW Thick Film Resistor \u00b11% \u00b1400ppm/\u2103 1206 Chip Resistor - Surface Mount ROHS",
+     "package": "1206"
+    },
+    "lcsc_record": {
+     "code": "C17903",
+     "model": "1206W4F100JT5E",
+     "brand": "UNI-ROYAL",
+     "stock": 337300
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 1206W4F100JT5E vs JLC model 1206W4F100JT5E"
+    },
+    "available": 974828,
+    "status": "ok",
+    "why": "974828 available at JLC, need 2; BOM MPN 1206W4F100JT5E vs JLC model 1206W4F100JT5E",
+    "refs": [
+     "R8",
+     "R55"
+    ],
+    "comment": "10 1206"
+   },
+   {
+    "lcsc": "C23345",
+    "need": 2,
+    "mpn": "",
+    "value": "22",
+    "checked_at": "2026-12-16T08:15:22+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C23345",
+     "model": "0603WAF220JT5E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "basic",
+     "stock": 5557939,
+     "can_sell": 4627744,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 100mW 22\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C23345",
+     "model": "0603WAF220JT5E",
+     "brand": "UNI-ROYAL",
+     "stock": 1998500
+    },
+    "match": {
+     "ok": true,
+     "why": "value 22 in JLC's description '-55\u2103~+155\u2103 100mW 22\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS' (0603WAF220JT5E)"
+    },
+    "available": 4627744,
+    "status": "ok",
+    "why": "4627744 available at JLC, need 2; value 22 in JLC's description '-55\u2103~+155\u2103 100mW 22\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS' (0603WAF220JT5E)",
+    "refs": [
+     "R9",
+     "R56"
+    ],
+    "comment": "22"
+   },
+   {
+    "lcsc": "C784255",
+    "need": 21,
+    "mpn": "1206W4F7505T5E",
+    "value": "75M 1206",
+    "checked_at": "2026-12-16T08:15:22+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C784255",
+     "model": "1206W4F7505T5E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "extended",
+     "stock": 710,
+     "can_sell": 670,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 200V 250mW 75M\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 1206 Chip Resistor - Surface Mount ROHS",
+     "package": "1206"
+    },
+    "lcsc_record": {
+     "code": "C784255",
+     "model": "1206W4F7505T5E",
+     "brand": "UNI-ROYAL",
+     "stock": 700
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 1206W4F7505T5E vs JLC model 1206W4F7505T5E"
+    },
+    "available": 670,
+    "status": "ok",
+    "why": "670 available at JLC, need 21; BOM MPN 1206W4F7505T5E vs JLC model 1206W4F7505T5E",
+    "refs": [
+     "R11",
+     "R12",
+     "R13",
+     "R14",
+     "R15",
+     "R16",
+     "R17",
+     "R18",
+     "R19",
+     "R20",
+     "R21",
+     "R22",
+     "R58",
+     "R59",
+     "R60",
+     "R61",
+     "R68",
+     "R69",
+     "R70",
+     "R71",
+     "R72"
+    ],
+    "comment": "75M 1206"
+   },
+   {
+    "lcsc": "C4172",
+    "need": 1,
+    "mpn": "0603WAF1504T5E",
+    "value": "1.5M",
+    "checked_at": "2026-12-16T08:15:23+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C4172",
+     "model": "0603WAF1504T5E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "extended",
+     "stock": 219257,
+     "can_sell": 181760,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 1.5M\u03a9 100mW 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C4172",
+     "model": "0603WAF1504T5E",
+     "brand": "UNI-ROYAL",
+     "stock": 146800
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 0603WAF1504T5E vs JLC model 0603WAF1504T5E"
+    },
+    "available": 181760,
+    "status": "ok",
+    "why": "181760 available at JLC, need 1; BOM MPN 0603WAF1504T5E vs JLC model 0603WAF1504T5E",
+    "refs": [
+     "R23"
+    ],
+    "comment": "1.5M"
+   },
+   {
+    "lcsc": "C2930153",
+    "need": 4,
+    "mpn": "",
+    "value": "4.7M",
+    "checked_at": "2026-12-16T08:15:23+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C2930153",
+     "model": "FRC0603F4704TS",
+     "brand": "FOJAN",
+     "library": "extended",
+     "stock": 577579,
+     "can_sell": 570318,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 100mW 4.7M\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C2930153",
+     "model": "FRC0603F4704TS",
+     "brand": "FOJAN",
+     "stock": 563100
+    },
+    "match": {
+     "ok": true,
+     "why": "value 4.7M in JLC's description '-55\u2103~+155\u2103 100mW 4.7M\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS' (FRC0603F4704TS)"
+    },
+    "available": 570318,
+    "status": "ok",
+    "why": "570318 available at JLC, need 4; value 4.7M in JLC's description '-55\u2103~+155\u2103 100mW 4.7M\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS' (FRC0603F4704TS)",
+    "refs": [
+     "R24",
+     "R25",
+     "R39",
+     "R78"
+    ],
+    "comment": "4.7M"
+   },
+   {
+    "lcsc": "C2095568",
+    "need": 2,
+    "mpn": "CHV2512-JW-106ELF",
+    "value": "10M 3kV 2512",
+    "checked_at": "2026-12-16T08:15:23+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C2095568",
+     "model": "CHV2512-JW-106ELF",
+     "brand": "BOURNS",
+     "library": "extended",
+     "stock": 2039,
+     "can_sell": 2017,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 10M\u03a9 1W 3kV Thick Film Resistor \u00b1200ppm/\u2103 \u00b15% 2512 Chip Resistor - Surface Mount ROHS",
+     "package": "2512"
+    },
+    "lcsc_record": {
+     "code": "C2095568",
+     "model": "CHV2512-JW-106ELF",
+     "brand": "BOURNS",
+     "stock": 2035
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN CHV2512-JW-106ELF vs JLC model CHV2512-JW-106ELF"
+    },
+    "available": 2017,
+    "status": "ok",
+    "why": "2017 available at JLC, need 2; BOM MPN CHV2512-JW-106ELF vs JLC model CHV2512-JW-106ELF",
+    "refs": [
+     "R28",
+     "R29"
+    ],
+    "comment": "10M 3kV 2512"
+   },
+   {
+    "lcsc": "C2073729",
+    "need": 2,
+    "mpn": "CRHV2512AF100MFKE5",
+    "value": "100M 3kV 2512",
+    "checked_at": "2026-12-16T08:15:23+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C2073729",
+     "model": "CRHV2512AF100MFKE5",
+     "brand": "Vishay Intertech",
+     "library": "extended",
+     "stock": 881,
+     "can_sell": 868,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 100M\u03a9 1W 3kV Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 2512 Chip Resistor - Surface Mount ROHS",
+     "package": "2512"
+    },
+    "lcsc_record": {
+     "code": "C2073729",
+     "model": "CRHV2512AF100MFKE5",
+     "brand": "VISHAY",
+     "stock": 881
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN CRHV2512AF100MFKE5 vs JLC model CRHV2512AF100MFKE5"
+    },
+    "available": 868,
+    "status": "ok",
+    "why": "868 available at JLC, need 2; BOM MPN CRHV2512AF100MFKE5 vs JLC model CRHV2512AF100MFKE5",
+    "refs": [
+     "R30",
+     "R31"
+    ],
+    "comment": "100M 3kV 2512"
+   },
+   {
+    "lcsc": "C2979786",
+    "need": 1,
+    "mpn": "MMB02070C2201FB200",
+    "value": "2.2k MELF 0207",
+    "checked_at": "2026-12-16T08:15:24+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C2979786",
+     "model": "MMB02070C2201FB200",
+     "brand": "Vishay Intertech",
+     "library": "extended",
+     "stock": 25883,
+     "can_sell": 25831,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 1W 2.2k\u03a9 350V Thin Film Resistor \u00b11% \u00b150ppm/\u2103 MELF-0207 Chip Resistor - Surface Mount ROHS",
+     "package": "MELF-0207"
+    },
+    "lcsc_record": {
+     "code": "C2979786",
+     "model": "MMB02070C2201FB200",
+     "brand": "VISHAY",
+     "stock": 25880
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN MMB02070C2201FB200 vs JLC model MMB02070C2201FB200"
+    },
+    "available": 25831,
+    "status": "ok",
+    "why": "25831 available at JLC, need 1; BOM MPN MMB02070C2201FB200 vs JLC model MMB02070C2201FB200",
+    "refs": [
+     "R32"
+    ],
+    "comment": "2.2k MELF 0207"
+   },
+   {
+    "lcsc": "C169373",
+    "need": 1,
+    "mpn": "0805W8F1006T5E",
+    "value": "100M 0805",
+    "checked_at": "2026-12-16T08:15:24+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C169373",
+     "model": "0805W8F1006T5E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "extended",
+     "stock": 65124,
+     "can_sell": 55294,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 100M\u03a9 125mW 150V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
+     "package": "0805"
+    },
+    "lcsc_record": {
+     "code": "C169373",
+     "model": "0805W8F1006T5E",
+     "brand": "UNI-ROYAL",
+     "stock": 45960
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 0805W8F1006T5E vs JLC model 0805W8F1006T5E"
+    },
+    "available": 55294,
+    "status": "ok",
+    "why": "55294 available at JLC, need 1; BOM MPN 0805W8F1006T5E vs JLC model 0805W8F1006T5E",
+    "refs": [
+     "R33"
+    ],
+    "comment": "100M 0805"
+   },
+   {
+    "lcsc": "C25819",
+    "need": 1,
+    "mpn": "0603WAF4702T5E",
+    "value": "47k",
+    "checked_at": "2026-12-16T08:15:24+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C25819",
+     "model": "0603WAF4702T5E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "basic",
+     "stock": 3664949,
+     "can_sell": 3006927,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 100mW 47k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C25819",
+     "model": "0603WAF4702T5E",
+     "brand": "UNI-ROYAL",
+     "stock": 1165400
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 0603WAF4702T5E vs JLC model 0603WAF4702T5E"
+    },
+    "available": 3006927,
+    "status": "ok",
+    "why": "3006927 available at JLC, need 1; BOM MPN 0603WAF4702T5E vs JLC model 0603WAF4702T5E",
+    "refs": [
+     "R35"
+    ],
+    "comment": "47k"
+   },
+   {
+    "lcsc": "C25803",
+    "need": 4,
+    "mpn": "",
+    "value": "100k",
+    "checked_at": "2026-12-16T08:15:24+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C25803",
+     "model": "0603WAF1003T5E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "basic",
+     "stock": 17632449,
+     "can_sell": 15331599,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 100k\u03a9 100mW 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C25803",
+     "model": "0603WAF1003T5E",
+     "brand": "UNI-ROYAL",
+     "stock": 8858600
+    },
+    "match": {
+     "ok": true,
+     "why": "value 100k in JLC's description '-55\u2103~+155\u2103 100k\u03a9 100mW 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS' (0603WAF1003T5E)"
+    },
+    "available": 15331599,
+    "status": "ok",
+    "why": "15331599 available at JLC, need 4; value 100k in JLC's description '-55\u2103~+155\u2103 100k\u03a9 100mW 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS' (0603WAF1003T5E)",
+    "refs": [
+     "R38",
+     "R43",
+     "R44",
+     "R48"
+    ],
+    "comment": "100k"
+   },
+   {
+    "lcsc": "C22967",
+    "need": 1,
+    "mpn": "",
+    "value": "27k",
+    "checked_at": "2026-12-16T08:15:24+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C22967",
+     "model": "0603WAF2702T5E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "basic",
+     "stock": 515275,
+     "can_sell": 425624,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 100mW 27k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C22967",
+     "model": "0603WAF2702T5E",
+     "brand": "UNI-ROYAL",
+     "stock": 174200
+    },
+    "match": {
+     "ok": true,
+     "why": "value 27k in JLC's description '-55\u2103~+155\u2103 100mW 27k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS' (0603WAF2702T5E)"
+    },
+    "available": 425624,
+    "status": "ok",
+    "why": "425624 available at JLC, need 1; value 27k in JLC's description '-55\u2103~+155\u2103 100mW 27k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS' (0603WAF2702T5E)",
+    "refs": [
+     "R41"
+    ],
+    "comment": "27k"
+   },
+   {
+    "lcsc": "C4184",
+    "need": 1,
+    "mpn": "",
+    "value": "20k",
+    "checked_at": "2026-12-16T08:15:24+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C4184",
+     "model": "0603WAF2002T5E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "basic",
+     "stock": 7558810,
+     "can_sell": 6587489,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 100mW 20k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C4184",
+     "model": "0603WAF2002T5E",
+     "brand": "UNI-ROYAL",
+     "stock": 3810000
+    },
+    "match": {
+     "ok": true,
+     "why": "value 20k in JLC's description '-55\u2103~+155\u2103 100mW 20k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS' (0603WAF2002T5E)"
+    },
+    "available": 6587489,
+    "status": "ok",
+    "why": "6587489 available at JLC, need 1; value 20k in JLC's description '-55\u2103~+155\u2103 100mW 20k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS' (0603WAF2002T5E)",
+    "refs": [
+     "R42"
+    ],
+    "comment": "20k"
+   },
+   {
+    "lcsc": "C31850",
+    "need": 1,
+    "mpn": "",
+    "value": "22k",
+    "checked_at": "2026-12-16T08:15:25+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C31850",
+     "model": "0603WAF2202T5E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "basic",
+     "stock": 2282830,
+     "can_sell": 1945655,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 100mW 22k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C31850",
+     "model": "0603WAF2202T5E",
+     "brand": "UNI-ROYAL",
+     "stock": 996500
+    },
+    "match": {
+     "ok": true,
+     "why": "value 22k in JLC's description '-55\u2103~+155\u2103 100mW 22k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS' (0603WAF2202T5E)"
+    },
+    "available": 1945655,
+    "status": "ok",
+    "why": "1945655 available at JLC, need 1; value 22k in JLC's description '-55\u2103~+155\u2103 100mW 22k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS' (0603WAF2202T5E)",
+    "refs": [
+     "R46"
+    ],
+    "comment": "22k"
+   },
+   {
+    "lcsc": "C23140",
+    "need": 2,
+    "mpn": "",
+    "value": "33",
+    "checked_at": "2026-12-16T08:15:25+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C23140",
+     "model": "0603WAF330JT5E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "basic",
+     "stock": 3607301,
+     "can_sell": 2957587,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 100mW 33\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C23140",
+     "model": "0603WAF330JT5E",
+     "brand": "UNI-ROYAL",
+     "stock": 1113700
+    },
+    "match": {
+     "ok": true,
+     "why": "value 33 in JLC's description '-55\u2103~+155\u2103 100mW 33\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS' (0603WAF330JT5E)"
+    },
+    "available": 2957587,
+    "status": "ok",
+    "why": "2957587 available at JLC, need 2; value 33 in JLC's description '-55\u2103~+155\u2103 100mW 33\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS' (0603WAF330JT5E)",
+    "refs": [
+     "R47",
+     "R49"
+    ],
+    "comment": "33"
+   },
+   {
+    "lcsc": "C23242",
+    "need": 1,
+    "mpn": "",
+    "value": "75k",
+    "checked_at": "2026-12-16T08:15:25+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C23242",
+     "model": "0603WAF7502T5E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "basic",
+     "stock": 649557,
+     "can_sell": 571446,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 100mW 75V 75k\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C23242",
+     "model": "0603WAF7502T5E",
+     "brand": "UNI-ROYAL",
+     "stock": 347800
+    },
+    "match": {
+     "ok": true,
+     "why": "value 75k in JLC's description '-55\u2103~+155\u2103 100mW 75V 75k\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS' (0603WAF7502T5E)"
+    },
+    "available": 571446,
+    "status": "ok",
+    "why": "571446 available at JLC, need 1; value 75k in JLC's description '-55\u2103~+155\u2103 100mW 75V 75k\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS' (0603WAF7502T5E)",
+    "refs": [
+     "R53"
+    ],
+    "comment": "75k"
+   },
+   {
+    "lcsc": "C137772",
+    "need": 1,
+    "mpn": "RC0603FR-071M8L",
+    "value": "1.8M",
+    "checked_at": "2026-12-16T08:15:25+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C137772",
+     "model": "RC0603FR-071M8L",
+     "brand": "YAGEO",
+     "library": "extended",
+     "stock": 44337,
+     "can_sell": 44327,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 1.8M\u03a9 100mW 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C137772",
+     "model": "RC0603FR-071M8L",
+     "brand": "YAGEO",
+     "stock": 44300
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN RC0603FR-071M8L vs JLC model RC0603FR-071M8L"
+    },
+    "available": 44327,
+    "status": "ok",
+    "why": "44327 available at JLC, need 1; BOM MPN RC0603FR-071M8L vs JLC model RC0603FR-071M8L",
+    "refs": [
+     "R62"
+    ],
+    "comment": "1.8M"
+   },
+   {
+    "lcsc": "C2765412",
+    "need": 1,
+    "mpn": "HV121WJ0105T4E",
+    "value": "1M 3kV 2512",
+    "checked_at": "2026-12-16T08:15:25+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C2765412",
+     "model": "HV121WJ0105T4E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "extended",
+     "stock": 310,
+     "can_sell": 202,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 1M\u03a9 1W 3kV Thick Film Resistor \u00b1100ppm/\u2103 \u00b15% 2512 Chip Resistor - Surface Mount ROHS",
+     "package": "2512"
+    },
+    "lcsc_record": {
+     "code": "C2765412",
+     "model": "HV121WJ0105T4E",
+     "brand": "UNI-ROYAL",
+     "stock": 100
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN HV121WJ0105T4E vs JLC model HV121WJ0105T4E"
+    },
+    "available": 202,
+    "status": "ok",
+    "why": "202 available at JLC, need 1; BOM MPN HV121WJ0105T4E vs JLC model HV121WJ0105T4E",
+    "refs": [
+     "R63"
+    ],
+    "comment": "1M 3kV 2512"
+   },
+   {
+    "lcsc": "C22107",
+    "need": 4,
+    "mpn": "1206W4F1204T5E",
+    "value": "1.2M 1206",
+    "checked_at": "2026-12-16T08:15:25+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C22107",
+     "model": "1206W4F1204T5E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "extended",
+     "stock": 34876,
+     "can_sell": 27702,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 1.2M\u03a9 200V 250mW Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 1206 Chip Resistor - Surface Mount ROHS",
+     "package": "1206"
+    },
+    "lcsc_record": {
+     "code": "C22107",
+     "model": "1206W4F1204T5E",
+     "brand": "UNI-ROYAL",
+     "stock": 20800
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 1206W4F1204T5E vs JLC model 1206W4F1204T5E"
+    },
+    "available": 27702,
+    "status": "ok",
+    "why": "27702 available at JLC, need 4; BOM MPN 1206W4F1204T5E vs JLC model 1206W4F1204T5E",
+    "refs": [
+     "R64",
+     "R65",
+     "R66",
+     "R67"
+    ],
+    "comment": "1.2M 1206"
+   },
+   {
+    "lcsc": "C2779503",
+    "need": 5,
+    "mpn": "HV121WJ0206T4E",
+    "value": "20M 3kV 2512",
+    "checked_at": "2026-12-16T08:15:26+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C2779503",
+     "model": "HV121WJ0206T4E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "extended",
+     "stock": 5118,
+     "can_sell": 4840,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 1W 20M\u03a9 3kV Thick Film Resistor \u00b1100ppm/\u2103 \u00b15% 2512 Chip Resistor - Surface Mount ROHS",
+     "package": "2512"
+    },
+    "lcsc_record": {
+     "code": "C2779503",
+     "model": "HV121WJ0206T4E",
+     "brand": "UNI-ROYAL",
+     "stock": 4560
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN HV121WJ0206T4E vs JLC model HV121WJ0206T4E"
+    },
+    "available": 4840,
+    "status": "ok",
+    "why": "4840 available at JLC, need 5; BOM MPN HV121WJ0206T4E vs JLC model HV121WJ0206T4E",
+    "refs": [
+     "R73",
+     "R74",
+     "R75",
+     "R76",
+     "R77"
+    ],
+    "comment": "20M 3kV 2512"
+   },
+   {
+    "lcsc": "C49190461",
+    "need": 1,
+    "mpn": "3296W-1-205LF",
+    "value": "2M 25T (HV SET)",
+    "checked_at": "2026-12-16T08:15:26+00:00",
+    "notes": [
+     "JLC also lists C83693 as 3296W-1-205LF: its BOM review may match by MPN, so check it shows C49190461"
+    ],
+    "jlc": {
+     "code": "C49190461",
+     "model": "3296W-1-205LF",
+     "brand": "jieerrui",
+     "library": "extended",
+     "stock": 2285,
+     "can_sell": 2242,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "28 2M\u03a9 500mW \u00b110% \u00b1150ppm/\u2103 Plugin-3P,9.5x4.9mm Potentiometers, Variable Resistors ROHS",
+     "package": "Plugin-3P,9.5x4.9mm"
+    },
+    "lcsc_record": {
+     "code": "C49190461",
+     "model": "3296W-1-205LF",
+     "brand": "JIERR",
+     "stock": 2285
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 3296W-1-205LF vs JLC model 3296W-1-205LF"
+    },
+    "available": 2242,
+    "status": "ok",
+    "why": "2242 available at JLC, need 1; BOM MPN 3296W-1-205LF vs JLC model 3296W-1-205LF",
+    "refs": [
+     "RV1"
+    ],
+    "comment": "2M 25T (HV SET)"
+   },
+   {
+    "lcsc": "C118954",
+    "need": 1,
+    "mpn": "3296W-1-103LF",
+    "value": "10k 25T (THRESHOLD)",
+    "checked_at": "2026-12-16T08:15:26+00:00",
+    "notes": [
+     "JLC also lists C48601077, C48997937, C56237, C5892179, C9900284034 as 3296W-1-103: its BOM review may match by MPN, so check it shows C118954"
+    ],
+    "jlc": {
+     "code": "C118954",
+     "model": "3296W-1-103",
+     "brand": "BOCHEN(Chengdu Guosheng Tech)",
+     "library": "extended",
+     "stock": 87796,
+     "can_sell": 86266,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "10k\u03a9 30 500mW \u00b110% \u00b1250ppm/\u2103 \u63d2\u4ef6-3P,9.5x4.9mm Potentiometers, Variable Resistors ROHS",
+     "package": "Plugin-3P,9.5x4.9mm"
+    },
+    "lcsc_record": {
+     "code": "C118954",
+     "model": "3296W-1-103",
+     "brand": "BOCHEN",
+     "stock": 85080
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 3296W-1-103LF vs JLC model 3296W-1-103"
+    },
+    "available": 86266,
+    "status": "ok",
+    "why": "86266 available at JLC, need 1; BOM MPN 3296W-1-103LF vs JLC model 3296W-1-103",
+    "refs": [
+     "RV2"
+    ],
+    "comment": "10k 25T (THRESHOLD)"
+   },
+   {
+    "lcsc": "C118944",
+    "need": 1,
+    "mpn": "3296W-1-105LF",
+    "value": "1M 25T (GM SET)",
+    "checked_at": "2026-12-16T08:15:26+00:00",
+    "notes": [
+     "JLC also lists C48601075, C48997935, C5027 as 3296W-1-105: its BOM review may match by MPN, so check it shows C118944"
+    ],
+    "jlc": {
+     "code": "C118944",
+     "model": "3296W-1-105",
+     "brand": "BOCHEN(Chengdu Guosheng Tech)",
+     "library": "extended",
+     "stock": 4709,
+     "can_sell": 4528,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "1M\u03a9 30 500mW \u00b110% \u00b1250ppm/\u2103 \u63d2\u4ef6-3P,9.5x4.9mm Potentiometers, Variable Resistors ROHS",
+     "package": "Plugin-3P,9.5x4.9mm"
+    },
+    "lcsc_record": {
+     "code": "C118944",
+     "model": "3296W-1-105",
+     "brand": "BOCHEN",
+     "stock": 4705
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 3296W-1-105LF vs JLC model 3296W-1-105"
+    },
+    "available": 4528,
+    "status": "ok",
+    "why": "4528 available at JLC, need 1; BOM MPN 3296W-1-105LF vs JLC model 3296W-1-105",
+    "refs": [
+     "RV3"
+    ],
+    "comment": "1M 25T (GM SET)"
+   },
+   {
+    "lcsc": "C347258",
+    "need": 1,
+    "mpn": "78L05",
+    "value": "78L05",
+    "checked_at": "2026-12-16T08:15:27+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C347258",
+     "model": "78L05",
+     "brand": "UMW(Youtai Semiconductor Co., Ltd.)",
+     "library": "extended",
+     "stock": 737498,
+     "can_sell": 730394,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-20\u2103~+120\u2103@(Tj) 1 1.7V 100mA 2mA 30V 40uV 49dB@(120Hz) 5V Fixed Positive Short Circuit Protection\u3001Thermal shutdown SOT-89-3 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS",
+     "package": "SOT-89-3"
+    },
+    "lcsc_record": {
+     "code": "C347258",
+     "model": "78L05",
+     "brand": "UMW",
+     "stock": 735340
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM value 78L05 is JLC model 78L05"
+    },
+    "available": 730394,
+    "status": "ok",
+    "why": "730394 available at JLC, need 1; BOM value 78L05 is JLC model 78L05",
+    "refs": [
+     "U1"
+    ],
+    "comment": "78L05"
+   },
+   {
+    "lcsc": "C5446",
+    "need": 1,
+    "mpn": "XC6206P332MR-G",
+    "value": "XC6206 3.3V",
+    "checked_at": "2026-12-16T08:15:27+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C5446",
+     "model": "XC6206P332MR-G",
+     "brand": "Torex Semicon",
+     "library": "basic",
+     "stock": 715799,
+     "can_sell": 630034,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-40\u2103~+85\u2103@(Ta) 1 1uA 200mA 3.3V 6V Fixed Over Current Protection Positive SOT-23-3L Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS",
+     "package": "SOT-23-3L"
+    },
+    "lcsc_record": {
+     "code": "C5446",
+     "model": "XC6206P332MR-G",
+     "brand": "TOREX",
+     "stock": 383550
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN XC6206P332MR-G vs JLC model XC6206P332MR-G"
+    },
+    "available": 630034,
+    "status": "ok",
+    "why": "630034 available at JLC, need 1; BOM MPN XC6206P332MR-G vs JLC model XC6206P332MR-G",
+    "refs": [
+     "U2"
+    ],
+    "comment": "XC6206 3.3V"
+   },
+   {
+    "lcsc": "C16414",
+    "need": 2,
+    "mpn": "UC3843BD1R2G",
+    "value": "UC3843B",
+    "checked_at": "2026-12-16T08:15:27+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C16414",
+     "model": "UC3843BD1R2G",
+     "brand": "onsemi",
+     "library": "extended",
+     "stock": 32897,
+     "can_sell": 32837,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "0\u2103~+70\u2103@(TA) 1A 500kHz 7.6V~30V 702mW 96% Boost\u3001Flyback Isolation SOIC-8 AC-DC Controllers and Regulators ROHS",
+     "package": "SOIC-8"
+    },
+    "lcsc_record": {
+     "code": "C16414",
+     "model": "UC3843BD1R2G",
+     "brand": "onsemi",
+     "stock": 32875
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN UC3843BD1R2G vs JLC model UC3843BD1R2G"
+    },
+    "available": 32837,
+    "status": "ok",
+    "why": "32837 available at JLC, need 2; BOM MPN UC3843BD1R2G vs JLC model UC3843BD1R2G",
+    "refs": [
+     "U3",
+     "U9"
+    ],
+    "comment": "UC3843B"
+   },
+   {
+    "lcsc": "C116490",
+    "need": 2,
+    "mpn": "MCP6001T-I/OT",
+    "value": "MCP6001",
+    "checked_at": "2026-12-16T08:15:27+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C116490",
+     "model": "MCP6001T-I/OT",
+     "brand": "Microchip Tech",
+     "library": "extended",
+     "stock": 88501,
+     "can_sell": 78006,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-40\u2103~+85\u2103 1 1.8V~6V 100uA 1MHz 1pA 1pA 23mA 28nV/\u221aHz@1kHz 2uV/\u2103 4.5mV 600V/ms 76dB Rail-to-Rail Input, Rail-to-Rail Output SOT-23-5 Operational Amplifier ROHS",
+     "package": "SOT-23-5"
+    },
+    "lcsc_record": {
+     "code": "C116490",
+     "model": "MCP6001T-I/OT",
+     "brand": "MICROCHIP",
+     "stock": 68785
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN MCP6001T-I/OT vs JLC model MCP6001T-I/OT"
+    },
+    "available": 78006,
+    "status": "ok",
+    "why": "78006 available at JLC, need 2; BOM MPN MCP6001T-I/OT vs JLC model MCP6001T-I/OT",
+    "refs": [
+     "U4",
+     "U10"
+    ],
+    "comment": "MCP6001"
+   },
+   {
+    "lcsc": "C146678",
+    "need": 1,
+    "mpn": "TLC2272AIDR",
+    "value": "TLC2272A",
+    "checked_at": "2026-12-16T08:15:27+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C146678",
+     "model": "TLC2272AIDR",
+     "brand": "Texas Instruments",
+     "library": "extended",
+     "stock": 6625,
+     "can_sell": 6430,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-40\u2103~+125\u2103 -8V~-2.2V\u30012.2V~8V 1pA 2 2.2MHz 2.2mA 2uV/\u2103 3.6V/us 50mA 60pA 70dB 950uV 9nV/\u221aHz@1kHz Rail-to-rail output SOIC-8 Operational Amplifier ROHS",
+     "package": "SOIC-8"
+    },
+    "lcsc_record": {
+     "code": "C146678",
+     "model": "TLC2272AIDR",
+     "brand": "TI",
+     "stock": 6625
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN TLC2272AIDR vs JLC model TLC2272AIDR"
+    },
+    "available": 6430,
+    "status": "ok",
+    "why": "6430 available at JLC, need 1; BOM MPN TLC2272AIDR vs JLC model TLC2272AIDR",
+    "refs": [
+     "U5"
+    ],
+    "comment": "TLC2272A"
+   },
+   {
+    "lcsc": "C67470",
+    "need": 1,
+    "mpn": "LM393DR",
+    "value": "LM393",
+    "checked_at": "2026-12-16T08:15:28+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C67470",
+     "model": "LM393DR",
+     "brand": "Texas Instruments",
+     "library": "extended",
+     "stock": 203864,
+     "can_sell": 199642,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "0\u2103~+70\u2103 1.3us 1.3us 2 25nA 2V~36V 2mV 36V 3nA 400uA Open-drain TTL\u3001CMOS SOIC-8 Comparators ROHS",
+     "package": "SOIC-8"
+    },
+    "lcsc_record": {
+     "code": "C67470",
+     "model": "LM393DR",
+     "brand": "TI",
+     "stock": 197960
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN LM393DR vs JLC model LM393DR"
+    },
+    "available": 199642,
+    "status": "ok",
+    "why": "199642 available at JLC, need 1; BOM MPN LM393DR vs JLC model LM393DR",
+    "refs": [
+     "U6"
+    ],
+    "comment": "LM393"
+   },
+   {
+    "lcsc": "C123302",
+    "need": 2,
+    "mpn": "SN74LVC1G123DCTR",
+    "value": "74LVC1G123",
+    "checked_at": "2026-12-16T08:15:28+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C123302",
+     "model": "SN74LVC1G123DCTR",
+     "brand": "Texas Instruments",
+     "library": "extended",
+     "stock": 781,
+     "can_sell": 469,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-40\u2103~+125\u2103 1 1.65V~5.5V 18.5ns 20uA 32mA 32mA 74LVC Monostable Reset input\u3001Adjustable pulse width\u3001Retriggerable function Schmitt trigger SSOP-8 Monostable Multivibrators ROHS",
+     "package": "SSOP-8"
+    },
+    "lcsc_record": {
+     "code": "C123302",
+     "model": "SN74LVC1G123DCTR",
+     "brand": "TI",
+     "stock": 317
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN SN74LVC1G123DCTR vs JLC model SN74LVC1G123DCTR"
+    },
+    "available": 469,
+    "status": "ok",
+    "why": "469 available at JLC, need 2; BOM MPN SN74LVC1G123DCTR vs JLC model SN74LVC1G123DCTR",
+    "refs": [
+     "U7",
+     "U8"
+    ],
+    "comment": "74LVC1G123"
+   }
+  ],
+  "blocking": [],
+  "global_sourcing": [],
+  "ledger": "~/projects/fusion/fusor/pcb/neutron/ledger.json"
+ },
+ "bom_rows": [
+  {
+   "Comment": "47u 25V",
+   "Designator": "C1",
+   "Footprint": "CAP-SMD_BD5.0-L5.3-W5.3-FD",
+   "LCSC": "C4747958"
+  },
+  {
+   "Comment": "10u 25V",
+   "Designator": "C2,C7,C9,C36,C45",
+   "Footprint": "C1206",
+   "LCSC": "C9807"
+  },
+  {
+   "Comment": "1u",
+   "Designator": "C3,C4,C5,C6",
+   "Footprint": "C0603",
+   "LCSC": "C5673"
+  },
+  {
+   "Comment": "100n",
+   "Designator": "C8,C10,C25,C28,C32,C37,C40,C42,C44,C46,C54,C55",
+   "Footprint": "C0603",
+   "LCSC": "C14663"
+  },
+  {
+   "Comment": "3.3n",
+   "Designator": "C11,C47",
+   "Footprint": "C0603",
+   "LCSC": "C107088"
+  },
+  {
+   "Comment": "10n",
+   "Designator": "C12,C26,C27,C48",
+   "Footprint": "C0603",
+   "LCSC": "C100042"
+  },
+  {
+   "Comment": "470p",
+   "Designator": "C13,C38,C49",
+   "Footprint": "C0603",
+   "LCSC": "C1620"
+  },
+  {
+   "Comment": "10n 630V",
+   "Designator": "C14,C50",
+   "Footprint": "C1206",
+   "LCSC": "C76989"
+  },
+  {
+   "Comment": "1n 1kV",
+   "Designator": "C15,C16,C17,C18,C19,C20,C21,C22,C23,C24,C51,C52",
+   "Footprint": "C1206",
+   "LCSC": "C1941"
+  },
+  {
+   "Comment": "10p C0G",
+   "Designator": "C33",
+   "Footprint": "C0603",
+   "LCSC": "C91367"
+  },
+  {
+   "Comment": "1n C0G",
+   "Designator": "C34,C41,C43",
+   "Footprint": "C0603",
+   "LCSC": "C1636"
+  },
+  {
+   "Comment": "22p C0G",
+   "Designator": "C35",
+   "Footprint": "C0603",
+   "LCSC": "C91701"
+  },
+  {
+   "Comment": "SS14",
+   "Designator": "D1",
+   "Footprint": "SMA_L4.2-W2.6-LS5.0-RD_1",
+   "LCSC": "C2480"
+  },
+  {
+   "Comment": "SMAJ15A",
+   "Designator": "D2",
+   "Footprint": "SMA_L4.3-W2.6-LS5.2-RD",
+   "LCSC": "C86819"
+  },
+  {
+   "Comment": "1N4148W",
+   "Designator": "D3,D17",
+   "Footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+   "LCSC": "C81598"
+  },
+  {
+   "Comment": "US1M",
+   "Designator": "D4,D5,D6,D7,D8,D9,D10,D11,D12,D13,D14,D18,D19,D20",
+   "Footprint": "SMA_L4.4-W2.8-LS5.4-RD",
+   "LCSC": "C412437"
+  },
+  {
+   "Comment": "BAV199",
+   "Designator": "D15",
+   "Footprint": "SOT-23_L2.9-W1.3-P1.90-LS2.4-BR",
+   "LCSC": "C145516"
+  },
+  {
+   "Comment": "BAT54S",
+   "Designator": "D16",
+   "Footprint": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+   "LCSC": "C47546"
+  },
+  {
+   "Comment": "GDT 90V",
+   "Designator": "D21",
+   "Footprint": "DIO-DT-SMD_L4.5-W3.2",
+   "LCSC": "C9235"
+  },
+  {
+   "Comment": "J_CTL XH-4",
+   "Designator": "J1",
+   "Footprint": "CONN-TH_B4B-XH-A-LF-SN",
+   "LCSC": "C144395"
+  },
+  {
+   "Comment": "1mH",
+   "Designator": "L1,L2",
+   "Footprint": "IND-SMD_L6.0-W6.0_FNR60XXS",
+   "LCSC": "C168102"
+  },
+  {
+   "Comment": "STD3NK80ZT4",
+   "Designator": "Q1,Q2",
+   "Footprint": "DPAK-3_L6.6-W6.1-P2.28-LS9.9-TL",
+   "LCSC": "C411398"
+  },
+  {
+   "Comment": "10",
+   "Designator": "R1",
+   "Footprint": "R0603",
+   "LCSC": "C22859"
+  },
+  {
+   "Comment": "10k",
+   "Designator": "R2,R10,R26,R27,R36,R37,R40,R45,R50,R57,R79,R80",
+   "Footprint": "R0603",
+   "LCSC": "C25804"
+  },
+  {
+   "Comment": "4.7M 1206",
+   "Designator": "R3,R4,R5,R51,R52",
+   "Footprint": "R1206",
+   "LCSC": "C2933710"
+  },
+  {
+   "Comment": "91k",
+   "Designator": "R6",
+   "Footprint": "R0603",
+   "LCSC": "C23265"
+  },
+  {
+   "Comment": "1k",
+   "Designator": "R7,R34,R54",
+   "Footprint": "R0603",
+   "LCSC": "C21190"
+  },
+  {
+   "Comment": "10 1206",
+   "Designator": "R8,R55",
+   "Footprint": "R1206",
+   "LCSC": "C17903"
+  },
+  {
+   "Comment": "22",
+   "Designator": "R9,R56",
+   "Footprint": "R0603",
+   "LCSC": "C23345"
+  },
+  {
+   "Comment": "75M 1206",
+   "Designator": "R11,R12,R13,R14,R15,R16,R17,R18,R19,R20,R21,R22,R58,R59,R60,R61,R68,R69,R70,R71,R72",
+   "Footprint": "R1206",
+   "LCSC": "C784255"
+  },
+  {
+   "Comment": "1.5M",
+   "Designator": "R23",
+   "Footprint": "R0603",
+   "LCSC": "C4172"
+  },
+  {
+   "Comment": "4.7M",
+   "Designator": "R24,R25,R39,R78",
+   "Footprint": "R0603",
+   "LCSC": "C2930153"
+  },
+  {
+   "Comment": "10M 3kV 2512",
+   "Designator": "R28,R29",
+   "Footprint": "R2512",
+   "LCSC": "C2095568"
+  },
+  {
+   "Comment": "100M 3kV 2512",
+   "Designator": "R30,R31",
+   "Footprint": "R2512",
+   "LCSC": "C2073729"
+  },
+  {
+   "Comment": "2.2k MELF 0207",
+   "Designator": "R32",
+   "Footprint": "RES-SMD_L5.8-W2.2",
+   "LCSC": "C2979786"
+  },
+  {
+   "Comment": "100M 0805",
+   "Designator": "R33",
+   "Footprint": "R0805",
+   "LCSC": "C169373"
+  },
+  {
+   "Comment": "47k",
+   "Designator": "R35",
+   "Footprint": "R0603",
+   "LCSC": "C25819"
+  },
+  {
+   "Comment": "100k",
+   "Designator": "R38,R43,R44,R48",
+   "Footprint": "R0603",
+   "LCSC": "C25803"
+  },
+  {
+   "Comment": "27k",
+   "Designator": "R41",
+   "Footprint": "R0603",
+   "LCSC": "C22967"
+  },
+  {
+   "Comment": "20k",
+   "Designator": "R42",
+   "Footprint": "R0603",
+   "LCSC": "C4184"
+  },
+  {
+   "Comment": "22k",
+   "Designator": "R46",
+   "Footprint": "R0603",
+   "LCSC": "C31850"
+  },
+  {
+   "Comment": "33",
+   "Designator": "R47,R49",
+   "Footprint": "R0603",
+   "LCSC": "C23140"
+  },
+  {
+   "Comment": "75k",
+   "Designator": "R53",
+   "Footprint": "R0603",
+   "LCSC": "C23242"
+  },
+  {
+   "Comment": "1.8M",
+   "Designator": "R62",
+   "Footprint": "R0603",
+   "LCSC": "C137772"
+  },
+  {
+   "Comment": "1M 3kV 2512",
+   "Designator": "R63",
+   "Footprint": "R2512",
+   "LCSC": "C2765412"
+  },
+  {
+   "Comment": "1.2M 1206",
+   "Designator": "R64,R65,R66,R67",
+   "Footprint": "R1206",
+   "LCSC": "C22107"
+  },
+  {
+   "Comment": "20M 3kV 2512",
+   "Designator": "R73,R74,R75,R76,R77",
+   "Footprint": "R2512",
+   "LCSC": "C2779503"
+  },
+  {
+   "Comment": "2M 25T (HV SET)",
+   "Designator": "RV1",
+   "Footprint": "RES-ADJ-TH_3296W",
+   "LCSC": "C49190461"
+  },
+  {
+   "Comment": "10k 25T (THRESHOLD)",
+   "Designator": "RV2",
+   "Footprint": "RES-ADJ-TH_3P-L10.0-W10.0-P2.50-L",
+   "LCSC": "C118954"
+  },
+  {
+   "Comment": "1M 25T (GM SET)",
+   "Designator": "RV3",
+   "Footprint": "RES-ADJ-TH_3P-L10.0-W10.0-P2.50-BL-BS",
+   "LCSC": "C118944"
+  },
+  {
+   "Comment": "78L05",
+   "Designator": "U1",
+   "Footprint": "SOT-89-3_L4.5-W2.5-P1.50-LS4.2-BR",
+   "LCSC": "C347258"
+  },
+  {
+   "Comment": "XC6206 3.3V",
+   "Designator": "U2",
+   "Footprint": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+   "LCSC": "C5446"
+  },
+  {
+   "Comment": "UC3843B",
+   "Designator": "U3,U9",
+   "Footprint": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "LCSC": "C16414"
+  },
+  {
+   "Comment": "MCP6001",
+   "Designator": "U4,U10",
+   "Footprint": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+   "LCSC": "C116490"
+  },
+  {
+   "Comment": "TLC2272A",
+   "Designator": "U5",
+   "Footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+   "LCSC": "C146678"
+  },
+  {
+   "Comment": "LM393",
+   "Designator": "U6",
+   "Footprint": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "LCSC": "C67470"
+  },
+  {
+   "Comment": "74LVC1G123",
+   "Designator": "U7,U8",
+   "Footprint": "SM8_L3.2-W2.9-P0.65-LS4.3-BR",
+   "LCSC": "C123302"
+  }
+ ],
+ "prebuy_rows": [],
+ "bom_full_rows": [
+  {
+   "Comment": "47u 25V",
+   "Designator": "C1",
+   "Qty Per Board": "1",
+   "Footprint": "CAP-SMD_BD5.0-L5.3-W5.3-FD",
+   "MPN": "RST47UF25V035",
+   "LCSC": "C4747958",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "10u 25V",
+   "Designator": "C2,C7,C9,C36,C45",
+   "Qty Per Board": "5",
+   "Footprint": "C1206",
+   "MPN": "CL31A106KAHNNNE",
+   "LCSC": "C9807",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "1u",
+   "Designator": "C3,C4,C5,C6",
+   "Qty Per Board": "4",
+   "Footprint": "C0603",
+   "MPN": "CL10A105KA8NNNC",
+   "LCSC": "C5673",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "100n",
+   "Designator": "C8,C10,C25,C28,C32,C37,C40,C42,C44,C46,C54,C55",
+   "Qty Per Board": "12",
+   "Footprint": "C0603",
+   "MPN": "CC0603KRX7R9BB104",
+   "LCSC": "C14663",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "3.3n",
+   "Designator": "C11,C47",
+   "Qty Per Board": "2",
+   "Footprint": "C0603",
+   "MPN": "CC0603KRX7R9BB332",
+   "LCSC": "C107088",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "10n",
+   "Designator": "C12,C26,C27,C48",
+   "Qty Per Board": "4",
+   "Footprint": "C0603",
+   "MPN": "CC0603KRX7R9BB103",
+   "LCSC": "C100042",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "470p",
+   "Designator": "C13,C38,C49",
+   "Qty Per Board": "3",
+   "Footprint": "C0603",
+   "MPN": "0603B471K500NT",
+   "LCSC": "C1620",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "10n 630V",
+   "Designator": "C14,C50",
+   "Qty Per Board": "2",
+   "Footprint": "C1206",
+   "MPN": "GRM31BR72J103KW01L",
+   "LCSC": "C76989",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "1n 1kV",
+   "Designator": "C15,C16,C17,C18,C19,C20,C21,C22,C23,C24,C51,C52",
+   "Qty Per Board": "12",
+   "Footprint": "C1206",
+   "MPN": "1206B102K102NT",
+   "LCSC": "C1941",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "10p C0G",
+   "Designator": "C33",
+   "Qty Per Board": "1",
+   "Footprint": "C0603",
+   "MPN": "0603CG100J500NT",
+   "LCSC": "C91367",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "1n C0G",
+   "Designator": "C34,C41,C43",
+   "Qty Per Board": "3",
+   "Footprint": "C0603",
+   "MPN": "0603CG102J500NT",
+   "LCSC": "C1636",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "22p C0G",
+   "Designator": "C35",
+   "Qty Per Board": "1",
+   "Footprint": "C0603",
+   "MPN": "0603CG220J500NT",
+   "LCSC": "C91701",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "SS14",
+   "Designator": "D1",
+   "Qty Per Board": "1",
+   "Footprint": "SMA_L4.2-W2.6-LS5.0-RD_1",
+   "MPN": "SS14",
+   "LCSC": "C2480",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "SMAJ15A",
+   "Designator": "D2",
+   "Qty Per Board": "1",
+   "Footprint": "SMA_L4.3-W2.6-LS5.2-RD",
+   "MPN": "SMAJ15A",
+   "LCSC": "C86819",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "1N4148W",
+   "Designator": "D3,D17",
+   "Qty Per Board": "2",
+   "Footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+   "MPN": "1N4148W",
+   "LCSC": "C81598",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "US1M",
+   "Designator": "D4,D5,D6,D7,D8,D9,D10,D11,D12,D13,D14,D18,D19,D20",
+   "Qty Per Board": "14",
+   "Footprint": "SMA_L4.4-W2.8-LS5.4-RD",
+   "MPN": "US1M",
+   "LCSC": "C412437",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "BAV199",
+   "Designator": "D15",
+   "Qty Per Board": "1",
+   "Footprint": "SOT-23_L2.9-W1.3-P1.90-LS2.4-BR",
+   "MPN": "BAV199LT1G",
+   "LCSC": "C145516",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "BAT54S",
+   "Designator": "D16",
+   "Qty Per Board": "1",
+   "Footprint": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+   "MPN": "BAT54S,215",
+   "LCSC": "C47546",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "GDT 90V",
+   "Designator": "D21",
+   "Qty Per Board": "1",
+   "Footprint": "DIO-DT-SMD_L4.5-W3.2",
+   "MPN": "SMD4532-090NF",
+   "LCSC": "C9235",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "1mH",
+   "Designator": "L1,L2",
+   "Qty Per Board": "2",
+   "Footprint": "IND-SMD_L6.0-W6.0_FNR60XXS",
+   "MPN": "FNR6045S102MT",
+   "LCSC": "C168102",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "STD3NK80ZT4",
+   "Designator": "Q1,Q2",
+   "Qty Per Board": "2",
+   "Footprint": "DPAK-3_L6.6-W6.1-P2.28-LS9.9-TL",
+   "MPN": "STD3NK80ZT4",
+   "LCSC": "C411398",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "10",
+   "Designator": "R1",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "",
+   "LCSC": "C22859",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "10k",
+   "Designator": "R2,R10,R26,R27,R36,R37,R40,R45,R50,R57,R79,R80",
+   "Qty Per Board": "12",
+   "Footprint": "R0603",
+   "MPN": "",
+   "LCSC": "C25804",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "4.7M 1206",
+   "Designator": "R3,R4,R5,R51,R52",
+   "Qty Per Board": "5",
+   "Footprint": "R1206",
+   "MPN": "FRC1206F4704TS",
+   "LCSC": "C2933710",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "91k",
+   "Designator": "R6",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "0603WAF9102T5E",
+   "LCSC": "C23265",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "1k",
+   "Designator": "R7,R34,R54",
+   "Qty Per Board": "3",
+   "Footprint": "R0603",
+   "MPN": "",
+   "LCSC": "C21190",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "10 1206",
+   "Designator": "R8,R55",
+   "Qty Per Board": "2",
+   "Footprint": "R1206",
+   "MPN": "1206W4F100JT5E",
+   "LCSC": "C17903",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "22",
+   "Designator": "R9,R56",
+   "Qty Per Board": "2",
+   "Footprint": "R0603",
+   "MPN": "",
+   "LCSC": "C23345",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "75M 1206",
+   "Designator": "R11,R12,R13,R14,R15,R16,R17,R18,R19,R20,R21,R22,R58,R59,R60,R61,R68,R69,R70,R71,R72",
+   "Qty Per Board": "21",
+   "Footprint": "R1206",
+   "MPN": "1206W4F7505T5E",
+   "LCSC": "C784255",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "1.5M",
+   "Designator": "R23",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "0603WAF1504T5E",
+   "LCSC": "C4172",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "4.7M",
+   "Designator": "R24,R25,R39,R78",
+   "Qty Per Board": "4",
+   "Footprint": "R0603",
+   "MPN": "",
+   "LCSC": "C2930153",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "10M 3kV 2512",
+   "Designator": "R28,R29",
+   "Qty Per Board": "2",
+   "Footprint": "R2512",
+   "MPN": "CHV2512-JW-106ELF",
+   "LCSC": "C2095568",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "100M 3kV 2512",
+   "Designator": "R30,R31",
+   "Qty Per Board": "2",
+   "Footprint": "R2512",
+   "MPN": "CRHV2512AF100MFKE5",
+   "LCSC": "C2073729",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "2.2k MELF 0207",
+   "Designator": "R32",
+   "Qty Per Board": "1",
+   "Footprint": "RES-SMD_L5.8-W2.2",
+   "MPN": "MMB02070C2201FB200",
+   "LCSC": "C2979786",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "100M 0805",
+   "Designator": "R33",
+   "Qty Per Board": "1",
+   "Footprint": "R0805",
+   "MPN": "0805W8F1006T5E",
+   "LCSC": "C169373",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "47k",
+   "Designator": "R35",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "0603WAF4702T5E",
+   "LCSC": "C25819",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "100k",
+   "Designator": "R38,R43,R44,R48",
+   "Qty Per Board": "4",
+   "Footprint": "R0603",
+   "MPN": "",
+   "LCSC": "C25803",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "27k",
+   "Designator": "R41",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "",
+   "LCSC": "C22967",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "20k",
+   "Designator": "R42",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "",
+   "LCSC": "C4184",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "22k",
+   "Designator": "R46",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "",
+   "LCSC": "C31850",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "33",
+   "Designator": "R47,R49",
+   "Qty Per Board": "2",
+   "Footprint": "R0603",
+   "MPN": "",
+   "LCSC": "C23140",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "75k",
+   "Designator": "R53",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "",
+   "LCSC": "C23242",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "1.8M",
+   "Designator": "R62",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "RC0603FR-071M8L",
+   "LCSC": "C137772",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "1M 3kV 2512",
+   "Designator": "R63",
+   "Qty Per Board": "1",
+   "Footprint": "R2512",
+   "MPN": "HV121WJ0105T4E",
+   "LCSC": "C2765412",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "1.2M 1206",
+   "Designator": "R64,R65,R66,R67",
+   "Qty Per Board": "4",
+   "Footprint": "R1206",
+   "MPN": "1206W4F1204T5E",
+   "LCSC": "C22107",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "20M 3kV 2512",
+   "Designator": "R73,R74,R75,R76,R77",
+   "Qty Per Board": "5",
+   "Footprint": "R2512",
+   "MPN": "HV121WJ0206T4E",
+   "LCSC": "C2779503",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "78L05",
+   "Designator": "U1",
+   "Qty Per Board": "1",
+   "Footprint": "SOT-89-3_L4.5-W2.5-P1.50-LS4.2-BR",
+   "MPN": "78L05",
+   "LCSC": "C347258",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "XC6206 3.3V",
+   "Designator": "U2",
+   "Qty Per Board": "1",
+   "Footprint": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+   "MPN": "XC6206P332MR-G",
+   "LCSC": "C5446",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "UC3843B",
+   "Designator": "U3,U9",
+   "Qty Per Board": "2",
+   "Footprint": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "MPN": "UC3843BD1R2G",
+   "LCSC": "C16414",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "MCP6001",
+   "Designator": "U4,U10",
+   "Qty Per Board": "2",
+   "Footprint": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+   "MPN": "MCP6001T-I/OT",
+   "LCSC": "C116490",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "TLC2272A",
+   "Designator": "U5",
+   "Qty Per Board": "1",
+   "Footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+   "MPN": "TLC2272AIDR",
+   "LCSC": "C146678",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "LM393",
+   "Designator": "U6",
+   "Qty Per Board": "1",
+   "Footprint": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "MPN": "LM393DR",
+   "LCSC": "C67470",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "74LVC1G123",
+   "Designator": "U7,U8",
+   "Qty Per Board": "2",
+   "Footprint": "SM8_L3.2-W2.9-P0.65-LS4.3-BR",
+   "MPN": "SN74LVC1G123DCTR",
+   "LCSC": "C123302",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "J_CTL XH-4",
+   "Designator": "J1",
+   "Qty Per Board": "1",
+   "Footprint": "CONN-TH_B4B-XH-A-LF-SN",
+   "MPN": "B4B-XH-A(LF)(SN)",
+   "LCSC": "C144395",
+   "Assembly Class": "tht",
+   "Instructions": "Through-hole - JLC THT assembly (or hand-solder after reflow); not on the SMT line."
+  },
+  {
+   "Comment": "2M 25T (HV SET)",
+   "Designator": "RV1",
+   "Qty Per Board": "1",
+   "Footprint": "RES-ADJ-TH_3296W",
+   "MPN": "3296W-1-205LF",
+   "LCSC": "C49190461",
+   "Assembly Class": "tht",
+   "Instructions": "Through-hole - JLC THT assembly (or hand-solder after reflow); not on the SMT line."
+  },
+  {
+   "Comment": "10k 25T (THRESHOLD)",
+   "Designator": "RV2",
+   "Qty Per Board": "1",
+   "Footprint": "RES-ADJ-TH_3P-L10.0-W10.0-P2.50-L",
+   "MPN": "3296W-1-103LF",
+   "LCSC": "C118954",
+   "Assembly Class": "tht",
+   "Instructions": "Through-hole - JLC THT assembly (or hand-solder after reflow); not on the SMT line."
+  },
+  {
+   "Comment": "1M 25T (GM SET)",
+   "Designator": "RV3",
+   "Qty Per Board": "1",
+   "Footprint": "RES-ADJ-TH_3P-L10.0-W10.0-P2.50-BL-BS",
+   "MPN": "3296W-1-105LF",
+   "LCSC": "C118944",
+   "Assembly Class": "tht",
+   "Instructions": "Through-hole - JLC THT assembly (or hand-solder after reflow); not on the SMT line."
+  },
+  {
+   "Comment": "",
+   "Designator": "C29,C30",
+   "Qty Per Board": "2",
+   "Footprint": "",
+   "MPN": "S10B1E102KN0B0S0N0",
+   "LCSC": "C249176",
+   "Assembly Class": "hand_install",
+   "Instructions": "Hand-install after reflow - not machine-placed."
+  },
+  {
+   "Comment": "",
+   "Designator": "C31",
+   "Qty Per Board": "1",
+   "Footprint": "",
+   "MPN": "MMKP332J3G1501",
+   "LCSC": "C37635236",
+   "Assembly Class": "hand_install",
+   "Instructions": "Hand-install after reflow - not machine-placed."
+  },
+  {
+   "Comment": "",
+   "Designator": "C39",
+   "Qty Per Board": "1",
+   "Footprint": "",
+   "MPN": "CC45SL3FD100JYNNA",
+   "LCSC": "C694205",
+   "Assembly Class": "hand_install",
+   "Instructions": "Hand-install after reflow - not machine-placed."
+  },
+  {
+   "Comment": "",
+   "Designator": "C53",
+   "Qty Per Board": "1",
+   "Footprint": "",
+   "MPN": "PS222J3F1505",
+   "LCSC": "C3019067",
+   "Assembly Class": "hand_install",
+   "Instructions": "Hand-install after reflow - not machine-placed."
+  },
+  {
+   "Comment": "",
+   "Designator": "H1,H2,H3,H4,J2,J3,J4,J5",
+   "Qty Per Board": "8",
+   "Footprint": "",
+   "MPN": "",
+   "LCSC": "",
+   "Assembly Class": "board_feature",
+   "Instructions": "Realised in copper - nothing to buy or place."
+  }
+ ],
+ "cpl_rows": [
+  {
+   "Designator": "C1",
+   "Mid X": "93.7550",
+   "Mid Y": "-140.6000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C2",
+   "Mid X": "101.3950",
+   "Mid Y": "-139.1000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C3",
+   "Mid X": "106.6350",
+   "Mid Y": "-138.6500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C4",
+   "Mid X": "75.8750",
+   "Mid Y": "-145.2400",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C5",
+   "Mid X": "79.8650",
+   "Mid Y": "-145.2400",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C6",
+   "Mid X": "89.2450",
+   "Mid Y": "-145.2400",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C7",
+   "Mid X": "193.1250",
+   "Mid Y": "-128.7600",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C8",
+   "Mid X": "106.0650",
+   "Mid Y": "-118.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C9",
+   "Mid X": "111.8750",
+   "Mid Y": "-139.1000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C10",
+   "Mid X": "116.4450",
+   "Mid Y": "-115.1200",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C11",
+   "Mid X": "120.4350",
+   "Mid Y": "-115.1200",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C12",
+   "Mid X": "106.0650",
+   "Mid Y": "-115.1200",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C13",
+   "Mid X": "119.8650",
+   "Mid Y": "-111.5300",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C14",
+   "Mid X": "105.4800",
+   "Mid Y": "-90.9050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "C15",
+   "Mid X": "102.4800",
+   "Mid Y": "-55.9050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C16",
+   "Mid X": "108.4800",
+   "Mid Y": "-67.9050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C17",
+   "Mid X": "114.4800",
+   "Mid Y": "-55.9050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C18",
+   "Mid X": "120.4800",
+   "Mid Y": "-67.9050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C19",
+   "Mid X": "126.4800",
+   "Mid Y": "-55.9050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C20",
+   "Mid X": "132.4800",
+   "Mid Y": "-67.9050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C21",
+   "Mid X": "138.4800",
+   "Mid Y": "-55.9050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C22",
+   "Mid X": "144.4800",
+   "Mid Y": "-67.9050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C23",
+   "Mid X": "150.4800",
+   "Mid Y": "-55.9050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C24",
+   "Mid X": "156.4800",
+   "Mid Y": "-67.9050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C25",
+   "Mid X": "138.0550",
+   "Mid Y": "-113.7800",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C26",
+   "Mid X": "129.8750",
+   "Mid Y": "-113.7800",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C27",
+   "Mid X": "63.0650",
+   "Mid Y": "-100.6500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C28",
+   "Mid X": "129.8750",
+   "Mid Y": "-116.4700",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C32",
+   "Mid X": "196.0650",
+   "Mid Y": "-119.3400",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C33",
+   "Mid X": "199.8800",
+   "Mid Y": "-106.9050",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "C34",
+   "Mid X": "191.8750",
+   "Mid Y": "-116.6500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C35",
+   "Mid X": "200.0550",
+   "Mid Y": "-116.6500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C36",
+   "Mid X": "193.1250",
+   "Mid Y": "-125.1700",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C37",
+   "Mid X": "200.0550",
+   "Mid Y": "-119.3400",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C38",
+   "Mid X": "87.0650",
+   "Mid Y": "-103.9400",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C40",
+   "Mid X": "179.2250",
+   "Mid Y": "-121.8400",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C41",
+   "Mid X": "160.0650",
+   "Mid Y": "-126.3300",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C42",
+   "Mid X": "174.8350",
+   "Mid Y": "-126.3300",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C43",
+   "Mid X": "155.8750",
+   "Mid Y": "-130.8200",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C44",
+   "Mid X": "52.2800",
+   "Mid Y": "-109.5050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C45",
+   "Mid X": "53.6800",
+   "Mid Y": "-111.9050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C46",
+   "Mid X": "27.8750",
+   "Mid Y": "-109.2400",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C47",
+   "Mid X": "31.8650",
+   "Mid Y": "-109.2400",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C48",
+   "Mid X": "46.2350",
+   "Mid Y": "-105.6500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C49",
+   "Mid X": "38.0550",
+   "Mid Y": "-105.6500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C50",
+   "Mid X": "41.4800",
+   "Mid Y": "-90.9050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "C51",
+   "Mid X": "38.4800",
+   "Mid Y": "-55.9050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C52",
+   "Mid X": "44.4800",
+   "Mid Y": "-67.9050",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "C54",
+   "Mid X": "58.8750",
+   "Mid Y": "-110.0400",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C55",
+   "Mid X": "77.8350",
+   "Mid Y": "-107.1500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "D1",
+   "Mid X": "77.5250",
+   "Mid Y": "-139.2500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "D2",
+   "Mid X": "85.2650",
+   "Mid Y": "-139.2500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "D3",
+   "Mid X": "111.2550",
+   "Mid Y": "-115.2200",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "D4",
+   "Mid X": "100.4800",
+   "Mid Y": "-89.9050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "D5",
+   "Mid X": "105.4800",
+   "Mid Y": "-61.9050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "D6",
+   "Mid X": "111.4800",
+   "Mid Y": "-61.9050",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "D7",
+   "Mid X": "117.4800",
+   "Mid Y": "-61.9050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "D8",
+   "Mid X": "123.4800",
+   "Mid Y": "-61.9050",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "D9",
+   "Mid X": "129.4800",
+   "Mid Y": "-61.9050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "D10",
+   "Mid X": "135.4800",
+   "Mid Y": "-61.9050",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "D11",
+   "Mid X": "141.4800",
+   "Mid Y": "-61.9050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "D12",
+   "Mid X": "147.4800",
+   "Mid Y": "-61.9050",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "D13",
+   "Mid X": "153.4800",
+   "Mid Y": "-61.9050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "D14",
+   "Mid X": "159.4800",
+   "Mid Y": "-61.9050",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "D15",
+   "Mid X": "201.0300",
+   "Mid Y": "-101.9050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "D16",
+   "Mid X": "83.4250",
+   "Mid Y": "-100.4500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "D17",
+   "Mid X": "64.2650",
+   "Mid Y": "-107.2500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "D18",
+   "Mid X": "38.0800",
+   "Mid Y": "-89.9050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "D19",
+   "Mid X": "41.4800",
+   "Mid Y": "-61.9050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "D20",
+   "Mid X": "47.4800",
+   "Mid Y": "-61.9050",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "D21",
+   "Mid X": "192.2800",
+   "Mid Y": "-102.4050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "J1",
+   "Mid X": "64.4800",
+   "Mid Y": "-144.9050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "L1",
+   "Mid X": "94.4800",
+   "Mid Y": "-96.9050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "L2",
+   "Mid X": "32.4800",
+   "Mid Y": "-96.9050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "Q1",
+   "Mid X": "105.4800",
+   "Mid Y": "-101.4050",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "Q2",
+   "Mid X": "43.4800",
+   "Mid Y": "-99.9050",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R1",
+   "Mid X": "198.4650",
+   "Mid Y": "-124.7200",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R2",
+   "Mid X": "101.9750",
+   "Mid Y": "-118.0100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R3",
+   "Mid X": "108.9800",
+   "Mid Y": "-84.9050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R4",
+   "Mid X": "108.9800",
+   "Mid Y": "-89.9050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R5",
+   "Mid X": "108.9800",
+   "Mid Y": "-94.9050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R6",
+   "Mid X": "101.9750",
+   "Mid Y": "-115.1200",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R7",
+   "Mid X": "118.1650",
+   "Mid Y": "-108.8400",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R8",
+   "Mid X": "114.8750",
+   "Mid Y": "-111.9800",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R9",
+   "Mid X": "120.2650",
+   "Mid Y": "-99.6500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R10",
+   "Mid X": "113.9750",
+   "Mid Y": "-108.8400",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R11",
+   "Mid X": "159.9800",
+   "Mid Y": "-75.9050",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R12",
+   "Mid X": "154.4800",
+   "Mid Y": "-75.9050",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R13",
+   "Mid X": "148.9800",
+   "Mid Y": "-75.9050",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R14",
+   "Mid X": "143.4800",
+   "Mid Y": "-75.9050",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R15",
+   "Mid X": "137.9800",
+   "Mid Y": "-75.9050",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R16",
+   "Mid X": "132.4800",
+   "Mid Y": "-75.9050",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R17",
+   "Mid X": "126.9800",
+   "Mid Y": "-75.9050",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R18",
+   "Mid X": "121.4800",
+   "Mid Y": "-75.9050",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R19",
+   "Mid X": "115.9800",
+   "Mid Y": "-75.9050",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R20",
+   "Mid X": "113.4800",
+   "Mid Y": "-79.9050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R21",
+   "Mid X": "117.2800",
+   "Mid Y": "-83.5050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R22",
+   "Mid X": "123.0800",
+   "Mid Y": "-83.5050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R23",
+   "Mid X": "135.4650",
+   "Mid Y": "-107.6500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R24",
+   "Mid X": "133.9650",
+   "Mid Y": "-113.7800",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R25",
+   "Mid X": "58.9750",
+   "Mid Y": "-107.1500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R26",
+   "Mid X": "142.1450",
+   "Mid Y": "-113.7800",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R27",
+   "Mid X": "146.3350",
+   "Mid Y": "-113.7800",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R28",
+   "Mid X": "166.4800",
+   "Mid Y": "-73.4050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R29",
+   "Mid X": "172.4800",
+   "Mid Y": "-79.9050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R30",
+   "Mid X": "182.4800",
+   "Mid Y": "-79.9050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R31",
+   "Mid X": "190.6800",
+   "Mid Y": "-75.9050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R32",
+   "Mid X": "196.4800",
+   "Mid Y": "-102.7050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R33",
+   "Mid X": "202.2800",
+   "Mid Y": "-106.9050",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R34",
+   "Mid X": "195.9650",
+   "Mid Y": "-116.6500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R35",
+   "Mid X": "191.9750",
+   "Mid Y": "-119.3400",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R36",
+   "Mid X": "191.9750",
+   "Mid Y": "-122.0300",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R37",
+   "Mid X": "196.1650",
+   "Mid Y": "-122.0300",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R38",
+   "Mid X": "173.3150",
+   "Mid Y": "-112.6500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R39",
+   "Mid X": "177.5050",
+   "Mid Y": "-112.6500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R40",
+   "Mid X": "155.9750",
+   "Mid Y": "-121.8400",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R41",
+   "Mid X": "164.3550",
+   "Mid Y": "-121.8400",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R42",
+   "Mid X": "168.5450",
+   "Mid Y": "-121.8400",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R43",
+   "Mid X": "88.0650",
+   "Mid Y": "-99.6500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R44",
+   "Mid X": "82.9750",
+   "Mid Y": "-103.9400",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R45",
+   "Mid X": "164.1550",
+   "Mid Y": "-130.8200",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R46",
+   "Mid X": "155.9750",
+   "Mid Y": "-126.3300",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R47",
+   "Mid X": "164.1550",
+   "Mid Y": "-126.3300",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R48",
+   "Mid X": "178.9250",
+   "Mid Y": "-126.3300",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R49",
+   "Mid X": "159.9650",
+   "Mid Y": "-130.8200",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R50",
+   "Mid X": "35.9550",
+   "Mid Y": "-109.2400",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R51",
+   "Mid X": "45.0800",
+   "Mid Y": "-85.9050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R52",
+   "Mid X": "45.0800",
+   "Mid Y": "-90.9050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R53",
+   "Mid X": "42.1450",
+   "Mid Y": "-105.6500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R54",
+   "Mid X": "27.9750",
+   "Mid Y": "-105.6500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R55",
+   "Mid X": "33.0650",
+   "Mid Y": "-106.1000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R56",
+   "Mid X": "49.3800",
+   "Mid Y": "-102.2050",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R57",
+   "Mid X": "49.3800",
+   "Mid Y": "-98.8050",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R58",
+   "Mid X": "48.4800",
+   "Mid Y": "-73.9050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R59",
+   "Mid X": "48.4800",
+   "Mid Y": "-78.9050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R60",
+   "Mid X": "48.4800",
+   "Mid Y": "-83.9050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R61",
+   "Mid X": "48.4800",
+   "Mid Y": "-88.9050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R62",
+   "Mid X": "58.9750",
+   "Mid Y": "-100.6500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R63",
+   "Mid X": "54.4800",
+   "Mid Y": "-67.9050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R64",
+   "Mid X": "65.4800",
+   "Mid Y": "-79.9050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R65",
+   "Mid X": "70.3800",
+   "Mid Y": "-79.9050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R66",
+   "Mid X": "75.2800",
+   "Mid Y": "-79.9050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R67",
+   "Mid X": "80.1800",
+   "Mid Y": "-79.9050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R68",
+   "Mid X": "125.9800",
+   "Mid Y": "-87.4050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R69",
+   "Mid X": "125.9800",
+   "Mid Y": "-92.5050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R70",
+   "Mid X": "125.9800",
+   "Mid Y": "-97.6050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R71",
+   "Mid X": "125.9800",
+   "Mid Y": "-102.7050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R72",
+   "Mid X": "48.4800",
+   "Mid Y": "-93.9050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R73",
+   "Mid X": "158.3900",
+   "Mid Y": "-82.9050",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R74",
+   "Mid X": "150.1900",
+   "Mid Y": "-82.9050",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R75",
+   "Mid X": "141.9900",
+   "Mid Y": "-82.9050",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R76",
+   "Mid X": "138.9200",
+   "Mid Y": "-89.1050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R77",
+   "Mid X": "138.9200",
+   "Mid Y": "-97.3050",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R78",
+   "Mid X": "160.1650",
+   "Mid Y": "-121.8400",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R79",
+   "Mid X": "69.5550",
+   "Mid Y": "-107.1500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R80",
+   "Mid X": "73.7450",
+   "Mid Y": "-107.1500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "RV1",
+   "Mid X": "142.9750",
+   "Mid Y": "-109.4300",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "RV2",
+   "Mid X": "165.6950",
+   "Mid Y": "-114.5300",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "RV3",
+   "Mid X": "70.5850",
+   "Mid Y": "-102.5300",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "U1",
+   "Mid X": "119.3650",
+   "Mid Y": "-140.2000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "U2",
+   "Mid X": "84.5550",
+   "Mid Y": "-146.0400",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "U3",
+   "Mid X": "115.0250",
+   "Mid Y": "-102.9000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "U4",
+   "Mid X": "130.6250",
+   "Mid Y": "-108.4500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "U5",
+   "Mid X": "195.8800",
+   "Mid Y": "-110.9050",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "U6",
+   "Mid X": "157.0250",
+   "Mid Y": "-115.9000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "U7",
+   "Mid X": "173.9350",
+   "Mid Y": "-122.7400",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "U8",
+   "Mid X": "169.5450",
+   "Mid Y": "-127.2300",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "U9",
+   "Mid X": "53.0800",
+   "Mid Y": "-103.9050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "U10",
+   "Mid X": "53.9800",
+   "Mid Y": "-97.5050",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  }
+ ],
+ "assembly_classes": {
+  "C1": "smt_placed",
+  "C2": "smt_placed",
+  "C3": "smt_placed",
+  "C4": "smt_placed",
+  "C5": "smt_placed",
+  "C6": "smt_placed",
+  "C7": "smt_placed",
+  "C8": "smt_placed",
+  "C9": "smt_placed",
+  "C10": "smt_placed",
+  "C11": "smt_placed",
+  "C12": "smt_placed",
+  "C13": "smt_placed",
+  "C14": "smt_placed",
+  "C15": "smt_placed",
+  "C16": "smt_placed",
+  "C17": "smt_placed",
+  "C18": "smt_placed",
+  "C19": "smt_placed",
+  "C20": "smt_placed",
+  "C21": "smt_placed",
+  "C22": "smt_placed",
+  "C23": "smt_placed",
+  "C24": "smt_placed",
+  "C25": "smt_placed",
+  "C26": "smt_placed",
+  "C27": "smt_placed",
+  "C28": "smt_placed",
+  "C29": "hand_install",
+  "C30": "hand_install",
+  "C31": "hand_install",
+  "C32": "smt_placed",
+  "C33": "smt_placed",
+  "C34": "smt_placed",
+  "C35": "smt_placed",
+  "C36": "smt_placed",
+  "C37": "smt_placed",
+  "C38": "smt_placed",
+  "C39": "hand_install",
+  "C40": "smt_placed",
+  "C41": "smt_placed",
+  "C42": "smt_placed",
+  "C43": "smt_placed",
+  "C44": "smt_placed",
+  "C45": "smt_placed",
+  "C46": "smt_placed",
+  "C47": "smt_placed",
+  "C48": "smt_placed",
+  "C49": "smt_placed",
+  "C50": "smt_placed",
+  "C51": "smt_placed",
+  "C52": "smt_placed",
+  "C53": "hand_install",
+  "C54": "smt_placed",
+  "C55": "smt_placed",
+  "D1": "smt_placed",
+  "D2": "smt_placed",
+  "D3": "smt_placed",
+  "D4": "smt_placed",
+  "D5": "smt_placed",
+  "D6": "smt_placed",
+  "D7": "smt_placed",
+  "D8": "smt_placed",
+  "D9": "smt_placed",
+  "D10": "smt_placed",
+  "D11": "smt_placed",
+  "D12": "smt_placed",
+  "D13": "smt_placed",
+  "D14": "smt_placed",
+  "D15": "smt_placed",
+  "D16": "smt_placed",
+  "D17": "smt_placed",
+  "D18": "smt_placed",
+  "D19": "smt_placed",
+  "D20": "smt_placed",
+  "D21": "smt_placed",
+  "H1": "board_feature",
+  "H2": "board_feature",
+  "H3": "board_feature",
+  "H4": "board_feature",
+  "J1": "tht",
+  "J2": "board_feature",
+  "J3": "board_feature",
+  "J4": "board_feature",
+  "J5": "board_feature",
+  "L1": "smt_placed",
+  "L2": "smt_placed",
+  "Q1": "smt_placed",
+  "Q2": "smt_placed",
+  "R1": "smt_placed",
+  "R2": "smt_placed",
+  "R3": "smt_placed",
+  "R4": "smt_placed",
+  "R5": "smt_placed",
+  "R6": "smt_placed",
+  "R7": "smt_placed",
+  "R8": "smt_placed",
+  "R9": "smt_placed",
+  "R10": "smt_placed",
+  "R11": "smt_placed",
+  "R12": "smt_placed",
+  "R13": "smt_placed",
+  "R14": "smt_placed",
+  "R15": "smt_placed",
+  "R16": "smt_placed",
+  "R17": "smt_placed",
+  "R18": "smt_placed",
+  "R19": "smt_placed",
+  "R20": "smt_placed",
+  "R21": "smt_placed",
+  "R22": "smt_placed",
+  "R23": "smt_placed",
+  "R24": "smt_placed",
+  "R25": "smt_placed",
+  "R26": "smt_placed",
+  "R27": "smt_placed",
+  "R28": "smt_placed",
+  "R29": "smt_placed",
+  "R30": "smt_placed",
+  "R31": "smt_placed",
+  "R32": "smt_placed",
+  "R33": "smt_placed",
+  "R34": "smt_placed",
+  "R35": "smt_placed",
+  "R36": "smt_placed",
+  "R37": "smt_placed",
+  "R38": "smt_placed",
+  "R39": "smt_placed",
+  "R40": "smt_placed",
+  "R41": "smt_placed",
+  "R42": "smt_placed",
+  "R43": "smt_placed",
+  "R44": "smt_placed",
+  "R45": "smt_placed",
+  "R46": "smt_placed",
+  "R47": "smt_placed",
+  "R48": "smt_placed",
+  "R49": "smt_placed",
+  "R50": "smt_placed",
+  "R51": "smt_placed",
+  "R52": "smt_placed",
+  "R53": "smt_placed",
+  "R54": "smt_placed",
+  "R55": "smt_placed",
+  "R56": "smt_placed",
+  "R57": "smt_placed",
+  "R58": "smt_placed",
+  "R59": "smt_placed",
+  "R60": "smt_placed",
+  "R61": "smt_placed",
+  "R62": "smt_placed",
+  "R63": "smt_placed",
+  "R64": "smt_placed",
+  "R65": "smt_placed",
+  "R66": "smt_placed",
+  "R67": "smt_placed",
+  "R68": "smt_placed",
+  "R69": "smt_placed",
+  "R70": "smt_placed",
+  "R71": "smt_placed",
+  "R72": "smt_placed",
+  "R73": "smt_placed",
+  "R74": "smt_placed",
+  "R75": "smt_placed",
+  "R76": "smt_placed",
+  "R77": "smt_placed",
+  "R78": "smt_placed",
+  "R79": "smt_placed",
+  "R80": "smt_placed",
+  "RV1": "tht",
+  "RV2": "tht",
+  "RV3": "tht",
+  "U1": "smt_placed",
+  "U2": "smt_placed",
+  "U3": "smt_placed",
+  "U4": "smt_placed",
+  "U5": "smt_placed",
+  "U6": "smt_placed",
+  "U7": "smt_placed",
+  "U8": "smt_placed",
+  "U9": "smt_placed",
+  "U10": "smt_placed"
+ },
+ "class_counts": {
+  "smt_placed": 165,
+  "tht": 4,
+  "hand_install": 5,
+  "board_feature": 8
+ },
+ "not_placed": [],
+ "rotation_audit": [
+  {
+   "ref": "C1",
+   "package": "CAP-SMD_BD5.0-L5.3-W5.3-FD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C2",
+   "package": "C1206",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C3",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C4",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C5",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C6",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C7",
+   "package": "C1206",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C8",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C9",
+   "package": "C1206",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C10",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C11",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C12",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C13",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C14",
+   "package": "C1206",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C15",
+   "package": "C1206",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C16",
+   "package": "C1206",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C17",
+   "package": "C1206",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C18",
+   "package": "C1206",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C19",
+   "package": "C1206",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C20",
+   "package": "C1206",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C21",
+   "package": "C1206",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C22",
+   "package": "C1206",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C23",
+   "package": "C1206",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C24",
+   "package": "C1206",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C25",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C26",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C27",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C28",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C32",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C33",
+   "package": "C0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C34",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C35",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C36",
+   "package": "C1206",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C37",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C38",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C40",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C41",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C42",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C43",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C44",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C45",
+   "package": "C1206",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C46",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C47",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C48",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C49",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C50",
+   "package": "C1206",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C51",
+   "package": "C1206",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C52",
+   "package": "C1206",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C54",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C55",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D1",
+   "package": "SMA_L4.2-W2.6-LS5.0-RD_1",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D2",
+   "package": "SMA_L4.3-W2.6-LS5.2-RD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D3",
+   "package": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D4",
+   "package": "SMA_L4.4-W2.8-LS5.4-RD",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D5",
+   "package": "SMA_L4.4-W2.8-LS5.4-RD",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D6",
+   "package": "SMA_L4.4-W2.8-LS5.4-RD",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D7",
+   "package": "SMA_L4.4-W2.8-LS5.4-RD",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D8",
+   "package": "SMA_L4.4-W2.8-LS5.4-RD",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D9",
+   "package": "SMA_L4.4-W2.8-LS5.4-RD",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D10",
+   "package": "SMA_L4.4-W2.8-LS5.4-RD",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D11",
+   "package": "SMA_L4.4-W2.8-LS5.4-RD",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D12",
+   "package": "SMA_L4.4-W2.8-LS5.4-RD",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D13",
+   "package": "SMA_L4.4-W2.8-LS5.4-RD",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D14",
+   "package": "SMA_L4.4-W2.8-LS5.4-RD",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D15",
+   "package": "SOT-23_L2.9-W1.3-P1.90-LS2.4-BR",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D16",
+   "package": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D17",
+   "package": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D18",
+   "package": "SMA_L4.4-W2.8-LS5.4-RD",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D19",
+   "package": "SMA_L4.4-W2.8-LS5.4-RD",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D20",
+   "package": "SMA_L4.4-W2.8-LS5.4-RD",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D21",
+   "package": "DIO-DT-SMD_L4.5-W3.2",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "J1",
+   "package": "CONN-TH_B4B-XH-A-LF-SN",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "L1",
+   "package": "IND-SMD_L6.0-W6.0_FNR60XXS",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "L2",
+   "package": "IND-SMD_L6.0-W6.0_FNR60XXS",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "Q1",
+   "package": "DPAK-3_L6.6-W6.1-P2.28-LS9.9-TL",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "Q2",
+   "package": "DPAK-3_L6.6-W6.1-P2.28-LS9.9-TL",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R1",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R2",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R3",
+   "package": "R1206",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R4",
+   "package": "R1206",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R5",
+   "package": "R1206",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R6",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R7",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R8",
+   "package": "R1206",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R9",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R10",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R11",
+   "package": "R1206",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R12",
+   "package": "R1206",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R13",
+   "package": "R1206",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R14",
+   "package": "R1206",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R15",
+   "package": "R1206",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R16",
+   "package": "R1206",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R17",
+   "package": "R1206",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R18",
+   "package": "R1206",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R19",
+   "package": "R1206",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R20",
+   "package": "R1206",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R21",
+   "package": "R1206",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R22",
+   "package": "R1206",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R23",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R24",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R25",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R26",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R27",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R28",
+   "package": "R2512",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R29",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R30",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R31",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R32",
+   "package": "RES-SMD_L5.8-W2.2",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R33",
+   "package": "R0805",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R34",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R35",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R36",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R37",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R38",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R39",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R40",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R41",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R42",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R43",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R44",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R45",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R46",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R47",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R48",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R49",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R50",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R51",
+   "package": "R1206",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R52",
+   "package": "R1206",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R53",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R54",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R55",
+   "package": "R1206",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R56",
+   "package": "R0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R57",
+   "package": "R0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R58",
+   "package": "R1206",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R59",
+   "package": "R1206",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R60",
+   "package": "R1206",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R61",
+   "package": "R1206",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R62",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R63",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R64",
+   "package": "R1206",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R65",
+   "package": "R1206",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R66",
+   "package": "R1206",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R67",
+   "package": "R1206",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R68",
+   "package": "R1206",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R69",
+   "package": "R1206",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R70",
+   "package": "R1206",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R71",
+   "package": "R1206",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R72",
+   "package": "R1206",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R73",
+   "package": "R2512",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R74",
+   "package": "R2512",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R75",
+   "package": "R2512",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R76",
+   "package": "R2512",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R77",
+   "package": "R2512",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R78",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R79",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R80",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "RV1",
+   "package": "RES-ADJ-TH_3296W",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "RV2",
+   "package": "RES-ADJ-TH_3P-L10.0-W10.0-P2.50-L",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "RV3",
+   "package": "RES-ADJ-TH_3P-L10.0-W10.0-P2.50-BL-BS",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U1",
+   "package": "SOT-89-3_L4.5-W2.5-P1.50-LS4.2-BR",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U2",
+   "package": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U3",
+   "package": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U4",
+   "package": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U5",
+   "package": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U6",
+   "package": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U7",
+   "package": "SM8_L3.2-W2.9-P0.65-LS4.3-BR",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U8",
+   "package": "SM8_L3.2-W2.9-P0.65-LS4.3-BR",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U9",
+   "package": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U10",
+   "package": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  }
+ ],
+ "bottom_preview": null,
+ "n_rotation_corrections": 0,
+ "rotation_from_table": [],
+ "easyeda_cache": "parts/easyeda",
+ "model_fetch_failed": [],
+ "easyeda_rate_limited": null,
+ "missing_lcsc": [],
+ "missing_lcsc_unplaced": [
+  "H1",
+  "H2",
+  "H3",
+  "H4",
+  "J2",
+  "J3",
+  "J4",
+  "J5"
+ ],
+ "unsourced": [],
+ "off_lcsc": [],
+ "unplaced_smt": [],
+ "qty_mismatch": [],
+ "attr_mismatch": [],
+ "violations": [],
+ "bom_complete": true,
+ "castellated_pads": 0,
+ "castellated_refs": []
+}

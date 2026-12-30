@@ -1,0 +1,520 @@
+{
+ "script": "hv_measure",
+ "board": "cw-bleeder.kicad_pcb",
+ "limits": "HV-DESIGN.md s8: <= 2 kV/mm across an oil gap, <= 1 kV/mm along a surface under oil",
+ "worst_surface": {
+  "a": "A",
+  "b": "N1",
+  "dv_kv": 2.0,
+  "clearance_mm": 4.86,
+  "creepage_mm": 4.86,
+  "gap_kv_per_mm": 0.412,
+  "surface_kv_per_mm": 0.412
+ },
+ "worst_gap": {
+  "a": "A",
+  "b": "B",
+  "dv_kv": 20.0,
+  "clearance_mm": 22.54,
+  "creepage_mm": 75.78,
+  "gap_kv_per_mm": 0.887,
+  "surface_kv_per_mm": 0.264
+ },
+ "pairs": [
+  {
+   "a": "A",
+   "b": "N1",
+   "dv_kv": 2.0,
+   "clearance_mm": 4.86,
+   "creepage_mm": 4.86,
+   "gap_kv_per_mm": 0.412,
+   "surface_kv_per_mm": 0.412
+  },
+  {
+   "a": "N1",
+   "b": "N2",
+   "dv_kv": 2.0,
+   "clearance_mm": 4.86,
+   "creepage_mm": 4.86,
+   "gap_kv_per_mm": 0.412,
+   "surface_kv_per_mm": 0.412
+  },
+  {
+   "a": "N2",
+   "b": "N3",
+   "dv_kv": 2.0,
+   "clearance_mm": 4.86,
+   "creepage_mm": 4.86,
+   "gap_kv_per_mm": 0.412,
+   "surface_kv_per_mm": 0.412
+  },
+  {
+   "a": "N3",
+   "b": "N4",
+   "dv_kv": 2.0,
+   "clearance_mm": 4.86,
+   "creepage_mm": 4.86,
+   "gap_kv_per_mm": 0.412,
+   "surface_kv_per_mm": 0.412
+  },
+  {
+   "a": "N4",
+   "b": "N5",
+   "dv_kv": 2.0,
+   "clearance_mm": 4.86,
+   "creepage_mm": 4.86,
+   "gap_kv_per_mm": 0.412,
+   "surface_kv_per_mm": 0.412
+  },
+  {
+   "a": "N5",
+   "b": "N6",
+   "dv_kv": 2.0,
+   "clearance_mm": 4.86,
+   "creepage_mm": 4.86,
+   "gap_kv_per_mm": 0.412,
+   "surface_kv_per_mm": 0.412
+  },
+  {
+   "a": "N6",
+   "b": "N7",
+   "dv_kv": 2.0,
+   "clearance_mm": 4.86,
+   "creepage_mm": 4.86,
+   "gap_kv_per_mm": 0.412,
+   "surface_kv_per_mm": 0.412
+  },
+  {
+   "a": "N7",
+   "b": "N8",
+   "dv_kv": 2.0,
+   "clearance_mm": 4.86,
+   "creepage_mm": 4.86,
+   "gap_kv_per_mm": 0.412,
+   "surface_kv_per_mm": 0.412
+  },
+  {
+   "a": "N8",
+   "b": "N9",
+   "dv_kv": 2.0,
+   "clearance_mm": 4.86,
+   "creepage_mm": 4.86,
+   "gap_kv_per_mm": 0.412,
+   "surface_kv_per_mm": 0.412
+  },
+  {
+   "a": "N9",
+   "b": "B",
+   "dv_kv": 2.0,
+   "clearance_mm": 4.86,
+   "creepage_mm": 4.86,
+   "gap_kv_per_mm": 0.412,
+   "surface_kv_per_mm": 0.412
+  },
+  {
+   "a": "A",
+   "b": "N2",
+   "dv_kv": 4.0,
+   "clearance_mm": 12.61,
+   "creepage_mm": 12.61,
+   "gap_kv_per_mm": 0.317,
+   "surface_kv_per_mm": 0.317
+  },
+  {
+   "a": "N8",
+   "b": "B",
+   "dv_kv": 4.0,
+   "clearance_mm": 12.61,
+   "creepage_mm": 12.61,
+   "gap_kv_per_mm": 0.317,
+   "surface_kv_per_mm": 0.317
+  },
+  {
+   "a": "A",
+   "b": "N3",
+   "dv_kv": 6.0,
+   "clearance_mm": 20.37,
+   "creepage_mm": 20.37,
+   "gap_kv_per_mm": 0.295,
+   "surface_kv_per_mm": 0.295
+  },
+  {
+   "a": "N7",
+   "b": "B",
+   "dv_kv": 6.0,
+   "clearance_mm": 20.37,
+   "creepage_mm": 20.37,
+   "gap_kv_per_mm": 0.295,
+   "surface_kv_per_mm": 0.295
+  },
+  {
+   "a": "N1",
+   "b": "N3",
+   "dv_kv": 4.0,
+   "clearance_mm": 13.86,
+   "creepage_mm": 13.86,
+   "gap_kv_per_mm": 0.289,
+   "surface_kv_per_mm": 0.289
+  },
+  {
+   "a": "N2",
+   "b": "N4",
+   "dv_kv": 4.0,
+   "clearance_mm": 13.86,
+   "creepage_mm": 13.86,
+   "gap_kv_per_mm": 0.289,
+   "surface_kv_per_mm": 0.289
+  },
+  {
+   "a": "N3",
+   "b": "N5",
+   "dv_kv": 4.0,
+   "clearance_mm": 13.86,
+   "creepage_mm": 13.86,
+   "gap_kv_per_mm": 0.289,
+   "surface_kv_per_mm": 0.289
+  },
+  {
+   "a": "N5",
+   "b": "N7",
+   "dv_kv": 4.0,
+   "clearance_mm": 13.86,
+   "creepage_mm": 13.86,
+   "gap_kv_per_mm": 0.289,
+   "surface_kv_per_mm": 0.289
+  },
+  {
+   "a": "N6",
+   "b": "N8",
+   "dv_kv": 4.0,
+   "clearance_mm": 13.86,
+   "creepage_mm": 13.86,
+   "gap_kv_per_mm": 0.289,
+   "surface_kv_per_mm": 0.289
+  },
+  {
+   "a": "N7",
+   "b": "N9",
+   "dv_kv": 4.0,
+   "clearance_mm": 13.86,
+   "creepage_mm": 13.86,
+   "gap_kv_per_mm": 0.289,
+   "surface_kv_per_mm": 0.289
+  },
+  {
+   "a": "N2",
+   "b": "N8",
+   "dv_kv": 12.0,
+   "clearance_mm": 22.54,
+   "creepage_mm": 42.46,
+   "gap_kv_per_mm": 0.532,
+   "surface_kv_per_mm": 0.283
+  },
+  {
+   "a": "N2",
+   "b": "N7",
+   "dv_kv": 10.0,
+   "clearance_mm": 23.06,
+   "creepage_mm": 35.52,
+   "gap_kv_per_mm": 0.434,
+   "surface_kv_per_mm": 0.282
+  },
+  {
+   "a": "N3",
+   "b": "N8",
+   "dv_kv": 10.0,
+   "clearance_mm": 23.06,
+   "creepage_mm": 35.52,
+   "gap_kv_per_mm": 0.434,
+   "surface_kv_per_mm": 0.282
+  },
+  {
+   "a": "N3",
+   "b": "N7",
+   "dv_kv": 8.0,
+   "clearance_mm": 22.54,
+   "creepage_mm": 28.57,
+   "gap_kv_per_mm": 0.355,
+   "surface_kv_per_mm": 0.28
+  },
+  {
+   "a": "A",
+   "b": "N4",
+   "dv_kv": 8.0,
+   "clearance_mm": 28.76,
+   "creepage_mm": 28.76,
+   "gap_kv_per_mm": 0.278,
+   "surface_kv_per_mm": 0.278
+  },
+  {
+   "a": "N6",
+   "b": "B",
+   "dv_kv": 8.0,
+   "clearance_mm": 28.76,
+   "creepage_mm": 28.76,
+   "gap_kv_per_mm": 0.278,
+   "surface_kv_per_mm": 0.278
+  },
+  {
+   "a": "N1",
+   "b": "N8",
+   "dv_kv": 14.0,
+   "clearance_mm": 23.06,
+   "creepage_mm": 50.58,
+   "gap_kv_per_mm": 0.607,
+   "surface_kv_per_mm": 0.277
+  },
+  {
+   "a": "N2",
+   "b": "N9",
+   "dv_kv": 14.0,
+   "clearance_mm": 23.06,
+   "creepage_mm": 50.58,
+   "gap_kv_per_mm": 0.607,
+   "surface_kv_per_mm": 0.277
+  },
+  {
+   "a": "N1",
+   "b": "N7",
+   "dv_kv": 12.0,
+   "clearance_mm": 26.46,
+   "creepage_mm": 43.64,
+   "gap_kv_per_mm": 0.453,
+   "surface_kv_per_mm": 0.275
+  },
+  {
+   "a": "N3",
+   "b": "N9",
+   "dv_kv": 12.0,
+   "clearance_mm": 26.46,
+   "creepage_mm": 43.64,
+   "gap_kv_per_mm": 0.453,
+   "surface_kv_per_mm": 0.275
+  },
+  {
+   "a": "N1",
+   "b": "N9",
+   "dv_kv": 16.0,
+   "clearance_mm": 22.54,
+   "creepage_mm": 58.71,
+   "gap_kv_per_mm": 0.71,
+   "surface_kv_per_mm": 0.273
+  },
+  {
+   "a": "A",
+   "b": "N8",
+   "dv_kv": 16.0,
+   "clearance_mm": 26.46,
+   "creepage_mm": 59.12,
+   "gap_kv_per_mm": 0.605,
+   "surface_kv_per_mm": 0.271
+  },
+  {
+   "a": "N2",
+   "b": "B",
+   "dv_kv": 16.0,
+   "clearance_mm": 26.46,
+   "creepage_mm": 59.12,
+   "gap_kv_per_mm": 0.605,
+   "surface_kv_per_mm": 0.271
+  },
+  {
+   "a": "A",
+   "b": "N7",
+   "dv_kv": 14.0,
+   "clearance_mm": 32.1,
+   "creepage_mm": 52.17,
+   "gap_kv_per_mm": 0.436,
+   "surface_kv_per_mm": 0.268
+  },
+  {
+   "a": "A",
+   "b": "N9",
+   "dv_kv": 18.0,
+   "clearance_mm": 23.06,
+   "creepage_mm": 67.24,
+   "gap_kv_per_mm": 0.781,
+   "surface_kv_per_mm": 0.268
+  },
+  {
+   "a": "N1",
+   "b": "B",
+   "dv_kv": 18.0,
+   "clearance_mm": 23.06,
+   "creepage_mm": 67.24,
+   "gap_kv_per_mm": 0.781,
+   "surface_kv_per_mm": 0.268
+  },
+  {
+   "a": "N3",
+   "b": "B",
+   "dv_kv": 14.0,
+   "clearance_mm": 32.1,
+   "creepage_mm": 52.17,
+   "gap_kv_per_mm": 0.436,
+   "surface_kv_per_mm": 0.268
+  },
+  {
+   "a": "A",
+   "b": "N5",
+   "dv_kv": 10.0,
+   "clearance_mm": 37.42,
+   "creepage_mm": 37.42,
+   "gap_kv_per_mm": 0.267,
+   "surface_kv_per_mm": 0.267
+  },
+  {
+   "a": "N5",
+   "b": "B",
+   "dv_kv": 10.0,
+   "clearance_mm": 37.42,
+   "creepage_mm": 37.42,
+   "gap_kv_per_mm": 0.267,
+   "surface_kv_per_mm": 0.267
+  },
+  {
+   "a": "A",
+   "b": "B",
+   "dv_kv": 20.0,
+   "clearance_mm": 22.54,
+   "creepage_mm": 75.78,
+   "gap_kv_per_mm": 0.887,
+   "surface_kv_per_mm": 0.264
+  },
+  {
+   "a": "N1",
+   "b": "N4",
+   "dv_kv": 6.0,
+   "clearance_mm": 22.86,
+   "creepage_mm": 22.86,
+   "gap_kv_per_mm": 0.263,
+   "surface_kv_per_mm": 0.263
+  },
+  {
+   "a": "N2",
+   "b": "N5",
+   "dv_kv": 6.0,
+   "clearance_mm": 22.86,
+   "creepage_mm": 22.86,
+   "gap_kv_per_mm": 0.263,
+   "surface_kv_per_mm": 0.263
+  },
+  {
+   "a": "N5",
+   "b": "N8",
+   "dv_kv": 6.0,
+   "clearance_mm": 22.86,
+   "creepage_mm": 22.86,
+   "gap_kv_per_mm": 0.263,
+   "surface_kv_per_mm": 0.263
+  },
+  {
+   "a": "N6",
+   "b": "N9",
+   "dv_kv": 6.0,
+   "clearance_mm": 22.86,
+   "creepage_mm": 22.86,
+   "gap_kv_per_mm": 0.263,
+   "surface_kv_per_mm": 0.263
+  },
+  {
+   "a": "N1",
+   "b": "N5",
+   "dv_kv": 8.0,
+   "clearance_mm": 31.86,
+   "creepage_mm": 31.86,
+   "gap_kv_per_mm": 0.251,
+   "surface_kv_per_mm": 0.251
+  },
+  {
+   "a": "N5",
+   "b": "N9",
+   "dv_kv": 8.0,
+   "clearance_mm": 31.86,
+   "creepage_mm": 31.86,
+   "gap_kv_per_mm": 0.251,
+   "surface_kv_per_mm": 0.251
+  },
+  {
+   "a": "N1",
+   "b": "N6",
+   "dv_kv": 10.0,
+   "clearance_mm": 32.1,
+   "creepage_mm": 40.63,
+   "gap_kv_per_mm": 0.311,
+   "surface_kv_per_mm": 0.246
+  },
+  {
+   "a": "N2",
+   "b": "N6",
+   "dv_kv": 8.0,
+   "clearance_mm": 26.46,
+   "creepage_mm": 32.5,
+   "gap_kv_per_mm": 0.302,
+   "surface_kv_per_mm": 0.246
+  },
+  {
+   "a": "N4",
+   "b": "N8",
+   "dv_kv": 8.0,
+   "clearance_mm": 26.46,
+   "creepage_mm": 32.5,
+   "gap_kv_per_mm": 0.302,
+   "surface_kv_per_mm": 0.246
+  },
+  {
+   "a": "N4",
+   "b": "N9",
+   "dv_kv": 10.0,
+   "clearance_mm": 32.1,
+   "creepage_mm": 40.63,
+   "gap_kv_per_mm": 0.311,
+   "surface_kv_per_mm": 0.246
+  },
+  {
+   "a": "A",
+   "b": "N6",
+   "dv_kv": 12.0,
+   "clearance_mm": 39.03,
+   "creepage_mm": 49.16,
+   "gap_kv_per_mm": 0.307,
+   "surface_kv_per_mm": 0.244
+  },
+  {
+   "a": "N4",
+   "b": "B",
+   "dv_kv": 12.0,
+   "clearance_mm": 39.03,
+   "creepage_mm": 49.16,
+   "gap_kv_per_mm": 0.307,
+   "surface_kv_per_mm": 0.244
+  },
+  {
+   "a": "N3",
+   "b": "N6",
+   "dv_kv": 6.0,
+   "clearance_mm": 23.06,
+   "creepage_mm": 25.56,
+   "gap_kv_per_mm": 0.26,
+   "surface_kv_per_mm": 0.235
+  },
+  {
+   "a": "N4",
+   "b": "N7",
+   "dv_kv": 6.0,
+   "clearance_mm": 23.06,
+   "creepage_mm": 25.56,
+   "gap_kv_per_mm": 0.26,
+   "surface_kv_per_mm": 0.235
+  },
+  {
+   "a": "N4",
+   "b": "N6",
+   "dv_kv": 4.0,
+   "clearance_mm": 22.54,
+   "creepage_mm": 22.54,
+   "gap_kv_per_mm": 0.177,
+   "surface_kv_per_mm": 0.177
+  }
+ ]
+}

@@ -1,0 +1,255 @@
+{
+ "script": "planes_gen",
+ "status": "pass",
+ "board": "hv-inverter.kicad_pcb",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "facts": {
+  "plan_source": "constraints",
+  "zones_added": 10,
+  "zones": [
+   {
+    "net": "GND",
+    "layer": "B.Cu",
+    "region": [
+     0.0,
+     0.0,
+     160.0,
+     120.0
+    ],
+    "priority": 0,
+    "status": "added",
+    "area_mm2": 17873.847,
+    "islands": 1
+   },
+   {
+    "net": "+48V",
+    "layer": "F.Cu",
+    "region": [
+     3.0,
+     3.0,
+     51.2,
+     36.0
+    ],
+    "priority": 1,
+    "status": "added",
+    "area_mm2": 1485.242,
+    "islands": 1
+   },
+   {
+    "net": "/BK_SW",
+    "layer": "F.Cu",
+    "region": [
+     51.6,
+     22.0,
+     77.5,
+     36.0
+    ],
+    "priority": 2,
+    "status": "added",
+    "area_mm2": 343.243,
+    "islands": 1
+   },
+   {
+    "net": "/BUS",
+    "layer": "F.Cu",
+    "region": [
+     79.5,
+     3.0,
+     131.0,
+     36.0
+    ],
+    "priority": 1,
+    "status": "added",
+    "area_mm2": 1567.63,
+    "islands": 1
+   },
+   {
+    "net": "/BK_CS",
+    "layer": "F.Cu",
+    "region": [
+     66.5,
+     36.0,
+     71.5,
+     40.5
+    ],
+    "priority": 3,
+    "status": "added",
+    "area_mm2": 22.484,
+    "islands": 1
+   },
+   {
+    "net": "/PRI_B",
+    "layer": "F.Cu",
+    "region": [
+     99.2,
+     36.0,
+     106.5,
+     54.0
+    ],
+    "priority": 4,
+    "status": "added",
+    "area_mm2": 118.368,
+    "islands": 1
+   },
+   {
+    "net": "/PRI_A",
+    "layer": "F.Cu",
+    "region": [
+     123.2,
+     36.0,
+     146.0,
+     54.0
+    ],
+    "priority": 2,
+    "status": "added",
+    "area_mm2": 401.541,
+    "islands": 1
+   },
+   {
+    "net": "/BR_RTN",
+    "layer": "F.Cu",
+    "region": [
+     101.6,
+     54.0,
+     128.0,
+     62.0
+    ],
+    "priority": 3,
+    "status": "added",
+    "area_mm2": 187.433,
+    "islands": 1
+   },
+   {
+    "net": "/PRI_AC",
+    "layer": "F.Cu",
+    "region": [
+     132.0,
+     48.0,
+     158.0,
+     70.0
+    ],
+    "priority": 1,
+    "status": "added",
+    "area_mm2": 360.944,
+    "islands": 1
+   },
+   {
+    "net": "/PRI_B",
+    "layer": "B.Cu",
+    "region": [
+     98.5,
+     52.5,
+     158.0,
+     79.0
+    ],
+    "priority": 2,
+    "status": "added",
+    "area_mm2": 539.615,
+    "islands": 1
+   }
+  ],
+  "thermal_vias": 0,
+  "thermal_pads": [
+   {
+    "ref": "C45",
+    "pad": "2",
+    "net": "GND",
+    "vias": 0,
+    "note": "not an exposed pad (check_paste rule); a via in its mask opening wicks the joint; grid skipped"
+   },
+   {
+    "ref": "C46",
+    "pad": "2",
+    "net": "GND",
+    "vias": 0,
+    "note": "not an exposed pad (check_paste rule); a via in its mask opening wicks the joint; grid skipped"
+   },
+   {
+    "ref": "C47",
+    "pad": "2",
+    "net": "GND",
+    "vias": 0,
+    "note": "not an exposed pad (check_paste rule); a via in its mask opening wicks the joint; grid skipped"
+   },
+   {
+    "ref": "C48",
+    "pad": "1",
+    "net": "/BUS",
+    "vias": 0,
+    "note": "not an exposed pad (check_paste rule); a via in its mask opening wicks the joint; grid skipped"
+   },
+   {
+    "ref": "C5",
+    "pad": "2",
+    "net": "GND",
+    "vias": 0,
+    "note": "not an exposed pad (check_paste rule); a via in its mask opening wicks the joint; grid skipped"
+   },
+   {
+    "ref": "C6",
+    "pad": "2",
+    "net": "GND",
+    "vias": 0,
+    "note": "not an exposed pad (check_paste rule); a via in its mask opening wicks the joint; grid skipped"
+   },
+   {
+    "ref": "C8",
+    "pad": "2",
+    "net": "GND",
+    "vias": 0,
+    "note": "not an exposed pad (check_paste rule); a via in its mask opening wicks the joint; grid skipped"
+   },
+   {
+    "ref": "D1",
+    "pad": "2",
+    "net": "GND",
+    "vias": 0,
+    "note": "not an exposed pad (check_paste rule); a via in its mask opening wicks the joint; grid skipped"
+   },
+   {
+    "ref": "R34",
+    "pad": "2",
+    "net": "GND",
+    "vias": 0,
+    "note": "not an exposed pad (check_paste rule); a via in its mask opening wicks the joint; grid skipped"
+   },
+   {
+    "ref": "R49",
+    "pad": "2",
+    "net": "GND",
+    "vias": 0,
+    "note": "not an exposed pad (check_paste rule); a via in its mask opening wicks the joint; grid skipped"
+   },
+   {
+    "ref": "U1",
+    "pad": "9",
+    "net": "GND",
+    "vias": 0,
+    "note": "not an exposed pad (check_paste rule); a via in its mask opening wicks the joint; grid skipped"
+   },
+   {
+    "ref": "U11",
+    "pad": "21",
+    "net": "GND",
+    "vias": 0,
+    "note": "footprint ships its own via array (4 thru-hole items in the land); grid skipped"
+   }
+  ],
+  "layer_types": {},
+  "added_for_reference": [],
+  "notes": [
+   "merged 2 touching /PRI_AC pours on F.Cu into one zone",
+   "merged 2 touching /PRI_B pours on B.Cu into one zone"
+  ]
+ },
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-15T02:07:04+00:00",
+ "input": "~/projects/fusion/fusor/pcb/hv-inverter/kicad/hv-inverter.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:81caa3b51b1c312aadd21a17151b9964e43880357db5bc505bdc73097b4ede7e"
+}

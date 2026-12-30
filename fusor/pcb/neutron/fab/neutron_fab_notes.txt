@@ -1,0 +1,28 @@
+neutron board, revision 2: fabrication and assembly notes
+
+HARD GATES. A board built without all of these must not be powered.
+
+1. Conformal coating: HV-rated acrylic or silicone coating over the whole
+   HV band (y 0-49 mm from the top-left corner) and the SW1/SW2 boost
+   areas, both sides, after the HV caps are fitted and the leads soldered.
+   The uncoated surface gaps (about 10.0-10.4 mm) meet IPC-2221 B2 at
+   2.0 kV but not at the 2.34 kV OVP ceiling (11.7 mm); the boost nodes
+   (1.5-1.7 mm at <= 390 V) need coating to meet B4.
+2. Nylon screws and standoffs in all four M3 holes (H1-H4). No metal
+   hardware.
+3. An insulating boot over J2 (ANODE) and J4 (GM anode) and their lead
+   ends after the flying leads are soldered, then coated.
+4. Hand-fit HV caps: C29, C30, C31, C39, C53 are NOT placed by the
+   assembler (they are left out of the position file and kept in the BOM).
+   C29, C30 and C39 have their leads formed to a 12 mm pitch; C31 and C53
+   go in on their native 15 mm pitch. Solder fillets smooth and rounded
+   (no spikes) on every HV pad.
+
+Board: 180 x 100 mm, 1.6 mm FR-4, 2 layers, 1 oz copper, HASL or ENIG.
+Routed slots: 2 mm wide, as drawn on Edge.Cuts. Do not omit them.
+J2-J5 are bare pads for flying leads: no part is placed there.
+SHV: a panel-mount SHV bulkhead (>= 5 kV) is mounted in the box wall and
+wired to J2/J3. It is not on the BOM.
+
+Before handling a powered-up board: switch off, wait at least 10 s, short
+J2 to J3 (and J4 to J5) with an insulated shorting lead.

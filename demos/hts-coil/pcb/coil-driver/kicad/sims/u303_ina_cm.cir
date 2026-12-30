@@ -1,0 +1,44 @@
+* u303_ina_cm: ADS1220 U303 inputs fed from INA333 outputs (AIN0 = /INA1_OUT, AIN2 = REF_2V5) and the Hall
+*   input (AIN3 = /HALL via R308 10k / R309 30k). PGA enabled at gain 2 (assumed firmware setting; UNVERIFIED,
+*   not provable from the netlist). Reference REFP0 = REF_2V5 (2.5 V), so FSR = +-VREF/G = +-1.25 V.
+* covers: U303 R308 R309
+* source netlist: kicad/coil-driver.net via sim_run --fragment
+* rename map: /INA1_OUT -> AIN0, REF_2V5 -> AIN2 (also REFP0), /HALL_RAW -> HRAW, /HALL -> AIN3,
+*   +5V_A -> AVDD 5 V (U303 pin 12), GND -> 0 (AVSS)
+* model provenance: INA333 output = ideal source Vo with 10 ohm output resistance (swing 0 to 3.3 V, INA333
+*   output swing not read, UNVERIFIED); U303 inputs = generic ESD diodes to AVDD/AVSS (IS=1e-14); the rest
+*   of the ADS1220 input model is ideal.
+* ADS1220 PGA enabled rules (SBAS501B): VCM >= AVSS+0.2+G*|VIN|/2, VCM <= AVDD-0.2-G*|VIN|/2,
+*   VCM >= (AVDD-AVSS)/4 = 1.25 V (Eq 15). VCM=(AIN0+AIN2)/2, VIN=AIN0-AIN2, the check is applied where
+*   |VIN| <= FSR = 1.25 V (Vo 1.25 to 3.75 V; the INA output stops near 3.3 V). Outside FSR the ADC is
+*   over-range, not a CM question.
+* Hall: raw 0 to 3.3 V (Hall supply and output range not verified, UNVERIFIED), AIN3 against AVSS, FSR 2.5 V
+*   at gain 1 and 1.25 V at gain 2.
+* The INA333 own CM range (U301/U302, out of scope) is NOT checked here: see OPEN in the final report.
+* only ONE analysis per deck runs in this runner.
+.options rshunt=1e9
+.model dg D(IS=1e-14 N=1 RS=1)
+Vavdd AVDD 0 5
+Vref AIN2 0 2.5
+Vo VO 0 0
+Rout VO AIN0 10
+Da1 AIN0 AVDD dg
+Da2 0 AIN0 dg
+* hall raw tracks the sweep (worst case, both at their maximum together)
+Bh HRAW0 0 V = v(VO)
+R308 HRAW0 AIN3 10k
+R309 AIN3 0 30k
+Dh1 AIN3 AVDD dg
+Dh2 0 AIN3 dg
+Bvin vin 0 V = v(AIN0)-v(AIN2)
+Bvcm vcm 0 V = (v(AIN0)+v(AIN2))/2
+Bmlo mlo 0 V = v(vcm)-0.2-2*abs(v(vin))/2
+Bmhi mhi 0 V = 5-0.2-2*abs(v(vin))/2-v(vcm)
+Bm15 m15 0 V = v(vcm)-1.25
+.dc Vo 0 3.35 0.05
+.measure dc mlo_min min v(mlo) from=1.25 to=3.3
+.measure dc mhi_min min v(mhi) from=1.25 to=3.3
+.measure dc m15_min min v(m15) from=1.25 to=3.3
+.measure dc pin0_max max v(AIN0)
+.measure dc hall_max max v(AIN3) from=0 to=3.3
+.end

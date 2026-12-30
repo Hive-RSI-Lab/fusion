@@ -1,0 +1,61 @@
+{
+ "bounds": [
+  {
+   "measure": "por_trip_v",
+   "min": 3.75,
+   "severity": "error",
+   "msg": "+5V_A where POR_OK_N trips, V: ledger safety-tps-sense-trip, the latch must be held tripped by 3.75 V (SENSE under VIT-(S) min 0.50 V)"
+  },
+  {
+   "measure": "por_trip_v",
+   "min": 3.77,
+   "severity": "warning",
+   "msg": "+5V_A trip point: task brief target, trip by 3.77 V"
+  },
+  {
+   "measure": "por_rel_v",
+   "max": 4.825,
+   "severity": "error",
+   "msg": "+5V_A where POR_OK_N releases, V: ledger safety-tps-sense-ok, must release at the lowest good +5V_A 4.825 V (old LP2985-50 floor; TPS70950 min 4.89 V, SBVS186G p.6)"
+  },
+  {
+   "measure": "por_rel_v",
+   "max": 4.64,
+   "severity": "warning",
+   "msg": "+5V_A release point: task brief target, release by 4.64 V"
+  },
+  {
+   "measure": "sense_4825_v",
+   "min": 0.595,
+   "severity": "error",
+   "msg": "SENSE at +5V_A 4.825 V: ledger safety-tps-sense-ok vout_min 0.595 V (VIT-(S) 0.58 V max + VHYS 15 mV)"
+  },
+  {
+   "measure": "sense_3750_v",
+   "max": 0.5,
+   "severity": "error",
+   "msg": "SENSE at +5V_A 3.75 V: ledger safety-tps-sense-trip vout_max 0.50 V (VIT-(S) min)"
+  },
+  {
+   "measure": "ok_hi_v",
+   "min": 2.0,
+   "severity": "error",
+   "msg": "POR_OK_N high into U508 CLR: 74LVC1G123 VIH 2.0 V at VCC 2.7-3.6 V"
+  },
+  {
+   "measure": "ok_lo_v",
+   "max": 0.8,
+   "severity": "error",
+   "msg": "POR_OK_N low into U508 CLR: 74LVC1G123 VIL 0.8 V at VCC 2.7-3.6 V"
+  }
+ ],
+ "tolerance": {
+  "analysis": "wca",
+  "vary": [
+   "R553",
+   "R554",
+   "R552",
+   "vit_k"
+  ]
+ }
+}

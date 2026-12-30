@@ -1,0 +1,31 @@
+* u103_setpoint: MT3608 boost +12V feedback set-point and abs-max audit.
+* source netlist: kicad/coil-driver.net (U103 pin 3 FB = /power/BST_FB, R103 +12V to FB, R104 FB to GND)
+* rename map (sim_run --fragment): +12V -> P12V (here vout), /power/BST_FB -> N_POWER_BST_FB, GND -> 0
+* covers: U103 R103 R104
+* design intent: VOUT = Vref (1 + R103/R104) with R103 75 k, R104 4.02 k, Vref
+*   0.6 V +/-2 % (MT3608 datasheet 0.588-0.612 V), resistors 1 %. Over the whole
+*   band VOUT must stay between 10.8 V (lowest the +12V loads accept, ledger
+*   design/calcs.d/power.yaml) and 12.6 V (constraints.json limit for +12V and
+*   +12V_A). Abs-max audit of every part on +12V / +12V_A (parts/*.json), at the
+*   12.6 V ceiling: MT3608 SW 30 V, VIN/EN 26 V; SS14 40 V; UCC27517 VDD 20 V
+*   (tightest IC); OPA2188 supply 40 V; C108/C109/C110 25 V caps (20 V at
+*   80 % derate); TPS70950 VIN 30 V (reached through R105||R106, 9.76 V, ledger).
+*   The tightest margin is the 20 V derated-cap / UCC27517 figure, so the bench
+*   bounds VOUT <= 12.6 V and the sim also checks the 20 V ceiling (vabs).
+* model provenance: generic agent-authored. Error amp = ideal VCVS gain 1e8
+*   driving the divider to the 0.6 V reference (loop closed by the divider
+*   only); no switching, no FB bias current (MT3608 ~50 nA x 75 k would add
+*   <4 mV; UNVERIFIED), no OVP (the MT3608 has none: an open R104 or a short
+*   R103 runs to the SW 30 V limit; that fault is not simulated).
+* tolerance sidecar: wca over R103 R104 (1 %) and tol_vref (2 %).
+.options rshunt=1e9
+.param vref=0.6 tol_vref=0.02
+Vref nref 0 DC {vref}
+Vdum nd 0 DC 0
+R103 vout fb 75k ; 1%
+R104 fb 0 4.02k ; 1%
+Eu1 vout 0 nref fb 1e8
+.dc Vdum 0 1 1
+.meas dc vout_v FIND v(vout) AT=0
+.meas dc vabs_margin param='20-vout_v'
+.end

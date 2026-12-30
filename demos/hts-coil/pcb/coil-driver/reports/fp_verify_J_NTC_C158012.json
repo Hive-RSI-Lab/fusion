@@ -1,0 +1,129 @@
+{
+ "script": "fp_verify",
+ "status": "pass",
+ "board": "CONN-TH_B2B-XH-A-LF-SN.kicad_mod",
+ "counts": {
+  "total": 1,
+  "by_severity": {
+   "warning": 1
+  },
+  "by_source": {
+   "check_connector_fit": 1
+  }
+ },
+ "violations": [
+  {
+   "check": "check_connector_fit",
+   "severity": "warning",
+   "pos": [
+    1.25,
+    0.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "CONN-TH_B2B-XH-A-LF-SN"
+   ],
+   "msg": "CONN-TH_B2B-XH-A-LF-SN: 2 plated hole(s) (pads 1, 2) of 1.00 mm leave 0.095 mm over the lead (0.64 mm square, 0.905 mm max diameter); IPC-2222 level C wants lead + 0.15 mm = 1.055 mm (B 0.2, A 0.25). It goes in, but tight: drill 1.10 mm for solder to wet through",
+   "source": "check_connector_fit",
+   "items": [
+    {
+     "msg": "CONN-TH_B2B-XH-A-LF-SN: 2 plated hole(s) (pads 1, 2) of 1.00 mm leave 0.095 mm over the lead (0.64 mm square, 0.905 mm max diameter); IPC-2222 level C wants lead + 0.15 mm = 1.055 mm (B 0.2, A 0.25). It goes in, but tight: drill 1.10 mm for solder to wet through",
+     "pos": [
+      1.25,
+      0.0
+     ]
+    }
+   ],
+   "kind": "tht_hole_ipc2222",
+   "pads": [
+    "1",
+    "2"
+   ],
+   "gap_mm": 0.095,
+   "min_hole_mm": 1.055,
+   "level": "C",
+   "footprint": "CONN-TH_B2B-XH-A-LF-SN"
+  }
+ ],
+ "footprint": "CONN-TH_B2B-XH-A-LF-SN",
+ "footprint_file": "lib/aiee.pretty/CONN-TH_B2B-XH-A-LF-SN.kicad_mod",
+ "copper_pads": 2,
+ "total_pads": 2,
+ "measured_pitch_mm": 2.5,
+ "pitch_rows": null,
+ "measured_pad_size_mm": [
+  1.7,
+  1.7
+ ],
+ "pad_size_by_axis": null,
+ "two_terminal_land": null,
+ "measured_row_spacing_mm": [
+  2.5
+ ],
+ "has_courtyard": true,
+ "has_silk": true,
+ "land_pattern": {
+  "package": "JST XH top entry through-hole, 2 circuits",
+  "pad_count": 2,
+  "pitch_mm": 2.5,
+  "drill_mm": 1.0,
+  "courtyard_mm": [
+   7.4,
+   5.75
+  ],
+  "notes": "p1 PC board layout (viewed from soldering side), top entry type: pitch 2.5 +/-0.05, hole dia 1 +/-0.05 (2 circuits). Layout shows (2.5min) from the outer hole centre to the outline end and (3.4min) from the hole row to one outline side. p3 B?B-XH-A: body 7.4 long (B) x 5.75 deep, pin span A=2.5, outer pin 2.45 from the body end, pin row (2.35) from one body face (so 3.40 from the other). courtyard_mm is the body outline; the catalog gives no courtyard margin. Top entry: the plug mates straight down, so wire_entry_local (in-plane) does not apply and is left out. No copper pad size and no pin-1 position given."
+ },
+ "mechanical": {
+  "pins": [
+   {
+    "pad": "1",
+    "drill": [
+     1.0,
+     1.0
+    ],
+    "lead": [
+     0.64,
+     0.64
+    ],
+    "gap_mm": 0.095
+   },
+   {
+    "pad": "2",
+    "drill": [
+     1.0,
+     1.0
+    ],
+    "lead": [
+     0.64,
+     0.64
+    ],
+    "gap_mm": 0.095
+   }
+  ],
+  "posts": []
+ },
+ "pin1": null,
+ "pad_numbering": null,
+ "ball_map": null,
+ "not_judged": [
+  {
+   "check": "pad_numbering",
+   "why": "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+  }
+ ],
+ "coverage": {
+  "pin1": "judged",
+  "pad_numbering": "not_judged",
+  "pitch": "judged",
+  "pad_size": "not_stated",
+  "land_gap": "not_stated",
+  "ball_map": "not_stated"
+ },
+ "svg": "reports/fp_verify_J_NTC_C158012.overlay.svg",
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-15T00:19:52+00:00",
+ "input": "lib/aiee.pretty/CONN-TH_B2B-XH-A-LF-SN.kicad_mod",
+ "input_digest": "sexpr_no_uuid:95418210513c234c43d59f3d5c18495c758b8cca62354e476f58c7aa1671ba25"
+}

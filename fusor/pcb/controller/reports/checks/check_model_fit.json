@@ -1,0 +1,58 @@
+{
+ "script": "check_model_fit",
+ "status": "violations",
+ "board": "controller.kicad_pcb",
+ "counts": {
+  "total": 1,
+  "by_severity": {
+   "error": 1
+  },
+  "by_source": {
+   "check_model_fit": 1
+  }
+ },
+ "violations": [
+  {
+   "check": "check_model_fit",
+   "severity": "error",
+   "pos": [
+    172.2939,
+    127.5309
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "K1"
+   ],
+   "msg": "K1: 3D model RELAY-TH_HFD2-0XX-M.wrl: the model reaches 0.50 mm into the board around (-0.59, -0.01) in the footprint, where the footprint has no hole: its Z offset is wrong, or the part needs a hole or cut-out there (a peg, a mid-mount body). Fix: check the model against the part's drawing",
+   "source": "check_model_fit",
+   "items": [
+    {
+     "msg": "K1: 3D model RELAY-TH_HFD2-0XX-M.wrl: the model reaches 0.50 mm into the board around (-0.59, -0.01) in the footprint, where the footprint has no hole: its Z offset is wrong, or the part needs a hole or cut-out there (a peg, a mid-mount body). Fix: check the model against the part's drawing",
+     "pos": [
+      172.2939,
+      127.5309
+     ]
+    }
+   ],
+   "kind": "model_in_board",
+   "model_path": "${KIPRJMOD}/../lib/aiee.3dshapes/RELAY-TH_HFD2-0XX-M.wrl",
+   "fix": "check the model against the part's drawing",
+   "depth_mm": 0.5,
+   "at_local": [
+    -0.588,
+    -0.005
+   ]
+  }
+ ],
+ "models": 213,
+ "checked": 213,
+ "hidden": 0,
+ "missing": [],
+ "unreadable": {},
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T07:20:05+00:00",
+ "input": "kicad/controller.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:96a54585ea8123d3d4c0fcec52e85e29e2d9881ab1a6ddf1cd34df36178d0198"
+}

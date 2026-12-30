@@ -1,0 +1,1816 @@
+{
+ "script": "check_fp_package",
+ "status": "violations",
+ "board": "controller.kicad_pcb",
+ "counts": {
+  "total": 8,
+  "by_severity": {
+   "error": 8
+  },
+  "by_source": {
+   "check_fp_package": 8
+  }
+ },
+ "violations": [
+  {
+   "check": "check_fp_package",
+   "severity": "error",
+   "pos": [
+    125.0,
+    132.7
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "U19"
+   ],
+   "msg": "U19 is C165905 (TLP385(GB-TPL,E), a SOP-4-2.54mm part (parts.json; the part number from its LCSC field), but its footprint is aiee:SOP-4_L7.5-W3.8-P2.54-LS10.2-BR: the part's pitch is 1.27 mm, the footprint's 2.54 mm. Fix: the footprint the part's datasheet gives, or the part that fits these pads",
+   "source": "check_fp_package",
+   "items": [
+    {
+     "msg": "U19 is C165905 (TLP385(GB-TPL,E), a SOP-4-2.54mm part (parts.json; the part number from its LCSC field), but its footprint is aiee:SOP-4_L7.5-W3.8-P2.54-LS10.2-BR: the part's pitch is 1.27 mm, the footprint's 2.54 mm. Fix: the footprint the part's datasheet gives, or the part that fits these pads",
+     "pos": [
+      125.0,
+      132.7
+     ]
+    }
+   ],
+   "kind": "footprint_package_mismatch",
+   "footprint": "aiee:SOP-4_L7.5-W3.8-P2.54-LS10.2-BR",
+   "package": "SOP-4-2.54mm",
+   "part": "C165905",
+   "part_from": "LCSC field",
+   "reasons": [
+    "the part's pitch is 1.27 mm, the footprint's 2.54 mm"
+   ]
+  },
+  {
+   "check": "check_fp_package",
+   "severity": "error",
+   "pos": [
+    134.6768,
+    107.6987
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "U15"
+   ],
+   "msg": "U15 is C12516 (74LVC1G32GW,125), a TSSOP-5 part (parts.json; the part number from its LCSC field), but its footprint is aiee:SOT-353_L2.2-W1.4-P0.65-LS2.4-BR: the part is SO, the footprint SC-70. Fix: the footprint the part's datasheet gives, or the part that fits these pads",
+   "source": "check_fp_package",
+   "items": [
+    {
+     "msg": "U15 is C12516 (74LVC1G32GW,125), a TSSOP-5 part (parts.json; the part number from its LCSC field), but its footprint is aiee:SOT-353_L2.2-W1.4-P0.65-LS2.4-BR: the part is SO, the footprint SC-70. Fix: the footprint the part's datasheet gives, or the part that fits these pads",
+     "pos": [
+      134.6768,
+      107.6987
+     ]
+    }
+   ],
+   "kind": "footprint_package_mismatch",
+   "footprint": "aiee:SOT-353_L2.2-W1.4-P0.65-LS2.4-BR",
+   "package": "TSSOP-5",
+   "part": "C12516",
+   "part_from": "LCSC field",
+   "reasons": [
+    "the part is SO, the footprint SC-70"
+   ]
+  },
+  {
+   "check": "check_fp_package",
+   "severity": "error",
+   "pos": [
+    140.5475,
+    119.1434
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "U14"
+   ],
+   "msg": "U14 is C12512 (74LVC1G08GW,125), a TSSOP-5 part (parts.json; the part number from its LCSC field), but its footprint is aiee:SOT-353_L2.1-W1.3-P0.65-LS2.3-BR: the part is SO, the footprint SC-70. Fix: the footprint the part's datasheet gives, or the part that fits these pads",
+   "source": "check_fp_package",
+   "items": [
+    {
+     "msg": "U14 is C12512 (74LVC1G08GW,125), a TSSOP-5 part (parts.json; the part number from its LCSC field), but its footprint is aiee:SOT-353_L2.1-W1.3-P0.65-LS2.3-BR: the part is SO, the footprint SC-70. Fix: the footprint the part's datasheet gives, or the part that fits these pads",
+     "pos": [
+      140.5475,
+      119.1434
+     ]
+    }
+   ],
+   "kind": "footprint_package_mismatch",
+   "footprint": "aiee:SOT-353_L2.1-W1.3-P0.65-LS2.3-BR",
+   "package": "TSSOP-5",
+   "part": "C12512",
+   "part_from": "LCSC field",
+   "reasons": [
+    "the part is SO, the footprint SC-70"
+   ]
+  },
+  {
+   "check": "check_fp_package",
+   "severity": "error",
+   "pos": [
+    125.0,
+    138.0
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "U10"
+   ],
+   "msg": "U10 is C165905 (TLP385(GB-TPL,E), a SOP-4-2.54mm part (parts.json; the part number from its LCSC field), but its footprint is aiee:SOP-4_L7.5-W3.8-P2.54-LS10.2-BR: the part's pitch is 1.27 mm, the footprint's 2.54 mm. Fix: the footprint the part's datasheet gives, or the part that fits these pads",
+   "source": "check_fp_package",
+   "items": [
+    {
+     "msg": "U10 is C165905 (TLP385(GB-TPL,E), a SOP-4-2.54mm part (parts.json; the part number from its LCSC field), but its footprint is aiee:SOP-4_L7.5-W3.8-P2.54-LS10.2-BR: the part's pitch is 1.27 mm, the footprint's 2.54 mm. Fix: the footprint the part's datasheet gives, or the part that fits these pads",
+     "pos": [
+      125.0,
+      138.0
+     ]
+    }
+   ],
+   "kind": "footprint_package_mismatch",
+   "footprint": "aiee:SOP-4_L7.5-W3.8-P2.54-LS10.2-BR",
+   "package": "SOP-4-2.54mm",
+   "part": "C165905",
+   "part_from": "LCSC field",
+   "reasons": [
+    "the part's pitch is 1.27 mm, the footprint's 2.54 mm"
+   ]
+  },
+  {
+   "check": "check_fp_package",
+   "severity": "error",
+   "pos": [
+    182.0575,
+    135.6265
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "U13"
+   ],
+   "msg": "U13 is C12512 (74LVC1G08GW,125), a TSSOP-5 part (parts.json; the part number from its LCSC field), but its footprint is aiee:SOT-353_L2.1-W1.3-P0.65-LS2.3-BR: the part is SO, the footprint SC-70. Fix: the footprint the part's datasheet gives, or the part that fits these pads",
+   "source": "check_fp_package",
+   "items": [
+    {
+     "msg": "U13 is C12512 (74LVC1G08GW,125), a TSSOP-5 part (parts.json; the part number from its LCSC field), but its footprint is aiee:SOT-353_L2.1-W1.3-P0.65-LS2.3-BR: the part is SO, the footprint SC-70. Fix: the footprint the part's datasheet gives, or the part that fits these pads",
+     "pos": [
+      182.0575,
+      135.6265
+     ]
+    }
+   ],
+   "kind": "footprint_package_mismatch",
+   "footprint": "aiee:SOT-353_L2.1-W1.3-P0.65-LS2.3-BR",
+   "package": "TSSOP-5",
+   "part": "C12512",
+   "part_from": "LCSC field",
+   "reasons": [
+    "the part is SO, the footprint SC-70"
+   ]
+  },
+  {
+   "check": "check_fp_package",
+   "severity": "error",
+   "pos": [
+    125.0,
+    157.0
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "U7"
+   ],
+   "msg": "U7 is C783598 (AMC1311BDWVR), a SOIC-8-300mil part (parts.json; the part number from its LCSC field), but its footprint is aiee:SOIC-8_L7.5-W5.9-P1.27-LS11.5-BL: the part's body is 300 mil (7.5 mm) wide, the footprint's 5.9 mm. Fix: the footprint the part's datasheet gives, or the part that fits these pads",
+   "source": "check_fp_package",
+   "items": [
+    {
+     "msg": "U7 is C783598 (AMC1311BDWVR), a SOIC-8-300mil part (parts.json; the part number from its LCSC field), but its footprint is aiee:SOIC-8_L7.5-W5.9-P1.27-LS11.5-BL: the part's body is 300 mil (7.5 mm) wide, the footprint's 5.9 mm. Fix: the footprint the part's datasheet gives, or the part that fits these pads",
+     "pos": [
+      125.0,
+      157.0
+     ]
+    }
+   ],
+   "kind": "footprint_package_mismatch",
+   "footprint": "aiee:SOIC-8_L7.5-W5.9-P1.27-LS11.5-BL",
+   "package": "SOIC-8-300mil",
+   "part": "C783598",
+   "part_from": "LCSC field",
+   "reasons": [
+    "the part's body is 300 mil (7.5 mm) wide, the footprint's 5.9 mm"
+   ]
+  },
+  {
+   "check": "check_fp_package",
+   "severity": "error",
+   "pos": [
+    168.7039,
+    113.1705
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "U11"
+   ],
+   "msg": "U11 is C2912100 (EL817S1(C)(TU)-F), a SOP-4-2.54mm part (parts.json; the part number from its LCSC field), but its footprint is aiee:SOP-4_L6.5-W4.6-P2.54-LS10.3-TL: the part's pitch is 1.27 mm, the footprint's 2.54 mm. Fix: the footprint the part's datasheet gives, or the part that fits these pads",
+   "source": "check_fp_package",
+   "items": [
+    {
+     "msg": "U11 is C2912100 (EL817S1(C)(TU)-F), a SOP-4-2.54mm part (parts.json; the part number from its LCSC field), but its footprint is aiee:SOP-4_L6.5-W4.6-P2.54-LS10.3-TL: the part's pitch is 1.27 mm, the footprint's 2.54 mm. Fix: the footprint the part's datasheet gives, or the part that fits these pads",
+     "pos": [
+      168.7039,
+      113.1705
+     ]
+    }
+   ],
+   "kind": "footprint_package_mismatch",
+   "footprint": "aiee:SOP-4_L6.5-W4.6-P2.54-LS10.3-TL",
+   "package": "SOP-4-2.54mm",
+   "part": "C2912100",
+   "part_from": "LCSC field",
+   "reasons": [
+    "the part's pitch is 1.27 mm, the footprint's 2.54 mm"
+   ]
+  },
+  {
+   "check": "check_fp_package",
+   "severity": "error",
+   "pos": [
+    125.0,
+    165.0
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "U6"
+   ],
+   "msg": "U6 is C783598 (AMC1311BDWVR), a SOIC-8-300mil part (parts.json; the part number from its LCSC field), but its footprint is aiee:SOIC-8_L7.5-W5.9-P1.27-LS11.5-BL: the part's body is 300 mil (7.5 mm) wide, the footprint's 5.9 mm. Fix: the footprint the part's datasheet gives, or the part that fits these pads",
+   "source": "check_fp_package",
+   "items": [
+    {
+     "msg": "U6 is C783598 (AMC1311BDWVR), a SOIC-8-300mil part (parts.json; the part number from its LCSC field), but its footprint is aiee:SOIC-8_L7.5-W5.9-P1.27-LS11.5-BL: the part's body is 300 mil (7.5 mm) wide, the footprint's 5.9 mm. Fix: the footprint the part's datasheet gives, or the part that fits these pads",
+     "pos": [
+      125.0,
+      165.0
+     ]
+    }
+   ],
+   "kind": "footprint_package_mismatch",
+   "footprint": "aiee:SOIC-8_L7.5-W5.9-P1.27-LS11.5-BL",
+   "package": "SOIC-8-300mil",
+   "part": "C783598",
+   "part_from": "LCSC field",
+   "reasons": [
+    "the part's body is 300 mil (7.5 mm) wide, the footprint's 5.9 mm"
+   ]
+  }
+ ],
+ "judged": 191,
+ "not_judged": {
+  "the package names give only a mount": 8,
+  "the part's package name is not read": 14
+ },
+ "values_judged": 134,
+ "case_limits_judged": 49,
+ "dielectrics_judged": 0,
+ "parts": [
+  {
+   "ref": "R81",
+   "named": "C25803",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R7",
+   "named": "C23186",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R63",
+   "named": "C21190",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R62",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "C32",
+   "named": "C15849",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "R43",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R27",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R73",
+   "named": "C17936",
+   "from": "LCSC field",
+   "package": "1206",
+   "footprint": "aiee:R1206",
+   "ok": true
+  },
+  {
+   "ref": "U19",
+   "named": "C165905",
+   "from": "LCSC field",
+   "package": "SOP-4-2.54mm",
+   "footprint": "aiee:SOP-4_L7.5-W3.8-P2.54-LS10.2-BR",
+   "ok": false
+  },
+  {
+   "ref": "D8",
+   "named": "C78420",
+   "from": "LCSC field",
+   "package": "SMB(DO-214AA)",
+   "footprint": "aiee:SMB_L4.3-W3.6-LS5.4-BI",
+   "ok": true
+  },
+  {
+   "ref": "U9",
+   "named": "C2862403",
+   "from": "LCSC field",
+   "package": "SOIC-16-300mil",
+   "footprint": "aiee:SOIC-16_L10.3-W7.5-P1.27-LS10.4-BL",
+   "ok": true
+  },
+  {
+   "ref": "U15",
+   "named": "C12516",
+   "from": "LCSC field",
+   "package": "TSSOP-5",
+   "footprint": "aiee:SOT-353_L2.2-W1.4-P0.65-LS2.4-BR",
+   "ok": false
+  },
+  {
+   "ref": "R58",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "U16",
+   "named": "C2869832",
+   "from": "LCSC field",
+   "package": "SOT-23-5",
+   "footprint": "aiee:SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR",
+   "ok": true
+  },
+  {
+   "ref": "R60",
+   "named": "C705868",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R17",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "C22",
+   "named": "C1589",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "C42",
+   "named": "C14663",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "R66",
+   "named": "C21190",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R69",
+   "named": "C22775",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "U12",
+   "named": "C513291",
+   "from": "LCSC field",
+   "package": "TSSOP-8",
+   "footprint": "aiee:TSSOP-8_L3.0-W3.0-P0.65-LS4.0-BL",
+   "ok": true
+  },
+  {
+   "ref": "R8",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R82",
+   "named": "C22843",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "F4",
+   "named": "C12559",
+   "from": "LCSC field",
+   "package": "1812",
+   "footprint": "aiee:F1812",
+   "ok": true
+  },
+  {
+   "ref": "C21",
+   "named": "C15849",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "R53",
+   "named": "C22775",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "D27",
+   "named": "C2687132",
+   "from": "LCSC field",
+   "package": "SOD-323",
+   "footprint": "aiee:SOD-323_L1.7-W1.3-LS2.5-BI-1",
+   "ok": true
+  },
+  {
+   "ref": "U14",
+   "named": "C12512",
+   "from": "LCSC field",
+   "package": "TSSOP-5",
+   "footprint": "aiee:SOT-353_L2.1-W1.3-P0.65-LS2.3-BR",
+   "ok": false
+  },
+  {
+   "ref": "R76",
+   "named": "C22807",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R49",
+   "named": "C25803",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "C26",
+   "named": "C15849",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "D4",
+   "named": "C2481",
+   "from": "LCSC field",
+   "package": "SMA(DO-214AC)",
+   "footprint": "aiee:SMA_L4.3-W2.6-LS5.2-RD",
+   "ok": true
+  },
+  {
+   "ref": "C10",
+   "named": "C138687",
+   "from": "LCSC field",
+   "package": "1210",
+   "footprint": "aiee:C1210",
+   "ok": true
+  },
+  {
+   "ref": "Q4",
+   "named": "C20917",
+   "from": "LCSC field",
+   "package": "SOT-23",
+   "footprint": "aiee:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "ok": true
+  },
+  {
+   "ref": "U10",
+   "named": "C165905",
+   "from": "LCSC field",
+   "package": "SOP-4-2.54mm",
+   "footprint": "aiee:SOP-4_L7.5-W3.8-P2.54-LS10.2-BR",
+   "ok": false
+  },
+  {
+   "ref": "R47",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "D12",
+   "named": "C84256",
+   "from": "LCSC field",
+   "package": "0805",
+   "footprint": "aiee:LED0805-RD",
+   "ok": true
+  },
+  {
+   "ref": "C36",
+   "named": "C14663",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "C39",
+   "named": "C14663",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "C13",
+   "named": "C14663",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "R1",
+   "named": "C23184",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "U8",
+   "named": "C398355",
+   "from": "LCSC field",
+   "package": "SOIC-8",
+   "footprint": "aiee:SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "ok": true
+  },
+  {
+   "ref": "R72",
+   "named": "C25803",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R13",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R37",
+   "named": "C17936",
+   "from": "LCSC field",
+   "package": "1206",
+   "footprint": "aiee:R1206",
+   "ok": true
+  },
+  {
+   "ref": "Q5",
+   "named": "C20917",
+   "from": "LCSC field",
+   "package": "SOT-23",
+   "footprint": "aiee:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "ok": true
+  },
+  {
+   "ref": "C49",
+   "named": "C45783",
+   "from": "LCSC field",
+   "package": "0805",
+   "footprint": "aiee:C0805",
+   "ok": true
+  },
+  {
+   "ref": "D9",
+   "named": "C81598",
+   "from": "LCSC field",
+   "package": "SOD-123",
+   "footprint": "aiee:SOD-123F_L2.7-W1.6-LS3.8-RD",
+   "ok": true
+  },
+  {
+   "ref": "C29",
+   "named": "C14663",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "D7",
+   "named": "C78420",
+   "from": "LCSC field",
+   "package": "SMB(DO-214AA)",
+   "footprint": "aiee:SMB_L4.3-W3.6-LS5.4-BI",
+   "ok": true
+  },
+  {
+   "ref": "R70",
+   "named": "C25803",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "U2",
+   "named": "C136648",
+   "from": "LCSC field",
+   "package": "SO-8-EP",
+   "footprint": "aiee:SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL-EP2.3",
+   "ok": true
+  },
+  {
+   "ref": "R12",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "U4",
+   "named": "C347258",
+   "from": "LCSC field",
+   "package": "SOT-89-3",
+   "footprint": "aiee:SOT-89-3_L4.5-W2.5-P1.50-LS4.2-BR",
+   "ok": true
+  },
+  {
+   "ref": "C3",
+   "named": "C138687",
+   "from": "LCSC field",
+   "package": "1210",
+   "footprint": "aiee:C1210",
+   "ok": true
+  },
+  {
+   "ref": "R21",
+   "named": "C4184",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "F8",
+   "named": "C21000",
+   "from": "LCSC field",
+   "package": "1812",
+   "footprint": "aiee:F1812",
+   "ok": true
+  },
+  {
+   "ref": "C31",
+   "named": "C14663",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "C34",
+   "named": "C14663",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "C44",
+   "named": "C14663",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "R38",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R52",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "D20",
+   "named": "C8678",
+   "from": "LCSC field",
+   "package": "SMA(DO-214AC)",
+   "footprint": "aiee:SMA_L4.3-W2.6-LS5.2-RD",
+   "ok": true
+  },
+  {
+   "ref": "C43",
+   "named": "C14663",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "R6",
+   "named": "C23186",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "D13",
+   "named": "C8678",
+   "from": "LCSC field",
+   "package": "SMA(DO-214AC)",
+   "footprint": "aiee:SMA_L4.3-W2.6-LS5.2-RD",
+   "ok": true
+  },
+  {
+   "ref": "R75",
+   "named": "C25803",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "C46",
+   "named": "C14663",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "U5",
+   "named": "C2827654",
+   "from": "LCSC field",
+   "package": "SOT-23-6",
+   "footprint": "aiee:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+   "ok": true
+  },
+  {
+   "ref": "C48",
+   "named": "C45783",
+   "from": "LCSC field",
+   "package": "0805",
+   "footprint": "aiee:C0805",
+   "ok": true
+  },
+  {
+   "ref": "D6",
+   "named": "C2297",
+   "from": "LCSC field",
+   "package": "0805",
+   "footprint": "aiee:LED0805-R-RD",
+   "ok": true
+  },
+  {
+   "ref": "U18",
+   "named": "C19829654",
+   "from": "LCSC field",
+   "package": "SOT-353",
+   "footprint": "aiee:SOT-353_L2.1-W1.3-P0.65-LS2.3-BR",
+   "ok": true
+  },
+  {
+   "ref": "Q3",
+   "named": "C20917",
+   "from": "LCSC field",
+   "package": "SOT-23",
+   "footprint": "aiee:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "ok": true
+  },
+  {
+   "ref": "D17",
+   "named": "C47546",
+   "from": "LCSC field",
+   "package": "SOT-23",
+   "footprint": "aiee:SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+   "ok": true
+  },
+  {
+   "ref": "R16",
+   "named": "C25803",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "D23",
+   "named": "C2934850",
+   "from": "LCSC field",
+   "package": "SOT-23",
+   "footprint": "aiee:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "ok": true
+  },
+  {
+   "ref": "C23",
+   "named": "C14663",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "C8",
+   "named": "C45783",
+   "from": "LCSC field",
+   "package": "0805",
+   "footprint": "aiee:C0805",
+   "ok": true
+  },
+  {
+   "ref": "C45",
+   "named": "C14663",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "R25",
+   "named": "C22809",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "F2",
+   "named": "C21000",
+   "from": "LCSC field",
+   "package": "1812",
+   "footprint": "aiee:F1812",
+   "ok": true
+  },
+  {
+   "ref": "U20",
+   "named": "C2869832",
+   "from": "LCSC field",
+   "package": "SOT-23-5",
+   "footprint": "aiee:SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR",
+   "ok": true
+  },
+  {
+   "ref": "R9",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R5",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R39",
+   "named": "C17936",
+   "from": "LCSC field",
+   "package": "1206",
+   "footprint": "aiee:R1206",
+   "ok": true
+  },
+  {
+   "ref": "C25",
+   "named": "C14663",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "U13",
+   "named": "C12512",
+   "from": "LCSC field",
+   "package": "TSSOP-5",
+   "footprint": "aiee:SOT-353_L2.1-W1.3-P0.65-LS2.3-BR",
+   "ok": false
+  },
+  {
+   "ref": "D22",
+   "named": "C47546",
+   "from": "LCSC field",
+   "package": "SOT-23",
+   "footprint": "aiee:SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+   "ok": true
+  },
+  {
+   "ref": "D1",
+   "named": "C16103",
+   "from": "LCSC field",
+   "package": "SMC(DO-214AB)",
+   "footprint": "aiee:SMC_L7.1-W6.2-LS8.1-R-RD",
+   "ok": true
+  },
+  {
+   "ref": "R14",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "D21",
+   "named": "C81598",
+   "from": "LCSC field",
+   "package": "SOD-123",
+   "footprint": "aiee:SOD-123F_L2.7-W1.6-LS3.8-RD",
+   "ok": true
+  },
+  {
+   "ref": "R19",
+   "named": "C21190",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "Q6",
+   "named": "C20917",
+   "from": "LCSC field",
+   "package": "SOT-23",
+   "footprint": "aiee:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "ok": true
+  },
+  {
+   "ref": "C30",
+   "named": "C15849",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "R20",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "C19",
+   "named": "C19702",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "R22",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "D14",
+   "named": "C81598",
+   "from": "LCSC field",
+   "package": "SOD-123",
+   "footprint": "aiee:SOD-123F_L2.7-W1.6-LS3.8-RD",
+   "ok": true
+  },
+  {
+   "ref": "C6",
+   "named": "C14663",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "C15",
+   "named": "C45783",
+   "from": "LCSC field",
+   "package": "0805",
+   "footprint": "aiee:C0805",
+   "ok": true
+  },
+  {
+   "ref": "R31",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "D15",
+   "named": "C47546",
+   "from": "LCSC field",
+   "package": "SOT-23",
+   "footprint": "aiee:SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+   "ok": true
+  },
+  {
+   "ref": "Q7",
+   "named": "C82079",
+   "from": "LCSC field",
+   "package": "SOT-23",
+   "footprint": "aiee:SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+   "ok": true
+  },
+  {
+   "ref": "R54",
+   "named": "C25803",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R2",
+   "named": "C22807",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R40",
+   "named": "C22775",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R59",
+   "named": "C23254",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "C14",
+   "named": "C45783",
+   "from": "LCSC field",
+   "package": "0805",
+   "footprint": "aiee:C0805",
+   "ok": true
+  },
+  {
+   "ref": "Q2",
+   "named": "C8545",
+   "from": "LCSC field",
+   "package": "SOT-23",
+   "footprint": "aiee:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "ok": true
+  },
+  {
+   "ref": "C50",
+   "named": "C14663",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "C27",
+   "named": "C1589",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "R56",
+   "named": "C705868",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R15",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "C35",
+   "named": "C14663",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "C2",
+   "named": "C138687",
+   "from": "LCSC field",
+   "package": "1210",
+   "footprint": "aiee:C1210",
+   "ok": true
+  },
+  {
+   "ref": "U7",
+   "named": "C783598",
+   "from": "LCSC field",
+   "package": "SOIC-8-300mil",
+   "footprint": "aiee:SOIC-8_L7.5-W5.9-P1.27-LS11.5-BL",
+   "ok": false
+  },
+  {
+   "ref": "R24",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R80",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R3",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R10",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "D5",
+   "named": "C2296",
+   "from": "LCSC field",
+   "package": "0805",
+   "footprint": "aiee:LED0805-R-RD",
+   "ok": true
+  },
+  {
+   "ref": "R34",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "D18",
+   "named": "C47546",
+   "from": "LCSC field",
+   "package": "SOT-23",
+   "footprint": "aiee:SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+   "ok": true
+  },
+  {
+   "ref": "C20",
+   "named": "C14663",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "C11",
+   "named": "C29823",
+   "from": "LCSC field",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "R78",
+   "named": "C22775",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R74",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "C5",
+   "named": "C14663",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "F3",
+   "named": "C12559",
+   "from": "LCSC field",
+   "package": "1812",
+   "footprint": "aiee:F1812",
+   "ok": true
+  },
+  {
+   "ref": "R18",
+   "named": "C21190",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R4",
+   "named": "C23003",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R42",
+   "named": "C4410",
+   "from": "LCSC field",
+   "package": "1206",
+   "footprint": "aiee:R1206",
+   "ok": true
+  },
+  {
+   "ref": "R23",
+   "named": "C22809",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "D3",
+   "named": "C35490",
+   "from": "LCSC field",
+   "package": "SMB(DO-214AA)",
+   "footprint": "aiee:SMB_L4.6-W3.6-LS5.3-RD",
+   "ok": true
+  },
+  {
+   "ref": "C7",
+   "named": "C1589",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "C38",
+   "named": "C28323",
+   "from": "LCSC field",
+   "package": "0805",
+   "footprint": "aiee:C0805",
+   "ok": true
+  },
+  {
+   "ref": "R44",
+   "named": "C25803",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "C4",
+   "named": "C138687",
+   "from": "LCSC field",
+   "package": "1210",
+   "footprint": "aiee:C1210",
+   "ok": true
+  },
+  {
+   "ref": "D16",
+   "named": "C47546",
+   "from": "LCSC field",
+   "package": "SOT-23",
+   "footprint": "aiee:SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+   "ok": true
+  },
+  {
+   "ref": "C9",
+   "named": "C45783",
+   "from": "LCSC field",
+   "package": "0805",
+   "footprint": "aiee:C0805",
+   "ok": true
+  },
+  {
+   "ref": "R35",
+   "named": "C22775",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "D28",
+   "named": "C2687132",
+   "from": "LCSC field",
+   "package": "SOD-323",
+   "footprint": "aiee:SOD-323_L1.7-W1.3-LS2.5-BI-1",
+   "ok": true
+  },
+  {
+   "ref": "C28",
+   "named": "C1589",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "R57",
+   "named": "C326729",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R32",
+   "named": "C22809",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "U11",
+   "named": "C2912100",
+   "from": "LCSC field",
+   "package": "SOP-4-2.54mm",
+   "footprint": "aiee:SOP-4_L6.5-W4.6-P2.54-LS10.3-TL",
+   "ok": false
+  },
+  {
+   "ref": "C37",
+   "named": "C14663",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "C24",
+   "named": "C15849",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "R30",
+   "named": "C22809",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R50",
+   "named": "C22992",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R79",
+   "named": "C4172",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "C41",
+   "named": "C14663",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "C18",
+   "named": "C14663",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "R26",
+   "named": "C21190",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "F5",
+   "named": "C492014",
+   "from": "LCSC field",
+   "package": "1210",
+   "footprint": "aiee:F1210",
+   "ok": true
+  },
+  {
+   "ref": "R67",
+   "named": "C25803",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "C40",
+   "named": "C14663",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "U17",
+   "named": "C19829654",
+   "from": "LCSC field",
+   "package": "SOT-353",
+   "footprint": "aiee:SOT-353_L2.1-W1.3-P0.65-LS2.3-BR",
+   "ok": true
+  },
+  {
+   "ref": "D19",
+   "named": "C8678",
+   "from": "LCSC field",
+   "package": "SMA(DO-214AC)",
+   "footprint": "aiee:SMA_L4.3-W2.6-LS5.2-RD",
+   "ok": true
+  },
+  {
+   "ref": "U6",
+   "named": "C783598",
+   "from": "LCSC field",
+   "package": "SOIC-8-300mil",
+   "footprint": "aiee:SOIC-8_L7.5-W5.9-P1.27-LS11.5-BL",
+   "ok": false
+  },
+  {
+   "ref": "F7",
+   "named": "C492014",
+   "from": "LCSC field",
+   "package": "1210",
+   "footprint": "aiee:F1210",
+   "ok": true
+  },
+  {
+   "ref": "R29",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R51",
+   "named": "C22775",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "D10",
+   "named": "C2297",
+   "from": "LCSC field",
+   "package": "0805",
+   "footprint": "aiee:LED0805-R-RD",
+   "ok": true
+  },
+  {
+   "ref": "R11",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "F6",
+   "named": "C492014",
+   "from": "LCSC field",
+   "package": "1210",
+   "footprint": "aiee:F1210",
+   "ok": true
+  },
+  {
+   "ref": "R77",
+   "named": "C25804",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R36",
+   "named": "C22775",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R68",
+   "named": "C25803",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "D24",
+   "named": "C37704",
+   "from": "LCSC field",
+   "package": "SOT-23",
+   "footprint": "aiee:SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+   "ok": true
+  },
+  {
+   "ref": "R48",
+   "named": "C22935",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "C16",
+   "named": "C28323",
+   "from": "LCSC field",
+   "package": "0805",
+   "footprint": "aiee:C0805",
+   "ok": true
+  },
+  {
+   "ref": "R41",
+   "named": "C25803",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R28",
+   "named": "C4184",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "C33",
+   "named": "C1589",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "R65",
+   "named": "C25803",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R61",
+   "named": "C326729",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R45",
+   "named": "C25803",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "C17",
+   "named": "C15849",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "D2",
+   "named": "C113998",
+   "from": "LCSC field",
+   "package": "DO-214AA(SMB)",
+   "footprint": "aiee:SMB_L4.6-W3.6-LS5.3-RD",
+   "ok": true
+  },
+  {
+   "ref": "R71",
+   "named": "C22775",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "C47",
+   "named": "C14663",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "R33",
+   "named": "C21190",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "R46",
+   "named": "C22809",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "Q1",
+   "named": "C8545",
+   "from": "LCSC field",
+   "package": "SOT-23",
+   "footprint": "aiee:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "ok": true
+  },
+  {
+   "ref": "R55",
+   "named": "C23254",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "D26",
+   "named": "C2687132",
+   "from": "LCSC field",
+   "package": "SOD-323",
+   "footprint": "aiee:SOD-323_L1.7-W1.3-LS2.5-BI-1",
+   "ok": true
+  },
+  {
+   "ref": "R64",
+   "named": "C25803",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:R0603",
+   "ok": true
+  },
+  {
+   "ref": "D11",
+   "named": "C81598",
+   "from": "LCSC field",
+   "package": "SOD-123",
+   "footprint": "aiee:SOD-123F_L2.7-W1.6-LS3.8-RD",
+   "ok": true
+  },
+  {
+   "ref": "D25",
+   "named": "C2687132",
+   "from": "LCSC field",
+   "package": "SOD-323",
+   "footprint": "aiee:SOD-323_L1.7-W1.3-LS2.5-BI-1",
+   "ok": true
+  },
+  {
+   "ref": "C12",
+   "named": "C14663",
+   "from": "LCSC field",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  }
+ ],
+ "lookup_errors": [],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T07:19:48+00:00",
+ "input": "kicad/controller.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:96a54585ea8123d3d4c0fcec52e85e29e2d9881ab1a6ddf1cd34df36178d0198"
+}

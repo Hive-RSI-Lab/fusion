@@ -1,0 +1,46 @@
+[
+ {
+  "measure": "v_zero",
+  "max": 0.02,
+  "severity": "error",
+  "msg": "0 V gauge must read ~0 V at the ADC (pull-up current into the gauge output is small)"
+ },
+ {
+  "measure": "v_mid",
+  "min": 1.245,
+  "max": 1.258,
+  "severity": "error",
+  "msg": "5 V gauge must read 5 x 0.25033 = 1.252 V"
+ },
+ {
+  "measure": "v_full",
+  "min": 2.49,
+  "max": 2.51,
+  "severity": "error",
+  "msg": "10 V gauge must read 10 x 0.25033 = 2.503 V (firmware constant 18.7/74.7), below the ~2.9 V where the ESP32 ADC goes non-linear"
+ },
+ {
+  "measure": "v_full_corner",
+  "max": 2.6,
+  "severity": "error",
+  "msg": "full scale at the 0.1 % ratio corner stays well below the 3.05 V open-wire threshold"
+ },
+ {
+  "measure": "v_open_21v6",
+  "min": 3.1,
+  "severity": "error",
+  "msg": "open signal wire must read >= 3.05 V even at 21.6 V supply (INTERFACES.md)"
+ },
+ {
+  "measure": "v_open_26v4",
+  "max": 3.6,
+  "severity": "error",
+  "msg": "open wire at 26.4 V must be clamped below the ESP32 pin max (VDD + 0.3 V)"
+ },
+ {
+  "measure": "v_open_corner",
+  "min": 3.05,
+  "severity": "error",
+  "msg": "open wire at 21.6 V and the low corner (Rpu +1 %) must still read >= 3.05 V"
+ }
+]

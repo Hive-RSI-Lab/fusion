@@ -1,0 +1,41 @@
+* hv-inverter: +48V input bank ripple from the LM5116 buck (about 200 kHz)
+* Supply: 48 V through 2 m of cable (20 mOhm, 1 uH) into J1.
+* Bank: 4x 470 uF 63 V (C106569, 31 mOhm, 2.46 A at 100 kHz),
+*       6x 100 uF 63 V polymer (C46550453, 20 mOhm, 3.1 A), 2x 2.2 uF X7R.
+* The high-side FET is a pulsed current source (inductor current incl. ripple):
+*   a: the 40 kV / 20 mA point, D = 0.72, 27 A average, 4.8 A p-p
+*   b: worst ripple, current limit 33.8 A at D = 0.5 (bus about 24 V)
+.param np=6
+.subckt bank in np=6
+Vs src 0 48
+Rs src s1 20m
+Ls s1 in 1u
+Celec ce 0 1880u
+Re in ce1 7.75m
+Le ce1 ce 4n
+Cpol cp 0 {np*100u}
+Rp in cp1 {20m/np}
+Lp cp1 cp 2n
+Ccer cc 0 2u
+Rcc in cc 1m
+.ic v(ce)=48 v(cp)=48 v(cc)=48 v(in)=48
+.ends
+Xa ina bank np={np}
+Xb inb bank np={np}
+* load a: 27 A avg with ripple: square 0 -> I during D*T
+Ba ina 0 I=v(ga)*(27+2.4*(2*v(ra)-1))
+Vga ga 0 PULSE(0 1 0 20n 20n 3.56u 5u)
+Vra ra 0 PULSE(0 1 0 3.6u 1n 0 5u)
+Bb inb 0 I=v(gb)*(33.8+3*(2*v(rb)-1))
+Vgb gb 0 PULSE(0 1 0 20n 20n 2.48u 5u)
+Vrb rb 0 PULSE(0 1 0 2.5u 1n 0 5u)
+.tran 10n 1.2m 1m 10n uic
+.measure tran ie_a RMS par('(v(ina)-v(xa.ce1))/7.75m/4') from=1m to=1.2m
+.measure tran ip_a RMS par('(v(ina)-v(xa.cp1))/20m') from=1m to=1.2m
+.measure tran ie_b RMS par('(v(inb)-v(xb.ce1))/7.75m/4') from=1m to=1.2m
+.measure tran ip_b RMS par('(v(inb)-v(xb.cp1))/20m') from=1m to=1.2m
+* ripple on the bulk bank; the spike is the 20 ns current edge across the lumped ESL
+.measure tran vin_pp_a PP v(xa.ce) from=1m to=1.2m
+.measure tran vin_pp_b PP v(xb.ce) from=1m to=1.2m
+.measure tran vin_spike_b MAX v(inb) from=1m to=1.2m
+.end

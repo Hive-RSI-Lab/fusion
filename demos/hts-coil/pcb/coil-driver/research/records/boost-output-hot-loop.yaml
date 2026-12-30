@@ -1,0 +1,38 @@
+id: boost-output-hot-loop
+classes: [power-loop, emi]
+applies:
+  topologies: [boost]
+  packages: []
+  interfaces: []
+  parts: []
+rule:
+  enforced_by: null
+  hot_loop: SW -> rectifier -> C_OUT -> PGND -> SW, shortest loop on the board
+  c_out_layer: same layer as the IC
+prose: >
+  In a boost the discontinuous (pulsed) current is on the OUTPUT side: while
+  the switch is on, the inductor current flows to ground through the FET;
+  while it is off, the same current is steered through the rectifier into
+  C_OUT. The loop that sees the current switch on and off every cycle is
+  therefore switching FET -> rectifier -> output capacitors -> back to the
+  FET's ground. TI states it as the most critical current path for all boost
+  converters and draws the conclusion: the output capacitors and their traces
+  go on the same board layer as the IC and as close as possible between the
+  IC SW and GND terminals; a careless layout shows stability problems as
+  well as EMI problems (TPS61085 p19). The input capacitor sits in series
+  with the inductor, whose current is continuous, so the buck's input
+  hot-loop rule does not transfer: in a boost it is C_OUT, not C_IN, that
+  must be closest. The MCP1661 eval board photo (AN2085 p5 Fig 5) shows the
+  same priority: the rectifier D1 and output cap C2 sit packed against U1
+  and the SW node. At P6 this is a placement group anchored on the IC with
+  the rectifier and C_OUT as members, placed before the annealer runs.
+sources:
+  - {file: research/sources/tps61085.pdf, page: 19, note: "s11.1 Layout Guidelines text: most critical current path for all boost converters is from the switching FET through the rectifier diode, the output capacitors and back to FET ground; output caps on the same layer as the IC, as close as possible between SW and GND; poor layout causes stability and EMI problems"}
+  - {file: research/sources/tps61085.pdf, page: 7, note: "Functional block diagram: VIN -> external L -> SW pin (internal N-FET to PGND) -> external Schottky -> VS/output cap; shows the switch-to-ground and diode-to-output paths that form the output loop"}
+  - {file: research/sources/00002085a.pdf, page: 5, note: "Fig 4 MCP1661/3 typical boost (L 4.7 uH, D 1 A 20 V, COUT 10 uF, VOUT 12 V) and Fig 5 eval board photos: D1 and C2 placed tight against U1 next to the SW test point"}
+status: active
+origin: research:block-boost-1
+level: principle
+maturity: verified
+generalizes: []
+verification: {by: "second-reader", date: "2026-12-14", note: "TPS61085 p19 s11.1 text states the most critical path for all boost converters is FET -> rectifier -> output caps -> FET ground, caps on the IC layer between SW and GND, stability+EMI on poor layout; p7 block diagram shows internal N-FET SW->PGND and external Schottky to VS; AN2085 p5 Fig 4 values (4.7 uH, 1 A 20 V, 10 uF, 12 V) and Fig 5 photo show D1/C2 beside U1 and the SW test point. Claims match the pages."}

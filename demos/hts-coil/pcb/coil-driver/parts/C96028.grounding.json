@@ -1,0 +1,1011 @@
+{
+ "script": "datasheet_extract",
+ "status": "extracted",
+ "source_pdf": "parts/datasheets/C96028.pdf",
+ "lcsc": "C96028",
+ "n_pages": 34,
+ "text_chars": 66473,
+ "pages_trimmed": 9,
+ "text_by_page": [
+  {
+   "page": 0,
+   "text": "0.5\n0.8\n1\n1.2\n1.5\n1.8\n2\n0 5 10 15 20 25 30 35\nInput Voltage (V)\nGround Pin Current (\u00b5A) TA = \u221240\u00b0C\nTA = +25\u00b0C\nTA = +85\u00b0CTPS70912\nG014 \nTPS709xx\nEN\nIN OUTVIN VOUT\n1 F/c109 2.2 F/c109\nGND\nNC\nProduct\nFolder\nSample &\nBuy\nT echnical\nDocuments\nTools &\nSoftware\nSupport &\nCommunity\nTPS709\nSBVS186G \u2013 MARCH 2012 \u2013 REVISED NOVEMBER 2015\nTPS709150-mA,30-V,1-\u00b5AIQVoltageRegulatorswithEnable\n1 Features 3 Description\nThe TPS709 series of linear regulators are ultralow,\n1\u2022 Ultralow IQ: 1 \u03bcA\nquiescent current devices designed for power-\u2022 Reverse Current Protection sensitive applications. A precision band-gap and error\n\u2022 Low ISHUTDOWN: 150 nA amplifier provides 2% accuracy over temperature.\nQuiescent current of only 1 \u00b5A makes these devices\u2022 Input Voltage Range: 2.7 V to 30 V\nideal solutions for battery-powered, always-on\u2022 Supports 200-mA Peak Output systems that require very little idle-state power\u2022 2% Accuracy Over Temperature dissipation. These devices have thermal-shutdown,\ncurrent-limit, and reverse-current protections for\u2022 Available in Fixed-Output Voltages:\nadded safety.1.2 V to 6.5 V\n\u2022 Thermal Shutdown and Overcurrent Protection Shutdown mode is enabled by pulling the EN pin low.\nThe shutdown current in this mode goes down to 150\u2022 Packages: SOT-23-5, WSON-6\nnA, typical.\n2 Applications The TPS709 series is available in WSON-6 and\nSOT-23-5 packages.\u2022 Zigbee\u2122 Networks\n\u2022 Home Automation Device Information(1)\n\u2022 Metering PART NUMBER PACKAGE BODY SIZE (NOM)\n\u2022 Weighing Scales SOT-23 (5) 2.90 mm \u00d7 1.60 mm\nTPS709\u2022 Portable Power Tools WSON (6) 2.00 mm \u00d7 2.00 mm\n\u2022 Remote Control Devices (1) For all available packages, see the package option addendum\nat the end of the datasheet.\u2022 Wireless Handsets, Smart Phones, PDAs, WLAN,\nand Other PC Add-On Cards\n\u2022 White Goods\nTypical Application Circuit GND Current vs VIN and Temperature\n1\nAn IMPORTANT NOTICE at the end of this data sheet addresses availability, warranty, changes, use in safety-critical applications,\nintellectual property matters and other important disclaimers. PRODUCTION DATA."
+  },
+  {
+   "page": 1,
+   "text": "TPS709\nSBVS186G \u2013 MARCH 2012 \u2013 REVISED NOVEMBER 2015 www.ti.com\nTable of Contents\n1 Features .................................................................. 1 8 Application and Implementation ........................ 15\n8.1 Application Information............................................ 152 Applications ........................................................... 1\n8.2 Typical Application ................................................. 153 Description ............................................................. 1\n9 Power Supply Recommendations ...................... 164 Revision History..................................................... 2\n9.1 Power Dissipation ................................................... 165 Pin Configuration and Functions ......................... 4\n10 Layout................................................................... 176 Specifications......................................................... 5\n10.1 Layout Guidelines ................................................. 176.1 Absolute Maximum Ratings ...................................... 5\n10.2 Layout Example .................................................... 176.2 ESD Ratings.............................................................. 5\n11 Device and Documentation Support ................. 186.3 Recommended Operating Conditions....................... 5\n11.1 Device Support...................................................... 186.4 Thermal Information .................................................. 5\n11.2 Documentation Support ........................................ 186.5 Electrical Characteristics........................................... 6\n11.3 Community Resources.......................................... 186.6 Typical Characteristics .............................................. 7\n11.4 Trademarks ........................................................... 197 Detailed Description ............................................ 13\n11.5 Electrostatic Discharge Caution ............................ 197.1 Overview ................................................................. 13\n11.6 Glossary ................................................................ 197.2 Functional Block Diagram ....................................... 13\n12 Mechanical, Packaging, and Orderable7.3 Feature Description................................................. 13\nInformation ........................................................... 197.4 Device Functional Modes........................................ 14\n4 Revision History\nNOTE: Page numbers for previous revisions may differ from page numbers in the current version.\nChanges from Revision F (December 2014) to Revision G Page\n\u2022 Added DBV package for TPS709A to Pin Configurations and Functions section.................................................................. 4\n\u2022 Added DBV package for TPS709B to Pin Configurations and Functions section.................................................................. 4\n\u2022 Added TPS709A and TPS709B to Pin Functions table ......................................................................................................... 4\n\u2022 Moved operating junction temperature from Electrical Characteristics to Recommended Operating Conditions ................. 5\nChanges from Revision E (November 2013) to Revision F Page\n\u2022 Changed title format to meet latest data sheet standards...................................................................................................... 1\n\u2022 Added ESD Rating table, Feature Description section, Device Functional Modes, Application and Implementation\nsection, Power Supply Recommendations section, Layout section, Device and Documentation Support section, and\nMechanical, Packaging, and Orderable Information section .................................................................................................. 1\n\u2022 Deleted SOT-223-4 package from document ........................................................................................................................ 1\n\u2022 Deleted Low Dropout Features bullet .................................................................................................................................... 1\n\u2022 Changed Packages Feature bullet: deleted SOT-223-4 and footnote .................................................................................. 1\n\u2022 Deleted SOT-223-4 from last paragraph of Description section ........................................................................................... 1\n\u2022 Deleted pinout graphics from page 1 .................................................................................................................................... 1\n\u2022 Deleted DCY package and footnote from Pin Configurations section ................................................................................... 4\n\u2022 Changed Pin Functions table: changed title and deleted DCY package................................................................................ 4\n\u2022 Changed EN pin description in Pin Functions table .............................................................................................................. 4\n\u2022 Deleted the word 'range' from the last 2 rows of the Absolute Maximum Ratings table ........................................................ 5\n\u2022 Deleted DCY column from Thermal Information table ........................................................................................................... 5\n\u2022 Added description text to the enabled mode discussion in the Device Functional Modes section ..................................... 14\n2 Submit Documentation Feedback Copyright \u00a9 2012\u20132015, Texas Instruments Incorporated\nProduct Folder Links: TPS709"
+  },
+  {
+   "page": 2,
+   "text": "TPS709\nwww.ti.com SBVS186G \u2013 MARCH 2012 \u2013 REVISED NOVEMBER 2015\nChanges from Revision D (October 2013) to Revision E Page\n\u2022 Changed DRV (SON-6) package status from Preview to Production Data............................................................................ 1\n\u2022 Deleted SON-6 package from footnote 1 in Features section................................................................................................ 1\n\u2022 Deleted DRV package from pinout diagram note................................................................................................................... 1\n\u2022 Deleted DRV from pinout note in the Pin Configurations section........................................................................................... 4\nChanges from Revision C (June 2013) to Revision D Page\n\u2022 Changed device status from Production Data to Mixed Status.............................................................................................. 1\n\u2022 Changed last Features bullet: added footnote and changed device order............................................................................. 1\n\u2022 Added note to pinout diagrams............................................................................................................................................... 1\n\u2022 Added product preview footnote to pin configurations ........................................................................................................... 4\nChanges from Revision B (November 2012) to Revision C Page\n\u2022 Added DCY (SOT-223) and DRV (SON) packages to data sheet ......................................................................................... 1\n\u2022 Changed IQ feature bullet value from 1.35 \u00b5A to 1 \u00b5A ........................................................................................................... 1\n\u2022 Changed quiescent current value in first paragraph of Description section from 1.35 \u00b5A to 1 \u00b5A ........................................ 1\n\u2022 Changed text in second paragraph of Description section from \"leakage\" to \"shutdown.\" .................................................... 1\n\u2022 Added typical application circuit ............................................................................................................................................. 1\n\u2022 Added DCY and DRV packages to Pin Configuration section .............................................................................................. 4\n\u2022 Added DCY and DRV packages to Pin Descriptions table ................................................................................................... 4\n\u2022 Added DRV and DCY packages to Thermal Information table .............................................................................................. 5\n\u2022 Changed ground pin current typical values for IOUT = 0-mA test conditions........................................................................... 6\nChanges from Revision A (October 2012) to Revision B Page\n\u2022 Added Pin Configuration section ............................................................................................................................................ 4\n\u2022 Changed Line regulation and Load regulation parameters in Electrical Characteristics table............................................... 6\n\u2022 Changed IGND parameter test conditions in Electrical Characteristics table ........................................................................... 6\n\u2022 Changed ISHUTDOWN parameter test conditions in Electrical Characteristics table .................................................................. 6\n\u2022 Changed footnote 4 in Electrical Characteristics table........................................................................................................... 6\n\u2022 Changed second paragraph of Dropout Voltage section ..................................................................................................... 13\nChanges from Original (March 2012) to Revision A Page\n\u2022 Changed device status from Product Preview to Production Data ........................................................................................ 1\nCopyright \u00a9 2012\u20132015, Texas Instruments Incorporated Submit Documentation Feedback 3\nProduct Folder Links: TPS709"
+  },
+  {
+   "page": 3,
+   "text": "EN\nNC\nOUT\nGND\nIN\n1\n2\n3\n5\n4\nIN\nNC\nEN\n6\n5\n4\nOUT\nNC\nGND\n1\n2\n3\nGND\nEN\nNC\nGND\nIN\nOUT\n1\n2\n3\n5\n4\nOUT\nNC\nIN\nGND\nEN\n1\n2\n3\n5\n4\nTPS709\nSBVS186G \u2013 MARCH 2012 \u2013 REVISED NOVEMBER 2015 www.ti.com\n5 Pin Configuration and Functions\nTPS709: DBV Package TPS709B: DBV Package5-Pin SOT-23 5-Pin SOT-23Top View Top View\nTPS709A: DBV Package DRV Package5-Pin SOT-23 6-Pin WSONTop View Top View\nPin Functions\nPIN\nDRV DBV I/O DESCRIPTION\nNAME TPS709 TPS709 TPS709A TPS709B\nEnable pin. Drive this pin high to enable the device. Drive this pin low\nto put the device into low current shutdown. This pin can be leftEN 4 3 5 5 I floating to enable the device. The maximum voltage must remain\nbelow 6.5 V.\nGND 3 2 2 1 \u2014 Ground\nIN 6 1 3 2 I Unregulated input to the device\nNC 2, 5 4 4 4 \u2014 No internal connection\nRegulated output voltage. Connect a small 2.2-\u00b5F or greater ceramicOUT 1 5 1 3 O capacitor from this pin to ground to assure stability.\nThe thermal pad is electrically connected to the GND node. ConnectThermal pad \u2014 \u2014 \u2014 \u2014 this pad to the GND plane for improved thermal performance.\n4 Submit Documentation Feedback Copyright \u00a9 2012\u20132015, Texas Instruments Incorporated\nProduct Folder Links: TPS709"
+  },
+  {
+   "page": 4,
+   "text": "TPS709\nwww.ti.com SBVS186G \u2013 MARCH 2012 \u2013 REVISED NOVEMBER 2015\n6 Specifications\n6.1 Absolute Maximum Ratings\nspecified at TJ = \u201340\u00b0C to 125\u00b0C (unless otherwise noted); all voltages are with respect to GND (1)\nMIN MAX UNIT\nVIN \u20130.3 32\nVoltage VEN \u20130.3 7 V\nVOUT \u20130.3 7\nMaximum output current IOUT Internally limited\nOutput short-circuit duration Indefinite\nContinuous total power dissipation PDISS See Thermal Information\nOperating junction temperature, TJ \u201355 150 \u00b0C\nStorage temperature, Tstg \u201355 150 \u00b0C\n(1) Stresses beyond those listed under Absolute Maximum Ratings may cause permanent damage to the device. These are stress ratings\nonly, which do not imply functional operation of the device at these or any other conditions beyond those indicated under Recommended\nOperating Conditions. Exposure to absolute-maximum-rated conditions for extended periods may affect device reliability.\n6.2 ESD Ratings\nVALUE UNIT\nHuman body model (HBM), per ANSI/ESDA/JEDEC JS-001 (1) \u00b12000\nV(ESD) Electrostatic discharge V\nCharged device model (CDM), per JEDEC specification JESD22-C101 (2) \u00b1500\n(1) JEDEC document JEP155 states that 2-kV HBM allows safe manufacturing with a standard ESD control process.\n(2) JEDEC document JEP157 states that 500-V CDM allows safe manufacturing with a standard ESD control process.\n6.3 Recommended Operating Conditions\nover operating junction temperature range (unless otherwise noted)\nMIN NOM MAX UNIT\nVIN Input voltage 2.7 30 V\nVOUT Output voltage 1.2 6.5 V\nVEN Enable voltage 0 6.5 V\nTJ Operating junction temperature \u201340 125 \u00b0C\n6.4 Thermal Information\nTPS709\nTHERMAL METRIC (1) DBV DRV UNIT\n5 PINS 6 PINS\nR\u03b8JA Junction-to-ambient thermal resistance 212.1 73.1 \u00b0C/W\nR\u03b8JC(top) Junction-to-case (top) thermal resistance 78.5 97.0 \u00b0C/W\nR\u03b8JB Junction-to-board thermal resistance 39.5 42.6 \u00b0C/W\n\u03c8JT Junction-to-top characterization parameter 2.86 2.9 \u00b0C/W\n\u03c8JB Junction-to-board characterization parameter 38.7 42.9 \u00b0C/W\nR\u03b8JC(bot) Junction-to-case (bottom) thermal resistance N/A 12.8 \u00b0C/W\n(1) For more information about traditional and new thermal metrics, see the IC Package Thermal Metrics application report, SPRA953.\nCopyright \u00a9 2012\u20132015, Texas Instruments Incorporated Submit Documentation Feedback 5\nProduct Folder Links: TPS709"
+  },
+  {
+   "page": 5,
+   "text": "TPS709\nSBVS186G \u2013 MARCH 2012 \u2013 REVISED NOVEMBER 2015 www.ti.com\n6.5 Electrical Characteristics\nAt ambient temperature (TA) = \u201340\u00b0C to +85\u00b0C, VIN = VOUT(typ) + 1 V or 2.7 V (whichever is greater), IOUT = 1 mA, VEN = 2 V,\nand CIN = COUT = 2.2-\u03bcF ceramic, unless otherwise noted. Typical values are at TA = 25\u00b0C.\nPARAMETER TEST CONDITIONS MIN TYP MAX UNIT\nVIN Input voltage range 2.7 30 V\nVOUT Output voltage range 1.2 6.5 V\nVOUT < 3.3 V \u20132% 2%\nVOUT DC output accuracy\nVOUT \u2265 3.3 V \u20131% 1%\nLine regulation (VOUT(nom) + 1 V, 2.7 V) \u2264 VIN \u2264 30 V 3 10\n\u0394VOUT mVVIN = VOUT(typ) + 1.5 V or 3 V (whichever isLoad regulation 20 50greater), 100 \u00b5A \u2264 IOUT \u2264 150 mA\nTPS70933, IOUT = 50 mA 295 650\nTPS70933, IOUT = 150 mA 960 1400\nTPS70950, IOUT = 50 mA 245 500\nVDO Dropout voltage (1) (2) mV\nTPS70950, IOUT = 150 mA 690 1200\nTPS70965, IOUT = 50 mA 180 500\nTPS70965, IOUT = 150 mA 460 1000\nI(CL) Output current limit (3) VOUT = 0.9 \u00d7 VOUT(nom) 200 320 500 mA\nIOUT = 0 mA, VOUT \u2264 3.3 V 1.3 2.05\nIGND Ground pin current IOUT = 0 mA, VOUT > 3.3 V 1.4 2.25 \u00b5A\nIOUT = 150 mA 350\nISHUTDOWN Shutdown current VEN \u2264 0.4 V, VIN = 2.7 V 150 nA\nf = 10 Hz 80\nPSRR Power-supply rejection ratio f = 100 Hz 62 dB\nf = 1 kHz 52\nBW = 10 Hz to 100 kHz, IOUT = 10 mA,Vn Output noise voltage 190 \u03bcVRMSVIN = 2.7 V, VOUT = 1.2 V\nVOUT(nom) \u2264 3.3 V 200 600\ntSTR Start-up time (4) \u00b5s\nVOUT(nom) > 3.3 V 500 1500\nEnable pin high (enabled) 0.9\nVEN(HI) V\nEnable pin high (disabled) 0 0.4\nIEN EN pin current EN = 1.0 V, VIN = 5.5 V 300 nA\nReverse current VOUT = 3 V, VIN = VEN = 0 V 10(flowing out of IN pin)\nI(REV) nA\nReverse current VOUT = 3 V, VIN = VEN = 0 V 100(flowing into OUT pin)\nShutdown, temperature increasing 158Thermal shutdowntSD \u00b0Ctemperature Reset, temperature decreasing 140\n(1) VDO is measured with VIN = 0.98 \u00d7 VOUT(nom).\n(2) Dropout is only valid when VOUT \u2265 2.8 V because of the minimum input voltage limits.\n(3) Measured with VIN = VOUT + 3 V for VOUT \u2264 2.5 V. Measured with VIN = VOUT + 2.5 V for VOUT > 2.5 V.\n(4) Startup time = time from EN assertion to 0.95 \u00d7 VOUT(nom) and load = 47 \u03a9.\n6 Submit Documentation Feedback Copyright \u00a9 2012\u20132015, Texas Instruments Incorporated\nProduct Folder Links: TPS709"
+  },
+  {
+   "page": 6,
+   "first_line": "3.275",
+   "chars": 1676
+  },
+  {
+   "page": 7,
+   "first_line": "200",
+   "chars": 1671
+  },
+  {
+   "page": 8,
+   "text": "0\n0.1\n0.2\n0.3\n0.4\n0 5 10 15 20 25 30 35\nInput Voltage (V)\nGround Pin Current (\u00b5A)\nTA = \u221240\u00b0C\nTA = +25\u00b0C\nTA = +85\u00b0C\nShutdown Current\nTPS70912\nG016 \n0\n20\n40\n60\n80\n100\n10 100 1k 10k 100k 1M 10M\nFrequency (Hz)\nPSRR (dB)\nVOUT = 2.8 V\nVIN = 3.8 V\nCOUT = 2.2 \u00b5F\nG017 \n0.5\n0.75\n1\n1.25\n1.5\n1.75\n2\n2.25\n2.5\n0 5 10 15 20 25 30 35\nInput Voltage (V)\nGround Pin Current (\u00b5A) TA = \u221240\u00b0C\nTA = +25\u00b0C\nTA = +85\u00b0C\nTPS70933\nEN = open\nG035 \n0\n100\n200\n300\n400\n500\n600\n0 20 40 60 80 100 120 140 160\nOutput Current (mA)\nGround Pin Current (\u00b5A)\nTA = \u221240\u00b0C\nTA = +25\u00b0C\nTA = +85\u00b0C\nTPS70912\nG015 \n300\n350\n400\n450\n500\n8 8.5 9 9.5 10 10.5 11 11.5 12\nInput Voltage (V)\nCurrent Limit (mA)\nTJ = \u221240\u00b0C\nTJ = +25\u00b0C\nTJ = +85\u00b0C\nTJ = +125\u00b0C\nTPS70965\nG013 \n0.5\n0.8\n1\n1.2\n1.5\n1.8\n2\n0 5 10 15 20 25 30 35\nInput Voltage (V)\nGround Pin Current (\u00b5A) TA = \u221240\u00b0C\nTA = +25\u00b0C\nTA = +85\u00b0CTPS70912\nG014 \nTPS709\nwww.ti.com SBVS186G \u2013 MARCH 2012 \u2013 REVISED NOVEMBER 2015\nTypical Characteristics (continued)\nOver operating temperature range (TJ = \u201340\u00b0C to 125\u00b0C), IOUT = 10 mA, VEN = 2 V, COUT = 2.2 \u03bcF, and VIN = VOUT(typ) + 1 V or\n2.7 V (whichever is greater), unless otherwise noted. Typical values are at TJ = 25\u00b0C.\nFigure 13. 6.5-V Current Limit vs VIN and Temperature Figure 14. GND Current vs VIN and Temperature\nFigure 15. GND Current vs VIN and Temperature Figure 16. GND Current vs IOUT and Temperature\nFigure 17. Shutdown Current vs VIN and Temperature Figure 18. Power-Supply Rejection Ratio vs Frequency\nCopyright \u00a9 2012\u20132015, Texas Instruments Incorporated Submit Documentation Feedback 9\nProduct Folder Links: TPS709"
+  },
+  {
+   "page": 9,
+   "first_line": "Channel 4",
+   "chars": 1392
+  },
+  {
+   "page": 10,
+   "first_line": "Channel 4",
+   "chars": 1488
+  },
+  {
+   "page": 11,
+   "first_line": "Channel 2",
+   "chars": 1301
+  },
+  {
+   "page": 12,
+   "text": "Thermal\nShutdown\nCurrent\nLimit\nBandgap\nIN\nEN\nOUT\nLogic\nGND\nDevice\nTPS709\nwww.ti.com SBVS186G \u2013 MARCH 2012 \u2013 REVISED NOVEMBER 2015\n7 Detailed Description\n7.1 Overview\nThe TPS709 series of devices are ultralow quiescent current, low-dropout (LDO) linear regulators. The TPS709\noffers reverse current protection to block any discharge current from the output into the input. The TPS709 also\nfeatures current limit and thermal shutdown for reliable operation.\n7.2 Functional Block Diagram\n7.3 Feature Description\n7.3.1 Internal Current Limit\nThe TPS709 internal current limit helps protect the regulator during fault conditions. During current limit, the\noutput sources a fixed amount of current that is largely independent of output voltage. In such a case, the output\nvoltage is not regulated, and can be measured as (VOUT = ILIMIT \u00d7 RLOAD). The PMOS pass transistor dissipates\n[(VIN \u2013 VOUT) \u00d7 ILIMIT] until a thermal shutdown is triggered and the device turns off. When cool, the device is\nturned on by the internal thermal shutdown circuit. If the fault condition continues, the device cycles between\ncurrent limit and thermal shutdown; see the Thermal Protection section for more details.\nThe TPS709 is characterized over the recommended operating output current range up to 150 mA. The internal\ncurrent limit begins to limit the output current at a minimum of 200 mA of output current. The TPS709 continues\nto operate for output currents between 150 mA and 200 mA but some data sheet parameters may not be met.\n7.3.2 Dropout Voltage\nThe TPS709 use a PMOS pass transistor to achieve low dropout voltage. When (VIN \u2013 VOUT) is less than the\ndropout voltage (VDO), the PMOS pass device is in the linear region of operation and the input-to-output\nresistance is the RDS(ON) of the PMOS pass element. VDO approximately scales with the output current because\nthe PMOS device functions like a resistor in dropout.\nThe ground pin current of many linear voltage regulators increases substantially when the device is operated in\ndropout. This increase in ground pin current while operating in dropout can be several orders of magnitude larger\nthan when the device is not in dropout. The TPS709 employs a special control loop that limits the increase in\nground pin current while operating in dropout. This functionality allows for the most efficient operation while in\ndropout conditions that can greatly increase battery run times.\nCopyright \u00a9 2012\u20132015, Texas Instruments Incorporated Submit Documentation Feedback 13\nProduct Folder Links: TPS709"
+  },
+  {
+   "page": 13,
+   "text": "TPS709\nSBVS186G \u2013 MARCH 2012 \u2013 REVISED NOVEMBER 2015 www.ti.com\nFeature Description (continued)\n7.3.3 Undervoltage Lockout (UVLO)\nThe TPS709 uses an undervoltage lockout (UVLO) circuit to keep the output shut off until the internal circuitry\noperates properly.\n7.3.4 Reverse-Current Protection\nThe TPS709 has integrated reverse-current protection. Reverse-current protection prevents the flow of current\nfrom the OUT pin to the IN pin when output voltage is higher than input voltage. The reverse-current protection\ncircuitry places the power path in high impedance when the output voltage is higher than the input voltage. This\nsetting reduces leakage current from the output to the input to 10 nA, typical. The reverse current protection is\nalways active regardless of the enable pin logic state or if the OUT pin voltage is greater than 1.8 V. Reverse\ncurrent can flow if the output voltage is less than 1.8 V and if input voltage is less than the output voltage.\nIf voltage is applied to the input pin, then the maximum voltage that can be applied to the OUT pin is the lower of\nthree times the nominal output voltage or 6.5 V. For example, if the 1.2-V output voltage version is used, then the\nmaximum reverse bias voltage that can be applied to the OUT pin is 3.6 V. If the 5.0-V output voltage version is\nused, then the maximum reverse bias voltage that can be applied to the OUT pin is 6.5 V.\n7.4 Device Functional Modes\nThe TPS709 has the following functional modes:\n1. Enabled: When the enable pin (EN) goes above 0.9 V, the device is enabled. EN is pulled high by a 300-nA\ncurrent source; therefore, EN can be left floating to enable the device. Do not connect EN to VIN. The EN pin\nis clamped by a 6.5-V Zener diode. Do not exceed the 7-V absolute maximum rating on the enable pin or\nexcessive current flowing into the Zener clamp will destroy the device.\n2. Disabled: When EN goes below 0.4 V, the device is disabled. During this time, OUT is high impedance and\nthe current into IN (I(SHUTDOWN)) is typically 150 nA.\n14 Submit Documentation Feedback Copyright \u00a9 2012\u20132015, Texas Instruments Incorporated\nProduct Folder Links: TPS709"
+  },
+  {
+   "page": 14,
+   "text": "TPS70933\nEN\nIN OUTVIN VOUT\n1 F/c109 2.2 F/c109\nGND\nNC\nTPS709\nwww.ti.com SBVS186G \u2013 MARCH 2012 \u2013 REVISED NOVEMBER 2015\n8 Application and Implementation\nNOTE\nInformation in the following applications sections is not part of the TI component\nspecification, and TI does not warrant its accuracy or completeness. TI\u2019s customers are\nresponsible for determining suitability of components for their purposes. Customers should\nvalidate and test their design implementation to confirm system functionality.\n8.1 Application Information\nThe TPS709 is a series of devices that belong to a new family of next-generation voltage regulators. These\ndevices consume low quiescent current and deliver excellent line and load transient performance. This\nperformance, combined with low noise and very good PSRR with little (VIN \u2013 VOUT) headroom, makes these\ndevices ideal for RF portable applications, current limit, and thermal protection. The TPS709 is specified from\n\u201340\u00b0C to +125\u00b0C.\n8.1.1 Input and Output Capacitor\nThe TPS709 devices are stable with output capacitors with an effective capacitance of 2.0 \u03bcF or greater for\noutput voltages below 1.5 V. For output voltages equal or greater than 1.5 V, the minimum effective capacitance\nfor stability is 1.5 \u00b5F. The maximum capacitance for stability is 47 \u00b5F. The equivalent series resistance (ESR) of\nthe output capacitor must be between 0 \u03a9 and 0.2 \u03a9 for stability.\nThe effective capacitance is the minimum capacitance value of a capacitor after taking into account variations\nresulting from tolerances, temperature, and dc bias effects. X5R- and X7R-type ceramic capacitors are\nrecommended because these capacitors have minimal variation in value and ESR over temperature.\nAlthough an input capacitor is not required for stability, good analog design practice is to connect a 0.1-\u00b5F to\n2.2-\u00b5F capacitor from IN to GND. This capacitor counteracts reactive input sources and improves transient\nresponse, input ripple, and PSRR. An input capacitor is necessary if line transients greater than 10 V in\nmagnitude are anticipated.\n8.1.2 Transient Response\nAs with any regulator, increasing the output capacitor size reduces over- and undershoot magnitude, but\nincreases transient response duration.\n8.2 Typical Application\nFigure 36. Wide Input, 3.3-V, Low-IQ Rail\n8.2.1 Design Requirements\nTable 1 summarizes the design requirements for Figure 36.\nTable 1. Design Requirements for a Wide Input, 3.3-V, Low-IQ Rail Application\nPARAMETER DESIGN SPECIFICATION\nVIN 5 V to 20 V\nVOUT 3.3 V\nI(IN) (no load) < 5 \u00b5A\nIOUT (max) 150 mA\nCopyright \u00a9 2012\u20132015, Texas Instruments Incorporated Submit Documentation Feedback 15\nProduct Folder Links: TPS709"
+  },
+  {
+   "page": 15,
+   "text": "Channel 4\n(50 mA / div)\nChannel 2\n(200 mV / div)\nTime (500 s / div)/c109\nChannel 2 = V\nChannel 4 = I\nV = 4.3 V\nOUT\nOUT\nIN\nG027\nChannel 2\n(1 V / div)\nChannel 1\n(500 mV / div)\nTime (50 s / div)/c109\nG032\nChannel 1 = EN\n2 = V\nV = 4.3 V\nC = 2.2 F\nTPS70933\nChannel OUT\nIN\nOUT /c109\nTPS709\nSBVS186G \u2013 MARCH 2012 \u2013 REVISED NOVEMBER 2015 www.ti.com\n8.2.2 Detailed Design Procedure\nSelect a 2.2-\u00b5F, 10-V X7R output capacitor to satisfy the minimum output capacitance requirement with a 3.3-V\ndc bias.\nSelect a 1.0-\u00b5F, 25-V X7R input capacitor to provide input noise filtering and eliminate high-frequency voltage\ntransients.\n8.2.3 Application Curves\nFigure 37. TPS70933 Load Transient (50 mA to 150 mA) Figure 38. Power-Up with Enable\n9 Power Supply Recommendations\nThis device is designed to operate with an input supply range of 2.7 V to 30 V. If the input supply is noisy,\nadditional input capacitors with low ESR can help improve output noise performance.\n9.1 Power Dissipation\nThe ability to remove heat from the die is different for each package type, presenting different considerations in\nthe printed circuit board (PCB) layout. The PCB area around the device that is free of other components moves\nthe heat from the device to ambient air. Performance data for JEDEC low and high-K boards are given in the\nThermal Information table. Using heavier copper increases the effectiveness in removing heat from the device.\nThe addition of plated through-holes to heat-dissipating layers also improves the heatsink effectiveness.\nPower dissipation depends on input voltage and load conditions. Power dissipation (PDISS) is equal to the product\nof the output current and the voltage drop across the output pass element, as shown in Equation 1:\nPDISS = (VIN \u2013 VOUT) \u00d7 IOUT (1)\n16 Submit Documentation Feedback Copyright \u00a9 2012\u20132015, Texas Instruments Incorporated\nProduct Folder Links: TPS709"
+  },
+  {
+   "page": 16,
+   "text": "    \n  \nCOUT\nVOUTVIN\nGND PLANE\nCIN\nRepresents via used for \napplication specific connections\n1\n2\n3 4\n5\nTPS709\nwww.ti.com SBVS186G \u2013 MARCH 2012 \u2013 REVISED NOVEMBER 2015\n10 Layout\n10.1 Layout Guidelines\nPlace input and output capacitors as close to the device pins as possible. To improve ac performance (such as\nPSRR, output noise, and transient response), TI recommends that the board be designed with separate ground\nplanes for VIN and VOUT, with the ground plane connected only at the GND pin of the device. In addition, the\nground connection for the output capacitor must be connected directly to the device GND pin.\n10.1.1 Thermal Protection\nThermal protection disables the output when the junction temperature rises to approximately 165\u00b0C, allowing the\ndevice to cool. When the junction temperature cools to approximately 145\u00b0C, the output circuitry is again\nenabled. Depending on power dissipation, thermal resistance, and ambient temperature, the thermal protection\ncircuit can cycle on and off. This cycling limits the dissipation of the regulator, protecting it from damage as a\nresult of overheating.\nAny tendency to activate the thermal protection circuit indicates excessive power dissipation or an inadequate\nheatsink. For reliable operation, limit junction temperature to 125\u00b0C, maximum. To estimate the margin of safety\nin a complete design (including heatsink), increase the ambient temperature until the thermal protection is\ntriggered; use worst-case loads and signal conditions. For good reliability, thermal protection must trigger at least\n35\u00b0C above the maximum expected ambient condition of the particular application. This configuration produces a\nworst-case junction temperature of 125\u00b0C at the highest expected ambient temperature and worst-case load.\nThe TPS709 internal protection circuitry is designed to protect against overload conditions. This circuitry is not\nintended to replace proper heatsinking. Continuously running the TPS709 into thermal shutdown degrades\ndevice reliability.\n10.2 Layout Example\nFigure 39. Layout Example for DBV Package\nCopyright \u00a9 2012\u20132015, Texas Instruments Incorporated Submit Documentation Feedback 17\nProduct Folder Links: TPS709"
+  },
+  {
+   "page": 17,
+   "first_line": "TPS709",
+   "chars": 2121
+  },
+  {
+   "page": 18,
+   "first_line": "TPS709",
+   "chars": 1333
+  },
+  {
+   "page": 19,
+   "text": "PACKAGE OPTION ADDENDUM\nwww.ti.com 1-Jul-2017\nAddendum-Page 1\nPACKAGING INFORMATION\nOrderable Device Status\n(1)\nPackage Type Package\nDrawing\nPins Package\nQty\nEco Plan\n(2)\nLead/Ball Finish\n(6)\nMSL Peak Temp\n(3)\nOp Temp (\u00b0C) Device Marking\n(4/5)\nSamples\nTPS70912DBVR ACTIVE SOT-23 DBV 5 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SCX\nTPS70912DBVT ACTIVE SOT-23 DBV 5 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SCX\nTPS70912DRVR ACTIVE WSON DRV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SCX\nTPS70912DRVT ACTIVE WSON DRV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SCX\nTPS709135DBVR ACTIVE SOT-23 DBV 5 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SCY\nTPS709135DBVT ACTIVE SOT-23 DBV 5 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SCY\nTPS70915DBVR ACTIVE SOT-23 DBV 5 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SIM\nTPS70915DBVT ACTIVE SOT-23 DBV 5 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SIM\nTPS70915DRVR ACTIVE WSON DRV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SIM\nTPS70915DRVT ACTIVE WSON DRV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SIM\nTPS70916DBVR ACTIVE SOT-23 DBV 5 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SCZ\nTPS70916DBVT ACTIVE SOT-23 DBV 5 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SCZ\nTPS70918DBVR ACTIVE SOT-23 DBV 5 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDA\nTPS70918DBVT ACTIVE SOT-23 DBV 5 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDA\nTPS70918DRVR ACTIVE WSON DRV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDA\nTPS70918DRVT ACTIVE WSON DRV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDA\nTPS70919DBVR ACTIVE SOT-23 DBV 5 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDB\n"
+  },
+  {
+   "page": 20,
+   "text": "PACKAGE OPTION ADDENDUM\nwww.ti.com 1-Jul-2017\nAddendum-Page 2\nOrderable Device Status\n(1)\nPackage Type Package\nDrawing\nPins Package\nQty\nEco Plan\n(2)\nLead/Ball Finish\n(6)\nMSL Peak Temp\n(3)\nOp Temp (\u00b0C) Device Marking\n(4/5)\nSamples\nTPS70919DBVT ACTIVE SOT-23 DBV 5 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDB\nTPS70925DBVR ACTIVE SOT-23 DBV 5 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDC\nTPS70925DBVT ACTIVE SOT-23 DBV 5 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDC\nTPS70925DRVR ACTIVE WSON DRV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDC\nTPS70925DRVT ACTIVE WSON DRV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDC\nTPS70927DBVR ACTIVE SOT-23 DBV 5 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDD\nTPS70927DBVT ACTIVE SOT-23 DBV 5 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDD\nTPS70928DBVR ACTIVE SOT-23 DBV 5 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDE\nTPS70928DBVT ACTIVE SOT-23 DBV 5 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDE\nTPS70930DBVR ACTIVE SOT-23 DBV 5 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDF\nTPS70930DBVT ACTIVE SOT-23 DBV 5 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDF\nTPS70930DRVR ACTIVE WSON DRV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDF\nTPS70930DRVT ACTIVE WSON DRV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDF\nTPS70933DBVR ACTIVE SOT-23 DBV 5 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDG\nTPS70933DBVT ACTIVE SOT-23 DBV 5 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDG\nTPS70933DRVR ACTIVE WSON DRV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDG\nTPS70933DRVT ACTIVE WSON DRV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDG\nTPS70936DBVR ACTIVE SOT-23 DBV 5 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SEJ\n"
+  },
+  {
+   "page": 21,
+   "text": "PACKAGE OPTION ADDENDUM\nwww.ti.com 1-Jul-2017\nAddendum-Page 3\nOrderable Device Status\n(1)\nPackage Type Package\nDrawing\nPins Package\nQty\nEco Plan\n(2)\nLead/Ball Finish\n(6)\nMSL Peak Temp\n(3)\nOp Temp (\u00b0C) Device Marking\n(4/5)\nSamples\nTPS70936DBVT ACTIVE SOT-23 DBV 5 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SEJ\nTPS70938DBVR ACTIVE SOT-23 DBV 5 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SIC\nTPS70938DBVT ACTIVE SOT-23 DBV 5 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SIC\nTPS70939DBVR ACTIVE SOT-23 DBV 5 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SID\nTPS70939DBVT ACTIVE SOT-23 DBV 5 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SID\nTPS70950DBVR ACTIVE SOT-23 DBV 5 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDH\nTPS70950DBVT ACTIVE SOT-23 DBV 5 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDH\nTPS70950DRVR ACTIVE WSON DRV 6 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDH\nTPS70950DRVT ACTIVE WSON DRV 6 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SDH\nTPS70960DBVR ACTIVE SOT-23 DBV 5 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SIT\nTPS70960DBVT ACTIVE SOT-23 DBV 5 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 SIT\nTPS70960DRVR PREVIEW WSON DRV 6 3000 TBD Call TI Call TI -40 to 125\nTPS70960DRVT PREVIEW WSON DRV 6 250 TBD Call TI Call TI -40 to 125\nTPS709A30DBVR ACTIVE SOT-23 DBV 5 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 11RF\nTPS709A30DBVT ACTIVE SOT-23 DBV 5 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 11RF\nTPS709A33DBVR ACTIVE SOT-23 DBV 5 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 11SF\nTPS709A33DBVT ACTIVE SOT-23 DBV 5 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 11SF\nTPS709B33DBVR ACTIVE SOT-23 DBV 5 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 13C7\nTPS709B33DBVT ACTIVE SOT-23 DBV 5 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 13C7\n"
+  },
+  {
+   "page": 22,
+   "text": "PACKAGE OPTION ADDENDUM\nwww.ti.com 1-Jul-2017\nAddendum-Page 4\nOrderable Device Status\n(1)\nPackage Type Package\nDrawing\nPins Package\nQty\nEco Plan\n(2)\nLead/Ball Finish\n(6)\nMSL Peak Temp\n(3)\nOp Temp (\u00b0C) Device Marking\n(4/5)\nSamples\nTPS709B50DBVR ACTIVE SOT-23 DBV 5 3000 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 13D7\nTPS709B50DBVT ACTIVE SOT-23 DBV 5 250 Green (RoHS\n& no Sb/Br)\nCU NIPDAU Level-1-260C-UNLIM -40 to 125 13D7\n \n(1) The marketing status values are defined as follows:\nACTIVE: Product device recommended for new designs.\nLIFEBUY: TI has announced that the device will be discontinued, and a lifetime-buy period is in effect.\nNRND: Not recommended for new designs. Device is in production to support existing customers, but TI does not recommend using this part in a new design.\nPREVIEW: Device has been announced but is not in production. Samples may or may not be available.\nOBSOLETE: TI has discontinued the production of the device.\n \n(2) RoHS:  TI defines \"RoHS\" to mean semiconductor products that are compliant with the current EU RoHS requirements for all 10 RoHS substances, including the requirement that RoHS substance\ndo not exceed 0.1% by weight in homogeneous materials. Where designed to be soldered at high temperatures, \"RoHS\" products are suitable for use in specified lead-free processes. TI may\nreference these types of products as \"Pb-Free\".\nRoHS Exempt: TI defines \"RoHS Exempt\" to mean products that contain lead but are compliant with EU RoHS pursuant to a specific EU RoHS exemption.\nGreen: TI defines \"Green\" to mean the content of Chlorine (Cl) and Bromine (Br) based flame retardants meet JS709B low halogen requirements of <=1000ppm threshold. Antimony trioxide based\nflame retardants must also meet the <=1000ppm threshold requirement.\n \n(3) MSL, Peak Temp. - The Moisture Sensitivity Level rating according to the JEDEC industry standard classifications, and peak solder temperature.\n \n(4) There may be additional marking, which relates to the logo, the lot trace code information, or the environmental category on the device.\n \n(5) Multiple Device Markings will be inside parentheses. Only one Device Marking contained in parentheses and separated by a \"~\" will appear on a device. If a line is indented then it is a continuation\nof the previous line and the two combined represent the entire Device Marking for that device.\n \n(6) Lead/Ball Finish - Orderable Devices may have multiple material finish options. Finish options are separated by a vertical ruled line. Lead/Ball Finish values may wrap to two lines if the finish\nvalue exceeds the maximum column width.\n \nImportant Information and Disclaimer:The information provided on this page represents TI's knowledge and belief as of the date that it is provided. TI bases its knowledge and belief on information\nprovided by third parties, and makes no representation or warranty as to the accuracy of such information. Efforts are underway to better integrate information from third parties. TI has taken and\ncontinues to take reasonable steps to provide representative and accurate information but may not have conducted destructive testing or chemical analysis on incoming materials and chemicals.\nTI and TI suppliers consider certain information to be proprietary, and thus CAS numbers and other limited information may not be available for release.\n \nIn no event shall TI's liability arising out of such information exceed the total purchase price of the TI part(s) at issue in this document sold by TI to Customer on an annual basis.\n \n OTHER QUALIFIED VERSIONS OF TPS709 :"
+  },
+  {
+   "page": 23,
+   "first_line": "PACKAGE OPTION ADDENDUM",
+   "chars": 227
+  },
+  {
+   "page": 24,
+   "text": "TAPE AND REEL INFORMATION\n*All dimensions are nominal\nDevice Package\nType\nPackage\nDrawing\nPins SPQ Reel\nDiameter\n(mm)\nReel\nWidth\nW1 (mm)\nA0\n(mm)\nB0\n(mm)\nK0\n(mm)\nP1\n(mm)\nW\n(mm)\nPin1\nQuadrant\nTPS70912DBVR SOT-23 DBV 5 3000 178.0 9.0 3.3 3.2 1.4 4.0 8.0 Q3\nTPS70912DBVT SOT-23 DBV 5 250 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70912DRVR WSON DRV 6 3000 180.0 8.4 2.3 2.3 1.15 4.0 8.0 Q2\nTPS70912DRVT WSON DRV 6 250 180.0 8.4 2.3 2.3 1.15 4.0 8.0 Q2\nTPS709135DBVR SOT-23 DBV 5 3000 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS709135DBVT SOT-23 DBV 5 250 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70915DBVR SOT-23 DBV 5 3000 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70915DBVT SOT-23 DBV 5 250 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70915DRVR WSON DRV 6 3000 180.0 8.4 2.3 2.3 1.15 4.0 8.0 Q2\nTPS70915DRVR WSON DRV 6 3000 179.0 8.4 2.2 2.2 1.2 4.0 8.0 Q2\nTPS70915DRVT WSON DRV 6 250 180.0 8.4 2.3 2.3 1.15 4.0 8.0 Q2\nTPS70915DRVT WSON DRV 6 250 179.0 8.4 2.2 2.2 1.2 4.0 8.0 Q2\nTPS70916DBVR SOT-23 DBV 5 3000 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70916DBVT SOT-23 DBV 5 250 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70918DBVR SOT-23 DBV 5 3000 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70918DBVT SOT-23 DBV 5 250 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70918DRVR WSON DRV 6 3000 179.0 8.4 2.2 2.2 1.2 4.0 8.0 Q2\nTPS70918DRVT WSON DRV 6 250 179.0 8.4 2.2 2.2 1.2 4.0 8.0 Q2\nPACKAGE MATERIALS INFORMATION\nwww.ti.com 3-Aug-2017\nPack Materials-Page 1"
+  },
+  {
+   "page": 25,
+   "text": "Device Package\nType\nPackage\nDrawing\nPins SPQ Reel\nDiameter\n(mm)\nReel\nWidth\nW1 (mm)\nA0\n(mm)\nB0\n(mm)\nK0\n(mm)\nP1\n(mm)\nW\n(mm)\nPin1\nQuadrant\nTPS70919DBVR SOT-23 DBV 5 3000 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70919DBVT SOT-23 DBV 5 250 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70925DBVR SOT-23 DBV 5 3000 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70925DBVT SOT-23 DBV 5 250 178.0 9.0 3.3 3.2 1.4 4.0 8.0 Q3\nTPS70925DRVR WSON DRV 6 3000 180.0 8.4 2.3 2.3 1.15 4.0 8.0 Q2\nTPS70925DRVT WSON DRV 6 250 180.0 8.4 2.3 2.3 1.15 4.0 8.0 Q2\nTPS70927DBVR SOT-23 DBV 5 3000 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70927DBVT SOT-23 DBV 5 250 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70928DBVR SOT-23 DBV 5 3000 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70928DBVT SOT-23 DBV 5 250 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70930DBVR SOT-23 DBV 5 3000 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70930DBVT SOT-23 DBV 5 250 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70930DRVR WSON DRV 6 3000 180.0 8.4 2.3 2.3 1.15 4.0 8.0 Q2\nTPS70930DRVT WSON DRV 6 250 180.0 8.4 2.3 2.3 1.15 4.0 8.0 Q2\nTPS70933DBVR SOT-23 DBV 5 3000 178.0 9.0 3.3 3.2 1.4 4.0 8.0 Q3\nTPS70933DBVT SOT-23 DBV 5 250 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70933DRVR WSON DRV 6 3000 180.0 8.4 2.3 2.3 1.15 4.0 8.0 Q2\nTPS70933DRVT WSON DRV 6 250 180.0 8.4 2.3 2.3 1.15 4.0 8.0 Q2\nTPS70936DBVR SOT-23 DBV 5 3000 178.0 9.0 3.3 3.2 1.4 4.0 8.0 Q3\nTPS70936DBVT SOT-23 DBV 5 250 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70938DBVR SOT-23 DBV 5 3000 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70938DBVT SOT-23 DBV 5 250 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70939DBVR SOT-23 DBV 5 3000 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70939DBVT SOT-23 DBV 5 250 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70950DBVR SOT-23 DBV 5 3000 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70950DBVT SOT-23 DBV 5 250 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70950DRVR WSON DRV 6 3000 179.0 8.4 2.2 2.2 1.2 4.0 8.0 Q2\nTPS70950DRVT WSON DRV 6 250 179.0 8.4 2.2 2.2 1.2 4.0 8.0 Q2\nTPS70960DBVR SOT-23 DBV 5 3000 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS70960DBVT SOT-23 DBV 5 250 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS709A30DBVR SOT-23 DBV 5 3000 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS709A30DBVT SOT-23 DBV 5 250 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS709A33DBVR SOT-23 DBV 5 3000 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS709A33DBVT SOT-23 DBV 5 250 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS709B33DBVR SOT-23 DBV 5 3000 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS709B33DBVT SOT-23 DBV 5 250 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS709B50DBVR SOT-23 DBV 5 3000 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nTPS709B50DBVT SOT-23 DBV 5 250 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nPACKAGE MATERIALS INFORMATION\nwww.ti.com 3-Aug-2017\nPack Materials-Page 2"
+  },
+  {
+   "page": 26,
+   "text": "*All dimensions are nominal\nDevice Package Type Package Drawing Pins SPQ Length (mm) Width (mm) Height (mm)\nTPS70912DBVR SOT-23 DBV 5 3000 180.0 180.0 18.0\nTPS70912DBVT SOT-23 DBV 5 250 180.0 180.0 18.0\nTPS70912DRVR WSON DRV 6 3000 210.0 185.0 35.0\nTPS70912DRVT WSON DRV 6 250 210.0 185.0 35.0\nTPS709135DBVR SOT-23 DBV 5 3000 180.0 180.0 18.0\nTPS709135DBVT SOT-23 DBV 5 250 180.0 180.0 18.0\nTPS70915DBVR SOT-23 DBV 5 3000 180.0 180.0 18.0\nTPS70915DBVT SOT-23 DBV 5 250 180.0 180.0 18.0\nTPS70915DRVR WSON DRV 6 3000 210.0 185.0 35.0\nTPS70915DRVR WSON DRV 6 3000 203.0 203.0 35.0\nTPS70915DRVT WSON DRV 6 250 210.0 185.0 35.0\nTPS70915DRVT WSON DRV 6 250 203.0 203.0 35.0\nTPS70916DBVR SOT-23 DBV 5 3000 180.0 180.0 18.0\nTPS70916DBVT SOT-23 DBV 5 250 180.0 180.0 18.0\nTPS70918DBVR SOT-23 DBV 5 3000 180.0 180.0 18.0\nTPS70918DBVT SOT-23 DBV 5 250 180.0 180.0 18.0\nTPS70918DRVR WSON DRV 6 3000 203.0 203.0 35.0\nTPS70918DRVT WSON DRV 6 250 203.0 203.0 35.0\nTPS70919DBVR SOT-23 DBV 5 3000 180.0 180.0 18.0\nTPS70919DBVT SOT-23 DBV 5 250 180.0 180.0 18.0\nPACKAGE MATERIALS INFORMATION\nwww.ti.com 3-Aug-2017\nPack Materials-Page 3"
+  },
+  {
+   "page": 27,
+   "text": "Device Package Type Package Drawing Pins SPQ Length (mm) Width (mm) Height (mm)\nTPS70925DBVR SOT-23 DBV 5 3000 180.0 180.0 18.0\nTPS70925DBVT SOT-23 DBV 5 250 180.0 180.0 18.0\nTPS70925DRVR WSON DRV 6 3000 210.0 185.0 35.0\nTPS70925DRVT WSON DRV 6 250 210.0 185.0 35.0\nTPS70927DBVR SOT-23 DBV 5 3000 180.0 180.0 18.0\nTPS70927DBVT SOT-23 DBV 5 250 180.0 180.0 18.0\nTPS70928DBVR SOT-23 DBV 5 3000 180.0 180.0 18.0\nTPS70928DBVT SOT-23 DBV 5 250 180.0 180.0 18.0\nTPS70930DBVR SOT-23 DBV 5 3000 180.0 180.0 18.0\nTPS70930DBVT SOT-23 DBV 5 250 180.0 180.0 18.0\nTPS70930DRVR WSON DRV 6 3000 210.0 185.0 35.0\nTPS70930DRVT WSON DRV 6 250 210.0 185.0 35.0\nTPS70933DBVR SOT-23 DBV 5 3000 180.0 180.0 18.0\nTPS70933DBVT SOT-23 DBV 5 250 180.0 180.0 18.0\nTPS70933DRVR WSON DRV 6 3000 210.0 185.0 35.0\nTPS70933DRVT WSON DRV 6 250 210.0 185.0 35.0\nTPS70936DBVR SOT-23 DBV 5 3000 180.0 180.0 18.0\nTPS70936DBVT SOT-23 DBV 5 250 180.0 180.0 18.0\nTPS70938DBVR SOT-23 DBV 5 3000 180.0 180.0 18.0\nTPS70938DBVT SOT-23 DBV 5 250 180.0 180.0 18.0\nTPS70939DBVR SOT-23 DBV 5 3000 180.0 180.0 18.0\nTPS70939DBVT SOT-23 DBV 5 250 180.0 180.0 18.0\nTPS70950DBVR SOT-23 DBV 5 3000 180.0 180.0 18.0\nTPS70950DBVT SOT-23 DBV 5 250 180.0 180.0 18.0\nTPS70950DRVR WSON DRV 6 3000 203.0 203.0 35.0\nTPS70950DRVT WSON DRV 6 250 203.0 203.0 35.0\nTPS70960DBVR SOT-23 DBV 5 3000 180.0 180.0 18.0\nTPS70960DBVT SOT-23 DBV 5 250 180.0 180.0 18.0\nTPS709A30DBVR SOT-23 DBV 5 3000 180.0 180.0 18.0\nTPS709A30DBVT SOT-23 DBV 5 250 180.0 180.0 18.0\nTPS709A33DBVR SOT-23 DBV 5 3000 180.0 180.0 18.0\nTPS709A33DBVT SOT-23 DBV 5 250 180.0 180.0 18.0\nTPS709B33DBVR SOT-23 DBV 5 3000 180.0 180.0 18.0\nTPS709B33DBVT SOT-23 DBV 5 250 180.0 180.0 18.0\nTPS709B50DBVR SOT-23 DBV 5 3000 180.0 180.0 18.0\nTPS709B50DBVT SOT-23 DBV 5 250 180.0 180.0 18.0\nPACKAGE MATERIALS INFORMATION\nwww.ti.com 3-Aug-2017\nPack Materials-Page 4"
+  },
+  {
+   "page": 28,
+   "text": "MECHANICAL DATA\n\nDRV (S\u2014PWSON\u2014N6) PLASTIC SMALL OUTLINE NO-LEAD\n\nAll linear dimensions are in millimeters. Dimensioning and tolerancing per ASME Y14.5M\u20141994.\nThis drawing is subject to change without notice.\nSmall Outline No\u2014Lead (SON) package configuration.\n\nA\n\nB\n\nC.\n\nD\\ The package thermal pad must be soldered to the board for thermal and mechanical performance.\nSee the Product Data Sheet for details regarding the exposed thermal pad dimensions.\n\n43 Texas\nINSTRUMENTS\n\nwww.ti.com\n",
+   "ocr": true
+  },
+  {
+   "page": 29,
+   "text": "THERMAL PAD MECHANICAL DATA\n\nDRV (S\u2014PWSON\u2014N6)\n\nPLASTIC SMALL OUTLINE NO-\u2014LEAD\n\nTHERMAL INFORMATION\n\nintegrated circuit (IC).\n\nPIN 1 INDICATOR\n\nThis package incorporates an exposed thermal pad that is designed to be attached directly to an external\nheatsink. The thermal pad must be soldered directly to the printed circuit board (PCB). After soldering, the\n\nPCB can be used as a heatsink. In addition, through the use of thermal vias, the thermal pad can be attached\ndirectly to the appropriate copper plane shown in the electrical schematic for the device, or alternatively, can be\nattached to a special heatsink structure designed into the PCB. This design optimizes the heat transfer from the\n\nFor information on the Quad Flatpack No\u2014Lead (QFN) package and its advantages, refer to Application Report,\nQFN/SON PCB Attachment, Texas Instruments Literature No. SLUA271. This document is available at www.ti.com.\n\nThe exposed thermal pad dimensions for this package are shown in the following illustration.\n\nC 0,307 1 3\n1,00\u00a30,10 > L_| LU L_] \u2014 Exposed Thermal Pad\nYY \u201c4\n+\nL [Tl |\n6 4\nk\u00a2\u2014\u2014_\u2014\u2014\u00bb\u2014 1,60+0,10\n\nBottom View\n\nExposed Thermal Pad Dimensions\n\n4206926/Q 04/15\n\nNOTE: All linear dimensions are in millimeters\n\n43 Texas\nINSTRUMENTS\n\nwww.ti.com\n",
+   "ocr": true
+  },
+  {
+   "page": 30,
+   "text": "DRV (S\u2014PWSON-N6)\n\nLAND PATTERN DATA\n\nPLASTIC SMALL OUTLINE NO\u2014LEAD\n\nExample Stencil Design\n0.125mm Stencil Thickness\n(Note E)\n\nf= +065 [=F (0.65\n<0 f\n\nyOu\n\n2,8 1,4) \u00a9O O\n\u2014 14 | i\n\n\\\n~. \u2018 .\nA ~\nNN 70% Printed solder coverage on center pad\n\nExample Board Layout\n\n\\\naN\nN\\. Center Pad Layout\n\\\n(Note D)\n\nNon Solder Mask Defined Pad\n_\n\\,\n1,6\n\n|\n\n| \u2014\u2014~\n\na ~ 2x00,2\n\\ Example NS as) O 1,0\n\n\\\\\u2014 Solder Mask Opening\n\n/\n/\n{ \\\n1 (Note F)\nO71 Pad Geomet\n| ____-\u2014\u20147\u2014 Pad Geometr\nj (Note C) y 0,8\n\ni\n|\n\n\\\n\n\\\n\n/\n\\ Tall around/\nf\n4\n4207812/K 04/15\n\nNOTES: A. All linear dimensions are in millimeters.\nB. This drawing is subject to change without notice.\n\nC. Publication IPC-7351 is recommended for alternate designs.\n\nD. This package is designed to be soldered to a thermal pad on the board. Refer to Application Note,\nQFN/SON PCB Attachment, Texas Instruments Literature No. SLUA271, and also the Product Data Sheets\n\nfor specific thermal information, via requirements, and recommended board layout.\n\ni\nThese documents are available at www.ti.com <http: //www.ticom>.\nLaser cutting apertures with trapezoidal walls and also rounding corners will offer better paste release.\n\nE.\ncontact their board assembly site for stencil design recommendations.\nF. Customers should contact their board fabrication site for solder mask tolerances.\n3 Texas\nINSTRUMENTS\n\nwww.ti.com\n\nCustomers should\n\nRefer to IPC 7525 for stencil design considerations.\n",
+   "ocr": true
+  },
+  {
+   "page": 31,
+   "first_line": "MECHANICAL DATA",
+   "chars": 472
+  },
+  {
+   "page": 32,
+   "text": "LAND PATTERN DATA\n\nPLASTIC SMALL OUTLINE\n\nDBV (R-PDSO-G5)\nExample Board Layout Stencil Openings\nBased on a stencil thickness\nof 127mm (.005inch).\neo ;\nZO *\n, \\\n[ \\\n\u2014|\u2014 J\u2014{-__ }_P- e tt \u2014f-\u2014}-_}-\u2014}--p--} te\nJ\u2122--\u2014--\n|\n'\n\u2014\ni os,\na [ 7 ONY\n, ' \\\n/ | \u2014_\u2014\\\u2014 Solder Mask Opening\n' \\\n\\ Tt Pac Geometry\n/\n\\ /\n~ All Around va\nae a\nLe BA\n\nNOTES:\n\nAll linear dimensions are in millimeters.\n\nThis drawing is subject to change without notice.\n\nCustomers should place a note on the circuit board fabrication drawing not to alter the center solder mask defined pad.\n\nPublication IPC-7351 is recommended for alternate designs.\n\nLaser cutting apertures with trapezoidal walls and also rounding corners will offer better paste release. Customers should\nExample stencil design based on a 50% volumetric\n\ncontact their board assembly site for stencil design recommendations\nmetal load solder paste. Refer to IPC\u20147525 for other stencil recommendations.\n\nTEXAS\nINSTRUMENTS\n\nwww.ti.com\n\n%\n",
+   "ocr": true
+  },
+  {
+   "page": 33,
+   "text": "IMPORTANT NOTICE\nTexas Instruments Incorporated (TI) reserves the right to make corrections, enhancements, improvements and other changes to its\nsemiconductor products and services per JESD46, latest issue, and to discontinue any product or service per JESD48, latest issue. Buyers\nshould obtain the latest relevant information before placing orders and should verify that such information is current and complete.\nTI\u2019s published terms of sale for semiconductor products (http://www.ti.com/sc/docs/stdterms.htm) apply to the sale of packaged integrated\ncircuit products that TI has qualified and released to market. Additional terms may apply to the use or sale of other types of TI products and\nservices.\nReproduction of significant portions of TI information in TI data sheets is permissible only if reproduction is without alteration and is\naccompanied by all associated warranties, conditions, limitations, and notices. TI is not responsible or liable for such reproduced\ndocumentation. Information of third parties may be subject to additional restrictions. Resale of TI products or services with statements\ndifferent from or beyond the parameters stated by TI for that product or service voids all express and any implied warranties for the\nassociated TI product or service and is an unfair and deceptive business practice. TI is not responsible or liable for any such statements.\nBuyers and others who are developing systems that incorporate TI products (collectively, \u201cDesigners\u201d) understand and agree that Designers\nremain responsible for using their independent analysis, evaluation and judgment in designing their applications and that Designers have\nfull and exclusive responsibility to assure the safety of Designers' applications and compliance of their applications (and of all TI products\nused in or for Designers\u2019applications) with all applicable regulations, laws and other applicable requirements. Designer represents that, with\nrespect to their applications, Designer has all the necessary expertise to create and implement safeguards that (1) anticipate dangerous\nconsequences of failures, (2) monitor failures and their consequences, and (3) lessen the likelihood of failures that might cause harm and\ntake appropriate actions. Designer agrees that prior to using or distributing any applications that include TI products, Designer will\nthoroughly test such applications and the functionality of such TI products as used in such applications.\nTI\u2019s provision of technical, application or other design advice, quality characterization, reliability data or other services or information,\nincluding, but not limited to, reference designs and materials relating to evaluation modules, (collectively, \u201cTI Resources\u201d) are intended to\nassist designers who are developing applications that incorporate TI products; by downloading, accessing or using TI Resources in any\nway, Designer (individually or, if Designer is acting on behalf of a company, Designer\u2019s company) agrees to use any particular TI Resource\nsolely for this purpose and subject to the terms of this Notice.\nTI\u2019s provision of TI Resources does not expand or otherwise alter TI\u2019s applicable published warranties or warranty disclaimers for TI\nproducts, and no additional obligations or liabilities arise from TI providing such TI Resources. TI reserves the right to make corrections,\nenhancements, improvements and other changes to its TI Resources. TI has not conducted any testing other than that specifically\ndescribed in the published documentation for a particular TI Resource.\nDesigner is authorized to use, copy and modify any individual TI Resource only in connection with the development of applications that\ninclude the TI product(s) identified in such TI Resource. NO OTHER LICENSE, EXPRESS OR IMPLIED, BY ESTOPPEL OR OTHERWISE\nTO ANY OTHER TI INTELLECTUAL PROPERTY RIGHT, AND NO LICENSE TO ANY TECHNOLOGY OR INTELLECTUAL PROPERTY\nRIGHT OF TI OR ANY THIRD PARTY IS GRANTED HEREIN, including but not limited to any patent right, copyright, mask work right, or\nother intellectual property right relating to any combination, machine, or process in which TI products or services are used. Information\nregarding or referencing third-party products or services does not constitute a license to use such products or services, or a warranty or\nendorsement thereof. Use of TI Resources may require a license from a third party under the patents or other intellectual property of the\nthird party, or a license from TI under the patents or other intellectual property of TI.\nTI RESOURCES ARE PROVIDED \u201cAS IS\u201dAND WITH ALL FAULTS. TI DISCLAIMS ALL OTHER WARRANTIES OR\nREPRESENTATIONS, EXPRESS OR IMPLIED, REGARDING RESOURCES OR USE THEREOF, INCLUDING BUT NOT LIMITED TO\nACCURACY OR COMPLETENESS, TITLE, ANY EPIDEMIC FAILURE WARRANTY AND ANY IMPLIED WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT OF ANY THIRD PARTY INTELLECTUAL\nPROPERTY RIGHTS. TI SHALL NOT BE LIABLE FOR AND SHALL NOT DEFEND OR INDEMNIFY DESIGNER AGAINST ANY CLAIM,\nINCLUDING BUT NOT LIMITED TO ANY INFRINGEMENT CLAIM THAT RELATES TO OR IS BASED ON ANY COMBINATION OF\nPRODUCTS EVEN IF DESCRIBED IN TI RESOURCES OR OTHERWISE. IN NO EVENT SHALL TI BE LIABLE FOR ANY ACTUAL,\nDIRECT, SPECIAL, COLLATERAL, INDIRECT, PUNITIVE, INCIDENTAL, CONSEQUENTIAL OR EXEMPLARY DAMAGES IN\nCONNECTION WITH OR ARISING OUT OF TI RESOURCES OR USE THEREOF, AND REGARDLESS OF WHETHER TI HAS BEEN\nADVISED OF THE POSSIBILITY OF SUCH DAMAGES.\nUnless TI has explicitly designated an individual product as meeting the requirements of a particular industry standard (e.g., ISO/TS 16949\nand ISO 26262), TI is not responsible for any failure to meet such industry standard requirements.\nWhere TI specifically promotes products as facilitating functional safety or as compliant with industry functional safety standards, such\nproducts are intended to help enable customers to design and create their own applications that meet applicable functional safety standards\nand requirements. Using products in an application does not by itself establish any safety features in the application. Designers must\nensure compliance with safety-related requirements and standards applicable to their applications. Designer may not use any TI products in\nlife-critical medical equipment unless authorized officers of the parties have executed a special contract specifically governing such use.\nLife-critical medical equipment is medical equipment where failure of such equipment would cause serious bodily injury or death (e.g., life\nsupport, pacemakers, defibrillators, heart pumps, neurostimulators, and implantables). Such equipment includes, without limitation, all\nmedical devices identified by the U.S. Food and Drug Administration as Class III devices and equivalent classifications outside the U.S.\nTI may expressly designate certain products as completing a particular qualification (e.g., Q100, Military Grade, or Enhanced Product).\nDesigners agree that it has the necessary expertise to select the product with the appropriate qualification designation for their applications\nand that proper product selection is at Designers\u2019own risk. Designers are solely responsible for compliance with all legal and regulatory\nrequirements in connection with such selection.\nDesigner will fully indemnify TI and its representatives against any damages, costs, losses, and/or liabilities arising out of Designer\u2019s non-\ncompliance with the terms and provisions of this Notice.\nMailing Address: Texas Instruments, Post Office Box 655303, Dallas, Texas 75265\nCopyright \u00a9 2017, Texas Instruments Incorporated"
+  }
+ ],
+ "schema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hwde datasheet extraction",
+  "type": "object",
+  "required": [
+   "mpn",
+   "pinout"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "mpn": {
+    "type": "string",
+    "minLength": 1
+   },
+   "lcsc": {
+    "type": "string"
+   },
+   "package": {
+    "type": "string"
+   },
+   "description": {
+    "type": "string"
+   },
+   "operating_temp_c": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "minItems": 2,
+    "maxItems": 2
+   },
+   "operating_temp_source": {
+    "type": "string"
+   },
+   "output_voltage": {
+    "type": "number",
+    "exclusiveMinimum": 0
+   },
+   "pinout": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pin",
+      "name",
+      "type"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1
+      },
+      "type": {
+       "type": "string",
+       "enum": [
+        "power_in",
+        "power_out",
+        "ground",
+        "input",
+        "output",
+        "bidirectional",
+        "passive",
+        "analog",
+        "clock",
+        "nc",
+        "open_collector",
+        "tristate",
+        "unspecified"
+       ]
+      },
+      "notes": {
+       "type": "string"
+      },
+      "self_driven": {
+       "type": "boolean"
+      },
+      "internal_v": {
+       "type": "number"
+      },
+      "supply": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "decoupling": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "value": {
+       "type": "string",
+       "minLength": 1
+      },
+      "placement": {
+       "type": "string"
+      },
+      "notes": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "land_pattern": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "pad_count"
+    ],
+    "properties": {
+     "package": {
+      "type": "string"
+     },
+     "pad_count": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "pitch_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "pitches_mm": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "pads",
+        "pitch_mm"
+       ],
+       "properties": {
+        "pads": {
+         "oneOf": [
+          {
+           "type": "string",
+           "minLength": 1
+          },
+          {
+           "type": "array",
+           "minItems": 2,
+           "items": {
+            "type": "string"
+           }
+          }
+         ]
+        },
+        "pitch_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      }
+     },
+     "pads": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "number",
+        "at_mm"
+       ],
+       "properties": {
+        "number": {
+         "type": "string",
+         "minLength": 1
+        },
+        "at_mm": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "size_mm": {
+         "type": "array",
+         "items": {
+          "oneOf": [
+           {
+            "type": "number",
+            "minimum": 0
+           },
+           {
+            "type": "array",
+            "items": {
+             "type": "number",
+             "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "source": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "pads_source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     },
+     "numbering": {
+      "enum": [
+       "ccw_top"
+      ]
+     },
+     "pad_size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "row_spacing_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "gap_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_length_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_width_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "drill_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "annulus_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "courtyard_excess_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "courtyard_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "wire_entry_local": {
+      "type": "string",
+      "enum": [
+       "+X",
+       "-X",
+       "+Y",
+       "-Y"
+      ],
+      "description": "connector wire/cable entry direction in footprint-local coords (KiCad y down)"
+     },
+     "pin1": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]{0,7}$",
+      "description": "pad or ball name that is pin 1 (default '1'; 'A1' on a ball grid, even when that ball is depopulated). A name, not a description: put where pin 1 is in notes"
+     },
+     "notes": {
+      "type": "string"
+     }
+    }
+   },
+   "exposed_pad": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "present": {
+      "type": "boolean"
+     },
+     "connect_to": {
+      "type": "string"
+     },
+     "thermal_vias": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     }
+    },
+    "required": [
+     "present"
+    ]
+   },
+   "mechanical": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "pins": {
+      "type": "array",
+      "description": "THT leads: which pads they go through and their cross-section",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "pads": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "pad numbers (default: every numbered plated hole)"
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "the drawing's recommended finished hole"
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "entry": {
+      "type": "object",
+      "description": "a horizontal connector's mating end, read by check_mating for its mouth direction (#952)",
+      "additionalProperties": false,
+      "required": [
+       "contacts_at"
+      ],
+      "properties": {
+       "contacts_at": {
+        "enum": [
+         "back",
+         "mouth"
+        ],
+        "description": "which end of the housing the contact tails (the signal pads) are at, from the drawing: back (most connectors) or mouth (Molex 104031 inner-lead microSD, many push-push card sockets)"
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "posts": {
+      "type": "array",
+      "description": "locating posts / bosses / snap pegs that need their own (usually unplated) holes",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "count"
+       ],
+       "properties": {
+        "count": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "overhang_mm"
+      ],
+      "description": "where the drawing puts the PCB edge",
+      "properties": {
+       "overhang_mm": {
+        "type": "number",
+        "description": "how far the body's front stands past the PCB edge line (negative: set back behind it)"
+       },
+       "tol_mm": {
+        "type": "number",
+        "minimum": 0
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     }
+    }
+   },
+   "layout_notes": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "abs_max": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "param",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "param": {
+       "type": "string"
+      },
+      "value": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "unit": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_ratings": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "voltage",
+        "current",
+        "power"
+       ]
+      },
+      "level": {
+       "type": "string",
+       "enum": [
+        "abs_max",
+        "recommended"
+       ]
+      },
+      "min": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "max": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "ref": {
+       "type": "string"
+      },
+      "source": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_requirements": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "id",
+      "pin",
+      "to",
+      "kinds",
+      "source"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "minLength": 1
+      },
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "to": {
+       "type": "string",
+       "minLength": 1
+      },
+      "kinds": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string",
+        "enum": [
+         "C",
+         "L",
+         "R"
+        ]
+       }
+      },
+      "value": {
+       "type": "string"
+      },
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      },
+      "when": {
+       "type": "string",
+       "enum": [
+        "connected"
+       ]
+      },
+      "source": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "source_pdf": {
+    "type": "string"
+   },
+   "layout_implications": {
+    "type": "object"
+   }
+  }
+ },
+ "template": {
+  "mpn": "",
+  "lcsc": "",
+  "package": "",
+  "pinout": [
+   {
+    "pin": "1",
+    "name": "",
+    "type": "unspecified"
+   }
+  ],
+  "decoupling": [],
+  "pin_requirements": [],
+  "land_pattern": {
+   "pad_count": 0
+  },
+  "layout_notes": [],
+  "abs_max": []
+ },
+ "note": "Fill the template from text_by_page and the PDF pages, then re-run with --validate. Pages without schema-relevant keywords are stubs {page, first_line, chars} - read those PDF pages directly if needed, or re-run with --full-text. If text_chars is ~0 the PDF is image-only; read the rendered pages directly (--render DIR writes them as PNGs, OCR'd when tesseract is installed). Read the mechanical drawing into `mechanical` (pin and post cross-sections, where the PCB edge falls) for check_connector_fit, and for a side-entry connector which end the contact tails are at (mechanical.entry.contacts_at) for check_mating.",
+ "rendered": {
+  "renderer": "/usr/bin/pdftoppm",
+  "ocr": "/usr/bin/tesseract",
+  "dir": "parts/C96028.pages",
+  "rendered": [
+   {
+    "page": 15,
+    "why": "keyword",
+    "png": "parts/C96028.pages/page-016.png"
+   },
+   {
+    "page": 19,
+    "why": "keyword",
+    "png": "parts/C96028.pages/page-020.png"
+   },
+   {
+    "page": 20,
+    "why": "keyword",
+    "png": "parts/C96028.pages/page-021.png"
+   },
+   {
+    "page": 21,
+    "why": "keyword",
+    "png": "parts/C96028.pages/page-022.png"
+   },
+   {
+    "page": 22,
+    "why": "keyword",
+    "png": "parts/C96028.pages/page-023.png"
+   },
+   {
+    "page": 24,
+    "why": "keyword",
+    "png": "parts/C96028.pages/page-025.png"
+   },
+   {
+    "page": 25,
+    "why": "keyword",
+    "png": "parts/C96028.pages/page-026.png"
+   },
+   {
+    "page": 26,
+    "why": "keyword",
+    "png": "parts/C96028.pages/page-027.png"
+   },
+   {
+    "page": 27,
+    "why": "keyword",
+    "png": "parts/C96028.pages/page-028.png"
+   },
+   {
+    "page": 28,
+    "why": "image_only",
+    "png": "parts/C96028.pages/page-029.png",
+    "ocr_chars": 486
+   },
+   {
+    "page": 29,
+    "why": "image_only",
+    "png": "parts/C96028.pages/page-030.png",
+    "ocr_chars": 1249
+   },
+   {
+    "page": 30,
+    "why": "image_only",
+    "png": "parts/C96028.pages/page-031.png",
+    "ocr_chars": 1422
+   },
+   {
+    "page": 31,
+    "why": "image_only",
+    "png": "parts/C96028.pages/page-032.png",
+    "ocr_chars": 472
+   },
+   {
+    "page": 32,
+    "why": "image_only",
+    "png": "parts/C96028.pages/page-033.png",
+    "ocr_chars": 965
+   }
+  ],
+  "pages": [
+   {
+    "page": 15,
+    "why": "keyword",
+    "words": [
+     "hole"
+    ],
+    "render": true
+   },
+   {
+    "page": 19,
+    "why": "keyword",
+    "words": [
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 20,
+    "why": "keyword",
+    "words": [
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 21,
+    "why": "keyword",
+    "words": [
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 22,
+    "why": "keyword",
+    "words": [
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 24,
+    "why": "keyword",
+    "words": [
+     "dimension",
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 25,
+    "why": "keyword",
+    "words": [
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 26,
+    "why": "keyword",
+    "words": [
+     "dimension",
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 27,
+    "why": "keyword",
+    "words": [
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 28,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 29,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 30,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 31,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 32,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   }
+  ],
+  "note": "No page names a land pattern or a package drawing: rendered the 9 pages with a general word (panel, hole, dimension, mounting, drawing, footprint). Rendered 9 drawing pages: if the datasheet covers a family, re-run with --part and the part's MPN or package code to render only the pages that name it."
+ }
+}

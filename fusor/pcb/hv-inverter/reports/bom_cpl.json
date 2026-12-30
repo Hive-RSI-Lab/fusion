@@ -1,0 +1,5892 @@
+{
+ "script": "bom_cpl",
+ "status": "pass",
+ "board": "hv-inverter.kicad_pcb",
+ "n_parts": 217,
+ "n_placed": 217,
+ "bom": "fab/BOM.csv",
+ "bom_full": "fab/BOM-full.csv",
+ "cpl": "fab/CPL.csv",
+ "prebuy": "fab/prebuy.csv",
+ "build_qty": 5,
+ "distributor_boms": {
+  "digikey": "fab/hv-inverter_BOM_digikey.csv",
+  "mouser": "fab/hv-inverter_BOM_mouser.csv",
+  "cost": "fab/hv-inverter_BOM_cost.json",
+  "boards": 1,
+  "lines": 77,
+  "priced": {
+   "digikey": true,
+   "mouser": false
+  },
+  "missing_mpn": [],
+  "warnings": [
+   "digikey: FS32X225K101EGG (C5,C6,C8,C45,C46,C47,C48) not priced: HTTP 429",
+   "digikey: CL31B105KCHNNNE (C7,C34,C39,C55,C58) not priced: HTTP 429",
+   "digikey: TCC0603X7R105K250CT (C9,C22,C23,C25,C26,C35,C36,C53,C56) not priced: HTTP 429",
+   "digikey: CC0603KRX7R9BB103 (C10,C19,C29,C63,C71) not priced: HTTP 429",
+   "digikey: CC0603KRX7R9BB332 (C11) not priced: HTTP 429",
+   "digikey: CC0603KRX7R9BB104 (C12,C15,C20,C21,C24,C27,C30,C33,C38,C49,C50,C52,C54,C57,C61,C62,C64,C66,C67,C68,C69,C70) not priced: HTTP 429",
+   "digikey: TCC0805X5R106K250FT (C13,C14,C18) not priced: HTTP 429",
+   "digikey: CGA1206X5R226M250NT (C16,C17) not priced: HTTP 429",
+   "digikey: CC0603JRNPO9BN102 (C28,C51,C65,C72) not priced: HTTP 429",
+   "digikey: CC1206KRX7R9BB334 (C31,C32) not priced: HTTP 429",
+   "digikey: CL21C222JBFNNNE (C37) not priced: HTTP 429",
+   "digikey: CC0603KRX7R9BB222 (C40) not priced: HTTP 429",
+   "digikey: CC0603JRNPO9BN101 (C41,C60) not priced: HTTP 429",
+   "digikey: CC0603KRX7R0BB104 (C74,C75) not priced: HTTP 429",
+   "digikey: CC0805JKNPO0BN222 (C88,C89) not priced: HTTP 429",
+   "digikey: SMCJ58A (D1) not priced: HTTP 429",
+   "digikey: 1N4148W (D2) not priced: HTTP 429",
+   "digikey: BAT54S,215 (D3) not priced: HTTP 429",
+   "digikey: LBAT54ALT1G (D4) not priced: HTTP 429",
+   "digikey: ES1D (D5,D6,D7) not priced: HTTP 429",
+   "digikey: MMSZ5245BT1G (D8,D9,D10,D11,D12,D13) not priced: HTTP 429",
+   "digikey: nSMD020-30V (F1) not priced: HTTP 429",
+   "digikey: YNR6045-680M (L1) not priced: HTTP 429",
+   "digikey: FC-SE2920D-100M-60A (L2) not priced: HTTP 429",
+   "digikey: 2N7002 (Q1,Q2,Q3,Q4,Q11,Q12) not priced: HTTP 429",
+   "digikey: FRC0603F2493TS (R1,R30) not priced: HTTP 429",
+   "digikey: 0603WAF1002T5E (R2,R5,R8,R11,R12,R15,R16,R21,R31,R43,R44,R47,R48,R50,R58,R59,R63,R67,R69,R70) not priced: HTTP 429",
+   "digikey: RC0603FR-07499KL (R3) not priced: HTTP 429",
+   "digikey: FRC0603F8872TS (R4) not priced: HTTP 429",
+   "digikey: 0603WAF1003T5E (R6,R10,R14,R22,R24,R27,R33,R35,R66,R68) not priced: HTTP 429",
+   "digikey: 0603WAF4700T5E (R7) not priced: HTTP 429",
+   "digikey: 0603WAF1001T5E (R9,R13,R18,R55,R57) not priced: HTTP 429",
+   "digikey: FRC0603F8062TS (R17) not priced: HTTP 429",
+   "digikey: 0603WAF1503T5E (R19) not priced: HTTP 429",
+   "digikey: 0603WAF1000T5E (R20,R23) not priced: HTTP 429",
+   "digikey: 0603WAF7502T5E (R25) not priced: HTTP 429",
+   "digikey: 0603WAF4701T5E (R26) not priced: HTTP 429",
+   "digikey: 0603WAF1213T5E (R28,R64) not priced: HTTP 429",
+   "digikey: FRC0603F8873TS (R29) not priced: HTTP 429",
+   "digikey: 0603WAF1602T5E (R32) not priced: HTTP 429",
+   "digikey: ASR-K-3-2F (R34,R49) not priced: HTTP 429",
+   "digikey: FRC0603F6981TS (R36) not priced: HTTP 429",
+   "digikey: FRC0603F7321TS (R37) not priced: HTTP 429",
+   "digikey: FRC0603F1803TS (R38) not priced: HTTP 429",
+   "digikey: 0603WAF2202T5E (R39,R52) not priced: HTTP 429",
+   "digikey: 0603WAF3300T5E (R40) not priced: HTTP 429",
+   "digikey: 0603WAF100JT5E (R41,R42,R45,R46) not priced: HTTP 429",
+   "digikey: FRC0603F3481TS (R51) not priced: HTTP 429",
+   "digikey: 0603WAF1583T5E (R53) not priced: HTTP 429",
+   "digikey: RCA0311KFLF (R54,R60) not priced: HTTP 429",
+   "digikey: 0603WAF2402T5E (R56) not priced: HTTP 429",
+   "digikey: RC0603FR-0714KL (R61) not priced: HTTP 429",
+   "digikey: FRC0603F3242TS (R62) not priced: HTTP 429",
+   "digikey: 0603WAF2212T5E (R65) not priced: HTTP 429",
+   "digikey: 0603WAF220KT5E (R71,R72) not priced: HTTP 429",
+   "digikey: RC1206FR-074R7L (R73,R74) not priced: HTTP 429",
+   "digikey: 25121WJ0472T4E (R75,R76) not priced: HTTP 429",
+   "digikey: LM5017MRX/NOPB (U1) not priced: HTTP 429",
+   "digikey: AMS1117-5.0 (U2) not priced: HTTP 429",
+   "digikey: TL431AIDBZR (U3) not priced: HTTP 429",
+   "digikey: EL357N(C)(TA)-G (U4,U22) not priced: HTTP 429",
+   "digikey: 74LVC1G14GV (U5,U18) not priced: HTTP 429",
+   "digikey: SN74LVC1G17DBVR(UMW) (U6,U7) not priced: HTTP 429",
+   "digikey: TLV9062IDR (U8,U9,U10) not priced: HTTP 429",
+   "digikey: LM5116MHX/NOPB (U11) not priced: HTTP 429",
+   "digikey: SG3525AP013TR (U12) not priced: HTTP 429",
+   "digikey: IR2110STRPBF (U13,U14) not priced: HTTP 429",
+   "digikey: LM393DR2G (U15,U16,U17) not priced: HTTP 429",
+   "digikey: SN74LVC1G00DCKR (U19,U21) not priced: HTTP 429",
+   "digikey: 74LVC1G74DP,125 (U20) not priced: HTTP 429",
+   "digikey: ERJ1JM471W25OT (C1,C2,C3,C4,C42,C43,C44) not priced: HTTP 429",
+   "digikey: C3D1U506KFAA382 (C59,C73) not priced: HTTP 429",
+   "digikey: PA63V100M8x12 (C76,C77,C78,C79,C80,C81,C82,C83,C84,C85,C86,C87) not priced: HTTP 429",
+   "digikey: BH254V-20P (J5) not priced: HTTP 429",
+   "digikey: KF142V-5.08-4P (J6) not priced: HTTP 429",
+   "digikey: IPP045N10N3G(UMW) (Q5,Q6) not priced: HTTP 429",
+   "digikey: IRFB4110PBF (Q7,Q8,Q9,Q10) not priced: HTTP 429",
+   "mouser: prices not looked up (no HWDE_MOUSER_API_KEY)"
+  ]
+ },
+ "stock": {
+  "status": "skipped",
+  "why": "not checked: stock and part match are unknown until stock_check.py runs live"
+ },
+ "bom_rows": [
+  {
+   "Comment": "470uF 63V",
+   "Designator": "C1,C2,C3,C4,C42,C43,C44",
+   "Footprint": "CAP-TH_BD12.5-P5.00-D0.6-FD",
+   "LCSC": "C106569"
+  },
+  {
+   "Comment": "2.2uF 100V",
+   "Designator": "C5,C6,C8,C45,C46,C47,C48",
+   "Footprint": "C1210",
+   "LCSC": "C153036"
+  },
+  {
+   "Comment": "1uF 100V",
+   "Designator": "C7,C34,C39,C55,C58",
+   "Footprint": "C1206",
+   "LCSC": "C13832"
+  },
+  {
+   "Comment": "1uF 25V",
+   "Designator": "C9,C22,C23,C25,C26,C35,C36,C53,C56",
+   "Footprint": "C0603",
+   "LCSC": "C380328"
+  },
+  {
+   "Comment": "10n",
+   "Designator": "C10,C19,C29,C63,C71",
+   "Footprint": "C0603",
+   "LCSC": "C100042"
+  },
+  {
+   "Comment": "3n3",
+   "Designator": "C11",
+   "Footprint": "C0603",
+   "LCSC": "C107088"
+  },
+  {
+   "Comment": "100n",
+   "Designator": "C12,C15,C20,C21,C24,C27,C30,C33,C38,C49,C50,C52,C54,C57,C61,C62,C64,C66,C67,C68,C69,C70",
+   "Footprint": "C0603",
+   "LCSC": "C14663"
+  },
+  {
+   "Comment": "10uF 25V",
+   "Designator": "C13,C14,C18",
+   "Footprint": "C0805",
+   "LCSC": "C5448891"
+  },
+  {
+   "Comment": "22uF 25V",
+   "Designator": "C16,C17",
+   "Footprint": "C1206",
+   "LCSC": "C6119968"
+  },
+  {
+   "Comment": "1n",
+   "Designator": "C28,C51,C65,C72",
+   "Footprint": "C0603",
+   "LCSC": "C106246"
+  },
+  {
+   "Comment": "330nF",
+   "Designator": "C31,C32",
+   "Footprint": "C1206",
+   "LCSC": "C274377"
+  },
+  {
+   "Comment": "2.2nF C0G",
+   "Designator": "C37",
+   "Footprint": "C0805",
+   "LCSC": "C28260"
+  },
+  {
+   "Comment": "2n2",
+   "Designator": "C40",
+   "Footprint": "C0603",
+   "LCSC": "C107082"
+  },
+  {
+   "Comment": "100p",
+   "Designator": "C41,C60",
+   "Footprint": "C0603",
+   "LCSC": "C14665"
+  },
+  {
+   "Comment": "50uF 600V PP DC-block",
+   "Designator": "C59,C73",
+   "Footprint": "CAP-TH_4P-L42.0-W35.0-P37.50-S20.30-D1.2",
+   "LCSC": "C783662"
+  },
+  {
+   "Comment": "100nF 100V",
+   "Designator": "C74,C75",
+   "Footprint": "C0603",
+   "LCSC": "C113803"
+  },
+  {
+   "Comment": "100uF 63V polymer",
+   "Designator": "C76,C77,C78,C79,C80,C81,C82,C83,C84,C85,C86,C87",
+   "Footprint": "CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "LCSC": "C46550453"
+  },
+  {
+   "Comment": "2.2nF 100V C0G",
+   "Designator": "C88,C89",
+   "Footprint": "C0805",
+   "LCSC": "C513663"
+  },
+  {
+   "Comment": "SMCJ58A",
+   "Designator": "D1",
+   "Footprint": "SMC_L6.9-W5.9-LS7.9-RD",
+   "LCSC": "C357975"
+  },
+  {
+   "Comment": "1N4148W",
+   "Designator": "D2",
+   "Footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+   "LCSC": "C81598"
+  },
+  {
+   "Comment": "BAT54S",
+   "Designator": "D3",
+   "Footprint": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+   "LCSC": "C47546"
+  },
+  {
+   "Comment": "BAT54A",
+   "Designator": "D4",
+   "Footprint": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+   "LCSC": "C12743"
+  },
+  {
+   "Comment": "ES1D",
+   "Designator": "D5,D6,D7",
+   "Footprint": "SMA_L4.3-W2.6-LS5.1-RD",
+   "LCSC": "C445494"
+  },
+  {
+   "Comment": "MMSZ5245B 15V",
+   "Designator": "D8,D9,D10,D11,D12,D13",
+   "Footprint": "SOD-123_L2.7-W1.6-LS3.7-RD",
+   "LCSC": "C129730"
+  },
+  {
+   "Comment": "nSMD020 0.2A PTC",
+   "Designator": "F1",
+   "Footprint": "F1206",
+   "LCSC": "C69680"
+  },
+  {
+   "Comment": "J_CTRL 2x10 IDC",
+   "Designator": "J5",
+   "Footprint": "CONN-TH_20P-P2.54_BH254V-20P",
+   "LCSC": "C492444"
+  },
+  {
+   "Comment": "J_MON 4P 5.08",
+   "Designator": "J6",
+   "Footprint": "CONN-TH_4P-P5.08_KF142V-5.08-4P",
+   "LCSC": "C475136"
+  },
+  {
+   "Comment": "68uH",
+   "Designator": "L1",
+   "Footprint": "IND-SMD_L6.0-W6.0",
+   "LCSC": "C341069"
+  },
+  {
+   "Comment": "10uH 65A",
+   "Designator": "L2",
+   "Footprint": "IND-SMD_3P-L27.9-W19.7-P10.43-LS27.9-BL-A",
+   "LCSC": "C51940308"
+  },
+  {
+   "Comment": "2N7002",
+   "Designator": "Q1,Q2,Q3,Q4,Q11,Q12",
+   "Footprint": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "LCSC": "C8545"
+  },
+  {
+   "Comment": "IPP045N10N3G",
+   "Designator": "Q5,Q6",
+   "Footprint": "TO-220-3_L10.0-W4.5-P2.54-L",
+   "LCSC": "C18209203"
+  },
+  {
+   "Comment": "IRFB4110",
+   "Designator": "Q7,Q8,Q9,Q10",
+   "Footprint": "TO-220-3_L10.0-W4.5-P2.54-L",
+   "LCSC": "C2650"
+  },
+  {
+   "Comment": "249k",
+   "Designator": "R1,R30",
+   "Footprint": "R0603",
+   "LCSC": "C2933177"
+  },
+  {
+   "Comment": "10k",
+   "Designator": "R2,R5,R8,R11,R12,R15,R16,R21,R31,R43,R44,R47,R48,R50,R58,R59,R63,R67,R69,R70",
+   "Footprint": "R0603",
+   "LCSC": "C25804"
+  },
+  {
+   "Comment": "499k",
+   "Designator": "R3",
+   "Footprint": "R0603",
+   "LCSC": "C131054"
+  },
+  {
+   "Comment": "88.7k",
+   "Designator": "R4",
+   "Footprint": "R0603",
+   "LCSC": "C2999456"
+  },
+  {
+   "Comment": "100k",
+   "Designator": "R6,R10,R14,R22,R24,R27,R33,R35,R66,R68",
+   "Footprint": "R0603",
+   "LCSC": "C25803"
+  },
+  {
+   "Comment": "470",
+   "Designator": "R7",
+   "Footprint": "R0603",
+   "LCSC": "C23179"
+  },
+  {
+   "Comment": "1k",
+   "Designator": "R9,R13,R18,R55,R57",
+   "Footprint": "R0603",
+   "LCSC": "C21190"
+  },
+  {
+   "Comment": "80.6k",
+   "Designator": "R17",
+   "Footprint": "R0603",
+   "LCSC": "C2933260"
+  },
+  {
+   "Comment": "150k",
+   "Designator": "R19",
+   "Footprint": "R0603",
+   "LCSC": "C22807"
+  },
+  {
+   "Comment": "100",
+   "Designator": "R20,R23",
+   "Footprint": "R0603",
+   "LCSC": "C22775"
+  },
+  {
+   "Comment": "75k",
+   "Designator": "R25",
+   "Footprint": "R0603",
+   "LCSC": "C23242"
+  },
+  {
+   "Comment": "4.7k",
+   "Designator": "R26",
+   "Footprint": "R0603",
+   "LCSC": "C23162"
+  },
+  {
+   "Comment": "121k",
+   "Designator": "R28,R64",
+   "Footprint": "R0603",
+   "LCSC": "C25809"
+  },
+  {
+   "Comment": "887k",
+   "Designator": "R29",
+   "Footprint": "R0603",
+   "LCSC": "C5126163"
+  },
+  {
+   "Comment": "16k",
+   "Designator": "R32",
+   "Footprint": "R0603",
+   "LCSC": "C4210"
+  },
+  {
+   "Comment": "2m",
+   "Designator": "R34,R49",
+   "Footprint": "RES-SMD_L6.3-W3.1-1",
+   "LCSC": "C695817"
+  },
+  {
+   "Comment": "R_CEIL 6.98k",
+   "Designator": "R36",
+   "Footprint": "R0603",
+   "LCSC": "C2930122"
+  },
+  {
+   "Comment": "7.32k",
+   "Designator": "R37",
+   "Footprint": "R0603",
+   "LCSC": "C2933256"
+  },
+  {
+   "Comment": "180k",
+   "Designator": "R38",
+   "Footprint": "R0603",
+   "LCSC": "C2906999"
+  },
+  {
+   "Comment": "22k",
+   "Designator": "R39,R52",
+   "Footprint": "R0603",
+   "LCSC": "C31850"
+  },
+  {
+   "Comment": "330",
+   "Designator": "R40",
+   "Footprint": "R0603",
+   "LCSC": "C23138"
+  },
+  {
+   "Comment": "10",
+   "Designator": "R41,R42,R45,R46",
+   "Footprint": "R0603",
+   "LCSC": "C22859"
+  },
+  {
+   "Comment": "R_OVP 3.48k",
+   "Designator": "R51",
+   "Footprint": "R0603",
+   "LCSC": "C2998120"
+  },
+  {
+   "Comment": "R_BUSOVP 158k",
+   "Designator": "R53",
+   "Footprint": "R0603",
+   "LCSC": "C22883"
+  },
+  {
+   "Comment": "11k",
+   "Designator": "R54,R60",
+   "Footprint": "R0603",
+   "LCSC": "C22369812"
+  },
+  {
+   "Comment": "24k",
+   "Designator": "R56",
+   "Footprint": "R0603",
+   "LCSC": "C23352"
+  },
+  {
+   "Comment": "14k",
+   "Designator": "R61",
+   "Footprint": "R0603",
+   "LCSC": "C137795"
+  },
+  {
+   "Comment": "32.4k",
+   "Designator": "R62",
+   "Footprint": "R0603",
+   "LCSC": "C2998122"
+  },
+  {
+   "Comment": "22.1k",
+   "Designator": "R65",
+   "Footprint": "R0603",
+   "LCSC": "C25961"
+  },
+  {
+   "Comment": "2.2",
+   "Designator": "R71,R72",
+   "Footprint": "R0603",
+   "LCSC": "C22939"
+  },
+  {
+   "Comment": "4.7",
+   "Designator": "R73,R74",
+   "Footprint": "R1206",
+   "LCSC": "C137258"
+  },
+  {
+   "Comment": "4.7k 1W",
+   "Designator": "R75,R76",
+   "Footprint": "R2512",
+   "LCSC": "C33178"
+  },
+  {
+   "Comment": "LM5017",
+   "Designator": "U1",
+   "Footprint": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL-EP2.0",
+   "LCSC": "C34355"
+  },
+  {
+   "Comment": "AMS1117-5.0",
+   "Designator": "U2",
+   "Footprint": "SOT-223_L6.5-W3.5-P2.30-LS7.0-BR",
+   "LCSC": "C6187"
+  },
+  {
+   "Comment": "TL431",
+   "Designator": "U3",
+   "Footprint": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+   "LCSC": "C23892"
+  },
+  {
+   "Comment": "EL357N",
+   "Designator": "U4,U22",
+   "Footprint": "OPTO-SMD-4_L4.4-W4.1-P2.54-LS7.0-TL",
+   "LCSC": "C42379244"
+  },
+  {
+   "Comment": "74LVC1G14",
+   "Designator": "U5,U18",
+   "Footprint": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+   "LCSC": "C19829592"
+  },
+  {
+   "Comment": "74LVC1G17",
+   "Designator": "U6,U7",
+   "Footprint": "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR",
+   "LCSC": "C7394021"
+  },
+  {
+   "Comment": "TLV9062",
+   "Designator": "U8,U9,U10",
+   "Footprint": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "LCSC": "C398355"
+  },
+  {
+   "Comment": "LM5116",
+   "Designator": "U11",
+   "Footprint": "HTSSOP-20_L6.5-W4.4-P0.65-LS6.4-BL-EP",
+   "LCSC": "C13755"
+  },
+  {
+   "Comment": "SG3525A",
+   "Designator": "U12",
+   "Footprint": "SOIC-16_L9.9-W3.9-P1.27-LS6.0-BL",
+   "LCSC": "C68323"
+  },
+  {
+   "Comment": "IR2110",
+   "Designator": "U13,U14",
+   "Footprint": "SOIC-16_L10.3-W7.5-P1.27-LS10.3-BL",
+   "LCSC": "C2968"
+  },
+  {
+   "Comment": "LM393",
+   "Designator": "U15,U16,U17",
+   "Footprint": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "LCSC": "C7955"
+  },
+  {
+   "Comment": "74LVC1G00",
+   "Designator": "U19,U21",
+   "Footprint": "SOT-353_L2.1-W1.3-P0.65-LS2.3-BR",
+   "LCSC": "C8185"
+  },
+  {
+   "Comment": "74LVC1G74",
+   "Designator": "U20",
+   "Footprint": "TSSOP-8_L3.0-W3.0-P0.65-LS4.0-BL",
+   "LCSC": "C458768"
+  }
+ ],
+ "prebuy_rows": [
+  {
+   "LCSC": "C106569",
+   "MPN": "ERJ1JM471W25OT",
+   "Comment": "470uF 63V",
+   "Designator": "C1,C2,C3,C4,C42,C43,C44",
+   "Qty Per Board": "7",
+   "Boards": "5",
+   "Qty To Buy": "35",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C153036",
+   "MPN": "FS32X225K101EGG",
+   "Comment": "2.2uF 100V",
+   "Designator": "C5,C6,C8,C45,C46,C47,C48",
+   "Qty Per Board": "7",
+   "Boards": "5",
+   "Qty To Buy": "35",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C13832",
+   "MPN": "CL31B105KCHNNNE",
+   "Comment": "1uF 100V",
+   "Designator": "C7,C34,C39,C55,C58",
+   "Qty Per Board": "5",
+   "Boards": "5",
+   "Qty To Buy": "25",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C380328",
+   "MPN": "TCC0603X7R105K250CT",
+   "Comment": "1uF 25V",
+   "Designator": "C9,C22,C23,C25,C26,C35,C36,C53,C56",
+   "Qty Per Board": "9",
+   "Boards": "5",
+   "Qty To Buy": "45",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C100042",
+   "MPN": "CC0603KRX7R9BB103",
+   "Comment": "10n",
+   "Designator": "C10,C19,C29,C63,C71",
+   "Qty Per Board": "5",
+   "Boards": "5",
+   "Qty To Buy": "25",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C107088",
+   "MPN": "CC0603KRX7R9BB332",
+   "Comment": "3n3",
+   "Designator": "C11",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C5448891",
+   "MPN": "TCC0805X5R106K250FT",
+   "Comment": "10uF 25V",
+   "Designator": "C13,C14,C18",
+   "Qty Per Board": "3",
+   "Boards": "5",
+   "Qty To Buy": "15",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C6119968",
+   "MPN": "CGA1206X5R226M250NT",
+   "Comment": "22uF 25V",
+   "Designator": "C16,C17",
+   "Qty Per Board": "2",
+   "Boards": "5",
+   "Qty To Buy": "10",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C106246",
+   "MPN": "CC0603JRNPO9BN102",
+   "Comment": "1n",
+   "Designator": "C28,C51,C65,C72",
+   "Qty Per Board": "4",
+   "Boards": "5",
+   "Qty To Buy": "20",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C274377",
+   "MPN": "CC1206KRX7R9BB334",
+   "Comment": "330nF",
+   "Designator": "C31,C32",
+   "Qty Per Board": "2",
+   "Boards": "5",
+   "Qty To Buy": "10",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C107082",
+   "MPN": "CC0603KRX7R9BB222",
+   "Comment": "2n2",
+   "Designator": "C40",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C14665",
+   "MPN": "CC0603JRNPO9BN101",
+   "Comment": "100p",
+   "Designator": "C41,C60",
+   "Qty Per Board": "2",
+   "Boards": "5",
+   "Qty To Buy": "10",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C783662",
+   "MPN": "C3D1U506KFAA382",
+   "Comment": "50uF 600V PP DC-block",
+   "Designator": "C59,C73",
+   "Qty Per Board": "2",
+   "Boards": "5",
+   "Qty To Buy": "10",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C113803",
+   "MPN": "CC0603KRX7R0BB104",
+   "Comment": "100nF 100V",
+   "Designator": "C74,C75",
+   "Qty Per Board": "2",
+   "Boards": "5",
+   "Qty To Buy": "10",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C46550453",
+   "MPN": "PA63V100M8x12",
+   "Comment": "100uF 63V polymer",
+   "Designator": "C76,C77,C78,C79,C80,C81,C82,C83,C84,C85,C86,C87",
+   "Qty Per Board": "12",
+   "Boards": "5",
+   "Qty To Buy": "60",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C513663",
+   "MPN": "CC0805JKNPO0BN222",
+   "Comment": "2.2nF 100V C0G",
+   "Designator": "C88,C89",
+   "Qty Per Board": "2",
+   "Boards": "5",
+   "Qty To Buy": "10",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C357975",
+   "MPN": "SMCJ58A",
+   "Comment": "SMCJ58A",
+   "Designator": "D1",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C47546",
+   "MPN": "BAT54S,215",
+   "Comment": "BAT54S",
+   "Designator": "D3",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C12743",
+   "MPN": "LBAT54ALT1G",
+   "Comment": "BAT54A",
+   "Designator": "D4",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C445494",
+   "MPN": "ES1D",
+   "Comment": "ES1D",
+   "Designator": "D5,D6,D7",
+   "Qty Per Board": "3",
+   "Boards": "5",
+   "Qty To Buy": "15",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C129730",
+   "MPN": "MMSZ5245BT1G",
+   "Comment": "MMSZ5245B 15V",
+   "Designator": "D8,D9,D10,D11,D12,D13",
+   "Qty Per Board": "6",
+   "Boards": "5",
+   "Qty To Buy": "30",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C69680",
+   "MPN": "nSMD020-30V",
+   "Comment": "nSMD020 0.2A PTC",
+   "Designator": "F1",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C492444",
+   "MPN": "BH254V-20P",
+   "Comment": "J_CTRL 2x10 IDC",
+   "Designator": "J5",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C475136",
+   "MPN": "KF142V-5.08-4P",
+   "Comment": "J_MON 4P 5.08",
+   "Designator": "J6",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C341069",
+   "MPN": "YNR6045-680M",
+   "Comment": "68uH",
+   "Designator": "L1",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C51940308",
+   "MPN": "FC-SE2920D-100M-60A",
+   "Comment": "10uH 65A",
+   "Designator": "L2",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C18209203",
+   "MPN": "IPP045N10N3G(UMW)",
+   "Comment": "IPP045N10N3G",
+   "Designator": "Q5,Q6",
+   "Qty Per Board": "2",
+   "Boards": "5",
+   "Qty To Buy": "10",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C2650",
+   "MPN": "IRFB4110PBF",
+   "Comment": "IRFB4110",
+   "Designator": "Q7,Q8,Q9,Q10",
+   "Qty Per Board": "4",
+   "Boards": "5",
+   "Qty To Buy": "20",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C2933177",
+   "MPN": "FRC0603F2493TS",
+   "Comment": "249k",
+   "Designator": "R1,R30",
+   "Qty Per Board": "2",
+   "Boards": "5",
+   "Qty To Buy": "10",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C131054",
+   "MPN": "RC0603FR-07499KL",
+   "Comment": "499k",
+   "Designator": "R3",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C2999456",
+   "MPN": "FRC0603F8872TS",
+   "Comment": "88.7k",
+   "Designator": "R4",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C2933260",
+   "MPN": "FRC0603F8062TS",
+   "Comment": "80.6k",
+   "Designator": "R17",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C25809",
+   "MPN": "0603WAF1213T5E",
+   "Comment": "121k",
+   "Designator": "R28,R64",
+   "Qty Per Board": "2",
+   "Boards": "5",
+   "Qty To Buy": "10",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C5126163",
+   "MPN": "FRC0603F8873TS",
+   "Comment": "887k",
+   "Designator": "R29",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C4210",
+   "MPN": "0603WAF1602T5E",
+   "Comment": "16k",
+   "Designator": "R32",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C695817",
+   "MPN": "ASR-K-3-2F",
+   "Comment": "2m",
+   "Designator": "R34,R49",
+   "Qty Per Board": "2",
+   "Boards": "5",
+   "Qty To Buy": "10",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C2930122",
+   "MPN": "FRC0603F6981TS",
+   "Comment": "R_CEIL 6.98k",
+   "Designator": "R36",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C2933256",
+   "MPN": "FRC0603F7321TS",
+   "Comment": "7.32k",
+   "Designator": "R37",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C2906999",
+   "MPN": "FRC0603F1803TS",
+   "Comment": "180k",
+   "Designator": "R38",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C2998120",
+   "MPN": "FRC0603F3481TS",
+   "Comment": "R_OVP 3.48k",
+   "Designator": "R51",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C22883",
+   "MPN": "0603WAF1583T5E",
+   "Comment": "R_BUSOVP 158k",
+   "Designator": "R53",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C22369812",
+   "MPN": "RCA0311KFLF",
+   "Comment": "11k",
+   "Designator": "R54,R60",
+   "Qty Per Board": "2",
+   "Boards": "5",
+   "Qty To Buy": "10",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C137795",
+   "MPN": "RC0603FR-0714KL",
+   "Comment": "14k",
+   "Designator": "R61",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C2998122",
+   "MPN": "FRC0603F3242TS",
+   "Comment": "32.4k",
+   "Designator": "R62",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C25961",
+   "MPN": "0603WAF2212T5E",
+   "Comment": "22.1k",
+   "Designator": "R65",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C137258",
+   "MPN": "RC1206FR-074R7L",
+   "Comment": "4.7",
+   "Designator": "R73,R74",
+   "Qty Per Board": "2",
+   "Boards": "5",
+   "Qty To Buy": "10",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C33178",
+   "MPN": "25121WJ0472T4E",
+   "Comment": "4.7k 1W",
+   "Designator": "R75,R76",
+   "Qty Per Board": "2",
+   "Boards": "5",
+   "Qty To Buy": "10",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C34355",
+   "MPN": "LM5017MRX/NOPB",
+   "Comment": "LM5017",
+   "Designator": "U1",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C23892",
+   "MPN": "TL431AIDBZR",
+   "Comment": "TL431",
+   "Designator": "U3",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C42379244",
+   "MPN": "EL357N(C)(TA)-G",
+   "Comment": "EL357N",
+   "Designator": "U4,U22",
+   "Qty Per Board": "2",
+   "Boards": "5",
+   "Qty To Buy": "10",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C19829592",
+   "MPN": "74LVC1G14GV",
+   "Comment": "74LVC1G14",
+   "Designator": "U5,U18",
+   "Qty Per Board": "2",
+   "Boards": "5",
+   "Qty To Buy": "10",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C7394021",
+   "MPN": "SN74LVC1G17DBVR(UMW)",
+   "Comment": "74LVC1G17",
+   "Designator": "U6,U7",
+   "Qty Per Board": "2",
+   "Boards": "5",
+   "Qty To Buy": "10",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C398355",
+   "MPN": "TLV9062IDR",
+   "Comment": "TLV9062",
+   "Designator": "U8,U9,U10",
+   "Qty Per Board": "3",
+   "Boards": "5",
+   "Qty To Buy": "15",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C13755",
+   "MPN": "LM5116MHX/NOPB",
+   "Comment": "LM5116",
+   "Designator": "U11",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C68323",
+   "MPN": "SG3525AP013TR",
+   "Comment": "SG3525A",
+   "Designator": "U12",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C2968",
+   "MPN": "IR2110STRPBF",
+   "Comment": "IR2110",
+   "Designator": "U13,U14",
+   "Qty Per Board": "2",
+   "Boards": "5",
+   "Qty To Buy": "10",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C8185",
+   "MPN": "SN74LVC1G00DCKR",
+   "Comment": "74LVC1G00",
+   "Designator": "U19,U21",
+   "Qty Per Board": "2",
+   "Boards": "5",
+   "Qty To Buy": "10",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C458768",
+   "MPN": "74LVC1G74DP,125",
+   "Comment": "74LVC1G74",
+   "Designator": "U20",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  }
+ ],
+ "bom_full_rows": [
+  {
+   "Comment": "2.2uF 100V",
+   "Designator": "C5,C6,C8,C45,C46,C47,C48",
+   "Qty Per Board": "7",
+   "Footprint": "C1210",
+   "MPN": "FS32X225K101EGG",
+   "LCSC": "C153036",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "1uF 100V",
+   "Designator": "C7,C34,C39,C55,C58",
+   "Qty Per Board": "5",
+   "Footprint": "C1206",
+   "MPN": "CL31B105KCHNNNE",
+   "LCSC": "C13832",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "1uF 25V",
+   "Designator": "C9,C22,C23,C25,C26,C35,C36,C53,C56",
+   "Qty Per Board": "9",
+   "Footprint": "C0603",
+   "MPN": "TCC0603X7R105K250CT",
+   "LCSC": "C380328",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "10n",
+   "Designator": "C10,C19,C29,C63,C71",
+   "Qty Per Board": "5",
+   "Footprint": "C0603",
+   "MPN": "CC0603KRX7R9BB103",
+   "LCSC": "C100042",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "3n3",
+   "Designator": "C11",
+   "Qty Per Board": "1",
+   "Footprint": "C0603",
+   "MPN": "CC0603KRX7R9BB332",
+   "LCSC": "C107088",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "100n",
+   "Designator": "C12,C15,C20,C21,C24,C27,C30,C33,C38,C49,C50,C52,C54,C57,C61,C62,C64,C66,C67,C68,C69,C70",
+   "Qty Per Board": "22",
+   "Footprint": "C0603",
+   "MPN": "CC0603KRX7R9BB104",
+   "LCSC": "C14663",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "10uF 25V",
+   "Designator": "C13,C14,C18",
+   "Qty Per Board": "3",
+   "Footprint": "C0805",
+   "MPN": "TCC0805X5R106K250FT",
+   "LCSC": "C5448891",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "22uF 25V",
+   "Designator": "C16,C17",
+   "Qty Per Board": "2",
+   "Footprint": "C1206",
+   "MPN": "CGA1206X5R226M250NT",
+   "LCSC": "C6119968",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "1n",
+   "Designator": "C28,C51,C65,C72",
+   "Qty Per Board": "4",
+   "Footprint": "C0603",
+   "MPN": "CC0603JRNPO9BN102",
+   "LCSC": "C106246",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "330nF",
+   "Designator": "C31,C32",
+   "Qty Per Board": "2",
+   "Footprint": "C1206",
+   "MPN": "CC1206KRX7R9BB334",
+   "LCSC": "C274377",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "2.2nF C0G",
+   "Designator": "C37",
+   "Qty Per Board": "1",
+   "Footprint": "C0805",
+   "MPN": "CL21C222JBFNNNE",
+   "LCSC": "C28260",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "2n2",
+   "Designator": "C40",
+   "Qty Per Board": "1",
+   "Footprint": "C0603",
+   "MPN": "CC0603KRX7R9BB222",
+   "LCSC": "C107082",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "100p",
+   "Designator": "C41,C60",
+   "Qty Per Board": "2",
+   "Footprint": "C0603",
+   "MPN": "CC0603JRNPO9BN101",
+   "LCSC": "C14665",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "100nF 100V",
+   "Designator": "C74,C75",
+   "Qty Per Board": "2",
+   "Footprint": "C0603",
+   "MPN": "CC0603KRX7R0BB104",
+   "LCSC": "C113803",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "2.2nF 100V C0G",
+   "Designator": "C88,C89",
+   "Qty Per Board": "2",
+   "Footprint": "C0805",
+   "MPN": "CC0805JKNPO0BN222",
+   "LCSC": "C513663",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "SMCJ58A",
+   "Designator": "D1",
+   "Qty Per Board": "1",
+   "Footprint": "SMC_L6.9-W5.9-LS7.9-RD",
+   "MPN": "SMCJ58A",
+   "LCSC": "C357975",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "1N4148W",
+   "Designator": "D2",
+   "Qty Per Board": "1",
+   "Footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+   "MPN": "1N4148W",
+   "LCSC": "C81598",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "BAT54S",
+   "Designator": "D3",
+   "Qty Per Board": "1",
+   "Footprint": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+   "MPN": "BAT54S,215",
+   "LCSC": "C47546",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "BAT54A",
+   "Designator": "D4",
+   "Qty Per Board": "1",
+   "Footprint": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+   "MPN": "LBAT54ALT1G",
+   "LCSC": "C12743",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "ES1D",
+   "Designator": "D5,D6,D7",
+   "Qty Per Board": "3",
+   "Footprint": "SMA_L4.3-W2.6-LS5.1-RD",
+   "MPN": "ES1D",
+   "LCSC": "C445494",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "MMSZ5245B 15V",
+   "Designator": "D8,D9,D10,D11,D12,D13",
+   "Qty Per Board": "6",
+   "Footprint": "SOD-123_L2.7-W1.6-LS3.7-RD",
+   "MPN": "MMSZ5245BT1G",
+   "LCSC": "C129730",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "nSMD020 0.2A PTC",
+   "Designator": "F1",
+   "Qty Per Board": "1",
+   "Footprint": "F1206",
+   "MPN": "nSMD020-30V",
+   "LCSC": "C69680",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "68uH",
+   "Designator": "L1",
+   "Qty Per Board": "1",
+   "Footprint": "IND-SMD_L6.0-W6.0",
+   "MPN": "YNR6045-680M",
+   "LCSC": "C341069",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "10uH 65A",
+   "Designator": "L2",
+   "Qty Per Board": "1",
+   "Footprint": "IND-SMD_3P-L27.9-W19.7-P10.43-LS27.9-BL-A",
+   "MPN": "FC-SE2920D-100M-60A",
+   "LCSC": "C51940308",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "2N7002",
+   "Designator": "Q1,Q2,Q3,Q4,Q11,Q12",
+   "Qty Per Board": "6",
+   "Footprint": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "MPN": "2N7002",
+   "LCSC": "C8545",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "249k",
+   "Designator": "R1,R30",
+   "Qty Per Board": "2",
+   "Footprint": "R0603",
+   "MPN": "FRC0603F2493TS",
+   "LCSC": "C2933177",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "10k",
+   "Designator": "R2,R5,R8,R11,R12,R15,R16,R21,R31,R43,R44,R47,R48,R50,R58,R59,R63,R67,R69,R70",
+   "Qty Per Board": "20",
+   "Footprint": "R0603",
+   "MPN": "0603WAF1002T5E",
+   "LCSC": "C25804",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "499k",
+   "Designator": "R3",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "RC0603FR-07499KL",
+   "LCSC": "C131054",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "88.7k",
+   "Designator": "R4",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "FRC0603F8872TS",
+   "LCSC": "C2999456",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "100k",
+   "Designator": "R6,R10,R14,R22,R24,R27,R33,R35,R66,R68",
+   "Qty Per Board": "10",
+   "Footprint": "R0603",
+   "MPN": "0603WAF1003T5E",
+   "LCSC": "C25803",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "470",
+   "Designator": "R7",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "0603WAF4700T5E",
+   "LCSC": "C23179",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "1k",
+   "Designator": "R9,R13,R18,R55,R57",
+   "Qty Per Board": "5",
+   "Footprint": "R0603",
+   "MPN": "0603WAF1001T5E",
+   "LCSC": "C21190",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "80.6k",
+   "Designator": "R17",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "FRC0603F8062TS",
+   "LCSC": "C2933260",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "150k",
+   "Designator": "R19",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "0603WAF1503T5E",
+   "LCSC": "C22807",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "100",
+   "Designator": "R20,R23",
+   "Qty Per Board": "2",
+   "Footprint": "R0603",
+   "MPN": "0603WAF1000T5E",
+   "LCSC": "C22775",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "75k",
+   "Designator": "R25",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "0603WAF7502T5E",
+   "LCSC": "C23242",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "4.7k",
+   "Designator": "R26",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "0603WAF4701T5E",
+   "LCSC": "C23162",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "121k",
+   "Designator": "R28,R64",
+   "Qty Per Board": "2",
+   "Footprint": "R0603",
+   "MPN": "0603WAF1213T5E",
+   "LCSC": "C25809",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "887k",
+   "Designator": "R29",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "FRC0603F8873TS",
+   "LCSC": "C5126163",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "16k",
+   "Designator": "R32",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "0603WAF1602T5E",
+   "LCSC": "C4210",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "2m",
+   "Designator": "R34,R49",
+   "Qty Per Board": "2",
+   "Footprint": "RES-SMD_L6.3-W3.1-1",
+   "MPN": "ASR-K-3-2F",
+   "LCSC": "C695817",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "R_CEIL 6.98k",
+   "Designator": "R36",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "FRC0603F6981TS",
+   "LCSC": "C2930122",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "7.32k",
+   "Designator": "R37",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "FRC0603F7321TS",
+   "LCSC": "C2933256",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "180k",
+   "Designator": "R38",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "FRC0603F1803TS",
+   "LCSC": "C2906999",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "22k",
+   "Designator": "R39,R52",
+   "Qty Per Board": "2",
+   "Footprint": "R0603",
+   "MPN": "0603WAF2202T5E",
+   "LCSC": "C31850",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "330",
+   "Designator": "R40",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "0603WAF3300T5E",
+   "LCSC": "C23138",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "10",
+   "Designator": "R41,R42,R45,R46",
+   "Qty Per Board": "4",
+   "Footprint": "R0603",
+   "MPN": "0603WAF100JT5E",
+   "LCSC": "C22859",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "R_OVP 3.48k",
+   "Designator": "R51",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "FRC0603F3481TS",
+   "LCSC": "C2998120",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "R_BUSOVP 158k",
+   "Designator": "R53",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "0603WAF1583T5E",
+   "LCSC": "C22883",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "11k",
+   "Designator": "R54,R60",
+   "Qty Per Board": "2",
+   "Footprint": "R0603",
+   "MPN": "RCA0311KFLF",
+   "LCSC": "C22369812",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "24k",
+   "Designator": "R56",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "0603WAF2402T5E",
+   "LCSC": "C23352",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "14k",
+   "Designator": "R61",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "RC0603FR-0714KL",
+   "LCSC": "C137795",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "32.4k",
+   "Designator": "R62",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "FRC0603F3242TS",
+   "LCSC": "C2998122",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "22.1k",
+   "Designator": "R65",
+   "Qty Per Board": "1",
+   "Footprint": "R0603",
+   "MPN": "0603WAF2212T5E",
+   "LCSC": "C25961",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "2.2",
+   "Designator": "R71,R72",
+   "Qty Per Board": "2",
+   "Footprint": "R0603",
+   "MPN": "0603WAF220KT5E",
+   "LCSC": "C22939",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "4.7",
+   "Designator": "R73,R74",
+   "Qty Per Board": "2",
+   "Footprint": "R1206",
+   "MPN": "RC1206FR-074R7L",
+   "LCSC": "C137258",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "4.7k 1W",
+   "Designator": "R75,R76",
+   "Qty Per Board": "2",
+   "Footprint": "R2512",
+   "MPN": "25121WJ0472T4E",
+   "LCSC": "C33178",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "LM5017",
+   "Designator": "U1",
+   "Qty Per Board": "1",
+   "Footprint": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL-EP2.0",
+   "MPN": "LM5017MRX/NOPB",
+   "LCSC": "C34355",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "AMS1117-5.0",
+   "Designator": "U2",
+   "Qty Per Board": "1",
+   "Footprint": "SOT-223_L6.5-W3.5-P2.30-LS7.0-BR",
+   "MPN": "AMS1117-5.0",
+   "LCSC": "C6187",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "TL431",
+   "Designator": "U3",
+   "Qty Per Board": "1",
+   "Footprint": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+   "MPN": "TL431AIDBZR",
+   "LCSC": "C23892",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "EL357N",
+   "Designator": "U4,U22",
+   "Qty Per Board": "2",
+   "Footprint": "OPTO-SMD-4_L4.4-W4.1-P2.54-LS7.0-TL",
+   "MPN": "EL357N(C)(TA)-G",
+   "LCSC": "C42379244",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "74LVC1G14",
+   "Designator": "U5,U18",
+   "Qty Per Board": "2",
+   "Footprint": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+   "MPN": "74LVC1G14GV",
+   "LCSC": "C19829592",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "74LVC1G17",
+   "Designator": "U6,U7",
+   "Qty Per Board": "2",
+   "Footprint": "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR",
+   "MPN": "SN74LVC1G17DBVR(UMW)",
+   "LCSC": "C7394021",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "TLV9062",
+   "Designator": "U8,U9,U10",
+   "Qty Per Board": "3",
+   "Footprint": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "MPN": "TLV9062IDR",
+   "LCSC": "C398355",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "LM5116",
+   "Designator": "U11",
+   "Qty Per Board": "1",
+   "Footprint": "HTSSOP-20_L6.5-W4.4-P0.65-LS6.4-BL-EP",
+   "MPN": "LM5116MHX/NOPB",
+   "LCSC": "C13755",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "SG3525A",
+   "Designator": "U12",
+   "Qty Per Board": "1",
+   "Footprint": "SOIC-16_L9.9-W3.9-P1.27-LS6.0-BL",
+   "MPN": "SG3525AP013TR",
+   "LCSC": "C68323",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "IR2110",
+   "Designator": "U13,U14",
+   "Qty Per Board": "2",
+   "Footprint": "SOIC-16_L10.3-W7.5-P1.27-LS10.3-BL",
+   "MPN": "IR2110STRPBF",
+   "LCSC": "C2968",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "LM393",
+   "Designator": "U15,U16,U17",
+   "Qty Per Board": "3",
+   "Footprint": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "MPN": "LM393DR2G",
+   "LCSC": "C7955",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "74LVC1G00",
+   "Designator": "U19,U21",
+   "Qty Per Board": "2",
+   "Footprint": "SOT-353_L2.1-W1.3-P0.65-LS2.3-BR",
+   "MPN": "SN74LVC1G00DCKR",
+   "LCSC": "C8185",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "74LVC1G74",
+   "Designator": "U20",
+   "Qty Per Board": "1",
+   "Footprint": "TSSOP-8_L3.0-W3.0-P0.65-LS4.0-BL",
+   "MPN": "74LVC1G74DP,125",
+   "LCSC": "C458768",
+   "Assembly Class": "smt_placed",
+   "Instructions": ""
+  },
+  {
+   "Comment": "470uF 63V",
+   "Designator": "C1,C2,C3,C4,C42,C43,C44",
+   "Qty Per Board": "7",
+   "Footprint": "CAP-TH_BD12.5-P5.00-D0.6-FD",
+   "MPN": "ERJ1JM471W25OT",
+   "LCSC": "C106569",
+   "Assembly Class": "tht",
+   "Instructions": "Through-hole - JLC THT assembly (or hand-solder after reflow); not on the SMT line."
+  },
+  {
+   "Comment": "50uF 600V PP DC-block",
+   "Designator": "C59,C73",
+   "Qty Per Board": "2",
+   "Footprint": "CAP-TH_4P-L42.0-W35.0-P37.50-S20.30-D1.2",
+   "MPN": "C3D1U506KFAA382",
+   "LCSC": "C783662",
+   "Assembly Class": "tht",
+   "Instructions": "Through-hole - JLC THT assembly (or hand-solder after reflow); not on the SMT line."
+  },
+  {
+   "Comment": "100uF 63V polymer",
+   "Designator": "C76,C77,C78,C79,C80,C81,C82,C83,C84,C85,C86,C87",
+   "Qty Per Board": "12",
+   "Footprint": "CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "MPN": "PA63V100M8x12",
+   "LCSC": "C46550453",
+   "Assembly Class": "tht",
+   "Instructions": "Through-hole - JLC THT assembly (or hand-solder after reflow); not on the SMT line."
+  },
+  {
+   "Comment": "J_CTRL 2x10 IDC",
+   "Designator": "J5",
+   "Qty Per Board": "1",
+   "Footprint": "CONN-TH_20P-P2.54_BH254V-20P",
+   "MPN": "BH254V-20P",
+   "LCSC": "C492444",
+   "Assembly Class": "tht",
+   "Instructions": "Through-hole - JLC THT assembly (or hand-solder after reflow); not on the SMT line."
+  },
+  {
+   "Comment": "J_MON 4P 5.08",
+   "Designator": "J6",
+   "Qty Per Board": "1",
+   "Footprint": "CONN-TH_4P-P5.08_KF142V-5.08-4P",
+   "MPN": "KF142V-5.08-4P",
+   "LCSC": "C475136",
+   "Assembly Class": "tht",
+   "Instructions": "Through-hole - JLC THT assembly (or hand-solder after reflow); not on the SMT line."
+  },
+  {
+   "Comment": "IPP045N10N3G",
+   "Designator": "Q5,Q6",
+   "Qty Per Board": "2",
+   "Footprint": "TO-220-3_L10.0-W4.5-P2.54-L",
+   "MPN": "IPP045N10N3G(UMW)",
+   "LCSC": "C18209203",
+   "Assembly Class": "tht",
+   "Instructions": "Through-hole - JLC THT assembly (or hand-solder after reflow); not on the SMT line."
+  },
+  {
+   "Comment": "IRFB4110",
+   "Designator": "Q7,Q8,Q9,Q10",
+   "Qty Per Board": "4",
+   "Footprint": "TO-220-3_L10.0-W4.5-P2.54-L",
+   "MPN": "IRFB4110PBF",
+   "LCSC": "C2650",
+   "Assembly Class": "tht",
+   "Instructions": "Through-hole - JLC THT assembly (or hand-solder after reflow); not on the SMT line."
+  },
+  {
+   "Comment": "",
+   "Designator": "H1,H2,H3,H4,J1,J2,J3,J4,NT1,NT2",
+   "Qty Per Board": "10",
+   "Footprint": "",
+   "MPN": "",
+   "LCSC": "",
+   "Assembly Class": "board_feature",
+   "Instructions": "Realised in copper - nothing to buy or place."
+  }
+ ],
+ "cpl_rows": [
+  {
+   "Designator": "C1",
+   "Mid X": "22.0000",
+   "Mid Y": "-12.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C2",
+   "Mid X": "36.0000",
+   "Mid Y": "-12.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C3",
+   "Mid X": "22.0000",
+   "Mid Y": "-27.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C4",
+   "Mid X": "36.0000",
+   "Mid Y": "-27.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C5",
+   "Mid X": "45.0000",
+   "Mid Y": "-17.0000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "C6",
+   "Mid X": "48.5000",
+   "Mid Y": "-17.0000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "C7",
+   "Mid X": "39.4000",
+   "Mid Y": "-51.8000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "C8",
+   "Mid X": "37.2000",
+   "Mid Y": "-46.8000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C9",
+   "Mid X": "33.6000",
+   "Mid Y": "-58.4000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "C10",
+   "Mid X": "36.5000",
+   "Mid Y": "-58.3000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C11",
+   "Mid X": "35.0000",
+   "Mid Y": "-62.3000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "C12",
+   "Mid X": "33.8000",
+   "Mid Y": "-60.1000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "C13",
+   "Mid X": "47.2000",
+   "Mid Y": "-57.1000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "C14",
+   "Mid X": "48.2000",
+   "Mid Y": "-61.7000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C15",
+   "Mid X": "47.6000",
+   "Mid Y": "-59.9000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C16",
+   "Mid X": "132.3000",
+   "Mid Y": "-105.7000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "C17",
+   "Mid X": "125.3000",
+   "Mid Y": "-103.0000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "C18",
+   "Mid X": "124.4000",
+   "Mid Y": "-86.1000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "C19",
+   "Mid X": "58.4000",
+   "Mid Y": "-105.8000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "C20",
+   "Mid X": "57.6000",
+   "Mid Y": "-98.8000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "C21",
+   "Mid X": "41.0000",
+   "Mid Y": "-94.3000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "C22",
+   "Mid X": "47.0000",
+   "Mid Y": "-83.9000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "C23",
+   "Mid X": "49.6000",
+   "Mid Y": "-79.5000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "C24",
+   "Mid X": "52.1000",
+   "Mid Y": "-100.2000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "C25",
+   "Mid X": "48.5000",
+   "Mid Y": "-90.9000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "C26",
+   "Mid X": "51.2000",
+   "Mid Y": "-87.7000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "C27",
+   "Mid X": "93.9000",
+   "Mid Y": "-99.4000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "C28",
+   "Mid X": "89.3000",
+   "Mid Y": "-99.3000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "C29",
+   "Mid X": "98.3000",
+   "Mid Y": "-103.5000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C30",
+   "Mid X": "54.9000",
+   "Mid Y": "-87.0000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "C31",
+   "Mid X": "58.2000",
+   "Mid Y": "-75.2000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "C32",
+   "Mid X": "59.1000",
+   "Mid Y": "-87.5000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "C33",
+   "Mid X": "53.9000",
+   "Mid Y": "-69.5000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "C34",
+   "Mid X": "52.0000",
+   "Mid Y": "-48.4000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "C35",
+   "Mid X": "62.0000",
+   "Mid Y": "-41.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C36",
+   "Mid X": "58.6000",
+   "Mid Y": "-40.6000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "C37",
+   "Mid X": "58.3000",
+   "Mid Y": "-53.7000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "C38",
+   "Mid X": "60.6000",
+   "Mid Y": "-53.4000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "C39",
+   "Mid X": "56.2000",
+   "Mid Y": "-38.6000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "C40",
+   "Mid X": "64.0000",
+   "Mid Y": "-54.4000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "C41",
+   "Mid X": "63.2000",
+   "Mid Y": "-52.0000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "C42",
+   "Mid X": "99.0000",
+   "Mid Y": "-12.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C43",
+   "Mid X": "113.0000",
+   "Mid Y": "-12.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C44",
+   "Mid X": "127.0000",
+   "Mid Y": "-12.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C45",
+   "Mid X": "108.6000",
+   "Mid Y": "-26.0000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "C46",
+   "Mid X": "112.0000",
+   "Mid Y": "-26.0000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "C47",
+   "Mid X": "115.4000",
+   "Mid Y": "-26.0000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "C48",
+   "Mid X": "112.0000",
+   "Mid Y": "-31.5000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "C49",
+   "Mid X": "83.3000",
+   "Mid Y": "-58.0000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "C50",
+   "Mid X": "77.7000",
+   "Mid Y": "-53.9000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C51",
+   "Mid X": "72.5000",
+   "Mid Y": "-60.0000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "C52",
+   "Mid X": "75.3000",
+   "Mid Y": "-67.6000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "C53",
+   "Mid X": "110.3000",
+   "Mid Y": "-52.6000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "C54",
+   "Mid X": "113.2000",
+   "Mid Y": "-38.0000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "C55",
+   "Mid X": "114.5400",
+   "Mid Y": "-53.0000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "C56",
+   "Mid X": "85.3000",
+   "Mid Y": "-53.9000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "C57",
+   "Mid X": "88.2000",
+   "Mid Y": "-38.7000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "C58",
+   "Mid X": "89.5400",
+   "Mid Y": "-54.0000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "C59",
+   "Mid X": "155.2000",
+   "Mid Y": "-40.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C60",
+   "Mid X": "92.9000",
+   "Mid Y": "-90.1000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "C61",
+   "Mid X": "70.7000",
+   "Mid Y": "-81.7000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "C62",
+   "Mid X": "74.2000",
+   "Mid Y": "-90.1000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "C63",
+   "Mid X": "77.0000",
+   "Mid Y": "-78.2000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C64",
+   "Mid X": "98.6000",
+   "Mid Y": "-89.5000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C65",
+   "Mid X": "108.0000",
+   "Mid Y": "-86.8000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "C66",
+   "Mid X": "80.0000",
+   "Mid Y": "-89.8000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "C67",
+   "Mid X": "77.2000",
+   "Mid Y": "-96.4000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "C68",
+   "Mid X": "69.8000",
+   "Mid Y": "-100.3000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C69",
+   "Mid X": "65.4000",
+   "Mid Y": "-101.2000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "C70",
+   "Mid X": "62.0000",
+   "Mid Y": "-90.7000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "C71",
+   "Mid X": "78.7000",
+   "Mid Y": "-80.5000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "C72",
+   "Mid X": "84.6000",
+   "Mid Y": "-38.3000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C73",
+   "Mid X": "157.0000",
+   "Mid Y": "-78.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C74",
+   "Mid X": "53.0000",
+   "Mid Y": "-50.5000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C75",
+   "Mid X": "41.5000",
+   "Mid Y": "-50.5000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "C76",
+   "Mid X": "10.0000",
+   "Mid Y": "-58.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C77",
+   "Mid X": "20.0000",
+   "Mid Y": "-58.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C78",
+   "Mid X": "10.0000",
+   "Mid Y": "-67.5000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C79",
+   "Mid X": "20.0000",
+   "Mid Y": "-67.5000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C80",
+   "Mid X": "10.0000",
+   "Mid Y": "-77.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C81",
+   "Mid X": "20.0000",
+   "Mid Y": "-77.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C82",
+   "Mid X": "138.5000",
+   "Mid Y": "-13.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C83",
+   "Mid X": "147.7000",
+   "Mid Y": "-13.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C84",
+   "Mid X": "156.9000",
+   "Mid Y": "-13.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C85",
+   "Mid X": "166.1000",
+   "Mid Y": "-13.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C86",
+   "Mid X": "175.3000",
+   "Mid Y": "-13.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C87",
+   "Mid X": "184.5000",
+   "Mid Y": "-13.6000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C88",
+   "Mid X": "130.0000",
+   "Mid Y": "-63.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "C89",
+   "Mid X": "106.0000",
+   "Mid Y": "-64.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "D1",
+   "Mid X": "22.0000",
+   "Mid Y": "-39.0000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "D2",
+   "Mid X": "49.3000",
+   "Mid Y": "-108.9000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "D3",
+   "Mid X": "96.0000",
+   "Mid Y": "-96.4000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "D4",
+   "Mid X": "61.3000",
+   "Mid Y": "-79.8000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "D5",
+   "Mid X": "50.6000",
+   "Mid Y": "-42.5000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "D6",
+   "Mid X": "117.5500",
+   "Mid Y": "-54.8000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "D7",
+   "Mid X": "88.0000",
+   "Mid Y": "-57.8000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "D8",
+   "Mid X": "48.0700",
+   "Mid Y": "-44.0100",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "D9",
+   "Mid X": "65.2500",
+   "Mid Y": "-40.5000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "D10",
+   "Mid X": "125.4400",
+   "Mid Y": "-39.2500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "D11",
+   "Mid X": "120.2000",
+   "Mid Y": "-53.5000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "D12",
+   "Mid X": "101.5600",
+   "Mid Y": "-39.1100",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "D13",
+   "Mid X": "100.0000",
+   "Mid Y": "-63.5000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "F1",
+   "Mid X": "36.6000",
+   "Mid Y": "-109.1000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "J5",
+   "Mid X": "48.0000",
+   "Mid Y": "-116.7800",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "J6",
+   "Mid X": "96.0000",
+   "Mid Y": "-114.0400",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "L1",
+   "Mid X": "42.2000",
+   "Mid Y": "-59.9000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "L2",
+   "Mid X": "78.0000",
+   "Mid Y": "-15.5000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "Q1",
+   "Mid X": "55.1000",
+   "Mid Y": "-74.8000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "Q2",
+   "Mid X": "58.9000",
+   "Mid Y": "-84.0000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "Q3",
+   "Mid X": "56.7000",
+   "Mid Y": "-60.9000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "Q4",
+   "Mid X": "60.5000",
+   "Mid Y": "-60.0000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "Q5",
+   "Mid X": "50.0000",
+   "Mid Y": "-36.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "Q6",
+   "Mid X": "65.0000",
+   "Mid Y": "-36.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "Q7",
+   "Mid X": "124.0000",
+   "Mid Y": "-36.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "Q8",
+   "Mid X": "124.0000",
+   "Mid Y": "-59.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "Q9",
+   "Mid X": "100.0000",
+   "Mid Y": "-36.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "Q10",
+   "Mid X": "100.0000",
+   "Mid Y": "-59.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "Q11",
+   "Mid X": "62.7000",
+   "Mid Y": "-107.8000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "Q12",
+   "Mid X": "68.7500",
+   "Mid Y": "-89.0100",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R1",
+   "Mid X": "30.0000",
+   "Mid Y": "-49.8000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R2",
+   "Mid X": "30.7000",
+   "Mid Y": "-52.6000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R3",
+   "Mid X": "32.2000",
+   "Mid Y": "-47.4000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R4",
+   "Mid X": "31.1000",
+   "Mid Y": "-60.6000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R5",
+   "Mid X": "30.0000",
+   "Mid Y": "-55.9000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R6",
+   "Mid X": "36.9000",
+   "Mid Y": "-60.9000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R7",
+   "Mid X": "128.2000",
+   "Mid Y": "-88.2000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R8",
+   "Mid X": "58.4000",
+   "Mid Y": "-103.1000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R9",
+   "Mid X": "44.1000",
+   "Mid Y": "-102.3000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R10",
+   "Mid X": "43.3000",
+   "Mid Y": "-99.2000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R11",
+   "Mid X": "46.5000",
+   "Mid Y": "-87.7000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R12",
+   "Mid X": "47.8000",
+   "Mid Y": "-79.6000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R13",
+   "Mid X": "44.9000",
+   "Mid Y": "-108.9000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R14",
+   "Mid X": "47.3000",
+   "Mid Y": "-104.2000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R15",
+   "Mid X": "48.3000",
+   "Mid Y": "-95.3000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R16",
+   "Mid X": "49.4000",
+   "Mid Y": "-87.7000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R17",
+   "Mid X": "49.4000",
+   "Mid Y": "-83.8000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R18",
+   "Mid X": "98.4000",
+   "Mid Y": "-101.7000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R19",
+   "Mid X": "89.4000",
+   "Mid Y": "-97.5000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R20",
+   "Mid X": "76.8000",
+   "Mid Y": "-99.6000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R21",
+   "Mid X": "97.7000",
+   "Mid Y": "-106.1000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R22",
+   "Mid X": "100.5000",
+   "Mid Y": "-106.9000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R23",
+   "Mid X": "42.8000",
+   "Mid Y": "-105.9000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R24",
+   "Mid X": "58.0000",
+   "Mid Y": "-79.7000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R25",
+   "Mid X": "54.3000",
+   "Mid Y": "-89.5000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R26",
+   "Mid X": "61.8000",
+   "Mid Y": "-76.8000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R27",
+   "Mid X": "62.6000",
+   "Mid Y": "-73.4000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R28",
+   "Mid X": "65.2000",
+   "Mid Y": "-68.4000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R29",
+   "Mid X": "65.2000",
+   "Mid Y": "-73.1000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R30",
+   "Mid X": "52.2000",
+   "Mid Y": "-53.4000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R31",
+   "Mid X": "54.0000",
+   "Mid Y": "-53.4000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R32",
+   "Mid X": "55.7000",
+   "Mid Y": "-53.4000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R33",
+   "Mid X": "54.9000",
+   "Mid Y": "-57.9000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R34",
+   "Mid X": "69.0000",
+   "Mid Y": "-42.0000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R35",
+   "Mid X": "63.7000",
+   "Mid Y": "-58.8000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R36",
+   "Mid X": "62.4000",
+   "Mid Y": "-56.4000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R37",
+   "Mid X": "65.4000",
+   "Mid Y": "-56.4000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R38",
+   "Mid X": "64.8000",
+   "Mid Y": "-52.0000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R39",
+   "Mid X": "69.7000",
+   "Mid Y": "-62.3000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R40",
+   "Mid X": "72.5000",
+   "Mid Y": "-63.2000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R41",
+   "Mid X": "117.6000",
+   "Mid Y": "-37.2000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R42",
+   "Mid X": "108.0000",
+   "Mid Y": "-52.6000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R43",
+   "Mid X": "121.2000",
+   "Mid Y": "-38.9000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R44",
+   "Mid X": "110.3000",
+   "Mid Y": "-62.9000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R45",
+   "Mid X": "93.4000",
+   "Mid Y": "-38.4000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R46",
+   "Mid X": "82.9000",
+   "Mid Y": "-53.6000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R47",
+   "Mid X": "97.5000",
+   "Mid Y": "-38.9000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R48",
+   "Mid X": "93.6000",
+   "Mid Y": "-54.4000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R49",
+   "Mid X": "114.0000",
+   "Mid Y": "-63.0000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R50",
+   "Mid X": "103.1000",
+   "Mid Y": "-92.9000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R51",
+   "Mid X": "76.0000",
+   "Mid Y": "-90.2000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R52",
+   "Mid X": "72.4000",
+   "Mid Y": "-90.2000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R53",
+   "Mid X": "74.5000",
+   "Mid Y": "-75.8000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R54",
+   "Mid X": "77.3000",
+   "Mid Y": "-76.4000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R55",
+   "Mid X": "109.9000",
+   "Mid Y": "-85.3000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R56",
+   "Mid X": "107.1000",
+   "Mid Y": "-84.3000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R57",
+   "Mid X": "106.4000",
+   "Mid Y": "-81.5000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R58",
+   "Mid X": "94.1000",
+   "Mid Y": "-84.8000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R59",
+   "Mid X": "94.8000",
+   "Mid Y": "-87.6000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R60",
+   "Mid X": "96.7000",
+   "Mid Y": "-80.4000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "R61",
+   "Mid X": "99.5000",
+   "Mid Y": "-81.2000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R62",
+   "Mid X": "82.7000",
+   "Mid Y": "-98.3000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R63",
+   "Mid X": "85.5000",
+   "Mid Y": "-97.6000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R64",
+   "Mid X": "58.5000",
+   "Mid Y": "-57.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R65",
+   "Mid X": "81.2000",
+   "Mid Y": "-81.0000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R66",
+   "Mid X": "80.3000",
+   "Mid Y": "-83.8000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R67",
+   "Mid X": "78.6000",
+   "Mid Y": "-107.7300",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "R68",
+   "Mid X": "68.4300",
+   "Mid Y": "-95.3400",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R69",
+   "Mid X": "79.0000",
+   "Mid Y": "-104.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R70",
+   "Mid X": "55.8100",
+   "Mid Y": "-103.3700",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R71",
+   "Mid X": "47.0000",
+   "Mid Y": "-40.5000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R72",
+   "Mid X": "61.6900",
+   "Mid Y": "-39.2900",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "R73",
+   "Mid X": "130.5000",
+   "Mid Y": "-57.0000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R74",
+   "Mid X": "106.5000",
+   "Mid Y": "-56.0000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R75",
+   "Mid X": "74.6000",
+   "Mid Y": "-36.1000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "R76",
+   "Mid X": "82.0100",
+   "Mid Y": "-32.2500",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "U1",
+   "Mid X": "35.0000",
+   "Mid Y": "-53.0000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "U2",
+   "Mid X": "131.6000",
+   "Mid Y": "-100.1000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "U3",
+   "Mid X": "124.5000",
+   "Mid Y": "-89.4000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "U4",
+   "Mid X": "54.9000",
+   "Mid Y": "-109.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "U5",
+   "Mid X": "60.6000",
+   "Mid Y": "-99.4000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "U6",
+   "Mid X": "44.1000",
+   "Mid Y": "-94.7000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "U7",
+   "Mid X": "49.0000",
+   "Mid Y": "-99.8000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "U8",
+   "Mid X": "91.9000",
+   "Mid Y": "-103.4000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "U9",
+   "Mid X": "53.7000",
+   "Mid Y": "-81.5000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "U10",
+   "Mid X": "59.4000",
+   "Mid Y": "-68.3000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "U11",
+   "Mid X": "58.0000",
+   "Mid Y": "-47.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "U12",
+   "Mid X": "78.0000",
+   "Mid Y": "-60.4000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "U13",
+   "Mid X": "112.0000",
+   "Mid Y": "-45.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "U14",
+   "Mid X": "87.0000",
+   "Mid Y": "-46.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "U15",
+   "Mid X": "74.7000",
+   "Mid Y": "-83.7000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "U16",
+   "Mid X": "100.6000",
+   "Mid Y": "-85.5000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "U17",
+   "Mid X": "84.0000",
+   "Mid Y": "-91.8000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "U18",
+   "Mid X": "74.2000",
+   "Mid Y": "-95.8000",
+   "Layer": "Top",
+   "Rotation": "90.0000"
+  },
+  {
+   "Designator": "U19",
+   "Mid X": "69.9000",
+   "Mid Y": "-97.7000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  },
+  {
+   "Designator": "U20",
+   "Mid X": "65.1000",
+   "Mid Y": "-97.3000",
+   "Layer": "Top",
+   "Rotation": "180.0000"
+  },
+  {
+   "Designator": "U21",
+   "Mid X": "64.6000",
+   "Mid Y": "-90.8000",
+   "Layer": "Top",
+   "Rotation": "270.0000"
+  },
+  {
+   "Designator": "U22",
+   "Mid X": "71.5000",
+   "Mid Y": "-109.0000",
+   "Layer": "Top",
+   "Rotation": "0.0000"
+  }
+ ],
+ "assembly_classes": {
+  "C1": "tht",
+  "C2": "tht",
+  "C3": "tht",
+  "C4": "tht",
+  "C5": "smt_placed",
+  "C6": "smt_placed",
+  "C7": "smt_placed",
+  "C8": "smt_placed",
+  "C9": "smt_placed",
+  "C10": "smt_placed",
+  "C11": "smt_placed",
+  "C12": "smt_placed",
+  "C13": "smt_placed",
+  "C14": "smt_placed",
+  "C15": "smt_placed",
+  "C16": "smt_placed",
+  "C17": "smt_placed",
+  "C18": "smt_placed",
+  "C19": "smt_placed",
+  "C20": "smt_placed",
+  "C21": "smt_placed",
+  "C22": "smt_placed",
+  "C23": "smt_placed",
+  "C24": "smt_placed",
+  "C25": "smt_placed",
+  "C26": "smt_placed",
+  "C27": "smt_placed",
+  "C28": "smt_placed",
+  "C29": "smt_placed",
+  "C30": "smt_placed",
+  "C31": "smt_placed",
+  "C32": "smt_placed",
+  "C33": "smt_placed",
+  "C34": "smt_placed",
+  "C35": "smt_placed",
+  "C36": "smt_placed",
+  "C37": "smt_placed",
+  "C38": "smt_placed",
+  "C39": "smt_placed",
+  "C40": "smt_placed",
+  "C41": "smt_placed",
+  "C42": "tht",
+  "C43": "tht",
+  "C44": "tht",
+  "C45": "smt_placed",
+  "C46": "smt_placed",
+  "C47": "smt_placed",
+  "C48": "smt_placed",
+  "C49": "smt_placed",
+  "C50": "smt_placed",
+  "C51": "smt_placed",
+  "C52": "smt_placed",
+  "C53": "smt_placed",
+  "C54": "smt_placed",
+  "C55": "smt_placed",
+  "C56": "smt_placed",
+  "C57": "smt_placed",
+  "C58": "smt_placed",
+  "C59": "tht",
+  "C60": "smt_placed",
+  "C61": "smt_placed",
+  "C62": "smt_placed",
+  "C63": "smt_placed",
+  "C64": "smt_placed",
+  "C65": "smt_placed",
+  "C66": "smt_placed",
+  "C67": "smt_placed",
+  "C68": "smt_placed",
+  "C69": "smt_placed",
+  "C70": "smt_placed",
+  "C71": "smt_placed",
+  "C72": "smt_placed",
+  "C73": "tht",
+  "C74": "smt_placed",
+  "C75": "smt_placed",
+  "C76": "tht",
+  "C77": "tht",
+  "C78": "tht",
+  "C79": "tht",
+  "C80": "tht",
+  "C81": "tht",
+  "C82": "tht",
+  "C83": "tht",
+  "C84": "tht",
+  "C85": "tht",
+  "C86": "tht",
+  "C87": "tht",
+  "C88": "smt_placed",
+  "C89": "smt_placed",
+  "D1": "smt_placed",
+  "D2": "smt_placed",
+  "D3": "smt_placed",
+  "D4": "smt_placed",
+  "D5": "smt_placed",
+  "D6": "smt_placed",
+  "D7": "smt_placed",
+  "D8": "smt_placed",
+  "D9": "smt_placed",
+  "D10": "smt_placed",
+  "D11": "smt_placed",
+  "D12": "smt_placed",
+  "D13": "smt_placed",
+  "F1": "smt_placed",
+  "H1": "board_feature",
+  "H2": "board_feature",
+  "H3": "board_feature",
+  "H4": "board_feature",
+  "J1": "board_feature",
+  "J2": "board_feature",
+  "J3": "board_feature",
+  "J4": "board_feature",
+  "J5": "tht",
+  "J6": "tht",
+  "L1": "smt_placed",
+  "L2": "smt_placed",
+  "NT1": "board_feature",
+  "NT2": "board_feature",
+  "Q1": "smt_placed",
+  "Q2": "smt_placed",
+  "Q3": "smt_placed",
+  "Q4": "smt_placed",
+  "Q5": "tht",
+  "Q6": "tht",
+  "Q7": "tht",
+  "Q8": "tht",
+  "Q9": "tht",
+  "Q10": "tht",
+  "Q11": "smt_placed",
+  "Q12": "smt_placed",
+  "R1": "smt_placed",
+  "R2": "smt_placed",
+  "R3": "smt_placed",
+  "R4": "smt_placed",
+  "R5": "smt_placed",
+  "R6": "smt_placed",
+  "R7": "smt_placed",
+  "R8": "smt_placed",
+  "R9": "smt_placed",
+  "R10": "smt_placed",
+  "R11": "smt_placed",
+  "R12": "smt_placed",
+  "R13": "smt_placed",
+  "R14": "smt_placed",
+  "R15": "smt_placed",
+  "R16": "smt_placed",
+  "R17": "smt_placed",
+  "R18": "smt_placed",
+  "R19": "smt_placed",
+  "R20": "smt_placed",
+  "R21": "smt_placed",
+  "R22": "smt_placed",
+  "R23": "smt_placed",
+  "R24": "smt_placed",
+  "R25": "smt_placed",
+  "R26": "smt_placed",
+  "R27": "smt_placed",
+  "R28": "smt_placed",
+  "R29": "smt_placed",
+  "R30": "smt_placed",
+  "R31": "smt_placed",
+  "R32": "smt_placed",
+  "R33": "smt_placed",
+  "R34": "smt_placed",
+  "R35": "smt_placed",
+  "R36": "smt_placed",
+  "R37": "smt_placed",
+  "R38": "smt_placed",
+  "R39": "smt_placed",
+  "R40": "smt_placed",
+  "R41": "smt_placed",
+  "R42": "smt_placed",
+  "R43": "smt_placed",
+  "R44": "smt_placed",
+  "R45": "smt_placed",
+  "R46": "smt_placed",
+  "R47": "smt_placed",
+  "R48": "smt_placed",
+  "R49": "smt_placed",
+  "R50": "smt_placed",
+  "R51": "smt_placed",
+  "R52": "smt_placed",
+  "R53": "smt_placed",
+  "R54": "smt_placed",
+  "R55": "smt_placed",
+  "R56": "smt_placed",
+  "R57": "smt_placed",
+  "R58": "smt_placed",
+  "R59": "smt_placed",
+  "R60": "smt_placed",
+  "R61": "smt_placed",
+  "R62": "smt_placed",
+  "R63": "smt_placed",
+  "R64": "smt_placed",
+  "R65": "smt_placed",
+  "R66": "smt_placed",
+  "R67": "smt_placed",
+  "R68": "smt_placed",
+  "R69": "smt_placed",
+  "R70": "smt_placed",
+  "R71": "smt_placed",
+  "R72": "smt_placed",
+  "R73": "smt_placed",
+  "R74": "smt_placed",
+  "R75": "smt_placed",
+  "R76": "smt_placed",
+  "U1": "smt_placed",
+  "U2": "smt_placed",
+  "U3": "smt_placed",
+  "U4": "smt_placed",
+  "U5": "smt_placed",
+  "U6": "smt_placed",
+  "U7": "smt_placed",
+  "U8": "smt_placed",
+  "U9": "smt_placed",
+  "U10": "smt_placed",
+  "U11": "smt_placed",
+  "U12": "smt_placed",
+  "U13": "smt_placed",
+  "U14": "smt_placed",
+  "U15": "smt_placed",
+  "U16": "smt_placed",
+  "U17": "smt_placed",
+  "U18": "smt_placed",
+  "U19": "smt_placed",
+  "U20": "smt_placed",
+  "U21": "smt_placed",
+  "U22": "smt_placed"
+ },
+ "class_counts": {
+  "smt_placed": 188,
+  "tht": 29,
+  "board_feature": 10
+ },
+ "not_placed": [],
+ "rotation_audit": [
+  {
+   "ref": "C1",
+   "package": "CAP-TH_BD12.5-P5.00-D0.6-FD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C2",
+   "package": "CAP-TH_BD12.5-P5.00-D0.6-FD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C3",
+   "package": "CAP-TH_BD12.5-P5.00-D0.6-FD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C4",
+   "package": "CAP-TH_BD12.5-P5.00-D0.6-FD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C5",
+   "package": "C1210",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C6",
+   "package": "C1210",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C7",
+   "package": "C1206",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C8",
+   "package": "C1210",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C9",
+   "package": "C0603",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C10",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C11",
+   "package": "C0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C12",
+   "package": "C0603",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C13",
+   "package": "C0805",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C14",
+   "package": "C0805",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C15",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C16",
+   "package": "C1206",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C17",
+   "package": "C1206",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C18",
+   "package": "C0805",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C19",
+   "package": "C0603",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C20",
+   "package": "C0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C21",
+   "package": "C0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C22",
+   "package": "C0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C23",
+   "package": "C0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C24",
+   "package": "C0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C25",
+   "package": "C0603",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C26",
+   "package": "C0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C27",
+   "package": "C0603",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C28",
+   "package": "C0603",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C29",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C30",
+   "package": "C0603",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C31",
+   "package": "C1206",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C32",
+   "package": "C1206",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C33",
+   "package": "C0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C34",
+   "package": "C1206",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C35",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C36",
+   "package": "C0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C37",
+   "package": "C0805",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C38",
+   "package": "C0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C39",
+   "package": "C1206",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C40",
+   "package": "C0603",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C41",
+   "package": "C0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C42",
+   "package": "CAP-TH_BD12.5-P5.00-D0.6-FD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C43",
+   "package": "CAP-TH_BD12.5-P5.00-D0.6-FD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C44",
+   "package": "CAP-TH_BD12.5-P5.00-D0.6-FD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C45",
+   "package": "C1210",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C46",
+   "package": "C1210",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C47",
+   "package": "C1210",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C48",
+   "package": "C1210",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C49",
+   "package": "C0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C50",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C51",
+   "package": "C0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C52",
+   "package": "C0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C53",
+   "package": "C0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C54",
+   "package": "C0603",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C55",
+   "package": "C1206",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C56",
+   "package": "C0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C57",
+   "package": "C0603",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C58",
+   "package": "C1206",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C59",
+   "package": "CAP-TH_4P-L42.0-W35.0-P37.50-S20.30-D1.2",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C60",
+   "package": "C0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C61",
+   "package": "C0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C62",
+   "package": "C0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C63",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C64",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C65",
+   "package": "C0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C66",
+   "package": "C0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C67",
+   "package": "C0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C68",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C69",
+   "package": "C0603",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C70",
+   "package": "C0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C71",
+   "package": "C0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C72",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C73",
+   "package": "CAP-TH_4P-L42.0-W35.0-P37.50-S20.30-D1.2",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C74",
+   "package": "C0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C75",
+   "package": "C0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C76",
+   "package": "CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C77",
+   "package": "CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C78",
+   "package": "CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C79",
+   "package": "CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C80",
+   "package": "CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C81",
+   "package": "CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C82",
+   "package": "CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C83",
+   "package": "CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C84",
+   "package": "CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C85",
+   "package": "CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C86",
+   "package": "CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C87",
+   "package": "CAP-TH_BD8.0-P3.50-D0.6-FD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C88",
+   "package": "C0805",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "C89",
+   "package": "C0805",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D1",
+   "package": "SMC_L6.9-W5.9-LS7.9-RD",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D2",
+   "package": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D3",
+   "package": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D4",
+   "package": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D5",
+   "package": "SMA_L4.3-W2.6-LS5.1-RD",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D6",
+   "package": "SMA_L4.3-W2.6-LS5.1-RD",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D7",
+   "package": "SMA_L4.3-W2.6-LS5.1-RD",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D8",
+   "package": "SOD-123_L2.7-W1.6-LS3.7-RD",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D9",
+   "package": "SOD-123_L2.7-W1.6-LS3.7-RD",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D10",
+   "package": "SOD-123_L2.7-W1.6-LS3.7-RD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D11",
+   "package": "SOD-123_L2.7-W1.6-LS3.7-RD",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D12",
+   "package": "SOD-123_L2.7-W1.6-LS3.7-RD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "D13",
+   "package": "SOD-123_L2.7-W1.6-LS3.7-RD",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "F1",
+   "package": "F1206",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "J5",
+   "package": "CONN-TH_20P-P2.54_BH254V-20P",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "J6",
+   "package": "CONN-TH_4P-P5.08_KF142V-5.08-4P",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "L1",
+   "package": "IND-SMD_L6.0-W6.0",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "L2",
+   "package": "IND-SMD_3P-L27.9-W19.7-P10.43-LS27.9-BL-A",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "Q1",
+   "package": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "Q2",
+   "package": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "Q3",
+   "package": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "Q4",
+   "package": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "Q5",
+   "package": "TO-220-3_L10.0-W4.5-P2.54-L",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "Q6",
+   "package": "TO-220-3_L10.0-W4.5-P2.54-L",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "Q7",
+   "package": "TO-220-3_L10.0-W4.5-P2.54-L",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "Q8",
+   "package": "TO-220-3_L10.0-W4.5-P2.54-L",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "Q9",
+   "package": "TO-220-3_L10.0-W4.5-P2.54-L",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "Q10",
+   "package": "TO-220-3_L10.0-W4.5-P2.54-L",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "Q11",
+   "package": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "Q12",
+   "package": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R1",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R2",
+   "package": "R0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R3",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R4",
+   "package": "R0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R5",
+   "package": "R0603",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R6",
+   "package": "R0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R7",
+   "package": "R0603",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R8",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R9",
+   "package": "R0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R10",
+   "package": "R0603",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R11",
+   "package": "R0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R12",
+   "package": "R0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R13",
+   "package": "R0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R14",
+   "package": "R0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R15",
+   "package": "R0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R16",
+   "package": "R0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R17",
+   "package": "R0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R18",
+   "package": "R0603",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R19",
+   "package": "R0603",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R20",
+   "package": "R0603",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R21",
+   "package": "R0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R22",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R23",
+   "package": "R0603",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R24",
+   "package": "R0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R25",
+   "package": "R0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R26",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R27",
+   "package": "R0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R28",
+   "package": "R0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R29",
+   "package": "R0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R30",
+   "package": "R0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R31",
+   "package": "R0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R32",
+   "package": "R0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R33",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R34",
+   "package": "RES-SMD_L6.3-W3.1-1",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R35",
+   "package": "R0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R36",
+   "package": "R0603",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R37",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R38",
+   "package": "R0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R39",
+   "package": "R0603",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R40",
+   "package": "R0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R41",
+   "package": "R0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R42",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R43",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R44",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R45",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R46",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R47",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R48",
+   "package": "R0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R49",
+   "package": "RES-SMD_L6.3-W3.1-1",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R50",
+   "package": "R0603",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R51",
+   "package": "R0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R52",
+   "package": "R0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R53",
+   "package": "R0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R54",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R55",
+   "package": "R0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R56",
+   "package": "R0603",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R57",
+   "package": "R0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R58",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R59",
+   "package": "R0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R60",
+   "package": "R0603",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R61",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R62",
+   "package": "R0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R63",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R64",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R65",
+   "package": "R0603",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R66",
+   "package": "R0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R67",
+   "package": "R0603",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R68",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R69",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R70",
+   "package": "R0603",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R71",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R72",
+   "package": "R0603",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R73",
+   "package": "R1206",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R74",
+   "package": "R1206",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R75",
+   "package": "R2512",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "R76",
+   "package": "R2512",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U1",
+   "package": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL-EP2.0",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U2",
+   "package": "SOT-223_L6.5-W3.5-P2.30-LS7.0-BR",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U3",
+   "package": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U4",
+   "package": "OPTO-SMD-4_L4.4-W4.1-P2.54-LS7.0-TL",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U5",
+   "package": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U6",
+   "package": "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U7",
+   "package": "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U8",
+   "package": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U9",
+   "package": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U10",
+   "package": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U11",
+   "package": "HTSSOP-20_L6.5-W4.4-P0.65-LS6.4-BL-EP",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U12",
+   "package": "SOIC-16_L9.9-W3.9-P1.27-LS6.0-BL",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U13",
+   "package": "SOIC-16_L10.3-W7.5-P1.27-LS10.3-BL",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U14",
+   "package": "SOIC-16_L10.3-W7.5-P1.27-LS10.3-BL",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U15",
+   "package": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U16",
+   "package": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U17",
+   "package": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U18",
+   "package": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+   "base_rot": 90.0,
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U19",
+   "package": "SOT-353_L2.1-W1.3-P0.65-LS2.3-BR",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U20",
+   "package": "TSSOP-8_L3.0-W3.0-P0.65-LS4.0-BL",
+   "base_rot": 180.0,
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U21",
+   "package": "SOT-353_L2.1-W1.3-P0.65-LS2.3-BR",
+   "base_rot": -90.0,
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  },
+  {
+   "ref": "U22",
+   "package": "OPTO-SMD-4_L4.4-W4.1-P2.54-LS7.0-TL",
+   "base_rot": 0.0,
+   "correction": 0.0,
+   "final_rot": 0.0,
+   "matched": null,
+   "source": "lcsc_model",
+   "layer": "Top"
+  }
+ ],
+ "bottom_preview": null,
+ "n_rotation_corrections": 0,
+ "rotation_from_table": [],
+ "easyeda_cache": "parts/easyeda",
+ "model_fetch_failed": [],
+ "easyeda_rate_limited": null,
+ "missing_lcsc": [],
+ "missing_lcsc_unplaced": [
+  "H1",
+  "H2",
+  "H3",
+  "H4",
+  "J1",
+  "J2",
+  "J3",
+  "J4",
+  "NT1",
+  "NT2"
+ ],
+ "unsourced": [],
+ "off_lcsc": [],
+ "unplaced_smt": [],
+ "qty_mismatch": [],
+ "attr_mismatch": [],
+ "violations": [],
+ "bom_complete": true,
+ "castellated_pads": 0,
+ "castellated_refs": []
+}

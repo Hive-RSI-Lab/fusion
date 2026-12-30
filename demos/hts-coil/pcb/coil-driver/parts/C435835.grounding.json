@@ -1,0 +1,838 @@
+{
+ "script": "datasheet_extract",
+ "status": "extracted",
+ "source_pdf": "parts/datasheets/C435835.pdf",
+ "lcsc": "C435835",
+ "n_pages": 20,
+ "text_chars": 17230,
+ "pages_trimmed": 13,
+ "text_by_page": [
+  {
+   "page": 0,
+   "first_line": "July 2017 DocID030319 Rev 3 1/20",
+   "chars": 1118
+  },
+  {
+   "page": 1,
+   "text": "Contents LDL1117 \n2/20 DocID030319 Rev 3 \nContents \n1 Block diagram .................................................................................. 5 \n2 Pin configuration ............................................................................. 6 \n3 Typical application .......................................................................... 7 \n4 Maximum ratings ............................................................................. 8 \n5 Electrical characteristics ................................................................  9 \n6 Application information ................................................................  10 \n6.1 Thermal and short-circuit protections .............................................. 10 \n6.2 In\nput and output capacitor selection ................................................ 10 \n7 Ty\npical performance characteristics ........................................... 11 \n8 Package information ..................................................................... 16 \n8.1 SOT223 package information.......................................................... 16 \n9 Ordering information ..................................................................... 18 \n10 Revision history ............................................................................ 19 "
+  },
+  {
+   "page": 2,
+   "text": "LDL1117 List of tables \n \n DocID030319 Rev 3 3/20 \n \nList of tables \nTable 1: Pin description .............................................................................................................................. 6 \nTable 2: Absolute maximum ratings ........................................................................................................... 8 \nTable 3: Thermal data ................................................................................................................................. 8 \nTable 4: Electrical characteristics ............................................................................................................... 9 \nTable 5: SOT223 package mechanical data ............................................................................................ 17 \nTable 6: Order code .................................................................................................................................. 18 \nTable 7: Document revision history .......................................................................................................... 19 \n "
+  },
+  {
+   "page": 3,
+   "text": "List of figures LDL1117 \n \n4/20 DocID030319 Rev 3  \n \nList of figures \nFigure 1: Block diagram .............................................................................................................................. 5 \nFigure 2: Pin configuration (top view) ......................................................................................................... 6 \nFigure 3: Typical application schematic ...................................................................................................... 7 \nFigure 4: Output voltage vs temperature  (VIN = 2.6 V, VOUT = 1.2 V, no-load) .................................... 11 \nFigure 5: Output voltage vs temperature  (VIN = 2.6 V, VOUT = 1.2, 1200 mA) ..................................... 11 \nFigure 6: Output voltage vs temperature  (VIN = 6 V, VOUT = 5 V, no-load) .......................................... 11 \nFigure 7: Output voltage vs temperature  (VIN = 6 V, VOUT =5 V, 1200 mA) ......................................... 11 \nFigure 8: Line regulation vs temperature  (VIN = 6 to 18 V, VOUT = 5 V, IOUT = 10 mA) ...................... 12 \nFigure 9: Line regulation vs temperature  (VIN = 2.5 to 18 V, VOUT = 1.2 V, IOUT = 10 mA) ................ 12 \nFigure 10: Load regulation vs temperature  (VIN = 6 V, VOUT = 5 V, IOUT = 10 to 1200 mA) ............... 12 \nFigure 11: Load regulation vs temperature  (VIN = 2.6 V, VOUT = 1.2 V, IOUT = 10 to 1200 mA) ......... 12 \nFigure 12: Dropout voltage vs temperature .............................................................................................. 12 \nFigure 13: Quiescent current vs temperature  (no-load)........................................................................... 12 \nFigure 14: Quiescent current vs temperature  (600 mA) .......................................................................... 13 \nFigure 15: Quiescent current vs temperature  (1.2 A) .............................................................................. 13 \nF\nigure 16: Short-circuit current vs dropout voltage (VOUT = 5 V) ............................................................ 13 \nFigure 17: Short-circuit current vs dropout voltage (VOUT = 1.2 V) ......................................................... 13 \nFigure 18: SVR vs frequency .................................................................................................................... 13 \nFigure 19: Output noise spectral density (VO = 1.2 V) ............................................................................. 13 \nF\nigure 20: Stability plan (VOUT = 5 V) ..................................................................................................... 14 \nFigure 21: Stability plan (VOUT = 1.2 V) .................................................................................................. 14 \nFigure 22: Turn-on time (VOUT = 5 V) ..................................................................................................... 14 \nFigure 23: Turn-on time (VOUT = 1.2 V) .................................................................................................. 14 \nFigure 24: Line transient (VOUT = 5 V) .................................................................................................... 14 \nFigure 25: Line transient (VOUT = 1.2 V) ................................................................................................. 14 \nFigure 26: Load transient (VOUT = 1.2 V) ................................................................................................ 15 \nFigure 27: Load transient (VOUT = 5 V) ................................................................................................... 15 \nFigure 28: SOT223 package outline ......................................................................................................... 16 \n "
+  },
+  {
+   "page": 4,
+   "first_line": "LDL1117",
+   "chars": 228
+  },
+  {
+   "page": 5,
+   "text": "Pin configuration LDL1117 \n \n6/20 DocID030319 Rev 3  \n \n2 Pin configuration \nFigure 2: Pin configuration (top view) \n \nTable 1: Pin description \nPin name Pin number Description \nGND 1 Ground \nVOUT 2 Output voltage \nVIN 3 Input voltage \n \n \n \nThe tab is connected to VOUT. \n \n"
+  },
+  {
+   "page": 6,
+   "first_line": "LDL1117 Typical application",
+   "chars": 193
+  },
+  {
+   "page": 7,
+   "text": "Maximum ratings LDL1117 \n \n8/20 DocID030319 Rev 3  \n \n4 Maximum ratings \nTable 2: Absolute maximum ratings \nSymbol Parameter Value Unit \nVIN Input supply voltage -0.3 to 20 V \nVOUT Output voltage -0.3 to VIN +0.3 V \nIOUT Output current Internally limited A \nPd Power dissipation  Internally limited W \nTJ-OP Operating junction temperature -40 to 125 \u00b0C \nTJ-MAX Maximum junction temperature 150 \u00b0C \nTSTG Storage temperature -55 to 150 \u00b0C \n \n \n \nAbsolute maximum ratings are those values beyond which damage to the device \nmay occur. Functional operation under these conditions is not implied. \n \nTable 3: Thermal data \nSymbol Parameter Value Unit \n\u03b8J-C Thermal resistance junction-to-case 15 \n\u00b0C/W \n\u03b8J-A Thermal resistance junction-to-ambient 120 \n \n"
+  },
+  {
+   "page": 8,
+   "first_line": "LDL1117 Electrical characteristics",
+   "chars": 1516
+  },
+  {
+   "page": 9,
+   "text": "Application information LDL1117 \n \n10/20 DocID030319 Rev 3  \n \n6 Application information \n6.1 Thermal and short-circuit protections \nThe LDL1117 is self-protected from short-circuit conditions and overtemperature. When the \noutput load is higher than the one supported by the device, the output current rises until the \nlimit of typically 2 A is reached. The current limit value is dependent of the dissipated \npower, thanks to an additional SOA protection, so that the maximum power is limited. \nThe peak current available for a defined drop voltage (VIN-VOUT) is shown in Section 7: \n\"Typical performance characteristics\". \nThe thermal protection occurs when the junction temperature reaches typically 175 \u00b0C. \nThe IC enters the shutdown status. As soon as the junction temperature falls again below \n150 \u00b0C (typ.) the device starts working again. \nIn order to calculate the maximum power that the device can dissipate, keeping the junction \ntemperature below TJ\n-OP, the following formula is used: \nEquation 1 \n\ud835\udc43\ud835\udc37\ud835\udc40\ud835\udc34\ud835\udc4b = (125 \u2212 \ud835\udc47\ud835\udc34\ud835\udc40\ud835\udc35)\n\ud835\udc45\ud835\udc47\ud835\udc3b\ud835\udc3d\u2212\ud835\udc34\n\u2044  \nPDMAX should be also derated according to the maximum current allowed by the SOA \nprotection. \n6.2 Input and output capacitor selection \nThe LDL1117 requires external capacitors to assure the regulator control loop stability. \nAny good quality ceramic capacitor can be used but, the X5R and the X7R are suggested \nsince they guarantee a very stable combination of capacitance and ESR over the \ntemperature range. The input/output capacitors should be placed as close as possible to \nthe relative pins. The LDL1117 requires an input capacitor with a minimum value of 1 \u03bcF.  \nThis capacitor must be placed as close as possible to the input pin of the device and \nreturned to a clean analog ground. The control loop of the LDL1117 is designed to work \nwith an output ceramic capacitor. Other type of capacitors may be used, as long as they \nmeet the requirements of minimum capacitance and equivalent series resistance (ESR), as \nshown in Figure 20: \"Stability plan (VOUT = 5 V)\" and Figure 21: \"Stability plan (VOUT = \n1.2 V)\". \nTo assure stability, the output capacitor must maintain its ESR and capacitance in the \nstable region, over the full operating temperature range. \nThe suggested combination of 1 \u03bcF input and 4.7 \u03bcF output capacitors offers a good \ncompromise among the stability of the regulator, optimum transient response and total PCB \narea occupation. "
+  },
+  {
+   "page": 10,
+   "first_line": "LDL1117 Typical performance characteristics",
+   "chars": 550
+  },
+  {
+   "page": 11,
+   "first_line": "Typical performance characteristics LDL1117",
+   "chars": 560
+  },
+  {
+   "page": 12,
+   "first_line": "LDL1117 Typical performance characteristics",
+   "chars": 424
+  },
+  {
+   "page": 13,
+   "first_line": "Typical performance characteristics LDL1117",
+   "chars": 339
+  },
+  {
+   "page": 14,
+   "first_line": "LDL1117",
+   "chars": 386
+  },
+  {
+   "page": 15,
+   "text": "Package information LDL1117 \n \n16/20 DocID030319 Rev 3  \n \n8 Package information \nIn order to meet environmental requirements, ST offers these devices in different grades o f \nECOPACK\u00ae packages, depending on their level of environmental compliance. ECOPACK \u00ae \nspecifications, grade definitions and product status are available at: www.st.com. \nECOPACK\u00ae is an ST trademark.  \n8.1 SOT223 package information \nFigure 28: SOT223 package outline \n \n  \n"
+  },
+  {
+   "page": 16,
+   "first_line": "LDL1117 Package information",
+   "chars": 284
+  },
+  {
+   "page": 17,
+   "first_line": "Ordering information LDL1117",
+   "chars": 323
+  },
+  {
+   "page": 18,
+   "first_line": "LDL1117 Revision history",
+   "chars": 362
+  },
+  {
+   "page": 19,
+   "first_line": "LDL1117",
+   "chars": 1248
+  }
+ ],
+ "schema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hwde datasheet extraction",
+  "type": "object",
+  "required": [
+   "mpn",
+   "pinout"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "mpn": {
+    "type": "string",
+    "minLength": 1
+   },
+   "lcsc": {
+    "type": "string"
+   },
+   "package": {
+    "type": "string"
+   },
+   "description": {
+    "type": "string"
+   },
+   "operating_temp_c": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "minItems": 2,
+    "maxItems": 2
+   },
+   "operating_temp_source": {
+    "type": "string"
+   },
+   "output_voltage": {
+    "type": "number",
+    "exclusiveMinimum": 0
+   },
+   "pinout": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pin",
+      "name",
+      "type"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1
+      },
+      "type": {
+       "type": "string",
+       "enum": [
+        "power_in",
+        "power_out",
+        "ground",
+        "input",
+        "output",
+        "bidirectional",
+        "passive",
+        "analog",
+        "clock",
+        "nc",
+        "open_collector",
+        "tristate",
+        "unspecified"
+       ]
+      },
+      "notes": {
+       "type": "string"
+      },
+      "self_driven": {
+       "type": "boolean"
+      },
+      "internal_v": {
+       "type": "number"
+      },
+      "supply": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "decoupling": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "value": {
+       "type": "string",
+       "minLength": 1
+      },
+      "placement": {
+       "type": "string"
+      },
+      "notes": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "land_pattern": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "pad_count"
+    ],
+    "properties": {
+     "package": {
+      "type": "string"
+     },
+     "pad_count": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "pitch_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "pitches_mm": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "pads",
+        "pitch_mm"
+       ],
+       "properties": {
+        "pads": {
+         "oneOf": [
+          {
+           "type": "string",
+           "minLength": 1
+          },
+          {
+           "type": "array",
+           "minItems": 2,
+           "items": {
+            "type": "string"
+           }
+          }
+         ]
+        },
+        "pitch_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      }
+     },
+     "pads": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "number",
+        "at_mm"
+       ],
+       "properties": {
+        "number": {
+         "type": "string",
+         "minLength": 1
+        },
+        "at_mm": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "size_mm": {
+         "type": "array",
+         "items": {
+          "oneOf": [
+           {
+            "type": "number",
+            "minimum": 0
+           },
+           {
+            "type": "array",
+            "items": {
+             "type": "number",
+             "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "source": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "pads_source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     },
+     "numbering": {
+      "enum": [
+       "ccw_top"
+      ]
+     },
+     "pad_size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "row_spacing_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "gap_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_length_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_width_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "drill_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "annulus_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "courtyard_excess_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "courtyard_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "wire_entry_local": {
+      "type": "string",
+      "enum": [
+       "+X",
+       "-X",
+       "+Y",
+       "-Y"
+      ],
+      "description": "connector wire/cable entry direction in footprint-local coords (KiCad y down)"
+     },
+     "pin1": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]{0,7}$",
+      "description": "pad or ball name that is pin 1 (default '1'; 'A1' on a ball grid, even when that ball is depopulated). A name, not a description: put where pin 1 is in notes"
+     },
+     "notes": {
+      "type": "string"
+     }
+    }
+   },
+   "exposed_pad": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "present": {
+      "type": "boolean"
+     },
+     "connect_to": {
+      "type": "string"
+     },
+     "thermal_vias": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     }
+    },
+    "required": [
+     "present"
+    ]
+   },
+   "mechanical": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "pins": {
+      "type": "array",
+      "description": "THT leads: which pads they go through and their cross-section",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "pads": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "pad numbers (default: every numbered plated hole)"
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "the drawing's recommended finished hole"
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "entry": {
+      "type": "object",
+      "description": "a horizontal connector's mating end, read by check_mating for its mouth direction (#952)",
+      "additionalProperties": false,
+      "required": [
+       "contacts_at"
+      ],
+      "properties": {
+       "contacts_at": {
+        "enum": [
+         "back",
+         "mouth"
+        ],
+        "description": "which end of the housing the contact tails (the signal pads) are at, from the drawing: back (most connectors) or mouth (Molex 104031 inner-lead microSD, many push-push card sockets)"
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "posts": {
+      "type": "array",
+      "description": "locating posts / bosses / snap pegs that need their own (usually unplated) holes",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "count"
+       ],
+       "properties": {
+        "count": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "overhang_mm"
+      ],
+      "description": "where the drawing puts the PCB edge",
+      "properties": {
+       "overhang_mm": {
+        "type": "number",
+        "description": "how far the body's front stands past the PCB edge line (negative: set back behind it)"
+       },
+       "tol_mm": {
+        "type": "number",
+        "minimum": 0
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     }
+    }
+   },
+   "layout_notes": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "abs_max": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "param",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "param": {
+       "type": "string"
+      },
+      "value": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "unit": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_ratings": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "voltage",
+        "current",
+        "power"
+       ]
+      },
+      "level": {
+       "type": "string",
+       "enum": [
+        "abs_max",
+        "recommended"
+       ]
+      },
+      "min": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "max": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "ref": {
+       "type": "string"
+      },
+      "source": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_requirements": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "id",
+      "pin",
+      "to",
+      "kinds",
+      "source"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "minLength": 1
+      },
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "to": {
+       "type": "string",
+       "minLength": 1
+      },
+      "kinds": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string",
+        "enum": [
+         "C",
+         "L",
+         "R"
+        ]
+       }
+      },
+      "value": {
+       "type": "string"
+      },
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      },
+      "when": {
+       "type": "string",
+       "enum": [
+        "connected"
+       ]
+      },
+      "source": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "source_pdf": {
+    "type": "string"
+   },
+   "layout_implications": {
+    "type": "object"
+   }
+  }
+ },
+ "template": {
+  "mpn": "",
+  "lcsc": "",
+  "package": "",
+  "pinout": [
+   {
+    "pin": "1",
+    "name": "",
+    "type": "unspecified"
+   }
+  ],
+  "decoupling": [],
+  "pin_requirements": [],
+  "land_pattern": {
+   "pad_count": 0
+  },
+  "layout_notes": [],
+  "abs_max": []
+ },
+ "note": "Fill the template from text_by_page and the PDF pages, then re-run with --validate. Pages without schema-relevant keywords are stubs {page, first_line, chars} - read those PDF pages directly if needed, or re-run with --full-text. If text_chars is ~0 the PDF is image-only; read the rendered pages directly (--render DIR writes them as PNGs, OCR'd when tesseract is installed). Read the mechanical drawing into `mechanical` (pin and post cross-sections, where the PCB edge falls) for check_connector_fit, and for a side-entry connector which end the contact tails are at (mechanical.entry.contacts_at) for check_mating.",
+ "rendered": {
+  "renderer": "/usr/bin/pdftoppm",
+  "ocr": "/usr/bin/tesseract",
+  "dir": "parts/C435835.pages",
+  "rendered": [
+   {
+    "page": 3,
+    "why": "drawing",
+    "png": "parts/C435835.pages/page-004.png"
+   },
+   {
+    "page": 4,
+    "why": "image_only",
+    "png": "parts/C435835.pages/page-005.png",
+    "ocr_chars": 228
+   },
+   {
+    "page": 6,
+    "why": "image_only",
+    "png": "parts/C435835.pages/page-007.png",
+    "ocr_chars": 193
+   },
+   {
+    "page": 14,
+    "why": "image_only",
+    "png": "parts/C435835.pages/page-015.png",
+    "ocr_chars": 386
+   },
+   {
+    "page": 15,
+    "why": "drawing",
+    "png": "parts/C435835.pages/page-016.png"
+   }
+  ],
+  "pages": [
+   {
+    "page": 3,
+    "why": "drawing",
+    "words": [
+     "package outline"
+    ],
+    "render": true
+   },
+   {
+    "page": 4,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 6,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 14,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 15,
+    "why": "drawing",
+    "words": [
+     "package outline"
+    ],
+    "render": true
+   }
+  ],
+  "note": "--part SOT-223: rendered only the 2 pages naming it, of 2."
+ }
+}

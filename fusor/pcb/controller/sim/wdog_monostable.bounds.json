@@ -1,0 +1,4 @@
+[
+ {"measure": "gate_min_kicked", "min": 3.0, "severity": "error", "msg": "while GPIO11 toggles every 1 ms the HV gate must stay high (no dropout between kicks)"},
+ {"measure": "t_hold", "min": 0.07, "max": 0.13, "severity": "error", "msg": "after the last kick the HV gate must fall in ~100 ms (K x 100k x 1 uF)"}
+]

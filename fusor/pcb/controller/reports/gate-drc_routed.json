@@ -1,0 +1,113 @@
+{
+  "script": "gate",
+  "gate": "drc_routed",
+  "phase": "P7",
+  "tool": "drc",
+  "input": "kicad/controller.kicad_pcb",
+  "input_digest": "sexpr_no_uuid:96a54585ea8123d3d4c0fcec52e85e29e2d9881ab1a6ddf1cd34df36178d0198",
+  "status": "pass",
+  "criteria": {
+    "fail_severities": [
+      "error",
+      "warning"
+    ],
+    "max_count": 0
+  },
+  "counts": {
+    "total": 3,
+    "by_severity": {
+      "info": 3
+    },
+    "by_source": {
+      "gate": 3
+    }
+  },
+  "failing_count": 0,
+  "failing": [],
+  "warnings_count": 3,
+  "warnings": [
+    {
+      "check": "patch_no_via",
+      "severity": "info",
+      "pos": [
+        169.4,
+        147.2
+      ],
+      "layer": "F.Cu",
+      "net": "/SW12",
+      "refs": [],
+      "msg": "PATCH_/SW12 25d97853-4250-4cf1-96cb-76012a44de4d holds no via of /SW12: a via rip may have left it (then zone_patch --pcb B --net /SW12 --layer F.Cu --region 167.4,145,174.6,153.35 --remove); a strip that joins pads needs none",
+      "source": "gate",
+      "items": [
+        {
+          "msg": "PATCH_/SW12 25d97853-4250-4cf1-96cb-76012a44de4d holds no via of /SW12: a via rip may have left it (then zone_patch --pcb B --net /SW12 --layer F.Cu --region 167.4,145,174.6,153.35 --remove); a strip that joins pads needs none",
+          "pos": [
+            169.4,
+            147.2
+          ]
+        }
+      ],
+      "zone": "25d97853-4250-4cf1-96cb-76012a44de4d"
+    },
+    {
+      "check": "patch_no_via",
+      "severity": "info",
+      "pos": [
+        175.925,
+        159.275
+      ],
+      "layer": "F.Cu",
+      "net": "+24V",
+      "refs": [],
+      "msg": "PATCH_+24V 410bb672-e7ca-4092-9d27-10f78e71ff1d holds no via of +24V: a via rip may have left it (then zone_patch --pcb B --net +24V --layer F.Cu --region 171.3,155.19,178.95,165.5 --remove); a strip that joins pads needs none",
+      "source": "gate",
+      "items": [
+        {
+          "msg": "PATCH_+24V 410bb672-e7ca-4092-9d27-10f78e71ff1d holds no via of +24V: a via rip may have left it (then zone_patch --pcb B --net +24V --layer F.Cu --region 171.3,155.19,178.95,165.5 --remove); a strip that joins pads needs none",
+          "pos": [
+            175.925,
+            159.275
+          ]
+        }
+      ],
+      "zone": "410bb672-e7ca-4092-9d27-10f78e71ff1d"
+    },
+    {
+      "check": "patch_no_via",
+      "severity": "info",
+      "pos": [
+        177.6,
+        144.825
+      ],
+      "layer": "F.Cu",
+      "net": "+12V",
+      "refs": [],
+      "msg": "PATCH_+12V cd4fbf01-6e9e-4e4a-9c9f-d1ff2e6d5caa holds no via of +12V: a via rip may have left it (then zone_patch --pcb B --net +12V --layer F.Cu --region 174.75,140.19,180.45,149.45 --remove); a strip that joins pads needs none",
+      "source": "gate",
+      "items": [
+        {
+          "msg": "PATCH_+12V cd4fbf01-6e9e-4e4a-9c9f-d1ff2e6d5caa holds no via of +12V: a via rip may have left it (then zone_patch --pcb B --net +12V --layer F.Cu --region 174.75,140.19,180.45,149.45 --remove); a strip that joins pads needs none",
+          "pos": [
+            177.6,
+            144.825
+          ]
+        }
+      ],
+      "zone": "cd4fbf01-6e9e-4e4a-9c9f-d1ff2e6d5caa"
+    }
+  ],
+  "record_result": {
+    "ok": true,
+    "recorded": true,
+    "workspace": "~/projects/fusion/fusor/pcb/controller",
+    "gate": "drc_routed",
+    "status": "pass",
+    "attempts": 13,
+    "inputs": {
+      "pcb": "sexpr_no_uuid:96a54585ea8123d3d4c0fcec52e85e29e2d9881ab1a6ddf1cd34df36178d0198",
+      "sch": "sexpr_no_uuid:362e9d576e9204194c652630e4a145f7b79e9c963a2c3a2c1fec99dfc1147d20",
+      "pro": "json_canonical:947c1429cfa69258a7bb0b7b05cbe077e5746a37246b3204ca26a8849adba94d",
+      "dru": "text_eol:6d7b68d98376bf544ce5d67cbd38d6c27e3e6e67f11a95e1e9db5a4e1503b00f"
+    }
+  }
+}

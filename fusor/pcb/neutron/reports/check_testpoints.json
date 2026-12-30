@@ -1,0 +1,286 @@
+{
+ "script": "check_testpoints",
+ "status": "violations",
+ "board": "neutron.kicad_pcb",
+ "counts": {
+  "total": 2,
+  "by_severity": {
+   "warning": 2
+  },
+  "by_source": {
+   "check_testpoints": 2
+  }
+ },
+ "violations": [
+  {
+   "check": "check_testpoints",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/+3V3",
+   "refs": [],
+   "msg": "power net /+3V3 has no probe-able access point (no test point, open pad or untented via of 0.5 mm or more on either side): bring-up and test can't reach it. Add a test point",
+   "source": "check_testpoints",
+   "items": [
+    {
+     "msg": "power net /+3V3 has no probe-able access point (no test point, open pad or untented via of 0.5 mm or more on either side): bring-up and test can't reach it. Add a test point",
+     "pos": null
+    }
+   ],
+   "kind": "tp_rail_no_access"
+  },
+  {
+   "check": "check_testpoints",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/+5V",
+   "refs": [],
+   "msg": "power net /+5V has no probe-able access point (no test point, open pad or untented via of 0.5 mm or more on either side): bring-up and test can't reach it. Add a test point",
+   "source": "check_testpoints",
+   "items": [
+    {
+     "msg": "power net /+5V has no probe-able access point (no test point, open pad or untented via of 0.5 mm or more on either side): bring-up and test can't reach it. Add a test point",
+     "pos": null
+    }
+   ],
+   "kind": "tp_rail_no_access"
+  }
+ ],
+ "checked": [
+  {
+   "tenting_assumed": false,
+   "config": {
+    "probe_mm": 0.5,
+    "fixture_mm": 0.8,
+    "pitch_mm": 1.27,
+    "body_mm": 1.0,
+    "body_h_ratio": 0.3,
+    "edge_mm": 3.0,
+    "max_via_drill_mm": 0.5
+   },
+   "nets": 104,
+   "nets_scope": "all nets with 2+ pads",
+   "coverage_pct": {
+    "flying_top": 48.1,
+    "flying_bottom": 15.4,
+    "flying_either": 54.8,
+    "fixture_top": 2.9,
+    "fixture_bottom": 14.4
+   },
+   "nets_no_access": [
+    "/+3V3",
+    "/+5V",
+    "/CS1",
+    "/CS2",
+    "/CX1",
+    "/CX2",
+    "/DV1",
+    "/DV10",
+    "/DV11",
+    "/DV12",
+    "/DV13",
+    "/DV14",
+    "/DV15",
+    "/DV2",
+    "/DV3",
+    "/DV4",
+    "/DV5",
+    "/DV6",
+    "/DV7",
+    "/DV8",
+    "/DV9",
+    "/EA1_OUT",
+    "/EA2_OUT",
+    "/GATE1",
+    "/GATE2",
+    "/GD1",
+    "/GD2",
+    "/GD3",
+    "/GD4",
+    "/GR1",
+    "/GR2",
+    "/GR3",
+    "/OV1A",
+    "/OV1B",
+    "/OV2A",
+    "/PI1",
+    "/PI2",
+    "/Q1",
+    "/Q2",
+    "/RCX1",
+    "/RCX2",
+    "/REF",
+    "/REF2",
+    "/SH_D",
+    "/SH_IN",
+    "/TAP1",
+    "/TAP2"
+   ],
+   "power_nets_no_access": [
+    "/+3V3",
+    "/+5V"
+   ],
+   "access_points": {
+    "total": 417,
+    "flying_ok": 156,
+    "fixture_ok": 29,
+    "by_kind": {
+     "smd": 378,
+     "thru_hole": 31,
+     "tp": 8
+    },
+    "pads_open": 417,
+    "pads_covered": 15,
+    "vias_tented": 98,
+    "vias_big_drill": 0,
+    "vias_under_body": 0
+   },
+   "testpoints": [
+    {
+     "ref": "J3",
+     "pad": "1",
+     "net": "/GND",
+     "side": "bottom",
+     "kind": "tp",
+     "at": [
+      189.48,
+      111.905
+     ],
+     "size_mm": 3.998,
+     "flying_ok": true,
+     "fixture_ok": true,
+     "fixture_fails": [],
+     "edge_mm": 15.0
+    },
+    {
+     "ref": "J3",
+     "pad": "1",
+     "net": "/GND",
+     "side": "top",
+     "kind": "tp",
+     "at": [
+      189.48,
+      111.905
+     ],
+     "size_mm": 3.998,
+     "flying_ok": true,
+     "fixture_ok": true,
+     "fixture_fails": [],
+     "edge_mm": 15.0
+    },
+    {
+     "ref": "J4",
+     "pad": "1",
+     "net": "/GM_ANODE",
+     "side": "bottom",
+     "kind": "tp",
+     "at": [
+      84.48,
+      71.905
+     ],
+     "size_mm": 3.998,
+     "flying_ok": true,
+     "fixture_ok": true,
+     "fixture_fails": [],
+     "edge_mm": 22.0
+    },
+    {
+     "ref": "J4",
+     "pad": "1",
+     "net": "/GM_ANODE",
+     "side": "top",
+     "kind": "tp",
+     "at": [
+      84.48,
+      71.905
+     ],
+     "size_mm": 3.998,
+     "flying_ok": true,
+     "fixture_ok": true,
+     "fixture_fails": [],
+     "edge_mm": 22.0
+    },
+    {
+     "ref": "J5",
+     "pad": "1",
+     "net": "/GND",
+     "side": "bottom",
+     "kind": "tp",
+     "at": [
+      74.48,
+      111.905
+     ],
+     "size_mm": 3.998,
+     "flying_ok": true,
+     "fixture_ok": true,
+     "fixture_fails": [],
+     "edge_mm": 38.0
+    },
+    {
+     "ref": "J5",
+     "pad": "1",
+     "net": "/GND",
+     "side": "top",
+     "kind": "tp",
+     "at": [
+      74.48,
+      111.905
+     ],
+     "size_mm": 3.998,
+     "flying_ok": true,
+     "fixture_ok": true,
+     "fixture_fails": [],
+     "edge_mm": 38.0
+    },
+    {
+     "ref": "J2",
+     "pad": "1",
+     "net": "/ANODE",
+     "side": "bottom",
+     "kind": "tp",
+     "at": [
+      196.48,
+      69.905
+     ],
+     "size_mm": 3.998,
+     "flying_ok": true,
+     "fixture_ok": true,
+     "fixture_fails": [],
+     "edge_mm": 8.0
+    },
+    {
+     "ref": "J2",
+     "pad": "1",
+     "net": "/ANODE",
+     "side": "top",
+     "kind": "tp",
+     "at": [
+      196.48,
+      69.905
+     ],
+     "size_mm": 3.998,
+     "flying_ok": true,
+     "fixture_ok": true,
+     "fixture_fails": [],
+     "edge_mm": 8.0
+    }
+   ],
+   "tag_connect": [],
+   "bodies": {
+    "fab": 0,
+    "model": 173,
+    "unknown": 1
+   },
+   "body_unknown": [
+    "C31"
+   ],
+   "height_unknown": []
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T08:15:57+00:00",
+ "input": "kicad/neutron.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:806b0026aaf8a07d13ddab685dda8143adea681dad3fde8fbc72916b0a02e61b"
+}

@@ -1,0 +1,2533 @@
+{
+ "script": "fp_verify",
+ "status": "pass",
+ "board": "controller.kicad_pcb",
+ "counts": {
+  "total": 1,
+  "by_severity": {
+   "warning": 1
+  },
+  "by_source": {
+   "check.fp_verify": 1
+  }
+ },
+ "violations": [
+  {
+   "check": "fp_verify",
+   "severity": "warning",
+   "pos": [
+    114.0,
+    173.0
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "U4"
+   ],
+   "msg": "pads numbered clockwise seen from the top (round the outline: 2, 1, 3): top-view numbers run counter-clockwise from pin 1, so this looks numbered from the datasheet's bottom view; if the part really numbers clockwise (Bosch's LGA-8), say so in its record: land_pattern.numbering: cw_top",
+   "source": "check.fp_verify",
+   "items": [
+    {
+     "msg": "pads numbered clockwise seen from the top (round the outline: 2, 1, 3): top-view numbers run counter-clockwise from pin 1, so this looks numbered from the datasheet's bottom view; if the part really numbers clockwise (Bosch's LGA-8), say so in its record: land_pattern.numbering: cw_top",
+     "pos": [
+      1.36,
+      1.5
+     ]
+    }
+   ],
+   "kind": "pad_numbering_direction",
+   "pads": [
+    "2",
+    "1",
+    "3"
+   ],
+   "direction": "cw",
+   "expected": "ccw",
+   "footprint": "aiee:SOT-89-3_L4.5-W2.5-P1.50-LS4.2-BR",
+   "side": "top"
+  }
+ ],
+ "placed": 217,
+ "judged": {
+  "direction": 33
+ },
+ "parts": [
+  {
+   "ref": "R81",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R7",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R63",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R62",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "SW2",
+   "footprint": "aiee:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C32",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C15849.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "R43",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R27",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R73",
+   "footprint": "aiee:R1206",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "U19",
+   "footprint": "aiee:SOP-4_L7.5-W3.8-P2.54-LS10.2-BR",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOP"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "D8",
+   "footprint": "aiee:SMB_L4.3-W3.6-LS5.4-BI",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "U9",
+   "footprint": "aiee:SOIC-16_L10.3-W7.5-P1.27-LS10.4-BL",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOIC"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "U15",
+   "footprint": "aiee:SOT-353_L2.2-W1.4-P0.65-LS2.4-BR",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOT"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "R58",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "U16",
+   "footprint": "aiee:SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOT"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "C1",
+   "footprint": "aiee:CAP-SMD_BD6.3-L6.6-W6.6-LS7.6-FD",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R60",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R17",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C22",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C42",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C14663.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "F1",
+   "footprint": "aiee:F2920",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R66",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "L1",
+   "footprint": "aiee:IND-SMD_L8.0-W8.0",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R69",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "U12",
+   "footprint": "aiee:TSSOP-8_L3.0-W3.0-P0.65-LS4.0-BL",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "TSSOP"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "R8",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R82",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "F4",
+   "footprint": "aiee:F1812",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C21",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C15849.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "R53",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "D27",
+   "footprint": "aiee:SOD-323_L1.7-W1.3-LS2.5-BI-1",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "U14",
+   "footprint": "aiee:SOT-353_L2.1-W1.3-P0.65-LS2.3-BR",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOT"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "R76",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R49",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C26",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C15849.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "SW1",
+   "footprint": "aiee:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "J8",
+   "footprint": "aiee:CONN-TH_3P-P5.08_KF2EDGR-5.08-3P",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "D4",
+   "footprint": "aiee:SMA_L4.3-W2.6-LS5.2-RD",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C10",
+   "footprint": "aiee:C1210",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "Q4",
+   "footprint": "aiee:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C20917.json",
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOT"
+   },
+   "not_judged": null
+  },
+  {
+   "ref": "U10",
+   "footprint": "aiee:SOP-4_L7.5-W3.8-P2.54-LS10.2-BR",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOP"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "R47",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "D12",
+   "footprint": "aiee:LED0805-RD",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C36",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C14663.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "C39",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C14663.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "H1",
+   "footprint": "MountingHole:MountingHole_3.2mm_M3_Pad",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C13",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C14663.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "R1",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "U8",
+   "footprint": "aiee:SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOIC"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "R72",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R13",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R37",
+   "footprint": "aiee:R1206",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "Q5",
+   "footprint": "aiee:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C20917.json",
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOT"
+   },
+   "not_judged": null
+  },
+  {
+   "ref": "C49",
+   "footprint": "aiee:C0805",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C45783.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "D9",
+   "footprint": "aiee:SOD-123F_L2.7-W1.6-LS3.8-RD",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C29",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C14663.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "D7",
+   "footprint": "aiee:SMB_L4.3-W3.6-LS5.4-BI",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R70",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "U2",
+   "footprint": "aiee:SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL-EP2.3",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOIC"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "R12",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "U4",
+   "footprint": "aiee:SOT-89-3_L4.5-W2.5-P1.50-LS4.2-BR",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": false,
+    "direction": "cw",
+    "family": "perimeter",
+    "token": "SOT",
+    "hint": "bottom_view_numbering"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "J10",
+   "footprint": "aiee:CONN-TH_2P-P5.08_KF2EDGR-5.08-2P",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C3",
+   "footprint": "aiee:C1210",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "U3",
+   "footprint": "aiee:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOT"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "J7",
+   "footprint": "aiee:CONN-TH_3P-P5.08_KF2EDGR-5.08-3P",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R21",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "J1",
+   "footprint": "aiee:CONN-TH_2P-P5.08_KF2EDGR-5.08-2P",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "F8",
+   "footprint": "aiee:F1812",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C31",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C14663.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "C34",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C14663.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "C44",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C14663.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "R38",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "J9",
+   "footprint": "aiee:CONN-TH_4P-P5.08_KF2EDGR-5.08-4P",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R52",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "D20",
+   "footprint": "aiee:SMA_L4.3-W2.6-LS5.2-RD",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C43",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C14663.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "R6",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "D13",
+   "footprint": "aiee:SMA_L4.3-W2.6-LS5.2-RD",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R75",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C46",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C14663.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "U5",
+   "footprint": "aiee:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOT"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "C48",
+   "footprint": "aiee:C0805",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C45783.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "D6",
+   "footprint": "aiee:LED0805-R-RD",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C2297.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "U18",
+   "footprint": "aiee:SOT-353_L2.1-W1.3-P0.65-LS2.3-BR",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOT"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "Q3",
+   "footprint": "aiee:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C20917.json",
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOT"
+   },
+   "not_judged": null
+  },
+  {
+   "ref": "D17",
+   "footprint": "aiee:SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOT"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "R16",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "D23",
+   "footprint": "aiee:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOT"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "C23",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C14663.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "C8",
+   "footprint": "aiee:C0805",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C45783.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "C45",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C14663.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "R25",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "F2",
+   "footprint": "aiee:F1812",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "U20",
+   "footprint": "aiee:SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOT"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "R9",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R5",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R39",
+   "footprint": "aiee:R1206",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C25",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C14663.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "U13",
+   "footprint": "aiee:SOT-353_L2.1-W1.3-P0.65-LS2.3-BR",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOT"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "D22",
+   "footprint": "aiee:SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOT"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "D1",
+   "footprint": "aiee:SMC_L7.1-W6.2-LS8.1-R-RD",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R14",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "D21",
+   "footprint": "aiee:SOD-123F_L2.7-W1.6-LS3.8-RD",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R19",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "Q6",
+   "footprint": "aiee:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C20917.json",
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOT"
+   },
+   "not_judged": null
+  },
+  {
+   "ref": "C30",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C15849.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "R20",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C19",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C19702.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "R22",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "D14",
+   "footprint": "aiee:SOD-123F_L2.7-W1.6-LS3.8-RD",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C6",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C14663.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "C15",
+   "footprint": "aiee:C0805",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C45783.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "R31",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "D15",
+   "footprint": "aiee:SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOT"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "J2",
+   "footprint": "aiee:USB-C_SMD-TYPE-C-31-M-12_1",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C165948.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "U1",
+   "footprint": "aiee:WIRELM-SMD_ESP32-S3-WROOM-1",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "Q7",
+   "footprint": "aiee:SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOT"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "R54",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R2",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R40",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R59",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C14",
+   "footprint": "aiee:C0805",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C45783.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "Q2",
+   "footprint": "aiee:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C8545.json",
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOT"
+   },
+   "not_judged": null
+  },
+  {
+   "ref": "C50",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C14663.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "C27",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R56",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R15",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C35",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C14663.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "C2",
+   "footprint": "aiee:C1210",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "U7",
+   "footprint": "aiee:SOIC-8_L7.5-W5.9-P1.27-LS11.5-BL",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOIC"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "R24",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R80",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R3",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "H2",
+   "footprint": "MountingHole:MountingHole_3.2mm_M3",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record named by its Value MountingHole_3.2mm_M3 (the parts dir, then reference/extractions)",
+   "not_judged": [
+    "no record named by its Value MountingHole_3.2mm_M3 (the parts dir, then reference/extractions)"
+   ]
+  },
+  {
+   "ref": "R10",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "D5",
+   "footprint": "aiee:LED0805-R-RD",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R34",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "D18",
+   "footprint": "aiee:SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOT"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "C20",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C14663.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "J3",
+   "footprint": "aiee:HDR-TH_20P-P2.54_DC3-2.54-20PAS",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C11",
+   "footprint": "aiee:C1206",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R78",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R74",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C5",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C14663.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "F3",
+   "footprint": "aiee:F1812",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R18",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R4",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R42",
+   "footprint": "aiee:R1206",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R23",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "J13",
+   "footprint": "aiee:CONN-TH_2P-P5.08_KF2EDGR-5.08-2P",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "D3",
+   "footprint": "aiee:SMB_L4.6-W3.6-LS5.3-RD",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C7",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C38",
+   "footprint": "aiee:C0805",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C28323.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "J11",
+   "footprint": "aiee:CONN-TH_2P-P5.08_KF2EDGR-5.08-2P",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R44",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C4",
+   "footprint": "aiee:C1210",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "L2",
+   "footprint": "aiee:IND-SMD_L4.0-W4.0_SLW4010S",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "D16",
+   "footprint": "aiee:SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOT"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "C9",
+   "footprint": "aiee:C0805",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C45783.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "J12",
+   "footprint": "aiee:CONN-TH_2P-P5.08_KF2EDGR-5.08-2P",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R35",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "J5",
+   "footprint": "aiee:CONN-TH_2P-P5.08_KF2EDGR-5.08-2P",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "D28",
+   "footprint": "aiee:SOD-323_L1.7-W1.3-LS2.5-BI-1",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C28",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R57",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R32",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "U11",
+   "footprint": "aiee:SOP-4_L6.5-W4.6-P2.54-LS10.3-TL",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOP"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "C37",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C14663.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "H3",
+   "footprint": "MountingHole:MountingHole_3.2mm_M3",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record named by its Value MountingHole_3.2mm_M3 (the parts dir, then reference/extractions)",
+   "not_judged": [
+    "no record named by its Value MountingHole_3.2mm_M3 (the parts dir, then reference/extractions)"
+   ]
+  },
+  {
+   "ref": "C24",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C15849.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "R30",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R50",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R79",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C41",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C14663.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "C18",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C14663.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "R26",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "F5",
+   "footprint": "aiee:F1210",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R67",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C40",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C14663.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "U17",
+   "footprint": "aiee:SOT-353_L2.1-W1.3-P0.65-LS2.3-BR",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOT"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "D19",
+   "footprint": "aiee:SMA_L4.3-W2.6-LS5.2-RD",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "U6",
+   "footprint": "aiee:SOIC-8_L7.5-W5.9-P1.27-LS11.5-BL",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOIC"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "F7",
+   "footprint": "aiee:F1210",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R29",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R51",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "D10",
+   "footprint": "aiee:LED0805-R-RD",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C2297.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "R11",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "F6",
+   "footprint": "aiee:F1210",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R77",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R36",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R68",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "D24",
+   "footprint": "aiee:SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+   "side": "top",
+   "record": null,
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOT"
+   },
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": null
+  },
+  {
+   "ref": "K1",
+   "footprint": "aiee:RELAY-TH_HFD2-0XX-M",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R48",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C16",
+   "footprint": "aiee:C0805",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C28323.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "R41",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R28",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C33",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "J6",
+   "footprint": "aiee:CONN-TH_2P-P5.08_KF2EDGR-5.08-2P",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R65",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R61",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R45",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C17",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C15849.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "H4",
+   "footprint": "MountingHole:MountingHole_3.2mm_M3",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record named by its Value MountingHole_3.2mm_M3 (the parts dir, then reference/extractions)",
+   "not_judged": [
+    "no record named by its Value MountingHole_3.2mm_M3 (the parts dir, then reference/extractions)"
+   ]
+  },
+  {
+   "ref": "D2",
+   "footprint": "aiee:SMB_L4.6-W3.6-LS5.3-RD",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R71",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C47",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C14663.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  },
+  {
+   "ref": "R33",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R46",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "Q1",
+   "footprint": "aiee:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C8545.json",
+   "pad_numbering": {
+    "from": "direction",
+    "fit": true,
+    "direction": "ccw",
+    "family": "perimeter",
+    "token": "SOT"
+   },
+   "not_judged": null
+  },
+  {
+   "ref": "R55",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "J4",
+   "footprint": "aiee:CONN-TH_4P-P5.08_KF2EDGR-5.08-4P",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "D26",
+   "footprint": "aiee:SOD-323_L1.7-W1.3-LS2.5-BI-1",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "R64",
+   "footprint": "aiee:R0603",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "D11",
+   "footprint": "aiee:SOD-123F_L2.7-W1.6-LS3.8-RD",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "D25",
+   "footprint": "aiee:SOD-323_L1.7-W1.3-LS2.5-BI-1",
+   "side": "top",
+   "record": null,
+   "pad_numbering": null,
+   "no_record": "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid",
+   "not_judged": [
+    "no record found by its LCSC number or MPN (the parts dir, then reference/extractions), and not a lettered ball grid"
+   ]
+  },
+  {
+   "ref": "C12",
+   "footprint": "aiee:C0603",
+   "side": "top",
+   "record": "~/modules/pcb-flow/reference/extractions/C14663.json",
+   "pad_numbering": null,
+   "not_judged": [
+    "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+   ]
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T07:19:57+00:00",
+ "input": "kicad/controller.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:96a54585ea8123d3d4c0fcec52e85e29e2d9881ab1a6ddf1cd34df36178d0198"
+}

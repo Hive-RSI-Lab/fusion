@@ -1,0 +1,53 @@
+[
+ {
+  "measure": "bovp_margin_v",
+  "min": 1.0,
+  "severity": "error",
+  "msg": "bus stays at least 1 V under the load-compensated bus OVP"
+ },
+ {
+  "measure": "latch_max",
+  "max": 1.0,
+  "severity": "error",
+  "msg": "no trip"
+ },
+ {
+  "measure": "hv_pre",
+  "min": 1.98,
+  "max": 2.02,
+  "severity": "error",
+  "msg": "before the strike, constant voltage at 40 kV"
+ },
+ {
+  "measure": "im_final",
+  "min": 0.95,
+  "max": 1.05,
+  "severity": "error",
+  "msg": "after the strike the mA loop holds 10 mA +/- 5 %"
+ },
+ {
+  "measure": "im_max",
+  "max": 2.5,
+  "severity": "error",
+  "msg": "strike transient stays below the 28 mA hard over-current trip (I_MON 2.8 V)"
+ },
+ {
+  "measure": "hv_final",
+  "min": 1.2,
+  "max": 1.4,
+  "severity": "error",
+  "msg": "kV falls to what 10 mA into 2.6 Mohm gives (26 kV + divider share; HV_MON reads 2 % low)"
+ },
+ {
+  "measure": "t_settle_ms",
+  "max": 500.0,
+  "severity": "error",
+  "msg": "current inside +5 % within 0.5 s of the strike"
+ },
+ {
+  "measure": "bus_max",
+  "max": 35.3,
+  "severity": "error",
+  "msg": "bus under the ceiling"
+ }
+]

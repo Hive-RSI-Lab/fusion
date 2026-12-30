@@ -1,0 +1,62 @@
+* neutron: GM channel pulse.  GMF held at 450 V (2.2 nF filter), 4 x 1.2 MOhm
+* covers: U6, U8
+* anode resistor, tube + leads 10 pF.  The discharge is modelled as a switch
+* that pulls the anode toward a 360 V extinction level through 20 kOhm for
+* 3 us (anode step ~85 V), then the tube quenches and the anode recovers
+* through 4.8 MOhm.  Pick-off 10 pF 3 kV into GMP (100k/100k from 5 V,
+* 470 pF to GND, BAT54S Schottky pair to GND/5V); LM393 B (IN+ GMP, IN- GTHR =
+* 27k/20k from 5 V) sinks while GMP < GTHR, R78 4.7M CMP2->GMP hysteresis
+* (~35 mV); 10k pull-up to 3V3; 74LVC1G123 #2 triggers on the falling edge of
+* A (B = 3V3), 100k / 1 nF C0G = 100 us retriggerable holdoff (covers the GM
+* dead/recovery time), 33 Ohm into 10k at the controller
+* (line omitted here; the channel benches carry the 50 Ohm line).  LM393 / LVC1G123 behavioural as in neutron_*.cir.
+.options rshunt=1e14
+V33 n33 0 DC 3.3
+V5 n5 0 DC 5
+VGMF ngmf 0 DC 450
+RA ngmf nga 4.8Meg
+CTUBE nga 0 10p
+VEXT next 0 DC 360
+VTRG ntg 0 PULSE(0 1 20u 10n 10n 3u 1)
+STUBE nga nts ntg 0 STB
+.model STB SW(Ron=1 Roff=1e14 Vt=0.5 Vh=0.1)
+RTUBE nts next 20k
+CPK nga ngmp 10p
+RGP1 n5 ngmp 100k
+RGP2 ngmp 0 100k
+CGM ngmp 0 470p
+D1 0 ngmp DCL
+D2 ngmp n5 DCL
+* BAT54S: Schottky, ~0.3 V at 1 mA
+.model DCL D(IS=2u N=1.05 CJO=10p RS=2)
+RHYS ncmp ngmp 4.7Meg
+RGT1 n5 ngthr 27k
+RGT2 ngthr 0 20k
+RPU ncmp n33 10k
+CCMP ncmp 0 10p
+BCMP ncmp 0 I=V(ncmp)/50*0.5*(1+tanh(2000*(V(ngthr)-V(ngmp))))
+* 74LVC1G123 #2: falling edge on A (B high) discharges Cext
+RDL ncmp ndl 1k
+CDL ndl 0 100p
+BTR ntr 0 V=u(1.65-V(ncmp))*u(V(ndl)-1.65)
+SDIS nrc 0 ntr 0 SWD
+.model SWD SW(Ron=5 Roff=1e10 Vt=0.5 Vh=0.1)
+RT n33 nrc 100k
+CT nrc 0 1n
+BQ nq 0 V=3.3*0.5*(1+tanh(50*(2.086-V(nrc))))
+RBT nq nout 33
+RLINE nout nfar 0.1
+RLD nfar 0 10k
+.tran 20n 400u 0 50n
+.measure tran ga_base FIND v(nga) AT=19u
+.measure tran ga_min MIN v(nga) FROM=19u TO=40u
+.measure tran ga_step PARAM='ga_base-ga_min'
+.measure tran gmp_base FIND v(ngmp) AT=19u
+.measure tran cmp_width TRIG v(ncmp) VAL=1.65 FALL=1 TARG v(ncmp) VAL=1.65 RISE=1
+.measure tran gmp_min MIN v(ngmp) FROM=19u TO=400u
+.measure tran gmp_max MAX v(ngmp) FROM=19u TO=400u
+.measure tran ga_end FIND v(nga) AT=399u
+.measure tran out_width TRIG v(nfar) VAL=1.5 RISE=1 TARG v(nfar) VAL=1.5 FALL=1
+.measure tran out_high MAX v(nfar) FROM=19u TO=100u
+.measure tran n_rise_late MAX v(nfar) FROM=160u TO=400u
+.end

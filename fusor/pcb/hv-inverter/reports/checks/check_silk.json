@@ -1,0 +1,137 @@
+{
+ "script": "check_silk",
+ "status": "pass",
+ "board": "hv-inverter.kicad_pcb",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "checked": [
+  {
+   "silk_items": 1790,
+   "texts": 210,
+   "graphics": 1580,
+   "refdes_checked": 208,
+   "refdes_off_silk": 19
+  }
+ ],
+ "refdes_off_silk": [
+  {
+   "ref": "C10",
+   "why": "hidden"
+  },
+  {
+   "ref": "C19",
+   "why": "hidden"
+  },
+  {
+   "ref": "C30",
+   "why": "hidden"
+  },
+  {
+   "ref": "C36",
+   "why": "hidden"
+  },
+  {
+   "ref": "C37",
+   "why": "hidden"
+  },
+  {
+   "ref": "C38",
+   "why": "hidden"
+  },
+  {
+   "ref": "C56",
+   "why": "hidden"
+  },
+  {
+   "ref": "C58",
+   "why": "hidden"
+  },
+  {
+   "ref": "C62",
+   "why": "hidden"
+  },
+  {
+   "ref": "C71",
+   "why": "hidden"
+  },
+  {
+   "ref": "C9",
+   "why": "hidden"
+  },
+  {
+   "ref": "D6",
+   "why": "hidden"
+  },
+  {
+   "ref": "NT1",
+   "why": "hidden"
+  },
+  {
+   "ref": "NT2",
+   "why": "hidden"
+  },
+  {
+   "ref": "R24",
+   "why": "hidden"
+  },
+  {
+   "ref": "R32",
+   "why": "hidden"
+  },
+  {
+   "ref": "R36",
+   "why": "hidden"
+  },
+  {
+   "ref": "R64",
+   "why": "hidden"
+  },
+  {
+   "ref": "U1",
+   "why": "hidden"
+  }
+ ],
+ "polarity_marks": {
+  "ok": 42,
+  "wrong": 0,
+  "not_judged": 22,
+  "not_judged_refs": [
+   {
+    "why": "which pad is the cathode or + is not known (no pin function on its pads, no A/K pad names, and its footprint name does not say)",
+    "refs": [
+     "C1",
+     "C2",
+     "C3",
+     "C4",
+     "C42",
+     "C43",
+     "C44",
+     "C76",
+     "C77",
+     "C78",
+     "C79",
+     "C80",
+     "C81",
+     "C82",
+     "C83",
+     "C84",
+     "C85",
+     "C86",
+     "C87",
+     "D5",
+     "D6",
+     "D7"
+    ]
+   }
+  ]
+ },
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T12:23:23+00:00",
+ "input": "kicad/hv-inverter.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:285ddff800d7ae41e023fc6ccf146bbad427e421e8d5bf176f8c59bc478b029e"
+}

@@ -1,0 +1,986 @@
+{
+ "script": "datasheet_extract",
+ "status": "extracted",
+ "source_pdf": "parts/datasheets/C99395.pdf",
+ "lcsc": "C99395",
+ "n_pages": 37,
+ "text_chars": 67820,
+ "pages_trimmed": 8,
+ "text_by_page": [
+  {
+   "page": 0,
+   "first_line": "1",
+   "chars": 1622
+  },
+  {
+   "page": 1,
+   "text": "2\nUCC27516, UCC27517\nZHCS784D \u2013 MARCH 2012 \u2013 REVISED DECEMBER 2014 www.ti.com.cn\n\u7248\u6743 \u00a9 2012\u20132014, Texas Instruments Incorporated\n\u76ee\u76ee\u5f55\u5f55\n1 \u7279\u7279\u6027\u6027.......................................................................... 1\n2 \u5e94\u5e94\u7528\u7528.......................................................................... 1\n3 \u8bf4\u8bf4\u660e\u660e.......................................................................... 1\n4 \u4fee\u4fee\u8ba2\u8ba2\u5386\u5386\u53f2\u53f2\u8bb0\u8bb0\u5f55\u5f55 ........................................................... 2\n5 \u8bf4\u8bf4\u660e\u660e \uff08\uff08\u7eed\u7eed\uff09\uff09 .............................................................. 3\n6 Device Comparison Table..................................... 3\n7 Pin Configuration and Functions ......................... 4\n8 Specifications......................................................... 5\n8.1 Absolute Maximum Ratings ...................................... 5\n8.2 ESD Ratings ............................................................ 5\n8.3 Recommended Operating Conditions....................... 5\n8.4 Thermal Information .................................................. 5\n8.5 Electrical Characteristics........................................... 6\n8.6 Switching Characteristics .......................................... 7\n8.7 Typical Characteristics .............................................. 9\n9 Detailed Description ............................................ 12\n9.1 Overview ................................................................. 12\n9.2 Functional Block Diagrams ..................................... 13\n9.3 Feature Description................................................. 13\n9.4 Device Functional Modes........................................ 16\n10 Application and Implementation........................ 17\n10.1 Application Information.......................................... 17\n10.2 Typical Application ................................................ 17\n11 Power Supply Recommendations ..................... 21\n12 Layout................................................................... 21\n12.1 Layout Guidelines ................................................. 21\n12.2 Layout Example .................................................... 22\n12.3 Thermal Considerations ........................................ 23\n12.4 Power Dissipation ................................................. 24\n13 \u5668\u5668\u4ef6\u4ef6\u548c\u548c\u6587\u6587\u6863\u6863\u652f\u652f\u6301\u6301 ..................................................... 26\n13.1 \u76f8\u5173\u94fe\u63a5................................................................ 26\n13.2 \u5546\u6807 ....................................................................... 26\n13.3 \u9759\u7535\u653e\u7535\u8b66\u544a......................................................... 26\n13.4 \u672f\u8bed\u8868 ................................................................... 26\n14 \u673a\u673a\u68b0\u68b0\u3001\u3001\u5c01\u5c01\u88c5\u88c5\u548c\u548c\u53ef\u53ef\u8ba2\u8ba2\u8d2d\u8d2d\u4fe1\u4fe1\u606f\u606f....................................... 26\n4 \u4fee\u4fee\u8ba2\u8ba2\u5386\u5386\u53f2\u53f2\u8bb0\u8bb0\u5f55\u5f55\n\u6ce8\uff1a\u4e4b\u524d\u7248\u672c\u7684\u9875\u7801\u53ef\u80fd\u4e0e\u5f53\u524d\u7248\u672c\u6709\u6240\u4e0d\u540c\u3002\nChanges from Revision C (May 2013) to Revision D Page\n\u2022 \u5df2\u6dfb\u52a0 \u5f15\u811a\u914d\u7f6e\u548c\u529f\u80fd\u90e8\u5206\uff0cESD \u989d\u5b9a\u503c\u8868\uff0c\u7279\u6027 \u63cf\u8ff0 \u90e8\u5206\uff0c\u5668\u4ef6\u529f\u80fd\u6a21\u5f0f\uff0c\u5e94\u7528\u548c\u5b9e\u65bd\u90e8\u5206\uff0c\u7535\u6e90\u76f8\u5173\u5efa\u8bae\u90e8\n\u5206\uff0c\u5e03\u5c40\u90e8\u5206\uff0c\u5668\u4ef6\u548c\u6587\u6863\u652f\u6301\u90e8\u5206\u4ee5\u53ca\u673a\u68b0\u3001\u5c01\u88c5\u548c\u53ef\u8ba2\u8d2d\u4fe1\u606f\u90e8\u5206 ................................................................................ 1\nChanges from Revision B (June 2012) to Revision C Page\n\u2022 \u5df2\u6dfb\u52a0 0.5 to beginning of PSW equation in Power Dissipation section ............................................................................... 25\nChanges from Revision A (March 2012) to Revision B Page\n\u2022 \u5df2\u6dfb\u52a0 UCC27516 \u5668\u4ef6\u3002 ...................................................................................................................................................... 1\n\u2022 Added GND, ground definition................................................................................................................................................ 4\n\u2022 Added DC and repetitive pulse rates to OUT voltage. ........................................................................................................... 5\n\u2022 Added note 5. ......................................................................................................................................................................... 5\n\u2022 Changed Human Body Model max value from 2000 V to 400V. ........................................................................................... 5\n\u2022 Changed Charged Device Model max value from 500 V to 100 V. ....................................................................................... 5\n\u2022 \u5df2\u6dfb\u52a0 UCC27516 block diagram......................................................................................................................................... 13\n\u2022 \u5df2\u6dfb\u52a0 PCB layout bullet. ..................................................................................................................................................... 22\n\u2022 \u5df2\u6dfb\u52a0 Thermal Information description. .............................................................................................................................. 23"
+  },
+  {
+   "page": 2,
+   "text": "3\nUCC27516, UCC27517\nwww.ti.com.cn ZHCS784D \u2013 MARCH 2012 \u2013 REVISED DECEMBER 2014\nCopyright \u00a9 2012\u20132014, Texas Instruments Incorporated\n5 \u8bf4\u8bf4\u660e\u660e \uff08\uff08\u7eed\u7eed\uff09\uff09\nUCC27516 \u548c UCC27517 \u5177\u6709 4.5V \u81f3 18V \u7684\u5bbd VDD \u8303\u56f4\uff0c\u4ee5\u53ca \u201340\u00b0C \u81f3 140\u00b0C \u7684\u5bbd\u6e29\u5ea6\u8303\u56f4\u3002VDD \u5f15\u811a\u4e0a\n\u7684\u5185\u90e8\u6b20\u538b\u95ed\u9501 (UVLO) \u7535\u8def\u53ef\u5728\u8d85\u51fa VDD \u8fd0\u884c\u8303\u56f4\u65f6\u4f7f\u8f93\u51fa\u4fdd\u6301\u4f4e\u7535\u5e73\u3002\u6b64\u5668\u4ef6\u80fd\u591f\u5728\u4f4e\u7535\u538b\uff08\u4f8b\u5982\u4f4e\u4e8e 5V\uff09\n\u4e0b\u8fd0\u884c\uff0c\u5e76\u4e14\u62e5\u6709\u540c\u7c7b\u4ea7\u54c1\u4e2d\u8f83\u597d\u7684\u5f00\u5173\u7279\u6027\uff0c\u56e0\u6b64\u975e\u5e38\u9002\u7528\u4e8e\u9a71\u52a8\u8bf8\u5982 GaN \u529f\u7387\u534a\u5bfc\u4f53\u5668\u4ef6\u7b49\u65b0\u4e0a\u5e02\u7684\u5bbd\u5e26\u9699\n\u7535\u6e90\u5f00\u5173\u5668\u4ef6\u3002\nUCC27516 \u548c UCC27517 \u7279\u6709\u53cc\u8f93\u5165\u8bbe\u8ba1\uff0c\u540c\u4e00\u5668\u4ef6\u53ef\u7075\u6d3b\u5b9e\u73b0\u53cd\u76f8\uff08IN- \u5f15\u811a\uff09\u548c\u975e\u53cd\u76f8\uff08IN+ \u5f15\u811a\uff09\u914d\u7f6e\u3002\nIN+ \u5f15\u811a\u548c IN- \u5f15\u811a\u4e2d\u7684\u4efb\u4f55\u4e00\u4e2a\u90fd\u53ef\u7528\u4e8e\u63a7\u5236\u6b64\u9a71\u52a8\u5668\u8f93\u51fa\u7684\u72b6\u6001\u3002\u672a\u4f7f\u7528\u7684\u8f93\u5165\u5f15\u811a\u53ef\u88ab\u7528\u4e8e\u542f\u7528\u548c\u7981\u7528\u529f\n\u80fd\u3002\u51fa\u4e8e\u5b89\u5168\u8003\u8651\uff0c\u8f93\u5165\u5f15\u811a\u4e0a\u7684\u5185\u90e8\u4e0a\u62c9\u548c\u4e0b\u62c9\u7535\u963b\u5668\u5728\u8f93\u5165\u5f15\u811a\u5904\u4e8e\u60ac\u7a7a\u72b6\u6001\u65f6\uff0c\u786e\u4fdd\u8f93\u51fa\u88ab\u4fdd\u6301\u5728\u4f4e\u7535\u5e73\u3002\n\u56e0\u6b64\uff0c\u672a\u4f7f\u7528\u7684\u8f93\u5165\u5f15\u811a\u4e0d\u80fd\u4fdd\u7559\u5728\u60ac\u7a7a\u72b6\u6001\u800c\u5fc5\u987b\u88ab\u9002\u5f53\u7684\u504f\u7f6e\uff0c\u4ee5\u786e\u4fdd\u9a71\u52a8\u5668\u8f93\u51fa\u88ab\u4f7f\u80fd\u7528\u4e8e\u6b63\u5e38\u8fd0\u884c\u3002\nUCC27516 \u548c UCC27517 \u5668\u4ef6\u7684\u8f93\u5165\u5f15\u811a\u9608\u503c\u662f\u57fa\u4e8e TTL \u548c COMS \u517c\u5bb9\u4f4e\u538b\u903b\u8f91\u7535\u8def\u7684\uff0c\u6b64\u903b\u8f91\u7535\u8def\u662f\u56fa\u5b9a\u7684\n\u4e14\u4e0e VDD \u7535\u6e90\u7535\u538b\u65e0\u5173\u3002\u9ad8\u4f4e\u9608\u503c\u95f4\u7684\u5bbd\u6ede\u540e\u63d0\u4f9b\u4e86\u51fa\u8272\u7684\u6297\u6270\u5ea6\u3002\n6 Device Comparison Table\nThe UCC2751x family of gate-driver products (Table 1) represent TI\u2019s latest generation of single-channel low-\nside high-speed gate-driver devices featuring high-source/sink current capability, industry best-in-class switching\ncharacteristics and a host of other features (\u8868 2), all of which combine to ensure efficient, robust, and reliable\noperation in high-frequency switching power circuits.\nTable 1. UCC2751x Product Family Summary\nPART NUMBER PACKAGE PEAK CURRENT\n(SOURCE/SINK) INPUT THRESHOLD LOGIC\nUCC27516DRS 3 mm \u00d7 3 mm WSON, 6 pin 4-A/8-A\n(Symmetrical Drive) CMOS/TTL-Compatible\n(low voltage, independent of VDD\nbias voltage)\nUCC27511DBV SOT-23, 6 pin\nUCC27516DRS 3 mm \u00d7 3 mm WSON, 6 pin\n4-A/4-A\n(Symmetrical Drive)\nUCC27517DBV SOT-23, 5 pin\nUCC27518DBV SOT-23, 5 pin CMOS\n(follows VDD bias voltage)UCC27519DBV SOT-23, 5 pin"
+  },
+  {
+   "page": 3,
+   "text": "1\n2\n3\n6\n5\n4\nIN-\nGND\nGND\nIN+\nOUT\nVDD\nIN-\nVDD OUT\nGND\nIN+\n1\n2\n3\n5\n4 IN-\nVDD OUT\nGND\nIN+\n1\n2\n3\n5\n4\n4\nUCC27516, UCC27517\nZHCS784D \u2013 MARCH 2012 \u2013 REVISED DECEMBER 2014 www.ti.com.cn\nCopyright \u00a9 2012\u20132014, Texas Instruments Incorporated\n7 Pin Configuration and Functions\n5-Pin\nUCC27517 DBV Package\nTop View\n6-Pin\nUCC27516 DRS\nTop View\nPin Functions \u2013 UCC27516\nPIN\nI/O DESCRIPTION\nNO. NAME\n1 IN\u2013 I Inverting Input: When the driver is used in noninverting configuration, connect IN- to\nGND in order to enable output, OUT held LOW if IN- is unbiased or floating.\n2, 3 GND \u2014 Ground: All signals referenced to this pin. TI recommends to connect pin 2 and pin 3\non PCB as close to the device as possible.\n4 VDD I Bias supply input.\n5 OUT I Sourcing/Sinking Current Output of Driver\n6 IN+ O Noninverting Input: When the driver is used in inverting configuration, connect IN+ to\nVDD in order to enable output, OUT held LOW if IN+ is unbiased or floating.\nPin Functions \u2013 UCC27517\nPIN\nI/O DESCRIPTION\nNO. NAME\n1 VDD I Bias supply input.\n2 GND \u2014 Ground. All signals reference to this pin. For the UCC27516, TI recommends to\nconnect pin 2 and pin 3 on PCB as close to the device as possible.\n3 IN+ I Noninverting input. When the driver is used in inverting configuration, connect IN+ to\nVDD in order to enable output, OUT held LOW if IN+ is unbiased or floating\n4 IN\u2013 I Inverting input. When the driver is used in noninverting configuration, connect IN- to\nGND in order to enable output, OUT held LOW if IN- is unbiased or floating\n5 OUT O Sourcing/Sinking current output of driver."
+  },
+  {
+   "page": 4,
+   "text": "5\nUCC27516, UCC27517\nwww.ti.com.cn ZHCS784D \u2013 MARCH 2012 \u2013 REVISED DECEMBER 2014\n\u7248\u6743 \u00a9 2012\u20132014, Texas Instruments Incorporated\n(1) Stresses beyond those listed under Absolute Maximum Ratings may cause permanent damage to the device. These are stress ratings\nonly and functional operation of the device at these or any other conditions beyond those indicated under Recommended Operating\nConditions is not implied. Exposure to absolute-maximum-rated conditions for extended periods may affect device reliability.\n(2) All voltages are with respect to GND unless otherwise noted. Currents are positive into, negative out of the specified terminal. See\nPackaging Section of the datasheet for thermal limitations and considerations of packages.\n(3) These devices are sensitive to electrostatic discharge; follow proper device-handling procedures.\n(4) Values are verified by characterization on bench.\n(5) Maximum voltage on input pins is not restricted by the voltage on the VDD pin.\n8 Specifications\n8.1 Absolute Maximum Ratings (1) (2) (3)\nover operating free-air temperature range (unless otherwise noted)\nMIN MAX UNIT\nSupply voltage VDD \u20130.3 20\nV\nOUT voltage\nDC \u20130.3 VDD + 0.3\nRepetitive pulse less than\n200 ns (4) \u20132 VDD + 0.3\nOutput continuous current IOUT_DC (source/sink) 0.3 A\nOutput pulsed current (0.5 \u00b5s) IOUT_pulsed(source/sink) 4\nIN+, IN- (5) \u20130.3 20 V\nOperating virtual junction temperature, TJ \u201340 150\n\u00b0CLead temperature\nSoldering, 10 sec. 300\nReflow 260\nStorage temperature, Tstg \u201365 150\n(1) JEDEC document JEP155 states that 500-V HBM allows safe manufacturing with a standard ESD control process.\n(2) JEDEC document JEP157 states that 250-V CDM allows safe manufacturing with a standard ESD control process.\n8.2 ESD Ratings\nVALUE UNIT\nV(ESD) Electrostatic discharge\nHuman body model (HBM), per ANSI/ESDA/JEDEC JS-001 (1) \u00b14000\nVCharged-device model (CDM), per JEDEC specification JESD22-\nC101 (2) \u00b11000\n8.3 Recommended Operating Conditions\nover operating free-air temperature range (unless otherwise noted)\nMIN NOM MAX UNIT\nSupply voltage range, VDD 4.5 12 18 V\nOperating junction temperature range \u201340 140 \u00b0C\nInput voltage, IN+ and IN- 0 18 V\n(1) For more information about traditional and new thermal metrics, see the IC Package Thermal Metrics application report, SPRA953.\n8.4 Thermal Information\nTHERMAL METRIC (1)\nUCC27516 UCC27517\nUNITWSON SOT-23\n6 PINS 5 PINS\nR\u03b8JA Junction-to-ambient thermal resistance 85.6 217.6\n\u00b0C/W\nR\u03b8JC(top) Junction-to-case (top) thermal resistance 100.1 85.8\nR\u03b8JB Junction-to-board thermal resistance 58.6 44.0\n\u03c8JT Junction-to-top characterization parameter 7.5 4.0\n\u03c8JB Junction-to-board characterization parameter 58.7 43.2\nR\u03b8JC(bot) Junction-to-case (bottom) thermal resistance 23.7 n/a"
+  },
+  {
+   "page": 5,
+   "text": "6\nUCC27516, UCC27517\nZHCS784D \u2013 MARCH 2012 \u2013 REVISED DECEMBER 2014 www.ti.com.cn\n\u7248\u6743 \u00a9 2012\u20132014, Texas Instruments Incorporated\n(1) Ensured by Design.\n(2) ROH represents on-resistance of P-Channel MOSFET in pullup structure of the UCC27516 and UCC27517's output stage.\n8.5 Electrical Characteristics\nVDD = 12 V, TA = TJ = \u201340\u00b0C to 140\u00b0C, 1-\u00b5F capacitor from VDD to GND. Currents are positive into, negative out of the\nspecified pin.\nPARAMETER TEST CONDITIONS MIN TYP MAX UNIT\nBIAS CURRENTS\nIDD(off) Startup current VDD = 3.4 V\nIN+ = VDD, IN- = GND 40 100 160\n\u00b5AIN+ = IN- = GND or IN+ = IN- = VDD 25 75 145\nIN+ = GND, IN- = VDD 20 60 115\nUNDERVOLTAGE LOCKOUT (UVLO)\nVON Supply start threshold\nTA = 25\u00b0C 3.91 4.20 4.5\nV\nTA = \u201340\u00b0C to 140\u00b0C 3.70 4.20 4.65\nVOFF\nMinimum operating\nvoltage after supply start 3.45 3.9 4.35\nVDD_H Supply voltage hysteresis 0.2 0.3 0.5\nINPUTS (IN+, IN-)\nVIN_H\nInput signal high\nthreshold\nOutput high for IN+ pin,\nOutput low for IN- pin 2.2 2.4\nVVIN_L Input signal low threshold Output low for IN+ pin,\nOutput high for IN- pin 1.0 1.2\nVIN_HYS Input signal hysteresis 1.0\nSOURCE/SINK CURRENT\nISRC/SNK\nSource/sink peak\ncurrent (1) CLOAD = 0.22 \u00b5F, FSW = 1 kHz \u00b14 A\nOUTPUTS (OUT)\nVDD-\nVOH\nHigh output voltage\nVDD = 12 V\nIOUT = \u201310 mA 50 90\nmV\nVDD = 4.5 V\nIOUT = \u201310 mA 60 130\nVOL Low output voltage\nVDD = 12\nIOUT = 10 mA 5 10\nVDD = 4.5 V\nIOUT = 10 mA 6 12\nROH\nOutput pullup\nresistance (2)\nVDD = 12 V\nIOUT = \u201310 mA 5.0 7.5\n\u03a9\nVDD = 4.5 V\nIOUT = \u201310 mA 5.0 11.0\nROL\nOutput pulldown\nresistance\nVDD = 12 V\nIOUT = 10 mA 0.5 1.0\nVDD = 4.5 V\nIOUT = 10 mA 0.6 1.2"
+  },
+  {
+   "page": 6,
+   "text": "tD2 tD2\n90%\n10%\nOUTPUT\nLow\nHigh\nIN+ pin\nLow\nHigh\nINPUT\n(IN- pin)\ntf trtD2 tD2\n90%\n10%\nOUTPUT\nLow\nHigh\nIN+ pin\nLow\nHigh\nINPUT\n(IN- pin)\ntf tr\ntD1 tD1\nLow\n90%\n10%\nIN- pin\nOUTPUT\nHigh\nINPUT\n(IN+ pin)\nLow\nHigh\ntft rtD1 tD1\nLow\n90%\n10%\nIN- pin\nOUTPUT\nHigh\nINPUT\n(IN+ pin)\nLow\nHigh\ntft r\n7\nUCC27516, UCC27517\nwww.ti.com.cn ZHCS784D \u2013 MARCH 2012 \u2013 REVISED DECEMBER 2014\n\u7248\u6743 \u00a9 2012\u20132014, Texas Instruments Incorporated\n(1) See timing diagrams in \u56fe 1, \u56fe 2, \u56fe 3, and \u56fe 4.\n8.6 Switching Characteristics\nover operating free-air temperature range (unless otherwise noted)\nPARAMETER TEST CONDITIONS MIN TYP MAX UNIT\ntR Rise time (1)\nVDD = 12 V\nCLOAD = 1.8 nF 8 12\nns\nVDD = 4.5 V\nCLOAD = 1.8 nF 16 22\ntF Fall time (1)\nVDD = 12 V\nCLOAD = 1.8 nF 7 11\nVDD=4.5V\nCLOAD = 1.8 nF 7 11\ntD1 IN+ to output propagation delay (1)\nVDD = 12 V\n5-V input pulse CLOAD = 1.8 nF 4 13 23\nVDD = 4.5 V\n5-V input pulse CLOAD = 1.8 nF 4 15 26\ntD2 IN- to output propagation delay (1)\nVDD = 12 V\nCLOAD = 1.8 nF 4 13 23\nVDD = 4.5 V\nCLOAD = 1.8 nF 4 19 30\n(PWM Input to IN+ Pin (IN\u2013 Pin Tied to GND))\n\u56fe\u56fe 1. Noninverting Configuration\n(PWM Input to IN- Pin (IN+ Pin Tied to VDD))\n\u56fe\u56fe 2. Inverting Configuration"
+  },
+  {
+   "page": 7,
+   "text": "tD2 tD2\n90%\n10%\nOUTPUT\nLow\nENABLE\n(IN- pin)\nHigh\nLow\nHigh\nINPUT\n(IN+ pin)\ntrt ftD2 tD2\n90%\n10%\nOUTPUT\nLow\nENABLE\n(IN- pin)\nHigh\nLow\nHigh\nINPUT\n(IN+ pin)\ntrt f\nLow\n90%\n10%\nENABLE\n(IN+ pin)\nOUTPUT\ntD1\nHigh\ntD1\nLow\nHigh\nINPUT\n(IN- pin)\ntr tf\nLow\n90%\n10%\nENABLE\n(IN+ pin)\nOUTPUT\ntD1\nHigh\ntD1\nLow\nHigh\nINPUT\n(IN- pin)\ntr tf\n8\nUCC27516, UCC27517\nZHCS784D \u2013 MARCH 2012 \u2013 REVISED DECEMBER 2014 www.ti.com.cn\n\u7248\u6743 \u00a9 2012\u20132014, Texas Instruments Incorporated\n(Enable and Disable Signal Applied to IN+ Pin, PWM Input to IN- Pin)\n\u56fe\u56fe 3. Enable and Disable Function Using IN+ Pin\n(Enable and Disable Signal Applied to IN- Pin, PWM Input to IN+ Pin)\n\u56fe\u56fe 4. Enable and Disable Function Using IN- Pin"
+  },
+  {
+   "page": 8,
+   "first_line": "1",
+   "chars": 1173
+  },
+  {
+   "page": 9,
+   "first_line": "0",
+   "chars": 1035
+  },
+  {
+   "page": 10,
+   "first_line": "5",
+   "chars": 363
+  },
+  {
+   "page": 11,
+   "text": "12\nUCC27516, UCC27517\nZHCS784D \u2013 MARCH 2012 \u2013 REVISED DECEMBER 2014 www.ti.com.cn\n\u7248\u6743 \u00a9 2012\u20132014, Texas Instruments Incorporated\n9 Detailed Description\n9.1 Overview\nThe UCC2751x single-channel, high-speed, low-side gate-driver device can effectively drive MOSFET and IGBT\npower switches. Using a design that inherently minimizes shoot-through current, the UCC2751x device can\nsource and sink high peak-current pulses into capacitive loads, offering rail-to-rail drive capability and extremely\nsmall propagation delay of 13 ns (typical). The UCC2751x device provides 4-A source, 4-A sink (symmetrical\ndrive) peak-drive current capability. The UCC27511 device is designed to operate over a wide VDD range of 4.5\nto 18 V, and a wide temperature range of \u201340\u00b0C to 140\u00b0C.\nInternal UVLO circuitry on the VDD pin holds the output low outside VDD operating range. The capability to\noperate at low voltage levels, such as below 5 V, along with best-in-class switching characteristics, is suited for\ndriving emerging wide band-gap power-switching devices such as GaN power-semiconductor devices.\nThe UCC2751x device features a dual-input design which offers flexibility of implementing both inverting (IN\u2013\npin) and noninverting (IN+ pin) configuration with the same device. Either the IN+ or IN\u2013 pin can be used to\ncontrol the state of the driver output. The unused input pin can be used for enable and disable functions. For\nsystem robustness, internal pullup and pulldown resistors on the input pins ensure that outputs are held low\nwhen the input pins are in floating condition. Therefore the unused input pin is not left floating and must be\nproperly biased to ensure that driver output is in enabled for normal operation. The input pin threshold of the\ndevice is based on TTL and CMOS-compatible low-voltage logic which is fixed and independent of the VDD\nsupply voltage. Wide hysteresis between the high and low thresholds offers excellent noise immunity.\n\u8868\u8868 2. UCC2751x Family of Features and Benefits\nFEATURE BENEFIT\nHigh Source/Sink Current Capability\n4 A/8 A (Asymmetrical) \u2013 UCC27511/2\n4 A/4 A (Symmetrical) \u2013 UCC2751x\nHigh current capability offers flexibility in employing UCC2751x\nfamily of devices to drive a variety of power switching devices at\nvarying speeds\nBest-in-class 13-ns (typ) Propagation delay Extremely low-pulse transmission distortion\nExpanded VDD Operating range of 4.5 V to 18 V Flexibility in system design\nLow VDD operation ensures compatibility with emerging wide-\nbandgap power devices such as GaNExpanded Operating Temperature range of -40\u00b0C to 140\u00b0C\n(See Electrical Characteristics table)\nVDD UVLO Protection Outputs are held low in UVLO condition, which ensures predictable\nglitch-free operation at power up and power down\nOutputs held low when input pins (INx) in floating condition Safety feature, especially useful in passing abnormal condition tests\nduring safety certification\nAbility of input pins (and enable pin in UCC27518/9) to handle\nvoltage levels not restricted by VDD pin bias voltage\nSystem simplification, especially related to auxiliary bias supply\narchitecture\nSplit output structure in UCC27511 (OUTH, OUTL) Allows independent optimization of turnon and turnoff speeds\nStrong sink current (8 A) and low pulldown impedance (0.375 \u03a9) in\nUCC27511/2\nHigh immunity to C x dV/dt Miller turnon events\nCMOS/TTL compatible input threshold logic with wide hysteresis in\nUCC27511/2/6/7\nEnhanced noise immunity, while retaining compatibility with\nmicrocontroller logic-level input signals (3.3 V, 5 V) optimized for\ndigital power\nCMOS input threshold logic in UCC27518/9 (VIN_H \u2013 70% VDD,\nVIN_L \u2013 30% VDD)\nWell suited for slow input-voltage signals, with flexibility to program\ndelay circuits (RCD)"
+  },
+  {
+   "page": 12,
+   "text": "3\n4\n2\n1\n5\n200 k/c87\nVDD 230 k/c87\nUVLO\nVDD\nVDD\nVDD\nOUT\nIN+\nIN-\nGND\n6\n1\n2\n4\n5\n200 k/c87\nVDD 230 k/c87\nUVLO\nVDD\nVDD\nVDD\nOUT\nIN+\nIN-\nGND\n3 GND\n13\nUCC27516, UCC27517\nwww.ti.com.cn ZHCS784D \u2013 MARCH 2012 \u2013 REVISED DECEMBER 2014\n\u7248\u6743 \u00a9 2012\u20132014, Texas Instruments Incorporated\n9.2 Functional Block Diagrams\n\u56fe\u56fe 19. UCC27516 Functional Block Diagram\n\u56fe\u56fe 20. UCC27517 Functional Block Diagram\n9.3 Feature Description\n9.3.1 VDD and Undervoltage Lockout\nThe UCC2751x devices have internal UVLO protection feature on the VDD-pin supply-circuit blocks. Whenever\nthe driver is in UVLO condition (for example when VDD voltage is less than VON during power up and when VDD\nvoltage is less than VOFF during power down), this circuit holds all outputs LOW, regardless of the status of the\ninputs. The UVLO is typically 4.2 V with 300-mV typical hysteresis. This hysteresis helps prevent chatter when\nlow VDD-supply voltages have noise from the power supply and also when there are droops in the VDD-bias\nvoltage when the system commences switching and there is a sudden increase in IDD. The capability to operate\nat low voltage levels such as below 5 V, along with best-in-class switching characteristics, is especially suited for\ndriving emerging GaN wide-bandgap power-semiconductor devices.\nFor example, at power up, the UCC2751x driver output remains LOW until the VDD voltage reaches the UVLO\nthreshold. The magnitude of the OUT signal rises with VDD until steady-state VDD is reached. In the noninverting\noperation (PWM signal applied to IN+ pin) shown below, the output remains LOW until the UVLO threshold is\nreached, and then the output is in-phase with the input. In the inverting operation (PWM signal applied to IN- pin)\nshown below the output remains LOW until the UVLO threshold is reached, and then the output is out-phase with\nthe input. In both cases, the unused input pin must be properly biased to enable the output. Note that in these\ndevices the output turns to high-state only if IN+ pin is high and IN- pin is low after the UVLO threshold is\nreached."
+  },
+  {
+   "page": 13,
+   "text": "VDD ThresholdVDD\nIN+\nOUT\nIN-\nVDD ThresholdVDD\nIN+\nOUT\nIN-\nVDD Threshold\nIN-\nOUT\nIN+\nVDD Threshold\nIN-\nOUT\nIN+\n14\nUCC27516, UCC27517\nZHCS784D \u2013 MARCH 2012 \u2013 REVISED DECEMBER 2014 www.ti.com.cn\n\u7248\u6743 \u00a9 2012\u20132014, Texas Instruments Incorporated\nFeature Description (\u63a5\u63a5\u4e0b\u4e0b\u9875\u9875)\nBecause the driver draws current from the VDD pin to bias all internal circuits, for the best high-speed circuit\nperformance, two VDD bypass capacitors are recommended to prevent noise problems. The use of surface-\nmount components is highly recommended. A 0.1-\u03bcF ceramic capacitor should be located as close as possible to\nthe VDD to GND pins of the gate driver. In addition, a larger capacitor (such as 1 \u03bcF) with relatively low ESR\nshould be connected in parallel and close proximity, in order to help deliver the high-current peaks required by\nthe load. The parallel combination of capacitors should present a low impedance characteristic for the expected\ncurrent levels and switching frequencies in the application.\n\u56fe\u56fe 21. Power Up (Noninverting Drive) \u56fe\u56fe 22. Power Up (Inverting Drive)\n9.3.2 Operating Supply Current\nThe UCC2751x features very low quiescent IDD currents. The typical operating-supply current in Undervoltage-\nLockout (UVLO) state and fully-on state (under static and switching conditions) are summarized in \u56fe 5, \u56fe 6, and\n\u56fe 7. The IDD current when the device is fully on and outputs are in a static state (DC high or DC low, see \u56fe 7)\nrepresents lowest quiescent IDD current when all the internal logic circuits of the device are fully operational. The\ntotal supply current is the sum of the quiescent IDD current, the average IOUT current due to switching and finally\nany current related to pullup resistors on the unused input pin. For example when the inverting input pin is pulled\nlow additional current is drawn from VDD supply through the pullup resistors (refer to Functional Block Diagrams\nfor the device Block Diagram). Knowing the operating frequency (fSW) and the MOSFET gate (QG) charge at the\ndrive voltage being used, the average IOUT current can be calculated as product of QG and fSW.\nA complete characterization of the IDD current as a function of switching frequency at different VDD bias\nvoltages under 1.8-nF switching load is provided in \u56fe 15. The strikingly-linear variation and close correlation with\ntheoretical value of average IOUT indicates negligible shoot-through inside the gate-driver device attesting to the\nhigh-speed characteristics of IOUT.\n9.3.3 Input Stage\nThe input pins of the UCC27516 and UCC27517 devices are based on a TTL/CMOS compatible input-threshold\nlogic that is independent of the VDD supply voltage. With typ high threshold = 2.2 V and typ low threshold = 1.2\nV, the logic-level thresholds can be conveniently driven with PWM-control signals derived from 3.3-V and 5-V\ndigital-power controllers. Wider hysteresis (typ 1 V) offers enhanced noise immunity compared to traditional TTL-\nlogic implementations, where the hysteresis is typically less than 0.5 V. These devices also feature tight control\nof the input-pin threshold-voltage levels which eases system-design considerations and ensures stable operation\nacross temperature. The very low input capacitance on these pins reduces loading and increases switching\nspeed.\nThe device features an important safety function wherein, whenever any of the input pins are in a floating\ncondition, the output of the respective channel is held in the low state. This is achieved using VDD-pullup\nresistors on all the inverting inputs (IN- pin) or GND-pulldown resistors on all the noninverting input pins (IN+\npin), (refer to Functional Block Diagrams).\nThe device also features a dual-input configuration with two input pins available to control the state of the output.\nThe user has the flexibility to drive the device using either a noninverting input pin (IN+) or an inverting input pin\n(IN-). The state of the output pin is dependent on the bias on both the IN+ and IN- pins. Refer to the input/output\nlogic truth table (\u8868 3) and the Typical Application Diagrams, (\u56fe 24 and \u56fe 25), for additional clarification."
+  },
+  {
+   "page": 14,
+   "text": "15\nUCC27516, UCC27517\nwww.ti.com.cn ZHCS784D \u2013 MARCH 2012 \u2013 REVISED DECEMBER 2014\n\u7248\u6743 \u00a9 2012\u20132014, Texas Instruments Incorporated\nFeature Description (\u63a5\u63a5\u4e0b\u4e0b\u9875\u9875)\nOnce an input pin has been chosen for PWM drive, the other input pin (the unused input pin) must be properly\nbiased in order to enable the output. As mentioned earlier, the unused input pin cannot remain in a floating\ncondition because, whenever any input pin is left in a floating condition, the output is disabled for safety\npurposes. Alternatively, the unused input pin can effectively be used to implement an enable and disable\nfunction, as explained below.\n\u2022 To drive the device in a noninverting configuration, apply the PWM-control input signal to IN+ pin. In this\ncase, the unused input pin, IN-, must be biased low (eg. tied to GND) in order to enable the output.\n\u2013 Alternately, the IN- pin can be used to implement the enable/disable function using an external logic\nsignal. OUT is disabled when IN- is biased high and OUT is enabled when IN- is biased low.\n\u2022 To drive the device in an inverting configuration, apply the PWM-control input signal to IN- pin. In this case,\nthe unused input pin, IN+, must be biased high (eg. tied to VDD) in order to enable the output.\n\u2013 Alternately, the IN+ pin can be used to implement the enable/disable function using an external logic\nsignal. OUT is disabled when IN+ is biased low and OUT is enabled when IN+ is biased high.\n\u2022 Finally, note that the output pin is driven into a high state only when IN+ pin is biased high and IN- input is\nbiased low.\nThe input stage of the driver should preferably be driven by a signal with a short rise or fall time. Caution must be\nexercised whenever the driver is used with slowly-varying input signals, especially in situations where the device\nis located in a mechanical socket or PCB layout is not optimal:\n\u2022 High dI/dt current from the driver output coupled with board layout parasitics causes ground bounce. Because\nthe device features just one GND pin, which may be referenced to the power ground, the differential voltage\nbetween input pins and GND is modified and triggers an unintended change of output state. Because of fast\n13-ns propagation delay, high-frequency oscillations ultimately occur, which increases power dissipation and\nposes risk of damage.\n\u2022 1-V input-threshold hysteresis boosts noise immunity compared to most other industry-standard drivers.\n\u2022 In the worst case, when a slow input signal is used and PCB layout is not optimal, adding a small capacitor (1\nnF) between input pin and ground very close to the driver device is necessary. This helps to convert the\ndifferential mode noise with respect to the input-logic circuitry into common-mode noise and avoid unintended\nchange of output state.\nIf limiting the rise or fall times to the power device is the primary goal, then an external resistance is highly\nrecommended between the output of the driver and the power device instead of adding delays on the input\nsignal. This external resistor has the additional benefit of reducing part of the gate charge related power\ndissipation in the gate-driver device package and transferring the gate driver into the external resistor.\n9.3.4 Enable Function\nAs mentioned earlier, an enable/disable function is easily implemented in the UCC27516 and UCC27517 using\nthe unused input pin. When IN+ is pulled down to GND or IN- is pulled down to VDD, the output is disabled.\nThus IN+ pin is used like an enable pin that is based on active-high logic, while IN- can be used like an enable\npin that is based on active-low logic.\n9.3.5 Output Stage\nThe UCC27516 and UCC27517 devices can deliver 4-A source, 4-A sink (symmetrical drive) at VDD = 12 V. The\noutput stage of the UCC27516 and UCC27517 devices are illustrated in \u56fe 23. The UCC27516 and UCC27517\ndevices features a unique architecture on the output stage which delivers the highest peak-source current when\nmost needed during the Miller-plateau region of the power-switch turnon transition (when the power-switch\ndrain/collector voltage experiences dV/dt). The device output stage features a hybrid pullup structure using a\nparallel arrangement of N-Channel and P-Channel MOSFET devices. By turning on the N-Channel MOSFET\nduring a narrow instant when the output changes state from low to high, the gate-driver device delivers a brief\nboost in the peak-sourcing current enabling fast turnon."
+  },
+  {
+   "page": 15,
+   "text": "VCC\nROH\nROL\nGate\nVoltage\nBoost\nNarrow Pulse at\neach Turn On\nAnti Shoot-\nThrough\nCircuitry\nInput Signal\nRNMOS, Pull Up\nOUT\n16\nUCC27516, UCC27517\nZHCS784D \u2013 MARCH 2012 \u2013 REVISED DECEMBER 2014 www.ti.com.cn\n\u7248\u6743 \u00a9 2012\u20132014, Texas Instruments Incorporated\nFeature Description (\u63a5\u63a5\u4e0b\u4e0b\u9875\u9875)\n\u56fe\u56fe 23. UCC2751x Gate Driver Output Structure\nThe ROH parameter (see Electrical Characteristics) is a DC measurement and is representative of the on-\nresistance of the P-Channel device only, because the N-Channel device is turned on only during output change\nof state from low to high. Thus the effective resistance of the hybrid pullup stage is much lower than what is\nrepresented by ROH parameter. The pulldown structure is composed of a N-Channel MOSFET only. The ROL\nparameter (see Electrical Characteristics), which is also a DC measurement, is representative of true impedance\nof the pulldown stage in the device. In the UCC27516 and UCC27517, the effective resistance of the hybrid\npullup structure is approximately 1.4 \u00d7 ROL.\nThe driver-output voltage swings between VDD and GND providing rail-to-rail operation because of the MOS\noutput stage which delivers very low dropout. The presence of the MOSFET-body diodes also offers low\nimpedance to switching overshoots and undershoots. This means that in many cases, external Schottky-diode\nclamps may be eliminated. The outputs of these drivers are designed to withstand 500-mA reverse current\nwithout either damage to the device or logic malfunction.\n9.3.6 Low Propagation Delays\nThe UCC27516 and UCC27517 driver devices feature best-in-class input-to-output propagation delay of 13 ns\n(typ) at VDD = 12 V. This promises the lowest level of pulse-transmission distortion available from industry-\nstandard gate-driver devices for high-frequency switching applications. As seen in \u56fe 14, there is very little\nvariation of the propagation delay with temperature and supply voltage as well, offering typically less than 20-ns\npropagation delays across the entire range of application conditions.\n9.4 Device Functional Modes\n(1) x = Floating Condition\n\u8868\u8868 3. Device Logic Table\nIN+ PIN IN- PIN OUT PIN\nL L L\nL H L\nH L H\nH H L\nx (1) Any L\nAny x (1) L"
+  },
+  {
+   "page": 16,
+   "text": "1\n2\n3\n5\n4\nVDD\nGND\nIN+\nOUT\nIN-\nUCC27517\nQ1\nIN+\n4.5 V to 18 V\nV+\nC1\nR1\n1\n2\n3\n5\n4\nIN-\nGND\nGND\nIN+\nVDD\nUCC27516\nQ1\nR1\n4\nOUT\nVIN+\nVIN+\n4.5 V to 18 V\nC1\n17\nUCC27516, UCC27517\nwww.ti.com.cn ZHCS784D \u2013 MARCH 2012 \u2013 REVISED DECEMBER 2014\n\u7248\u6743 \u00a9 2012\u20132014, Texas Instruments Incorporated\n10 Application and Implementation\n\u6ce8\u6ce8\nInformation in the following applications sections is not part of the TI component\nspecification, and TI does not warrant its accuracy or completeness. TI\u2019s customers are\nresponsible for determining suitability of components for their purposes. Customers should\nvalidate and test their design implementation to confirm system functionality.\n10.1 Application Information\nHigh-current gate-driver devices are required in switching power applications for a variety of reasons. In order to\neffect fast switching of power devices and reduce associated switching power losses, a powerful gate driver is\nemployed between the PWM output of controllers and the gates of the power-semiconductor devices. Further,\ngate drivers are indispensable when there are times that the PWM controller cannot directly drive the gates of\nthe switching devices. With advent of digital power, this situation is often encountered because the PWM signal\nfrom the digital controller is often a 3.3-V logic signal, which is not capable of effectively turning on a power\nswitch. A level-shifting circuitry is needed to boost the 3.3-V signal to the gate-drive voltage (such as 12 V) in\norder to fully turn on the power device and minimize conduction losses. Because traditional buffer-drive circuits\nbased on NPN/PNP bipolar transistors in totem-pole arrangement, being emitter-follower configurations, lack\nlevel-shifting capability, the circuits prove inadequate with digital power. Gate drivers effectively combine both the\nlevel-shifting and buffer-drive functions. Gate drivers also find other needs such as minimizing the effect of high-\nfrequency switching noise by locating the high-current driver physically close to the power switch, driving gate-\ndrive transformers and controlling floating power-device gates, reducing power dissipation and thermal stress in\ncontrollers by moving gate-charge power losses into itself. Finally, emerging wide-bandgap power-device\ntechnologies, such as GaN based switches, which are capable of supporting very high switching frequency\noperation, are driving very special requirements in terms of gate-drive capability. These requirements include\noperation at low VDD voltages (5 V or lower), low propagation delays and availability in compact, low-inductance\npackages with good thermal capability. In summary gate-driver devices are extremely important components in\nswitching power combining benefits of high-performance, low cost, component count and board space reduction\nwith a simplified system design.\n10.2 Typical Application\nThe UCC27516 and UCC27517 devices can be used in non-inverting and inverting driver configurations.\n\u6ce8\u6ce8\nThe UCC27516 features two ground pins, pin 2 and pin 3. TI recommends tying both pins\ntogether using PCB trace as close as possible to the device.\n(IN- Is Grounded to the Enable Output)\n\u56fe\u56fe 24. Using Noninverting Input"
+  },
+  {
+   "page": 17,
+   "text": "1\n2\n3\n5\n4\nIN-\nGND\nGND\nOUT\nVDD\nUCC27516\nV+\nQ1\nR1\n4.5 V to 18 V\nIN-\nC1\n1\n2\n3\n5\n4\nVDD\nGND\nIN+\nOUT\nIN-\nUCC27517\nVIN-\nQ1\nR14.5 V to 18 V\nV+\nC1\nIN+ 4\n18\nUCC27516, UCC27517\nZHCS784D \u2013 MARCH 2012 \u2013 REVISED DECEMBER 2014 www.ti.com.cn\n\u7248\u6743 \u00a9 2012\u20132014, Texas Instruments Incorporated\nTypical Application (\u63a5\u63a5\u4e0b\u4e0b\u9875\u9875)\n(IN+ Is Tied to VDD Enable Output)\n\u56fe\u56fe 25. Using Inverting Input\n10.2.1 Design Requirements\nWhen selecting the proper gate driver device for an end application, some design considerations must be\nevaluated first to make the most appropriate selection. Among these considerations are input-to-output\nconfiguration, the input threshold type, bias supply voltage levels, peak source and sink currents, availability of\nindependent enable and disable functions, propagation delay, power dissipation, and package type.\n\u8868\u8868 4. Design Parameters\nDesign Parameter Example Value\nInput-to-Output Logic Non-Inverting\nInput Threshold Type Logic Level\nVDD Bias Supply Voltage 10 V (Minimum), 13 V (Nominal), 15 V (Peak)\nPeak Source and Sink Currents Minimum 3 A Source, Minimum 3 A Sink\nEnable and Disable Function Yes, Needed\nPropagation Delay Maximum 40 ns or less\n10.2.2 Detailed Design Procedure\n10.2.2.1 Input-to-Output Logic\nThe design should specify which type of input-to-output configuration should be used. If turning on the power\nMOSFET or IGBT when the input signal is in high state is preferred, then the noninverting configuration must be\nselected. If turning off the power MOSFET or IGBT when the input signal is in high state is preferred, the\ninverting configuration must be chosen. The UCC27516 and UCC27517 devices can be configured in either an\ninverting or noninverting input-to-output configuration, using the IN\u2013 or IN+ pins, respectively. To configure the\ndevice for use in inverting mode, tie the IN+ pin to VDD and apply the input signal to the IN\u2013 pin. For the non\ninverting configuration, tie the IN\u2013 pin to GND and apply the input signal to the IN+ pin.\n10.2.2.2 Input Threshold Type\nThe type of input voltage threshold determines the type of controller used with the gate driver device. The\nUCC27516 and UCC27517 devices feature a TTL and CMOS-compatible input threshold logic, with wide\nhysteresis. The threshold voltage levels are low voltage and independent of the VDD supply voltage, which allows\ncompatibility with both logic-level input signals from microcontrollers, as well as higher-voltage input signals from\nanalog controllers. See Electrical Characteristics for the actual input threshold voltage levels and hysteresis\nspecifications for the UCC27516 and UCC27517 devices."
+  },
+  {
+   "page": 18,
+   "text": "19\nUCC27516, UCC27517\nwww.ti.com.cn ZHCS784D \u2013 MARCH 2012 \u2013 REVISED DECEMBER 2014\n\u7248\u6743 \u00a9 2012\u20132014, Texas Instruments Incorporated\n10.2.2.3 VDD Bias Supply Voltage\nThe bias supply voltage to be applied to the VDD pin of the device should never exceed the values listed in the\nRecommended Operating Conditions table. However, different power switches demand different voltage levels to\nbe applied at the gate terminals for effective turnon and turnoff. With certain power switches, a positive gate\nvoltage may be required for turnon and a negative gate voltage may be required for turnoff, in which case the\nVDD bias supply equals the voltage differential. With a wide operating range from 4.5 V to 18 V, the UCC27516\nand UCC27517 devices can be used to drive a variety of power switches, such as Si MOSFETs (for example,\nVGS = 4.5 V, 10 V, 12 V), IGBTs (VGE = 15 V, 18 V), and wide-band gap power semiconductors (such as GaN,\ncertain types of which allow no higher than 6 V to be applied to the gate terminals).\n10.2.2.4 Peak Source and Sink Currents\nGenerally, the switching speed of the power switch during turnon and turnoff should be as fast as possible, to\nminimize switching power losses. The gate driver device must be able to provide the required peak current for\nachieving the targeted switching speeds for the targeted power MOSFET.\nUsing the example of a power MOSFET, the system requirement for the switching speed is typically described in\nterms of the slew rate of the drain-to-source voltage of the power MOSFET (such as dVDS/dt). For example, the\nsystem requirement might state that a SPP20N60C3 power MOSFET must be turned-on with a dVDS/dt of\n20V/ns or higher, under a DC bus voltage of 400 V in a continuous-conduction-mode (CCM) boost PFC-\nconverter application. This type of application is an inductive hard-switching application and reducing switching\npower losses is critical. This requirement means that the entire drain-to-source voltage swing during power\nMOSFET turnon event (from 400 V in the OFF state to VDS(on) in on state) must be completed in approximately\n20 ns or less.\nWhen the drain-to-source voltage swing occurs, the Miller charge of the power MOSFET (QGD parameter in\nSPP20N60C3 power MOSFET data sheet = 33 nC typical) is supplied by the peak current of gate driver.\nAccording to the power MOSFET inductive switching mechanism, the gate-to-source voltage of the power\nMOSFET at this time is the Miller plateau voltage, which is typically a few volts higher than the threshold voltage\nof the power MOSFET, VGS(TH). To achieve the targeted dVDS/dt, the gate driver must be capable of providing\nthe QGD charge in 20 ns or less. In other words, a peak current of 1.65 A (= 33 nC / 20 ns) or higher must be\nprovided by the gate driver. The UCC27516 and UCC27517 gate driver is capable of providing 4-A peak\nsourcing current, which exceeds the design requirement and has the capability to meet the switching speed\nneeded.\nThe 2.4x overdrive capability provides an extra margin against part-to-part variations in the QGD parameter of\nthe power MOSFET, along with additional flexibility to insert external gate resistors and fine tune the switching\nspeed for efficiency versus EMI optimizations. However, in practical designs the parasitic trace inductance in the\ngate drive circuit of the PCB will have a definitive role to play on the power MOSFET switching speed. The effect\nof this trace inductance is to limit the dI/dt of the output current pulse of the gate driver.\nTo illustrate this, consider output current pulse waveform from the gate driver to be approximated to a triangular\nprofile, where the area under the triangle (\u00bd \u00d7IPEAK \u00d7 time) would equal the total gate charge of the power\nMOSFET (QG parameter in SPP20N60C3 power MOSFET datasheet = 87 nC typical).\nIf the parasitic trace inductance limits the dI/dt, then a situation may occur in which the full peak current capability\nof the gate driver is not fully achieved in the time required to deliver the QG required for the power MOSFET\nswitching. In other words, the time parameter in the equation would dominate and the IPEAK value of the current\npulse would be much less than the true peak current capability of the device, while the required QG is still\ndelivered. Because of this, the desired switching speed may not be realized, even when theoretical calculations\nindicate the gate driver is capable of achieving the targeted switching speed. Thus, placing the gate driver device\nvery close to the power MOSFET and designing a tight gate drive-loop with minimal PCB trace inductance is\nimportant to realize the full peak-current capability of the gate driver."
+  },
+  {
+   "page": 19,
+   "text": "20\nUCC27516, UCC27517\nZHCS784D \u2013 MARCH 2012 \u2013 REVISED DECEMBER 2014 www.ti.com.cn\n\u7248\u6743 \u00a9 2012\u20132014, Texas Instruments Incorporated\n10.2.2.5 Enable and Disable Function\nCertain applications demand independent control of the output state of the driver, without involving the input\nsignal. A pin offering an enable and disable function achieves this requirement. The UCC27516 and UCC27517\ndevices offer two input pins, IN+ and IN\u2013, both of which control the state of the output as listed in \u8868 3. Based on\nwhether an inverting or non inverting input signal is provided to the driver, the appropriate input pin can be\nselected as the primary input for controlling the gate driver. The other unused input pin can be used for the\nenable and disable functionality. If the design does not require an enable function, the unused input pin can be\ntied to either the VDD pin (in case IN+ is the unused pin), or GND (in case IN\u2013 is unused pin) to ensure it does\nnot affect the output status.\n10.2.2.6 Propagation Delay\nThe acceptable propagation delay from the gate driver is dependent on the switching frequency at which it is\nused, and the acceptable level of pulse distortion to the system. The UCC27516 and UCC27517 devices feature\nindustry best-in-class 13-ns (typical) propagation delays, which ensure very little pulse distortion and allow\noperation at very high-frequencies. See Switching Characteristics for the propagation and switching\ncharacteristics of the UCC27516 and UCC27517 devices.\n10.2.3 Application Curves\nVDD = 10 V C(LOAD) = 1 nF\n\u56fe\u56fe 26. Typical Turnon Waveform\nVDD = 10 V C(LOAD) = 1 nF\n\u56fe\u56fe 27. Typical Turnoff Waveform"
+  },
+  {
+   "page": 20,
+   "text": "21\nUCC27516, UCC27517\nwww.ti.com.cn ZHCS784D \u2013 MARCH 2012 \u2013 REVISED DECEMBER 2014\n\u7248\u6743 \u00a9 2012\u20132014, Texas Instruments Incorporated\n11 Power Supply Recommendations\nThe bias supply voltage range for which the UCC27516 and UCC27517 device is rated to operate is from 4.5 V\nto 18 V. The lower end of this range is governed by the internal UVLO protection feature on the VDD pin supply\ncircuit blocks. Whenever the driver is in UVLO condition when the VDD pin voltage is below the V(ON) supply\nstart threshold, this feature holds the output low, regardless of the status of the inputs. The upper end of this\nrange is driven by the 20-V absolute maximum voltage rating of the VDD pin of the device (which is a stress\nrating). Keeping a 2-V margin to allow for transient voltage spikes, the maximum recommended voltage for the\nVDD pin is 18 V.\nThe UVLO protection feature also involves a hysteresis function. This means that when the VDD pin bias voltage\nhas exceeded the threshold voltage and the device begins to operate, and if the voltage drops, then the device\ncontinues to deliver normal functionality unless the voltage drop exceeds the hysteresis specification VDD(hys).\nWhile operating at or near the 4.5 V range, ensure that the voltage ripple on the auxiliary power supply output is\nsmaller than the hysteresis specification of the device, to avoid triggering a device shutdown.\nDuring system shutdown, the device operation continues until the VDD pin voltage has dropped below the V(OFF)\nthreshold, which must be accounted for while evaluating system shutdown timing design requirements. Likewise,\nat system startup the device does not begin operation until the VDD pin voltage has exceeded above the V(ON)\nthreshold. The quiescent current consumed by the internal circuit blocks of the device is supplied through the\nVDD pin. Keep in mind that the charge for source current pulses delivered by the OUT pin is also supplied\nthrough the same VDD pin. As a result, every time a current is sourced out of the output pin (OUT), a\ncorresponding current pulse is delivered into the device through the VDD pin. Therefore, ensure that local bypass\ncapacitors are provided between the VDD and GND pins, and located as close to the device as possible for the\npurpose of decoupling. A low ESR, ceramic surface mount capacitor is necessary. TI recommends using 2\ncapacitors; a 100-nF ceramic surface-mount capacitor which can be nudged very close to the pins of the device,\nand another surface-mount capacitor of few microfarads added in parallel.\n12 Layout\n12.1 Layout Guidelines\nProper PCB layout is extremely important in a high-current fast-switching circuit to provide appropriate device\noperation and design robustness. The UCC27516 and UCC27517 gate driver incorporates short-propagation\ndelays and powerful output stages capable of delivering large current peaks with very fast rise and fall times at\nthe gate of the power switch to facilitate voltage transitions very quickly. At higher VDD voltages, the peak-\ncurrent capability is even higher (4-A/4-A peak current is at VDD = 12 V). Very high di/dt causes unacceptable\nringing if the trace lengths and impedances are not well controlled. The following circuit layout guidelines are\nstrongly recommended when designing with these high-speed drivers.\n\u2022 Locate the driver device as close as possible to the power device in order to minimize the length of high-\ncurrent traces between the output pins and the gate of the power device.\n\u2022 Locate the VDD bypass capacitors between VDD and GND as close as possible to the driver with minimal\ntrace length to improve the noise filtering. These capacitors support high-peak current being drawn from VDD\nduring turnon of power MOSFET. The use of low inductance SMD components such as chip resistors and\nchip capacitors is highly recommended.\n\u2022 The turnon and turnoff current-loop paths (driver device, power MOSFET and VDD bypass capacitor) should\nbe minimized as much as possible in order to keep the stray inductance to a minimum. High dI/dt is\nestablished in these loops at two instances \u2013 during turnon and turnoff transients, which will induce significant\nvoltage transients on the output pin of the driver device and gate of the power switch.\n\u2022 Wherever possible parallel the source and return traces, taking advantage of flux cancellation.\n\u2022 Separate power traces and signal traces, such as output and input signals.\n\u2022 Star-point grounding is a good way to minimize noise coupling from one current loop to another. The GND of\nthe driver should be connected to the other circuit nodes such as source of power switch or the ground of\nPWM controller at one, single point. The connected paths should be as short as possible to reduce\ninductance and be as wide as possible to reduce resistance.\n\u2022 Use a ground plane to provide noise shielding. Fast rise and fall times at OUT may corrupt the input signals\nduring transition. The ground plane must not be a conduction path for any current loop. Instead the ground\nplane must be connected to the star-point with one single trace to establish the ground potential. In addition\nto noise shielding, the ground plane can help in power dissipation as well."
+  },
+  {
+   "page": 21,
+   "text": "22\nUCC27516, UCC27517\nZHCS784D \u2013 MARCH 2012 \u2013 REVISED DECEMBER 2014 www.ti.com.cn\n\u7248\u6743 \u00a9 2012\u20132014, Texas Instruments Incorporated\nLayout Guidelines (\u63a5\u63a5\u4e0b\u4e0b\u9875\u9875)\n\u2022 In noisy environments, tying the unused input pin of UCC27516 and UCC27517 to VDD (in case of IN+) or\nGND (in case of IN\u2013) using short traces to ensure that the output is enabled and to prevent noise from\ncausing malfunction in the output is necessary.\n\u2022 The UCC27516 device offers two ground pins, pin 2 and pin 3. Shorting the two pins together using the PCB\ntrace is extremely important. The shortest trace should be located as close as possible to the device.\n12.2 Layout Example\n\u56fe\u56fe 28. UCC27516DRS in Noninverting Configuration"
+  },
+  {
+   "page": 22,
+   "text": "23\nUCC27516, UCC27517\nwww.ti.com.cn ZHCS784D \u2013 MARCH 2012 \u2013 REVISED DECEMBER 2014\n\u7248\u6743 \u00a9 2012\u20132014, Texas Instruments Incorporated\nLayout Example (\u63a5\u63a5\u4e0b\u4e0b\u9875\u9875)\n\u56fe\u56fe 29. UCC27517DBV in Noninverting Configuration\n12.3 Thermal Considerations\nThe useful range of a driver is greatly affected by the drive-power requirements of the load and the thermal\ncharacteristics of the package. For a gate driver to be useful over a particular temperature range the package\nmust allow for the efficient removal of the heat produced while keeping the junction temperature within rated\nlimits. The thermal metrics for the driver package is summarized in Thermal Information. For detailed information\nregarding the thermal information table, refer to the Application Note from Texas Instruments entitled IC Package\nThermal Metrics (SPRA953).\nThe UCC27516 and UCC27517 devices are offered in SOT-23, 5-pin package (DBV) and 3 mm \u00d7 3 mm, WSON\n6-pin package with exposed thermal pad (DRS), respectively. The Thermal Information table summarizes the\nthermal performance metrics related to the two packages. R\u03b8JA metric should be used for comparison of power\ndissipation between different packages. Under identical power dissipation conditions, the DRS package will\nmaintain a lower die temperature than the DBV. The \u03c8JT and \u03c8JB metrics should be used when estimating the die\ntemperature during actual application measurements."
+  },
+  {
+   "page": 23,
+   "text": "2\nG LOAD DD SWP C V f/c61\n2\nG LOAD DD\n1E C V 2/c61\nDISS DC SWP P P /c61 /c43\n24\nUCC27516, UCC27517\nZHCS784D \u2013 MARCH 2012 \u2013 REVISED DECEMBER 2014 www.ti.com.cn\n\u7248\u6743 \u00a9 2012\u20132014, Texas Instruments Incorporated\nThermal Considerations (\u63a5\u63a5\u4e0b\u4e0b\u9875\u9875)\nThe DRS is a better thermal package overall because of the exposed thermal pad and ability to sink heat to the\nPCB better than the DBV. The thermal pad in DRS package provides designers with an ability to create an\nexcellent heat removal subsystem from the vicinity of the device, thus helping to maintain a lower junction\ntemperature. This pad should be soldered to the copper on the printed circuit board directly underneath the\ndevice package. Then a printed circuit board designed with thermal lands and thermal vias completes a very\nefficient heat removal subsystem. In such a design, the heat is extracted from the semiconductor junction\nthrough the thermal pad, which is then efficiently conducted away from the location of the device on the PCB\nthrough the thermal network. This extraction helps to maintain a lower board temperature near the vicinity of the\ndevice leading to an overall lower device-junction temperature.\nIn comparison, for the DBV package, heat removal occurs primarily through the leads of the device and the PCB\ntraces connected to the leads.\nNote that the exposed pad in DRS package is not directly connected to any leads of the package. However, the\nDRS package is electrically and thermally connected to the substrate of the device which is the ground of the\ndevice. TI recommends to externally connect the exposed pads to GND in PCB layout for better EMI immunity.\n12.4 Power Dissipation\nPower dissipation of the gate driver has two portions as shown in \u516c\u5f0f 1.\n(1)\nThe DC portion of the power dissipation is PDC = IQ x VDD where IQ is the quiescent current for the driver. The\nquiescent current is the current consumed by the device to bias all internal circuits such as input stage, reference\nvoltage, logic circuits, protections, and also any current associated with switching of internal devices when the\ndriver output changes state (such as charging and discharging of parasitic capacitances, parasitic shoot-through\netc). The UCC27516 and UCC27517 features very low quiescent currents (less than 1 mA, refer \u56fe 7) and\ncontains internal logic to eliminate any shoot-through in the output-driver stage. Thus the effect of the PDC on the\ntotal power dissipation within the gate driver can be safely assumed to be negligible.\nThe power dissipated in the gate-driver package during switching (PSW) depends on the following factors:\n\u2022 Gate charge required of the power device (usually a function of the drive voltage VG, which is very close to\ninput bias supply voltage VDD due to low VOH drop-out).\n\u2022 Switching frequency.\n\u2022 Use of external-gate resistors.\nWhen a driver device is tested with a discrete, capacitive load calculating the power that is required from the bias\nsupply is fairly easy. The energy that must be transferred from the bias supply to charge the capacitor is given by\n\u516c\u5f0f 2.\nWhere\n\u2022 CLOAD is load capacitor\n\u2022 VDD is bias voltage feeding the driver (2)\nThere is an equal amount of energy dissipated when the capacitor is charged. This leads to a total power loss\ngiven by \u516c\u5f0f 3.\nwhere\n\u2022 \u0192SW is the switching frequency (3)\nThe switching load presented by a power MOSFET/IGBT is converted to an equivalent capacitance by examining\nthe gate charge required to switch the device. This gate charge includes the effects of the input capacitance plus\nthe added charge needed to swing the drain voltage of the power device as it switches between the ON and OFF\nstates. Most manufacturers provide specifications of typical and maximum gate charge, in nC, to switch the\ndevice under specified conditions. Using the gate charge Qg, determine the power that must be dissipated when\ncharging a capacitor. This is done by using the equation, QG = CLOAD x VDD, to provide \u516c\u5f0f 4 for power:"
+  },
+  {
+   "page": 24,
+   "first_line": "OFF ON",
+   "chars": 1222
+  },
+  {
+   "page": 25,
+   "first_line": "26",
+   "chars": 691
+  },
+  {
+   "page": 26,
+   "text": "PACKAGE OPTION ADDENDUM\nwww.ti.com 10-Dec-2020\nAddendum-Page 1\nPACKAGING INFORMATION\nOrderable Device Status\n(1)\nPackage Type Package\nDrawing\nPins Package\nQty\nEco Plan\n(2)\nLead finish/\nBall material\n(6)\nMSL Peak Temp\n(3)\nOp Temp (\u00b0C) Device Marking\n(4/5)\nSamples\nUCC27516DRSR ACTIVE SON DRS 6 3000 RoHS & Green NIPDAU Level-2-260C-1 YEAR -40 to 140 27516\nUCC27516DRST ACTIVE SON DRS 6 250 RoHS & Green NIPDAU Level-2-260C-1 YEAR -40 to 140 27516\nUCC27517DBVR ACTIVE SOT-23 DBV 5 3000 RoHS & Green NIPDAU | SN Level-1-260C-UNLIM -40 to 140 7517\nUCC27517DBVT ACTIVE SOT-23 DBV 5 250 RoHS & Green NIPDAU | SN Level-1-260C-UNLIM -40 to 140 7517\n \n(1) The marketing status values are defined as follows:\nACTIVE: Product device recommended for new designs.\nLIFEBUY: TI has announced that the device will be discontinued, and a lifetime-buy period is in effect.\nNRND: Not recommended for new designs. Device is in production to support existing customers, but TI does not recommend using this part in a new design.\nPREVIEW: Device has been announced but is not in production. Samples may or may not be available.\nOBSOLETE: TI has discontinued the production of the device.\n \n(2) RoHS:  TI defines \"RoHS\" to mean semiconductor products that are compliant with the current EU RoHS requirements for all 10 RoHS substances, including the requirement that RoHS substance\ndo not exceed 0.1% by weight in homogeneous materials. Where designed to be soldered at high temperatures, \"RoHS\" products are suitable for use in specified lead-free processes. TI may\nreference these types of products as \"Pb-Free\".\nRoHS Exempt: TI defines \"RoHS Exempt\" to mean products that contain lead but are compliant with EU RoHS pursuant to a specific EU RoHS exemption.\nGreen: TI defines \"Green\" to mean the content of Chlorine (Cl) and Bromine (Br) based flame retardants meet JS709B low halogen requirements of <=1000ppm threshold. Antimony trioxide based\nflame retardants must also meet the <=1000ppm threshold requirement.\n \n(3) MSL, Peak Temp. - The Moisture Sensitivity Level rating according to the JEDEC industry standard classifications, and peak solder temperature.\n \n(4) There may be additional marking, which relates to the logo, the lot trace code information, or the environmental category on the device.\n \n(5) Multiple Device Markings will be inside parentheses. Only one Device Marking contained in parentheses and separated by a \"~\" will appear on a device. If a line is indented then it is a continuation\nof the previous line and the two combined represent the entire Device Marking for that device.\n \n(6) Lead finish/Ball material - Orderable Devices may have multiple material finish options. Finish options are separated by a vertical ruled line. Lead finish/Ball material values may wrap to two\nlines if the finish value exceeds the maximum column width.\n \nImportant Information and Disclaimer:The information provided on this page represents TI's knowledge and belief as of the date that it is provided. TI bases its knowledge and belief on information\nprovided by third parties, and makes no representation or warranty as to the accuracy of such information. Efforts are underway to better integrate information from third parties. TI has taken and"
+  },
+  {
+   "page": 27,
+   "first_line": "PACKAGE OPTION ADDENDUM",
+   "chars": 594
+  },
+  {
+   "page": 28,
+   "text": "PACKAGE MATERIALS INFORMATION\n  \nwww.ti.com 21-Oct-2022\nTAPE AND REEL INFORMATION\nReel Width (W1)\nREEL DIMENSIONS\nA0B0K0WDimension designed to accommodate the component lengthDimension designed to accommodate the component thicknessOverall width of the carrier tapePitch between successive cavity centersDimension designed to accommodate the component width\nTAPE DIMENSIONSK0 P1B0WA0Cavity\nQUADRANT ASSIGNMENTS FOR PIN 1 ORIENTATION IN TAPE\nPocket QuadrantsSprocket HolesQ1Q1Q2Q2Q3Q3Q4Q4User Direction of Feed\nP1ReelDiameter\n \n*All dimensions are nominal\nDevice Package\nType\nPackage\nDrawing\nPins SPQ Reel\nDiameter\n(mm)\nReel\nWidth\nW1 (mm)\nA0\n(mm)\nB0\n(mm)\nK0\n(mm)\nP1\n(mm)\nW\n(mm)\nPin1\nQuadrant\nUCC27516DRSR SON DRS 6 3000 330.0 12.4 3.3 3.3 1.1 8.0 12.0 Q2\nUCC27516DRST SON DRS 6 250 180.0 12.4 3.3 3.3 1.1 8.0 12.0 Q2\nUCC27517DBVR SOT-23 DBV 5 3000 180.0 8.4 3.2 3.2 1.4 4.0 8.0 Q3\nUCC27517DBVR SOT-23 DBV 5 3000 180.0 8.4 3.2 3.2 1.4 4.0 8.0 Q3\nUCC27517DBVT SOT-23 DBV 5 250 178.0 9.0 3.23 3.17 1.37 4.0 8.0 Q3\nUCC27517DBVT SOT-23 DBV 5 250 180.0 8.4 3.2 3.2 1.4 4.0 8.0 Q3\nPack Materials-Page 1"
+  },
+  {
+   "page": 29,
+   "text": "PACKAGE MATERIALS INFORMATION\n  \nwww.ti.com 21-Oct-2022\nTAPE AND REEL BOX DIMENSIONS\nWidth (mm)\nW LH\n \n*All dimensions are nominal\nDevice Package Type Package Drawing Pins SPQ Length (mm) Width (mm) Height (mm)\nUCC27516DRSR SON DRS 6 3000 367.0 367.0 35.0\nUCC27516DRST SON DRS 6 250 210.0 185.0 35.0\nUCC27517DBVR SOT-23 DBV 5 3000 210.0 185.0 35.0\nUCC27517DBVR SOT-23 DBV 5 3000 210.0 185.0 35.0\nUCC27517DBVT SOT-23 DBV 5 250 180.0 180.0 18.0\nUCC27517DBVT SOT-23 DBV 5 250 210.0 185.0 35.0\nPack Materials-Page 2"
+  },
+  {
+   "page": 30,
+   "text": "www.ti.com\nPACKAGE OUTLINE\nC\n0.22\n0.08 TYP\n0.25\n3.0\n2.6\n2X 0.95\n1.9\n1.45\n0.90\n0.15\n0.00 TYP\n5X 0.5\n0.3\n0.6\n0.3 TYP\n8\n0  TYP\n1.9\nA\n3.05\n2.75\nB1.75\n1.45\n(1.1)\nSOT-23 - 1.45 mm max heightDBV0005A\nSMALL OUTLINE TRANSISTOR\n4214839/F   06/2021\nNOTES: \n \n1. All linear dimensions are in millimeters. Any dimensions in parenthesis are for reference only. Dimensioning and tolerancing\n    per ASME Y14.5M.\n2. This drawing is subject to change without notice.\n3. Refernce JEDEC MO-178.\n4. Body dimensions do not include mold flash, protrusions, or gate burrs. Mold flash, protrusions, or gate burrs shall not\n    exceed 0.25 mm per side.\n0.2 C A B\n1\n3\n4\n5\n2\nINDEX AREA\nPIN 1\nGAGE PLANE\nSEATING PLANE\n0.1 C\nSCALE  4.000"
+  },
+  {
+   "page": 31,
+   "text": "www.ti.com\nEXAMPLE BOARD LAYOUT\n0.07 MAX\nARROUND\n0.07 MIN\nARROUND\n5X (1.1)\n5X (0.6)\n(2.6)\n(1.9)\n2X (0.95)\n(R0.05) TYP\n4214839/F   06/2021\nSOT-23 - 1.45 mm max heightDBV0005A\nSMALL OUTLINE TRANSISTOR\nNOTES: (continued)\n \n5. Publication IPC-7351 may have alternate designs. \n6. Solder mask tolerances between and around signal pads can vary based on board fabrication site.\n \nSYMM\nLAND PATTERN EXAMPLE\nEXPOSED METAL SHOWN\nSCALE:15X\nPKG\n1\n3 4\n5\n2\nSOLDER MASK\nOPENING\nMETAL UNDER\nSOLDER MASK\nSOLDER MASK\nDEFINED\nEXPOSED METAL\nMETALSOLDER MASK\nOPENING\nNON SOLDER MASK\nDEFINED\n(PREFERRED)\nSOLDER MASK DETAILS\nEXPOSED METAL"
+  },
+  {
+   "page": 32,
+   "text": "www.ti.com\nEXAMPLE STENCIL DESIGN\n(2.6)\n(1.9)\n2X(0.95)\n5X (1.1)\n5X (0.6)\n(R0.05) TYP\nSOT-23 - 1.45 mm max heightDBV0005A\nSMALL OUTLINE TRANSISTOR\n4214839/F   06/2021\nNOTES: (continued)\n \n7. Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release. IPC-7525 may have alternate\n     design recommendations. \n8. Board assembly site may have different recommendations for stencil design.\n \nSOLDER PASTE EXAMPLE\nBASED ON 0.125 mm THICK STENCIL\nSCALE:15X\nSYMM\nPKG\n1\n3 4\n5\n2"
+  },
+  {
+   "page": 33,
+   "text": "MECHANICAL DATA\n\nDRS (S\u2014PWSON\u2014N6) PLASTIC SMALL OUTLINE NO\u2014LEAD\n6 | 4 1\nT\n|\n1 3\n0.0 2 .\n\n4206219/F 07/11\n\nNOTES: A. All linear dimensions are in millimeters. Dimensioning and tolerancing per ASME Y14.5M\u20141994.\n\nB. This drawing is subject to change without notice.\n\nC. SON (Small Outline No-Lead) package configuration.\n\nD. The package thermal pad must be soldered to the board for thermal and mechanical performance.\nE\n\nSee the additional figure in the Product Data Sheet for details regarding the exposed thermal pad features and dimensions.\n\n45 TEXAs\nINSTRUMENTS\n\nwww.ti.com\n",
+   "ocr": true
+  },
+  {
+   "page": 34,
+   "text": "THERMAL PAD MECHANICAL DATA\n\nIC SMALL OUTLINE NO-LEAD\n\nDRS _(S\u2014PWSON-N6) PLAS\n\nTHERMAL INFORMATION\n\nThis package incorporates an exposed thermal pad that is designed to be attached directly to an external\nheatsink. The thermal pad must be soldered directly to the printed circuit board (PCB). After soldering, the\n\nPCB can be used as a heatsink. In addition, through the use of thermal vias, the thermal pad can be attached\ndirectly to the appropriate copper plane shown in the electrical schematic for the device, or alternatively, can be\nattached to a special heatsink structure designed into the PCB. This design optimizes the heat transfer from the\nintegrated circuit (IC).\n\nFor information on the Quad Flatpack No\u2014Lead (QFN) package and its advantages, refer to Application Report,\nQFN/SON PCB Attachment, Texas Instruments Literature No. SLUA271. This document is available at www.ti.com.\n\nThe exposed thermal pad dimensions for this package are shown in the following illustration.\n\nCMe\nf \u2014\n\nBottom View\n\nExposed Thermal Pad Dimensions\n\n4207663/E 07/11\n\nNOTE: All linear dimensions are in millimeters\n\n43 Texas\nINSTRUMENTS\n\nwww.ti.com\n",
+   "ocr": true
+  },
+  {
+   "page": 35,
+   "text": "LAND PATTERN DATA\n\nLINE NO-\u2014LEAD\n\nDRS\n\nPLASTIC SMALL OU\n\nNote D\n\nExample Stencil Design\n0,125mm Stencil Thickness\n\nExample Board Layout (Note \u20ac)\note\nU | WU\na vit\n\nO\nO\n\n\\\n\\.\niN 72% Printed Solder Coverage by Area\n\n| Non Solder Mask Defined Pad \\. Center Pad Layout\n\u2018 _ ae \\. (Note D)\na _ \\\nvy y\u2014 R020, Example \\.\n\u2018 Solder Mask Opening .\n/ (Note F) |\n| Pad Geometry \u2014 na C 30\n\\ (Note C) \u00bb _ \u2019 |\n\nNOTES:\n\nA. All linear dimensions are in millimeters.\nB. This drawing is subject to change without notice.\nC. Publication IPC\u20147351 is recommended for alternate designs.\n\nThis package is designed to be soldered to a thermal pad on the board.\n\nD. Refer to Application Note,\nQFN/SON PCB Attachment, Texas Instruments Literature No. SLUA271, and also the Product Data Sheets\n\nfor specific thermal information, via requirements, and recommended board layout.\n\nThese documents are available at www.ti.com <http: //www.ti.com>.\nE. Laser cutting apertures with trapezoidal walls and also rounding corners will offer better paste release. Customers should\n\ncontact their board assembly site for stencil design recommendations. Refer to IPC 7525 for stencil design considerations.\nF. Customers should contact their board fabrication site for solder mask tolerances.\n\n43 Texas\nINSTRUMENTS\n\nwww.ti.com\n",
+   "ocr": true
+  },
+  {
+   "page": 36,
+   "first_line": "\u91cd\u8981\u58f0\u660e\u548c\u514d\u8d23\u58f0\u660e",
+   "chars": 657
+  }
+ ],
+ "schema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hwde datasheet extraction",
+  "type": "object",
+  "required": [
+   "mpn",
+   "pinout"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "mpn": {
+    "type": "string",
+    "minLength": 1
+   },
+   "lcsc": {
+    "type": "string"
+   },
+   "package": {
+    "type": "string"
+   },
+   "description": {
+    "type": "string"
+   },
+   "operating_temp_c": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "minItems": 2,
+    "maxItems": 2
+   },
+   "operating_temp_source": {
+    "type": "string"
+   },
+   "output_voltage": {
+    "type": "number",
+    "exclusiveMinimum": 0
+   },
+   "pinout": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pin",
+      "name",
+      "type"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1
+      },
+      "type": {
+       "type": "string",
+       "enum": [
+        "power_in",
+        "power_out",
+        "ground",
+        "input",
+        "output",
+        "bidirectional",
+        "passive",
+        "analog",
+        "clock",
+        "nc",
+        "open_collector",
+        "tristate",
+        "unspecified"
+       ]
+      },
+      "notes": {
+       "type": "string"
+      },
+      "self_driven": {
+       "type": "boolean"
+      },
+      "internal_v": {
+       "type": "number"
+      },
+      "supply": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "decoupling": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "value": {
+       "type": "string",
+       "minLength": 1
+      },
+      "placement": {
+       "type": "string"
+      },
+      "notes": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "land_pattern": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "pad_count"
+    ],
+    "properties": {
+     "package": {
+      "type": "string"
+     },
+     "pad_count": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "pitch_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "pitches_mm": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "pads",
+        "pitch_mm"
+       ],
+       "properties": {
+        "pads": {
+         "oneOf": [
+          {
+           "type": "string",
+           "minLength": 1
+          },
+          {
+           "type": "array",
+           "minItems": 2,
+           "items": {
+            "type": "string"
+           }
+          }
+         ]
+        },
+        "pitch_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      }
+     },
+     "pads": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "number",
+        "at_mm"
+       ],
+       "properties": {
+        "number": {
+         "type": "string",
+         "minLength": 1
+        },
+        "at_mm": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "size_mm": {
+         "type": "array",
+         "items": {
+          "oneOf": [
+           {
+            "type": "number",
+            "minimum": 0
+           },
+           {
+            "type": "array",
+            "items": {
+             "type": "number",
+             "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "source": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "pads_source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     },
+     "numbering": {
+      "enum": [
+       "ccw_top"
+      ]
+     },
+     "pad_size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "row_spacing_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "gap_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_length_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "pad_width_mm": {
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ]
+     },
+     "drill_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "annulus_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "courtyard_excess_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "courtyard_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "wire_entry_local": {
+      "type": "string",
+      "enum": [
+       "+X",
+       "-X",
+       "+Y",
+       "-Y"
+      ],
+      "description": "connector wire/cable entry direction in footprint-local coords (KiCad y down)"
+     },
+     "pin1": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]{0,7}$",
+      "description": "pad or ball name that is pin 1 (default '1'; 'A1' on a ball grid, even when that ball is depopulated). A name, not a description: put where pin 1 is in notes"
+     },
+     "notes": {
+      "type": "string"
+     }
+    }
+   },
+   "exposed_pad": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "present": {
+      "type": "boolean"
+     },
+     "connect_to": {
+      "type": "string"
+     },
+     "thermal_vias": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "size_mm": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     }
+    },
+    "required": [
+     "present"
+    ]
+   },
+   "mechanical": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "pins": {
+      "type": "array",
+      "description": "THT leads: which pads they go through and their cross-section",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "pads": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "pad numbers (default: every numbered plated hole)"
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "the drawing's recommended finished hole"
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "entry": {
+      "type": "object",
+      "description": "a horizontal connector's mating end, read by check_mating for its mouth direction (#952)",
+      "additionalProperties": false,
+      "required": [
+       "contacts_at"
+      ],
+      "properties": {
+       "contacts_at": {
+        "enum": [
+         "back",
+         "mouth"
+        ],
+        "description": "which end of the housing the contact tails (the signal pads) are at, from the drawing: back (most connectors) or mouth (Molex 104031 inner-lead microSD, many push-push card sockets)"
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "posts": {
+      "type": "array",
+      "description": "locating posts / bosses / snap pegs that need their own (usually unplated) holes",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "count"
+       ],
+       "properties": {
+        "count": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "dia_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "w_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "t_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "hole_mm": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "description": "page and figure it was read from"
+        }
+       }
+      }
+     },
+     "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "overhang_mm"
+      ],
+      "description": "where the drawing puts the PCB edge",
+      "properties": {
+       "overhang_mm": {
+        "type": "number",
+        "description": "how far the body's front stands past the PCB edge line (negative: set back behind it)"
+       },
+       "tol_mm": {
+        "type": "number",
+        "minimum": 0
+       },
+       "source": {
+        "type": "string",
+        "description": "page and figure it was read from"
+       }
+      }
+     },
+     "source": {
+      "type": "string",
+      "description": "page and figure it was read from"
+     }
+    }
+   },
+   "layout_notes": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "abs_max": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "param",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "param": {
+       "type": "string"
+      },
+      "value": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "unit": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_ratings": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "pins"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "voltage",
+        "current",
+        "power"
+       ]
+      },
+      "level": {
+       "type": "string",
+       "enum": [
+        "abs_max",
+        "recommended"
+       ]
+      },
+      "min": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "max": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "ref": {
+       "type": "string"
+      },
+      "source": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "pin_requirements": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "id",
+      "pin",
+      "to",
+      "kinds",
+      "source"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "minLength": 1
+      },
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "to": {
+       "type": "string",
+       "minLength": 1
+      },
+      "kinds": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string",
+        "enum": [
+         "C",
+         "L",
+         "R"
+        ]
+       }
+      },
+      "value": {
+       "type": "string"
+      },
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      },
+      "when": {
+       "type": "string",
+       "enum": [
+        "connected"
+       ]
+      },
+      "source": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "source_pdf": {
+    "type": "string"
+   },
+   "layout_implications": {
+    "type": "object"
+   }
+  }
+ },
+ "template": {
+  "mpn": "",
+  "lcsc": "",
+  "package": "",
+  "pinout": [
+   {
+    "pin": "1",
+    "name": "",
+    "type": "unspecified"
+   }
+  ],
+  "decoupling": [],
+  "pin_requirements": [],
+  "land_pattern": {
+   "pad_count": 0
+  },
+  "layout_notes": [],
+  "abs_max": []
+ },
+ "note": "Fill the template from text_by_page and the PDF pages, then re-run with --validate. Pages without schema-relevant keywords are stubs {page, first_line, chars} - read those PDF pages directly if needed, or re-run with --full-text. If text_chars is ~0 the PDF is image-only; read the rendered pages directly (--render DIR writes them as PNGs, OCR'd when tesseract is installed). Read the mechanical drawing into `mechanical` (pin and post cross-sections, where the PCB edge falls) for check_connector_fit, and for a side-entry connector which end the contact tails are at (mechanical.entry.contacts_at) for check_mating.",
+ "rendered": {
+  "renderer": "/usr/bin/pdftoppm",
+  "ocr": "/usr/bin/tesseract",
+  "dir": "parts/C99395.pages",
+  "rendered": [
+   {
+    "page": 1,
+    "why": "drawing",
+    "png": "parts/C99395.pages/page-002.png"
+   },
+   {
+    "page": 14,
+    "why": "drawing",
+    "png": "parts/C99395.pages/page-015.png"
+   },
+   {
+    "page": 20,
+    "why": "drawing",
+    "png": "parts/C99395.pages/page-021.png"
+   },
+   {
+    "page": 23,
+    "why": "drawing",
+    "png": "parts/C99395.pages/page-024.png"
+   },
+   {
+    "page": 30,
+    "why": "drawing",
+    "png": "parts/C99395.pages/page-031.png"
+   },
+   {
+    "page": 31,
+    "why": "drawing",
+    "png": "parts/C99395.pages/page-032.png"
+   },
+   {
+    "page": 33,
+    "why": "image_only",
+    "png": "parts/C99395.pages/page-034.png",
+    "ocr_chars": 576
+   },
+   {
+    "page": 34,
+    "why": "image_only",
+    "png": "parts/C99395.pages/page-035.png",
+    "ocr_chars": 1142
+   },
+   {
+    "page": 35,
+    "why": "image_only",
+    "png": "parts/C99395.pages/page-036.png",
+    "ocr_chars": 1283
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "why": "drawing",
+    "words": [
+     "pcb layout"
+    ],
+    "render": true
+   },
+   {
+    "page": 14,
+    "why": "drawing",
+    "words": [
+     "pcb layout"
+    ],
+    "render": true
+   },
+   {
+    "page": 20,
+    "why": "drawing",
+    "words": [
+     "pcb layout"
+    ],
+    "render": true
+   },
+   {
+    "page": 23,
+    "why": "drawing",
+    "words": [
+     "pcb layout"
+    ],
+    "render": true
+   },
+   {
+    "page": 26,
+    "why": "keyword",
+    "words": [
+     "drawing"
+    ],
+    "render": false
+   },
+   {
+    "page": 28,
+    "why": "keyword",
+    "words": [
+     "hole",
+     "dimension",
+     "drawing"
+    ],
+    "render": false
+   },
+   {
+    "page": 29,
+    "why": "keyword",
+    "words": [
+     "dimension",
+     "drawing"
+    ],
+    "render": false
+   },
+   {
+    "page": 30,
+    "why": "drawing",
+    "words": [
+     "package outline",
+     "dimension",
+     "drawing"
+    ],
+    "render": true
+   },
+   {
+    "page": 31,
+    "why": "drawing",
+    "words": [
+     "land pattern",
+     "example board layout"
+    ],
+    "render": true
+   },
+   {
+    "page": 33,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 34,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   },
+   {
+    "page": 35,
+    "why": "image_only",
+    "words": [],
+    "render": true
+   }
+  ],
+  "note": "Rendered the 6 pages naming a land pattern or a package drawing; listed, not rendered, the 3 pages with only a general word (panel, hole, dimension, mounting, drawing, footprint): --render-all renders those too. Rendered 6 drawing pages: if the datasheet covers a family, re-run with --part and the part's MPN or package code to render only the pages that name it."
+ }
+}

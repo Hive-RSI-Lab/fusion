@@ -1,0 +1,76 @@
+{
+ "violations": [
+  {
+   "check": "schematic-review",
+   "severity": "error",
+   "pos": null,
+   "layer": null,
+   "net": "/DAC_OUT",
+   "refs": [
+    "U504",
+    "Q401",
+    "R403",
+    "U401",
+    "U506"
+   ],
+   "msg": "SP_ZERO comparator U504B (IN- pin 6) senses /DAC_OUT, which is downstream of R403 1k and is pulled to about 16 mV by the clamp Q401 whenever the latch is tripped (ledger loop-dac-clamp 0.0164 V < 24.75 mV SP_ZERO threshold), so SP_ZERO always reads 'zero' while tripped and RESET arms the latch at any MCP4725 code (including its EEPROM power-up value); on arming the clamp releases and the full setpoint steps onto both loops, violating requirements.md 'RESET clears it only while the setpoint is zero' - sense DAC_VOUT (U401 pin 1, before R403) instead.",
+   "source": "review.schematic",
+   "kind": "latch-arm-at-nonzero-setpoint",
+   "fault_class": "new",
+   "class_mode": "Safety interlock senses a node that the interlock's own clamp forces to the safe value, so the permissive is always true while tripped"
+  },
+  {
+   "check": "schematic-review",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/CMP_COIL",
+   "refs": [
+    "U201",
+    "D501",
+    "D502",
+    "U501",
+    "U502",
+    "U503",
+    "U507"
+   ],
+   "msg": "Trip-source nodes CMP_COIL (IO47), CMP_OC (IO48), CMP_OT (IO41) and LOOP_OK (IO42) connect straight to ESP32 GPIOs with no series resistor, so a GPIO mis-set to output-high fights the TLV7022 open-drain sink / U507 push-pull output and can hold the BAT54A cathode high enough to mask a hardware trip, breaking 'firmware can trip, never clear' - add 1k-10k series resistors at the GPIOs (as R546 does for TRIP_SENSE).",
+   "source": "review.schematic",
+   "kind": "fw-can-mask-trip-source",
+   "fault_class": "RATE-12"
+  },
+  {
+   "check": "schematic-review",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "+5V_A",
+   "refs": [
+    "U104",
+    "C113",
+    "C114"
+   ],
+   "msg": "LP2985-50 COUT is C113 2.2 uF X5R 0603 16 V, exactly the datasheet 2.2 uF minimum; at 5 V DC bias and temperature its effective value falls well below that, leaving stability resting on C114 1 uF and scattered 100 nF decouplers (ledger pwr-fixed-ldo-caps applies DC-bias derating to the LDL1117 but not to the LP2985) - use 4.7 uF or a 1206/25 V part and add a derated-COUT ledger row.",
+   "source": "review.schematic",
+   "kind": "ldo-cout-derated-below-min",
+   "fault_class": "RATE-24"
+  },
+  {
+   "check": "schematic-review",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "REF_2V5",
+   "refs": [
+    "U301",
+    "U302",
+    "U305",
+    "U505"
+   ],
+   "msg": "INA333 U301/U302 REF pins are tied to the raw REF3325 output REF_2V5, while blocks.md says 'REF pin from the 2.5 V buffer' and the INA333 datasheet asks for a low-impedance op-amp-driven REF; the buffer U505B exists (REF_BUF_2V5) but only feeds the safety comparators - either move the REF pins to a buffered net or record the deviation with a CMRR/gain-error estimate.",
+   "source": "review.schematic",
+   "kind": "ina-ref-unbuffered",
+   "fault_class": "ANA-01"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+* u306_x40: OPA2333 (U306A) x40 shunt stage, transient: gain at 72 mV, rail clamp, step response.
+* covers: U306 R315 R316 R317 R318 R323 R337 C316 C318 C309
+* source netlist: kicad/coil-driver.net via sim_run --fragment
+* rename map: +3V3 -> P3V3, GND -> 0, /S1_P -> N_S1_P, /S1_N -> N_S1_N, /OC1_AMP -> N_OC1_AMP,
+*   /I1_MON -> N_I1_MON, /analog_front/X40_VCC -> X40_VCC, /analog_front/X40A_INN -> XA_INN, X40A_INP -> XA_INP
+* model provenance: generic agent-authored behavioural OPA2333 (OPA333 datasheet SBOS351):
+*   Aol 1e6 (120 dB, single pole 0.35 Hz) GBW 350 kHz, second pole 607 kHz (ASSUMED, about 60 deg
+*   phase margin at unity gain; UNVERIFIED), ro 2 kOhm (datasheet open loop output impedance),
+*   output swing 50 mV from V+ and 30 mV from V- (datasheet 30 typ / 50 max mV), Iq 17 uA per amp,
+*   input ESD diodes to both rails. Vos, bias, noise not modelled. Output clamp sits AFTER ro, 1 kS slope; the internal gain node is clamped to rails +-0.3 V so the
+*   integrator cannot wind up (a real part recovers from saturation in microseconds).
+* only ONE analysis per deck runs in this runner, so U306 uses three benches (u306_x40 tran,
+*   u306_ac, u306_dc).
+* Stimulus: 0 mV for 0.5 ms (zero-current floor), 20 mV, step to 60 mV at 1 ms (overshoot and
+*   speed), then a 10 mV/ms ramp 60 to 144 mV (gain at 72 mV, clamp level at 135 mV). Ramp only
+*   goes up so integrator windup in the clamp does not matter.
+.options rshunt=1e9
+.param c2val=262p
+.subckt opa333 inp inn out vp vn
+G1 0 a inp inn 2.2222
+Ra a 0 450k
+Ca a 0 1u
+Bacl a 0 I = 1k*((v(a)-v(vp)-0.3)*u(v(a)-v(vp)-0.3) + (v(a)-v(vn)+0.3)*u(-0.3-v(a)+v(vn)))
+E2 b 0 a 0 1
+R2 b c 1k
+C2 c 0 {c2val}
+Ro c d 2k
+Rd d out 1m
+Bcl out vn I = 1k*((v(out)-v(vp)+0.05)*u(v(out)-v(vp)+0.05) + (v(out)-v(vn)-0.03)*u(0.03-v(out)+v(vn)))
+Bq vp vn I=34u
+Dp1 inp vp dclamp
+Dn1 vn inp dclamp
+Dp2 inn vp dclamp
+Dn2 vn inn dclamp
+.model dclamp D(IS=1e-14 N=1.0)
+.ends
+Vp3 P3V3 0 DC 3.3
+R337 P3V3 X40_VCC 10
+C318 X40_VCC 0 1uF
+C309 X40_VCC 0 100nF
+Vcma N_S1_N 0 DC 0
+Vdma N_S1_P N_S1_N PWL(0 0 0.5m 0 0.5001m 0.02 1m 0.02 1.001m 0.06 3m 0.06 11.4m 0.144)
+R315 N_S1_N XA_INN 4.99k ; 0.1%
+R316 XA_INN N_OC1_AMP 200k ; 0.1%
+R317 N_S1_P XA_PI 4.99k ; 0.1%
+Vi XA_PI XA_INP DC 0
+R318 XA_INP 0 200k ; 0.1%
+XU306A XA_INP XA_INN N_OC1_AMP X40_VCC 0 opa333
+R323 N_OC1_AMP N_I1_MON 1k ; 1%
+C316 N_I1_MON 0 10nF
+.tran 2u 11.4m
+.measure tran vzero find v(n_oc1_amp) at=0.45m
+.measure tran vstep0 find v(n_oc1_amp) at=0.9m
+.measure tran vmax max v(n_oc1_amp) from=1.2m to=3m
+.measure tran vfin find v(n_oc1_amp) at=2.9m
+.measure tran t90 when v(n_oc1_amp)=2.24 rise=1
+.measure tran vout72 find v(n_oc1_amp) at=4.2m
+.measure tran vout135 find v(n_oc1_amp) at=10.5m
+.measure tran vend find v(n_oc1_amp) at=11.4m
+.end

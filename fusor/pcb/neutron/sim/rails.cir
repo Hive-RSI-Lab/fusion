@@ -1,0 +1,36 @@
+* neutron: +5V (78L05, U1) and +3V3 (XC6206, U2) rails.
+* covers: U1, U2
+* Behavioural LDOs: 78L05 out = min(5.0, Vin - 1.7 V), 0.2 Ohm, 3 mA
+* quiescent; XC6206 out = min(3.3, Vin - 0.25 V), 1 Ohm.  Input: the
+* +12_IN pin through the SS14 (0.45 V) into 47u + 10u.  The +12_IN supply
+* ramps 0 -> 10.8 V (the -10 % corner) in 1 ms; at 5 ms the +5V load
+* steps from 4 mA to 15 mA and the +3V3 load from 1 mA to 10 mA.
+.options rshunt=1e14
+VIN nin 0 PWL(0 0 1m 10.8)
+DREV nin n12 DSS
+.model DSS D(IS=1e-6 N=1.1 RS=0.05)
+CBULK n12 0 47u
+CIN n12 0 10u
+* 78L05
+B5 n5i 0 V=min(5.0,max(V(n12)-1.7,0))
+R5 n5i n5 0.2
+BQ5 n12 0 I=3m+abs(I(V5S))
+V5S n5 n5o 0
+C5OUT n5o 0 1u
+C5IN n12 0 1u
+ILD5 n5o 0 PWL(0 4m 5m 4m 5.01m 15m)
+* XC6206
+B3 n3i 0 V=min(3.3,max(V(n5o)-0.25,0))
+R3 n3i n3 1
+V3S n3 n3o 0
+BQ3 n5o 0 I=abs(I(V3S))
+C33IN n5o 0 1u
+C33OUT n3o 0 1u
+ILD3 n3o 0 PWL(0 1m 5m 1m 5.01m 10m)
+.tran 1u 8m
+.measure tran v12_min MIN v(n12) FROM=3m TO=8m
+.measure tran v5_max MAX v(n5o) FROM=0 TO=8m
+.measure tran v5_min MIN v(n5o) FROM=3m TO=8m
+.measure tran v33_max MAX v(n3o) FROM=0 TO=8m
+.measure tran v33_min MIN v(n3o) FROM=3m TO=8m
+.end

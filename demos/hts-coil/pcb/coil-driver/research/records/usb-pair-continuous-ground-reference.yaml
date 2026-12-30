@@ -1,0 +1,81 @@
+id: usb-pair-continuous-ground-reference
+classes: [return-path]
+applies:
+  topologies: []
+  packages: []
+  interfaces: [usb]
+  parts: []
+rule:
+  enforced_by: null
+  reference: "continuous GND plane under the pair from connector to module; no split or void crossing; not referenced to a power plane"
+  layer_change: "a pair of ground return vias at each signal via transition (TI: stitching vias within 200 mil, closer is better)"
+  void_clearance: "pair at least 1.5 x trace width from reference-plane voids; at least 90 mil from the plane edge"
+  stackup: "4-layer: L1 signals, L2 solid GND with no traces, L3 power, L4 few signals"
+  split_fallback: "if a split crossing is unavoidable, stitching capacitor of 1 uF or less right at the crossing"
+prose: >-
+  Espressif printed p30 (Sec 1.4.8): keep a continuous reference layer, ground recommended,
+  beneath the USB traces; if vias cannot be avoided, add a pair of ground return vias at each
+  transition point. Espressif printed p20 (Sec 1.4.1) sets the 4-layer stack for this part:
+  L2 is GND with no signal traces so the plane stays complete. TI SPRAAR7J Sec 2.4 (p6) gives
+  the mechanism: routing across a split or void forces the high-frequency return around it,
+  causing radiated emission, delay, crosstalk and degraded signal integrity; TI does not
+  recommend referencing high-speed signals to power planes. p7 Fig 2-7 keeps the pair at
+  least 1.5 x trace width from a void, and if a split crossing cannot be avoided, a stitching
+  capacitor of 1 uF or less is placed as close as possible to the crossing. p8 Fig 2-11:
+  keep the same GND reference from origin to termination; when the reference layer changes,
+  via-stitch the two GND planes with stitching vias placed symmetrically within 200 mil of
+  the signal vias. p9 Sec 3.2: route at least 90 mil from the reference plane edge. Author
+  reading: on this board the pair runs on L1 over the L2 GND plane from J101 to the module,
+  so the rule reduces to no slots, no plane cut-outs and no L1-to-L4 hop without its return
+  vias.
+sources:
+  - file: research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf
+    page: 33
+    section: "Sec 1.4.8 USB (printed p30)"
+    note: >-
+      Read: minimize vias, and if vias are needed add a pair of ground return vias at each
+      transition point; keep a continuous reference layer (ground recommended) beneath the
+      USB traces; surround the USB traces with ground copper.
+  - file: research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf
+    page: 23
+    section: "Sec 1.4.1 General Principles of PCB Layout for the Chip (printed p20)"
+    note: >-
+      Read the four-layer recommendation: L1 signals and components, L2 GND with no signal
+      traces to keep a complete GND plane, L3 power, L4 few signals and no components.
+  - file: research/sources/spraar7j.pdf
+    page: 6
+    section: "Sec 2.4 High-Speed Signal Reference Planes, Fig 2-6"
+    note: >-
+      Read: route over a solid GND plane, not across a split or void; no reference to power
+      planes; crossing a void forces the return around it - radiated emission, delay,
+      crosstalk, degraded SI. Fig 2-6 shows a pair over a plane void as wrong.
+  - file: research/sources/spraar7j.pdf
+    page: 7
+    section: "Fig 2-7 Correct Plane Void Routing, Fig 2-8"
+    note: >-
+      Read: Fig 2-7 routes the pair around the void with clearance n >= 1.5 x trace width;
+      text: if a split crossing is unavoidable, stitching capacitors of 1 uF or lower as
+      close as possible to the crossing; Fig 2-8 split crossing marked wrong.
+  - file: research/sources/spraar7j.pdf
+    page: 8
+    section: "Fig 2-11 Stitching Vias"
+    note: >-
+      Read: keep the same GND reference from origin to termination; otherwise via-stitch both
+      GND planes, stitching vias symmetric and within 200 mil center-to-center of the signal
+      transition vias (Fig 2-11 dimensions).
+  - file: research/sources/spraar7j.pdf
+    page: 9
+    section: "Sec 3.2 High-Speed Differential Signal Rules"
+    note: >-
+      Read the bullets: route at least 90 mil from the reference plane edge; at least 1.5 W
+      from voids in the reference plane; prefer an outer layer with an adjacent GND layer.
+status: active
+origin: "research:interface-usb-1"
+level: topology
+envelope:
+  impedance_ohm: {min: 81, max: 99}
+envelope_note: >-
+  Scales with the interface the sources write for: a 90 ohm +/-10% USB2 differential pair (Espressif printed p30, TI Table A-1 81-99 ohm). The reference-plane, void-clearance and stitching-via rules are stated for that pair; a pair built to another impedance is another interface and the clearances (1.5 W, 200 mil) are not carried over.
+maturity: verified
+generalizes: [mcu-supply-return-continuity]
+verification: {by: "second-reader", date: "2026-12-14", note: "Espressif pdf p33 (printed 30): ground return vias at each transition, continuous ground reference, ground copper; pdf p23 (printed 20) Sec 1.4.1: L2 GND no traces. TI p6 Sec 2.4: solid GND, no split/void, no power-plane reference, listed consequences; p7 Fig 2-7 n >= 1.5 x trace width, stitching caps 1 uF or lower at crossing; p8 Fig 2-11 stitching vias within 200 mil; p9 Sec 3.2 >= 90 mil from plane edge. All as stated."}

@@ -1,0 +1,197 @@
+{
+ "script": "fp_verify",
+ "status": "violations",
+ "board": "CONN-TH_3P-P2.50_A2501WV2-3P.kicad_mod",
+ "counts": {
+  "total": 3,
+  "by_severity": {
+   "error": 3
+  },
+  "by_source": {
+   "check_connector_fit": 3
+  }
+ },
+ "violations": [
+  {
+   "check": "check_connector_fit",
+   "severity": "error",
+   "pos": [
+    -2.5,
+    0.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "CONN-TH_3P-P2.50_A2501WV2-3P"
+   ],
+   "msg": "CONN-TH_3P-P2.50_A2501WV2-3P pad 1: the lead (0.64 mm square) in a 0.90 mm hole leaves -0.005 mm (the plated hole finishes up to 0.08 mm under its drill): it may not go in. Use the drawing's hole, or the footprint of the part actually ordered",
+   "source": "check_connector_fit",
+   "items": [
+    {
+     "msg": "CONN-TH_3P-P2.50_A2501WV2-3P pad 1: the lead (0.64 mm square) in a 0.90 mm hole leaves -0.005 mm (the plated hole finishes up to 0.08 mm under its drill): it may not go in. Use the drawing's hole, or the footprint of the part actually ordered",
+     "pos": [
+      -2.5,
+      0.0
+     ]
+    }
+   ],
+   "kind": "tht_pin_tight",
+   "pad": "1",
+   "gap_mm": -0.005,
+   "footprint": "CONN-TH_3P-P2.50_A2501WV2-3P"
+  },
+  {
+   "check": "check_connector_fit",
+   "severity": "error",
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "CONN-TH_3P-P2.50_A2501WV2-3P"
+   ],
+   "msg": "CONN-TH_3P-P2.50_A2501WV2-3P pad 2: the lead (0.64 mm square) in a 0.90 mm hole leaves -0.005 mm (the plated hole finishes up to 0.08 mm under its drill): it may not go in. Use the drawing's hole, or the footprint of the part actually ordered",
+   "source": "check_connector_fit",
+   "items": [
+    {
+     "msg": "CONN-TH_3P-P2.50_A2501WV2-3P pad 2: the lead (0.64 mm square) in a 0.90 mm hole leaves -0.005 mm (the plated hole finishes up to 0.08 mm under its drill): it may not go in. Use the drawing's hole, or the footprint of the part actually ordered",
+     "pos": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "kind": "tht_pin_tight",
+   "pad": "2",
+   "gap_mm": -0.005,
+   "footprint": "CONN-TH_3P-P2.50_A2501WV2-3P"
+  },
+  {
+   "check": "check_connector_fit",
+   "severity": "error",
+   "pos": [
+    2.5,
+    0.0
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "CONN-TH_3P-P2.50_A2501WV2-3P"
+   ],
+   "msg": "CONN-TH_3P-P2.50_A2501WV2-3P pad 3: the lead (0.64 mm square) in a 0.90 mm hole leaves -0.005 mm (the plated hole finishes up to 0.08 mm under its drill): it may not go in. Use the drawing's hole, or the footprint of the part actually ordered",
+   "source": "check_connector_fit",
+   "items": [
+    {
+     "msg": "CONN-TH_3P-P2.50_A2501WV2-3P pad 3: the lead (0.64 mm square) in a 0.90 mm hole leaves -0.005 mm (the plated hole finishes up to 0.08 mm under its drill): it may not go in. Use the drawing's hole, or the footprint of the part actually ordered",
+     "pos": [
+      2.5,
+      0.0
+     ]
+    }
+   ],
+   "kind": "tht_pin_tight",
+   "pad": "3",
+   "gap_mm": -0.005,
+   "footprint": "CONN-TH_3P-P2.50_A2501WV2-3P"
+  }
+ ],
+ "footprint": "CONN-TH_3P-P2.50_A2501WV2-3P",
+ "footprint_file": "lib/aiee.pretty/CONN-TH_3P-P2.50_A2501WV2-3P.kicad_mod",
+ "copper_pads": 3,
+ "total_pads": 3,
+ "measured_pitch_mm": 2.5,
+ "pitch_rows": [
+  {
+   "pads": "1..3 (3 pads)",
+   "pitch_mm": 2.5,
+   "expected_mm": 2.5,
+   "ok": true
+  }
+ ],
+ "measured_pad_size_mm": [
+  1.55,
+  1.55
+ ],
+ "pad_size_by_axis": null,
+ "two_terminal_land": null,
+ "measured_row_spacing_mm": null,
+ "has_courtyard": true,
+ "has_silk": true,
+ "land_pattern": {
+  "package": "JST XH top entry through-hole, 3 circuits",
+  "pad_count": 3,
+  "pitch_mm": 2.5,
+  "drill_mm": 0.9,
+  "courtyard_mm": [
+   9.9,
+   5.75
+  ],
+  "notes": "p1 PC board layout (viewed from soldering side), top entry type: pitch 2.5 +/-0.05, hole dia 0.9 +0.1/-0 (3 circuits or more); finished hole may be up to 1.0. Layout shows (2.5min) from the outer hole centre to the outline end and (3.4min) from the hole row to one outline side. p3 B?B-XH-A: body 9.9 long (B) x 5.75 deep, pin span A=5.0, outer pin 2.45 from the body end, pin row (2.35) from one body face (so 3.40 from the other). courtyard_mm is the body outline; the catalog gives no courtyard margin. Top entry: the plug mates straight down, so wire_entry_local (in-plane) does not apply and is left out. No copper pad size and no pin-1 position given."
+ },
+ "mechanical": {
+  "pins": [
+   {
+    "pad": "1",
+    "drill": [
+     0.9,
+     0.9
+    ],
+    "lead": [
+     0.64,
+     0.64
+    ],
+    "gap_mm": -0.005
+   },
+   {
+    "pad": "2",
+    "drill": [
+     0.9,
+     0.9
+    ],
+    "lead": [
+     0.64,
+     0.64
+    ],
+    "gap_mm": -0.005
+   },
+   {
+    "pad": "3",
+    "drill": [
+     0.9,
+     0.9
+    ],
+    "lead": [
+     0.64,
+     0.64
+    ],
+    "gap_mm": -0.005
+   }
+  ],
+  "posts": []
+ },
+ "pin1": null,
+ "pad_numbering": null,
+ "ball_map": null,
+ "not_judged": [
+  {
+   "check": "pad_numbering",
+   "why": "the record states no pad positions (land_pattern.pads) and no numbering direction, so which pad carries which pin is unchecked"
+  }
+ ],
+ "coverage": {
+  "pin1": "judged",
+  "pad_numbering": "not_judged",
+  "pitch": "judged",
+  "pad_size": "not_stated",
+  "land_gap": "not_stated",
+  "ball_map": "not_stated"
+ },
+ "svg": "reports/fp_verify_J_HALL_C144394.overlay.svg",
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-15T00:19:51+00:00",
+ "input": "lib/aiee.pretty/CONN-TH_3P-P2.50_A2501WV2-3P.kicad_mod",
+ "input_digest": "sexpr_no_uuid:dc3068c3f539466d51a6790a03576f03d5648964307340235485219eb68cdbe3"
+}

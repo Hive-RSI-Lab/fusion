@@ -1,0 +1,482 @@
+{
+ "script": "check_decoupling",
+ "status": "violations",
+ "board": "hv-inverter.kicad_pcb",
+ "counts": {
+  "total": 4,
+  "by_severity": {
+   "warning": 3,
+   "error": 1
+  },
+  "by_source": {
+   "check_decoupling": 4
+  }
+ },
+ "violations": [
+  {
+   "check": "check_decoupling",
+   "severity": "warning",
+   "pos": [
+    94.6,
+    99.4
+   ],
+   "layer": "F.Cu",
+   "net": "+5V",
+   "refs": [
+    "C27",
+    "U8"
+   ],
+   "msg": "C27 (100n) reaches U8 pin 8 through 10.7 mm of +5V copper and 0 via(s), 2.1 mm in plan (mid class limit 10.0 mm warn, 15.0 mm error). Fix: route the cap's pad to the pin first, or move the cap to where the rail reaches the pin",
+   "source": "check_decoupling",
+   "items": [
+    {
+     "msg": "C27 (100n) reaches U8 pin 8 through 10.7 mm of +5V copper and 0 via(s), 2.1 mm in plan (mid class limit 10.0 mm warn, 15.0 mm error). Fix: route the cap's pad to the pin first, or move the cap to where the rail reaches the pin",
+     "pos": [
+      94.6,
+      99.4
+     ]
+    }
+   ],
+   "kind": "decoupler_copper",
+   "cap_class": "mid",
+   "manhattan_mm": 2.11,
+   "euclid_mm": 2.1,
+   "loop_nh": 3.1153,
+   "vias_in_loop": 1,
+   "pin": "U8.8",
+   "copper_mm": 10.7407,
+   "limit_mm": 15.0
+  },
+  {
+   "check": "check_decoupling",
+   "severity": "warning",
+   "pos": [
+    41.5,
+    51.2
+   ],
+   "layer": "F.Cu",
+   "net": "+48V",
+   "refs": [
+    "C75",
+    "U1"
+   ],
+   "msg": "C75 (100nF 100V) reaches U1 pin 2 through 11.2 mm of +48V copper and 2 via(s), 6.8 mm in plan (mid class limit 10.0 mm warn, 15.0 mm error). Fix: route the cap's pad to the pin first, or move the cap to where the rail reaches the pin",
+   "source": "check_decoupling",
+   "items": [
+    {
+     "msg": "C75 (100nF 100V) reaches U1 pin 2 through 11.2 mm of +48V copper and 2 via(s), 6.8 mm in plan (mid class limit 10.0 mm warn, 15.0 mm error). Fix: route the cap's pad to the pin first, or move the cap to where the rail reaches the pin",
+     "pos": [
+      41.5,
+      51.2
+     ]
+    }
+   ],
+   "kind": "decoupler_copper",
+   "cap_class": "mid",
+   "manhattan_mm": 6.84,
+   "euclid_mm": 5.9496,
+   "loop_nh": 8.3524,
+   "vias_in_loop": 3,
+   "pin": "U1.2",
+   "copper_mm": 11.1903,
+   "limit_mm": 15.0
+  },
+  {
+   "check": "check_decoupling",
+   "severity": "error",
+   "pos": [
+    35.63,
+    50.23
+   ],
+   "layer": "F.Cu",
+   "net": "+48V",
+   "refs": [
+    "C7",
+    "C75",
+    "C8",
+    "U1"
+   ],
+   "msg": "U1 pin 2 (+48V) is a switching-regulator input with no HF ceramic (<= 1 uF) within 7.5 mm (along copper once routed): nearest input cap C8 (2.2uF 100V) is 3.43 mm away",
+   "source": "check_decoupling",
+   "items": [
+    {
+     "msg": "U1 pin 2 (+48V) is a switching-regulator input with no HF ceramic (<= 1 uF) within 7.5 mm (along copper once routed): nearest input cap C8 (2.2uF 100V) is 3.43 mm away",
+     "pos": [
+      35.63,
+      50.23
+     ]
+    }
+   ],
+   "kind": "reg_input_no_hf",
+   "pin": "U1.2",
+   "nearest_mm": 3.4329,
+   "limit_mm": 7.5
+  },
+  {
+   "check": "check_decoupling",
+   "severity": "warning",
+   "pos": [
+    55.07,
+    49.87
+   ],
+   "layer": "F.Cu",
+   "net": "+48V",
+   "refs": [
+    "C34",
+    "U11"
+   ],
+   "msg": "U11 pin 1 (+48V) input hot loop ~9.5 nH (limit 3 nH): 2.9 mm from C34 to the pin + 7.8 mm from C34 back to U11's GND pad + 2 via",
+   "source": "check_decoupling",
+   "items": [
+    {
+     "msg": "U11 pin 1 (+48V) input hot loop ~9.5 nH (limit 3 nH): 2.9 mm from C34 to the pin + 7.8 mm from C34 back to U11's GND pad + 2 via",
+     "pos": [
+      55.07,
+      49.87
+     ]
+    }
+   ],
+   "kind": "reg_input_hot_loop",
+   "pin": "U11.1",
+   "loop_nh": 9.518,
+   "limit_nh": 3.0
+  }
+ ],
+ "checked": [
+  {
+   "cap": "C7",
+   "pin": "U1.2",
+   "rail": "+48V",
+   "class": "bulk",
+   "manhattan_mm": 3.79,
+   "euclid_mm": 3.7701,
+   "copper_mm": 8.7453,
+   "gnd_copper_mm": 6.8229,
+   "gnd_leg_mm": 1.4,
+   "vias_in_loop": 3,
+   "loop_nh": 6.633,
+   "role": "reg_input"
+  },
+  {
+   "cap": "C8",
+   "pin": "U1.2",
+   "rail": "+48V",
+   "class": "bulk",
+   "manhattan_mm": 3.48,
+   "euclid_mm": 3.4304,
+   "copper_mm": 3.4329,
+   "gnd_copper_mm": 10.7632,
+   "gnd_leg_mm": 2.1,
+   "vias_in_loop": 1,
+   "loop_nh": 4.906,
+   "role": "reg_input"
+  },
+  {
+   "cap": "C16",
+   "pin": "U2.3",
+   "rail": "+12V",
+   "class": "bulk",
+   "manhattan_mm": 2.75,
+   "euclid_mm": 2.74,
+   "copper_mm": 2.7441,
+   "gnd_copper_mm": 5.7859,
+   "gnd_leg_mm": 1.2546,
+   "vias_in_loop": 1,
+   "loop_nh": 3.8032
+  },
+  {
+   "cap": "C20",
+   "pin": "U5.5",
+   "rail": "+5V",
+   "class": "mid",
+   "manhattan_mm": 2.05,
+   "euclid_mm": 2.05,
+   "copper_mm": 3.6048,
+   "gnd_copper_mm": 6.5508,
+   "gnd_leg_mm": 0.9085,
+   "vias_in_loop": 1,
+   "loop_nh": 3.071
+  },
+  {
+   "cap": "C21",
+   "pin": "U6.5",
+   "rail": "/REF",
+   "class": "mid",
+   "manhattan_mm": 2.15,
+   "euclid_mm": 2.15,
+   "copper_mm": 3.6148,
+   "gnd_copper_mm": 6.0394,
+   "gnd_leg_mm": 0.886,
+   "vias_in_loop": 1,
+   "loop_nh": 3.1252
+  },
+  {
+   "cap": "C24",
+   "pin": "U7.5",
+   "rail": "/REF",
+   "class": "mid",
+   "manhattan_mm": 2.15,
+   "euclid_mm": 2.15,
+   "copper_mm": 3.6148,
+   "gnd_copper_mm": 5.53,
+   "gnd_leg_mm": 0.9595,
+   "vias_in_loop": 1,
+   "loop_nh": 3.1766
+  },
+  {
+   "cap": "C27",
+   "pin": "U8.8",
+   "rail": "+5V",
+   "class": "mid",
+   "manhattan_mm": 2.11,
+   "euclid_mm": 2.1,
+   "copper_mm": 10.7407,
+   "gnd_copper_mm": 8.3818,
+   "gnd_leg_mm": 0.9118,
+   "vias_in_loop": 1,
+   "loop_nh": 3.1153
+  },
+  {
+   "cap": "C30",
+   "pin": "U9.8",
+   "rail": "+5V",
+   "class": "mid",
+   "manhattan_mm": 2.79,
+   "euclid_mm": 2.79,
+   "copper_mm": 2.79,
+   "gnd_copper_mm": 11.5092,
+   "gnd_leg_mm": 0.9475,
+   "vias_in_loop": 1,
+   "loop_nh": 3.6163
+  },
+  {
+   "cap": "C33",
+   "pin": "U10.8",
+   "rail": "+5V",
+   "class": "mid",
+   "manhattan_mm": 2.79,
+   "euclid_mm": 2.79,
+   "copper_mm": 2.79,
+   "gnd_copper_mm": 6.7079,
+   "gnd_leg_mm": 0.9591,
+   "vias_in_loop": 1,
+   "loop_nh": 3.6244
+  },
+  {
+   "cap": "C34",
+   "pin": "U11.1",
+   "rail": "+48V",
+   "class": "bulk",
+   "manhattan_mm": 2.95,
+   "euclid_mm": 2.086,
+   "copper_mm": 2.95,
+   "gnd_copper_mm": 9.6119,
+   "gnd_leg_mm": 1.4,
+   "vias_in_loop": 1,
+   "loop_nh": 4.045,
+   "role": "reg_input"
+  },
+  {
+   "cap": "C35",
+   "pin": "U11.17",
+   "rail": "+12V",
+   "class": "bulk",
+   "manhattan_mm": 7.41,
+   "euclid_mm": 5.3024,
+   "copper_mm": 8.1828,
+   "gnd_copper_mm": 9.2604,
+   "gnd_leg_mm": 0.95,
+   "vias_in_loop": 3,
+   "loop_nh": 8.852
+  },
+  {
+   "cap": "C49",
+   "pin": "U12.15",
+   "rail": "+12V",
+   "class": "mid",
+   "manhattan_mm": 2.63,
+   "euclid_mm": 2.561,
+   "copper_mm": 9.5861,
+   "gnd_copper_mm": 5.7077,
+   "gnd_leg_mm": 0.9647,
+   "vias_in_loop": 1,
+   "loop_nh": 3.5163
+  },
+  {
+   "cap": "C53",
+   "pin": "U13.3",
+   "rail": "+12V",
+   "class": "bulk",
+   "manhattan_mm": 2.35,
+   "euclid_mm": 2.1593,
+   "copper_mm": 2.1972,
+   "gnd_copper_mm": 4.1142,
+   "gnd_leg_mm": 3.8053,
+   "vias_in_loop": 1,
+   "loop_nh": 5.3087
+  },
+  {
+   "cap": "C54",
+   "pin": "U13.11",
+   "rail": "+12V",
+   "class": "mid",
+   "manhattan_mm": 2.25,
+   "euclid_mm": 2.25,
+   "copper_mm": 2.25,
+   "gnd_copper_mm": 8.4825,
+   "gnd_leg_mm": 1.0,
+   "vias_in_loop": 1,
+   "loop_nh": 3.275
+  },
+  {
+   "cap": "C56",
+   "pin": "U14.3",
+   "rail": "+12V",
+   "class": "bulk",
+   "manhattan_mm": 2.65,
+   "euclid_mm": 2.4581,
+   "copper_mm": 2.4581,
+   "gnd_copper_mm": 6.0683,
+   "gnd_leg_mm": 2.3409,
+   "vias_in_loop": 1,
+   "loop_nh": 4.4937
+  },
+  {
+   "cap": "C57",
+   "pin": "U14.11",
+   "rail": "+12V",
+   "class": "mid",
+   "manhattan_mm": 2.55,
+   "euclid_mm": 2.55,
+   "copper_mm": 2.55,
+   "gnd_copper_mm": 8.7171,
+   "gnd_leg_mm": 0.95,
+   "vias_in_loop": 1,
+   "loop_nh": 3.45
+  },
+  {
+   "cap": "C61",
+   "pin": "U15.8",
+   "rail": "+12V",
+   "class": "mid",
+   "manhattan_mm": 2.11,
+   "euclid_mm": 2.1,
+   "copper_mm": 4.2321,
+   "gnd_copper_mm": 9.6458,
+   "gnd_leg_mm": 0.9081,
+   "vias_in_loop": 1,
+   "loop_nh": 3.1127
+  },
+  {
+   "cap": "C64",
+   "pin": "U16.8",
+   "rail": "+12V",
+   "class": "mid",
+   "manhattan_mm": 2.11,
+   "euclid_mm": 2.1,
+   "copper_mm": 4.2324,
+   "gnd_copper_mm": 9.8392,
+   "gnd_leg_mm": 0.9107,
+   "vias_in_loop": 1,
+   "loop_nh": 3.1145
+  },
+  {
+   "cap": "C66",
+   "pin": "U17.8",
+   "rail": "+12V",
+   "class": "mid",
+   "manhattan_mm": 2.11,
+   "euclid_mm": 2.1,
+   "copper_mm": 4.2324,
+   "gnd_copper_mm": 8.8453,
+   "gnd_leg_mm": 0.9733,
+   "vias_in_loop": 1,
+   "loop_nh": 3.1583
+  },
+  {
+   "cap": "C67",
+   "pin": "U18.5",
+   "rail": "+5V",
+   "class": "mid",
+   "manhattan_mm": 2.05,
+   "euclid_mm": 2.05,
+   "copper_mm": 3.5855,
+   "gnd_copper_mm": 5.1003,
+   "gnd_leg_mm": 0.9707,
+   "vias_in_loop": 1,
+   "loop_nh": 3.1145
+  },
+  {
+   "cap": "C68",
+   "pin": "U19.5",
+   "rail": "+5V",
+   "class": "mid",
+   "manhattan_mm": 1.99,
+   "euclid_mm": 1.9504,
+   "copper_mm": 7.8866,
+   "gnd_copper_mm": 5.037,
+   "gnd_leg_mm": 0.9194,
+   "vias_in_loop": 1,
+   "loop_nh": 3.0366
+  },
+  {
+   "cap": "C69",
+   "pin": "U20.8",
+   "rail": "+5V",
+   "class": "mid",
+   "manhattan_mm": 2.02,
+   "euclid_mm": 2.0001,
+   "copper_mm": 2.0083,
+   "gnd_copper_mm": 6.0713,
+   "gnd_leg_mm": 0.9917,
+   "vias_in_loop": 1,
+   "loop_nh": 3.1082
+  },
+  {
+   "cap": "C70",
+   "pin": "U21.5",
+   "rail": "+5V",
+   "class": "mid",
+   "manhattan_mm": 1.99,
+   "euclid_mm": 1.9504,
+   "copper_mm": 2.8968,
+   "gnd_copper_mm": 5.3731,
+   "gnd_leg_mm": 0.8948,
+   "vias_in_loop": 1,
+   "loop_nh": 3.0194
+  },
+  {
+   "cap": "C74",
+   "pin": "U11.1",
+   "rail": "+48V",
+   "class": "mid",
+   "manhattan_mm": 3.4,
+   "euclid_mm": 2.8407,
+   "copper_mm": 5.5015,
+   "gnd_copper_mm": 7.0324,
+   "gnd_leg_mm": 0.8062,
+   "vias_in_loop": 1,
+   "loop_nh": 3.9444,
+   "role": "reg_input"
+  },
+  {
+   "cap": "C75",
+   "pin": "U1.2",
+   "rail": "+48V",
+   "class": "mid",
+   "manhattan_mm": 6.84,
+   "euclid_mm": 5.9496,
+   "copper_mm": 11.1903,
+   "gnd_copper_mm": 9.1106,
+   "gnd_leg_mm": 0.8062,
+   "vias_in_loop": 3,
+   "loop_nh": 8.3524,
+   "role": "reg_input"
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T12:23:16+00:00",
+ "input": "kicad/hv-inverter.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:285ddff800d7ae41e023fc6ccf146bbad427e421e8d5bf176f8c59bc478b029e"
+}

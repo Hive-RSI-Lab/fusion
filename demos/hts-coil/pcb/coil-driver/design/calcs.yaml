@@ -1,0 +1,499 @@
+schema: eng-ledger/1
+subject: coil-driver
+entries:
+- id: vbus-hotplug
+  req: 'USB-C VBUS hot-plug: the input ceramic''s ring must stay under the +3V3
+    LDO''s VIN abs-max (6.5 V); damped by a 47 uF bulk cap with about 0.2 ohm ESR
+    (polymer/tantalum, ESR 0.1-0.3 ohm)'
+  calc: hotplug
+  args:
+    v: 5.5
+    c: 6u
+    esr: 0.005
+    v_abs_max: 6.5
+    c_bulk: 47u
+    esr_bulk: 0.2
+  decision: accept
+  result:
+    zeta: null
+    v_peak_v: 5.5
+    overshoot: 0.0
+    f_ring_hz: 83882.0
+    t_peak_s: null
+    r_damp_ohm: 0.211228
+    c_bulk_f: 4.7e-05
+    r_bulk_opt_ohm: 0.136459
+    headroom_v: 1.0
+- id: budget-boost-in
+  req: +12V boost (fan 0.3 A + OPA2188 + Q3 driver + +5V_A LDO, 0.4 A design load)
+    drawn from VBUS at 4.75 V
+  calc: rail_input
+  args:
+    vout: 12
+    iout: 0.4
+    vin: 4.75
+    eff: 0.85
+  decision: accept
+  result:
+    pout_w: 4.8
+    pin_w: 5.64706
+    iin_a: 1.18885
+    ploss_w: 0.847059
+- id: budget-3v3-in
+  req: '+3V3 LDO input current from VBUS (linear: Iin = Iout + Iq), 0.4 A average
+    with WiFi off, 0.6 A with WiFi TX peaks'
+  calc: rail_input
+  args:
+    vout: 3.3
+    iout: 0.4
+    vin: 5.0
+    iq: 0.0001
+  result:
+    pout_w: 1.32
+    pin_w: 2.0005
+    iin_a: 0.4001
+    ploss_w: 0.6805
+  decision: accept
+- id: budget-5va-in
+  req: +5V_A LDO input current from +12V (linear)
+  calc: rail_input
+  args:
+    vout: 5.0
+    iout: 0.04
+    vin: 12.0
+    iq: 0.0001
+  result:
+    pout_w: 0.2
+    pin_w: 0.4812
+    iin_a: 0.0401
+    ploss_w: 0.2812
+  decision: accept
+- id: boost-12v
+  req: +12V at 0.4 A from VBUS down to 4.5 V; switch current under the IC limit
+  calc: boost
+  args:
+    vin_min: 4.5
+    vout: 12
+    iout: 0.4
+    fsw: 1.2M
+    l: 10u
+    eff: 0.85
+    ilim: 2.0
+    cout: 10u
+    esr: 0.005
+  decision: accept
+  result:
+    d: 0.68125
+    il_avg_a: 1.2549
+    l_for_ripple_h: 6.78589e-06
+    l_h: 1.0e-05
+    dil_a: 0.255469
+    il_peak_a: 1.38264
+    iout_max_a: 0.596785
+    ilim_headroom: 0.491962
+    dv_out_v: 0.0296215
+- id: ldo-3v3
+  req: +3V3 logic 0.4 A average (ESP32-S3, WiFi off) from VBUS 5.25 V, SOT-223 class,
+    Tj under 125 C at 40 C ambient
+  calc: ldo
+  args:
+    vin: 5.25
+    vout: 3.3
+    iout: 0.4
+    theta_ja: 60
+    t_amb: 40
+    iq: 0.0001
+    tj_max: 125
+    vdrop: 0.4
+  decision: accept
+  result:
+    pd_w: 0.780525
+    tj_c: 86.8315
+    tj_headroom_c: 38.1685
+    dropout_headroom_v: 1.55
+- id: ldo-5va
+  req: +5V_A analog 40 mA (2x INA333, 4x comparator, REF3325, 2x ADS1220 AVDD, OPA2333
+    x3, +3V3_A) from +12V, SOT-23-5
+  calc: ldo
+  args:
+    vin: 12.6
+    vout: 5.0
+    iout: 0.04
+    theta_ja: 200
+    t_amb: 40
+    iq: 0.0001
+    tj_max: 125
+    vdrop: 0.5
+  decision: accept
+  result:
+    pd_w: 0.30526
+    tj_c: 101.052
+    tj_headroom_c: 23.948
+    dropout_headroom_v: 7.1
+- id: ldo-3v3a
+  req: +3V3_A for the Hall sensor (10 mA) and MCP4725 from +5V_A
+  calc: ldo
+  args:
+    vin: 5.0
+    vout: 3.3
+    iout: 0.015
+    theta_ja: 200
+    t_amb: 40
+    iq: 0.0001
+    tj_max: 125
+    vdrop: 0.3
+  decision: accept
+  result:
+    pd_w: 0.026
+    tj_c: 45.2
+    tj_headroom_c: 79.8
+    dropout_headroom_v: 1.4
+- id: heater-ptc
+  req: Heater 10 ohm at 5 V = 0.5 A for 2 s; PTC must hold that at 40 C (brief said
+    500 mA; a 0.5 A hold would trip on the load itself)
+  calc: fuse
+  args:
+    rating: 0.75
+    iload: 0.5
+    t_amb: 40
+    kind: ptc
+  decision: accept
+  result:
+    i_allowed_a: 0.54375
+    headroom: 0.0875
+- id: hall-led-3v3
+  req: Status LEDs (power, armed green, tripped red) at about 2 mA from 3.3 V logic
+  calc: led_r
+  args:
+    vs: 3.3
+    vf: 2.0
+    i: 0.002
+    r: 680
+  decision: accept
+  result:
+    r_for_i_ohm: 650.0
+    i_a: 0.00191176
+    p_r_w: 0.00248529
+    i_err: -0.0441176
+- id: shunt-x40
+  req: 'x40 shunt amp on +3V3: OC trip 72 mV (48 A) gives 2.88 V; full scale before
+    the 3.25 V swing must exceed 48 A'
+  calc: shunt
+  args:
+    r: 0.0015
+    imax: 48
+    vfs: 3.25
+    gain: 40.08
+  decision: accept
+  result:
+    v_drop_v: 0.072
+    p_w: 3.456
+    v_amp_out_v: 2.88576
+    ifs_a: 54.0585
+    headroom: 0.12622
+    r_for_fs_ohm: 0.00168933
+- id: opamp-x40
+  req: 'x40 shunt amp, OPA2333-class difference amp Rf 200k / Rg 4.99k on +3V3.
+    Coordinator change: OC at 72 mV (48 A) -> 2.886 V. Decision: keep gain 40 and
+    keep the OC path on +3V3 (swing headroom >= 0.3 V to the 3.25 V output limit;
+    the output can never exceed the ESP 3.6 V abs-max). >= 1 kHz bandwidth'
+  calc: opamp
+  args:
+    rf: 200k
+    rg: 4.99k
+    inverting: true
+    gbw: 350k
+    vin_pk: 0.072
+    vout_swing: 3.25
+    f_need: 1k
+    slew: 0.16
+  limits:
+  - key: swing_headroom_v
+    min: 0.3
+    why: keep >= 0.3 V between the 2.88 V OC level and the 3.25 V output swing so
+      the comparator always crosses
+  decision: accept
+  margin:
+    swing_headroom_v: 0.2141
+  result:
+    gain: -40.0802
+    noise_gain: 41.0802
+    bw_hz: 8519.93
+    bw_headroom: 7.51993
+    vout_pk_v: 2.88577
+    swing_headroom_v: 0.364228
+    fpbw_hz: 0.00882426
+- id: ref-x1p4
+  req: Threshold reference 1.388 x REF3325 = 3.470 V (window high) on +5V_A (P4
+    retune, sheet ledger safety-ref-x1p4)
+  calc: opamp
+  args:
+    rf: 3.92k
+    rg: 10.1k
+    gbw: 350k
+    vin_pk: 2.5
+    vout_swing: 4.95
+    f_need: 10
+    slew: 0.16
+  decision: accept
+  result:
+    gain: 1.38812
+    noise_gain: 1.38812
+    bw_hz: 252140.0
+    bw_headroom: 25213.0
+    vout_pk_v: 3.4703
+    swing_headroom_v: 1.4797
+    fpbw_hz: 0.00733793
+- id: coil-fast
+  req: 'COIL_FAST: INA333 output 0-5 V scaled to <= 3.1 V for the ESP ADC (12 dB)'
+  calc: divider
+  args:
+    vin: 5.0
+    r_top: 10k
+    r_bot: 15k
+    r_tol: 0.01
+  limits:
+  - key: vout_max_v
+    max: 3.1
+    why: ESP32-S3 ADC at 12 dB reads to about 3.1 V
+  decision: accept
+  margin:
+    vout_max_v: 0.0245
+  result:
+    vout_v: 3.0
+    vout_min_v: 2.97595
+    vout_max_v: 3.02395
+    i_a: 0.0002
+    r_thevenin_ohm: 6000.0
+- id: coil-fast-aa
+  req: COIL_FAST anti-alias at the ESP pin, 6k source x 10 nF, ESP sampled at 20
+    kHz
+  calc: antialias
+  args:
+    r: 6k
+    c: 10n
+    fs: 20k
+    bits: 12
+    t_acq: 2u
+  decision: override
+  override_keys:
+  - settle_headroom
+  reason: 'The 10 nF hold cap at the ESP pin is about 5000x the SAR sample cap (~2
+    pF), so the sample is charge-shared from the cap, not settled through the 6k:
+    the error is 2p/10n = 2e-4 (0.8 LSB at 12 bit). COIL_FAST is a trend and trip-capture
+    channel; the hardware window comparator, not this ADC path, does the coil trip.'
+  result:
+    fc_hz: 2652.58
+    nyquist_hz: 10000.0
+    atten_nyquist_db: -11.8219
+    fc_over_nyquist: 0.265258
+    t_settle_s: 0.000540655
+    settle_headroom: -0.996301
+- id: hall-div
+  req: Hall DRV5055A2 (30 mV/mT at 3.3 V, +/-42 mT) scaled 0.75 so +42 mT (2.91
+    V) stays under the ADS1220 2.5 V external REF; range >= +/-30 mT
+  calc: divider
+  args:
+    vin: 3.1
+    r_top: 10k
+    r_bot: 30k
+    r_tol: 0.01
+  limits:
+  - key: vout_max_v
+    max: 2.45
+    why: ADS1220 PGA-bypass full scale is VREF = 2.5 V
+  decision: accept
+  margin:
+    vout_max_v: 0.0463
+  result:
+    vout_v: 2.325
+    vout_min_v: 2.31332
+    vout_max_v: 2.33657
+    i_a: 7.75e-05
+    r_thevenin_ohm: 7500.0
+- id: vbat-div
+  req: 'VBAT_MON: cell up to 3.65 V scaled 0.75 to stay under 3.1 V at the ESP'
+  calc: divider
+  args:
+    vin: 3.65
+    r_top: 100k
+    r_bot: 300k
+    r_tol: 0.01
+  limits:
+  - key: vout_max_v
+    max: 3.1
+    why: ESP32-S3 ADC 12 dB range
+  decision: accept
+  margin:
+    vout_max_v: 0.1125
+  result:
+    vout_v: 2.7375
+    vout_min_v: 2.72374
+    vout_max_v: 2.75112
+    i_a: 9.125e-06
+    r_thevenin_ohm: 75000.0
+- id: sw-sense
+  req: 'SW_SENSE: Q3G (0-12 V) divided by 4 against a 1.25 V threshold'
+  calc: divider
+  args:
+    vin: 12
+    r_top: 30k
+    r_bot: 10k
+    r_tol: 0.01
+  decision: accept
+  result:
+    vout_v: 3.0
+    vout_min_v: 2.95522
+    vout_max_v: 3.04523
+    i_a: 0.0003
+    r_thevenin_ohm: 7500.0
+- id: sp-zero
+  req: 'SP_ZERO threshold: setpoint (DAC out) under 25 mV allows RESET'
+  calc: divider
+  args:
+    vin: 2.5
+    r_top: 100k
+    r_bot: 1.0k
+    r_tol: 0.01
+  decision: accept
+  result:
+    vout_v: 0.0247525
+    vout_min_v: 0.0242671
+    vout_max_v: 0.0252475
+    i_a: 2.47525e-05
+    r_thevenin_ohm: 990.099
+- id: ntc-hs
+  req: Heatsink NTC 10k B3950 low side, 3.3k bias from REF 2.5 V; resolvable 0-100
+    C on the ESP ADC
+  calc: ntc
+  args:
+    r25: 10k
+    beta: 3950
+    rbias: 3.3k
+    vref: 2.5
+    t_lo: 0
+    t_hi: 100
+    bits: 12
+  decision: accept
+  result:
+    r_lo_ohm: 33620.6
+    r_hi_ohm: 697.52
+    v_lo_v: 2.27655
+    v_25_v: 1.8797
+    v_hi_v: 0.43622
+    slope_lo_v_per_c: 0.0107728
+    slope_hi_v_per_c: 0.0102157
+    rbias_best_ohm: 3588.18
+    i_max_a: 0.000625388
+    counts_per_c_min: 16.7374
+- id: ntc-open
+  req: NTC open (node above 2.344 V, about -9 C) trips OT too (P4 retune, sheet
+    ledger safety-ntc-open)
+  calc: divider
+  args:
+    vin: 2.5
+    r_top: 1.0k
+    r_bot: 15k
+    r_tol: 0.01
+  decision: accept
+  result:
+    vout_v: 2.34375
+    vout_min_v: 2.34079
+    vout_max_v: 2.34665
+    i_a: 0.00015625
+    r_thevenin_ohm: 937.5
+- id: wdog-tw
+  req: Watchdog one-shot 74LVC1G123 about 50 ms (kick edge every 20 ms); trips if
+    kicks stop
+  calc: rc
+  args:
+    r: 49.9k
+    c: 1u
+    fraction: 0.632
+  limits:
+  - key: tau_s
+    min: 0.03
+    max: 0.08
+    why: must exceed 2 kick periods (20 ms rising-edge interval) and stay near safety.md
+      50 ms
+  decision: accept
+  margin:
+    tau_s: 0.3763
+  result:
+    tau_s: 0.0499
+    fc_hz: 3.18948
+    t_s: 0.0498836
+- id: reset-debounce
+  req: RESET button RC into a Schmitt input, about 10 ms
+  calc: rc
+  args:
+    r: 10k
+    c: 1u
+    fraction: 0.632
+  decision: accept
+  result:
+    tau_s: 0.01
+    fc_hz: 15.9155
+    t_s: 0.00999672
+- id: esp-en
+  req: ESP EN power-on delay RC (Espressif 10k / 1 uF)
+  calc: rc
+  args:
+    r: 10k
+    c: 1u
+    fraction: 0.632
+  decision: accept
+  result:
+    tau_s: 0.01
+    fc_hz: 15.9155
+    t_s: 0.00999672
+- id: shunt-esp-rc
+  req: I1_MON / I2_MON branch to the ESP 1k + 10 nF; the comparator taps the amp
+    output before this RC (clean edges)
+  calc: rc
+  args:
+    r: 1k
+    c: 10n
+    fraction: 0.632
+  decision: accept
+  result:
+    tau_s: 1.0e-05
+    fc_hz: 15915.5
+    t_s: 9.99672e-06
+- id: q3-drive
+  req: Q3 TO-247 switch, UCC27517-class driver on +12V with 10 ohm gate R; static
+    on/off
+  calc: gate_drive
+  args:
+    qg: 200n
+    vdrive: 12
+    rg: 10
+    r_drv: 1
+    rg_int: 1.5
+    fsw: 1
+    i_drv_max: 4
+  decision: accept
+  result:
+    i_peak_a: 0.96
+    t_sw_s: 4.16667e-07
+    r_total_ohm: 12.5
+    p_drive_w: 2.4e-06
+    p_rg_w: 1.92e-06
+    i_headroom: 3.16667
+- id: i2c-dac
+  req: I2C to MCP4725 at 400 kHz, pull-ups to +3V3_A, about 50 pF
+  calc: i2c
+  args:
+    vdd: 3.3
+    cb: 50p
+    khz: 400
+    rp: 2.2k
+  decision: accept
+  result:
+    rp_min_ohm: 966.667
+    rp_max_ohm: 7081.32
+    tr_max_s: 3.0e-07
+    cb_headroom: 7.0
+    tr_s: 9.3203e-08
+    rmin_headroom: 1.27586
+    rmax_headroom: 2.21878

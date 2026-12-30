@@ -1,0 +1,93 @@
+{
+ "script": "check_ep_paste",
+ "status": "violations",
+ "board": "controller.kicad_pcb",
+ "counts": {
+  "total": 2,
+  "by_severity": {
+   "warning": 1,
+   "error": 1
+  },
+  "by_source": {
+   "check_ep_paste": 2
+  }
+ },
+ "violations": [
+  {
+   "check": "check_ep_paste",
+   "severity": "warning",
+   "pos": [
+    176.0,
+    153.5
+   ],
+   "layer": "F.Paste",
+   "net": null,
+   "refs": [
+    "U2"
+   ],
+   "msg": "U2 pad 9 (exposed, 5.24 mm2): paste covers 100% of it (over 90%): the part floats on the pad and its leads may open or bridge - split it into windows of 50-80 %",
+   "source": "check_ep_paste",
+   "items": [
+    {
+     "msg": "U2 pad 9 (exposed, 5.24 mm2): paste covers 100% of it (over 90%): the part floats on the pad and its leads may open or bridge - split it into windows of 50-80 %",
+     "pos": [
+      176.0,
+      153.5
+     ]
+    }
+   ],
+   "kind": "ep_paste_high",
+   "pad": "9",
+   "coverage": 1.0
+  },
+  {
+   "check": "check_ep_paste",
+   "severity": "error",
+   "pos": [
+    176.0,
+    153.5
+   ],
+   "layer": "F.Paste",
+   "net": "GND",
+   "refs": [
+    "U2"
+   ],
+   "msg": "a 0.30 mm via hole lies under the paste of U2 pad 9: the solder runs down the barrel and the joint voids. Move the paste windows off the via (window-pane apertures between the vias), or fill and cap it",
+   "source": "check_ep_paste",
+   "items": [
+    {
+     "msg": "a 0.30 mm via hole lies under the paste of U2 pad 9: the solder runs down the barrel and the joint voids. Move the paste windows off the via (window-pane apertures between the vias), or fill and cap it",
+     "pos": [
+      176.0,
+      153.5
+     ]
+    }
+   ],
+   "kind": "paste_on_via",
+   "side": "F",
+   "pads": [
+    "U2:9"
+   ]
+  }
+ ],
+ "exposed_pads": [
+  {
+   "ref": "U2",
+   "pad": "9",
+   "side": "F",
+   "pad_mm2": 5.244,
+   "paste_mm2": 5.244,
+   "coverage": 1.0,
+   "apertures": 1,
+   "graphic_apertures": 0,
+   "vias_in_pad": 1
+  }
+ ],
+ "vias_under_paste": 1,
+ "vias_in_paste": [],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T07:19:47+00:00",
+ "input": "kicad/controller.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:96a54585ea8123d3d4c0fcec52e85e29e2d9881ab1a6ddf1cd34df36178d0198"
+}

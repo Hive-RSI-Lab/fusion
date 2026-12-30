@@ -1,0 +1,114 @@
+{
+ "bounds": [
+  {
+   "measure": "hi_err_uv",
+   "min": -500,
+   "max": 0,
+   "severity": "error",
+   "msg": "COIL_HI trip minus 10 mV, uV of coil: requirements.md line 70 trip by 10 mV (never late, max 0); min -500 keeps the trip above 9.5 mV, three times the 3 mV L*dI/dt of a 20 A/s ramp (DESIGN.md), so a normal ramp never trips (log/P4 retune: REF_THR 3.470 V, 0.1 % dividers, worst case about -460 uV)"
+  },
+  {
+   "measure": "hi_err_uv",
+   "max": 0,
+   "severity": "warning",
+   "msg": "requirements.md line 70: trip on coil over 10 mV; a positive error trips late"
+  },
+  {
+   "measure": "lo_err_uv",
+   "max": 0,
+   "severity": "warning",
+   "msg": "requirements.md line 70: trip on coil over 10 mV (either sign); a positive error trips late"
+  },
+  {
+   "measure": "lo_err_uv",
+   "min": -500,
+   "max": 0,
+   "severity": "error",
+   "msg": "COIL_LO trip magnitude minus 10 mV, uV of coil: same 9.5-10 mV window as COIL_HI (requirements.md line 70; 3 mV ramp L*dI/dt, DESIGN.md); worst case about -480 uV"
+  },
+  {
+   "measure": "hi_hyst_mv",
+   "min": 0.2,
+   "max": 0.5,
+   "severity": "error",
+   "msg": "COIL_HI hysteresis: ledger safety-hyst-coil 20-50 mV at the comparator = 0.2-0.5 mV of coil at G100"
+  },
+  {
+   "measure": "lo_hyst_mv",
+   "min": 0.2,
+   "max": 0.5,
+   "severity": "error",
+   "msg": "COIL_LO hysteresis: ledger safety-hyst-coil 20-50 mV at the comparator = 0.2-0.5 mV of coil at G100"
+  },
+  {
+   "measure": "ripple_gap_ms",
+   "min": 0.1,
+   "severity": "error",
+   "msg": "one clean trip per crossing with 5 mV pk 100 kHz ripple on INA1_OUT: release must come on the ramp back, not within 0.1 ms (the ramp takes about 0.2 ms from trip to release) (ledger safety-hyst-coil: hysteresis exists to stop chatter)"
+  },
+  {
+   "measure": "rd_gap_ms",
+   "min": 0.1,
+   "severity": "error",
+   "msg": "TRIP_RD_N after U510 sees the same single edge with ripple (ledger safety-trip-bus-schmitt)"
+  },
+  {
+   "measure": "next_fall_ms",
+   "min": 7.499,
+   "severity": "error",
+   "msg": "no extra CMP_COIL fall between the ripple pass and the 7.5 ms step (chatter check)"
+  },
+  {
+   "measure": "rd_next_fall_ms",
+   "min": 7.499,
+   "severity": "error",
+   "msg": "no extra TRIP_RD_N fall between the ripple pass and the 7.5 ms step (chatter check)"
+  },
+  {
+   "measure": "rd_delay_us",
+   "max": 1000,
+   "severity": "error",
+   "msg": "trip delay INA1_OUT step to TRIP_RD_N low: ledger safety-loop-rc says a trip must still come within 1 ms"
+  },
+  {
+   "measure": "rd_delay_us",
+   "max": 10,
+   "severity": "warning",
+   "msg": "comparator plus bus path should add well under 10 us so the INA333 dominates (agent target, no requirement)"
+  },
+  {
+   "measure": "bus_low_v",
+   "max": 0.6,
+   "severity": "error",
+   "msg": "TRIP_BUS low through D501 must sit under 74LVC2G14 VT- min 0.60 V at VCC 3.0 V (Nexperia 74LVC2G14 table 8; ledger safety-trip-bus-schmitt)"
+  },
+  {
+   "measure": "bus_idle_v",
+   "min": 2.2,
+   "severity": "error",
+   "msg": "idle TRIP_BUS must sit above 74LVC2G14 VT+ max 2.20 V (Nexperia table 8)"
+  }
+ ],
+ "tolerance": {
+  "analysis": "wca",
+  "vary": [
+   "R501",
+   "R502",
+   "R503",
+   "R504",
+   "R505",
+   "R506",
+   "R507",
+   "R508",
+   "R509",
+   "R542",
+   "vref",
+   "gina",
+   "vosa_k",
+   "vosb_k",
+   "vha_k",
+   "vhb_k",
+   "vos5_k"
+  ]
+ }
+}

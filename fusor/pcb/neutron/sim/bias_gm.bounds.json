@@ -1,0 +1,41 @@
+[
+ {
+  "measure": "gm_mean",
+  "min": 441.0,
+  "max": 459.0,
+  "severity": "error",
+  "msg": "GMRAW regulated to 450 V +-2 %"
+ },
+ {
+  "measure": "gm_drift",
+  "min": -2.25,
+  "max": 2.25,
+  "severity": "error",
+  "msg": "loop settled: < 0.5 % drift over 10 ms"
+ },
+ {
+  "measure": "gmf_pp",
+  "max": 1.0,
+  "severity": "error",
+  "msg": "GM supply ripple after the 1M / 2.2n filter < 1 V p-p"
+ },
+ {
+  "measure": "gmp_pp",
+  "max": 0.2,
+  "severity": "error",
+  "msg": "ripple coupled into GMP well under the 0.37 V threshold margin"
+ },
+ {
+  "measure": "vb_max",
+  "max": 310.0,
+  "severity": "error",
+  "msg": "boost 2 stays below its 316 V OVP"
+ },
+ {
+  "measure": "comp_mean",
+  "min": 1.45,
+  "max": 4.0,
+  "severity": "error",
+  "msg": "COMP held in the linear range by EA2"
+ }
+]

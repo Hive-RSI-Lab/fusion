@@ -1,0 +1,68 @@
+id: usb-constraints-emission
+classes: [constraints-emission]
+applies:
+  topologies: []
+  packages: []
+  interfaces: [usb]
+  parts: []
+rule:
+  enforced_by: null
+  diff_pairs: "one entry for D+/D-: impedance_ohm 90 (81-99 accepted), max_skew_mm (TI table 1.27, board 2), via count capped and equal per leg, no stubs, no test points"
+  high_speed: "D+ and D- marked high_speed / route_critical so the router keeps them on L1 over the L2 GND plane"
+  placement_connector_group: "J101, the ESD array and its 100 nF VBUS cap as one group anchored on the receptacle"
+  placement_module_group: "series R footprints (and NC caps to GND) as one group anchored on the module USB pins"
+  keepouts: "spacing to periodic/switching nets (50 mil) and to other signals (30 mil); USB kept away from the antenna end"
+  bom: "series R (22/33 ohm start) and NC caps are schematic content, in the BOM, before placement"
+prose: >-
+  What a USB device interface must hand the pipeline. (1) A diff_pairs entry for D+/D- with
+  impedance 90 ohm +/-10% (Espressif printed p30; TI Table A-1 p16 81-99 ohm), a skew limit,
+  equal via count, 0 stubs, 0 test points (TI p16, p12). TI's within-pair skew is 50 mil
+  (1.27 mm); this board's constraint is 2 mm. Emit the tighter number when routing allows;
+  otherwise the full-speed timing argument in usb-fs-pair-90ohm-symmetric-no-stubs applies.
+  (2) high_speed / route_critical on both nets, so the router holds them over the continuous
+  GND reference (Espressif printed p30). (3) Two placement groups the annealer will not find:
+  the connector group (receptacle plus ESD array plus its VBUS 100 nF), because ST and TI
+  both say ESD goes as close as possible to the connector (USBLC6-2 p6, SPRAAR7J p15); and
+  the module group (series resistors and reserved caps to ground) anchored on GPIO19/GPIO20,
+  because Espressif places them close to the chip (printed p19). (4) Keepouts: 50 mil from
+  periodic/switching nets and 30 mil from other signals (TI p16), and the USB port away from
+  the antenna (Espressif printed p28). (5) The series R and NC caps are schematic and BOM
+  lines, reserved before layout.
+sources:
+  - file: research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf
+    page: 33
+    section: "Sec 1.4.8 USB (printed p30)"
+    note: >-
+      Read: R/C footprints near the chip; differential pair, parallel, equal length, 90 ohm
+      +/-10%; few vias with ground return vias; continuous ground reference; ground copper
+      around the traces.
+  - file: research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf
+    page: 22
+    section: "Sec 1.3.13 USB, Fig 10 (printed p19)"
+    note: >-
+      Read: GPIO19/GPIO20 are D-/D+; reserve series resistors (22/33 ohm initial) and
+      capacitors to ground (unpopulated) close to the chip.
+  - file: research/sources/esp-hardware-design-guidelines-en-master-esp32s3.pdf
+    page: 31
+    section: "End of Sec 1.4.4 (printed p28)"
+    note: >-
+      Read: USB port and lines as far away from the antenna as possible.
+  - file: research/sources/spraar7j.pdf
+    page: 16
+    section: "Appendix A, Table A-1"
+    note: >-
+      Read the USB2.0 rows: 81/90/99 ohm, skew 50 mil max, 0 stubs, max 4 vias, 0 test points,
+      50 mil to clock/periodic signals, 30 mil to other signals.
+  - file: research/sources/usblc6-2.pdf
+    page: 6
+    section: "Sec 2.3, note"
+    note: >-
+      Read the note: put the protection device as close as possible to the disturbance
+      source, generally the connector.
+status: active
+origin: "research:interface-usb-1"
+level: principle
+envelope: null
+maturity: verified
+generalizes: []
+verification: {by: "second-reader", date: "2026-12-14", note: "Each emitted item traces to a read page: Espressif pdf p33 (90 ohm +/-10%, R/C near chip, continuous GND ref, ground copper), pdf p22 Fig 10 (GPIO19/20, 22/33 ohm series, NC caps near chip), pdf p31 (USB far from antenna); TI p16 Table A-1 (81-99 ohm, 50 mil = 1.27 mm skew, 0 stubs, 4 vias, 0 test points, 50/30 mil spacing), TI p12/p15 in ledger agree; ST p6 note (protection close to connector). Board 2 mm skew flagged as looser than TI, not claimed from source."}

@@ -1,0 +1,37 @@
+* neutron: anode ripple bound by AC analysis (review S6).
+* covers: R28, R29, C29, C30, R30, R31, C31, U5
+* The transient bias benches cannot resolve microvolts on a 2 kV node
+* (reltol 1e-4), so the ripple is bounded here by small-signal AC: a 10 V
+* amplitude source on HVRAW (the bias benches bound HVRAW ripple at < 10 V p-p,
+* so this is at least 2 x the worst case) at the 52 kHz switching frequency and
+* its harmonics.  Chain: 10M/1n, 10M/1n (3 kV), 2 x 100M to ANODE (100 pF tube
+* and cable), C31 3.3 nF into the CSA virtual ground through R32 2.2k, CSA
+* feedback 10 pF || 100M (ideal integrator: an opamp with A0 1e5).
+* Each HV resistor carries 0.25 pF of end-to-end parasitic capacitance (2512
+* typical, not measured: UNVERIFIED), which is what limits the attenuation.
+* Board-level coupling (SW1 to CPL through stray capacitance) is not modelled.
+.options rshunt=1e14
+VR nhvraw 0 DC 0 AC 10
+RF1 nhvraw nhvf1 10Meg
+CP1 nhvraw nhvf1 0.25p
+CF1 nhvf1 0 1n
+RF2 nhvf1 nhvf2 10Meg
+CP2 nhvf1 nhvf2 0.25p
+CF2 nhvf2 0 1n
+RL1 nhvf2 nhvl 100Meg
+CPL1 nhvf2 nhvl 0.25p
+RL2 nhvl nanode 100Meg
+CPL2 nhvl nanode 0.25p
+CTUBE nanode 0 100p
+CCPL nanode ncpl 3.3n
+RIN ncpl ncsa 2.2k
+EOA ncsaout 0 0 ncsa 1e5
+CF ncsaout ncsa 10p
+RF ncsaout ncsa 100Meg
+.ac lin 3 52k 156k
+.measure ac anode_52k FIND vm(nanode) AT=52k
+.measure ac csa_52k FIND vm(ncsaout) AT=52k
+.measure ac hvf2_52k FIND vm(nhvf2) AT=52k
+.measure ac anode_156k FIND vm(nanode) AT=156k
+.measure ac csa_156k FIND vm(ncsaout) AT=156k
+.end

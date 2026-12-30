@@ -1,0 +1,51 @@
+id: boost-no-disconnect-inrush
+classes: [inrush]
+applies:
+  topologies: [boost]
+  packages: []
+  interfaces: []
+  parts: []
+rule:
+  enforced_by: null
+  dc_path: VIN -> L -> rectifier -> VOUT, always present
+  softstart_limits: switching current only, not the attach surge into C_OUT
+  shutdown_vout: about VIN minus one diode drop, not 0 V
+  disconnect_if_needed: external series switch (PNP / PMOS) after the rectifier
+prose: >
+  A non-synchronous boost has no off state between input and output. With
+  the part disabled (EN = GND) the input is bypassed through the inductor
+  and rectifier to the output; the topology provides neither output
+  disconnect nor output short-circuit protection (AN2085 p6). The TPS61085
+  block diagram shows the same path: VIN -> external L -> SW -> external
+  Schottky -> VS, with no switch in series (p7). Consequences: (1) at
+  attach, C_OUT (and everything on VOUT) charges from the source through L
+  and D before the IC switches, so the source sees C_IN + C_OUT and the
+  load as its inrush; (2) soft-start does not help - it ramps the peak
+  inductor current limit from 0 A to full via the SS cap (10 uA into C_SS,
+  100 nF usually enough, TPS61085 p8), which limits switching current only;
+  (3) a short on VOUT is a short on the source through L and D. When the
+  source has an attach/inrush limit (a USB port) or the load must be dead in
+  shutdown, add a series disconnect after the rectifier: TI shows a PNP
+  (BC857C) load switch after the Schottky with Riso 10 k and Ciso 1 uF
+  (p16 Fig 17), Microchip a PNP in the output path (AN2085 p6 Fig 6, at a
+  small efficiency cost). Size C_OUT with the source's attach rule in view, not
+  only ripple.
+sources:
+  - {file: research/sources/00002085a.pdf, page: 6, note: "Drawbacks: no output disconnect or output short-circuit protection; in shutdown (EN = GND) input is bypassed through inductor and rectifier diode to the output; Fig 6 MCP1661/3 boost with PNP output disconnect, slight efficiency decrease"}
+  - {file: research/sources/tps61085.pdf, page: 7, note: "Functional block diagram: VIN -> external inductor -> SW -> external Schottky -> VS output, no series switch between input and output"}
+  - {file: research/sources/tps61085.pdf, page: 8, note: "Soft-start: CSS charged with 10 uA, SS ramp raises the peak inductor current limit from 0 A to full; 100 nF usually sufficient; EN low discharges CSS"}
+  - {file: research/sources/tps61085.pdf, page: 16, note: "Fig 17 Typical Application With External Load Disconnect Switch: BC857C PNP after the Schottky, Riso 10k, Ciso 1 uF, 12 V / 300 mA"}
+status: active
+origin: research:block-boost-1
+level: topology
+envelope:
+  rectifier_kind: {in: [diode]}
+envelope_note: >
+  Bounded by the rectifier: the always-on DC path is the diode's forward
+  path from VIN to VOUT. Synchronous boosts often switch the rectifier FET
+  body or add a true disconnect, which removes the path; that is part-level
+  and outside these sources. It matters most where the source enforces an
+  attach limit (USB), but the mechanism itself holds for every diode boost.
+maturity: verified
+generalizes: []
+verification: {by: "second-reader", date: "2026-12-14", note: "AN2085 p6: topology gives no output disconnect or short-circuit protection; with EN=GND input is bypassed through inductor and rectifier to output; Fig 6 PNP after D, slight efficiency drawback. TPS61085 p7 block diagram VIN-L-SW-Schottky-VS with no series switch; p8 SS 10 uA, 0.3-0.8 V ramps peak inductor current limit 0 A to full, 100 nF, EN low discharges CSS; p16 Fig 17 BC857C after PMEG2010AEH, RISO 10k, CISO 1uF/25V, 12 V/300 mA. Attach-surge consequence follows from the p6 DC path; envelope bounded to diode rectifier. Matches."}

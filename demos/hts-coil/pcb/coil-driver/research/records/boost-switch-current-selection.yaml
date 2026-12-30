@@ -1,0 +1,56 @@
+id: boost-switch-current-selection
+classes: [selection]
+applies:
+  topologies: [boost]
+  packages: []
+  interfaces: []
+  parts: []
+rule:
+  enforced_by: null
+  duty: D = 1 - VIN_min * eta / VOUT
+  ripple: dIL = VIN_min * D / (fs * L)
+  iout_max: (ILIM_min - dIL/2) * (1 - D) must exceed the load
+  isw_peak: dIL/2 + IOUT_max / (1 - D)
+  inductor_isat: above ISW_peak with margin, or above ILIM_max to survive the limit
+  evaluate_at: minimum VIN
+prose: >
+  A boost IC is chosen by its switch current limit, not by its output
+  rating. Compute at MINIMUM input voltage, where duty and switch current
+  are highest: D = 1 - VIN_min*eta/VOUT (eta taken near 80% as a worst-case
+  estimate; SLVA372D's p2 example uses 80%; the
+  TPS61085 example on p10 uses 90%), dIL = VIN_min*D/(fs*L), and the deliverable output current is
+  IOUT_max = (ILIM_min - dIL/2)*(1-D); if that is below the load, pick a
+  part with a higher limit (SLVA372D p2-3; TPS61085 p10 eqs 1-4). The peak
+  current that the inductor, switch and rectifier must all carry is
+  ISW_peak = dIL/2 + IOUT/(1-D). The inductor's saturation rating must
+  exceed ISW_peak with margin; the conservative choice is to rate it above
+  the IC's MAXIMUM current limit (3.2 A for TPS61085) so a fault or
+  start-up at the limit does not saturate it (TPS61085 p10). Higher L means
+  lower ripple and more available output current, within the datasheet's
+  recommended L range (SLVA372D p4; TPS61085 p10 gives 3-6 uH at 1.2 MHz, AN2085 p4 Table 5
+  gives 4.7 uH below 15 V out, 10 uH above). The equations are continuous-
+  conduction equations (AN2085 p3). The ratio VOUT/VIN_min multiplies the
+  load current seen by the switch: a 0.4 A load at 12 V from 4.5 V is
+  already above 1.2 A peak, so a "1 A" boost is not a 1 A-output part.
+sources:
+  - {file: research/sources/slva372d.pdf, page: 2, note: "Eq 1 duty cycle D = 1 - VIN(min)*eta/VOUT, computed at minimum input voltage because that gives the maximum switch current; eq 2 inductor ripple current"}
+  - {file: research/sources/slva372d.pdf, page: 3, note: "Eq 3 IMAXOUT = (ILIM(min) - dIL/2)(1-D), pick a higher-limit IC if too low; eq 4 ISW(max) = dIL/2 + IOUT(max)/(1-D) is the peak current inductor, switch and diode must withstand"}
+  - {file: research/sources/slva372d.pdf, page: 4, note: "Inductor selection: within datasheet range, higher L gives more output current, inductor current rating must exceed ISW(max); eqs 5-6 for L and dIL estimate"}
+  - {file: research/sources/tps61085.pdf, page: 10, note: "Design procedure eqs 1-4 at minimum VIN; inductor saturation above peak switch current, or conservatively above max switch current limit 3.2 A; 3-6 uH at 1.2 MHz, ripple under 35%"}
+  - {file: research/sources/tps61085.pdf, page: 4, note: "Electrical characteristics: switch current limit ILIM 2.0 A min / 2.6 typ / 3.2 max; fs 1.2 MHz option; rDS(on) 0.13-0.20 ohm at 5 V"}
+  - {file: research/sources/00002085a.pdf, page: 3, note: "Equations 1-5 (input current, duty, ripple, inductor peak, output ripple) stated to apply only in continuous conduction mode"}
+  - {file: research/sources/00002085a.pdf, page: 4, note: "Table 5 external components: 4.7 uH recommended for VOUT under 15 V, 10 uH above; 12 V row RTOP 1050k RBOT 120k"}
+status: active
+origin: research:block-boost-1
+level: topology
+envelope:
+  integration_kind: {in: [integrated-fet]}
+envelope_note: >
+  Bounded by integration: the rule selects the IC by its internal switch
+  current limit ILIM(min). With an external FET the limit is set by a sense
+  resistor the designer chooses, and the selection becomes FET and sense
+  sizing. The equations hold across VIN/VOUT/IOUT in CCM, so no numeric
+  dim bounds them; the ratio VOUT/VIN_min is what scales the peak current.
+maturity: verified
+generalizes: []
+verification: {by: "second-reader", date: "2026-12-14", note: "Re-read SLVA372D p2 (eq 1 D=1-VINmin*eta/VOUT at min VIN, 80% worst-case eta example; eq 2 ripple), p3 (eq 3 IMAXOUT=(ILIM(min)-dIL/2)(1-D), higher-limit IC if short; eq 4 ISW(max) peak for inductor/switch/diode), p4 (inductor in datasheet range, higher L more current, rating above eq 4; eqs 5-6). TPS61085 p10 eqs 1-4 at min VIN with 90% eta, Isat above peak with margin or above 3.2 A max limit, 3-6 uH at 1.2 MHz, ripple <35%; p4 ILIM 2.0/2.6/3.2 A, fs 1.2 MHz, rDS(on) 0.13-0.20 at 5 V. AN2085 p3 eqs 1-5 CCM only; p4 Table 5 4.7 uH <15 V, 10 uH >15 V, 12 V row 1050k/120k. Equation numbers and efficiency attributions now match the pages."}

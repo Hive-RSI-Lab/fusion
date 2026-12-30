@@ -1,0 +1,835 @@
+schema: eng-ledger/1
+subject: coil-driver/safety
+entries:
+- id: safety-ref-x1p4
+  req: U505A makes REF_THR_3V5 = 1.388 x REF_2V5 = 3.470 V (window high and the
+    OC divider source; 0.1 % thin-film gain pair); OPA2333 on +5V_A (4.825 V kept as the
+    floor; TPS70950 is 4.89 V min = 5.0 V -1 % less 10 mV line and 50 mV load
+    regulation, TI SBVS186G p.6) must swing it with room
+  calc: opamp
+  args:
+    rf: '@R501'
+    rg: '@R502'
+    gbw: 350k
+    vin_pk: 2.5
+    vout_swing: 4.75
+  sets:
+    R501: 3.92k
+    R502: 10.1k
+  limits:
+  - key: gain
+    min: 1.383
+    why: window high sits 0.97 V above the 2.5 V INA mid-scale so that, with the
+      TLV7022 offset and hysteresis, COIL_HI trips at 9.5-10 mV of coil (u501 deck)
+  - key: gain
+    max: 1.393
+    why: COIL_HI must trip at or under the 10 mV coil rule (requirements.md line
+      70); window high and the OC thresholds scale with this gain
+  - key: swing_headroom_v
+    min: 0.5
+    why: OPA2333 output swings to 50-70 mV of V+; keep it far from the rail
+  decision: accept
+  result:
+    gain: 1.38812
+    noise_gain: 1.38812
+    bw_hz: 252140.0
+    vout_pk_v: 3.4703
+    swing_headroom_v: 1.2797
+  margin:
+    gain: 0.0035
+    swing_headroom_v: 1.5594
+- id: safety-win-low
+  req: COIL_LO threshold REF_WIN_LO = 1.549 V (0.95 V under the 2.5 V INA1_OUT mid-scale)
+    from REF_THR_3V5; the comparator offset and hysteresis put the trip at -9.5
+    to -10 mV of coil (u501 deck)
+  calc: divider
+  args:
+    vin: 3.4703
+    r_top: '@R507'
+    r_bot: '@R508'
+    r_tol: 0.001
+  sets:
+    R507: 12.4k
+    R508: 10k
+  limits:
+  - key: vout_min_v
+    min: 1.54
+    why: a lower threshold moves the COIL_LO trip past the -10 mV coil rule
+  - key: vout_max_v
+    max: 1.56
+    why: a higher threshold trips under -9.5 mV, inside the 3 mV L dI/dt margin
+      at the 20 A/s ramp cap
+  decision: accept
+  result:
+    vout_v: 1.54924
+    vout_min_v: 1.54753
+    vout_max_v: 1.55096
+    i_a: 0.000154924
+    r_thevenin_ohm: 5535.71
+  margin:
+    vout_min_v: 0.0049
+    vout_max_v: 0.0058
+- id: safety-oc1-threshold
+  req: OC1 threshold REF_OC1 = 2.880 V on the x40 OC1_AMP output = 72 mV at the
+    shunt (48 A per channel trip)
+  calc: divider
+  args:
+    vin: 3.4703
+    r_top: '@R512'
+    r_bot: '@R513'
+    r_tol: 0.001
+  sets:
+    R512: 2.05k
+    R513: 10k
+  limits:
+  - key: vout_min_v
+    min: 2.84
+    why: 71 mV at the shunt; tighter trips on normal 47 A running
+  - key: vout_max_v
+    max: 2.92
+    why: 73 mV at the shunt; the 48 A trip must not drift up
+  decision: accept
+  result:
+    vout_v: 2.87992
+    vout_min_v: 2.87894
+    vout_max_v: 2.8809
+    i_a: 0.000287992
+    r_thevenin_ohm: 1701.24
+  margin:
+    vout_min_v: 0.0137
+    vout_max_v: 0.0134
+- id: safety-oc2-threshold
+  req: OC2 threshold REF_OC2 = 2.880 V on OC2_AMP, its own divider (no cross-coupling
+    with OC1)
+  calc: divider
+  args:
+    vin: 3.4703
+    r_top: '@R516'
+    r_bot: '@R517'
+    r_tol: 0.001
+  sets:
+    R516: 2.05k
+    R517: 10k
+  limits:
+  - key: vout_min_v
+    min: 2.84
+    why: 71 mV at the shunt; tighter trips on normal 47 A running
+  - key: vout_max_v
+    max: 2.92
+    why: 73 mV at the shunt; the 48 A trip must not drift up
+  decision: accept
+  result:
+    vout_v: 2.87992
+    vout_min_v: 2.87894
+    vout_max_v: 2.8809
+    i_a: 0.000287992
+    r_thevenin_ohm: 1701.24
+  margin:
+    vout_min_v: 0.0137
+    vout_max_v: 0.0134
+- id: safety-ntc-bias
+  req: 'Heatsink NTC 10k B3950 low side, R528 bias from the REF_2V5 buffer: readable
+    on the ESP ADC from the 10 C minimum ambient to 100 C'
+  calc: ntc
+  args:
+    r25: 10k
+    beta: 3950
+    rbias: '@R528'
+    vref: 2.5
+    t_lo: 10
+    t_hi: 100
+    bits: 12
+  sets:
+    R528: 3.3k
+  limits:
+  - key: counts_per_c_min
+    min: 10
+    why: 1 C resolution with margin for ADC noise on the 12-bit ESP ADC
+  - key: v_lo_v
+    max: 2.2
+    why: at 10 C the node must stay well under the 2.344 V NTC-open threshold
+  decision: accept
+  result:
+    r_lo_ohm: 20174.6
+    r_hi_ohm: 697.52
+    v_lo_v: 2.14856
+    v_25_v: 1.8797
+    v_hi_v: 0.43622
+    slope_lo_v_per_c: 0.0148808
+    slope_hi_v_per_c: 0.0102157
+    rbias_best_ohm: 2978.44
+    i_max_a: 0.000625388
+    counts_per_c_min: 16.7374
+  margin:
+    counts_per_c_min: 0.6737
+    v_lo_v: 0.0234
+- id: safety-ntc-80c
+  req: The NTC node at 80 C must sit on the OT threshold (trip at heatsink > 80
+    C)
+  calc: ntc
+  args:
+    r25: 10k
+    beta: 3950
+    rbias: '@R528'
+    vref: 2.5
+    t_lo: 80
+    t_hi: 80
+  sets:
+    R528: 3.3k
+  limits:
+  - key: v_hi_v
+    min: 0.68
+    why: the 80 C node must sit under the effective OT trip (REF_OT 0.742 V less
+      the 33 mV 10k/1M hysteresis shift = 0.709 V) by at most about 2 C (15.9 mV/C)
+  - key: v_hi_v
+    max: 0.71
+    why: the 80 C node must sit under the effective 0.709 V OT trip, so the heatsink
+      trips at or before 80 C (u503 deck worst case 78.3-79.9 C)
+  decision: accept
+  result:
+    r_lo_ohm: 1270.32
+    r_hi_ohm: 1270.32
+    v_lo_v: 0.694875
+    v_25_v: 1.8797
+    v_hi_v: 0.694875
+    slope_lo_v_per_c: 0.0158911
+    slope_hi_v_per_c: 0.0158911
+    rbias_best_ohm: 1270.32
+    i_max_a: 0.000547008
+  margin:
+    v_hi_v: 0.0213
+- id: safety-ot-threshold
+  req: 'OT threshold REF_OT = 0.742 V from the REF_2V5 buffer (0.1 % pair): CMP_OT
+    goes low when the NTC node falls under it less the 33 mV hysteresis shift, at
+    78.3-79.9 C worst case (u503 deck), so the heatsink never passes 80 C'
+  calc: divider
+  args:
+    vin: 2.5
+    r_top: '@R521'
+    r_bot: '@R522'
+    r_tol: 0.001
+  sets:
+    R521: 23.7k
+    R522: 10k
+  limits:
+  - key: vout_min_v
+    min: 0.738
+    why: lower trips later; with the TLV7022 offset (+/-0.85 C) the worst case must
+      stay at or under 80 C
+  - key: vout_max_v
+    max: 0.746
+    why: higher trips early, under 78 C, during normal hot running
+  decision: accept
+  result:
+    vout_v: 0.74184
+    vout_min_v: 0.740797
+    vout_max_v: 0.742884
+    i_a: 7.4184e-05
+    r_thevenin_ohm: 7032.64
+  margin:
+    vout_min_v: 0.0038
+    vout_max_v: 0.0042
+- id: safety-ntc-open
+  req: 'NTC-open threshold REF_NOPEN = 2.344 V: an open NTC pulls the node to 2.5
+    V through R528 and trips with 156 mV to spare; the trip sits near -9 C, so the
+    10 C minimum ambient (2.15 V) never trips (u503 deck)'
+  calc: divider
+  args:
+    vin: 2.5
+    r_top: '@R525'
+    r_bot: '@R526'
+    r_tol: 0.01
+  sets:
+    R525: 1k
+    R526: 15k
+  limits:
+  - key: vout_min_v
+    min: 2.3
+    why: above the 2.15 V NTC node at the 10 C minimum ambient by 150 mV, more than
+      the comparator offset and hysteresis
+  - key: vout_max_v
+    max: 2.4
+    why: under the 2.5 V open-NTC node by more than hysteresis and offset (a 2.40
+      V trial missed the trip in a worst-case corner)
+  decision: accept
+  result:
+    vout_v: 2.34375
+    vout_min_v: 2.34079
+    vout_max_v: 2.34665
+    i_a: 0.00015625
+    r_thevenin_ohm: 937.5
+  margin:
+    vout_min_v: 0.0177
+    vout_max_v: 0.0222
+- id: safety-sw-sense-div
+  req: 'SW_SENSE: Q3G (0 or about 12 V gate drive) through R530/R531 into U504A;
+    the comparator input stays inside the 0-5 V common-mode range'
+  calc: divider
+  args:
+    vin: 12.6
+    r_top: '@R530'
+    r_bot: '@R531'
+    r_tol: 0.01
+  sets:
+    R530: 30k
+    R531: 10k
+  limits:
+  - key: vout_max_v
+    max: 4.8
+    why: TLV7022 input range is VEE to VCC (+5V_A, 4.825 V min)
+  - key: vout_min_v
+    min: 2.0
+    why: well above the 1.25 V threshold when Q3G is driven
+  decision: accept
+  result:
+    vout_v: 3.15
+    vout_min_v: 3.10299
+    vout_max_v: 3.19749
+    i_a: 0.000315
+    r_thevenin_ohm: 7500.0
+  margin:
+    vout_max_v: 0.3339
+    vout_min_v: 0.5515
+- id: safety-sw-sense-thr
+  req: SW_SENSE threshold REF_1V25 = 1.25 V from the REF_2V5 buffer (Q3G at 5 V)
+  calc: divider
+  args:
+    vin: 2.5
+    r_top: '@R534'
+    r_bot: '@R535'
+    r_tol: 0.01
+  sets:
+    R534: 10k
+    R535: 10k
+  limits:
+  - key: vout_min_v
+    min: 1.2
+    why: Q3G must be above about 4.8 V before SW_SENSE reports on
+  - key: vout_max_v
+    max: 1.3
+    why: a 12 V gate drive must clear the threshold by a wide margin
+  decision: accept
+  result:
+    vout_v: 1.25
+    vout_min_v: 1.2375
+    vout_max_v: 1.2625
+    i_a: 0.000125
+    r_thevenin_ohm: 5000.0
+  margin:
+    vout_min_v: 0.0313
+    vout_max_v: 0.0288
+- id: safety-sp-zero
+  req: 'SP_ZERO threshold REF_SPZ = 44.2 mV: D of the latch is high only while DAC_VOUT
+    (the DAC pin, before R403 and the clamp) is under it, so RESET arms only with
+    the setpoint at zero. R540 raised from 1k (24.75 mV) to 1.8k after the P4 schematic
+    re-review W1: the MCP4725 code-0 output can be 24.75 mV (offset 0.75 % FSR max at
+    3.3 V, parts/C144198.json)'
+  calc: divider
+  args:
+    vin: 2.5
+    r_top: '@R539'
+    r_bot: '@R540'
+    r_tol: 0.01
+  sets:
+    R539: 100k
+    R540: 1.8k
+  limits:
+  - key: vout_min_v
+    min: 0.0328
+    why: must stay above the TLV7022 offset (8 mV max) plus the MCP4725 worst zero-code
+      output 24.75 mV, so a worst-case DAC at code 0 still asserts SP_ZERO
+  - key: vout_max_v
+    max: 0.05
+    why: 50 mV DAC = 0.72 A per channel (47.6 A at 3.3 V, DESIGN.md), a coil at rest;
+      firmware writes DAC 0 before RESET, so the threshold only has to exclude a live
+      setpoint
+  decision: accept
+  result:
+    vout_v: 0.0442043
+    vout_min_v: 0.0433442
+    vout_max_v: 0.0450812
+    i_a: 2.4558e-05
+    r_thevenin_ohm: 1768.17
+  margin:
+    vout_min_v: 0.3215
+    vout_max_v: 0.0984
+- id: safety-hyst-coil
+  req: 'Hysteresis COIL_HI/COIL_LO: 10k series into + and 1M from the output, 3.3
+    V output swing: about 33 mV at the comparator'
+  calc: divider
+  args:
+    vin: 3.3
+    r_top: '@R504'
+    r_bot: '@R503'
+  sets:
+    R503: 10k
+    R504: 1M
+  limits:
+  - key: vout_v
+    min: 0.02
+    why: noise on INA1_OUT must not chatter the output
+  - key: vout_v
+    max: 0.05
+    why: a coil trip must release within 0.5 mV of coil voltage
+  decision: accept
+  result:
+    vout_v: 0.0326733
+    vout_min_v: 0.0326733
+    vout_max_v: 0.0326733
+    i_a: 3.26733e-06
+    r_thevenin_ohm: 9900.99
+  margin:
+    vout_v: 0.3465
+- id: safety-hyst-coil-lo
+  req: Hysteresis COIL_LO, same network as COIL_HI
+  calc: divider
+  args:
+    vin: 3.3
+    r_top: '@R506'
+    r_bot: '@R505'
+  sets:
+    R505: 10k
+    R506: 1M
+  limits:
+  - key: vout_v
+    min: 0.02
+    why: noise on INA1_OUT must not chatter the output
+  - key: vout_v
+    max: 0.05
+    why: a coil trip must release within 0.5 mV of coil voltage
+  decision: accept
+  result:
+    vout_v: 0.0326733
+    vout_min_v: 0.0326733
+    vout_max_v: 0.0326733
+    i_a: 3.26733e-06
+    r_thevenin_ohm: 9900.99
+  margin:
+    vout_v: 0.3465
+- id: safety-hyst-oc1
+  req: 'Hysteresis OC1: 10k series (plus the 1.8k divider source) and 1M: about
+    38 mV = 0.95 mV at the shunt'
+  calc: divider
+  args:
+    vin: 3.3
+    r_top: '@R511'
+    r_bot: '@R510'
+  sets:
+    R510: 10k
+    R511: 1M
+  limits:
+  - key: vout_v
+    min: 0.02
+    why: shunt-amp noise must not chatter CMP_OC
+  - key: vout_v
+    max: 0.06
+    why: about 1.5 A of release band at most
+  decision: accept
+  result:
+    vout_v: 0.0326733
+    vout_min_v: 0.0326733
+    vout_max_v: 0.0326733
+    i_a: 3.26733e-06
+    r_thevenin_ohm: 9900.99
+  margin:
+    vout_v: 0.4554
+- id: safety-hyst-oc2
+  req: Hysteresis OC2, same network as OC1
+  calc: divider
+  args:
+    vin: 3.3
+    r_top: '@R515'
+    r_bot: '@R514'
+  sets:
+    R514: 10k
+    R515: 1M
+  limits:
+  - key: vout_v
+    min: 0.02
+    why: shunt-amp noise must not chatter CMP_OC
+  - key: vout_v
+    max: 0.06
+    why: about 1.5 A of release band at most
+  decision: accept
+  result:
+    vout_v: 0.0326733
+    vout_min_v: 0.0326733
+    vout_max_v: 0.0326733
+    i_a: 3.26733e-06
+    r_thevenin_ohm: 9900.99
+  margin:
+    vout_v: 0.4554
+- id: safety-hyst-ot
+  req: 'Hysteresis OT: 10k from the NTC node (about 0.9 k source at 80 C) and 1M:
+    about 36 mV = 2.3 C'
+  calc: divider
+  args:
+    vin: 3.3
+    r_top: '@R520'
+    r_bot: '@R519'
+  sets:
+    R519: 10k
+    R520: 1M
+  limits:
+  - key: vout_v
+    min: 0.015
+    why: at least 1 C of band so the fan noise does not chatter CMP_OT
+  - key: vout_v
+    max: 0.06
+    why: under 4 C of release band
+  decision: accept
+  result:
+    vout_v: 0.0326733
+    vout_min_v: 0.0326733
+    vout_max_v: 0.0326733
+    i_a: 3.26733e-06
+    r_thevenin_ohm: 9900.99
+  margin:
+    vout_v: 0.4554
+- id: safety-hyst-nopen
+  req: Hysteresis NTC_OPEN, 10k series from REF_NOPEN and 1M
+  calc: divider
+  args:
+    vin: 3.3
+    r_top: '@R524'
+    r_bot: '@R523'
+  sets:
+    R523: 10k
+    R524: 1M
+  limits:
+  - key: vout_v
+    min: 0.015
+    why: noise on the NTC lead must not chatter CMP_OT
+  - key: vout_v
+    max: 0.06
+    why: keep the band well inside the 2.15-2.5 V gap
+  decision: accept
+  result:
+    vout_v: 0.0326733
+    vout_min_v: 0.0326733
+    vout_max_v: 0.0326733
+    i_a: 3.26733e-06
+    r_thevenin_ohm: 9900.99
+  margin:
+    vout_v: 0.4554
+- id: safety-hyst-sws
+  req: 'Hysteresis SW_SENSE: 10k series (plus the 7.5k divider source) and 1M: about
+    57 mV at the comparator, 0.23 V at Q3G'
+  calc: divider
+  args:
+    vin: 3.3
+    r_top: '@R533'
+    r_bot: '@R532'
+  sets:
+    R532: 10k
+    R533: 1M
+  limits:
+  - key: vout_v
+    min: 0.02
+    why: the gate edge is slow; avoid a burst of SW_SENSE edges
+  - key: vout_v
+    max: 0.08
+    why: keep the band under about 0.3 V of Q3G
+  decision: accept
+  result:
+    vout_v: 0.0326733
+    vout_min_v: 0.0326733
+    vout_max_v: 0.0326733
+    i_a: 3.26733e-06
+    r_thevenin_ohm: 9900.99
+  margin:
+    vout_v: 0.5916
+- id: safety-hyst-spz
+  req: 'Hysteresis SP_ZERO: 1k series (plus the 1 k divider source) and 1M: about
+    6.5 mV, so the band (about 44-51 mV nominal) stays near zero setpoint (10k here
+    would let D stay high far above it)'
+  calc: divider
+  args:
+    vin: 3.3
+    r_top: '@R538'
+    r_bot: '@R537'
+  sets:
+    R537: 1k
+    R538: 1M
+  limits:
+  - key: vout_v
+    min: 0.002
+    why: some band so DAC noise at the threshold does not chatter D
+  - key: vout_v
+    max: 0.01
+    why: D must not stay high far above the 44.2 mV zero threshold
+  decision: accept
+  result:
+    vout_v: 0.0032967
+    vout_min_v: 0.0032967
+    vout_max_v: 0.0032967
+    i_a: 3.2967e-06
+    r_thevenin_ohm: 999.001
+  margin:
+    vout_v: 0.6703
+- id: safety-pullup-cmp
+  req: 'TLV7022 open-drain pull-ups to +3V3 (R509 CMP_COIL, also R518, R527, R536,
+    R541): R >= 650 ohm and VOL low enough for the GPIO and the diode-AND'
+  calc: led_r
+  args:
+    vs: 3.3
+    vf: 0.0
+    i: 0.00033
+    r: '@R509'
+  sets:
+    R509: 10k
+  limits:
+  - key: i_a
+    max: 0.005
+    why: TLV7022 output sink rating needs R >= 650 ohm on a 3.3 V pull-up
+  - key: i_a
+    min: 0.0001
+    why: the edge into the GPIO interrupt stays fast (10k x 20 pF); the latch takes
+      these nets through the U510/U511 Schmitt buffers
+  decision: accept
+  result:
+    r_for_i_ohm: 10000.0
+    i_a: 0.00033
+    p_r_w: 0.001089
+    i_err: 0.0
+  margin:
+    i_a: 2.3
+- id: safety-tps-sense-ok
+  req: 'TPS3106 SENSE from +5V_A through R553/R554 must release /POR_OK at the lowest
+    good +5V_A, taken as 4.825 V (the old LP2985 -3.5 % floor, kept because it is
+    lower than the TPS70950 floor 4.89 V = 5.0 V -1 % less 10 mV line and 50 mV load
+    regulation, TI SBVS186G p.6; -40..85 C, so the extra margin covers 85..125 C). The 75k/10k of blocks.md gives 0.558 V there, under even the 25
+    C release point, so POR_OK could stay low: changed to 100k/15k'
+  calc: divider
+  args:
+    vin: 4.825
+    r_top: '@R553'
+    r_bot: '@R554'
+    r_tol: 0.01
+  sets:
+    R553: 100k
+    R554: 15k
+  limits:
+  - key: vout_min_v
+    min: 0.595
+    why: release needs SENSE above VIT+ = VIT- + VHYS; VIT-(S) 0.58 V max over -40..125
+      C plus VHYS(S) 15 mV typ (no max given) = 0.595 V
+  decision: accept
+  result:
+    vout_v: 0.629348
+    vout_min_v: 0.618483
+    vout_max_v: 0.640375
+    i_a: 4.19565e-05
+    r_thevenin_ohm: 13043.5
+  margin:
+    vout_min_v: 0.0395
+- id: safety-tps-sense-trip
+  req: TPS3106 must hold the latch tripped once +5V_A sags to 3.75 V; REF_THR_3V5
+    (OPA2333 out 3.470 V) and the INA outputs need about 3.6-3.66 V of +5V_A, so
+    the trip comes before the thresholds lose accuracy
+  calc: divider
+  args:
+    vin: 3.75
+    r_top: '@R553'
+    r_bot: '@R554'
+    r_tol: 0.01
+  sets:
+    R553: 100k
+    R554: 15k
+  limits:
+  - key: vout_max_v
+    max: 0.5
+    why: SENSE VIT- min 0.50 V over -40..125 C (0.542 V at 25 C)
+  decision: accept
+  result:
+    vout_v: 0.48913
+    vout_min_v: 0.480686
+    vout_max_v: 0.4977
+    i_a: 3.26087e-05
+    r_thevenin_ohm: 13043.5
+  margin:
+    vout_max_v: 0.0046
+- id: safety-wdog-tw
+  req: 'Watchdog 74LVC1G123 tw = K x Rext x Cext about 50 ms (K about 1.0 at 1 uF):
+    a stopped ESP trips the latch within 50 ms'
+  calc: rc
+  args:
+    r: '@R551'
+    c: '@C513'
+    fraction: 0.632
+  sets:
+    R551: 49.9k
+    C513: 1u
+  limits:
+  - key: tau_s
+    min: 0.03
+    why: firmware kicks every 10 ms; leave room for a 20 ms task stall
+  - key: tau_s
+    max: 0.08
+    why: the brief trips a dead ESP in about 50 ms
+  decision: accept
+  result:
+    tau_s: 0.0499
+    fc_hz: 3.18948
+    t_s: 0.0498836
+  margin:
+    tau_s: 0.3763
+- id: safety-reset-debounce
+  req: 'RESET button 10k/1 uF into the 74LVC2G14 Schmitt: debounce, and at power-up
+    the input crosses VT+ (2.2 V max of 3.3 V, 67 %) inside the 65 ms /POR_OK hold'
+  calc: rc
+  args:
+    r: '@R548'
+    c: '@C511'
+    fraction: 0.67
+  sets:
+    R548: 10k
+    C511: 1u
+  limits:
+  - key: t_s
+    max: 0.06
+    why: the power-up CLK edge must end while /POR_OK still holds /CLR low (tD min
+      65 ms)
+  - key: tau_s
+    min: 0.002
+    why: tact switch bounce is about 1-5 ms
+  decision: accept
+  result:
+    tau_s: 0.01
+    fc_hz: 15.9155
+    t_s: 0.0110866
+  margin:
+    t_s: 0.8152
+    tau_s: 4.0
+- id: safety-loop-rc
+  req: 'Arm loop 1k/100 nF ahead of the Schmitt: ESD and bounce filter, an open
+    loop must still trip fast'
+  calc: rc
+  args:
+    r: '@R550'
+    c: '@C512'
+  sets:
+    R550: 1k
+    C512: 100n
+  limits:
+  - key: tau_s
+    max: 0.001
+    why: the open loop must reach the trip bus in about 1 ms
+  - key: tau_s
+    min: 1.0e-05
+    why: filters ESD and fast pickup from the cable to the key and lid switches
+  decision: accept
+  result:
+    tau_s: 0.0001
+    fc_hz: 1591.55
+  margin:
+    tau_s: 9.0
+- id: safety-ntc-hs-rc
+  req: 'NTC_HS ADC feed: 1k/100 nF from the NTC node (the comparators see the node
+    itself); the ESP ADC sample cap charges from the 100 nF'
+  calc: rc
+  args:
+    r: '@R529'
+    c: '@C510'
+  sets:
+    R529: 1k
+    C510: 100n
+  limits:
+  - key: tau_s
+    max: 0.01
+    why: heatsink temperature changes in seconds; 0.1 ms is far faster
+  - key: fc_hz
+    max: 5000
+    why: keep the fan PWM pickup on the long NTC lead off the ADC
+  decision: accept
+  result:
+    tau_s: 0.0001
+    fc_hz: 1591.55
+  margin:
+    tau_s: 0.99
+    fc_hz: 0.6817
+- id: safety-arm-led
+  req: 'ARMED LED D510 (KT-0805G green, Vf 2.6-3.1 V) from the latch Q through R545:
+    about 2 mA, far under the 74LVC1G74 drive'
+  calc: led_r
+  args:
+    vs: 3.3
+    vf: 2.6
+    i: 0.002
+    r: '@R545'
+  sets:
+    R545: 330
+  limits:
+  - key: i_a
+    max: 0.005
+    why: KT-0805G test current 5 mA; Q also drives ARMED to the loop sheet
+  - key: i_a
+    min: 0.001
+    why: visible at the typical Vf
+  decision: accept
+  result:
+    r_for_i_ohm: 350.0
+    i_a: 0.00212121
+    p_r_w: 0.00148485
+    i_err: 0.0606061
+  margin:
+    i_a: 1.1212
+- id: safety-trip-led
+  req: TRIPPED LED D511 (KT-0603R red, Vf about 2.0 V) from /Q through R547, about
+    1.9 mA
+  calc: led_r
+  args:
+    vs: 3.3
+    vf: 2.0
+    i: 0.0019
+    r: '@R547'
+  sets:
+    R547: 680
+  limits:
+  - key: i_a
+    max: 0.005
+    why: KT-0603R test current; /Q also drives TRIP_SENSE
+  - key: i_a
+    min: 0.001
+    why: the tripped state must be visible
+  decision: accept
+  result:
+    r_for_i_ohm: 684.211
+    i_a: 0.00191176
+    p_r_w: 0.00248529
+    i_err: 0.00619195
+  margin:
+    i_a: 0.9118
+- id: safety-fixed
+  fixed:
+    R543: 10k
+    R546: 1k
+    R549: 10k
+    R552: 10k
+    R518: 10k
+    R527: 10k
+    R536: 10k
+    R541: 10k
+  why: 'Values from blocks.md: R542 trip-bus pull-up and R543 TRIP_REQ pull-up are
+    10k (0.33 mA each; R543 makes an unpowered or resetting ESP trip); ARMED is
+    held low before +3V3 is valid by loop R417 10k (the 100k R544 of blocks.md was
+    a duplicate pull-down, removed), R546 1k from /Q to TRIP_SENSE limits GPIO fault
+    current, R549 10k arm-loop pull-up, R552 10k on the TPS3106 open-drain /POR_OK.
+    R518, R527, R536, R541 are the other comparator pull-ups, same as R509 (checked
+    in safety-pullup-cmp).'
+- id: safety-trip-bus-schmitt
+  fixed:
+    R542: 10k
+  why: 'R542 10k pulls TRIP_BUS to +3V3 (0.33 mA). Released, the bus carries six
+    BAT54A sections, the Q501 drain, SW502 and U510 (about 95 pF, estimate), so
+    it rises at tau = 10k x 95 pF = 0.95 us, about 790 ns/V; SP_ZERO (R541 10k,
+    about 12 pF) rises at about 100 ns/V. Both exceed the 74LVC1G74 input limit
+    of 10 ns/V (Nexperia table 7, VCC 2.7-5.5 V), so U510 and U511 (74LVC2G14, no
+    input rise-time limit) buffer them into /RD and D, CP already comes from U507.
+    Low level at U510 1A must sit under VT- min 0.60 V (VCC 3.0 V, -40..125 C):
+    worst path is TPS3106 VOL (0.3 V max at 3 mA, so about 0.07 V at the 0.66 mA
+    of R552 + R542) or TLV7022 VOL (0.22 V max at 3 mA, so about 0.03 V at 0.33
+    mA) plus BAT54A VF at 0.33 mA (about 0.28 V at 25 C, 0.32 V at 0 C, from the
+    BAT54 family limits 240 mV at 0.1 mA and 320 mV at 1 mA, not checked: no datasheet
+    in parts/datasheets), so at most about 0.39 V, 0.21 V under VT-. Rise and fall
+    with no limit on the buffer side keep R542 at 10k for noise immunity.'

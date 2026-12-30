@@ -1,0 +1,178 @@
+* u402_loop: OPA2188 (U402) channel current loops, small-signal loop gain (AC).
+* source netlist: kicad/coil-driver.net, loop sheet. Per channel (ch1 refs; ch2
+*   is the same with R406/R407/R410/R411/C407/R413/R415/D402/R421/R423):
+*   R404 43.2k DAC_OUT->SET1, R405 1.0k SET1->S1_N; U402A + = SET1, - = INM1;
+*   R422 1k INN1->INM1; R408 1k S1_P->INN1; R409 1k INN1->COMP1; C406 47nF COMP1->OUT1;
+*   R412 100 OUT1->Q1G; R414 10k + D401 BZT52C15 Q1G-Q1S; R420 1M CLAMP_G->INN1
+*   (CLAMP_G held at ~0 V by Q404 while ARMED, so R420 returns to GND here).
+* rename map (sim_run --fragment): /loop/SET1 -> set, /loop/INN1 -> inn,
+*   /loop/INM1 -> inm,
+*   /loop/COMP1 -> comp, /loop/OUT1 -> out, /Q1G -> g, /S1_P -> sp, +12V_A -> P12V_A,
+*   GND -> 0. Subckt CH holds one channel with its board refs.
+* covers: U402 R404 R405 R406 R407 R408 R409 R410 R411 C406 C407 R412 R413 R414 R415 D401 D402 R420 R421 R422 R423
+* design intent (architecture/blocks.md "Channel loops"): each channel
+*   regulates its 1.5 mOhm shunt (50 A/75 mV) to the shared setpoint; the two
+*   linear MOSFETs Q1/Q2 share one drain node: 3.2 V LiFePO4 cell, ~18.5-19 mOhm
+*   fixed loop R (ballast 12.5 mOhm + wiring), 123 uH coil, Schottky freewheel.
+*   Target: phase margin >= 45 deg at 20 A and 45 A per channel.
+*   Cases: a = one channel 20 A; b = one channel 45 A; c = both channels 45 A on
+*   one coil, ch1 broken only; d = both channels 45 A, both broken by the same
+*   injection (common mode, the real shared-setpoint case); e = as d at 20 A.
+* model provenance: generic agent-authored, no vendor model.
+*   OPA2188: gm stage 1 mS into 3.16 G / 79.6 pF (AOL 130 dB, GBW 2 MHz, TI
+*   datasheet typ values); second pole 4 MHz ASSUMED (UNVERIFIED); integrator
+*   anti-windup diodes at the rails; output = +-18 mA current limit through
+*   120 ohm (Isc typ, output R UNVERIFIED); input ESD diodes to the rails
+*   (IS 1e-14, RS 10 ohm, UNVERIFIED).
+*   IXTH80N075L2 (off board): Littelfuse/IXYS datasheet Ciss 3600 pF,
+*   Crss 325 pF, Coss 935 pF at 25 V; gfs 24/30/36 S at 40 A; VGS(th)
+*   2.5-4.5 V; RDS(on) 24 mOhm max. Level-1 NMOS VTO 3.5 V, KP 11.2 (gfs 30 S
+*   at 40 A), RD=RS=3 mOhm; Cgs 4.5 nF / Cgd 1.5 nF / Cds 2.5 nF are the
+*   low-Vds corner (capacitance vs Vds curve not read, UNVERIFIED). Square law
+*   puts the FET in triode at 45 A (Vds ~1.5-2.3 V); a real short-channel
+*   part may stay saturated (knee UNVERIFIED). Triode is what costs phase:
+*   the coil L/R pole (~25 Hz-160 Hz) then enters the loop.
+*   Freewheel Schottky: IS 1e-5, CJO 4 nF (UNVERIFIED). Lg 100 nH cable.
+* loop is cut at the -IN feed (R408 input) with a 1 G inductor (DC closed) and a
+*   1 G capacitor injection; T = -v(sp)/v(inj). vp() is radians.
+* sidecar bounds: pm_x >= 45 deg (error), hf_x (max |T| 20 kHz-10 MHz) <= -6 dB.
+* calibration (agent run, reverted): C406/C407 10 nF -> 1 nF gives pm_c 22.9,
+*   pm_e 31.2 (trips). Board values fail pm_b 36.3 and pm_d 34.9; with
+*   C406/C407 47 nF: pm_a 90.9, pm_b 66.2, pm_c 77.2, pm_d 64.3, pm_e 90.1.
+.options rshunt=1e9
+* board: C406/C407 47 nF, R409/R411 1k, R422/R423 1k INNx -> U402 -IN (INMx)
+.param rf=1k cf=47n kp=11.2 cgs=4.5n cgd=1.5n
+.subckt OPA188 inp inn vp vn out
+G1 vn nint inp inn 1m
+Rint nint vn 3.16e9
+Cint nint vn 79.6p
+Vchi vp chi DC 0.25
+Dchi nint chi DCLMP
+Vclo clo vn DC 0.05
+Dclo clo nint DCLMP
+E2 n2 vn nint vn 1
+R2 n2 n3 1k
+C2 n3 vn 39.8p
+Bo vn out I=max(min((v(n3)-v(out))/120, 0.018), -0.018)
+Dp1 inp vp DESD
+Dp2 vn inp DESD
+Dn1 inn vp DESD
+Dn2 vn inn DESD
+.model DCLMP D(IS=1e-15 N=0.05)
+.model DESD D(IS=1e-14 RS=10)
+.ends
+.subckt IXTH d g s
+Lg g gi 100n
+M1 d gi s s MLIN W=1 L=1
+Cgs gi s {cgs}
+Cgd gi d {cgd}
+Cds d s 2.5n
+.model MLIN NMOS(LEVEL=1 VTO=3.5 KP={kp} LAMBDA=0.01 RD=3m RS=3m)
+.ends
+.subckt CH dac fbin sp d g vp
+R404 dac set 43.2k
+R405 set 0 1.0k
+R408 fbin inn 1k
+R409 inn comp {rf}
+C406 comp out {cf}
+R420 inn 0 1meg
+R422 inn inm 1k
+XU set inm vp 0 out OPA188
+R412 out g 100
+R414 g sp 10k
+D401 sp g DZ15
+XQ d g sp IXTH
+Rsh sp 0 1.5m
+.model DZ15 D(BV=15 IBV=5m RS=10 CJO=50p)
+.ends
+.model DSCH D(IS=1e-5 N=1.05 RS=2m CJO=4n VJ=0.5 M=0.5 BV=45)
+VP12A P12V_A 0 DC 12
+* ---- AC case A: one channel, 20 A
+VDA dA 0 DC 1.326
+VCA cA 0 DC 3.2
+RLA cA tA 19m
+LCA tA dA_ 123u
+D1A dA_ tA DSCH
+D2A dA_ tA DSCH
+XA dA fbA spA dA_ gA P12V_A CH
+LBA spA fbA 1G
+CIA fbiA fbA 1G
+VIA fbiA 0 DC 0 AC 1
+ETA tlA 0 spA 0 -1
+* ---- AC case B: one channel, 45 A
+VDB dB 0 DC 2.9835
+VCB cB 0 DC 3.2
+RLB cB tB 19m
+LCB tB dB_ 123u
+D1B dB_ tB DSCH
+D2B dB_ tB DSCH
+XB dB fbB spB dB_ gB P12V_A CH
+LBB spB fbB 1G
+CIB fbiB fbB 1G
+VIB fbiB 0 DC 0 AC 1
+ETB tlB 0 spB 0 -1
+* ---- AC case C: both channels on one coil, 45 A each (90 A), ch1 broken
+VDC dC 0 DC 2.9835
+VCC cC 0 DC 3.2
+RLC cC tC 18.5m
+LCC tC dC_ 123u
+D1C dC_ tC DSCH
+D2C dC_ tC DSCH
+XC1 dC fbC spC dC_ gC P12V_A CH
+XC2 dC spC2 spC2 dC_ gC2 P12V_A CH
+LBC spC fbC 1G
+CIC fbiC fbC 1G
+VIC fbiC 0 DC 0 AC 1
+ETC tlC 0 spC 0 -1
+* ---- AC case D: both channels on one coil, 45 A each, both broken by one injection (common mode)
+VDD dD 0 DC 2.9835
+VCD cD 0 DC 3.2
+RLD cD tD 18.5m
+LCD tD dD_ 123u
+D1D dD_ tD DSCH
+D2D dD_ tD DSCH
+XD1 dD fbD1 spD1 dD_ gD1 P12V_A CH
+XD2 dD fbD2 spD2 dD_ gD2 P12V_A CH
+LBD1 spD1 fbD1 1G
+LBD2 spD2 fbD2 1G
+CID1 fbiD fbD1 1G
+CID2 fbiD fbD2 1G
+VID fbiD 0 DC 0 AC 1
+ETD tlD 0 spD1 0 -1
+* ---- AC case E: same, 20 A each
+VDE dE 0 DC 1.326
+VCE cE 0 DC 3.2
+RLE cE tE 18.5m
+LCE tE dE_ 123u
+D1E dE_ tE DSCH
+D2E dE_ tE DSCH
+XE1 dE fbE1 spE1 dE_ gE1 P12V_A CH
+XE2 dE fbE2 spE2 dE_ gE2 P12V_A CH
+LBE1 spE1 fbE1 1G
+LBE2 spE2 fbE2 1G
+CIE1 fbiE fbE1 1G
+CIE2 fbiE fbE2 1G
+VIE fbiE 0 DC 0 AC 1
+ETE tlE 0 spE1 0 -1
+.ac dec 50 1 10meg
+.meas ac ugf_a when vdb(tla)=0 fall=1
+.meas ac pmr_a find vp(tla) when vdb(tla)=0 fall=1
+.meas ac pm_a param='180+pmr_a*180/3.14159265'
+.meas ac hf_a max vdb(tla) from=20k to=10meg
+.meas ac ugf_b when vdb(tlb)=0 fall=1
+.meas ac pmr_b find vp(tlb) when vdb(tlb)=0 fall=1
+.meas ac pm_b param='180+pmr_b*180/3.14159265'
+.meas ac hf_b max vdb(tlb) from=20k to=10meg
+.meas ac ugf_c when vdb(tlc)=0 fall=1
+.meas ac pmr_c find vp(tlc) when vdb(tlc)=0 fall=1
+.meas ac pm_c param='180+pmr_c*180/3.14159265'
+.meas ac hf_c max vdb(tlc) from=20k to=10meg
+.meas ac ugf_d when vdb(tld)=0 fall=1
+.meas ac pmr_d find vp(tld) when vdb(tld)=0 fall=1
+.meas ac pm_d param='180+pmr_d*180/3.14159265'
+.meas ac hf_d max vdb(tld) from=20k to=10meg
+.meas ac ugf_e when vdb(tle)=0 fall=1
+.meas ac pmr_e find vp(tle) when vdb(tle)=0 fall=1
+.meas ac pm_e param='180+pmr_e*180/3.14159265'
+.meas ac hf_e max vdb(tle) from=20k to=10meg
+.end

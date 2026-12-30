@@ -1,0 +1,26 @@
+[
+ {
+  "measure": "ctot_uf",
+  "min": 2.2,
+  "severity": "error",
+  "msg": "U104 total +5V_A capacitance (derated, -20 %) >= 2.2 uF (TPS709 needs >= 1.5 uF effective, SBVS186G 8.1.1; 2.2 uF kept as margin)"
+ },
+ {
+  "measure": "ctotmax_uf",
+  "max": 47.0,
+  "severity": "error",
+  "msg": "U104 total +5V_A capacitance at the high corner (no derating, +20 %) <= 47 uF (TPS709 COUT maximum, SBVS186G 8.1.1)"
+ },
+ {
+  "measure": "pm",
+  "min": 45.0,
+  "severity": "error",
+  "msg": "U104 phase margin >= 45 deg at the low-capacitance corner (assumed loop model)"
+ },
+ {
+  "measure": "c113_uf",
+  "min": 2.2,
+  "severity": "warning",
+  "msg": "U104 C113 alone (derated) vs 2.2 uF: relies on the bank on +5V_A if below"
+ }
+]

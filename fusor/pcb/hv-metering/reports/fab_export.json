@@ -1,0 +1,96 @@
+{
+ "script": "fab_export",
+ "status": "pass",
+ "board": "hv-metering.kicad_pcb",
+ "name": "hv-metering",
+ "layer_count": 2,
+ "copper_layers": [
+  "F.Cu",
+  "B.Cu"
+ ],
+ "layers_exported": [
+  "F.Cu",
+  "B.Cu",
+  "F.Silkscreen",
+  "B.Silkscreen",
+  "F.Mask",
+  "B.Mask",
+  "F.Paste",
+  "B.Paste",
+  "Edge.Cuts"
+ ],
+ "out_dir": "fab",
+ "gerber_dir": "fab/gerbers",
+ "pos_file": "fab/hv-metering-pos.csv",
+ "ipc_netlist": "fab/gerbers/hv-metering.ipc",
+ "files": [
+  {
+   "name": "hv-metering-B_Cu.gbl",
+   "sha256": "5be9fe317808caee7ffe3f6616a88c70ba53cc90b3819674b2ec1dc1ca22e93b",
+   "bytes": 1263
+  },
+  {
+   "name": "hv-metering-B_Mask.gbs",
+   "sha256": "cbeec859a4746ca3aae19d3863cea57f0faad269a824536da9b793e02b2d74cc",
+   "bytes": 869
+  },
+  {
+   "name": "hv-metering-B_Paste.gbp",
+   "sha256": "812b997001a9b9493c0a704acd2377240bac9d4a87d5a8faf497339e9e304738",
+   "bytes": 456
+  },
+  {
+   "name": "hv-metering-B_Silkscreen.gbo",
+   "sha256": "71fd3e1a484a554948de22b175b3e0130fc6b0476b880699211e07e23c777f39",
+   "bytes": 457
+  },
+  {
+   "name": "hv-metering-Edge_Cuts.gm1",
+   "sha256": "ae71db1f6c05956f1f84adaad6376b80cbe32c47038278060ba5a7342d4be56b",
+   "bytes": 1161
+  },
+  {
+   "name": "hv-metering-F_Cu.gtl",
+   "sha256": "a3c7fd83671539990abd17af48af7f0938de7dcd87d5288826084a95e6f0ddda",
+   "bytes": 9411
+  },
+  {
+   "name": "hv-metering-F_Mask.gts",
+   "sha256": "1645569c26d807c5eea5a9754131003b0d139c6e22adeaebd72fab034fa23d61",
+   "bytes": 3784
+  },
+  {
+   "name": "hv-metering-F_Paste.gtp",
+   "sha256": "5452426dd241bb14b57496f28cd5a73032785a5f217e341f009dc7642c5f26cf",
+   "bytes": 3351
+  },
+  {
+   "name": "hv-metering-F_Silkscreen.gto",
+   "sha256": "b196925c5a99eb7da5aa20a654836a9c8519f2114d04b74e7cee0a53773af3a7",
+   "bytes": 114523
+  },
+  {
+   "name": "hv-metering-job.gbrjob",
+   "sha256": "af6d2c0f2b3f65ac50e5463e8b73a3a2834d4dc710b9f5c0c3647ba1705bd213",
+   "bytes": 2539
+  },
+  {
+   "name": "hv-metering.drl",
+   "sha256": "1dd99958d5c1c7fc1a6bae1564b7b61885ab742db4505109e90a247ca387cb76",
+   "bytes": 643
+  },
+  {
+   "name": "hv-metering.ipc",
+   "sha256": "02e749d5f25a5bf38e056df3616ff109a20335ce15add932e993150d075187c1",
+   "bytes": 6559
+  }
+ ],
+ "gerber_zip": "fab/hv-metering_gerbers.zip",
+ "gerber_zip_sha256": "ec6455631027ae6cdb197060f23cdaab81ab9797802b4a26d932b3e614961eb6",
+ "board_digest": "sexpr_no_uuid:bdcd676da960cb61ae652412496a59948bb067bcae569bbdfe82ed1ae5263cb0",
+ "gates_checked": [
+  "drc_routed",
+  "verify",
+  "dfm"
+ ]
+}

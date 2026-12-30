@@ -1,0 +1,51 @@
+* hv-inverter HV_MON transimpedance amplifier (TLV9062 half, 5 V single supply)
+* The 3 Gohm hv-metering divider sits at the negative HV output, so its current flows OUT of the
+* TIA virtual ground: the output is positive. Rf 150k || Cf 1n: 20 uA (60 kV) -> 3.0 V, pole 1.06 kHz.
+* MON_HV pin -> 1k -> X (inverting input); BAT54S (both ends to GND) is an anti-parallel pair from X to GND:
+* zero bias at the virtual ground, so no Schottky leakage error (a clamp to +5 V would leak about 0.2 uA = 2 %).
+* 100 ohm series out.
+* The divider's low end (DIV_LO) on hv-metering has R31 100k to GND (keeps DIV_LO bounded if the cable is off)
+* and R34 1k in series to the cable: 20 uA x 2k (R34 + Rin) puts about 40 mV on DIV_LO, so 0.4 uA leaks into
+* R31 and HV_MON reads 2 % low (2.941 V at 60 kV). R_OVP (3.48k) is set for this.
+* Events: 0-5 ms output -30 kV (1.5 V expected); 5-12 ms -60 kV step (3.0 V, rise time gives the pole);
+* 14 ms and 16 ms a +50 mA and a -50 mA / 10 us surge forced into the pin (arc coupling), checks the clamp and recovery.
+.param gbw=10meg
+.subckt opa inp inn out vcc vee
+G1 0 n1 inp inn 1m
+R1 n1 0 100meg
+C1 n1 0 {1m/(6.2832*gbw)}
+Dh n1 vcc DCL
+Dl vee n1 DCL
+E1 o2 0 n1 0 1
+Ro o2 out 20
+.model DCL D(IS=1e-14 N=0.05)
+.ends
+.model BAT54 D(IS=2e-7 N=1.05 RS=2 CJO=10p BV=30)
+V5 vcc 0 5
+Vhv hvd 0 PWL(0 -30k 5m -30k 5.001m -60k 20m -60k)
+Rdiv hvd divlo 3g
+R31 divlo 0 100k
+R34 divlo pin 1k
+Ccab pin 0 200p
+Isurge pin 0 PULSE(0 -50m 14m 1u 1u 10u 1)
+Isurge2 pin 0 PULSE(0 50m 16m 1u 1u 10u 1)
+Rin pin x 1k
+Dcl1 0 x BAT54
+Dcl2 x 0 BAT54
+Rf x out 150k
+Cf x out 1n
+XU 0 x out vcc 0 opa
+Rs out hvmon 100
+Rload hvmon 0 100k
+Cload hvmon 0 1n
+.tran 1u 20m 0 2u
+.measure tran v30kv AVG v(hvmon) from=3m to=5m
+.measure tran v60kv AVG v(hvmon) from=10m to=13.9m
+.measure tran t10 WHEN v(out)=1.617 RISE=1 TD=5m
+.measure tran t90 WHEN v(out)=2.793 RISE=1 TD=5m
+.measure tran trise param='t90-t10'
+.measure tran fpole_khz param='0.35/(t90-t10)/1000'
+.measure tran vx_min MIN v(x) from=15.9m to=16.2m
+.measure tran vx_max MAX v(x) from=13.9m to=14.2m
+.measure tran vout_post AVG v(hvmon) from=18m to=20m
+.end

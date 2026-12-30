@@ -1,0 +1,1770 @@
+{
+ "script": "mlcc_dcbias",
+ "status": "violations",
+ "board": "neutron.net",
+ "counts": {
+  "total": 4,
+  "by_severity": {
+   "info": 4
+  },
+  "by_source": {
+   "mlcc_dcbias": 4
+  }
+ },
+ "violations": [
+  {
+   "check": "mlcc_dcbias",
+   "severity": "info",
+   "pos": null,
+   "layer": null,
+   "net": "/+12",
+   "refs": [
+    "C2"
+   ],
+   "msg": "C2 (10u 25V, 1206 X5R assumed) at 16 V keeps about 46%: 4.61 uF typical, 3.36 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+   "source": "mlcc_dcbias",
+   "items": [
+    {
+     "msg": "C2 (10u 25V, 1206 X5R assumed) at 16 V keeps about 46%: 4.61 uF typical, 3.36 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+     "pos": null
+    }
+   ],
+   "kind": "cap_dc_bias_low",
+   "c_nom": 9.999999999999999e-06,
+   "c_eff": 4.609396548615442e-06,
+   "c_eff_low": 3.3597369035879128e-06,
+   "vdc": 16.0
+  },
+  {
+   "check": "mlcc_dcbias",
+   "severity": "info",
+   "pos": null,
+   "layer": null,
+   "net": "/+12",
+   "refs": [
+    "C3"
+   ],
+   "msg": "C3 (1u, 0603 X5R assumed) at 16 V keeps about 40%: 403 nF typical, 286 nF low (generic curve) (generic 50 % screen, no floor judged here)",
+   "source": "mlcc_dcbias",
+   "items": [
+    {
+     "msg": "C3 (1u, 0603 X5R assumed) at 16 V keeps about 40%: 403 nF typical, 286 nF low (generic curve) (generic 50 % screen, no floor judged here)",
+     "pos": null
+    }
+   ],
+   "kind": "cap_dc_bias_low",
+   "c_nom": 1e-06,
+   "c_eff": 4.033412887828164e-07,
+   "c_eff_low": 2.857142857142858e-07,
+   "vdc": 16.0
+  },
+  {
+   "check": "mlcc_dcbias",
+   "severity": "info",
+   "pos": null,
+   "layer": null,
+   "net": "/+12",
+   "refs": [
+    "C9"
+   ],
+   "msg": "C9 (10u 25V, 1206 X5R assumed) at 16 V keeps about 46%: 4.61 uF typical, 3.36 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+   "source": "mlcc_dcbias",
+   "items": [
+    {
+     "msg": "C9 (10u 25V, 1206 X5R assumed) at 16 V keeps about 46%: 4.61 uF typical, 3.36 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+     "pos": null
+    }
+   ],
+   "kind": "cap_dc_bias_low",
+   "c_nom": 9.999999999999999e-06,
+   "c_eff": 4.609396548615442e-06,
+   "c_eff_low": 3.3597369035879128e-06,
+   "vdc": 16.0
+  },
+  {
+   "check": "mlcc_dcbias",
+   "severity": "info",
+   "pos": null,
+   "layer": null,
+   "net": "/+12",
+   "refs": [
+    "C45"
+   ],
+   "msg": "C45 (10u 25V, 1206 X5R assumed) at 16 V keeps about 46%: 4.61 uF typical, 3.36 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+   "source": "mlcc_dcbias",
+   "items": [
+    {
+     "msg": "C45 (10u 25V, 1206 X5R assumed) at 16 V keeps about 46%: 4.61 uF typical, 3.36 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+     "pos": null
+    }
+   ],
+   "kind": "cap_dc_bias_low",
+   "c_nom": 9.999999999999999e-06,
+   "c_eff": 4.609396548615442e-06,
+   "c_eff_low": 3.3597369035879128e-06,
+   "vdc": 16.0
+  }
+ ],
+ "temp_c": 25.0,
+ "rails": {
+  "/+12": {
+   "volts": 16.0,
+   "source": "constraints"
+  },
+  "/+12_IN": {
+   "volts": 16.0,
+   "source": "constraints"
+  },
+  "/+3V3": {
+   "volts": 3.3,
+   "source": "net name"
+  },
+  "/+5V": {
+   "volts": 5.0,
+   "source": "regulator U1"
+  },
+  "/GND": {
+   "volts": 0.0,
+   "source": "net name"
+  }
+ },
+ "rail_totals": {
+  "/+12": {
+   "c_nom": 7.82e-05,
+   "c_eff": 6.1406e-05,
+   "c_eff_low": 5.7525e-05,
+   "refs": [
+    "C1",
+    "C2",
+    "C3",
+    "C8",
+    "C9",
+    "C44",
+    "C45"
+   ]
+  },
+  "/+3V3": {
+   "c_nom": 1.2e-06,
+   "c_eff": 1.14e-06,
+   "c_eff_low": 1.102e-06,
+   "refs": [
+    "C6",
+    "C40",
+    "C42"
+   ]
+  },
+  "/+5V": {
+   "c_nom": 2.2e-06,
+   "c_eff": 1.945e-06,
+   "c_eff_low": 1.803e-06,
+   "refs": [
+    "C4",
+    "C5",
+    "C25",
+    "C54"
+   ]
+  }
+ },
+ "floors": {},
+ "ceilings": {},
+ "not_judged": [
+  "/+3V3: fed by U2, no effective-capacitance floor stated (constraints power[].min_cout or the regulator's pin_requirements row)",
+  "/+5V: fed by U1, no effective-capacitance floor stated (constraints power[].min_cout or the regulator's pin_requirements row)"
+ ],
+ "capacitors": [
+  {
+   "ref": "C1",
+   "nets": [
+    "/+12",
+    "/GND"
+   ],
+   "value": "47u 25V",
+   "footprint": "aiee:CAP-SMD_BD5.0-L5.3-W5.3-FD",
+   "rated_v": 25.0,
+   "c_nom": 4.7e-05,
+   "vdc": 16.0,
+   "temp_c": 25.0,
+   "kind": "electrolytic",
+   "dielectric": null,
+   "package": null,
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 4.7e-05,
+   "c_eff_low": 4.7e-05,
+   "fraction": 1.0,
+   "curve": "none",
+   "rail": "/+12"
+  },
+  {
+   "ref": "C2",
+   "nets": [
+    "/+12",
+    "/GND"
+   ],
+   "value": "10u 25V",
+   "footprint": "aiee:C1206",
+   "rated_v": 25.0,
+   "c_nom": 9.999999999999999e-06,
+   "vdc": 16.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "1206",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 4.609396548615442e-06,
+   "c_eff_low": 3.3597369035879128e-06,
+   "fraction": 0.4609396548615443,
+   "curve": "generic",
+   "rail": "/+12"
+  },
+  {
+   "ref": "C3",
+   "nets": [
+    "/+12",
+    "/GND"
+   ],
+   "value": "1u",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "c_nom": 1e-06,
+   "vdc": 16.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 4.033412887828164e-07,
+   "c_eff_low": 2.857142857142858e-07,
+   "fraction": 0.4033412887828164,
+   "curve": "generic",
+   "rail": "/+12"
+  },
+  {
+   "ref": "C4",
+   "nets": [
+    "/+5V",
+    "/GND"
+   ],
+   "value": "1u",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "c_nom": 1e-06,
+   "vdc": 5.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 8.737730742820212e-07,
+   "c_eff_low": 8.037676609105181e-07,
+   "fraction": 0.8737730742820212,
+   "curve": "generic",
+   "rail": "/+5V"
+  },
+  {
+   "ref": "C5",
+   "nets": [
+    "/+5V",
+    "/GND"
+   ],
+   "value": "1u",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "c_nom": 1e-06,
+   "vdc": 5.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 8.737730742820212e-07,
+   "c_eff_low": 8.037676609105181e-07,
+   "fraction": 0.8737730742820212,
+   "curve": "generic",
+   "rail": "/+5V"
+  },
+  {
+   "ref": "C6",
+   "nets": [
+    "/+3V3",
+    "/GND"
+   ],
+   "value": "1u",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "c_nom": 1e-06,
+   "vdc": 3.3,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 9.407978428451827e-07,
+   "c_eff_low": 9.038750110336306e-07,
+   "fraction": 0.9407978428451828,
+   "curve": "generic",
+   "rail": "/+3V3"
+  },
+  {
+   "ref": "C7",
+   "nets": [
+    "/+12A",
+    "/GND"
+   ],
+   "value": "10u 25V",
+   "footprint": "aiee:C1206",
+   "rated_v": 25.0,
+   "vdc": null,
+   "c_nom": 9.999999999999999e-06
+  },
+  {
+   "ref": "C8",
+   "nets": [
+    "/+12",
+    "/GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 16.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 8.711340206185566e-08,
+   "c_eff_low": 8.000000000000001e-08,
+   "fraction": 0.8711340206185566,
+   "curve": "generic",
+   "rail": "/+12"
+  },
+  {
+   "ref": "C9",
+   "nets": [
+    "/+12",
+    "/GND"
+   ],
+   "value": "10u 25V",
+   "footprint": "aiee:C1206",
+   "rated_v": 25.0,
+   "c_nom": 9.999999999999999e-06,
+   "vdc": 16.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "1206",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 4.609396548615442e-06,
+   "c_eff_low": 3.3597369035879128e-06,
+   "fraction": 0.4609396548615443,
+   "curve": "generic",
+   "rail": "/+12"
+  },
+  {
+   "ref": "C10",
+   "nets": [
+    "/GND",
+    "/VREF1"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C11",
+   "nets": [
+    "/GND",
+    "/RTCT1"
+   ],
+   "value": "3.3n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 3.3e-09
+  },
+  {
+   "ref": "C12",
+   "nets": [
+    "/COMP1",
+    "/FB1"
+   ],
+   "value": "10n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-08
+  },
+  {
+   "ref": "C13",
+   "nets": [
+    "/GND",
+    "/ISENSE1"
+   ],
+   "value": "470p",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 4.7e-10
+  },
+  {
+   "ref": "C14",
+   "nets": [
+    "/GND",
+    "/VB1"
+   ],
+   "value": "10n 630V",
+   "footprint": "aiee:C1206",
+   "rated_v": 630.0,
+   "vdc": null,
+   "c_nom": 1e-08
+  },
+  {
+   "ref": "C15",
+   "nets": [
+    "/CWA1",
+    "/SW1"
+   ],
+   "value": "1n 1kV",
+   "footprint": "aiee:C1206",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-09
+  },
+  {
+   "ref": "C16",
+   "nets": [
+    "/CWB1",
+    "/VB1"
+   ],
+   "value": "1n 1kV",
+   "footprint": "aiee:C1206",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-09
+  },
+  {
+   "ref": "C17",
+   "nets": [
+    "/CWA1",
+    "/CWA2"
+   ],
+   "value": "1n 1kV",
+   "footprint": "aiee:C1206",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-09
+  },
+  {
+   "ref": "C18",
+   "nets": [
+    "/CWB1",
+    "/CWB2"
+   ],
+   "value": "1n 1kV",
+   "footprint": "aiee:C1206",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-09
+  },
+  {
+   "ref": "C19",
+   "nets": [
+    "/CWA2",
+    "/CWA3"
+   ],
+   "value": "1n 1kV",
+   "footprint": "aiee:C1206",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-09
+  },
+  {
+   "ref": "C20",
+   "nets": [
+    "/CWB2",
+    "/CWB3"
+   ],
+   "value": "1n 1kV",
+   "footprint": "aiee:C1206",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-09
+  },
+  {
+   "ref": "C21",
+   "nets": [
+    "/CWA3",
+    "/CWA4"
+   ],
+   "value": "1n 1kV",
+   "footprint": "aiee:C1206",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-09
+  },
+  {
+   "ref": "C22",
+   "nets": [
+    "/CWB3",
+    "/CWB4"
+   ],
+   "value": "1n 1kV",
+   "footprint": "aiee:C1206",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-09
+  },
+  {
+   "ref": "C23",
+   "nets": [
+    "/CWA4",
+    "/CWA5"
+   ],
+   "value": "1n 1kV",
+   "footprint": "aiee:C1206",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-09
+  },
+  {
+   "ref": "C24",
+   "nets": [
+    "/CWB4",
+    "/HVRAW"
+   ],
+   "value": "1n 1kV",
+   "footprint": "aiee:C1206",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-09
+  },
+  {
+   "ref": "C25",
+   "nets": [
+    "/+5V",
+    "/GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 5.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 9.857595297227096e-08,
+   "c_eff_low": 9.761677788369877e-08,
+   "fraction": 0.9857595297227095,
+   "curve": "generic",
+   "rail": "/+5V"
+  },
+  {
+   "ref": "C26",
+   "nets": [
+    "/PI1",
+    "/TAP1"
+   ],
+   "value": "10n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-08
+  },
+  {
+   "ref": "C27",
+   "nets": [
+    "/PI2",
+    "/TAP2"
+   ],
+   "value": "10n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-08
+  },
+  {
+   "ref": "C28",
+   "nets": [
+    "/GND",
+    "/REF"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C29",
+   "nets": [
+    "/GND",
+    "/HVF1"
+   ],
+   "value": "1n 3kV",
+   "footprint": "aiee:CAP-TH_L9.0-W3.5-P7.50-D1.0-FORMED12",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-09
+  },
+  {
+   "ref": "C30",
+   "nets": [
+    "/GND",
+    "/HVF2"
+   ],
+   "value": "1n 3kV",
+   "footprint": "aiee:CAP-TH_L9.0-W3.5-P7.50-D1.0-FORMED12",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-09
+  },
+  {
+   "ref": "C31",
+   "nets": [
+    "/ANODE",
+    "/CPL"
+   ],
+   "value": "3.3n 3kV PP film",
+   "footprint": "aiee:CAP-TH_L18.0-W8.0-P15.00-D0.8-HAND",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 3.3e-09
+  },
+  {
+   "ref": "C32",
+   "nets": [
+    "/+12A",
+    "/GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C33",
+   "nets": [
+    "/CSA_IN",
+    "/CSA_OUT"
+   ],
+   "value": "10p C0G",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-11
+  },
+  {
+   "ref": "C34",
+   "nets": [
+    "/CSA_OUT",
+    "/SH_D"
+   ],
+   "value": "1n C0G",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-09
+  },
+  {
+   "ref": "C35",
+   "nets": [
+    "/SHAPED",
+    "/SH_IN"
+   ],
+   "value": "22p C0G",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 2.1999999999999998e-11
+  },
+  {
+   "ref": "C36",
+   "nets": [
+    "/GND",
+    "/VMID"
+   ],
+   "value": "10u 25V",
+   "footprint": "aiee:C1206",
+   "rated_v": 25.0,
+   "vdc": null,
+   "c_nom": 9.999999999999999e-06
+  },
+  {
+   "ref": "C37",
+   "nets": [
+    "/+12A",
+    "/GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C38",
+   "nets": [
+    "/GMP",
+    "/GND"
+   ],
+   "value": "470p",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 4.7e-10
+  },
+  {
+   "ref": "C39",
+   "nets": [
+    "/GMP",
+    "/GM_ANODE"
+   ],
+   "value": "10p 3kV",
+   "footprint": "aiee:CAP-TH_L5.5-W6.0-P7.50-D0.6-FORMED12",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-11
+  },
+  {
+   "ref": "C40",
+   "nets": [
+    "/+3V3",
+    "/GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 3.3,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 9.937465904849409e-08,
+   "c_eff_low": 9.894771424982366e-08,
+   "fraction": 0.9937465904849409,
+   "curve": "generic",
+   "rail": "/+3V3"
+  },
+  {
+   "ref": "C41",
+   "nets": [
+    "/CX1",
+    "/RCX1"
+   ],
+   "value": "1n C0G",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-09
+  },
+  {
+   "ref": "C42",
+   "nets": [
+    "/+3V3",
+    "/GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 3.3,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 9.937465904849409e-08,
+   "c_eff_low": 9.894771424982366e-08,
+   "fraction": 0.9937465904849409,
+   "curve": "generic",
+   "rail": "/+3V3"
+  },
+  {
+   "ref": "C43",
+   "nets": [
+    "/CX2",
+    "/RCX2"
+   ],
+   "value": "1n C0G",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-09
+  },
+  {
+   "ref": "C44",
+   "nets": [
+    "/+12",
+    "/GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 16.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 8.711340206185566e-08,
+   "c_eff_low": 8.000000000000001e-08,
+   "fraction": 0.8711340206185566,
+   "curve": "generic",
+   "rail": "/+12"
+  },
+  {
+   "ref": "C45",
+   "nets": [
+    "/+12",
+    "/GND"
+   ],
+   "value": "10u 25V",
+   "footprint": "aiee:C1206",
+   "rated_v": 25.0,
+   "c_nom": 9.999999999999999e-06,
+   "vdc": 16.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "1206",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 4.609396548615442e-06,
+   "c_eff_low": 3.3597369035879128e-06,
+   "fraction": 0.4609396548615443,
+   "curve": "generic",
+   "rail": "/+12"
+  },
+  {
+   "ref": "C46",
+   "nets": [
+    "/GND",
+    "/VREF2"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  },
+  {
+   "ref": "C47",
+   "nets": [
+    "/GND",
+    "/RTCT2"
+   ],
+   "value": "3.3n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 3.3e-09
+  },
+  {
+   "ref": "C48",
+   "nets": [
+    "/COMP2",
+    "/FB2"
+   ],
+   "value": "10n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-08
+  },
+  {
+   "ref": "C49",
+   "nets": [
+    "/GND",
+    "/ISENSE2"
+   ],
+   "value": "470p",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 4.7e-10
+  },
+  {
+   "ref": "C50",
+   "nets": [
+    "/GND",
+    "/VB2"
+   ],
+   "value": "10n 630V",
+   "footprint": "aiee:C1206",
+   "rated_v": 630.0,
+   "vdc": null,
+   "c_nom": 1e-08
+  },
+  {
+   "ref": "C51",
+   "nets": [
+    "/GA1",
+    "/SW2"
+   ],
+   "value": "1n 1kV",
+   "footprint": "aiee:C1206",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-09
+  },
+  {
+   "ref": "C52",
+   "nets": [
+    "/GMRAW",
+    "/VB2"
+   ],
+   "value": "1n 1kV",
+   "footprint": "aiee:C1206",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1e-09
+  },
+  {
+   "ref": "C53",
+   "nets": [
+    "/GMF",
+    "/GND"
+   ],
+   "value": "2.2n 2kV PP film",
+   "footprint": "aiee:CAP-TH_L17.0-W6.0-P15.00-D0.8",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 2.2000000000000003e-09
+  },
+  {
+   "ref": "C54",
+   "nets": [
+    "/+5V",
+    "/GND"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 5.0,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": true,
+   "notes": [],
+   "c_eff": 9.857595297227096e-08,
+   "c_eff_low": 9.761677788369877e-08,
+   "fraction": 0.9857595297227095,
+   "curve": "generic",
+   "rail": "/+5V"
+  },
+  {
+   "ref": "C55",
+   "nets": [
+    "/GND",
+    "/REF2"
+   ],
+   "value": "100n",
+   "footprint": "aiee:C0603",
+   "rated_v": null,
+   "vdc": null,
+   "c_nom": 1.0000000000000001e-07
+  }
+ ],
+ "dc_unknown": [
+  "C7",
+  "C10",
+  "C11",
+  "C12",
+  "C13",
+  "C14",
+  "C15",
+  "C16",
+  "C17",
+  "C18",
+  "C19",
+  "C20",
+  "C21",
+  "C22",
+  "C23",
+  "C24",
+  "C26",
+  "C27",
+  "C28",
+  "C29",
+  "C30",
+  "C31",
+  "C32",
+  "C33",
+  "C34",
+  "C35",
+  "C36",
+  "C37",
+  "C38",
+  "C39",
+  "C41",
+  "C43",
+  "C46",
+  "C47",
+  "C48",
+  "C49",
+  "C50",
+  "C51",
+  "C52",
+  "C53",
+  "C55"
+ ],
+ "known_unknowns": [
+  {
+   "ref": "C2",
+   "what": "dielectric",
+   "why": "not named in value or parts.json: X5R assumed for >= 1 uF"
+  },
+  {
+   "ref": "C3",
+   "what": "dielectric",
+   "why": "not named in value or parts.json: X5R assumed for >= 1 uF"
+  },
+  {
+   "ref": "C45",
+   "what": "dielectric",
+   "why": "not named in value or parts.json: X5R assumed for >= 1 uF"
+  },
+  {
+   "ref": "C9",
+   "what": "dielectric",
+   "why": "not named in value or parts.json: X5R assumed for >= 1 uF"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row B4B-XH-A(LF)(SN)",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row SS14",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row SMAJ15A",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row RST47UF25V035",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CL31A106KAHNNNE",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 78L05",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CL10A105KA8NNNC",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CL10A105KA8NNNC",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row XC6206P332MR-G",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CL10A105KA8NNNC",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CL10A105KA8NNNC",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CL31A106KAHNNNE",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row UC3843BD1R2G",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603KRX7R9BB104",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CL31A106KAHNNNE",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603KRX7R9BB104",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603KRX7R9BB332",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603KRX7R9BB103",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1N4148W",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row FRC1206F4704TS",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row FRC1206F4704TS",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row FRC1206F4704TS",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF9102T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603B471K500NT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F100JT5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row STD3NK80ZT4",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row FNR6045S102MT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row US1M",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row GRM31BR72J103KW01L",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206B102K102NT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206B102K102NT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row US1M",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row US1M",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206B102K102NT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206B102K102NT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row US1M",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row US1M",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206B102K102NT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206B102K102NT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row US1M",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row US1M",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206B102K102NT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206B102K102NT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row US1M",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row US1M",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206B102K102NT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206B102K102NT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row US1M",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row US1M",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F7505T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F7505T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F7505T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F7505T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F7505T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F7505T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F7505T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F7505T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F7505T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F7505T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F7505T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F7505T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF1504T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 3296W-1-205LF",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row MCP6001T-I/OT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603KRX7R9BB104",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603KRX7R9BB103",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603KRX7R9BB103",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603KRX7R9BB104",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CHV2512-JW-106ELF",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row S10B1E102KN0B0S0N0",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CHV2512-JW-106ELF",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row S10B1E102KN0B0S0N0",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CRHV2512AF100MFKE5",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CRHV2512AF100MFKE5",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row MMKP332J3G1501",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row MMB02070C2201FB200",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row BAV199LT1G",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row TLC2272AIDR",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603KRX7R9BB104",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603CG100J500NT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0805W8F1006T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603CG102J500NT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603WAF4702T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603CG220J500NT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CL31A106KAHNNNE",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row LM393DR",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603KRX7R9BB104",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 3296W-1-103LF",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603B471K500NT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row BAT54S,215",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC45SL3FD100JYNNA",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row SN74LVC1G123DCTR",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603KRX7R9BB104",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603CG102J500NT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row SN74LVC1G123DCTR",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603KRX7R9BB104",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603CG102J500NT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row UC3843BD1R2G",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603KRX7R9BB104",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CL31A106KAHNNNE",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603KRX7R9BB104",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603KRX7R9BB332",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603KRX7R9BB103",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1N4148W",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row FRC1206F4704TS",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row FRC1206F4704TS",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 0603B471K500NT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F100JT5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row STD3NK80ZT4",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row FNR6045S102MT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row US1M",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row GRM31BR72J103KW01L",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206B102K102NT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row US1M",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row US1M",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206B102K102NT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F7505T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F7505T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F7505T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F7505T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row RC0603FR-071M8L",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 3296W-1-105LF",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row HV121WJ0105T4E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row PS222J3F1505",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F1204T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F1204T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F1204T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F1204T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F7505T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F7505T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F7505T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F7505T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row 1206W4F7505T5E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row HV121WJ0206T4E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row HV121WJ0206T4E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row HV121WJ0206T4E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row HV121WJ0206T4E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row HV121WJ0206T4E",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row SMD4532-090NF",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row MCP6001T-I/OT",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603KRX7R9BB104",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  },
+  {
+   "ref": "",
+   "what": "parts.json row CC0603KRX7R9BB104",
+   "why": "parts.json row with no refdes and no netlist comp with that MPN"
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T08:15:57+00:00",
+ "input": "kicad/neutron.net",
+ "input_digest": "netlist_canonical:e71d5e48a92fe3bb5b0ac2dc0ef43f7401ee56b1555fa5f44a6af0638e9568f8"
+}

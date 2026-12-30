@@ -1,0 +1,168 @@
+{
+ "mpn": "XC6206P332MR-G",
+ "lcsc": "C5446",
+ "package": "SOT-23 (MR)",
+ "description": "3-terminal CMOS positive voltage regulator, fixed 3.3 V (+-2% accuracy grade), 200 mA max output, 1.0 uA typ supply current, current limit with foldback, low-ESR ceramic capacitor compatible",
+ "operating_temp_c": [
+  -40,
+  85
+ ],
+ "operating_temp_source": "Torex XC6206 ETR0305_004b p.3 Absolute Maximum Ratings: Operating Ambient Temperature Topr -40 ~ +85 C (also p.1 Features)",
+ "output_voltage": 3.3,
+ "pinout": [
+  {
+   "pin": "1",
+   "name": "VSS",
+   "type": "ground",
+   "notes": "Torex XC6206 ETR0305_004b p.2 Pin Assignment (SOT-23 column): VSS, ground"
+  },
+  {
+   "pin": "2",
+   "name": "VOUT",
+   "type": "power_out",
+   "notes": "Torex XC6206 ETR0305_004b p.2 Pin Assignment (SOT-23 column): VOUT, output"
+  },
+  {
+   "pin": "3",
+   "name": "VIN",
+   "type": "power_in",
+   "notes": "Torex XC6206 ETR0305_004b p.2 Pin Assignment (SOT-23 column): VIN, power input. Top view p.2: pin 3 alone on the top edge, pins 1 (VSS) and 2 (VOUT) on the bottom edge"
+  }
+ ],
+ "decoupling": [
+  {
+   "pins": [
+    "3"
+   ],
+   "value": "1.0uF ceramic VIN to VSS",
+   "notes": "Torex XC6206 ETR0305_004b p.1 Typical Application Circuit: CIN 1.0 uF (ceramic); p.6 Test Circuit 1 CIN 1.0 uF (ceramic). No minimum, ESR or placement rule is stated in text"
+  },
+  {
+   "pins": [
+    "2"
+   ],
+   "value": "1.0uF ceramic VOUT to VSS",
+   "notes": "Torex XC6206 ETR0305_004b p.1 Typical Application Circuit: CL 1.0 uF (ceramic); p.6 Test Circuit 1 CL 1.0 uF (ceramic); p.1 'compatible with low ESR ceramic capacitors'. No minimum, ESR range or placement rule is stated in text"
+  }
+ ],
+ "pin_requirements": [
+  {
+   "id": "CIN",
+   "pin": "VIN",
+   "to": "VSS",
+   "kinds": [
+    "C"
+   ],
+   "value": "1uF",
+   "source": "Torex XC6206 ETR0305_004b p.1 Typical Application Circuit CIN 1.0 uF (ceramic) VIN to VSS; p.6 Test Circuit 1"
+  },
+  {
+   "id": "CL",
+   "pin": "VOUT",
+   "to": "VSS",
+   "kinds": [
+    "C"
+   ],
+   "value": "1uF",
+   "source": "Torex XC6206 ETR0305_004b p.1 Typical Application Circuit CL 1.0 uF (ceramic) VOUT to VSS; p.6 Test Circuit 1"
+  }
+ ],
+ "land_pattern": {
+  "package": "SOT-23 (MR)",
+  "pad_count": 3,
+  "pitch_mm": 1.9,
+  "pitches_mm": [
+   {
+    "pads": [
+     "1",
+     "2"
+    ],
+    "pitch_mm": 1.9
+   }
+  ],
+  "pads_source": "Torex XC6206 ETR0305_004b p.13 Packaging Information SOT-23 (package outline only; the only reference pattern given, p.14, is for USP-6B)",
+  "pin1": "1",
+  "notes": "The datasheet gives NO recommended land pattern for SOT-23, only the outline (p.13, mm): body length 2.9+-0.2, body width 1.6 +0.2/-0.1, span over leads 2.8+-0.2, pin 1 to pin 2 1.9+-0.2, (0.95) pin to centreline (reference), lead width 0.4 +0.1/-0.05, lead thickness 0.15 +0.1/-0.05, height 1.1+-0.1, standoff 0~0.1, foot 0.2 min. Pin 3 sits opposite, centred between pins 1 and 2 (p.2 top view). Pad sizes and courtyard must come from a standard SOT-23-3 land."
+ },
+ "exposed_pad": {
+  "present": false
+ },
+ "layout_notes": [
+  "CIN 1.0 uF ceramic at VIN and CL 1.0 uF ceramic at VOUT, both to VSS (p.1 Typical Application Circuit). No layout section in the datasheet.",
+  "Power dissipation limit SOT-23 Pd 250 mW (p.3); IOUT = Pd / (VIN - VOUT) (p.3 note). No theta JA stated.",
+  "3.3 V type: IOUTMAX 200 mA min, dropout 75/350 mV typ/max at 30 mA, 250/680 mV typ/max at 100 mA, load regulation 60 mV max (1-100 mA), short-circuit current 100 mA typ (p.5 E-2..E-6)."
+ ],
+ "abs_max": [
+  {
+   "param": "Input voltage VIN",
+   "value": 7.0,
+   "unit": "V"
+  },
+  {
+   "param": "Output current IOUT (= Pd / (VIN - VOUT))",
+   "value": 500,
+   "unit": "mA"
+  },
+  {
+   "param": "Output voltage VOUT",
+   "value": "VSS-0.3~VIN+0.3",
+   "unit": "V"
+  },
+  {
+   "param": "Power dissipation Pd (SOT-23)",
+   "value": 250,
+   "unit": "mW"
+  },
+  {
+   "param": "Operating ambient temperature",
+   "value": "-40~85",
+   "unit": "C"
+  },
+  {
+   "param": "Storage temperature",
+   "value": "-55~125",
+   "unit": "C"
+  }
+ ],
+ "pin_ratings": [
+  {
+   "pins": [
+    "VIN"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "max": 7.0,
+   "source": "Torex XC6206 ETR0305_004b p.3 Absolute Maximum Ratings: VIN 7.0 V (no minimum stated)"
+  },
+  {
+   "pins": [
+    "VOUT"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "min": -0.3,
+   "max": "VIN+0.3",
+   "source": "Torex XC6206 ETR0305_004b p.3 Absolute Maximum Ratings: VOUT VSS-0.3 ~ VIN+0.3"
+  },
+  {
+   "pins": [
+    "VIN"
+   ],
+   "kind": "voltage",
+   "level": "recommended",
+   "min": 1.8,
+   "max": 6.0,
+   "source": "Torex XC6206 ETR0305_004b p.4 Electrical Characteristics: Input Voltage VIN 1.8 min, 6.0 max"
+  },
+  {
+   "pins": [
+    "VOUT"
+   ],
+   "kind": "current",
+   "level": "recommended",
+   "max": 0.2,
+   "source": "Torex XC6206 ETR0305_004b p.5 E-2: IOUTMAX 200 mA (MIN column) for VOUT(T) 3.0-3.9 V"
+  }
+ ],
+ "source_pdf": "parts/datasheets/C5446.pdf"
+}

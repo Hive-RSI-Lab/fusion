@@ -1,0 +1,6486 @@
+{
+ "script": "sim_blocks",
+ "schema": "pcb-flow/sim-blocks/1",
+ "status": "finding",
+ "input": {
+  "net": "kicad/coil-driver.net",
+  "constraints": "kicad/constraints.json",
+  "parts": "parts",
+  "power_tree": "architecture/power_tree.md"
+ },
+ "coverage": {
+  "blocks": 15,
+  "simulated": 6,
+  "judged": 4,
+  "skipped": 9,
+  "ratio": 0.4
+ },
+ "elapsed_s": 44.09,
+ "workers": 6,
+ "findings": [
+  {
+   "block": "reg:U105:+3V3_A",
+   "kind": "regulator",
+   "measure": "vout_ss",
+   "nom": 1.13061,
+   "min": 0.9430123,
+   "max": 1.412001,
+   "lo_bound": 3.2009999999999996,
+   "hi_bound": 3.399,
+   "margin": -2.2579876999999997,
+   "margin_rel": -0.7054007185254608,
+   "why": "rail within +-3%",
+   "worst_at": {
+    "cout": 1.3319999999999998e-05,
+    "vref": 0.8
+   }
+  },
+  {
+   "block": "reg:U105:+3V3_A",
+   "kind": "regulator",
+   "measure": "vout_hi",
+   "nom": 1.301848,
+   "min": 1.085701,
+   "max": 1.62606,
+   "lo_bound": 3.2009999999999996,
+   "hi_bound": 3.399,
+   "margin": -2.1152989999999994,
+   "margin_rel": -0.6608244298656668,
+   "why": "rail within +-3% at full load",
+   "worst_at": {
+    "cout": 1.3319999999999998e-05,
+    "vref": 0.8
+   }
+  },
+  {
+   "block": "reg:U105:+3V3_A",
+   "kind": "regulator",
+   "measure": "step_ovs",
+   "nom": 0.16645333333333334,
+   "min": 0.13871475757575757,
+   "max": 0.20805878787878787,
+   "lo_bound": null,
+   "hi_bound": 0.05,
+   "margin": -0.15805878787878785,
+   "margin_rel": -3.161175757575757,
+   "why": "load release overshoot under 5% of vout",
+   "worst_at": {
+    "cout": 8.88e-06,
+    "vref": 0.8
+   }
+  },
+  {
+   "block": "reg:U105:+3V3_A",
+   "kind": "regulator",
+   "note": "measure did not come back at nominal",
+   "measure": "t_start",
+   "nom": null,
+   "min": null,
+   "max": null,
+   "lo_bound": 0,
+   "hi_bound": null,
+   "margin": null,
+   "margin_rel": null,
+   "why": "the rail comes up",
+   "worst_at": null
+  }
+ ],
+ "reported": [
+  {
+   "block": "prot:U102:/USB_DN",
+   "kind": "protect",
+   "measure": "esd_iic_tlp",
+   "nom": 6.641437,
+   "lo_bound": null,
+   "hi_bound": 1.3333333333333333,
+   "why": "esd: current into the protected pin's own diodes over the strike's second peak (10 to 400 ns), under its HBM 2 kV (assumed) / 1.5 kohm, 1.33 A, for its 100 ns TLP It2; judged at both ends of pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+   "note": "reported, not judged: fails at r_on 1.15 ohm, passes at r_on 11.3 ohm (pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP))",
+   "ends": {
+    "measure": "esdhi_iic_tlp",
+    "what": "pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+    "at": [
+     "r_on 1.15 ohm",
+     "r_on 11.3 ohm"
+    ],
+    "judged_at": "r_on 1.15 ohm",
+    "each": [
+     {
+      "nom": 6.641437,
+      "min": 6.628467,
+      "max": 7.407772,
+      "margin": -6.0744386666666665,
+      "ok": false
+     },
+     {
+      "nom": 0.9413252,
+      "min": 0.9405466,
+      "max": 1.048336,
+      "margin": 0.2849973333333333,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "block": "prot:U102:/USB_DN",
+   "kind": "protect",
+   "measure": "esd_iic_t100",
+   "nom": 4.137475075453628,
+   "lo_bound": null,
+   "hi_bound": 1.3333333333333333,
+   "why": "esd: the pin's current over 10 to 400 ns as the 100 ns rectangle of its I2t, under its HBM 2 kV (assumed) / 1.5 kohm, 1.33 A, for its 100 ns TLP It2; judged at both ends of pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+   "note": "reported, not judged: fails at r_on 1.15 ohm, passes at r_on 11.3 ohm (pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP))",
+   "ends": {
+    "measure": "esdhi_iic_t100",
+    "what": "pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+    "at": [
+     "r_on 1.15 ohm",
+     "r_on 11.3 ohm"
+    ],
+    "judged_at": "r_on 1.15 ohm",
+    "each": [
+     {
+      "nom": 4.137475075453628,
+      "min": 4.124087777921319,
+      "max": 4.5411232090750415,
+      "margin": -3.2077898757417085,
+      "ok": false
+     },
+     {
+      "nom": 0.595425897992353,
+      "min": 0.5941329817473526,
+      "max": 0.6470641390156002,
+      "margin": 0.686269194317733,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "block": "prot:U102:/USB_DN",
+   "kind": "protect",
+   "measure": "esd_iic_pk",
+   "nom": 20.00094,
+   "lo_bound": null,
+   "hi_bound": 1.3333333333333333,
+   "why": "esd: peak current into the protected pin's own diodes (~1 ns first peak), under its HBM 2 kV (assumed) / 1.5 kohm, 1.33 A, for its 100 ns TLP It2; judged at both ends of pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+   "note": "reported, not judged: the first peak is over the pin's 100 ns limit; a ~1 ns pulse fails it at a higher current, by how much its HBM rating does not say (give vf_it2_a from its VF-TLP curve); at worst 17.2x its bound",
+   "ends": {
+    "measure": "esdhi_iic_pk",
+    "what": "pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+    "at": [
+     "r_on 1.15 ohm",
+     "r_on 11.3 ohm"
+    ],
+    "judged_at": "r_on 1.15 ohm",
+    "each": [
+     {
+      "nom": 20.00094,
+      "min": 19.90798,
+      "max": 22.93903,
+      "margin": -21.605696666666667,
+      "ok": false
+     },
+     {
+      "nom": 4.913154,
+      "min": 4.890835,
+      "max": 5.637735,
+      "margin": -4.304401666666667,
+      "ok": false
+     }
+    ]
+   }
+  },
+  {
+   "block": "prot:U102:/USB_DP",
+   "kind": "protect",
+   "measure": "esd_iic_tlp",
+   "nom": 6.641437,
+   "lo_bound": null,
+   "hi_bound": 1.3333333333333333,
+   "why": "esd: current into the protected pin's own diodes over the strike's second peak (10 to 400 ns), under its HBM 2 kV (assumed) / 1.5 kohm, 1.33 A, for its 100 ns TLP It2; judged at both ends of pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+   "note": "reported, not judged: fails at r_on 1.15 ohm, passes at r_on 11.3 ohm (pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP))",
+   "ends": {
+    "measure": "esdhi_iic_tlp",
+    "what": "pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+    "at": [
+     "r_on 1.15 ohm",
+     "r_on 11.3 ohm"
+    ],
+    "judged_at": "r_on 1.15 ohm",
+    "each": [
+     {
+      "nom": 6.641437,
+      "min": 6.628467,
+      "max": 7.407772,
+      "margin": -6.0744386666666665,
+      "ok": false
+     },
+     {
+      "nom": 0.9413252,
+      "min": 0.9405466,
+      "max": 1.048336,
+      "margin": 0.2849973333333333,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "block": "prot:U102:/USB_DP",
+   "kind": "protect",
+   "measure": "esd_iic_t100",
+   "nom": 4.137475075453628,
+   "lo_bound": null,
+   "hi_bound": 1.3333333333333333,
+   "why": "esd: the pin's current over 10 to 400 ns as the 100 ns rectangle of its I2t, under its HBM 2 kV (assumed) / 1.5 kohm, 1.33 A, for its 100 ns TLP It2; judged at both ends of pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+   "note": "reported, not judged: fails at r_on 1.15 ohm, passes at r_on 11.3 ohm (pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP))",
+   "ends": {
+    "measure": "esdhi_iic_t100",
+    "what": "pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+    "at": [
+     "r_on 1.15 ohm",
+     "r_on 11.3 ohm"
+    ],
+    "judged_at": "r_on 1.15 ohm",
+    "each": [
+     {
+      "nom": 4.137475075453628,
+      "min": 4.124087777921319,
+      "max": 4.5411232090750415,
+      "margin": -3.2077898757417085,
+      "ok": false
+     },
+     {
+      "nom": 0.595425897992353,
+      "min": 0.5941329817473526,
+      "max": 0.6470641390156002,
+      "margin": 0.686269194317733,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "block": "prot:U102:/USB_DP",
+   "kind": "protect",
+   "measure": "esd_iic_pk",
+   "nom": 20.00094,
+   "lo_bound": null,
+   "hi_bound": 1.3333333333333333,
+   "why": "esd: peak current into the protected pin's own diodes (~1 ns first peak), under its HBM 2 kV (assumed) / 1.5 kohm, 1.33 A, for its 100 ns TLP It2; judged at both ends of pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+   "note": "reported, not judged: the first peak is over the pin's 100 ns limit; a ~1 ns pulse fails it at a higher current, by how much its HBM rating does not say (give vf_it2_a from its VF-TLP curve); at worst 17.2x its bound",
+   "ends": {
+    "measure": "esdhi_iic_pk",
+    "what": "pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+    "at": [
+     "r_on 1.15 ohm",
+     "r_on 11.3 ohm"
+    ],
+    "judged_at": "r_on 1.15 ohm",
+    "each": [
+     {
+      "nom": 20.00094,
+      "min": 19.90798,
+      "max": 22.93903,
+      "margin": -21.605696666666667,
+      "ok": false
+     },
+     {
+      "nom": 4.913154,
+      "min": 4.890835,
+      "max": 5.637735,
+      "margin": -4.304401666666667,
+      "ok": false
+     }
+    ]
+   }
+  }
+ ],
+ "blocks": [
+  {
+   "schema": "eng/sim-bench/1",
+   "id": "reg:U101:+3V3",
+   "kind": "regulator",
+   "models": [
+    {
+     "ref": "",
+     "mpn": "",
+     "source": "generic",
+     "model": "output-pole LDO"
+    }
+   ],
+   "assumed": [
+    "vref = 0.8 (fixed-output part: internal divider)",
+    "rbot = 100000 (internal divider)",
+    "esr = 0.005 (ceramic output cap)",
+    "ilim = 0.96 (no current limit given)",
+    "i_lo = 0.06 (load step 10%-100%)",
+    "rsrc = 0.01 (source impedance)",
+    "cin = 1e-05 (input cap)",
+    "uvlo = 3.5 (UVLO)",
+    "vin_ramp = 0.001 (input ramp)",
+    "en_delay = 0 (enable at UVLO)",
+    "tss = 0.0002 (soft start)",
+    "slew = 1e+06 (load slew A/s)",
+    "ugf = 300000 (LDO loop unity gain, generic)",
+    "vdo = 0.3 (dropout at full load)",
+    "cout_tol = 0.2 (MLCC)",
+    "vref_tol = 0.015 (Vref)",
+    "vout_tol = 0.03 (rail accuracy)",
+    "step_dv = 0.05 (load-step window)",
+    "overshoot = 0.05 (start-up overshoot)",
+    "settle_band = 0.01 (settle band)",
+    "pm_min = 45 (PM floor)",
+    "U101 vout from rail voltage",
+    "U101 iout from constraints power current_a"
+   ],
+   "tolerance": {
+    "analysis": "wca",
+    "params": {
+     "cout": {
+      "nom": 2.7799999999999998e-05,
+      "lo": 2.224e-05,
+      "hi": 3.336e-05,
+      "dist": "uniform",
+      "source": "output cap tolerance",
+      "assumed": true
+     },
+     "vref": {
+      "nom": 0.8,
+      "lo": 0.788,
+      "hi": 0.8119999999999999,
+      "dist": "uniform",
+      "source": "reference tolerance",
+      "assumed": true
+     }
+    }
+   },
+   "top3": {
+    "vout_ss": [
+     {
+      "param": "vref",
+      "norm": 1.0003470901267233
+     }
+    ],
+    "vout_su_max": [
+     {
+      "param": "vref",
+      "norm": 1.0003470901267233
+     }
+    ],
+    "t_90": [
+     {
+      "param": "vref",
+      "norm": -0.20451964569611072
+     },
+     {
+      "param": "cout",
+      "norm": 0.0005677946854445282
+     }
+    ],
+    "il_pk": [
+     {
+      "param": "vref",
+      "norm": 1.6666444447886622e-05
+     }
+    ],
+    "iin_pk": [
+     {
+      "param": "cout",
+      "norm": 0.8065651980568597
+     },
+     {
+      "param": "vref",
+      "norm": 0.806573989916437
+     }
+    ],
+    "vout_dip": [
+     {
+      "param": "vref",
+      "norm": 1.003481777683171
+     }
+    ],
+    "vout_hi": [
+     {
+      "param": "vref",
+      "norm": 1.003481777683171
+     }
+    ],
+    "vout_ovs": [
+     {
+      "param": "vref",
+      "norm": 1.0003470901267233
+     }
+    ],
+    "t_start": [
+     {
+      "param": "vref",
+      "norm": -0.9972314507197955
+     },
+     {
+      "param": "cout",
+      "norm": 0.002768549280190761
+     }
+    ],
+    "loop_fc_hz": [
+     {
+      "param": "cout",
+      "norm": -0.906912763201219
+     }
+    ],
+    "loop_pm_deg": [
+     {
+      "param": "cout",
+      "norm": 0.19274011931665397
+     }
+    ],
+    "loop_t_lf_db": [
+     {
+      "param": "cout",
+      "norm": -0.14476964262240347
+     }
+    ]
+   },
+   "nominal": {
+    "vout_ss": 3.298855,
+    "vout_su_max": 3.298855,
+    "t_90": 0.0008806,
+    "il_pk": 0.600008,
+    "iin_pk": 0.5687079,
+    "vout_dip": 3.28855,
+    "vout_hi": 3.28855,
+    "vout_ovs": 3.298855,
+    "t_start": 0.00018060000000000005,
+    "step_dip": 0.0,
+    "step_ovs": 0.0,
+    "load_reg": 0.003122727272727343,
+    "ts_step": 0.0,
+    "loop_fc_hz": 294400.25878332905,
+    "loop_pm_deg": 86.30532645733693,
+    "loop_t_lf_db": 60.00000021740982
+   },
+   "spread": {
+    "vout_ss": {
+     "nom": 3.298855,
+     "eva_min": 3.249355,
+     "eva_min_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.788
+     },
+     "eva_max": 3.348355,
+     "eva_max_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8119999999999999
+     },
+     "rss_sigma": 0.028578838324886297,
+     "rss_min": 3.2131184850253414,
+     "rss_max": 3.384591514974659,
+     "min": 3.249355,
+     "max": 3.348355,
+     "min_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.788
+     },
+     "max_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8119999999999999
+     }
+    },
+    "vout_su_max": {
+     "nom": 3.298855,
+     "eva_min": 3.249355,
+     "eva_min_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.788
+     },
+     "eva_max": 3.348355,
+     "eva_max_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8119999999999999
+     },
+     "rss_sigma": 0.028578838324886297,
+     "rss_min": 3.2131184850253414,
+     "rss_max": 3.384591514974659,
+     "min": 3.249355,
+     "max": 3.348355,
+     "min_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.788
+     },
+     "max_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8119999999999999
+     }
+    },
+    "t_90": {
+     "nom": 0.0008806,
+     "eva_min": 0.000877833,
+     "eva_min_at": {
+      "cout": 2.224e-05,
+      "vref": 0.8119999999999999
+     },
+     "eva_max": 0.000883448,
+     "eva_max_at": {
+      "cout": 3.336e-05,
+      "vref": 0.788
+     },
+     "rss_sigma": 1.5607799599345245e-06,
+     "rss_min": 0.0008759176601201965,
+     "rss_max": 0.0008852823398798036,
+     "min": 0.000877833,
+     "max": 0.000883448,
+     "min_at": {
+      "cout": 2.224e-05,
+      "vref": 0.8119999999999999
+     },
+     "max_at": {
+      "cout": 3.336e-05,
+      "vref": 0.788
+     }
+    },
+    "il_pk": {
+     "nom": 0.600008,
+     "eva_min": 0.6000079,
+     "eva_min_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.788
+     },
+     "eva_max": 0.6000081,
+     "eva_max_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8119999999999999
+     },
+     "rss_sigma": 8.660254038093386e-08,
+     "rss_min": 0.6000077401923788,
+     "rss_max": 0.6000082598076212,
+     "min": 0.6000079,
+     "max": 0.6000081,
+     "min_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.788
+     },
+     "max_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8119999999999999
+     }
+    },
+    "iin_pk": {
+     "nom": 0.5687079,
+     "eva_min": 0.4714634,
+     "eva_min_at": {
+      "cout": 2.224e-05,
+      "vref": 0.788
+     },
+     "eva_max": 0.6687046,
+     "eva_max_at": {
+      "cout": 3.336e-05,
+      "vref": 0.8119999999999999
+     },
+     "rss_sigma": 0.053114875230738184,
+     "rss_min": 0.4093632743077855,
+     "rss_max": 0.7280525256922146,
+     "min": 0.4714634,
+     "max": 0.6687046,
+     "min_at": {
+      "cout": 2.224e-05,
+      "vref": 0.788
+     },
+     "max_at": {
+      "cout": 3.336e-05,
+      "vref": 0.8119999999999999
+     }
+    },
+    "vout_dip": {
+     "nom": 3.28855,
+     "eva_min": 3.23905,
+     "eva_min_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.788
+     },
+     "eva_max": 3.33805,
+     "eva_max_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8119999999999999
+     },
+     "rss_sigma": 0.028578838324886297,
+     "rss_min": 3.202813485025341,
+     "rss_max": 3.3742865149746586,
+     "min": 3.23905,
+     "max": 3.33805,
+     "min_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.788
+     },
+     "max_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8119999999999999
+     }
+    },
+    "vout_hi": {
+     "nom": 3.28855,
+     "eva_min": 3.23905,
+     "eva_min_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.788
+     },
+     "eva_max": 3.33805,
+     "eva_max_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8119999999999999
+     },
+     "rss_sigma": 0.028578838324886297,
+     "rss_min": 3.202813485025341,
+     "rss_max": 3.3742865149746586,
+     "min": 3.23905,
+     "max": 3.33805,
+     "min_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.788
+     },
+     "max_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8119999999999999
+     }
+    },
+    "vout_ovs": {
+     "nom": 3.298855,
+     "eva_min": 3.249355,
+     "eva_min_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.788
+     },
+     "eva_max": 3.348355,
+     "eva_max_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8119999999999999
+     },
+     "rss_sigma": 0.028578838324886297,
+     "rss_min": 3.2131184850253414,
+     "rss_max": 3.384591514974659,
+     "min": 3.249355,
+     "max": 3.348355,
+     "min_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.788
+     },
+     "max_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8119999999999999
+     }
+    },
+    "t_start": {
+     "nom": 0.00018060000000000005,
+     "eva_min": 0.00017783299999999996,
+     "eva_min_at": {
+      "cout": 2.224e-05,
+      "vref": 0.8119999999999999
+     },
+     "eva_max": 0.000183448,
+     "eva_max_at": {
+      "cout": 3.336e-05,
+      "vref": 0.788
+     },
+     "rss_sigma": 1.5607799599345245e-06,
+     "rss_min": 0.00017591766012019648,
+     "rss_max": 0.00018528233987980363,
+     "min": 0.00017783299999999996,
+     "max": 0.000183448,
+     "min_at": {
+      "cout": 2.224e-05,
+      "vref": 0.8119999999999999
+     },
+     "max_at": {
+      "cout": 3.336e-05,
+      "vref": 0.788
+     }
+    },
+    "step_dip": {
+     "nom": 0.0,
+     "eva_min": 0.0,
+     "eva_min_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8
+     },
+     "eva_max": 0.0,
+     "eva_max_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8
+     },
+     "rss_sigma": 0.0,
+     "rss_min": 0.0,
+     "rss_max": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "min_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8
+     },
+     "max_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8
+     }
+    },
+    "step_ovs": {
+     "nom": 0.0,
+     "eva_min": 0.0,
+     "eva_min_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8
+     },
+     "eva_max": 0.0,
+     "eva_max_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8
+     },
+     "rss_sigma": 0.0,
+     "rss_min": 0.0,
+     "rss_max": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "min_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8
+     },
+     "max_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8
+     }
+    },
+    "load_reg": {
+     "nom": 0.003122727272727343,
+     "eva_min": 0.003122727272727343,
+     "eva_min_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8
+     },
+     "eva_max": 0.003122727272727343,
+     "eva_max_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8
+     },
+     "rss_sigma": 0.0,
+     "rss_min": 0.003122727272727343,
+     "rss_max": 0.003122727272727343,
+     "min": 0.003122727272727343,
+     "max": 0.003122727272727343,
+     "min_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8
+     },
+     "max_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8
+     }
+    },
+    "ts_step": {
+     "nom": 0.0,
+     "eva_min": 0.0,
+     "eva_min_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8
+     },
+     "eva_max": 0.0,
+     "eva_max_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8
+     },
+     "rss_sigma": 0.0,
+     "rss_min": 0.0,
+     "rss_max": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "min_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8
+     },
+     "max_at": {
+      "cout": 2.7799999999999998e-05,
+      "vref": 0.8
+     }
+    },
+    "loop_fc_hz": {
+     "nom": 294400.25878332905,
+     "eva_min": 249016.44881532143,
+     "eva_min_at": {
+      "cout": 3.336e-05,
+      "vref": 0.8
+     },
+     "eva_max": 359090.38138151116,
+     "eva_max_at": {
+      "cout": 2.224e-05,
+      "vref": 0.8
+     },
+     "rss_sigma": 30829.96769073998,
+     "rss_min": 201910.35571110912,
+     "rss_max": 386890.16185554897,
+     "min": 249016.44881532143,
+     "max": 359090.38138151116,
+     "min_at": {
+      "cout": 3.336e-05,
+      "vref": 0.8
+     },
+     "max_at": {
+      "cout": 2.224e-05,
+      "vref": 0.8
+     }
+    },
+    "loop_pm_deg": {
+     "nom": 86.30532645733693,
+     "eva_min": 82.33268628253843,
+     "eva_min_at": {
+      "cout": 2.224e-05,
+      "vref": 0.8
+     },
+     "eva_max": 89.16058438921215,
+     "eva_max_at": {
+      "cout": 3.336e-05,
+      "vref": 0.8
+     },
+     "rss_sigma": 1.9207864857495986,
+     "rss_min": 80.54296700008814,
+     "rss_max": 92.06768591458572,
+     "min": 82.33268628253843,
+     "max": 89.16058438921215,
+     "min_at": {
+      "cout": 2.224e-05,
+      "vref": 0.8
+     },
+     "max_at": {
+      "cout": 3.336e-05,
+      "vref": 0.8
+     }
+    },
+    "loop_t_lf_db": {
+     "nom": 60.00000021740982,
+     "eva_min": 58.41637542763769,
+     "eva_min_at": {
+      "cout": 3.336e-05,
+      "vref": 0.8
+     },
+     "eva_max": 61.93820037024157,
+     "eva_max_at": {
+      "cout": 2.224e-05,
+      "vref": 0.8
+     },
+     "rss_sigma": 1.0029935092967106,
+     "rss_min": 56.99101968951969,
+     "rss_max": 63.00898074529995,
+     "min": 58.41637542763769,
+     "max": 61.93820037024157,
+     "min_at": {
+      "cout": 3.336e-05,
+      "vref": 0.8
+     },
+     "max_at": {
+      "cout": 2.224e-05,
+      "vref": 0.8
+     }
+    }
+   },
+   "checks": [
+    {
+     "measure": "vout_ss",
+     "nom": 3.298855,
+     "min": 3.249355,
+     "max": 3.348355,
+     "lo_bound": 3.2009999999999996,
+     "hi_bound": 3.399,
+     "why": "rail within +-3%",
+     "margin": 0.04835500000000037,
+     "margin_rel": 0.015106216807247852,
+     "ok": true
+    },
+    {
+     "measure": "vout_su_max",
+     "nom": 3.298855,
+     "min": 3.249355,
+     "max": 3.348355,
+     "lo_bound": null,
+     "hi_bound": 3.465,
+     "why": "start-up overshoot under 5%",
+     "margin": 0.11664499999999967,
+     "margin_rel": 0.03366378066378057,
+     "ok": true
+    },
+    {
+     "measure": "vout_hi",
+     "nom": 3.28855,
+     "min": 3.23905,
+     "max": 3.33805,
+     "lo_bound": 3.2009999999999996,
+     "hi_bound": 3.399,
+     "why": "rail within +-3% at full load",
+     "margin": 0.03805000000000058,
+     "margin_rel": 0.011886910340518772,
+     "ok": true
+    },
+    {
+     "measure": "step_dip",
+     "nom": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "lo_bound": null,
+     "hi_bound": 0.05,
+     "why": "load step dip under 5% of vout",
+     "margin": 0.05,
+     "margin_rel": 1.0,
+     "ok": true
+    },
+    {
+     "measure": "step_ovs",
+     "nom": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "lo_bound": null,
+     "hi_bound": 0.05,
+     "why": "load release overshoot under 5% of vout",
+     "margin": 0.05,
+     "margin_rel": 1.0,
+     "ok": true
+    },
+    {
+     "measure": "loop_pm_deg",
+     "nom": 86.30532645733693,
+     "min": 82.33268628253843,
+     "max": 89.16058438921215,
+     "lo_bound": 45,
+     "hi_bound": null,
+     "why": "phase margin",
+     "margin": 37.33268628253843,
+     "margin_rel": 0.8296152507230763,
+     "ok": true
+    },
+    {
+     "measure": "t_start",
+     "nom": 0.00018060000000000005,
+     "min": 0.00017783299999999996,
+     "max": 0.000183448,
+     "lo_bound": 0,
+     "hi_bound": null,
+     "why": "the rail comes up",
+     "margin": 0.00017783299999999996,
+     "margin_rel": null,
+     "ok": true
+    }
+   ],
+   "warnings": [],
+   "elapsed_s": 1.294,
+   "status": "pass"
+  },
+  {
+   "schema": "eng/sim-bench/1",
+   "id": "reg:U105:+3V3_A",
+   "kind": "regulator",
+   "models": [
+    {
+     "ref": "",
+     "mpn": "",
+     "source": "generic",
+     "model": "output-pole LDO"
+    }
+   ],
+   "assumed": [
+    "vref = 0.8 (fixed-output part: internal divider)",
+    "rbot = 100000 (internal divider)",
+    "esr = 0.005 (ceramic output cap)",
+    "ilim = 0.032 (no current limit given)",
+    "i_lo = 0.002 (load step 10%-100%)",
+    "rsrc = 0.01 (source impedance)",
+    "cin = 1e-05 (input cap)",
+    "uvlo = 3.5 (UVLO)",
+    "vin_ramp = 0.001 (input ramp)",
+    "en_delay = 0 (enable at UVLO)",
+    "tss = 0.0002 (soft start)",
+    "slew = 1e+06 (load slew A/s)",
+    "ugf = 300000 (LDO loop unity gain, generic)",
+    "vdo = 0.3 (dropout at full load)",
+    "cout_tol = 0.2 (MLCC)",
+    "vref_tol = 0.015 (Vref)",
+    "vout_tol = 0.03 (rail accuracy)",
+    "step_dv = 0.05 (load-step window)",
+    "overshoot = 0.05 (start-up overshoot)",
+    "settle_band = 0.01 (settle band)",
+    "pm_min = 45 (PM floor)",
+    "U105 vout from rail voltage",
+    "U105 iout from constraints power current_a"
+   ],
+   "tolerance": {
+    "analysis": "wca",
+    "params": {
+     "cout": {
+      "nom": 1.1099999999999999e-05,
+      "lo": 8.88e-06,
+      "hi": 1.3319999999999998e-05,
+      "dist": "uniform",
+      "source": "output cap tolerance",
+      "assumed": true
+     },
+     "vref": {
+      "nom": 0.8,
+      "lo": 0.788,
+      "hi": 0.8119999999999999,
+      "dist": "uniform",
+      "source": "reference tolerance",
+      "assumed": true
+     }
+    }
+   },
+   "top3": {
+    "vout_ss": [
+     {
+      "param": "cout",
+      "norm": -0.9956572115937381
+     }
+    ],
+    "vout_su_max": [
+     {
+      "param": "cout",
+      "norm": -0.9957879509870616
+     },
+     {
+      "param": "vref",
+      "norm": 4.254594962209553e-05
+     }
+    ],
+    "iin_pk": [
+     {
+      "param": "cout",
+      "norm": -0.00018851011970155628
+     },
+     {
+      "param": "vref",
+      "norm": -0.001460953427640053
+     }
+    ],
+    "vout_dip": [
+     {
+      "param": "cout",
+      "norm": -0.9957887162091491
+     }
+    ],
+    "vout_hi": [
+     {
+      "param": "cout",
+      "norm": -0.9962760629505164
+     }
+    ],
+    "vout_ovs": [
+     {
+      "param": "cout",
+      "norm": -0.9970498349312387
+     }
+    ],
+    "step_dip": [
+     {
+      "param": "cout",
+      "norm": -1.0008161842199237
+     }
+    ],
+    "step_ovs": [
+     {
+      "param": "cout",
+      "norm": -0.99991625644462
+     }
+    ],
+    "load_reg": [
+     {
+      "param": "cout",
+      "norm": -1.000362069166939
+     }
+    ],
+    "ts_step": [
+     {
+      "param": "cout",
+      "norm": -0.38787954014506404
+     }
+    ],
+    "loop_fc_hz": [
+     {
+      "param": "cout",
+      "norm": -0.9123788328995057
+     }
+    ],
+    "loop_pm_deg": [
+     {
+      "param": "cout",
+      "norm": 0.20213798595239146
+     }
+    ],
+    "loop_t_lf_db": [
+     {
+      "param": "cout",
+      "norm": -0.14476965012192825
+     }
+    ]
+   },
+   "nominal": {
+    "vout_ss": 1.13061,
+    "vout_su_max": 1.1752,
+    "il_pk": 0.032,
+    "iin_pk": 0.08487608,
+    "vout_dip": 1.175651,
+    "vout_hi": 1.301848,
+    "vout_ovs": 1.679906,
+    "step_dip": 0.038241515151515124,
+    "step_ovs": 0.16645333333333334,
+    "load_reg": -0.05189030303030304,
+    "ts_step": 8.593733332993648e-05,
+    "loop_fc_hz": 287218.2438563714,
+    "loop_pm_deg": 78.01802556525341,
+    "loop_t_lf_db": 60.00000057136633
+   },
+   "spread": {
+    "vout_ss": {
+     "nom": 1.13061,
+     "eva_min": 0.9430123,
+     "eva_min_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8
+     },
+     "eva_max": 1.412001,
+     "eva_max_at": {
+      "cout": 8.88e-06,
+      "vref": 0.8
+     },
+     "rss_sigma": 0.12998463960535186,
+     "rss_min": 0.7406560811839443,
+     "rss_max": 1.5205639188160553,
+     "min": 0.9430123,
+     "max": 1.412001,
+     "min_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8
+     },
+     "max_at": {
+      "cout": 8.88e-06,
+      "vref": 0.8
+     }
+    },
+    "vout_su_max": {
+     "nom": 1.1752,
+     "eva_min": 0.9801712,
+     "eva_min_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.788
+     },
+     "eva_max": 1.467739,
+     "eva_max_at": {
+      "cout": 8.88e-06,
+      "vref": 0.8119999999999999
+     },
+     "rss_sigma": 0.13512883050452507,
+     "rss_min": 0.7698135084864248,
+     "rss_max": 1.5805864915135752,
+     "min": 0.9801712,
+     "max": 1.467739,
+     "min_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.788
+     },
+     "max_at": {
+      "cout": 8.88e-06,
+      "vref": 0.8119999999999999
+     }
+    },
+    "il_pk": {
+     "nom": 0.032,
+     "eva_min": 0.032,
+     "eva_min_at": {
+      "cout": 1.1099999999999999e-05,
+      "vref": 0.8
+     },
+     "eva_max": 0.032,
+     "eva_max_at": {
+      "cout": 1.1099999999999999e-05,
+      "vref": 0.8
+     },
+     "rss_sigma": 0.0,
+     "rss_min": 0.032,
+     "rss_max": 0.032,
+     "min": 0.032,
+     "max": 0.032,
+     "min_at": {
+      "cout": 1.1099999999999999e-05,
+      "vref": 0.8
+     },
+     "max_at": {
+      "cout": 1.1099999999999999e-05,
+      "vref": 0.8
+     }
+    },
+    "iin_pk": {
+     "nom": 0.08487608,
+     "eva_min": 0.08487151,
+     "eva_min_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8119999999999999
+     },
+     "eva_max": 0.08488168,
+     "eva_max_at": {
+      "cout": 8.88e-06,
+      "vref": 0.788
+     },
+     "rss_sigma": 2.1369448597474282e-06,
+     "rss_min": 0.08486966916542077,
+     "rss_max": 0.08488249083457924,
+     "min": 0.08487151,
+     "max": 0.08488168,
+     "min_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8119999999999999
+     },
+     "max_at": {
+      "cout": 8.88e-06,
+      "vref": 0.788
+     }
+    },
+    "vout_dip": {
+     "nom": 1.175651,
+     "eva_min": 0.9805469,
+     "eva_min_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8
+     },
+     "eva_max": 1.468301,
+     "eva_max_at": {
+      "cout": 8.88e-06,
+      "vref": 0.8
+     },
+     "rss_sigma": 0.1351807920280592,
+     "rss_min": 0.7701086239158225,
+     "rss_max": 1.5811933760841774,
+     "min": 0.9805469,
+     "max": 1.468301,
+     "min_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8
+     },
+     "max_at": {
+      "cout": 8.88e-06,
+      "vref": 0.8
+     }
+    },
+    "vout_hi": {
+     "nom": 1.301848,
+     "eva_min": 1.085701,
+     "eva_min_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8
+     },
+     "eva_max": 1.62606,
+     "eva_max_at": {
+      "cout": 8.88e-06,
+      "vref": 0.8
+     },
+     "rss_sigma": 0.14976465982778933,
+     "rss_min": 0.8525540205166319,
+     "rss_max": 1.7511419794833678,
+     "min": 1.085701,
+     "max": 1.62606,
+     "min_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8
+     },
+     "max_at": {
+      "cout": 8.88e-06,
+      "vref": 0.8
+     }
+    },
+    "vout_ovs": {
+     "nom": 1.679906,
+     "eva_min": 1.400771,
+     "eva_min_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8
+     },
+     "eva_max": 2.098595,
+     "eva_max_at": {
+      "cout": 8.88e-06,
+      "vref": 0.8
+     },
+     "rss_sigma": 0.19340656667583236,
+     "rss_min": 1.0996862999725028,
+     "rss_max": 2.260125700027497,
+     "min": 1.400771,
+     "max": 2.098595,
+     "min_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8
+     },
+     "max_at": {
+      "cout": 8.88e-06,
+      "vref": 0.8
+     }
+    },
+    "step_dip": {
+     "nom": 0.038241515151515124,
+     "eva_min": 0.031864878787878796,
+     "eva_min_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8
+     },
+     "eva_max": 0.04780575757575757,
+     "eva_max_at": {
+      "cout": 8.88e-06,
+      "vref": 0.8
+     },
+     "rss_sigma": 0.0044193538787061,
+     "rss_min": 0.024983453515396825,
+     "rss_max": 0.05149957678763342,
+     "min": 0.031864878787878796,
+     "max": 0.04780575757575757,
+     "min_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8
+     },
+     "max_at": {
+      "cout": 8.88e-06,
+      "vref": 0.8
+     }
+    },
+    "step_ovs": {
+     "nom": 0.16645333333333334,
+     "eva_min": 0.13871475757575757,
+     "eva_min_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8
+     },
+     "eva_max": 0.20805878787878787,
+     "eva_max_at": {
+      "cout": 8.88e-06,
+      "vref": 0.8
+     },
+     "rss_sigma": 0.019218765778933587,
+     "rss_min": 0.10879703599653258,
+     "rss_max": 0.22410963067013412,
+     "min": 0.13871475757575757,
+     "max": 0.20805878787878787,
+     "min_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8
+     },
+     "max_at": {
+      "cout": 8.88e-06,
+      "vref": 0.8
+     }
+    },
+    "load_reg": {
+     "nom": -0.05189030303030304,
+     "eva_min": -0.06486636363636364,
+     "eva_min_at": {
+      "cout": 8.88e-06,
+      "vref": 0.8
+     },
+     "eva_max": -0.043239,
+     "eva_max_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8
+     },
+     "rss_sigma": 0.005993945521950769,
+     "rss_min": -0.06987213959615535,
+     "rss_max": -0.033908466464450726,
+     "min": -0.06486636363636364,
+     "max": -0.043239,
+     "min_at": {
+      "cout": 8.88e-06,
+      "vref": 0.8
+     },
+     "max_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8
+     }
+    },
+    "ts_step": {
+     "nom": 8.593733332993648e-05,
+     "eva_min": 7.96039999966078e-05,
+     "eva_min_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8
+     },
+     "eva_max": 9.227066666326516e-05,
+     "eva_max_at": {
+      "cout": 8.88e-06,
+      "vref": 0.8
+     },
+     "rss_sigma": 3.849001794594677e-06,
+     "rss_min": 7.439032794615245e-05,
+     "rss_max": 9.74843387137205e-05,
+     "min": 7.96039999966078e-05,
+     "max": 9.227066666326516e-05,
+     "min_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8
+     },
+     "max_at": {
+      "cout": 8.88e-06,
+      "vref": 0.8
+     }
+    },
+    "loop_fc_hz": {
+     "nom": 287218.2438563714,
+     "eva_min": 242615.7536224264,
+     "eva_min_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8
+     },
+     "eva_max": 351013.0055888734,
+     "eva_max_at": {
+      "cout": 8.88e-06,
+      "vref": 0.8
+     },
+     "rss_sigma": 30259.14077947172,
+     "rss_min": 196440.8215179562,
+     "rss_max": 377995.66619478655,
+     "min": 242615.7536224264,
+     "max": 351013.0055888734,
+     "min_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8
+     },
+     "max_at": {
+      "cout": 8.88e-06,
+      "vref": 0.8
+     }
+    },
+    "loop_pm_deg": {
+     "nom": 78.01802556525341,
+     "eva_min": 74.28301860814554,
+     "eva_min_at": {
+      "cout": 8.88e-06,
+      "vref": 0.8
+     },
+     "eva_max": 80.70816132590862,
+     "eva_max_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8
+     },
+     "rss_sigma": 1.821009694037555,
+     "rss_min": 72.55499648314074,
+     "rss_max": 83.48105464736608,
+     "min": 74.28301860814554,
+     "max": 80.70816132590862,
+     "min_at": {
+      "cout": 8.88e-06,
+      "vref": 0.8
+     },
+     "max_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8
+     }
+    },
+    "loop_t_lf_db": {
+     "nom": 60.00000057136633,
+     "eva_min": 58.41637567132726,
+     "eva_min_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8
+     },
+     "eva_max": 61.93820081441647,
+     "eva_max_at": {
+      "cout": 8.88e-06,
+      "vref": 0.8
+     },
+     "rss_sigma": 1.0029935671718773,
+     "rss_min": 56.991019869850696,
+     "rss_max": 63.00898127288196,
+     "min": 58.41637567132726,
+     "max": 61.93820081441647,
+     "min_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8
+     },
+     "max_at": {
+      "cout": 8.88e-06,
+      "vref": 0.8
+     }
+    }
+   },
+   "checks": [
+    {
+     "measure": "vout_ss",
+     "nom": 1.13061,
+     "min": 0.9430123,
+     "max": 1.412001,
+     "lo_bound": 3.2009999999999996,
+     "hi_bound": 3.399,
+     "why": "rail within +-3%",
+     "margin": -2.2579876999999997,
+     "margin_rel": -0.7054007185254608,
+     "ok": false,
+     "worst_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8
+     }
+    },
+    {
+     "measure": "vout_su_max",
+     "nom": 1.1752,
+     "min": 0.9801712,
+     "max": 1.467739,
+     "lo_bound": null,
+     "hi_bound": 3.465,
+     "why": "start-up overshoot under 5%",
+     "margin": 1.997261,
+     "margin_rel": 0.576410101010101,
+     "ok": true
+    },
+    {
+     "measure": "vout_hi",
+     "nom": 1.301848,
+     "min": 1.085701,
+     "max": 1.62606,
+     "lo_bound": 3.2009999999999996,
+     "hi_bound": 3.399,
+     "why": "rail within +-3% at full load",
+     "margin": -2.1152989999999994,
+     "margin_rel": -0.6608244298656668,
+     "ok": false,
+     "worst_at": {
+      "cout": 1.3319999999999998e-05,
+      "vref": 0.8
+     }
+    },
+    {
+     "measure": "step_dip",
+     "nom": 0.038241515151515124,
+     "min": 0.031864878787878796,
+     "max": 0.04780575757575757,
+     "lo_bound": null,
+     "hi_bound": 0.05,
+     "why": "load step dip under 5% of vout",
+     "margin": 0.002194242424242432,
+     "margin_rel": 0.04388484848484864,
+     "ok": true
+    },
+    {
+     "measure": "step_ovs",
+     "nom": 0.16645333333333334,
+     "min": 0.13871475757575757,
+     "max": 0.20805878787878787,
+     "lo_bound": null,
+     "hi_bound": 0.05,
+     "why": "load release overshoot under 5% of vout",
+     "margin": -0.15805878787878785,
+     "margin_rel": -3.161175757575757,
+     "ok": false,
+     "worst_at": {
+      "cout": 8.88e-06,
+      "vref": 0.8
+     }
+    },
+    {
+     "measure": "loop_pm_deg",
+     "nom": 78.01802556525341,
+     "min": 74.28301860814554,
+     "max": 80.70816132590862,
+     "lo_bound": 45,
+     "hi_bound": null,
+     "why": "phase margin",
+     "margin": 29.28301860814554,
+     "margin_rel": 0.6507337468476787,
+     "ok": true
+    },
+    {
+     "measure": "t_start",
+     "nom": null,
+     "min": null,
+     "max": null,
+     "lo_bound": 0,
+     "hi_bound": null,
+     "why": "the rail comes up",
+     "ok": false,
+     "margin": null,
+     "margin_rel": null,
+     "note": "measure did not come back at nominal"
+    }
+   ],
+   "warnings": [],
+   "elapsed_s": 1.109,
+   "missing_measures": {
+    "t_90": 33
+   },
+   "status": "finding"
+  },
+  {
+   "schema": "eng/sim-bench/1",
+   "id": "prot:U102:/USB_DN",
+   "kind": "protect",
+   "models": [
+    {
+     "ref": "U102_USBDN",
+     "mpn": "",
+     "source": "generic",
+     "model": "diode fit: vbr 6.1 V, rd 1.53 ohm, steering diodes RS 0.5 ohm"
+    }
+   ],
+   "assumed": [
+    "rail VBUS supplied through 1 uH (the supply and its trace): it does not source inside the pulse",
+    "rail VBUS caps: ESR 10 mohm, ESL 1 nH",
+    "rail VBUS vmax = 1.1 x 5 = 5.5 V (give the lowest absolute maximum of the parts on it)",
+    "U102_USBDN steering diodes: IS 1e-12, RS 0.5 ohm each",
+    "U102_USBDN l_pkg = 1 nH (package, trace and via to ground)",
+    "U102_USBDN breakdown tc = 1000 ppm/K",
+    "protected pin c = 5 pF",
+    "protected pin's ESD diodes: generic, IS 1e-14, rail held at its level, RS 1 ohm under surge; ESD run at both ends of pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP): a pin bound is judged only where both ends agree, else reported (give r_on from its TLP curve)",
+    "protected vmax = rail + 0.3 = 3.6 V",
+    "protected vmin = -0.3 V",
+    "protected pin HBM 2 kV: its 100 ns TLP It2 taken as the HBM peak, 1.33 A",
+    "protected pin's ESD first peak (~1 ns): no VF-TLP rating, so judged against the 100 ns limit, a pass under it and reported over it (give vf_it2_a from its VF-TLP curve)",
+    "rail VBUS judged as if it took all of the ESD charge (its share against the protected pin's diodes needs their r_on); the simulated rise is reported",
+    "U102 I/O line /USB_DN modelled as the array's steering diodes and its central clamp (breakdown 6.1 V, 17 V line to ground at 5 A, from reference/surge_clamps.yaml: ST USBLC6-2/-4 datasheet, Ipp 5 A 8/20 us, Vcl 17 V at 5 A, not re-read); its rail pin on VBUS (5 V) with 6 capacitor(s), 70.3 uF, lumped at the pin"
+   ],
+   "tolerance": {
+    "analysis": "wca",
+    "params": {
+     "crail_vbus": {
+      "nom": 7.03e-05,
+      "lo": 4.921e-05,
+      "hi": 9.139e-05,
+      "dist": "uniform",
+      "source": "rail caps: tolerance and DC bias",
+      "assumed": true
+     },
+     "esd_kv": {
+      "nom": 8.0,
+      "lo": 8.0,
+      "hi": 9.2,
+      "dist": "uniform",
+      "source": "61000-4-2 generator: peak current +-15%"
+     },
+     "temp": {
+      "nom": 25.0,
+      "lo": -40.0,
+      "hi": 85.0,
+      "dist": "uniform",
+      "source": "temperature range"
+     }
+    }
+   },
+   "top3": {
+    "esd_vpin_p": [
+     {
+      "param": "esd_kv",
+      "norm": 0.8141708424906331
+     },
+     {
+      "param": "temp",
+      "norm": 9.186384015408841e-05
+     }
+    ],
+    "esd_vline_max": [
+     {
+      "param": "esd_kv",
+      "norm": 0.8141708424906331
+     },
+     {
+      "param": "temp",
+      "norm": 9.186384015408841e-05
+     }
+    ],
+    "esd_u102_usbdn_ip": [
+     {
+      "param": "esd_kv",
+      "norm": 1.063126384583656
+     },
+     {
+      "param": "temp",
+      "norm": -0.0004252080330266513
+     }
+    ],
+    "esd_u102_usbdn_iz": [
+     {
+      "param": "esd_kv",
+      "norm": 1.2114902434311547
+     },
+     {
+      "param": "temp",
+      "norm": -0.02100390852337281
+     }
+    ],
+    "esd_vbus_vpk": [
+     {
+      "param": "esd_kv",
+      "norm": 0.6234260960699757
+     },
+     {
+      "param": "temp",
+      "norm": 0.0023538618383429407
+     }
+    ],
+    "esd_vbus_vend": [
+     {
+      "param": "temp",
+      "norm": 0.0002595446030403206
+     },
+     {
+      "param": "crail_vbus",
+      "norm": -0.0018367771907407465
+     },
+     {
+      "param": "esd_kv",
+      "norm": 0.002166199186907989
+     }
+    ],
+    "esd_iic_p": [
+     {
+      "param": "esd_kv",
+      "norm": 0.9622297752005691
+     },
+     {
+      "param": "temp",
+      "norm": 0.0010999483024236698
+     }
+    ],
+    "esd_iic_tlp_p": [
+     {
+      "param": "esd_kv",
+      "norm": 0.8565465576199803
+     },
+     {
+      "param": "temp",
+      "norm": -0.0005495798574949505
+     },
+     {
+      "param": "crail_vbus",
+      "norm": -0.00017315529756332988
+     }
+    ],
+    "esd_iic_i2t_p": [
+     {
+      "param": "esd_kv",
+      "norm": 1.5661235958337996
+     },
+     {
+      "param": "temp",
+      "norm": -0.002336626028842113
+     },
+     {
+      "param": "crail_vbus",
+      "norm": -0.0014603912680317323
+     }
+    ],
+    "esd_iic_end_p": [
+     {
+      "param": "esd_kv",
+      "norm": -0.2231659573205968
+     },
+     {
+      "param": "temp",
+      "norm": -0.0016497857132279764
+     },
+     {
+      "param": "crail_vbus",
+      "norm": -0.0004263491169077529
+     }
+    ],
+    "esd_vbus_vend_max": [
+     {
+      "param": "crail_vbus",
+      "norm": -0.0033165241036373395
+     },
+     {
+      "param": "esd_kv",
+      "norm": 0.0033161924512259727
+     }
+    ],
+    "esdhi_vpin_p": [
+     {
+      "param": "esd_kv",
+      "norm": 0.8974099968372916
+     },
+     {
+      "param": "temp",
+      "norm": 0.0006700652375559177
+     }
+    ],
+    "esdhi_iic_p": [
+     {
+      "param": "esd_kv",
+      "norm": 0.9644822857170771
+     },
+     {
+      "param": "temp",
+      "norm": 0.0011906811795384252
+     }
+    ],
+    "esdhi_iic_tlp_p": [
+     {
+      "param": "esd_kv",
+      "norm": 0.8524737253395552
+     },
+     {
+      "param": "temp",
+      "norm": -0.00019653144311550689
+     },
+     {
+      "param": "crail_vbus",
+      "norm": -0.00026558303124322796
+     }
+    ],
+    "esdhi_iic_i2t_p": [
+     {
+      "param": "esd_kv",
+      "norm": 1.4768765583924728
+     },
+     {
+      "param": "temp",
+      "norm": -0.0011282479437638023
+     },
+     {
+      "param": "crail_vbus",
+      "norm": -0.0032437128383407637
+     }
+    ],
+    "esdhi_iic_end_p": [
+     {
+      "param": "esd_kv",
+      "norm": -0.22464607908342735
+     },
+     {
+      "param": "crail_vbus",
+      "norm": 0.0010936643836835548
+     },
+     {
+      "param": "temp",
+      "norm": 3.707336893753731e-05
+     }
+    ],
+    "esd_vpin_n": [
+     {
+      "param": "esd_kv",
+      "norm": 0.961204244564995
+     },
+     {
+      "param": "temp",
+      "norm": -0.0014707432401016636
+     },
+     {
+      "param": "crail_vbus",
+      "norm": 4.9024774668023465e-05
+     }
+    ],
+    "esd_u102_usbdn_in": [
+     {
+      "param": "esd_kv",
+      "norm": 0.9965462404461153
+     },
+     {
+      "param": "temp",
+      "norm": 0.0004580582962728325
+     },
+     {
+      "param": "crail_vbus",
+      "norm": 2.69446056619816e-05
+     }
+    ],
+    "esd_iic_n": [
+     {
+      "param": "esd_kv",
+      "norm": 1.004694059993089
+     },
+     {
+      "param": "temp",
+      "norm": -0.0003540460082758543
+     },
+     {
+      "param": "crail_vbus",
+      "norm": 5.900766804422874e-05
+     }
+    ],
+    "esd_iic_tlp_n": [
+     {
+      "param": "esd_kv",
+      "norm": 1.0109610353919465
+     },
+     {
+      "param": "temp",
+      "norm": -0.0008957508534506134
+     }
+    ],
+    "esd_iic_i2t_n": [
+     {
+      "param": "esd_kv",
+      "norm": 2.0333230795608697
+     },
+     {
+      "param": "temp",
+      "norm": -0.0027231330149625208
+     }
+    ],
+    "esd_iic_end_n": [
+     {
+      "param": "temp",
+      "norm": 2.8706135102877925
+     },
+     {
+      "param": "esd_kv",
+      "norm": 11.689519897324217
+     }
+    ],
+    "esd_u102_usbdn_ipk": [
+     {
+      "param": "esd_kv",
+      "norm": 0.9965462404461153
+     },
+     {
+      "param": "temp",
+      "norm": 0.0004580582962728325
+     },
+     {
+      "param": "crail_vbus",
+      "norm": 2.69446056619816e-05
+     }
+    ],
+    "esd_iic_pk": [
+     {
+      "param": "esd_kv",
+      "norm": 0.9622297752005691
+     },
+     {
+      "param": "temp",
+      "norm": 0.0010999483024236698
+     }
+    ],
+    "esd_iic_tlp": [
+     {
+      "param": "esd_kv",
+      "norm": 0.8565465576199803
+     },
+     {
+      "param": "temp",
+      "norm": -0.0005495798574949505
+     },
+     {
+      "param": "crail_vbus",
+      "norm": -0.00017315529756332988
+     }
+    ],
+    "esd_iic_t100": [
+     {
+      "param": "esd_kv",
+      "norm": 0.7830629345747684
+     },
+     {
+      "param": "temp",
+      "norm": -0.0011683130145065813
+     },
+     {
+      "param": "crail_vbus",
+      "norm": -0.0007301967004036794
+     }
+    ],
+    "esd_iic_tend": [
+     {
+      "param": "temp",
+      "norm": 2.871509345156697
+     },
+     {
+      "param": "esd_kv",
+      "norm": 10.672762036458023
+     }
+    ],
+    "esdhi_vpin_n": [
+     {
+      "param": "esd_kv",
+      "norm": 0.9827307877282218
+     },
+     {
+      "param": "temp",
+      "norm": 0.00038766037098177114
+     },
+     {
+      "param": "crail_vbus",
+      "norm": 3.524185190212205e-05
+     }
+    ],
+    "esdhi_iic_n": [
+     {
+      "param": "esd_kv",
+      "norm": 1.0026083591079558
+     },
+     {
+      "param": "temp",
+      "norm": 0.001029900728410367
+     },
+     {
+      "param": "crail_vbus",
+      "norm": 4.065397612114512e-05
+     }
+    ],
+    "esdhi_iic_tlp_n": [
+     {
+      "param": "esd_kv",
+      "norm": 1.0044016326093692
+     },
+     {
+      "param": "temp",
+      "norm": -0.0003542191900505509
+     }
+    ],
+    "esdhi_iic_i2t_n": [
+     {
+      "param": "esd_kv",
+      "norm": 2.0131945687472883
+     },
+     {
+      "param": "temp",
+      "norm": -0.0010228347866156368
+     }
+    ],
+    "esdhi_iic_end_n": [
+     {
+      "param": "temp",
+      "norm": 2.8705985380757295
+     },
+     {
+      "param": "esd_kv",
+      "norm": 11.689481715786231
+     },
+     {
+      "param": "crail_vbus",
+      "norm": 5.4044460393343986e-06
+     }
+    ],
+    "esdhi_iic_pk": [
+     {
+      "param": "esd_kv",
+      "norm": 0.9644822857170771
+     },
+     {
+      "param": "temp",
+      "norm": 0.0011906811795384252
+     }
+    ],
+    "esdhi_iic_tlp": [
+     {
+      "param": "esd_kv",
+      "norm": 0.8524737253395552
+     },
+     {
+      "param": "temp",
+      "norm": -0.00019653144311550689
+     },
+     {
+      "param": "crail_vbus",
+      "norm": -0.00026558303124322796
+     }
+    ],
+    "esdhi_iic_t100": [
+     {
+      "param": "esd_kv",
+      "norm": 0.7384375838133282
+     },
+     {
+      "param": "temp",
+      "norm": -0.0005641239718883593
+     },
+     {
+      "param": "crail_vbus",
+      "norm": -0.0016218552757284227
+     }
+    ],
+    "esdhi_iic_tend": [
+     {
+      "param": "temp",
+      "norm": 2.8709528953079047
+     },
+     {
+      "param": "esd_kv",
+      "norm": 10.679315347188796
+     },
+     {
+      "param": "crail_vbus",
+      "norm": 5.4044460390780195e-06
+     }
+    ]
+   },
+   "reported_checks": [
+    {
+     "measure": "esd_iic_tlp",
+     "nom": 6.641437,
+     "min": 6.628467,
+     "max": 7.407772,
+     "lo_bound": null,
+     "hi_bound": 1.3333333333333333,
+     "why": "esd: current into the protected pin's own diodes over the strike's second peak (10 to 400 ns), under its HBM 2 kV (assumed) / 1.5 kohm, 1.33 A, for its 100 ns TLP It2; judged at both ends of pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+     "margin": -6.0744386666666665,
+     "margin_rel": -4.555829,
+     "ok": null,
+     "worst_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "ends": {
+      "measure": "esdhi_iic_tlp",
+      "what": "pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+      "at": [
+       "r_on 1.15 ohm",
+       "r_on 11.3 ohm"
+      ],
+      "judged_at": "r_on 1.15 ohm",
+      "each": [
+       {
+        "nom": 6.641437,
+        "min": 6.628467,
+        "max": 7.407772,
+        "margin": -6.0744386666666665,
+        "ok": false
+       },
+       {
+        "nom": 0.9413252,
+        "min": 0.9405466,
+        "max": 1.048336,
+        "margin": 0.2849973333333333,
+        "ok": true
+       }
+      ]
+     },
+     "straddle": true,
+     "note": "reported, not judged: fails at r_on 1.15 ohm, passes at r_on 11.3 ohm (pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP))"
+    },
+    {
+     "measure": "esd_iic_t100",
+     "nom": 4.137475075453628,
+     "min": 4.124087777921319,
+     "max": 4.5411232090750415,
+     "lo_bound": null,
+     "hi_bound": 1.3333333333333333,
+     "why": "esd: the pin's current over 10 to 400 ns as the 100 ns rectangle of its I2t, under its HBM 2 kV (assumed) / 1.5 kohm, 1.33 A, for its 100 ns TLP It2; judged at both ends of pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+     "margin": -3.2077898757417085,
+     "margin_rel": -2.4058424068062814,
+     "ok": null,
+     "worst_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "ends": {
+      "measure": "esdhi_iic_t100",
+      "what": "pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+      "at": [
+       "r_on 1.15 ohm",
+       "r_on 11.3 ohm"
+      ],
+      "judged_at": "r_on 1.15 ohm",
+      "each": [
+       {
+        "nom": 4.137475075453628,
+        "min": 4.124087777921319,
+        "max": 4.5411232090750415,
+        "margin": -3.2077898757417085,
+        "ok": false
+       },
+       {
+        "nom": 0.595425897992353,
+        "min": 0.5941329817473526,
+        "max": 0.6470641390156002,
+        "margin": 0.686269194317733,
+        "ok": true
+       }
+      ]
+     },
+     "straddle": true,
+     "note": "reported, not judged: fails at r_on 1.15 ohm, passes at r_on 11.3 ohm (pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP))"
+    },
+    {
+     "measure": "esd_iic_pk",
+     "nom": 20.00094,
+     "min": 19.90798,
+     "max": 22.93903,
+     "lo_bound": null,
+     "hi_bound": 1.3333333333333333,
+     "why": "esd: peak current into the protected pin's own diodes (~1 ns first peak), under its HBM 2 kV (assumed) / 1.5 kohm, 1.33 A, for its 100 ns TLP It2; judged at both ends of pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+     "margin": -21.605696666666667,
+     "margin_rel": -16.204272500000002,
+     "ok": null,
+     "worst_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "ends": {
+      "measure": "esdhi_iic_pk",
+      "what": "pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+      "at": [
+       "r_on 1.15 ohm",
+       "r_on 11.3 ohm"
+      ],
+      "judged_at": "r_on 1.15 ohm",
+      "each": [
+       {
+        "nom": 20.00094,
+        "min": 19.90798,
+        "max": 22.93903,
+        "margin": -21.605696666666667,
+        "ok": false
+       },
+       {
+        "nom": 4.913154,
+        "min": 4.890835,
+        "max": 5.637735,
+        "margin": -4.304401666666667,
+        "ok": false
+       }
+      ]
+     },
+     "reported": true,
+     "note": "reported, not judged: the first peak is over the pin's 100 ns limit; a ~1 ns pulse fails it at a higher current, by how much its HBM rating does not say (give vf_it2_a from its VF-TLP curve); at worst 17.2x its bound"
+    }
+   ],
+   "nominal": {
+    "esd_vpin_p": 27.21419,
+    "esd_vline_max": 27.21419,
+    "esd_u102_usbdn_ip": 14.11074,
+    "esd_u102_usbdn_iz": 4.342049,
+    "esd_vbus_vpk": 12.95743,
+    "esd_vbus_vend": 5.008773,
+    "esd_iic_p": 20.00094,
+    "esd_iic_tlp_p": 6.641437,
+    "esd_iic_i2t_p": 1.71187e-06,
+    "esd_iic_end_p": -2.69732e-12,
+    "esd_vbus_vend_max": 5.01663613086771,
+    "u102_usbdn_standoff": 0.25,
+    "esdhi_vpin_p": 59.69568,
+    "esdhi_iic_p": 4.913154,
+    "esdhi_iic_tlp_p": 0.9413252,
+    "esdhi_iic_i2t_p": 3.54532e-08,
+    "esdhi_iic_end_p": -2.697354e-12,
+    "esd_vpin_n": -20.39785,
+    "esd_u102_usbdn_in": -18.55659,
+    "esd_iic_n": -16.94695,
+    "esd_iic_tlp_n": -5.414452,
+    "esd_iic_i2t_n": 9.91505e-07,
+    "esd_iic_end_n": -9.251646e-10,
+    "esd_u102_usbdn_ipk": 18.55659,
+    "esd_iic_pk": 20.00094,
+    "esd_iic_tlp": 6.641437,
+    "esd_iic_t100": 4.137475075453628,
+    "esd_iic_tend": 1.7086948042017917e-10,
+    "esdhi_vpin_n": -42.56303,
+    "esdhi_iic_n": -3.689676,
+    "esdhi_iic_tlp_n": -0.7622399,
+    "esdhi_iic_i2t_n": 1.95535e-08,
+    "esdhi_iic_end_n": -9.251642e-10,
+    "esdhi_iic_pk": 4.913154,
+    "esdhi_iic_tlp": 0.9413252,
+    "esdhi_iic_t100": 0.595425897992353,
+    "esdhi_iic_tend": 1.213744124389185e-09
+   },
+   "spread": {
+    "esd_vpin_p": {
+     "nom": 27.21419,
+     "eva_min": 27.16494,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 30.54062,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.9594330292982135,
+     "rss_min": 24.33589091210536,
+     "rss_max": 30.092489087894638,
+     "min": 27.16494,
+     "max": 30.54062,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_vline_max": {
+     "nom": 27.21419,
+     "eva_min": 27.16494,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 30.54062,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.9594330292982135,
+     "rss_min": 24.33589091210536,
+     "rss_max": 30.092489087894638,
+     "min": 27.16494,
+     "max": 30.54062,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_u102_usbdn_ip": {
+     "nom": 14.11074,
+     "eva_min": 14.09708,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 16.45153,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 0.6496417314326006,
+     "rss_min": 12.161814805702198,
+     "rss_max": 16.0596651942978,
+     "min": 14.09708,
+     "max": 16.45153,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esd_u102_usbdn_iz": {
+     "nom": 4.342049,
+     "eva_min": 4.122686,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 5.301442,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 0.26308107871849773,
+     "rss_min": 3.552805763844507,
+     "rss_max": 5.131292236155494,
+     "min": 4.122686,
+     "max": 5.301442,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esd_vbus_vpk": {
+     "nom": 12.95743,
+     "eva_min": 12.77287,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 14.24125,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.3525470583246055,
+     "rss_min": 11.899788825026183,
+     "rss_max": 14.015071174973817,
+     "min": 12.77287,
+     "max": 14.24125,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_vbus_vend": {
+     "nom": 5.008773,
+     "eva_min": 4.837737,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 5.015366,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.002506145051838507,
+     "rss_min": 5.001254564844484,
+     "rss_max": 5.016291435155515,
+     "min": 4.837737,
+     "max": 5.015366,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_iic_p": {
+     "nom": 20.00094,
+     "eva_min": 19.90798,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 22.93903,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.8339593605518656,
+     "rss_min": 17.499061918344402,
+     "rss_max": 22.502818081655597,
+     "min": 19.90798,
+     "max": 22.93903,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_iic_tlp_p": {
+     "nom": 6.641437,
+     "eva_min": 6.628467,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 7.407772,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 0.2463843477213659,
+     "rss_min": 5.902283956835902,
+     "rss_max": 7.380590043164098,
+     "min": 6.628467,
+     "max": 7.407772,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esd_iic_i2t_p": {
+     "nom": 1.71187e-06,
+     "eva_min": 1.70081e-06,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 2.06218e-06,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 1.1623498917422966e-07,
+     "rss_min": 1.3631650324773112e-06,
+     "rss_max": 2.060574967522689e-06,
+     "min": 1.70081e-06,
+     "max": 2.06218e-06,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esd_iic_end_p": {
+     "nom": -2.69732e-12,
+     "eva_min": -2.69745e-12,
+     "eva_min_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": -2.623669e-12,
+     "eva_max_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 2.6845660971950235e-14,
+     "rss_min": -2.7778569829158506e-12,
+     "rss_max": -2.6167830170841495e-12,
+     "min": -2.69745e-12,
+     "max": -2.623669e-12,
+     "min_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_vbus_vend_max": {
+     "nom": 5.01663613086771,
+     "eva_min": 5.012797023744392,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 25.0
+     },
+     "eva_max": 5.027330786425523,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": 25.0
+     },
+     "rss_sigma": 0.002970423019687287,
+     "rss_min": 5.007724861808648,
+     "rss_max": 5.025547399926771,
+     "min": 5.012797023744392,
+     "max": 5.027330786425523,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 25.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": 25.0
+     }
+    },
+    "u102_usbdn_standoff": {
+     "nom": 0.25,
+     "eva_min": 0.25,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 25.0
+     },
+     "eva_max": 0.25,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 25.0
+     },
+     "rss_sigma": 0.0,
+     "rss_min": 0.25,
+     "rss_max": 0.25,
+     "min": 0.25,
+     "max": 0.25,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 25.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 25.0
+     }
+    },
+    "esdhi_vpin_p": {
+     "nom": 59.69568,
+     "eva_min": 59.509,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 67.82384,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 2.3204323640869426,
+     "rss_min": 52.734382907739175,
+     "rss_max": 66.65697709226083,
+     "min": 59.509,
+     "max": 67.82384,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esdhi_iic_p": {
+     "nom": 4.913154,
+     "eva_min": 4.890835,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 5.637735,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.20536322465861997,
+     "rss_min": 4.29706432602414,
+     "rss_max": 5.529243673975859,
+     "min": 4.890835,
+     "max": 5.637735,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esdhi_iic_tlp_p": {
+     "nom": 0.9413252,
+     "eva_min": 0.9405466,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 1.048336,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 0.03474837374259709,
+     "rss_min": 0.8370800787722087,
+     "rss_max": 1.0455703212277911,
+     "min": 0.9405466,
+     "max": 1.048336,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esdhi_iic_i2t_p": {
+     "nom": 3.54532e-08,
+     "eva_min": 3.52994e-08,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 4.18692e-08,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 2.268076957101171e-09,
+     "rss_min": 2.8648969128696486e-08,
+     "rss_max": 4.225743087130351e-08,
+     "min": 3.52994e-08,
+     "max": 4.18692e-08,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esdhi_iic_end_p": {
+     "nom": -2.697354e-12,
+     "eva_min": -2.722834e-12,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": -2.607077e-12,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 2.624377617685433e-14,
+     "rss_min": -2.776085328530563e-12,
+     "rss_max": -2.6186226714694368e-12,
+     "min": -2.722834e-12,
+     "max": -2.607077e-12,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esd_vpin_n": {
+     "nom": -20.39785,
+     "eva_min": -23.41286,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "eva_max": -20.32452,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.8500899124320727,
+     "rss_min": -22.948119737296217,
+     "rss_max": -17.84758026270378,
+     "min": -23.41286,
+     "max": -20.32452,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     }
+    },
+    "esd_u102_usbdn_in": {
+     "nom": -18.55659,
+     "eva_min": -21.3438,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "eva_max": -18.54214,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "rss_sigma": 0.8008427256971761,
+     "rss_min": -20.95911817709153,
+     "rss_max": -16.15406182290847,
+     "min": -21.3438,
+     "max": -18.54214,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     }
+    },
+    "esd_iic_n": {
+     "nom": -16.94695,
+     "eva_min": -19.51521,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "eva_max": -16.93317,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.7373199588501185,
+     "rss_min": -19.158909876550357,
+     "rss_max": -14.734990123449645,
+     "min": -19.51521,
+     "max": -16.93317,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     }
+    },
+    "esd_iic_tlp_n": {
+     "nom": -5.414452,
+     "eva_min": -6.24825,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "eva_max": -5.40274,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.2371258469322409,
+     "rss_min": -6.1258295407967225,
+     "rss_max": -4.703074459203277,
+     "min": -6.24825,
+     "max": -5.40274,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     }
+    },
+    "esd_iic_i2t_n": {
+     "nom": 9.91505e-07,
+     "eva_min": 9.85046e-07,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 1.32515e-06,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 8.738446947076752e-08,
+     "rss_min": 7.293515915876975e-07,
+     "rss_max": 1.2536584084123027e-06,
+     "min": 9.85046e-07,
+     "max": 1.32515e-06,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esd_iic_end_n": {
+     "nom": -9.251646e-10,
+     "eva_min": -5.705996e-07,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "eva_max": -3.971583e-12,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "rss_sigma": 3.861800926644528e-09,
+     "rss_min": -1.2510567379933582e-08,
+     "rss_max": 1.0660238179933583e-08,
+     "min": -5.705996e-07,
+     "max": -3.971583e-12,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     }
+    },
+    "esd_u102_usbdn_ipk": {
+     "nom": 18.55659,
+     "eva_min": 18.54214,
+     "eva_min_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 21.3438,
+     "eva_max_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.8008427256971761,
+     "rss_min": 16.15406182290847,
+     "rss_max": 20.95911817709153,
+     "min": 18.54214,
+     "max": 21.3438,
+     "min_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_iic_pk": {
+     "nom": 20.00094,
+     "eva_min": 19.90798,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 22.93903,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.8339593605518656,
+     "rss_min": 17.499061918344402,
+     "rss_max": 22.502818081655597,
+     "min": 19.90798,
+     "max": 22.93903,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_iic_tlp": {
+     "nom": 6.641437,
+     "eva_min": 6.628467,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 7.407772,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 0.2463843477213659,
+     "rss_min": 5.902283956835902,
+     "rss_max": 7.380590043164098,
+     "min": 6.628467,
+     "max": 7.407772,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esd_iic_t100": {
+     "nom": 4.137475075453628,
+     "eva_min": 4.124087777921319,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 4.5411232090750415,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 0.14046629328252783,
+     "rss_min": 3.716076195606044,
+     "rss_max": 4.558873955301211,
+     "min": 4.124087777921319,
+     "max": 4.5411232090750415,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esd_iic_tend": {
+     "nom": 1.7086948042017917e-10,
+     "eva_min": 7.317968530905449e-13,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 9.168030384024415e-08,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 7.125859561466329e-10,
+     "rss_min": -1.9668883880197194e-09,
+     "rss_max": 2.308627348860078e-09,
+     "min": 7.317968530905449e-13,
+     "max": 9.168030384024415e-08,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esdhi_vpin_n": {
+     "nom": -42.56303,
+     "eva_min": -48.75484,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "eva_max": -42.64916,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "rss_sigma": 1.8113621186830589,
+     "rss_min": -47.997116356049176,
+     "rss_max": -37.12894364395082,
+     "min": -48.75484,
+     "max": -42.64916,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     }
+    },
+    "esdhi_iic_n": {
+     "nom": -3.689676,
+     "eva_min": -4.243025,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "eva_max": -3.691349,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "rss_sigma": 0.16027826561041691,
+     "rss_min": -4.170510796831251,
+     "rss_max": -3.208841203168749,
+     "min": -4.243025,
+     "max": -3.691349,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     }
+    },
+    "esdhi_iic_tlp_n": {
+     "nom": -0.7622399,
+     "eva_min": -0.8777797,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "eva_max": -0.7615952,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.033153526509963956,
+     "rss_min": -0.8617004795298918,
+     "rss_max": -0.6627793204701081,
+     "min": -0.8777797,
+     "max": -0.7615952,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     }
+    },
+    "esdhi_iic_i2t_n": {
+     "nom": 1.95535e-08,
+     "eva_min": 1.95038e-08,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 2.5967e-08,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 1.7047989266210701e-09,
+     "rss_min": 1.443910322013679e-08,
+     "rss_max": 2.466789677986321e-08,
+     "min": 1.95038e-08,
+     "max": 2.5967e-08,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esdhi_iic_end_n": {
+     "nom": -9.251642e-10,
+     "eva_min": -5.704931e-07,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "eva_max": -3.971526e-12,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "rss_sigma": 3.8617792257482225e-09,
+     "rss_min": -1.2510501877244667e-08,
+     "rss_max": 1.0660173477244668e-08,
+     "min": -5.704931e-07,
+     "max": -3.971526e-12,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     }
+    },
+    "esdhi_iic_pk": {
+     "nom": 4.913154,
+     "eva_min": 4.890835,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 5.637735,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.20536322465861997,
+     "rss_min": 4.29706432602414,
+     "rss_max": 5.529243673975859,
+     "min": 4.890835,
+     "max": 5.637735,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esdhi_iic_tlp": {
+     "nom": 0.9413252,
+     "eva_min": 0.9405466,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 1.048336,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 0.03474837374259709,
+     "rss_min": 0.8370800787722087,
+     "rss_max": 1.0455703212277911,
+     "min": 0.9405466,
+     "max": 1.048336,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esdhi_iic_t100": {
+     "nom": 0.595425897992353,
+     "eva_min": 0.5941329817473526,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 0.6470641390156002,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 0.019045819390284602,
+     "rss_min": 0.5382884398214992,
+     "rss_max": 0.6525633561632068,
+     "min": 0.5941329817473526,
+     "max": 0.6470641390156002,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esdhi_iic_tend": {
+     "nom": 1.213744124389185e-09,
+     "eva_min": 5.205557556587703e-12,
+     "eva_min_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 6.509252663719954e-07,
+     "eva_max_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 5.0608101351438135e-09,
+     "rss_min": -1.3968686281042256e-08,
+     "rss_max": 1.6396174529820626e-08,
+     "min": 5.205557556587703e-12,
+     "max": 6.509252663719954e-07,
+     "min_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    }
+   },
+   "checks": [
+    {
+     "measure": "esd_iic_tend",
+     "nom": 1.213744124389185e-09,
+     "min": 5.205557556587703e-12,
+     "max": 6.509252663719954e-07,
+     "lo_bound": null,
+     "hi_bound": 0.98,
+     "why": "esd: the pin's current past its peak by the run's end (its current there over its largest from 10 to 400 ns); judged at both ends of pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+     "margin": 0.9799993490747336,
+     "margin_rel": 0.9999993357905446,
+     "ok": true,
+     "ends": {
+      "measure": "esdhi_iic_tend",
+      "what": "pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+      "at": [
+       "r_on 1.15 ohm",
+       "r_on 11.3 ohm"
+      ],
+      "judged_at": "r_on 11.3 ohm",
+      "each": [
+       {
+        "nom": 1.7086948042017917e-10,
+        "min": 7.317968530905449e-13,
+        "max": 9.168030384024415e-08,
+        "margin": 0.9799999083196962,
+        "ok": true
+       },
+       {
+        "nom": 1.213744124389185e-09,
+        "min": 5.205557556587703e-12,
+        "max": 6.509252663719954e-07,
+        "margin": 0.9799993490747336,
+        "ok": true
+       }
+      ]
+     }
+    },
+    {
+     "measure": "esd_vbus_vend_max",
+     "nom": 5.01663613086771,
+     "min": 5.012797023744392,
+     "max": 5.027330786425523,
+     "lo_bound": null,
+     "hi_bound": 5.5,
+     "why": "esd: rail VBUS left under its parts' absolute maximum (the charge its caps keep)",
+     "margin": 0.472669213574477,
+     "margin_rel": 0.08593985701354127,
+     "ok": true
+    },
+    {
+     "measure": "u102_usbdn_standoff",
+     "nom": 0.25,
+     "min": 0.25,
+     "max": 0.25,
+     "lo_bound": 0,
+     "hi_bound": null,
+     "why": "U102_USBDN stands off the working voltage (else it leaks or conducts)",
+     "margin": 0.25,
+     "margin_rel": null,
+     "ok": true
+    }
+   ],
+   "warnings": [],
+   "elapsed_s": 33.816,
+   "status": "reported"
+  },
+  {
+   "schema": "eng/sim-bench/1",
+   "id": "prot:U102:/USB_DP",
+   "kind": "protect",
+   "models": [
+    {
+     "ref": "U102_USBDP",
+     "mpn": "",
+     "source": "generic",
+     "model": "diode fit: vbr 6.1 V, rd 1.53 ohm, steering diodes RS 0.5 ohm"
+    }
+   ],
+   "assumed": [
+    "rail VBUS supplied through 1 uH (the supply and its trace): it does not source inside the pulse",
+    "rail VBUS caps: ESR 10 mohm, ESL 1 nH",
+    "rail VBUS vmax = 1.1 x 5 = 5.5 V (give the lowest absolute maximum of the parts on it)",
+    "U102_USBDP steering diodes: IS 1e-12, RS 0.5 ohm each",
+    "U102_USBDP l_pkg = 1 nH (package, trace and via to ground)",
+    "U102_USBDP breakdown tc = 1000 ppm/K",
+    "protected pin c = 5 pF",
+    "protected pin's ESD diodes: generic, IS 1e-14, rail held at its level, RS 1 ohm under surge; ESD run at both ends of pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP): a pin bound is judged only where both ends agree, else reported (give r_on from its TLP curve)",
+    "protected vmax = rail + 0.3 = 3.6 V",
+    "protected vmin = -0.3 V",
+    "protected pin HBM 2 kV: its 100 ns TLP It2 taken as the HBM peak, 1.33 A",
+    "protected pin's ESD first peak (~1 ns): no VF-TLP rating, so judged against the 100 ns limit, a pass under it and reported over it (give vf_it2_a from its VF-TLP curve)",
+    "rail VBUS judged as if it took all of the ESD charge (its share against the protected pin's diodes needs their r_on); the simulated rise is reported",
+    "U102 I/O line /USB_DP modelled as the array's steering diodes and its central clamp (breakdown 6.1 V, 17 V line to ground at 5 A, from reference/surge_clamps.yaml: ST USBLC6-2/-4 datasheet, Ipp 5 A 8/20 us, Vcl 17 V at 5 A, not re-read); its rail pin on VBUS (5 V) with 6 capacitor(s), 70.3 uF, lumped at the pin"
+   ],
+   "tolerance": {
+    "analysis": "wca",
+    "params": {
+     "crail_vbus": {
+      "nom": 7.03e-05,
+      "lo": 4.921e-05,
+      "hi": 9.139e-05,
+      "dist": "uniform",
+      "source": "rail caps: tolerance and DC bias",
+      "assumed": true
+     },
+     "esd_kv": {
+      "nom": 8.0,
+      "lo": 8.0,
+      "hi": 9.2,
+      "dist": "uniform",
+      "source": "61000-4-2 generator: peak current +-15%"
+     },
+     "temp": {
+      "nom": 25.0,
+      "lo": -40.0,
+      "hi": 85.0,
+      "dist": "uniform",
+      "source": "temperature range"
+     }
+    }
+   },
+   "top3": {
+    "esd_vpin_p": [
+     {
+      "param": "esd_kv",
+      "norm": 0.8141708424906331
+     },
+     {
+      "param": "temp",
+      "norm": 9.186384015408841e-05
+     }
+    ],
+    "esd_vline_max": [
+     {
+      "param": "esd_kv",
+      "norm": 0.8141708424906331
+     },
+     {
+      "param": "temp",
+      "norm": 9.186384015408841e-05
+     }
+    ],
+    "esd_u102_usbdp_ip": [
+     {
+      "param": "esd_kv",
+      "norm": 1.063126384583656
+     },
+     {
+      "param": "temp",
+      "norm": -0.0004252080330266513
+     }
+    ],
+    "esd_u102_usbdp_iz": [
+     {
+      "param": "esd_kv",
+      "norm": 1.2114902434311547
+     },
+     {
+      "param": "temp",
+      "norm": -0.02100390852337281
+     }
+    ],
+    "esd_vbus_vpk": [
+     {
+      "param": "esd_kv",
+      "norm": 0.6234260960699757
+     },
+     {
+      "param": "temp",
+      "norm": 0.0023538618383429407
+     }
+    ],
+    "esd_vbus_vend": [
+     {
+      "param": "temp",
+      "norm": 0.0002595446030403206
+     },
+     {
+      "param": "crail_vbus",
+      "norm": -0.0018367771907407465
+     },
+     {
+      "param": "esd_kv",
+      "norm": 0.002166199186907989
+     }
+    ],
+    "esd_iic_p": [
+     {
+      "param": "esd_kv",
+      "norm": 0.9622297752005691
+     },
+     {
+      "param": "temp",
+      "norm": 0.0010999483024236698
+     }
+    ],
+    "esd_iic_tlp_p": [
+     {
+      "param": "esd_kv",
+      "norm": 0.8565465576199803
+     },
+     {
+      "param": "temp",
+      "norm": -0.0005495798574949505
+     },
+     {
+      "param": "crail_vbus",
+      "norm": -0.00017315529756332988
+     }
+    ],
+    "esd_iic_i2t_p": [
+     {
+      "param": "esd_kv",
+      "norm": 1.5661235958337996
+     },
+     {
+      "param": "temp",
+      "norm": -0.002336626028842113
+     },
+     {
+      "param": "crail_vbus",
+      "norm": -0.0014603912680317323
+     }
+    ],
+    "esd_iic_end_p": [
+     {
+      "param": "esd_kv",
+      "norm": -0.2231659573205968
+     },
+     {
+      "param": "temp",
+      "norm": -0.0016497857132279764
+     },
+     {
+      "param": "crail_vbus",
+      "norm": -0.0004263491169077529
+     }
+    ],
+    "esd_vbus_vend_max": [
+     {
+      "param": "crail_vbus",
+      "norm": -0.0033165241036373395
+     },
+     {
+      "param": "esd_kv",
+      "norm": 0.0033161924512259727
+     }
+    ],
+    "esdhi_vpin_p": [
+     {
+      "param": "esd_kv",
+      "norm": 0.8974099968372916
+     },
+     {
+      "param": "temp",
+      "norm": 0.0006700652375559177
+     }
+    ],
+    "esdhi_iic_p": [
+     {
+      "param": "esd_kv",
+      "norm": 0.9644822857170771
+     },
+     {
+      "param": "temp",
+      "norm": 0.0011906811795384252
+     }
+    ],
+    "esdhi_iic_tlp_p": [
+     {
+      "param": "esd_kv",
+      "norm": 0.8524737253395552
+     },
+     {
+      "param": "temp",
+      "norm": -0.00019653144311550689
+     },
+     {
+      "param": "crail_vbus",
+      "norm": -0.00026558303124322796
+     }
+    ],
+    "esdhi_iic_i2t_p": [
+     {
+      "param": "esd_kv",
+      "norm": 1.4768765583924728
+     },
+     {
+      "param": "temp",
+      "norm": -0.0011282479437638023
+     },
+     {
+      "param": "crail_vbus",
+      "norm": -0.0032437128383407637
+     }
+    ],
+    "esdhi_iic_end_p": [
+     {
+      "param": "esd_kv",
+      "norm": -0.22464607908342735
+     },
+     {
+      "param": "crail_vbus",
+      "norm": 0.0010936643836835548
+     },
+     {
+      "param": "temp",
+      "norm": 3.707336893753731e-05
+     }
+    ],
+    "esd_vpin_n": [
+     {
+      "param": "esd_kv",
+      "norm": 0.961204244564995
+     },
+     {
+      "param": "temp",
+      "norm": -0.0014707432401016636
+     },
+     {
+      "param": "crail_vbus",
+      "norm": 4.9024774668023465e-05
+     }
+    ],
+    "esd_u102_usbdp_in": [
+     {
+      "param": "esd_kv",
+      "norm": 0.9965462404461153
+     },
+     {
+      "param": "temp",
+      "norm": 0.0004580582962728325
+     },
+     {
+      "param": "crail_vbus",
+      "norm": 2.69446056619816e-05
+     }
+    ],
+    "esd_iic_n": [
+     {
+      "param": "esd_kv",
+      "norm": 1.004694059993089
+     },
+     {
+      "param": "temp",
+      "norm": -0.0003540460082758543
+     },
+     {
+      "param": "crail_vbus",
+      "norm": 5.900766804422874e-05
+     }
+    ],
+    "esd_iic_tlp_n": [
+     {
+      "param": "esd_kv",
+      "norm": 1.0109610353919465
+     },
+     {
+      "param": "temp",
+      "norm": -0.0008957508534506134
+     }
+    ],
+    "esd_iic_i2t_n": [
+     {
+      "param": "esd_kv",
+      "norm": 2.0333230795608697
+     },
+     {
+      "param": "temp",
+      "norm": -0.0027231330149625208
+     }
+    ],
+    "esd_iic_end_n": [
+     {
+      "param": "temp",
+      "norm": 2.8706135102877925
+     },
+     {
+      "param": "esd_kv",
+      "norm": 11.689519897324217
+     }
+    ],
+    "esd_u102_usbdp_ipk": [
+     {
+      "param": "esd_kv",
+      "norm": 0.9965462404461153
+     },
+     {
+      "param": "temp",
+      "norm": 0.0004580582962728325
+     },
+     {
+      "param": "crail_vbus",
+      "norm": 2.69446056619816e-05
+     }
+    ],
+    "esd_iic_pk": [
+     {
+      "param": "esd_kv",
+      "norm": 0.9622297752005691
+     },
+     {
+      "param": "temp",
+      "norm": 0.0010999483024236698
+     }
+    ],
+    "esd_iic_tlp": [
+     {
+      "param": "esd_kv",
+      "norm": 0.8565465576199803
+     },
+     {
+      "param": "temp",
+      "norm": -0.0005495798574949505
+     },
+     {
+      "param": "crail_vbus",
+      "norm": -0.00017315529756332988
+     }
+    ],
+    "esd_iic_t100": [
+     {
+      "param": "esd_kv",
+      "norm": 0.7830629345747684
+     },
+     {
+      "param": "temp",
+      "norm": -0.0011683130145065813
+     },
+     {
+      "param": "crail_vbus",
+      "norm": -0.0007301967004036794
+     }
+    ],
+    "esd_iic_tend": [
+     {
+      "param": "temp",
+      "norm": 2.871509345156697
+     },
+     {
+      "param": "esd_kv",
+      "norm": 10.672762036458023
+     }
+    ],
+    "esdhi_vpin_n": [
+     {
+      "param": "esd_kv",
+      "norm": 0.9827307877282218
+     },
+     {
+      "param": "temp",
+      "norm": 0.00038766037098177114
+     },
+     {
+      "param": "crail_vbus",
+      "norm": 3.524185190212205e-05
+     }
+    ],
+    "esdhi_iic_n": [
+     {
+      "param": "esd_kv",
+      "norm": 1.0026083591079558
+     },
+     {
+      "param": "temp",
+      "norm": 0.001029900728410367
+     },
+     {
+      "param": "crail_vbus",
+      "norm": 4.065397612114512e-05
+     }
+    ],
+    "esdhi_iic_tlp_n": [
+     {
+      "param": "esd_kv",
+      "norm": 1.0044016326093692
+     },
+     {
+      "param": "temp",
+      "norm": -0.0003542191900505509
+     }
+    ],
+    "esdhi_iic_i2t_n": [
+     {
+      "param": "esd_kv",
+      "norm": 2.0131945687472883
+     },
+     {
+      "param": "temp",
+      "norm": -0.0010228347866156368
+     }
+    ],
+    "esdhi_iic_end_n": [
+     {
+      "param": "temp",
+      "norm": 2.8705985380757295
+     },
+     {
+      "param": "esd_kv",
+      "norm": 11.689481715786231
+     },
+     {
+      "param": "crail_vbus",
+      "norm": 5.4044460393343986e-06
+     }
+    ],
+    "esdhi_iic_pk": [
+     {
+      "param": "esd_kv",
+      "norm": 0.9644822857170771
+     },
+     {
+      "param": "temp",
+      "norm": 0.0011906811795384252
+     }
+    ],
+    "esdhi_iic_tlp": [
+     {
+      "param": "esd_kv",
+      "norm": 0.8524737253395552
+     },
+     {
+      "param": "temp",
+      "norm": -0.00019653144311550689
+     },
+     {
+      "param": "crail_vbus",
+      "norm": -0.00026558303124322796
+     }
+    ],
+    "esdhi_iic_t100": [
+     {
+      "param": "esd_kv",
+      "norm": 0.7384375838133282
+     },
+     {
+      "param": "temp",
+      "norm": -0.0005641239718883593
+     },
+     {
+      "param": "crail_vbus",
+      "norm": -0.0016218552757284227
+     }
+    ],
+    "esdhi_iic_tend": [
+     {
+      "param": "temp",
+      "norm": 2.8709528953079047
+     },
+     {
+      "param": "esd_kv",
+      "norm": 10.679315347188796
+     },
+     {
+      "param": "crail_vbus",
+      "norm": 5.4044460390780195e-06
+     }
+    ]
+   },
+   "reported_checks": [
+    {
+     "measure": "esd_iic_tlp",
+     "nom": 6.641437,
+     "min": 6.628467,
+     "max": 7.407772,
+     "lo_bound": null,
+     "hi_bound": 1.3333333333333333,
+     "why": "esd: current into the protected pin's own diodes over the strike's second peak (10 to 400 ns), under its HBM 2 kV (assumed) / 1.5 kohm, 1.33 A, for its 100 ns TLP It2; judged at both ends of pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+     "margin": -6.0744386666666665,
+     "margin_rel": -4.555829,
+     "ok": null,
+     "worst_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "ends": {
+      "measure": "esdhi_iic_tlp",
+      "what": "pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+      "at": [
+       "r_on 1.15 ohm",
+       "r_on 11.3 ohm"
+      ],
+      "judged_at": "r_on 1.15 ohm",
+      "each": [
+       {
+        "nom": 6.641437,
+        "min": 6.628467,
+        "max": 7.407772,
+        "margin": -6.0744386666666665,
+        "ok": false
+       },
+       {
+        "nom": 0.9413252,
+        "min": 0.9405466,
+        "max": 1.048336,
+        "margin": 0.2849973333333333,
+        "ok": true
+       }
+      ]
+     },
+     "straddle": true,
+     "note": "reported, not judged: fails at r_on 1.15 ohm, passes at r_on 11.3 ohm (pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP))"
+    },
+    {
+     "measure": "esd_iic_t100",
+     "nom": 4.137475075453628,
+     "min": 4.124087777921319,
+     "max": 4.5411232090750415,
+     "lo_bound": null,
+     "hi_bound": 1.3333333333333333,
+     "why": "esd: the pin's current over 10 to 400 ns as the 100 ns rectangle of its I2t, under its HBM 2 kV (assumed) / 1.5 kohm, 1.33 A, for its 100 ns TLP It2; judged at both ends of pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+     "margin": -3.2077898757417085,
+     "margin_rel": -2.4058424068062814,
+     "ok": null,
+     "worst_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "ends": {
+      "measure": "esdhi_iic_t100",
+      "what": "pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+      "at": [
+       "r_on 1.15 ohm",
+       "r_on 11.3 ohm"
+      ],
+      "judged_at": "r_on 1.15 ohm",
+      "each": [
+       {
+        "nom": 4.137475075453628,
+        "min": 4.124087777921319,
+        "max": 4.5411232090750415,
+        "margin": -3.2077898757417085,
+        "ok": false
+       },
+       {
+        "nom": 0.595425897992353,
+        "min": 0.5941329817473526,
+        "max": 0.6470641390156002,
+        "margin": 0.686269194317733,
+        "ok": true
+       }
+      ]
+     },
+     "straddle": true,
+     "note": "reported, not judged: fails at r_on 1.15 ohm, passes at r_on 11.3 ohm (pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP))"
+    },
+    {
+     "measure": "esd_iic_pk",
+     "nom": 20.00094,
+     "min": 19.90798,
+     "max": 22.93903,
+     "lo_bound": null,
+     "hi_bound": 1.3333333333333333,
+     "why": "esd: peak current into the protected pin's own diodes (~1 ns first peak), under its HBM 2 kV (assumed) / 1.5 kohm, 1.33 A, for its 100 ns TLP It2; judged at both ends of pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+     "margin": -21.605696666666667,
+     "margin_rel": -16.204272500000002,
+     "ok": null,
+     "worst_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "ends": {
+      "measure": "esdhi_iic_pk",
+      "what": "pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+      "at": [
+       "r_on 1.15 ohm",
+       "r_on 11.3 ohm"
+      ],
+      "judged_at": "r_on 1.15 ohm",
+      "each": [
+       {
+        "nom": 20.00094,
+        "min": 19.90798,
+        "max": 22.93903,
+        "margin": -21.605696666666667,
+        "ok": false
+       },
+       {
+        "nom": 4.913154,
+        "min": 4.890835,
+        "max": 5.637735,
+        "margin": -4.304401666666667,
+        "ok": false
+       }
+      ]
+     },
+     "reported": true,
+     "note": "reported, not judged: the first peak is over the pin's 100 ns limit; a ~1 ns pulse fails it at a higher current, by how much its HBM rating does not say (give vf_it2_a from its VF-TLP curve); at worst 17.2x its bound"
+    }
+   ],
+   "nominal": {
+    "esd_vpin_p": 27.21419,
+    "esd_vline_max": 27.21419,
+    "esd_u102_usbdp_ip": 14.11074,
+    "esd_u102_usbdp_iz": 4.342049,
+    "esd_vbus_vpk": 12.95743,
+    "esd_vbus_vend": 5.008773,
+    "esd_iic_p": 20.00094,
+    "esd_iic_tlp_p": 6.641437,
+    "esd_iic_i2t_p": 1.71187e-06,
+    "esd_iic_end_p": -2.69732e-12,
+    "esd_vbus_vend_max": 5.01663613086771,
+    "u102_usbdp_standoff": 0.25,
+    "esdhi_vpin_p": 59.69568,
+    "esdhi_iic_p": 4.913154,
+    "esdhi_iic_tlp_p": 0.9413252,
+    "esdhi_iic_i2t_p": 3.54532e-08,
+    "esdhi_iic_end_p": -2.697354e-12,
+    "esd_vpin_n": -20.39785,
+    "esd_u102_usbdp_in": -18.55659,
+    "esd_iic_n": -16.94695,
+    "esd_iic_tlp_n": -5.414452,
+    "esd_iic_i2t_n": 9.91505e-07,
+    "esd_iic_end_n": -9.251646e-10,
+    "esd_u102_usbdp_ipk": 18.55659,
+    "esd_iic_pk": 20.00094,
+    "esd_iic_tlp": 6.641437,
+    "esd_iic_t100": 4.137475075453628,
+    "esd_iic_tend": 1.7086948042017917e-10,
+    "esdhi_vpin_n": -42.56303,
+    "esdhi_iic_n": -3.689676,
+    "esdhi_iic_tlp_n": -0.7622399,
+    "esdhi_iic_i2t_n": 1.95535e-08,
+    "esdhi_iic_end_n": -9.251642e-10,
+    "esdhi_iic_pk": 4.913154,
+    "esdhi_iic_tlp": 0.9413252,
+    "esdhi_iic_t100": 0.595425897992353,
+    "esdhi_iic_tend": 1.213744124389185e-09
+   },
+   "spread": {
+    "esd_vpin_p": {
+     "nom": 27.21419,
+     "eva_min": 27.16494,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 30.54062,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.9594330292982135,
+     "rss_min": 24.33589091210536,
+     "rss_max": 30.092489087894638,
+     "min": 27.16494,
+     "max": 30.54062,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_vline_max": {
+     "nom": 27.21419,
+     "eva_min": 27.16494,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 30.54062,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.9594330292982135,
+     "rss_min": 24.33589091210536,
+     "rss_max": 30.092489087894638,
+     "min": 27.16494,
+     "max": 30.54062,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_u102_usbdp_ip": {
+     "nom": 14.11074,
+     "eva_min": 14.09708,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 16.45153,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 0.6496417314326006,
+     "rss_min": 12.161814805702198,
+     "rss_max": 16.0596651942978,
+     "min": 14.09708,
+     "max": 16.45153,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esd_u102_usbdp_iz": {
+     "nom": 4.342049,
+     "eva_min": 4.122686,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 5.301442,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 0.26308107871849773,
+     "rss_min": 3.552805763844507,
+     "rss_max": 5.131292236155494,
+     "min": 4.122686,
+     "max": 5.301442,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esd_vbus_vpk": {
+     "nom": 12.95743,
+     "eva_min": 12.77287,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 14.24125,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.3525470583246055,
+     "rss_min": 11.899788825026183,
+     "rss_max": 14.015071174973817,
+     "min": 12.77287,
+     "max": 14.24125,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_vbus_vend": {
+     "nom": 5.008773,
+     "eva_min": 4.837737,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 5.015366,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.002506145051838507,
+     "rss_min": 5.001254564844484,
+     "rss_max": 5.016291435155515,
+     "min": 4.837737,
+     "max": 5.015366,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_iic_p": {
+     "nom": 20.00094,
+     "eva_min": 19.90798,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 22.93903,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.8339593605518656,
+     "rss_min": 17.499061918344402,
+     "rss_max": 22.502818081655597,
+     "min": 19.90798,
+     "max": 22.93903,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_iic_tlp_p": {
+     "nom": 6.641437,
+     "eva_min": 6.628467,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 7.407772,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 0.2463843477213659,
+     "rss_min": 5.902283956835902,
+     "rss_max": 7.380590043164098,
+     "min": 6.628467,
+     "max": 7.407772,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esd_iic_i2t_p": {
+     "nom": 1.71187e-06,
+     "eva_min": 1.70081e-06,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 2.06218e-06,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 1.1623498917422966e-07,
+     "rss_min": 1.3631650324773112e-06,
+     "rss_max": 2.060574967522689e-06,
+     "min": 1.70081e-06,
+     "max": 2.06218e-06,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esd_iic_end_p": {
+     "nom": -2.69732e-12,
+     "eva_min": -2.69745e-12,
+     "eva_min_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": -2.623669e-12,
+     "eva_max_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 2.6845660971950235e-14,
+     "rss_min": -2.7778569829158506e-12,
+     "rss_max": -2.6167830170841495e-12,
+     "min": -2.69745e-12,
+     "max": -2.623669e-12,
+     "min_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_vbus_vend_max": {
+     "nom": 5.01663613086771,
+     "eva_min": 5.012797023744392,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 25.0
+     },
+     "eva_max": 5.027330786425523,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": 25.0
+     },
+     "rss_sigma": 0.002970423019687287,
+     "rss_min": 5.007724861808648,
+     "rss_max": 5.025547399926771,
+     "min": 5.012797023744392,
+     "max": 5.027330786425523,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 25.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": 25.0
+     }
+    },
+    "u102_usbdp_standoff": {
+     "nom": 0.25,
+     "eva_min": 0.25,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 25.0
+     },
+     "eva_max": 0.25,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 25.0
+     },
+     "rss_sigma": 0.0,
+     "rss_min": 0.25,
+     "rss_max": 0.25,
+     "min": 0.25,
+     "max": 0.25,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 25.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 25.0
+     }
+    },
+    "esdhi_vpin_p": {
+     "nom": 59.69568,
+     "eva_min": 59.509,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 67.82384,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 2.3204323640869426,
+     "rss_min": 52.734382907739175,
+     "rss_max": 66.65697709226083,
+     "min": 59.509,
+     "max": 67.82384,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esdhi_iic_p": {
+     "nom": 4.913154,
+     "eva_min": 4.890835,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 5.637735,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.20536322465861997,
+     "rss_min": 4.29706432602414,
+     "rss_max": 5.529243673975859,
+     "min": 4.890835,
+     "max": 5.637735,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esdhi_iic_tlp_p": {
+     "nom": 0.9413252,
+     "eva_min": 0.9405466,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 1.048336,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 0.03474837374259709,
+     "rss_min": 0.8370800787722087,
+     "rss_max": 1.0455703212277911,
+     "min": 0.9405466,
+     "max": 1.048336,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esdhi_iic_i2t_p": {
+     "nom": 3.54532e-08,
+     "eva_min": 3.52994e-08,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 4.18692e-08,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 2.268076957101171e-09,
+     "rss_min": 2.8648969128696486e-08,
+     "rss_max": 4.225743087130351e-08,
+     "min": 3.52994e-08,
+     "max": 4.18692e-08,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esdhi_iic_end_p": {
+     "nom": -2.697354e-12,
+     "eva_min": -2.722834e-12,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": -2.607077e-12,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 2.624377617685433e-14,
+     "rss_min": -2.776085328530563e-12,
+     "rss_max": -2.6186226714694368e-12,
+     "min": -2.722834e-12,
+     "max": -2.607077e-12,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esd_vpin_n": {
+     "nom": -20.39785,
+     "eva_min": -23.41286,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "eva_max": -20.32452,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.8500899124320727,
+     "rss_min": -22.948119737296217,
+     "rss_max": -17.84758026270378,
+     "min": -23.41286,
+     "max": -20.32452,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     }
+    },
+    "esd_u102_usbdp_in": {
+     "nom": -18.55659,
+     "eva_min": -21.3438,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "eva_max": -18.54214,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "rss_sigma": 0.8008427256971761,
+     "rss_min": -20.95911817709153,
+     "rss_max": -16.15406182290847,
+     "min": -21.3438,
+     "max": -18.54214,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     }
+    },
+    "esd_iic_n": {
+     "nom": -16.94695,
+     "eva_min": -19.51521,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "eva_max": -16.93317,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.7373199588501185,
+     "rss_min": -19.158909876550357,
+     "rss_max": -14.734990123449645,
+     "min": -19.51521,
+     "max": -16.93317,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     }
+    },
+    "esd_iic_tlp_n": {
+     "nom": -5.414452,
+     "eva_min": -6.24825,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "eva_max": -5.40274,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.2371258469322409,
+     "rss_min": -6.1258295407967225,
+     "rss_max": -4.703074459203277,
+     "min": -6.24825,
+     "max": -5.40274,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     }
+    },
+    "esd_iic_i2t_n": {
+     "nom": 9.91505e-07,
+     "eva_min": 9.85046e-07,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 1.32515e-06,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 8.738446947076752e-08,
+     "rss_min": 7.293515915876975e-07,
+     "rss_max": 1.2536584084123027e-06,
+     "min": 9.85046e-07,
+     "max": 1.32515e-06,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esd_iic_end_n": {
+     "nom": -9.251646e-10,
+     "eva_min": -5.705996e-07,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "eva_max": -3.971583e-12,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "rss_sigma": 3.861800926644528e-09,
+     "rss_min": -1.2510567379933582e-08,
+     "rss_max": 1.0660238179933583e-08,
+     "min": -5.705996e-07,
+     "max": -3.971583e-12,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     }
+    },
+    "esd_u102_usbdp_ipk": {
+     "nom": 18.55659,
+     "eva_min": 18.54214,
+     "eva_min_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 21.3438,
+     "eva_max_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.8008427256971761,
+     "rss_min": 16.15406182290847,
+     "rss_max": 20.95911817709153,
+     "min": 18.54214,
+     "max": 21.3438,
+     "min_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_iic_pk": {
+     "nom": 20.00094,
+     "eva_min": 19.90798,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 22.93903,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.8339593605518656,
+     "rss_min": 17.499061918344402,
+     "rss_max": 22.502818081655597,
+     "min": 19.90798,
+     "max": 22.93903,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_iic_tlp": {
+     "nom": 6.641437,
+     "eva_min": 6.628467,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 7.407772,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 0.2463843477213659,
+     "rss_min": 5.902283956835902,
+     "rss_max": 7.380590043164098,
+     "min": 6.628467,
+     "max": 7.407772,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esd_iic_t100": {
+     "nom": 4.137475075453628,
+     "eva_min": 4.124087777921319,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 4.5411232090750415,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 0.14046629328252783,
+     "rss_min": 3.716076195606044,
+     "rss_max": 4.558873955301211,
+     "min": 4.124087777921319,
+     "max": 4.5411232090750415,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esd_iic_tend": {
+     "nom": 1.7086948042017917e-10,
+     "eva_min": 7.317968530905449e-13,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 9.168030384024415e-08,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 7.125859561466329e-10,
+     "rss_min": -1.9668883880197194e-09,
+     "rss_max": 2.308627348860078e-09,
+     "min": 7.317968530905449e-13,
+     "max": 9.168030384024415e-08,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esdhi_vpin_n": {
+     "nom": -42.56303,
+     "eva_min": -48.75484,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "eva_max": -42.64916,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "rss_sigma": 1.8113621186830589,
+     "rss_min": -47.997116356049176,
+     "rss_max": -37.12894364395082,
+     "min": -48.75484,
+     "max": -42.64916,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     }
+    },
+    "esdhi_iic_n": {
+     "nom": -3.689676,
+     "eva_min": -4.243025,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "eva_max": -3.691349,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "rss_sigma": 0.16027826561041691,
+     "rss_min": -4.170510796831251,
+     "rss_max": -3.208841203168749,
+     "min": -4.243025,
+     "max": -3.691349,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     }
+    },
+    "esdhi_iic_tlp_n": {
+     "nom": -0.7622399,
+     "eva_min": -0.8777797,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "eva_max": -0.7615952,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.033153526509963956,
+     "rss_min": -0.8617004795298918,
+     "rss_max": -0.6627793204701081,
+     "min": -0.8777797,
+     "max": -0.7615952,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     }
+    },
+    "esdhi_iic_i2t_n": {
+     "nom": 1.95535e-08,
+     "eva_min": 1.95038e-08,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 2.5967e-08,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 1.7047989266210701e-09,
+     "rss_min": 1.443910322013679e-08,
+     "rss_max": 2.466789677986321e-08,
+     "min": 1.95038e-08,
+     "max": 2.5967e-08,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esdhi_iic_end_n": {
+     "nom": -9.251642e-10,
+     "eva_min": -5.704931e-07,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "eva_max": -3.971526e-12,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "rss_sigma": 3.8617792257482225e-09,
+     "rss_min": -1.2510501877244667e-08,
+     "rss_max": 1.0660173477244668e-08,
+     "min": -5.704931e-07,
+     "max": -3.971526e-12,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     }
+    },
+    "esdhi_iic_pk": {
+     "nom": 4.913154,
+     "eva_min": 4.890835,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 5.637735,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.20536322465861997,
+     "rss_min": 4.29706432602414,
+     "rss_max": 5.529243673975859,
+     "min": 4.890835,
+     "max": 5.637735,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esdhi_iic_tlp": {
+     "nom": 0.9413252,
+     "eva_min": 0.9405466,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 1.048336,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 0.03474837374259709,
+     "rss_min": 0.8370800787722087,
+     "rss_max": 1.0455703212277911,
+     "min": 0.9405466,
+     "max": 1.048336,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esdhi_iic_t100": {
+     "nom": 0.595425897992353,
+     "eva_min": 0.5941329817473526,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 0.6470641390156002,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 0.019045819390284602,
+     "rss_min": 0.5382884398214992,
+     "rss_max": 0.6525633561632068,
+     "min": 0.5941329817473526,
+     "max": 0.6470641390156002,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esdhi_iic_tend": {
+     "nom": 1.213744124389185e-09,
+     "eva_min": 5.205557556587703e-12,
+     "eva_min_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 6.509252663719954e-07,
+     "eva_max_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 5.0608101351438135e-09,
+     "rss_min": -1.3968686281042256e-08,
+     "rss_max": 1.6396174529820626e-08,
+     "min": 5.205557556587703e-12,
+     "max": 6.509252663719954e-07,
+     "min_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    }
+   },
+   "checks": [
+    {
+     "measure": "esd_iic_tend",
+     "nom": 1.213744124389185e-09,
+     "min": 5.205557556587703e-12,
+     "max": 6.509252663719954e-07,
+     "lo_bound": null,
+     "hi_bound": 0.98,
+     "why": "esd: the pin's current past its peak by the run's end (its current there over its largest from 10 to 400 ns); judged at both ends of pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+     "margin": 0.9799993490747336,
+     "margin_rel": 0.9999993357905446,
+     "ok": true,
+     "ends": {
+      "measure": "esdhi_iic_tend",
+      "what": "pin r_on 1.15 ohm (TI SLAA530B SEED example, MSP430 I/O, illustrative) to 11.3 ohm (Ward, U. Idaho thesis, small on-chip diode TLP)",
+      "at": [
+       "r_on 1.15 ohm",
+       "r_on 11.3 ohm"
+      ],
+      "judged_at": "r_on 11.3 ohm",
+      "each": [
+       {
+        "nom": 1.7086948042017917e-10,
+        "min": 7.317968530905449e-13,
+        "max": 9.168030384024415e-08,
+        "margin": 0.9799999083196962,
+        "ok": true
+       },
+       {
+        "nom": 1.213744124389185e-09,
+        "min": 5.205557556587703e-12,
+        "max": 6.509252663719954e-07,
+        "margin": 0.9799993490747336,
+        "ok": true
+       }
+      ]
+     }
+    },
+    {
+     "measure": "esd_vbus_vend_max",
+     "nom": 5.01663613086771,
+     "min": 5.012797023744392,
+     "max": 5.027330786425523,
+     "lo_bound": null,
+     "hi_bound": 5.5,
+     "why": "esd: rail VBUS left under its parts' absolute maximum (the charge its caps keep)",
+     "margin": 0.472669213574477,
+     "margin_rel": 0.08593985701354127,
+     "ok": true
+    },
+    {
+     "measure": "u102_usbdp_standoff",
+     "nom": 0.25,
+     "min": 0.25,
+     "max": 0.25,
+     "lo_bound": 0,
+     "hi_bound": null,
+     "why": "U102_USBDP stands off the working voltage (else it leaks or conducts)",
+     "margin": 0.25,
+     "margin_rel": null,
+     "ok": true
+    }
+   ],
+   "warnings": [],
+   "elapsed_s": 43.875,
+   "status": "reported"
+  },
+  {
+   "schema": "eng/sim-bench/1",
+   "id": "prot:U102:/power/USB_DN_C",
+   "kind": "protect",
+   "models": [
+    {
+     "ref": "U102_erUSBDNC",
+     "mpn": "",
+     "source": "generic",
+     "model": "diode fit: vbr 6.1 V, rd 1.53 ohm, steering diodes RS 0.5 ohm"
+    }
+   ],
+   "assumed": [
+    "rail VBUS supplied through 1 uH (the supply and its trace): it does not source inside the pulse",
+    "rail VBUS caps: ESR 10 mohm, ESL 1 nH",
+    "rail VBUS vmax = 1.1 x 5 = 5.5 V (give the lowest absolute maximum of the parts on it)",
+    "U102_erUSBDNC steering diodes: IS 1e-12, RS 0.5 ohm each",
+    "U102_erUSBDNC l_pkg = 1 nH (package, trace and via to ground)",
+    "U102_erUSBDNC breakdown tc = 1000 ppm/K",
+    "protected pin c = 5 pF",
+    "U102 I/O line /power/USB_DN_C modelled as the array's steering diodes and its central clamp (breakdown 6.1 V, 17 V line to ground at 5 A, from reference/surge_clamps.yaml: ST USBLC6-2/-4 datasheet, Ipp 5 A 8/20 us, Vcl 17 V at 5 A, not re-read); its rail pin on VBUS (5 V) with 6 capacitor(s), 70.3 uF, lumped at the pin"
+   ],
+   "tolerance": {
+    "analysis": "wca",
+    "params": {
+     "crail_vbus": {
+      "nom": 7.03e-05,
+      "lo": 4.921e-05,
+      "hi": 9.139e-05,
+      "dist": "uniform",
+      "source": "rail caps: tolerance and DC bias",
+      "assumed": true
+     },
+     "esd_kv": {
+      "nom": 8.0,
+      "lo": 8.0,
+      "hi": 9.2,
+      "dist": "uniform",
+      "source": "61000-4-2 generator: peak current +-15%"
+     },
+     "temp": {
+      "nom": 25.0,
+      "lo": -40.0,
+      "hi": 85.0,
+      "dist": "uniform",
+      "source": "temperature range"
+     }
+    }
+   },
+   "top3": {
+    "esd_vpin_p": [
+     {
+      "param": "esd_kv",
+      "norm": 0.8507548838871763
+     },
+     {
+      "param": "temp",
+      "norm": 0.002111782101624057
+     }
+    ],
+    "esd_vline_max": [
+     {
+      "param": "esd_kv",
+      "norm": 0.8507548838871763
+     },
+     {
+      "param": "temp",
+      "norm": 0.002111782101624057
+     }
+    ],
+    "esd_u102_erusbdnc_ip": [
+     {
+      "param": "esd_kv",
+      "norm": 0.9975146368206198
+     },
+     {
+      "param": "temp",
+      "norm": 6.639142992614566e-05
+     }
+    ],
+    "esd_u102_erusbdnc_iz": [
+     {
+      "param": "esd_kv",
+      "norm": 1.0313247311096765
+     },
+     {
+      "param": "temp",
+      "norm": -0.005312638128591545
+     }
+    ],
+    "esd_vbus_vpk": [
+     {
+      "param": "esd_kv",
+      "norm": 0.7980471938880488
+     },
+     {
+      "param": "temp",
+      "norm": 0.0020936727063427885
+     }
+    ],
+    "esd_vbus_vend": [
+     {
+      "param": "crail_vbus",
+      "norm": -0.00318011049239256
+     },
+     {
+      "param": "temp",
+      "norm": 0.00032897694748155787
+     },
+     {
+      "param": "esd_kv",
+      "norm": 0.003190079490802702
+     }
+    ],
+    "esd_vbus_vend_max": [
+     {
+      "param": "crail_vbus",
+      "norm": -0.0033165241036373395
+     },
+     {
+      "param": "esd_kv",
+      "norm": 0.0033161924512259727
+     }
+    ],
+    "esd_vpin_n": [
+     {
+      "param": "esd_kv",
+      "norm": 0.9819325777056551
+     },
+     {
+      "param": "temp",
+      "norm": -0.004216914661822804
+     },
+     {
+      "param": "crail_vbus",
+      "norm": 8.570964762513255e-06
+     }
+    ],
+    "esd_u102_erusbdnc_in": [
+     {
+      "param": "esd_kv",
+      "norm": 0.9997710661981543
+     },
+     {
+      "param": "temp",
+      "norm": -9.896273854593477e-05
+     },
+     {
+      "param": "crail_vbus",
+      "norm": 1.6493789757655794e-05
+     }
+    ],
+    "esd_u102_erusbdnc_ipk": [
+     {
+      "param": "esd_kv",
+      "norm": 0.9997710661981543
+     },
+     {
+      "param": "temp",
+      "norm": -9.896273854593477e-05
+     },
+     {
+      "param": "crail_vbus",
+      "norm": 1.6493789757655794e-05
+     }
+    ]
+   },
+   "nominal": {
+    "esd_vpin_p": 76.71246,
+    "esd_vline_max": 76.71246,
+    "esd_u102_erusbdnc_ip": 30.12437,
+    "esd_u102_erusbdnc_iz": 14.11728,
+    "esd_vbus_vpk": 27.94133,
+    "esd_vbus_vend": 5.015549,
+    "esd_vbus_vend_max": 5.01663613086771,
+    "u102_erusbdnc_standoff": 0.25,
+    "esd_vpin_n": -58.33649,
+    "esd_u102_erusbdnc_in": -30.31444,
+    "esd_u102_erusbdnc_ipk": 30.31444
+   },
+   "spread": {
+    "esd_vpin_p": {
+     "nom": 76.71246,
+     "eva_min": 76.20284,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 86.85065,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 2.8356495394297854,
+     "rss_min": 68.20551138171064,
+     "rss_max": 85.21940861828935,
+     "min": 76.20284,
+     "max": 86.85065,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_vline_max": {
+     "nom": 76.71246,
+     "eva_min": 76.20284,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 86.85065,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 2.8356495394297854,
+     "rss_min": 68.20551138171064,
+     "rss_max": 85.21940861828935,
+     "min": 76.20284,
+     "max": 86.85065,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_u102_erusbdnc_ip": {
+     "nom": 30.12437,
+     "eva_min": 30.12035,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 34.63423,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 1.3011847207649183,
+     "rss_min": 26.220815837705246,
+     "rss_max": 34.02792416229475,
+     "min": 30.12035,
+     "max": 34.63423,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_u102_erusbdnc_iz": {
+     "nom": 14.11728,
+     "eva_min": 13.94226,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 16.41386,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 0.6396713613010601,
+     "rss_min": 12.198265916096819,
+     "rss_max": 16.03629408390318,
+     "min": 13.94226,
+     "max": 16.41386,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esd_vbus_vpk": {
+     "nom": 27.94133,
+     "eva_min": 27.66845,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 31.42936,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.9692383629524397,
+     "rss_min": 25.03361491114268,
+     "rss_max": 30.84904508885732,
+     "min": 27.66845,
+     "max": 31.42936,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_vbus_vend": {
+     "nom": 5.015549,
+     "eva_min": 4.842763,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 5.026127,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.003712674238303615,
+     "rss_min": 5.004410977285089,
+     "rss_max": 5.026687022714911,
+     "min": 4.842763,
+     "max": 5.026127,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_vbus_vend_max": {
+     "nom": 5.01663613086771,
+     "eva_min": 5.012797023744392,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 25.0
+     },
+     "eva_max": 5.027330786425523,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": 25.0
+     },
+     "rss_sigma": 0.002970423019687287,
+     "rss_min": 5.007724861808648,
+     "rss_max": 5.025547399926771,
+     "min": 5.012797023744392,
+     "max": 5.027330786425523,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 25.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": 25.0
+     }
+    },
+    "u102_erusbdnc_standoff": {
+     "nom": 0.25,
+     "eva_min": 0.25,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 25.0
+     },
+     "eva_max": 0.25,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 25.0
+     },
+     "rss_sigma": 0.0,
+     "rss_min": 0.25,
+     "rss_max": 0.25,
+     "min": 0.25,
+     "max": 0.25,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 25.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 25.0
+     }
+    },
+    "esd_vpin_n": {
+     "nom": -58.33649,
+     "eva_min": -67.05789,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "eva_max": -58.13922,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "rss_sigma": 2.5056903278775424,
+     "rss_min": -65.85356098363262,
+     "rss_max": -50.81941901636737,
+     "min": -67.05789,
+     "max": -58.13922,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     }
+    },
+    "esd_u102_erusbdnc_in": {
+     "nom": -30.31444,
+     "eva_min": -34.86135,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "eva_max": -30.31407,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "rss_sigma": 1.3123603927537375,
+     "rss_min": -34.251521178261214,
+     "rss_max": -26.377358821738788,
+     "min": -34.86135,
+     "max": -30.31407,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     }
+    },
+    "esd_u102_erusbdnc_ipk": {
+     "nom": 30.31444,
+     "eva_min": 30.31407,
+     "eva_min_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 34.86135,
+     "eva_max_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 1.3123603927537375,
+     "rss_min": 26.377358821738788,
+     "rss_max": 34.251521178261214,
+     "min": 30.31407,
+     "max": 34.86135,
+     "min_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    }
+   },
+   "checks": [
+    {
+     "measure": "esd_vbus_vend",
+     "nom": 5.015549,
+     "min": 4.842763,
+     "max": 5.026127,
+     "lo_bound": null,
+     "hi_bound": 5.5,
+     "why": "esd: rail VBUS left under its parts' absolute maximum (the charge its caps keep)",
+     "margin": 0.4738730000000002,
+     "margin_rel": 0.08615872727272732,
+     "ok": true
+    },
+    {
+     "measure": "u102_erusbdnc_standoff",
+     "nom": 0.25,
+     "min": 0.25,
+     "max": 0.25,
+     "lo_bound": 0,
+     "hi_bound": null,
+     "why": "U102_erUSBDNC stands off the working voltage (else it leaks or conducts)",
+     "margin": 0.25,
+     "margin_rel": null,
+     "ok": true
+    }
+   ],
+   "warnings": [],
+   "elapsed_s": 5.249,
+   "status": "pass"
+  },
+  {
+   "schema": "eng/sim-bench/1",
+   "id": "prot:U102:/power/USB_DP_C",
+   "kind": "protect",
+   "models": [
+    {
+     "ref": "U102_erUSBDPC",
+     "mpn": "",
+     "source": "generic",
+     "model": "diode fit: vbr 6.1 V, rd 1.53 ohm, steering diodes RS 0.5 ohm"
+    }
+   ],
+   "assumed": [
+    "rail VBUS supplied through 1 uH (the supply and its trace): it does not source inside the pulse",
+    "rail VBUS caps: ESR 10 mohm, ESL 1 nH",
+    "rail VBUS vmax = 1.1 x 5 = 5.5 V (give the lowest absolute maximum of the parts on it)",
+    "U102_erUSBDPC steering diodes: IS 1e-12, RS 0.5 ohm each",
+    "U102_erUSBDPC l_pkg = 1 nH (package, trace and via to ground)",
+    "U102_erUSBDPC breakdown tc = 1000 ppm/K",
+    "protected pin c = 5 pF",
+    "U102 I/O line /power/USB_DP_C modelled as the array's steering diodes and its central clamp (breakdown 6.1 V, 17 V line to ground at 5 A, from reference/surge_clamps.yaml: ST USBLC6-2/-4 datasheet, Ipp 5 A 8/20 us, Vcl 17 V at 5 A, not re-read); its rail pin on VBUS (5 V) with 6 capacitor(s), 70.3 uF, lumped at the pin"
+   ],
+   "tolerance": {
+    "analysis": "wca",
+    "params": {
+     "crail_vbus": {
+      "nom": 7.03e-05,
+      "lo": 4.921e-05,
+      "hi": 9.139e-05,
+      "dist": "uniform",
+      "source": "rail caps: tolerance and DC bias",
+      "assumed": true
+     },
+     "esd_kv": {
+      "nom": 8.0,
+      "lo": 8.0,
+      "hi": 9.2,
+      "dist": "uniform",
+      "source": "61000-4-2 generator: peak current +-15%"
+     },
+     "temp": {
+      "nom": 25.0,
+      "lo": -40.0,
+      "hi": 85.0,
+      "dist": "uniform",
+      "source": "temperature range"
+     }
+    }
+   },
+   "top3": {
+    "esd_vpin_p": [
+     {
+      "param": "esd_kv",
+      "norm": 0.8507548838871763
+     },
+     {
+      "param": "temp",
+      "norm": 0.002111782101624057
+     }
+    ],
+    "esd_vline_max": [
+     {
+      "param": "esd_kv",
+      "norm": 0.8507548838871763
+     },
+     {
+      "param": "temp",
+      "norm": 0.002111782101624057
+     }
+    ],
+    "esd_u102_erusbdpc_ip": [
+     {
+      "param": "esd_kv",
+      "norm": 0.9975146368206198
+     },
+     {
+      "param": "temp",
+      "norm": 6.639142992614566e-05
+     }
+    ],
+    "esd_u102_erusbdpc_iz": [
+     {
+      "param": "esd_kv",
+      "norm": 1.0313247311096765
+     },
+     {
+      "param": "temp",
+      "norm": -0.005312638128591545
+     }
+    ],
+    "esd_vbus_vpk": [
+     {
+      "param": "esd_kv",
+      "norm": 0.7980471938880488
+     },
+     {
+      "param": "temp",
+      "norm": 0.0020936727063427885
+     }
+    ],
+    "esd_vbus_vend": [
+     {
+      "param": "crail_vbus",
+      "norm": -0.00318011049239256
+     },
+     {
+      "param": "temp",
+      "norm": 0.00032897694748155787
+     },
+     {
+      "param": "esd_kv",
+      "norm": 0.003190079490802702
+     }
+    ],
+    "esd_vbus_vend_max": [
+     {
+      "param": "crail_vbus",
+      "norm": -0.0033165241036373395
+     },
+     {
+      "param": "esd_kv",
+      "norm": 0.0033161924512259727
+     }
+    ],
+    "esd_vpin_n": [
+     {
+      "param": "esd_kv",
+      "norm": 0.9819325777056551
+     },
+     {
+      "param": "temp",
+      "norm": -0.004216914661822804
+     },
+     {
+      "param": "crail_vbus",
+      "norm": 8.570964762513255e-06
+     }
+    ],
+    "esd_u102_erusbdpc_in": [
+     {
+      "param": "esd_kv",
+      "norm": 0.9997710661981543
+     },
+     {
+      "param": "temp",
+      "norm": -9.896273854593477e-05
+     },
+     {
+      "param": "crail_vbus",
+      "norm": 1.6493789757655794e-05
+     }
+    ],
+    "esd_u102_erusbdpc_ipk": [
+     {
+      "param": "esd_kv",
+      "norm": 0.9997710661981543
+     },
+     {
+      "param": "temp",
+      "norm": -9.896273854593477e-05
+     },
+     {
+      "param": "crail_vbus",
+      "norm": 1.6493789757655794e-05
+     }
+    ]
+   },
+   "nominal": {
+    "esd_vpin_p": 76.71246,
+    "esd_vline_max": 76.71246,
+    "esd_u102_erusbdpc_ip": 30.12437,
+    "esd_u102_erusbdpc_iz": 14.11728,
+    "esd_vbus_vpk": 27.94133,
+    "esd_vbus_vend": 5.015549,
+    "esd_vbus_vend_max": 5.01663613086771,
+    "u102_erusbdpc_standoff": 0.25,
+    "esd_vpin_n": -58.33649,
+    "esd_u102_erusbdpc_in": -30.31444,
+    "esd_u102_erusbdpc_ipk": 30.31444
+   },
+   "spread": {
+    "esd_vpin_p": {
+     "nom": 76.71246,
+     "eva_min": 76.20284,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 86.85065,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 2.8356495394297854,
+     "rss_min": 68.20551138171064,
+     "rss_max": 85.21940861828935,
+     "min": 76.20284,
+     "max": 86.85065,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_vline_max": {
+     "nom": 76.71246,
+     "eva_min": 76.20284,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 86.85065,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 2.8356495394297854,
+     "rss_min": 68.20551138171064,
+     "rss_max": 85.21940861828935,
+     "min": 76.20284,
+     "max": 86.85065,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_u102_erusbdpc_ip": {
+     "nom": 30.12437,
+     "eva_min": 30.12035,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 34.63423,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 1.3011847207649183,
+     "rss_min": 26.220815837705246,
+     "rss_max": 34.02792416229475,
+     "min": 30.12035,
+     "max": 34.63423,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_u102_erusbdpc_iz": {
+     "nom": 14.11728,
+     "eva_min": 13.94226,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 16.41386,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 0.6396713613010601,
+     "rss_min": 12.198265916096819,
+     "rss_max": 16.03629408390318,
+     "min": 13.94226,
+     "max": 16.41386,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    },
+    "esd_vbus_vpk": {
+     "nom": 27.94133,
+     "eva_min": 27.66845,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 31.42936,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.9692383629524397,
+     "rss_min": 25.03361491114268,
+     "rss_max": 30.84904508885732,
+     "min": 27.66845,
+     "max": 31.42936,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_vbus_vend": {
+     "nom": 5.015549,
+     "eva_min": 4.842763,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "eva_max": 5.026127,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     },
+     "rss_sigma": 0.003712674238303615,
+     "rss_min": 5.004410977285089,
+     "rss_max": 5.026687022714911,
+     "min": 4.842763,
+     "max": 5.026127,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": 85.0
+     }
+    },
+    "esd_vbus_vend_max": {
+     "nom": 5.01663613086771,
+     "eva_min": 5.012797023744392,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 25.0
+     },
+     "eva_max": 5.027330786425523,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": 25.0
+     },
+     "rss_sigma": 0.002970423019687287,
+     "rss_min": 5.007724861808648,
+     "rss_max": 5.025547399926771,
+     "min": 5.012797023744392,
+     "max": 5.027330786425523,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 8.0,
+      "temp": 25.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 9.2,
+      "temp": 25.0
+     }
+    },
+    "u102_erusbdpc_standoff": {
+     "nom": 0.25,
+     "eva_min": 0.25,
+     "eva_min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 25.0
+     },
+     "eva_max": 0.25,
+     "eva_max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 25.0
+     },
+     "rss_sigma": 0.0,
+     "rss_min": 0.25,
+     "rss_max": 0.25,
+     "min": 0.25,
+     "max": 0.25,
+     "min_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 25.0
+     },
+     "max_at": {
+      "crail_vbus": 7.03e-05,
+      "esd_kv": 8.0,
+      "temp": 25.0
+     }
+    },
+    "esd_vpin_n": {
+     "nom": -58.33649,
+     "eva_min": -67.05789,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "eva_max": -58.13922,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "rss_sigma": 2.5056903278775424,
+     "rss_min": -65.85356098363262,
+     "rss_max": -50.81941901636737,
+     "min": -67.05789,
+     "max": -58.13922,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     }
+    },
+    "esd_u102_erusbdpc_in": {
+     "nom": -30.31444,
+     "eva_min": -34.86135,
+     "eva_min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "eva_max": -30.31407,
+     "eva_max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "rss_sigma": 1.3123603927537375,
+     "rss_min": -34.251521178261214,
+     "rss_max": -26.377358821738788,
+     "min": -34.86135,
+     "max": -30.31407,
+     "min_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "max_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     }
+    },
+    "esd_u102_erusbdpc_ipk": {
+     "nom": 30.31444,
+     "eva_min": 30.31407,
+     "eva_min_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "eva_max": 34.86135,
+     "eva_max_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     },
+     "rss_sigma": 1.3123603927537375,
+     "rss_min": 26.377358821738788,
+     "rss_max": 34.251521178261214,
+     "min": 30.31407,
+     "max": 34.86135,
+     "min_at": {
+      "crail_vbus": 4.921e-05,
+      "esd_kv": 8.0,
+      "temp": 85.0
+     },
+     "max_at": {
+      "crail_vbus": 9.139e-05,
+      "esd_kv": 9.2,
+      "temp": -40.0
+     }
+    }
+   },
+   "checks": [
+    {
+     "measure": "esd_vbus_vend",
+     "nom": 5.015549,
+     "min": 4.842763,
+     "max": 5.026127,
+     "lo_bound": null,
+     "hi_bound": 5.5,
+     "why": "esd: rail VBUS left under its parts' absolute maximum (the charge its caps keep)",
+     "margin": 0.4738730000000002,
+     "margin_rel": 0.08615872727272732,
+     "ok": true
+    },
+    {
+     "measure": "u102_erusbdpc_standoff",
+     "nom": 0.25,
+     "min": 0.25,
+     "max": 0.25,
+     "lo_bound": 0,
+     "hi_bound": null,
+     "why": "U102_erUSBDPC stands off the working voltage (else it leaks or conducts)",
+     "margin": 0.25,
+     "margin_rel": null,
+     "ok": true
+    }
+   ],
+   "warnings": [],
+   "elapsed_s": 4.858,
+   "status": "pass"
+  }
+ ],
+ "skipped": [
+  {
+   "kind": "regulator",
+   "ref": "U103",
+   "why": "boost U103: output net not found"
+  },
+  {
+   "kind": "regulator",
+   "ref": "U104",
+   "why": "ldo U104: input /power/LDO5_IN has no known voltage (constraints voltages)"
+  },
+  {
+   "kind": "stage",
+   "ref": "U306",
+   "why": "OPA2333: no GBW in opamp_drive.yaml and no vendor model (no vendor model in the index for this part (add one, or the bench uses its generic model))"
+  },
+  {
+   "kind": "stage",
+   "ref": "U402",
+   "why": "OPA2188AIDR: no GBW in opamp_drive.yaml and no vendor model (no vendor model in the index for this part (add one, or the bench uses its generic model))"
+  },
+  {
+   "kind": "stage",
+   "ref": "U501",
+   "why": "TLV7022: no GBW in opamp_drive.yaml and no vendor model (no vendor model in the index for this part (add one, or the bench uses its generic model))"
+  },
+  {
+   "kind": "stage",
+   "ref": "U502",
+   "why": "TLV7022: no GBW in opamp_drive.yaml and no vendor model (no vendor model in the index for this part (add one, or the bench uses its generic model))"
+  },
+  {
+   "kind": "stage",
+   "ref": "U503",
+   "why": "TLV7022: no GBW in opamp_drive.yaml and no vendor model (no vendor model in the index for this part (add one, or the bench uses its generic model))"
+  },
+  {
+   "kind": "stage",
+   "ref": "U504",
+   "why": "TLV7022: no GBW in opamp_drive.yaml and no vendor model (no vendor model in the index for this part (add one, or the bench uses its generic model))"
+  },
+  {
+   "kind": "stage",
+   "ref": "U505",
+   "why": "OPA2333: no GBW in opamp_drive.yaml and no vendor model (no vendor model in the index for this part (add one, or the bench uses its generic model))"
+  }
+ ],
+ "models": [
+  {
+   "ref": "U306",
+   "mpn": "OPA2333",
+   "status": "missing",
+   "reason": "no vendor model in the index for this part (add one, or the bench uses its generic model)",
+   "sha256": null,
+   "pinned": false
+  },
+  {
+   "ref": "U402",
+   "mpn": "OPA2188AIDR",
+   "status": "missing",
+   "reason": "no vendor model in the index for this part (add one, or the bench uses its generic model)",
+   "sha256": null,
+   "pinned": false
+  },
+  {
+   "ref": "U501",
+   "mpn": "TLV7022",
+   "status": "missing",
+   "reason": "no vendor model in the index for this part (add one, or the bench uses its generic model)",
+   "sha256": null,
+   "pinned": false
+  },
+  {
+   "ref": "U502",
+   "mpn": "TLV7022",
+   "status": "missing",
+   "reason": "no vendor model in the index for this part (add one, or the bench uses its generic model)",
+   "sha256": null,
+   "pinned": false
+  },
+  {
+   "ref": "U503",
+   "mpn": "TLV7022",
+   "status": "missing",
+   "reason": "no vendor model in the index for this part (add one, or the bench uses its generic model)",
+   "sha256": null,
+   "pinned": false
+  },
+  {
+   "ref": "U504",
+   "mpn": "TLV7022",
+   "status": "missing",
+   "reason": "no vendor model in the index for this part (add one, or the bench uses its generic model)",
+   "sha256": null,
+   "pinned": false
+  },
+  {
+   "ref": "U505",
+   "mpn": "OPA2333",
+   "status": "missing",
+   "reason": "no vendor model in the index for this part (add one, or the bench uses its generic model)",
+   "sha256": null,
+   "pinned": false
+  }
+ ],
+ "note": "a finding is a margin for the design agent to weigh, not a veto"
+}

@@ -1,0 +1,51 @@
+prot:U102:/USB_DN esd_p
+.param vsup_vbus=5
+.param crail_vbus=7.03e-05
+.param vbr_u102_usbdn=6.1
+.param rd_u102_usbdn=1.52974497724
+.param lpk_u102_usbdn=1e-09
+.param vrail=3.3
+.param esd_kv=8
+.param vrwm_u102_usbdn=5.25
+.param vwork_u102_usbdn=5
+.param t_amb=25
+.temp 25
+.param pol=1
+.param ron_ic=1.15
+Bstim 0 n__usb_dn I={pol*esd_kv/4*(48.044831*pwr(time/1.1e-09,1.8)/(1+pwr(time/1.1e-09,1.8))*exp(-time/2e-09)+21.550397*pwr(time/1.2e-08,1.8)/(1+pwr(time/1.2e-08,1.8))*exp(-time/3.7e-08))}
+Rgen n__usb_dn 0 330
+* rail VBUS: its supply cannot sink
+.model dsup_vbus D(IS=1e-9 N=1 RS=1e-3 CJO=0 TT=0)
+Vsupvbus vbus_src 0 DC {vsup_vbus}
+Lsupvbus vbus_src vbus_d 1e-06
+Dsupvbus vbus_d n_vbus dsup_vbus
+Lrvbus n_vbus vbus_c1 1e-09
+Rrvbus vbus_c1 vbus_c2 0.01
+Crvbus vbus_c2 0 {crail_vbus}
+* U102_USBDN: ESD array I/O line, steering diodes to rail VBUS
+.model dc_u102_usbdn D(IS=1e-12 N=1 BV={vbr_u102_usbdn} IBV=0.001 RS={rd_u102_usbdn} CJO=0 TT=0)
+.model ds_u102_usbdn D(IS=1e-12 N=1 RS=0.5 CJO=4e-13 TT=0)
+Lpu102_usbdn n__usb_dn u102_usbdn_l {lpk_u102_usbdn}
+Vsu102_usbdn u102_usbdn_l u102_usbdn_s 0
+Du102_usbdnu u102_usbdn_s n_vbus ds_u102_usbdn
+Du102_usbdnd 0 u102_usbdn_s ds_u102_usbdn
+Vzu102_usbdn n_vbus u102_usbdn_z 0
+Du102_usbdnz 0 u102_usbdn_z dc_u102_usbdn
+Cpin n__usb_dn 0 5e-12
+.model dic D(IS=1e-14 N=1 RS={ron_ic})
+Vic n__usb_dn pin_s 0
+Diclo 0 pin_s dic
+Dichi pin_s pin_r dic
+Vrail pin_r 0 DC {vrail}
+.tran 20p 400n 0 20p
+.meas tran esd_vpin_p MAX v(n__usb_dn)
+.meas tran esd_vline_max MAX v(n__usb_dn)
+.meas tran esd_u102_usbdn_ip MAX i(vsu102_usbdn)
+.meas tran esd_u102_usbdn_iz MAX i(vzu102_usbdn)
+.meas tran esd_vbus_vpk MAX v(n_vbus)
+.meas tran esd_vbus_vend MAX v(vbus_c2) FROM=7.5e-08 TO=1.5e-07
+.meas tran esd_iic_p MAX i(vic) FROM=0 TO=1e-08
+.meas tran esd_iic_tlp_p MAX i(vic) FROM=1e-08 TO=4e-07
+.meas tran esd_iic_i2t_p INTEG par('i(vic)*i(vic)') FROM=1e-08 TO=4e-07
+.meas tran esd_iic_end_p FIND i(vic) AT=4e-07
+.end

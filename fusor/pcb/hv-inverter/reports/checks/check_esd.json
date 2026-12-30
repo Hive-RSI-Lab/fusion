@@ -1,0 +1,513 @@
+{
+ "script": "check_esd",
+ "status": "violations",
+ "board": "hv-inverter.kicad_pcb",
+ "counts": {
+  "total": 13,
+  "by_severity": {
+   "warning": 4,
+   "error": 9
+  },
+  "by_source": {
+   "check_esd": 13
+  }
+ },
+ "violations": [
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    22.0,
+    35.31
+   ],
+   "layer": null,
+   "net": "+48V",
+   "refs": [
+    "D1",
+    "J1"
+   ],
+   "msg": "J1 pin 1 (+48V): the clamp D1 is 23.6 mm of straight line from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J1 pin 1 (+48V): the clamp D1 is 23.6 mm of straight line from the pin (> 10 mm): the strike's loop radiates into everything along it; move the clamp to the connector",
+     "pos": [
+      22.0,
+      35.31
+     ]
+    }
+   ],
+   "kind": "esd_clamp_far",
+   "mm": 23.61
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    178.025,
+    45.0
+   ],
+   "layer": null,
+   "net": "/PRI_AC",
+   "refs": [
+    "J3"
+   ],
+   "msg": "J3 pin 1 (/PRI_AC) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J3 pin 1 (/PRI_AC) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      178.025,
+      45.0
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": true
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    178.025,
+    104.0
+   ],
+   "layer": null,
+   "net": "/PRI_B",
+   "refs": [
+    "J4"
+   ],
+   "msg": "J4 pin 1 (/PRI_B) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J4 pin 1 (/PRI_B) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      178.025,
+      104.0
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": true
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    36.57,
+    115.51
+   ],
+   "layer": null,
+   "net": "/+12V_F",
+   "refs": [
+    "J5"
+   ],
+   "msg": "J5 pin 2 (/+12V_F) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J5 pin 2 (/+12V_F) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      36.57,
+      115.51
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": true
+  },
+  {
+   "check": "check_esd",
+   "severity": "error",
+   "pos": [
+    39.11,
+    118.05
+   ],
+   "layer": null,
+   "net": "/HV_MON",
+   "refs": [
+    "J5"
+   ],
+   "msg": "J5 pin 3 (/HV_MON) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J5 pin 3 (/HV_MON) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      39.11,
+      118.05
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": false
+  },
+  {
+   "check": "check_esd",
+   "severity": "error",
+   "pos": [
+    41.65,
+    118.05
+   ],
+   "layer": null,
+   "net": "/I_MON_OUT",
+   "refs": [
+    "J5"
+   ],
+   "msg": "J5 pin 5 (/I_MON_OUT) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J5 pin 5 (/I_MON_OUT) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      41.65,
+      118.05
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": false
+  },
+  {
+   "check": "check_esd",
+   "severity": "error",
+   "pos": [
+    44.19,
+    118.05
+   ],
+   "layer": null,
+   "net": "/SP_PWM",
+   "refs": [
+    "J5"
+   ],
+   "msg": "J5 pin 7 (/SP_PWM) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J5 pin 7 (/SP_PWM) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      44.19,
+      118.05
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": false
+  },
+  {
+   "check": "check_esd",
+   "severity": "error",
+   "pos": [
+    44.19,
+    115.51
+   ],
+   "layer": null,
+   "net": "/IL_PWM",
+   "refs": [
+    "J5"
+   ],
+   "msg": "J5 pin 8 (/IL_PWM) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J5 pin 8 (/IL_PWM) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      44.19,
+      115.51
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": false
+  },
+  {
+   "check": "check_esd",
+   "severity": "error",
+   "pos": [
+    46.73,
+    118.05
+   ],
+   "layer": null,
+   "net": "/FAULT_N",
+   "refs": [
+    "J5"
+   ],
+   "msg": "J5 pin 9 (/FAULT_N) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J5 pin 9 (/FAULT_N) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      46.73,
+      118.05
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": false
+  },
+  {
+   "check": "check_esd",
+   "severity": "error",
+   "pos": [
+    49.27,
+    118.05
+   ],
+   "layer": null,
+   "net": "/EN_LED_A",
+   "refs": [
+    "J5"
+   ],
+   "msg": "J5 pin 11 (/EN_LED_A) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J5 pin 11 (/EN_LED_A) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      49.27,
+      118.05
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": false
+  },
+  {
+   "check": "check_esd",
+   "severity": "error",
+   "pos": [
+    49.27,
+    115.51
+   ],
+   "layer": null,
+   "net": "/EN_LED_K",
+   "refs": [
+    "J5"
+   ],
+   "msg": "J5 pin 12 (/EN_LED_K) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J5 pin 12 (/EN_LED_K) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      49.27,
+      115.51
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": false
+  },
+  {
+   "check": "check_esd",
+   "severity": "error",
+   "pos": [
+    103.62,
+    110.23
+   ],
+   "layer": null,
+   "net": "/MON_HV",
+   "refs": [
+    "J6"
+   ],
+   "msg": "J6 pin 1 (/MON_HV) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J6 pin 1 (/MON_HV) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      103.62,
+      110.23
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": false
+  },
+  {
+   "check": "check_esd",
+   "severity": "error",
+   "pos": [
+    98.54,
+    110.23
+   ],
+   "layer": null,
+   "net": "/MON_I",
+   "refs": [
+    "J6"
+   ],
+   "msg": "J6 pin 2 (/MON_I) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J6 pin 2 (/MON_I) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      98.54,
+      110.23
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": false
+  }
+ ],
+ "checked": [
+  {
+   "level_kv": 8.0,
+   "di_dt_a_per_s": 37500000000.0,
+   "connectors": [
+    "J1",
+    "J2",
+    "J3",
+    "J4",
+    "J5",
+    "J6"
+   ],
+   "internal_by_value": [],
+   "internal_by_footprint": [],
+   "internal_board_to_board": [],
+   "flat_flex_by_listing": {},
+   "internal_module": [],
+   "old_header_names": [],
+   "crystals": [],
+   "barriers": [],
+   "tag_connect": [],
+   "not_judged": [],
+   "clamps": [
+    "D1"
+   ],
+   "two_way_tvs": [],
+   "lines": [
+    {
+     "connector": "J1",
+     "pin": "1",
+     "net": "+48V",
+     "power": true,
+     "clamp": "D1",
+     "clamp_pin": "1",
+     "mm": 23.61,
+     "routed": false,
+     "vias": 0,
+     "stub_mm": 0.0,
+     "ground_via_mm": 0.22,
+     "est_extra_nh": 0.22,
+     "est_extra_v": 8.2,
+     "rating": {
+      "part": "SMCJ58A",
+      "row": null,
+      "interface": null,
+      "interface_from": "power rail",
+      "budget_pf": null,
+      "cap_pf": null,
+      "cap_kind": null,
+      "vrwm": 58.0,
+      "vrwm_from": "the TVS family name (stand-off in the part number)",
+      "working_v": 48.0,
+      "working_v_from": "the rail's name",
+      "why_not": [
+       "no row in reference/esd_clamps.yaml for this part",
+       "capacitance: power rail"
+      ],
+      "cap": "not_judged",
+      "vrwm_check": "pass",
+      "bipolar_v": null,
+      "bipolar_v_from": null,
+      "polarity": null,
+      "bipolar_check": null
+     }
+    },
+    {
+     "connector": "J3",
+     "pin": "1",
+     "net": "/PRI_AC",
+     "power": true,
+     "clamp": null
+    },
+    {
+     "connector": "J4",
+     "pin": "1",
+     "net": "/PRI_B",
+     "power": true,
+     "clamp": null
+    },
+    {
+     "connector": "J5",
+     "pin": "2",
+     "net": "/+12V_F",
+     "power": true,
+     "clamp": null
+    },
+    {
+     "connector": "J5",
+     "pin": "3",
+     "net": "/HV_MON",
+     "power": false,
+     "clamp": null
+    },
+    {
+     "connector": "J5",
+     "pin": "5",
+     "net": "/I_MON_OUT",
+     "power": false,
+     "clamp": null
+    },
+    {
+     "connector": "J5",
+     "pin": "7",
+     "net": "/SP_PWM",
+     "power": false,
+     "clamp": null
+    },
+    {
+     "connector": "J5",
+     "pin": "8",
+     "net": "/IL_PWM",
+     "power": false,
+     "clamp": null
+    },
+    {
+     "connector": "J5",
+     "pin": "9",
+     "net": "/FAULT_N",
+     "power": false,
+     "clamp": null
+    },
+    {
+     "connector": "J5",
+     "pin": "11",
+     "net": "/EN_LED_A",
+     "power": false,
+     "clamp": null
+    },
+    {
+     "connector": "J5",
+     "pin": "12",
+     "net": "/EN_LED_K",
+     "power": false,
+     "clamp": null
+    },
+    {
+     "connector": "J6",
+     "pin": "1",
+     "net": "/MON_HV",
+     "power": false,
+     "clamp": null
+    },
+    {
+     "connector": "J6",
+     "pin": "2",
+     "net": "/MON_I",
+     "power": false,
+     "clamp": null
+    }
+   ]
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T12:23:38+00:00",
+ "input": "kicad/hv-inverter.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:285ddff800d7ae41e023fc6ccf146bbad427e421e8d5bf176f8c59bc478b029e"
+}

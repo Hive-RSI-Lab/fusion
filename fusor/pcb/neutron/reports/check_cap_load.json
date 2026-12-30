@@ -1,0 +1,42 @@
+{
+ "script": "check_cap_load",
+ "status": "pass",
+ "board": "neutron.kicad_pcb",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "checked": [
+  {
+   "netlist": "kicad/neutron.net",
+   "opamps": [
+    "U5",
+    "U6"
+   ],
+   "outputs": [
+    {
+     "ref": "U6",
+     "pin": "7",
+     "output": "2OUT",
+     "net": "/CMP2",
+     "load_net": "/GMP",
+     "cl_f": 4.7e-10,
+     "load": [
+      "C38 470 pF"
+     ],
+     "riso_ohm": 4700000.0,
+     "riso_ref": "R78",
+     "noise_gain": 1.0,
+     "noise_gain_from": "no feedback found: taken as 1"
+    }
+   ]
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T08:15:54+00:00",
+ "input": "kicad/neutron.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:806b0026aaf8a07d13ddab685dda8143adea681dad3fde8fbc72916b0a02e61b"
+}

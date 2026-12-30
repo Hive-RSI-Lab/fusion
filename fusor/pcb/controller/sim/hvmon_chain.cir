@@ -1,0 +1,37 @@
+* controller: HV_MON (and identical I_MON) isolated measurement chain.
+* J_HV3 0-3.0 V (GND_F) -> 10k/20k divider + 10 nF -> AMC1311B (gain 1,
+* 0-2 V in, differential out around VCM 1.44 V) -> TLV9062 difference
+* amplifier, gain 1.5 (10k in, 15k feedback) -> 1k + 10 nF -> GPIO1.
+* Also the HV-ON beacon comparator (TLV7031): logic HV_MON vs 3V3 x
+* 3.09k/(100k+3.09k) = 0.0989 V, i.e. about 2 kV.
+* AMC1311 and the op-amp/comparator are behavioural (ideal gain, rails).
+VHV nhv 0 DC 0
+V33 n33 0 DC 3.3
+RSRC nhv nj 100
+R1 nj ndiv 10k
+R2 ndiv 0 20k
+C1 ndiv 0 10n
+* AMC1311: VOUTP - VOUTN = VIN (clips at 2.49 V), VCM 1.44 V
+BAP noutp 0 V=1.44+0.5*min(V(ndiv),2.49)
+BAN noutn 0 V=1.44-0.5*min(V(ndiv),2.49)
+* difference amplifier, gain 15k/10k
+R3 noutp np 10k
+R4 np 0 15k
+R5 noutn nn 10k
+R6 nn no 15k
+BOP no 0 V=1.65+1.64*tanh((1e4*(V(np)-V(nn))-1.65)/1.64)
+R7 no ngpio 1k
+C2 ngpio 0 10n
+RLK ngpio 0 10Meg
+* beacon comparator threshold
+R8 n33 nref 100k
+R9 nref 0 3.09k
+BCMP ncmp 0 V=1.65+1.65*tanh((V(no)-V(nref))*3000)
+.dc VHV 0 3.3 0.001
+.measure dc v_amc_in_3v0 FIND v(ndiv) AT=3.0
+.measure dc v_gpio_0v0 FIND v(ngpio) AT=0
+.measure dc v_gpio_1v5 FIND v(ngpio) AT=1.5
+.measure dc v_gpio_3v0 FIND v(ngpio) AT=3.0
+.measure dc v_gpio_3v3 FIND v(ngpio) AT=3.29
+.measure dc hv_on_trip WHEN v(ncmp)=1.65 RISE=1
+.end

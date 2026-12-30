@@ -1,0 +1,127 @@
+{
+  "mpn": "BZT52C15-7-F",
+  "lcsc": "C177014",
+  "package": "SOD-123",
+  "description": "Diodes Inc BZT52C15 15 V zener diode, SOD-123",
+  "source_pdf": "parts/datasheets/C177014.pdf",
+  "operating_temp_c": [
+    -65,
+    150
+  ],
+  "operating_temp_source": "p2 Thermal Characteristics: TJ,TSTG -65 to +150 C",
+  "pinout": [
+    {
+      "pin": "1",
+      "name": "K",
+      "type": "passive",
+      "notes": "cathode, the banded end (Diodes DS18004 Rev 38-2 p1). The PDF gives no pad numbers. Pad number from the board: the footprint silk draws the diode bar at pad 1, and the symbol has K on 1."
+    },
+    {
+      "pin": "2",
+      "name": "A",
+      "type": "passive",
+      "notes": "anode, the unbanded end. The PDF gives no pad numbers. Pad number from the board: the footprint silk draws the diode bar at pad 1, and the symbol has K on 1."
+    }
+  ],
+  "land_pattern": {
+    "package": "SOD-123",
+    "pad_count": 2,
+    "gap_mm": 2.25,
+    "pad_length_mm": 0.9,
+    "pad_width_mm": 0.95,
+    "pads": [
+      {
+        "number": "K",
+        "at_mm": [
+          -1.575,
+          0
+        ],
+        "size_mm": [
+          0.9,
+          0.95
+        ]
+      },
+      {
+        "number": "A",
+        "at_mm": [
+          1.575,
+          0
+        ],
+        "size_mm": [
+          0.9,
+          0.95
+        ]
+      }
+    ],
+    "pads_source": "Diodes DS18004 p4 Suggested Pad Layout: X=0.900 (along), X1=4.050 overall, Y=0.950 (across); pad centres derived (+-(4.05/2-0.45)). Which end is K is not drawn in this figure.",
+    "notes": "Package p4: D 1.40-1.70, E 2.55-2.85, He 3.55-3.85, A 1.00-1.35."
+  },
+  "exposed_pad": {
+    "present": false
+  },
+  "layout_notes": [],
+  "abs_max": [
+    {
+      "param": "Zener voltage VZ at IZT=5 mA (BZT52C15)",
+      "value": "13.8 to 15.6",
+      "unit": "V"
+    },
+    {
+      "param": "Reverse current IR (BZT52C15) at VR=10.5 V",
+      "value": "0.1 max",
+      "unit": "uA"
+    },
+    {
+      "param": "Forward voltage VF at IF=10 mA",
+      "value": 0.9,
+      "unit": "V"
+    },
+    {
+      "param": "PD power dissipation, TA=25 C, FR-4 1 in copper (Note 8)",
+      "value": 370,
+      "unit": "mW"
+    },
+    {
+      "param": "PD power dissipation, TL=75 C",
+      "value": 500,
+      "unit": "mW"
+    },
+    {
+      "param": "RthJA (Note 8)",
+      "value": 338,
+      "unit": "C/W"
+    },
+    {
+      "param": "RthJL",
+      "value": 150,
+      "unit": "C/W"
+    },
+    {
+      "param": "Operating and storage temperature",
+      "value": "-65 to +150",
+      "unit": "C"
+    }
+  ],
+  "pin_ratings": [
+    {
+      "pins": [
+        "K"
+      ],
+      "kind": "power",
+      "level": "abs_max",
+      "max": 0.37,
+      "ref": "A",
+      "source": "p2 Thermal Characteristics: PD 370 mW at TA=25 C on FR-4 with 1 inch copper pad (Note 8); 500 mW at TL=75 C (Note 7)"
+    },
+    {
+      "pins": [
+        "K"
+      ],
+      "kind": "voltage",
+      "level": "recommended",
+      "max": 13.8,
+      "ref": "A",
+      "source": "DS18004 electrical table: VZ min 13.8 V at 5 mA, so the zener stays off below this. A limit for staying off, not a maker's voltage rating"
+    }
+  ]
+}

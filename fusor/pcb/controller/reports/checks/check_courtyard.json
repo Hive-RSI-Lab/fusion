@@ -1,0 +1,71 @@
+{
+ "script": "check_courtyard",
+ "status": "violations",
+ "board": "controller.kicad_pcb",
+ "counts": {
+  "total": 1,
+  "by_severity": {
+   "error": 1
+  },
+  "by_source": {
+   "check_courtyard": 1
+  }
+ },
+ "violations": [
+  {
+   "check": "check_courtyard",
+   "severity": "error",
+   "pos": [
+    114.0,
+    173.0
+   ],
+   "layer": "F.CrtYd",
+   "net": null,
+   "refs": [
+    "U4"
+   ],
+   "msg": "U4 (aiee:SOT-89-3_L4.5-W2.5-P1.50-LS4.2-BR): the courtyard (4.30 x 4.50 mm) leaves pad(s) 2 (2.34 mm2) outside it; the pads span 5.48 x 3.67 mm. Fix the footprint (fpfix rule E) and update it from the library",
+   "source": "check_courtyard",
+   "items": [
+    {
+     "msg": "U4 (aiee:SOT-89-3_L4.5-W2.5-P1.50-LS4.2-BR): the courtyard (4.30 x 4.50 mm) leaves pad(s) 2 (2.34 mm2) outside it; the pads span 5.48 x 3.67 mm. Fix the footprint (fpfix rule E) and update it from the library",
+     "pos": [
+      114.0,
+      173.0
+     ]
+    }
+   ],
+   "kind": "courtyard_pads",
+   "footprint": "aiee:SOT-89-3_L4.5-W2.5-P1.50-LS4.2-BR",
+   "pads_outside": [
+    "2"
+   ],
+   "courtyard_bbox": [
+    112.1,
+    170.75,
+    116.4,
+    175.25
+   ],
+   "pads_bbox": [
+    110.7133,
+    171.164,
+    116.1901,
+    174.836
+   ]
+  }
+ ],
+ "checked": [
+  {
+   "footprints": 217,
+   "with_courtyard": 217,
+   "no_courtyard": [],
+   "with_body": 0,
+   "duplicate_refs": []
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T07:19:46+00:00",
+ "input": "kicad/controller.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:96a54585ea8123d3d4c0fcec52e85e29e2d9881ab1a6ddf1cd34df36178d0198"
+}

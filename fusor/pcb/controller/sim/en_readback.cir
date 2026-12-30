@@ -1,0 +1,94 @@
+* controller rev 2.1: HV_ENABLE high side + EN_READBACK divider (DC), review S8.
+* +12V_F -> Q7 BSS84 (on when U19 conducts) -> EN_HS -> R42 1k -> EN_LED_A ->
+* J3 -> inverter (hv-inverter rev 2): 2 opto LEDs in series, U4 + U22
+* EL357N pins 1-2, with D2 1N4148W antiparallel across the pair -> 
+* EN_LED_K -> Q2 2N7002 to GND_F. EN_LED_K -> R75 100k -> EN_RB_F -> R76 150k
+* -> GND_F; D22 BAT54S clamps EN_RB_F. EN_RB_F drives ISO7742F IN (VIH 3.5 V).
+* Cases: a loop closed, HV_ENABLE low; b HV_ENABLE high; c loop open (Q7 off);
+* w HV_ENABLE high at the weak corner (+12V_F 11.4 V, LED Vf high, Q7 Ron 10).
+* l lowest loop voltage 21.6 V: K1_EN -> D21 -> R73 4.7k -> U19 TLP385 LED;
+*   U19 at its minimum CTR 50 % sinks HS_G against R74 10k from +12V_F 11.4 V;
+*   Q7 BSS84 (Vth max 2.0 V) switches in only with Vgs > 2.5 V, then drives the
+*   two inverter LEDs (high Vf) with Q2 on.
+* LED model: Vf about 1.2 V at 8 mA (DLED); 1.35 V at 6 mA, 1.4 V at 20 mA (DLEDH).
+.model DLED D(IS=2e-15 N=1.6)
+.model DLEDH D(IS=7.2e-16 N=1.75)
+.model DS D(IS=1e-7 N=1.05)
+.model D4148 D(IS=2.5e-9 N=1.75 RS=0.6)
+.subckt INV a k
+DL1 a m1 DLED
+DL2 m1 k DLED
+D2 k a D4148
+.ends
+.subckt INVH a k
+DL1 a m1 DLEDH
+DL2 m1 k DLEDH
+D2 k a D4148
+.ends
+V12 p12 0 DC 12
+V12w p12w 0 DC 11.4
+V5 p5 0 DC 5
+Von on 0 DC 1
+Voff off 0 DC 0
+.model SW1 SW(VT=0.5 VH=0.1 RON=3 ROFF=1e9)
+.model SW2 SW(VT=0.5 VH=0.1 RON=10 ROFF=1e9)
+* case a
+SQ7a p12 hsa on 0 SW1
+RA hsa la 1k
+XIa la ka INV
+SQ2a ka 0 off 0 SW1
+R75a ka rba 100k
+R76a rba 0 150k
+DHa rba p5 DS
+DLLa 0 rba DS
+* case b
+SQ7b p12 hsb on 0 SW1
+RB hsb lb 1k
+XIb lb kb INV
+SQ2b kb 0 on 0 SW1
+R75b kb rbb 100k
+R76b rbb 0 150k
+DHb rbb p5 DS
+DLLb 0 rbb DS
+* case c
+SQ7c p12 hsc off 0 SW1
+RC hsc lc 1k
+XIc lc kc INV
+SQ2c kc 0 off 0 SW1
+R75c kc rbc 100k
+R76c rbc 0 150k
+DHc rbc p5 DS
+DLLc 0 rbc DS
+* case w (weak corner, HV on)
+SQ7w p12w hsw on 0 SW2
+RW hsw lw 1k
+XIw lw kw INVH
+SQ2w kw 0 on 0 SW1
+R75w kw rbw 100k
+R76w rbw 0 150k
+* case l (lowest loop voltage, HV on, weak corner)
+VLP kl 0 DC 21.6
+D21l kl d21 D4148
+R73l d21 u19a 4.7k
+DU19 u19a u19k DLEDH
+VSNS u19k 0 DC 0
+FU19 hsg 0 VSNS 0.5
+DSAT 0 hsg DS
+R74l p12w hsg 10k
+SQ7l p12w hsl p12w hsg SW3
+.model SW3 SW(VT=2.5 VH=0.1 RON=10 ROFF=1e9)
+RL hsl ll 1k
+XIl ll kl2 INVH
+SQ2l kl2 0 on 0 SW1
+.tran 1u 10u
+.measure tran v_rb_a FIND v(rba) AT=5u
+.measure tran v_rb_b FIND v(rbb) AT=5u
+.measure tran v_rb_c FIND v(rbc) AT=5u
+.measure tran i_led_a FIND par('(v(hsa)-v(la))/1k') AT=5u
+.measure tran i_led_b FIND par('(v(hsb)-v(lb))/1k') AT=5u
+.measure tran i_led_w FIND par('(v(hsw)-v(lw))/1k') AT=5u
+.measure tran i_u19_l FIND i(VSNS) AT=5u
+.measure tran vgs_q7_l FIND par('v(p12w)-v(hsg)') AT=5u
+.measure tran i_led_l FIND par('(v(hsl)-v(ll))/1k') AT=5u
+.measure tran ic_a_ctr600 FIND par('6*(v(hsa)-v(la))/1k') AT=5u
+.end

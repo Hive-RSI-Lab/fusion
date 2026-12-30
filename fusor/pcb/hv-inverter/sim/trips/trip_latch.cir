@@ -1,0 +1,81 @@
+* hv-inverter fault latch sequence (74LVC1G74 + 2x 74LVC1G00 + 74LVC1G14, all at 5 V)
+* 74LVC1G74 with D = CP = GND acts as an async SR latch: Q = NAND(/SD, /Q), /Q = NAND(/RD, Q)
+* (both low -> Q = /Q = 1, the real part's behaviour; this wiring never drives both low).
+*   /RD (CLR) = HV_EN, level: the latch is held clear the whole time HV_EN is low.
+*   /SD = NAND(HV_EN, TRIP), TRIP = 1G14(TRIP_n): a trip can only set it while enabled.
+*   SHUT = NAND(HV_EN, /Q): high (stop) when disabled or latched. FAULT_n = 2N7002 driven by Q.
+* TRIP_n is the wired-OR of the LM393 outputs (10k to 5 V, 100 pF); here one OVP comparator drives it.
+* Sequence (ms): 0 disabled; 10 enable; 20-25 HV_MON over 2.2 V (trip); 40 disable; 45-55 trip while
+* disabled; 60 re-enable; 80 a trip already present at the moment of a re-enable (90 off, 95 on).
+* SD (IR2110 shutdown, high = off) is the second channel: it must go high on a trip too.
+.param vdd=5
+.func s(x) {0.5*(1+tanh((x-2.5)*8))}
+.subckt cmp inp inn out
+B1 out 0 I='v(out)/100*0.5*(1+tanh((v(inn)-v(inp))*2000))'
+.measure tran sd_off0 MIN v(sd) from=0 to=10m
+.measure tran sd_run MAX v(sd) from=12m to=19m
+.measure tran sd_hold MIN v(sd) from=21m to=39m
+.measure tran sd_rearm MAX v(sd) from=61m to=84m
+.ends
+V5 v5 0 5
+Vref ref 0 2.495
+Ven hven 0 PWL(0 0 10m 0 10.01m 5 40m 5 40.01m 0 60m 0 60.01m 5 85m 5 85.01m 0 90m 0 90.01m 5 120m 5)
+Vhv hvmon 0 PWL(0 1.0 20m 1.0 20.01m 2.5 25m 2.5 25.01m 1.0 45m 1.0 45.01m 2.5 55m 2.5 55.01m 1.0 88m 1.0 88.01m 2.5 120m 2.5)
+R_OVP ref ovpth 3.48k
+Rovp2 ovpth 0 22k
+Covp ovpth 0 100n
+X1 ovpth hvmon trip_n cmp
+Rpu v5 trip_n 10k
+Ctp trip_n 0 100p
+* 1G14: TRIP = NOT TRIP_n
+Btrip trip_r 0 V='{vdd}*(1-s(v(trip_n)))'
+Rt trip_r trip 50
+Ct trip 0 5p
+* 1G00 #2: /SD = NAND(HV_EN, TRIP)
+Bsd sd_r 0 V='{vdd}*(1-s(v(hven))*s(v(trip)))'
+Rsd sd_r sdn 50
+Csd sdn 0 5p
+* 1G74 async core
+Bq q_r 0 V='{vdd}*(1-s(v(sdn))*s(v(qn)))'
+Rq q_r q 50
+Cq q 0 5p
+Bqn qn_r 0 V='{vdd}*(1-s(v(hven))*s(v(q)))'
+Rqn qn_r qn 50
+Cqn qn 0 5p
+* 1G00 #1: SHUT = NAND(HV_EN, /Q)
+Bsh sh_r 0 V='{vdd}*(1-s(v(hven))*s(v(qn)))'
+Rsh sh_r shut 50
+Csh shut 0 5p
+* FAULT_n: 2N7002 open drain, controller-side 10k pull-up to 3.3 V
+Bf fault_n 0 I='v(fault_n)/5*s(v(q))'
+Rpf vf fault_n 10k
+Vf vf 0 3.3
+* Second channel (rev2): U22 EL357N, LED in series with U4's (lit while the controller enables),
+* collector on SD (2 x 10k to +12 V, 1 nF), emitter SD_E through Q12 2N7002 to GND, gate = /Q
+* (100k to GND). IR2110 SD high = outputs off. Latch set -> /Q low -> Q12 off -> SD pulled high.
+V12 v12 0 12
+Rsdpu v12 sd 5k
+Csdx sd 0 1n
+Bopto sd 0 I='v(sd)/150*s(v(hven))*0.5*(1+tanh((v(qn)-2.0)*6))'
+.ic v(q)=0 v(qn)=5
+.tran 10u 120m 0 20u
+.measure tran q_off0 MAX v(q) from=0 to=10m
+.measure tran shut_off0 MIN v(shut) from=0 to=10m
+.measure tran shut_run MAX v(shut) from=12m to=19m
+.measure tran q_trip MIN v(q) from=21m to=25m
+.measure tran q_hold MIN v(q) from=26m to=39m
+.measure tran shut_hold MIN v(shut) from=21m to=39m
+.measure tran fault_hold MAX v(fault_n) from=21m to=39m
+.measure tran q_clear MAX v(q) from=41m to=59m
+.measure tran fault_clear MIN v(fault_n) from=41m to=59m
+.measure tran q_rearm MAX v(q) from=61m to=84m
+.measure tran shut_rearm MAX v(shut) from=61m to=84m
+.measure tran q_enable_into_trip MIN v(q) from=91m to=120m
+.measure tran t_trip WHEN v(q)=2.5 RISE=1
+.measure tran t_hv WHEN v(hvmon)=2.2 RISE=1
+.measure tran trip_delay_us param='(t_trip-t_hv)*1e6'
+.measure tran sd_off0 MIN v(sd) from=0 to=10m
+.measure tran sd_run MAX v(sd) from=12m to=19m
+.measure tran sd_hold MIN v(sd) from=21m to=39m
+.measure tran sd_rearm MAX v(sd) from=61m to=84m
+.end

@@ -1,0 +1,100 @@
+{
+ "script": "check_silk",
+ "status": "pass",
+ "board": "neutron.kicad_pcb",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "checked": [
+  {
+   "silk_items": 1369,
+   "texts": 172,
+   "graphics": 1197,
+   "refdes_checked": 172,
+   "refdes_off_silk": 10
+  }
+ ],
+ "refdes_off_silk": [
+  {
+   "ref": "C32",
+   "why": "hidden"
+  },
+  {
+   "ref": "C45",
+   "why": "hidden"
+  },
+  {
+   "ref": "C9",
+   "why": "hidden"
+  },
+  {
+   "ref": "D2",
+   "why": "hidden"
+  },
+  {
+   "ref": "R27",
+   "why": "hidden"
+  },
+  {
+   "ref": "R42",
+   "why": "hidden"
+  },
+  {
+   "ref": "R55",
+   "why": "hidden"
+  },
+  {
+   "ref": "U1",
+   "why": "hidden"
+  },
+  {
+   "ref": "U2",
+   "why": "hidden"
+  },
+  {
+   "ref": "U6",
+   "why": "hidden"
+  }
+ ],
+ "polarity_marks": {
+  "ok": 16,
+  "wrong": 0,
+  "not_judged": 21,
+  "not_judged_refs": [
+   {
+    "why": "which pad is the cathode or + is not known (no pin function on its pads, no A/K pad names, and its footprint name does not say)",
+    "refs": [
+     "C1",
+     "C29",
+     "C30",
+     "C31",
+     "C39",
+     "C53",
+     "D4",
+     "D5",
+     "D6",
+     "D7",
+     "D8",
+     "D9",
+     "D10",
+     "D11",
+     "D12",
+     "D13",
+     "D14",
+     "D18",
+     "D19",
+     "D20",
+     "D21"
+    ]
+   }
+  ]
+ },
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T08:15:56+00:00",
+ "input": "kicad/neutron.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:806b0026aaf8a07d13ddab685dda8143adea681dad3fde8fbc72916b0a02e61b"
+}

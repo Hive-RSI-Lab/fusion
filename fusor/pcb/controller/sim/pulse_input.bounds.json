@@ -1,0 +1,6 @@
+[
+ {"measure": "w5", "min": 0.8e-6, "max": 1.3e-6, "severity": "error", "msg": "a 1 us 5 V pulse through 1k must still cross the Schmitt input (VT+ 2.0 V, VT- 0.8 V) for about 1 us"},
+ {"measure": "w3", "min": 0.8e-6, "max": 1.3e-6, "severity": "error", "msg": "a 1 us 3.3 V pulse through 1k must still cross the Schmitt input for about 1 us"},
+ {"measure": "delay3", "max": 0.2e-6, "severity": "warning", "msg": "the 1k x input C delay should stay well under the pulse width"},
+ {"measure": "vmax5", "max": 3.9, "severity": "error", "msg": "the BAT54S clamp must hold the buffer input below VCC + 0.5 V (74LVC inputs tolerate 5.5 V anyway)"}
+]

@@ -16,3 +16,18 @@ research/novel/r2/sfs-pinch/results/stageA_runs.csv
 # pcb-flow board packages: vendor 3D models (re-pulled by the library step) and vendor datasheets (cited by URL in research/records)
 demos/**/pcb/*/lib/*.3dshapes/
 demos/**/pcb/*/research/sources/*.pdf
+fusor/pcb/*/lib/*.3dshapes/
+fusor/pcb/*/research/sources/*.pdf
+# vendor datasheets and page images of them
+**/pcb/*/parts/datasheets/
+**/pcb/*/parts/*.pages/
+**/pcb/*/parts/*.pdf
+**/pcb/*/state.json.lock
+# router and editor scratch
+**/pcb/*/kicad/.aiee_td_*/
+**/pcb/*/kicad/route/
+**/pcb/*/kicad/route_close/
+**/pcb/*/kicad/route_finish/
+**/pcb/*/**/*.3dshapes/
+*.lock
+*.kicad_prl

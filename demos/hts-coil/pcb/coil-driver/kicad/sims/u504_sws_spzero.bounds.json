@@ -1,0 +1,131 @@
+{
+ "bounds": [
+  {
+   "measure": "sws_on_v",
+   "min": 4.8,
+   "max": 8.0,
+   "severity": "error",
+   "msg": "Q3G level where SW_SENSE reports on, V: ledger safety-sw-sense-thr (Q3G must be above about 4.8 V) and safety-sw-sense-div vout_min 2.0 V at the divider (= 8 V at Q3G, a 12 V drive must clear it widely)"
+  },
+  {
+   "measure": "sws_mid_v",
+   "min": 4.8,
+   "max": 5.2,
+   "severity": "warning",
+   "msg": "SW_SENSE band centre at Q3G, V: ledger safety-sw-sense-thr REF_1V25 1.2-1.3 V times the R530/R531 ratio 4"
+  },
+  {
+   "measure": "sws_hyst_v",
+   "min": 0.08,
+   "severity": "error",
+   "msg": "SW_SENSE band at Q3G, V: ledger safety-hyst-sws min 20 mV at the comparator (0.08 V at Q3G), slow gate edge must not burst"
+  },
+  {
+   "measure": "sws_hyst_v",
+   "max": 0.32,
+   "severity": "warning",
+   "msg": "SW_SENSE band at Q3G, V: ledger safety-hyst-sws max 80 mV at the comparator (about 0.3 V at Q3G), measured band includes the TLV7022 VHYS"
+  },
+  {
+   "measure": "sws_gap_ms",
+   "min": 1,
+   "severity": "error",
+   "msg": "one SW_SENSE edge per gate edge with 50 mV gate ringing: requirements.md line 72 clean logic edges"
+  },
+  {
+   "measure": "sws_div_v",
+   "max": 4.8,
+   "severity": "error",
+   "msg": "SWS_DIV at Q3G 12.6 V: ledger safety-sw-sense-div vout_max 4.8 V (TLV7022 input range to +5V_A min 4.825 V)"
+  },
+  {
+   "measure": "sws_lo_v",
+   "max": 0.825,
+   "severity": "error",
+   "msg": "SW_SENSE low level at the ESP32-S3 input: VIL 0.25 x 3.3 V (ESP32-S3 datasheet DC table)"
+  },
+  {
+   "measure": "sws_hi_v",
+   "min": 2.475,
+   "severity": "error",
+   "msg": "SW_SENSE high level at the ESP32-S3 input: VIH 0.75 x 3.3 V (ESP32-S3 datasheet DC table)"
+  },
+  {
+   "measure": "spz_off_mv",
+   "max": 70,
+   "severity": "error",
+   "msg": "DAC_VOUT where SP_ZERO drops, mV: 70 mV DAC = 1.0 A per channel (47.6 A at 3.3 V, DESIGN.md), 2 A total, still a coil at rest; the worst case is set by REF_SPZ 44.2 mV (R540 1.8k, P4 re-review W1), TLV7022 offset and hysteresis (.vosb_k, .vhb_k). Firmware writes DAC 0 before RESET, so the band only has to exclude a live setpoint (log/P4)"
+  },
+  {
+   "measure": "spz_on_mv",
+   "min": 24.75,
+   "severity": "error",
+   "msg": "DAC_VOUT where SP_ZERO returns high, mV: must be over the MCP4725 worst code-0 output 24.75 mV (offset 0.75 % FSR max at 3.3 V, parts/C144198.json) or a worst-case DAC never lets RESET arm (P4 re-review W1; requirements.md line 68)"
+  },
+  {
+   "measure": "spz_on_mv",
+   "min": 28,
+   "severity": "warning",
+   "msg": "SP_ZERO release at least 3 mV over the MCP4725 worst code-0 output 24.75 mV (DAC noise and drift margin)"
+  },
+  {
+   "measure": "spz_band_mv",
+   "min": 2,
+   "severity": "error",
+   "msg": "SP_ZERO band, mV: ledger safety-hyst-spz min 2 mV (DAC noise must not chatter D)"
+  },
+  {
+   "measure": "spz_band_mv",
+   "max": 25,
+   "severity": "warning",
+   "msg": "SP_ZERO band, mV: ledger safety-hyst-spz max 10 mV of external hysteresis plus the TLV7022 internal VHYS (2/9/15 mV min/typ/max, parts/C2862588.json) = 25 mV; the band's edges are bounded by spz_off_mv <= 70 and spz_on_mv >= 24.75 (log/P4)"
+  },
+  {
+   "measure": "spz_gap_ms",
+   "min": 1,
+   "severity": "error",
+   "msg": "one SP_ZERO edge per DAC crossing with 1 mV DAC noise: requirements.md line 72"
+  },
+  {
+   "measure": "spzd_gap_ms",
+   "min": 1,
+   "severity": "error",
+   "msg": "one SP_ZERO_D edge per crossing after the U511 Schmitt pair: requirements.md line 72"
+  },
+  {
+   "measure": "spzd_hi_v",
+   "min": 2.0,
+   "severity": "error",
+   "msg": "SP_ZERO_D high into U506 D: 74LVC1G74 VIH 2.0 V at VCC 2.7-3.6 V"
+  },
+  {
+   "measure": "spzd_lo_v",
+   "max": 0.8,
+   "severity": "error",
+   "msg": "SP_ZERO_D low into U506 D: 74LVC1G74 VIL 0.8 V at VCC 2.7-3.6 V"
+  }
+ ],
+ "tolerance": {
+  "analysis": "wca",
+  "vary": [
+   "R530",
+   "R531",
+   "R532",
+   "R533",
+   "R534",
+   "R535",
+   "R536",
+   "R537",
+   "R538",
+   "R539",
+   "R540",
+   "R541",
+   "vref",
+   "vosa_k",
+   "vosb_k",
+   "vha_k",
+   "vhb_k",
+   "vos5b_k"
+  ]
+ }
+}

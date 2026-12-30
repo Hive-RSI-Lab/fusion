@@ -1,0 +1,3266 @@
+{
+ "script": "dfm_check",
+ "status": "pass",
+ "board": "neutron.kicad_pcb",
+ "counts": {
+  "total": 3,
+  "by_severity": {
+   "info": 3
+  },
+  "by_source": {
+   "check.dfm": 3
+  }
+ },
+ "violations": [
+  {
+   "check": "dfm",
+   "severity": "info",
+   "pos": [
+    196.765,
+    119.34
+   ],
+   "layer": "F.Cu",
+   "net": "/GND",
+   "refs": [
+    "C32"
+   ],
+   "msg": "C32 (/GND end 1.0 mm of copper leaving it, /+12A end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+   "source": "check.dfm",
+   "items": [
+    {
+     "msg": "C32 (/GND end 1.0 mm of copper leaving it, /+12A end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+     "pos": [
+      196.765,
+      119.34
+     ]
+    }
+   ],
+   "kind": "dfm_tombstone_traces",
+   "pad": "2",
+   "heavy_net": "/GND",
+   "light_net": "/+12A",
+   "heavy_mm": 1.0,
+   "light_mm": 0.2
+  },
+  {
+   "check": "dfm",
+   "severity": "info",
+   "pos": [
+    174.135,
+    126.33
+   ],
+   "layer": "F.Cu",
+   "net": "/+3V3",
+   "refs": [
+    "C42"
+   ],
+   "msg": "C42 (/+3V3 end 0.7 mm of copper leaving it, /GND end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+   "source": "check.dfm",
+   "items": [
+    {
+     "msg": "C42 (/+3V3 end 0.7 mm of copper leaving it, /GND end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+     "pos": [
+      174.135,
+      126.33
+     ]
+    }
+   ],
+   "kind": "dfm_tombstone_traces",
+   "pad": "1",
+   "heavy_net": "/+3V3",
+   "light_net": "/GND",
+   "heavy_mm": 0.7,
+   "light_mm": 0.2
+  },
+  {
+   "check": "dfm",
+   "severity": "info",
+   "pos": [
+    196.915,
+    122.03
+   ],
+   "layer": "F.Cu",
+   "net": "/GND",
+   "refs": [
+    "R37"
+   ],
+   "msg": "R37 (/GND end 1.5 mm of copper leaving it, /VMID end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+   "source": "check.dfm",
+   "items": [
+    {
+     "msg": "R37 (/GND end 1.5 mm of copper leaving it, /VMID end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+     "pos": [
+      196.915,
+      122.03
+     ]
+    }
+   ],
+   "kind": "dfm_tombstone_traces",
+   "pad": "2",
+   "heavy_net": "/GND",
+   "light_net": "/VMID",
+   "heavy_mm": 1.5,
+   "light_mm": 0.2
+  }
+ ],
+ "teardrop": {
+  "required": false,
+  "flex_areas": [],
+  "drops": 0,
+  "items_with_drops": 0,
+  "ring_limit_mm": 0.125,
+  "below_limit": 0
+ },
+ "tombstone": {
+  "small_chips": 66,
+  "unequal": 3
+ },
+ "castellated_pads": 0,
+ "castellated_refs": [],
+ "mask_color": null,
+ "netlist": {
+  "source": "package",
+  "file": "neutron.ipc",
+  "test_points": 454,
+  "nets": 104,
+  "plated_holes": 76,
+  "islands": {
+   "F.Cu": 136,
+   "B.Cu": 38
+  },
+  "shorts": 0,
+  "opens": 0,
+  "name_clashes": 0,
+  "jumper_splits": 0,
+  "net_ties": 0,
+  "net_tie_opens": 0
+ },
+ "layers_present": [
+  "B.Cu",
+  "F.Cu",
+  "B.Mask",
+  "F.Mask",
+  "B.Silkscreen",
+  "F.Silkscreen"
+ ],
+ "n_holes": 80,
+ "missing_lcsc": [],
+ "unsourced": [],
+ "off_lcsc": [],
+ "missing_lcsc_unplaced": [
+  "H1",
+  "H2",
+  "H3",
+  "H4",
+  "J2",
+  "J3",
+  "J4",
+  "J5"
+ ],
+ "assembly_class_counts": {
+  "smt_placed": 165,
+  "tht": 4,
+  "hand_install": 5,
+  "board_feature": 8
+ },
+ "not_placed": [],
+ "via_fill": {
+  "filled_vias": 0,
+  "in_pad": 0
+ },
+ "placement": {
+  "cpl": "fab/CPL.csv",
+  "visual": null,
+  "vendor": "jlcpcb",
+  "basis": "jlc",
+  "status": "pass",
+  "not_judged": [],
+  "n_checked": 169,
+  "failed": [],
+  "fetch_failed": [],
+  "rate_limited": null,
+  "parts": [
+   {
+    "ref": "C1",
+    "lcsc": "C4747958",
+    "verdict": "ok",
+    "basis": "pad number (no K/A or +/- names on both sides)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C2",
+    "lcsc": "C9807",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C3",
+    "lcsc": "C5673",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C4",
+    "lcsc": "C5673",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C5",
+    "lcsc": "C5673",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C6",
+    "lcsc": "C5673",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C7",
+    "lcsc": "C9807",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C8",
+    "lcsc": "C14663",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C9",
+    "lcsc": "C9807",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C10",
+    "lcsc": "C14663",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C11",
+    "lcsc": "C107088",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C12",
+    "lcsc": "C100042",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C13",
+    "lcsc": "C1620",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C14",
+    "lcsc": "C76989",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0,
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C15",
+    "lcsc": "C1941",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C16",
+    "lcsc": "C1941",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C17",
+    "lcsc": "C1941",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C18",
+    "lcsc": "C1941",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C19",
+    "lcsc": "C1941",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C20",
+    "lcsc": "C1941",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C21",
+    "lcsc": "C1941",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C22",
+    "lcsc": "C1941",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C23",
+    "lcsc": "C1941",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C24",
+    "lcsc": "C1941",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C25",
+    "lcsc": "C14663",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C26",
+    "lcsc": "C100042",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C27",
+    "lcsc": "C100042",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C28",
+    "lcsc": "C14663",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C32",
+    "lcsc": "C14663",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C33",
+    "lcsc": "C91367",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 90.0,
+    "cpl_rot": 90.0,
+    "expected_rot": [
+     90.0,
+     270.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C34",
+    "lcsc": "C1636",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C35",
+    "lcsc": "C91701",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C36",
+    "lcsc": "C9807",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C37",
+    "lcsc": "C14663",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C38",
+    "lcsc": "C1620",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C40",
+    "lcsc": "C14663",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C41",
+    "lcsc": "C1636",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C42",
+    "lcsc": "C14663",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C43",
+    "lcsc": "C1636",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C44",
+    "lcsc": "C14663",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C45",
+    "lcsc": "C9807",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C46",
+    "lcsc": "C14663",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C47",
+    "lcsc": "C107088",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C48",
+    "lcsc": "C100042",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C49",
+    "lcsc": "C1620",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C50",
+    "lcsc": "C76989",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0,
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C51",
+    "lcsc": "C1941",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C52",
+    "lcsc": "C1941",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 180.0,
+    "cpl_rot": 180.0,
+    "expected_rot": [
+     180.0,
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C54",
+    "lcsc": "C14663",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C55",
+    "lcsc": "C14663",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "D1",
+    "lcsc": "C2480",
+    "verdict": "ok",
+    "basis": "pin role (K/A, +/-)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": "ok",
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "D2",
+    "lcsc": "C86819",
+    "verdict": "ok",
+    "basis": "pin role (K/A, +/-)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": "ok",
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "D3",
+    "lcsc": "C81598",
+    "verdict": "ok",
+    "basis": "pin role (K/A, +/-)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": "ok",
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "D4",
+    "lcsc": "C412437",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "D5",
+    "lcsc": "C412437",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "D6",
+    "lcsc": "C412437",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 90.0,
+    "cpl_rot": 90.0,
+    "expected_rot": [
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "D7",
+    "lcsc": "C412437",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "D8",
+    "lcsc": "C412437",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 90.0,
+    "cpl_rot": 90.0,
+    "expected_rot": [
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "D9",
+    "lcsc": "C412437",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "D10",
+    "lcsc": "C412437",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 90.0,
+    "cpl_rot": 90.0,
+    "expected_rot": [
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "D11",
+    "lcsc": "C412437",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "D12",
+    "lcsc": "C412437",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 90.0,
+    "cpl_rot": 90.0,
+    "expected_rot": [
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "D13",
+    "lcsc": "C412437",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "D14",
+    "lcsc": "C412437",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 90.0,
+    "cpl_rot": 90.0,
+    "expected_rot": [
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "D15",
+    "lcsc": "C145516",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "D16",
+    "lcsc": "C47546",
+    "verdict": "ok",
+    "basis": "pin role (K/A, +/-)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "D17",
+    "lcsc": "C81598",
+    "verdict": "ok",
+    "basis": "pin role (K/A, +/-)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": "ok",
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "D18",
+    "lcsc": "C412437",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "D19",
+    "lcsc": "C412437",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "D20",
+    "lcsc": "C412437",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 90.0,
+    "cpl_rot": 90.0,
+    "expected_rot": [
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "D21",
+    "lcsc": "C9235",
+    "verdict": "ok",
+    "basis": "pad number (no K/A or +/- names on both sides)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "J1",
+    "lcsc": "C144395",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "L1",
+    "lcsc": "C168102",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "L2",
+    "lcsc": "C168102",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "Q1",
+    "lcsc": "C411398",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 180.0,
+    "cpl_rot": 180.0,
+    "expected_rot": [
+     180.0
+    ],
+    "offset_mm": 0.001,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": "ok",
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "Q2",
+    "lcsc": "C411398",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 180.0,
+    "cpl_rot": 180.0,
+    "expected_rot": [
+     180.0
+    ],
+    "offset_mm": 0.001,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": "ok",
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R1",
+    "lcsc": "C22859",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R2",
+    "lcsc": "C25804",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R3",
+    "lcsc": "C2933710",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0,
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R4",
+    "lcsc": "C2933710",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0,
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R5",
+    "lcsc": "C2933710",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0,
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R6",
+    "lcsc": "C23265",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R7",
+    "lcsc": "C21190",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R8",
+    "lcsc": "C17903",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R9",
+    "lcsc": "C23345",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R10",
+    "lcsc": "C25804",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R11",
+    "lcsc": "C784255",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 180.0,
+    "cpl_rot": 180.0,
+    "expected_rot": [
+     180.0,
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R12",
+    "lcsc": "C784255",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 180.0,
+    "cpl_rot": 180.0,
+    "expected_rot": [
+     180.0,
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R13",
+    "lcsc": "C784255",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 180.0,
+    "cpl_rot": 180.0,
+    "expected_rot": [
+     180.0,
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R14",
+    "lcsc": "C784255",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 180.0,
+    "cpl_rot": 180.0,
+    "expected_rot": [
+     180.0,
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R15",
+    "lcsc": "C784255",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 180.0,
+    "cpl_rot": 180.0,
+    "expected_rot": [
+     180.0,
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R16",
+    "lcsc": "C784255",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 180.0,
+    "cpl_rot": 180.0,
+    "expected_rot": [
+     180.0,
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R17",
+    "lcsc": "C784255",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 180.0,
+    "cpl_rot": 180.0,
+    "expected_rot": [
+     180.0,
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R18",
+    "lcsc": "C784255",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 180.0,
+    "cpl_rot": 180.0,
+    "expected_rot": [
+     180.0,
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R19",
+    "lcsc": "C784255",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 180.0,
+    "cpl_rot": 180.0,
+    "expected_rot": [
+     180.0,
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R20",
+    "lcsc": "C784255",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0,
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R21",
+    "lcsc": "C784255",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R22",
+    "lcsc": "C784255",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R23",
+    "lcsc": "C4172",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R24",
+    "lcsc": "C2930153",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R25",
+    "lcsc": "C2930153",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R26",
+    "lcsc": "C25804",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R27",
+    "lcsc": "C25804",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R28",
+    "lcsc": "C2095568",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0,
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R29",
+    "lcsc": "C2095568",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R30",
+    "lcsc": "C2073729",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R31",
+    "lcsc": "C2073729",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R32",
+    "lcsc": "C2979786",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0,
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R33",
+    "lcsc": "C169373",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 90.0,
+    "cpl_rot": 90.0,
+    "expected_rot": [
+     90.0,
+     270.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R34",
+    "lcsc": "C21190",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R35",
+    "lcsc": "C25819",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R36",
+    "lcsc": "C25804",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R37",
+    "lcsc": "C25804",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R38",
+    "lcsc": "C25803",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R39",
+    "lcsc": "C2930153",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R40",
+    "lcsc": "C25804",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R41",
+    "lcsc": "C22967",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R42",
+    "lcsc": "C4184",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R43",
+    "lcsc": "C25803",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R44",
+    "lcsc": "C25803",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R45",
+    "lcsc": "C25804",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R46",
+    "lcsc": "C31850",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R47",
+    "lcsc": "C23140",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R48",
+    "lcsc": "C25803",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R49",
+    "lcsc": "C23140",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R50",
+    "lcsc": "C25804",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R51",
+    "lcsc": "C2933710",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0,
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R52",
+    "lcsc": "C2933710",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0,
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R53",
+    "lcsc": "C23242",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R54",
+    "lcsc": "C21190",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R55",
+    "lcsc": "C17903",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R56",
+    "lcsc": "C23345",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 90.0,
+    "cpl_rot": 90.0,
+    "expected_rot": [
+     90.0,
+     270.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R57",
+    "lcsc": "C25804",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 90.0,
+    "cpl_rot": 90.0,
+    "expected_rot": [
+     90.0,
+     270.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R58",
+    "lcsc": "C784255",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0,
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R59",
+    "lcsc": "C784255",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0,
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R60",
+    "lcsc": "C784255",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0,
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R61",
+    "lcsc": "C784255",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0,
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R62",
+    "lcsc": "C137772",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R63",
+    "lcsc": "C2765412",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R64",
+    "lcsc": "C22107",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R65",
+    "lcsc": "C22107",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R66",
+    "lcsc": "C22107",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R67",
+    "lcsc": "C22107",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R68",
+    "lcsc": "C784255",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0,
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R69",
+    "lcsc": "C784255",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0,
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R70",
+    "lcsc": "C784255",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0,
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R71",
+    "lcsc": "C784255",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0,
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R72",
+    "lcsc": "C784255",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0,
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R73",
+    "lcsc": "C2779503",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 180.0,
+    "cpl_rot": 180.0,
+    "expected_rot": [
+     180.0,
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R74",
+    "lcsc": "C2779503",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 180.0,
+    "cpl_rot": 180.0,
+    "expected_rot": [
+     180.0,
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R75",
+    "lcsc": "C2779503",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 180.0,
+    "cpl_rot": 180.0,
+    "expected_rot": [
+     180.0,
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R76",
+    "lcsc": "C2779503",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0,
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R77",
+    "lcsc": "C2779503",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0,
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R78",
+    "lcsc": "C2930153",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R79",
+    "lcsc": "C25804",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R80",
+    "lcsc": "C25804",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "RV1",
+    "lcsc": "C49190461",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 90.0,
+    "cpl_rot": 90.0,
+    "expected_rot": [
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "RV2",
+    "lcsc": "C118954",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "RV3",
+    "lcsc": "C118944",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 90.0,
+    "cpl_rot": 90.0,
+    "expected_rot": [
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "U1",
+    "lcsc": "C347258",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.012,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": "ok",
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "U2",
+    "lcsc": "C5446",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.002,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": "ok",
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "U3",
+    "lcsc": "C16414",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": "ok",
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "U4",
+    "lcsc": "C116490",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": "ok",
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "U5",
+    "lcsc": "C146678",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 180.0,
+    "cpl_rot": 180.0,
+    "expected_rot": [
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": "ok",
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "U6",
+    "lcsc": "C67470",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": "ok",
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "U7",
+    "lcsc": "C123302",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.002,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": "ok",
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "U8",
+    "lcsc": "C123302",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.002,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": "ok",
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "U9",
+    "lcsc": "C16414",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": "ok",
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "U10",
+    "lcsc": "C116490",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": "ok",
+    "visual": null,
+    "agreement": "not_run"
+   }
+  ]
+ },
+ "polarity": {
+  "status": "checked",
+  "refs_checked": 178,
+  "refs_no_common_pads": [],
+  "refs_only_in_netlist": []
+ },
+ "capability_key": "2layer_1oz",
+ "material": "fr4",
+ "layer_count": 2,
+ "copper_oz": 1.0,
+ "copper_oz_source": "stackup",
+ "gerber_dir": "fab/gerbers",
+ "min_trace_width_mm": 0.2,
+ "min_hole_mm": 0.3,
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T08:15:46+00:00",
+ "input": "kicad/neutron.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:806b0026aaf8a07d13ddab685dda8143adea681dad3fde8fbc72916b0a02e61b",
+ "coverage": {
+  "strict": false,
+  "required": [
+   "copper",
+   "copper_to_edge",
+   "zone_fill",
+   "drill",
+   "hole_to_edge",
+   "silk",
+   "polarity",
+   "placement",
+   "placement_visual",
+   "bom",
+   "release",
+   "castellation",
+   "netlist",
+   "teardrop",
+   "tombstone"
+  ],
+  "ran": [
+   "copper",
+   "copper_to_edge",
+   "zone_fill",
+   "drill",
+   "hole_to_edge",
+   "silk",
+   "polarity",
+   "placement",
+   "bom",
+   "release",
+   "castellation",
+   "netlist",
+   "teardrop",
+   "tombstone"
+  ],
+  "passed": [
+   "copper",
+   "copper_to_edge",
+   "zone_fill",
+   "drill",
+   "hole_to_edge",
+   "silk",
+   "polarity",
+   "placement",
+   "bom",
+   "release",
+   "castellation",
+   "netlist",
+   "teardrop",
+   "tombstone"
+  ],
+  "failed": [],
+  "waived": [],
+  "not_applicable": {},
+  "skipped_error": {
+   "placement_visual": "no cpl_visual.json - the fab step's image pass has not run"
+  }
+ }
+}

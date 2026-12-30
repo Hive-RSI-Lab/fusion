@@ -1,0 +1,25 @@
+# H1 report: coil-driver (after the P2 join)
+
+- **Blocks.** Six sheets:
+  - power: USB-C, LDL1117 +3V3, MT3608 +12V, LP2985 +5V_A with a series dropper, XC6206 +3V3_A.
+  - mcu: ESP32-S3-WROOM-1-N8.
+  - analog_front: INA333 x2, ADS1220 x2, REF3325, OPA2333 x40 amps, MAX31865.
+  - loop: MCP4725, OPA2188, UCC27517 for Q3.
+  - safety: TLV7022 comparators, 74LVC1G74 latch, 74LVC1G123 watchdog, 74LVC2G14, TPS3106.
+  - io: ten off-board connectors, heater PTC and NMOS, fan drive.
+- **Stackup.** 4 layers, JLC04161H-1080B. No board trace carries more than 3 A.
+- **Cost.** $58.47 per board landed at qty 5 for 73 parts, from LCSC quotes only. Nothing was bought or carted.
+- **Key parts.** ESP32-S3 module, INA333, ADS1220, REF3325 (it replaces the out-of-stock REF3025), TLV7022, 74LVC1G74.
+- **Riskiest decision.** The INA333's common mode is about 3.2 V on a 5 V supply. Typical margin is about 0.5 V, so the taps clamp before the input.
+  - The second risk: the TLV7022 offset (8 mV max) against the 24.8 mV SP_ZERO threshold. It is accepted because SP_ZERO only gates the latch reset.
+- **Coverage after the join.** 34 slots: 28 covered, 5 provisional, 1 gap.
+  - Provisional: blocks B2, B3, B4, B10 and the USB interface. Their research records are verified and fold in as provisional.
+  - Gap: the TS-1187A layout notes. Logged as a decision: designing under coverage gap.
+- **Join result.** 22 new records, 0 changed, 0 dropped, 0 open tasks. So no part-sourcer RE-CHECK is needed.
+- **Cap state.** The research budget is spent on the five P2 gap tasks. All five are closed and verified.
+- **Specs the build relaxed (stated, then earned):**
+  - The ADS1220 #2 PGA runs bypassed at gain 4.
+  - The heater PTC hold current is 0.75 A.
+  - The Hall input is divided by 0.75, which keeps ±30 mT in range.
+  - The +5V_A supervisor delay is 65 ms (the TPS3106 K33 option). It was ">= 100 ms" in the P2 draft.
+- **Pin map.** DESIGN.md §3.3 is unchanged.

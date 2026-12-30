@@ -1,0 +1,71 @@
+{
+ "script": "sim_run",
+ "status": "pass",
+ "board": "",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "input": ".",
+ "engine": {
+  "dll": "~/tools/hive-tools/kicad-10.0.6/lib/libngspice.so",
+  "ngspice_version": 45
+ },
+ "timeout_s": 300.0,
+ "testbenches": [
+  {
+   "name": "cw_arc",
+   "cir": "cw_arc.cir",
+   "bounds": 3,
+   "elapsed_s": 1.127,
+   "measures": {
+    "iarc_pk_a": 0.53375,
+    "earc_j": 9.61567e-05,
+    "vout_pre_kv": 52.22029
+   },
+   "status": "pass"
+  },
+  {
+   "name": "cw_full_load",
+   "cir": "cw_full_load.cir",
+   "bounds": 7,
+   "elapsed_s": 0.926,
+   "measures": {
+    "vout_avg_kv": 52.22567,
+    "vout_max": 1411.236,
+    "ripple_pp_kv": 1.41124,
+    "iload_ma": 20.09494,
+    "vcath_kv": 50.23734,
+    "vc1_max_kv": 9.639598,
+    "vc6_max_kv": 16.92836,
+    "vd6_rev_kv": 16.86393,
+    "vd1_rev_kv": 18.55466
+   },
+   "status": "pass"
+  },
+  {
+   "name": "cw_light_load",
+   "cir": "cw_light_load.cir",
+   "bounds": 5,
+   "elapsed_s": 1.01,
+   "measures": {
+    "vout_avg_kv": 59.82227,
+    "vout_max": 198.3041,
+    "ripple_pp_kv": 0.198304,
+    "iload_ma": 2.383246,
+    "vcath_kv": 59.58116,
+    "vc1_max_kv": 10.09104,
+    "vc6_max_kv": 19.88898,
+    "vd6_rev_kv": 19.90196,
+    "vd1_rev_kv": 20.10079
+   },
+   "status": "pass"
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-14T22:46:29+00:00",
+ "input_digest": "dir_text:a49145e399f9927b0807a12d39ae6f59d543126768b582a086fc0b7f0445fe8b"
+}

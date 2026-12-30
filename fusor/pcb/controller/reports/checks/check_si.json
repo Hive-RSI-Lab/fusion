@@ -1,0 +1,171 @@
+{
+ "script": "check_si",
+ "status": "pass",
+ "board": "controller.kicad_pcb",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "nets": [
+  {
+   "net": "/USB_DN",
+   "class": "usb_fs",
+   "t_rise_ns": 4.0,
+   "length_mm": 41.47,
+   "path": "pad-to-pad",
+   "delay_ps": 239.1,
+   "critical_mm": 115.6,
+   "transmission_line": false,
+   "z0_ohm": 73.1,
+   "model": "coated microstrip",
+   "parts": [
+    {
+     "layer": "F.Cu",
+     "width_mm": 0.2,
+     "length_mm": 29.19,
+     "z0_ohm": 73.1
+    },
+    {
+     "layer": "B.Cu",
+     "width_mm": 0.2,
+     "length_mm": 16.02,
+     "z0_ohm": 73.1
+    }
+   ],
+   "series_r": [],
+   "crosstalk": [
+    {
+     "victim": "/USB_DP",
+     "victim_class": "digital",
+     "next_pct": 0.17,
+     "fext_pct": 0.03,
+     "noise_mv": 5.7,
+     "coupled_mm": 9.6,
+     "min_gap_mm": 0.209
+    },
+    {
+     "victim": "/HV_EN_REQ",
+     "victim_class": "digital",
+     "next_pct": 0.03,
+     "fext_pct": 0.01,
+     "noise_mv": 1.0,
+     "coupled_mm": 3.8,
+     "min_gap_mm": 0.314
+    },
+    {
+     "victim": "/VAC_P2",
+     "victim_class": "digital",
+     "next_pct": 0.02,
+     "fext_pct": 0.01,
+     "noise_mv": 0.8,
+     "coupled_mm": 5.2,
+     "min_gap_mm": 0.855
+    },
+    {
+     "victim": "/CC1",
+     "victim_class": "digital",
+     "next_pct": 0.02,
+     "fext_pct": 0.01,
+     "noise_mv": 0.7,
+     "coupled_mm": 1.9,
+     "min_gap_mm": 0.3
+    },
+    {
+     "victim": "/GM_PULSE",
+     "victim_class": "digital",
+     "next_pct": 0.02,
+     "fext_pct": 0.01,
+     "noise_mv": 0.5,
+     "coupled_mm": 3.4,
+     "min_gap_mm": 0.641
+    }
+   ]
+  },
+  {
+   "net": "/USB_DP",
+   "class": "usb_fs",
+   "t_rise_ns": 4.0,
+   "length_mm": 47.16,
+   "path": "pad-to-pad",
+   "delay_ps": 271.9,
+   "critical_mm": 115.6,
+   "transmission_line": false,
+   "z0_ohm": 73.1,
+   "model": "coated microstrip",
+   "parts": [
+    {
+     "layer": "F.Cu",
+     "width_mm": 0.2,
+     "length_mm": 32.09,
+     "z0_ohm": 73.1
+    },
+    {
+     "layer": "B.Cu",
+     "width_mm": 0.2,
+     "length_mm": 17.35,
+     "z0_ohm": 73.1
+    }
+   ],
+   "series_r": [],
+   "crosstalk": [
+    {
+     "victim": "/GM_PULSE",
+     "victim_class": "digital",
+     "next_pct": 0.3,
+     "fext_pct": 0.05,
+     "noise_mv": 9.8,
+     "coupled_mm": 12.2,
+     "min_gap_mm": 0.232
+    },
+    {
+     "victim": "/USB_DN",
+     "victim_class": "digital",
+     "next_pct": 0.18,
+     "fext_pct": 0.04,
+     "noise_mv": 5.9,
+     "coupled_mm": 12.1,
+     "min_gap_mm": 0.209
+    },
+    {
+     "victim": "/HV_EN_REQ",
+     "victim_class": "digital",
+     "next_pct": 0.17,
+     "fext_pct": 0.03,
+     "noise_mv": 5.4,
+     "coupled_mm": 7.6,
+     "min_gap_mm": 0.207
+    },
+    {
+     "victim": "/HV_GATE_G",
+     "victim_class": "digital",
+     "next_pct": 0.01,
+     "fext_pct": 0.01,
+     "noise_mv": 0.4,
+     "coupled_mm": 4.6,
+     "min_gap_mm": 1.06
+    },
+    {
+     "victim": "/WDOG_KICK",
+     "victim_class": "digital",
+     "next_pct": 0.01,
+     "fext_pct": 0.01,
+     "noise_mv": 0.3,
+     "coupled_mm": 3.3,
+     "min_gap_mm": 0.954
+    }
+   ]
+  }
+ ],
+ "groups": [],
+ "stackup_assumed": false,
+ "crosstalk_sim": {
+  "pairs": []
+ },
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T07:19:55+00:00",
+ "input": "kicad/controller.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:96a54585ea8123d3d4c0fcec52e85e29e2d9881ab1a6ddf1cd34df36178d0198"
+}

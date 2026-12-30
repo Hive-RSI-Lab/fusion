@@ -1,0 +1,331 @@
+{
+  "mpn": "TYPE-C 16PIN 2MD(073)",
+  "lcsc": "C2765186",
+  "package": "SMD right-angle USB Type-C receptacle, 16P (12 SMD pads + 4 shell slots)",
+  "description": "USB Type-C 16-pin SMD right-angle receptacle, rated DC 5 V 3 A",
+  "source_pdf": "parts/datasheets/C2765186.pdf",
+  "operating_temp_c": [
+    -25,
+    85
+  ],
+  "operating_temp_source": "p2 PRACTICAL TEMPERATURE RANGE -25~85 C",
+  "pinout": [
+    {
+      "pin": "A1B12",
+      "name": "GND",
+      "type": "ground",
+      "notes": "p6 pin table: B12 = GND (A1 not named in the table)"
+    },
+    {
+      "pin": "A4B9",
+      "name": "VBUS",
+      "type": "power_in",
+      "notes": "p6 pin table: B9 = VBUS (A4 not named in the table)"
+    },
+    {
+      "pin": "B8",
+      "name": "B8",
+      "type": "unspecified",
+      "notes": "pad label only on p6; the PDF does not name this contact's function"
+    },
+    {
+      "pin": "A5",
+      "name": "CC1",
+      "type": "bidirectional",
+      "notes": "p6 pin table: A5 = CC1"
+    },
+    {
+      "pin": "B7",
+      "name": "B7",
+      "type": "unspecified",
+      "notes": "pad label only on p6; the PDF does not name this contact's function"
+    },
+    {
+      "pin": "A6",
+      "name": "A6",
+      "type": "unspecified",
+      "notes": "pad label only on p6; the PDF does not name this contact's function"
+    },
+    {
+      "pin": "A7",
+      "name": "A7",
+      "type": "unspecified",
+      "notes": "pad label only on p6; the PDF does not name this contact's function"
+    },
+    {
+      "pin": "B6",
+      "name": "B6",
+      "type": "unspecified",
+      "notes": "pad label only on p6; the PDF does not name this contact's function"
+    },
+    {
+      "pin": "A8",
+      "name": "A8",
+      "type": "unspecified",
+      "notes": "pad label only on p6; the PDF does not name this contact's function"
+    },
+    {
+      "pin": "B5",
+      "name": "CC2",
+      "type": "bidirectional",
+      "notes": "p6 pin table: B5 = CC2"
+    },
+    {
+      "pin": "B4A9",
+      "name": "VBUS",
+      "type": "power_in",
+      "notes": "p6 pin table: A9 = VBUS (B4 not named in the table)"
+    },
+    {
+      "pin": "B1A12",
+      "name": "GND",
+      "type": "ground",
+      "notes": "p6 pin table: A12 = GND (B1 not named in the table)"
+    }
+  ],
+  "decoupling": [],
+  "pin_requirements": [],
+  "land_pattern": {
+    "package": "TYPE-C 16PIN 2MD(073)",
+    "pad_count": 12,
+    "pitch_mm": 0.5,
+    "pitches_mm": [
+      {
+        "pads": [
+          "A1B12",
+          "A4B9"
+        ],
+        "pitch_mm": 0.8
+      },
+      {
+        "pads": [
+          "B4A9",
+          "B1A12"
+        ],
+        "pitch_mm": 0.8
+      }
+    ],
+    "pads": [
+      {
+        "number": "A1B12",
+        "at_mm": [
+          -3.2,
+          -3.67
+        ],
+        "size_mm": [
+          0.6,
+          1.15
+        ]
+      },
+      {
+        "number": "A4B9",
+        "at_mm": [
+          -2.4,
+          -3.67
+        ],
+        "size_mm": [
+          0.6,
+          1.15
+        ]
+      },
+      {
+        "number": "B8",
+        "at_mm": [
+          -1.75,
+          -3.67
+        ],
+        "size_mm": [
+          0.3,
+          1.15
+        ]
+      },
+      {
+        "number": "A5",
+        "at_mm": [
+          -1.25,
+          -3.67
+        ],
+        "size_mm": [
+          0.3,
+          1.15
+        ]
+      },
+      {
+        "number": "B7",
+        "at_mm": [
+          -0.75,
+          -3.67
+        ],
+        "size_mm": [
+          0.3,
+          1.15
+        ]
+      },
+      {
+        "number": "A6",
+        "at_mm": [
+          -0.25,
+          -3.67
+        ],
+        "size_mm": [
+          0.3,
+          1.15
+        ]
+      },
+      {
+        "number": "A7",
+        "at_mm": [
+          0.25,
+          -3.67
+        ],
+        "size_mm": [
+          0.3,
+          1.15
+        ]
+      },
+      {
+        "number": "B6",
+        "at_mm": [
+          0.75,
+          -3.67
+        ],
+        "size_mm": [
+          0.3,
+          1.15
+        ]
+      },
+      {
+        "number": "A8",
+        "at_mm": [
+          1.25,
+          -3.67
+        ],
+        "size_mm": [
+          0.3,
+          1.15
+        ]
+      },
+      {
+        "number": "B5",
+        "at_mm": [
+          1.75,
+          -3.67
+        ],
+        "size_mm": [
+          0.3,
+          1.15
+        ]
+      },
+      {
+        "number": "B4A9",
+        "at_mm": [
+          2.4,
+          -3.67
+        ],
+        "size_mm": [
+          0.6,
+          1.15
+        ]
+      },
+      {
+        "number": "B1A12",
+        "at_mm": [
+          3.2,
+          -3.67
+        ],
+        "size_mm": [
+          0.6,
+          1.15
+        ]
+      }
+    ],
+    "pads_source": "p6 RECOMMENDED PCB LAYOUT (TOP VIEW); pad labels as printed over each pad; x from the spans 6.40/4.80/3.50/2.50/1.50/0.50, widths 0.60(4X)/0.30(8X), length 5.32(12X)-4.17(12X)=1.15",
+    "pin1": "A1B12",
+    "wire_entry_local": "+Y",
+    "notes": "Frame: top view, origin at the body centre (7.35 body length, p6 top view), x right, y down; the mouth/front face at y=+3.675 on the PRODUCT EDGE line, pads toward -y. Pad row y=-3.67 (4.17..5.32 from the edge-side slot centres). Shell: 4 plated slots at x=+/-4.32 (8.64 span): edge-side pair at y=+1.075, drill 0.60 x 1.40, copper length 1.80; pad-side pair at y=-3.105 (4.18 from the edge-side pair), drill 0.60 x 1.70, copper length 2.10; slot copper width not dimensioned. 2 NPTH holes dia 0.65 at x=+/-2.89 (5.78 span), y=-2.605 (3.68 from the edge-side slots). Drawing for a 0.80 mm PCB; default tolerance +/-0.05. No courtyard stated."
+  },
+  "exposed_pad": {
+    "present": false
+  },
+  "mechanical": {
+    "pins": [
+      {
+        "t_mm": 0.3,
+        "hole_mm": 0.6,
+        "source": "p6 front view: shell tab thickness 0.30 (tab width not dimensioned); p6 RECOMMENDED PCB LAYOUT (TOP VIEW): plated slots 0.60(4X) wide, 1.70(2X) long pad-side pair, 1.40(2X) long edge-side pair"
+      }
+    ],
+    "posts": [
+      {
+        "count": 2,
+        "dia_mm": 0.5,
+        "hole_mm": 0.65,
+        "source": "p6 top view: post dia 0.50; front view: posts stand 0.65 below the seating plane; p6 RECOMMENDED PCB LAYOUT (TOP VIEW): dia 0.65(2X) holes, 5.78 span"
+      }
+    ],
+    "edge": {
+      "overhang_mm": 0,
+      "tol_mm": 0.05,
+      "source": "p6: PRODUCT EDGE line 2.60 past the edge-side slot centres (side view 2.60 tab to front face); top view 6.28 post to front face = 3.68 + 2.60, so the front face is on the line"
+    },
+    "entry": {
+      "contacts_at": "back",
+      "source": "p6 top/side views: signal tails leave the rear of the body (0.30 past it), opposite the mouth"
+    },
+    "source": "p6 drawing (image-only, read from the rendered page)"
+  },
+  "layout_notes": [
+    "Use the p6 recommended layout: 12 SMD pads (0.60 x 1.15 outer four, 0.30 x 1.15 inner eight), 4 plated shell slots, 2 NPTH dia 0.65 post holes.",
+    "Place the body so its front face sits on the PRODUCT EDGE line (p6)."
+  ],
+  "abs_max": [
+    {
+      "param": "Rating voltage",
+      "value": 5,
+      "unit": "V DC"
+    },
+    {
+      "param": "Rating current",
+      "value": 3,
+      "unit": "A"
+    },
+    {
+      "param": "Reflow peak (copper foil surface, within 20 s)",
+      "value": "260 +/- 5",
+      "unit": "C"
+    },
+    {
+      "param": "Soldering iron bit (3 +/- 0.5 s)",
+      "value": "330 +/- 5",
+      "unit": "C"
+    }
+  ],
+  "pin_ratings": [
+    {
+      "pins": [
+        "VBUS"
+      ],
+      "kind": "current",
+      "level": "recommended",
+      "max": 3,
+      "source": "C2765186.pdf (product specification) RATING: DC 5 V 3 A"
+    },
+    {
+      "pins": [
+        "VBUS",
+        "CC1",
+        "CC2",
+        "A6",
+        "A7",
+        "B6",
+        "B7",
+        "A8",
+        "B8"
+      ],
+      "kind": "voltage",
+      "level": "abs_max",
+      "max": 100,
+      "source": "C2765186.pdf (product specification) 3.3 Dielectric strength: 100 V DC for 1 min, no damage, arcing or breakdown. The working rating is DC 5 V (RATING)"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+* hv-metering: ordinary cathode arc, limited by the ballast.
+* sim_run injects .options rshunt=1e9 unless one is given; 1 G on every chain node
+* would load a 100M chain, so the shunt is set far above the chain impedance.
+.options rshunt=1e16
+* 0.53 A for 1 ms through the 100R shunt = 53 V on COM, below the GDT2
+* 90 V sparkover, so only R35 1k + D2 SMBJ5.0CA protect MON_I.
+.model DTVS D(IS=1e-12 N=1.5 BV=6.7 IBV=10m RS=0.04 CJO=1n)
+Iarc 0 com PULSE(0 0.53 10u 1u 1u 1m 10m)
+R32 com 0 200
+R33 com 0 200
+R35 com mon_i 1k
+Vd2 mon_i d2 DC 0
+D2a d2 k2 DTVS
+D2b 0 k2 DTVS
+Rload mon_i 0 1Meg
+.tran 1u 1.2m
+.meas tran vcom_max max v(com)
+.meas tran vmon_max max v(mon_i)
+.meas tran itvs_max max i(Vd2)
+.end

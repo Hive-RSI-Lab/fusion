@@ -1,0 +1,47 @@
+* hv-metering divider with J_OUT unplugged: the 100k (R31) alone loads DIV_LO
+* sim_run injects .options rshunt=1e9 unless one is given; 1 G on every chain node
+* would load a 100M chain, so the shunt is set far above the chain impedance.
+.options rshunt=1e16
+* B3 is negative, so MON_HV idles at about -2.0 V at -60 kV (spec: <= 2 V).
+* Chain 30 x 100M (R1..R30), R31 100k DIV_LO-EARTH, GDT1 (open below 90 V),
+* R34 1k to MON_HV, D1 SMBJ5.0CA (anti-series model), cable, TIA.
+.model DTVS D(IS=1e-12 N=1.5 BV=6.7 IBV=10m RS=0.04 CJO=1n)
+VHV hv_in 0 DC 0
+R1 hv_in n1 100Meg
+R2 n1 n2 100Meg
+R3 n2 n3 100Meg
+R4 n3 n4 100Meg
+R5 n4 n5 100Meg
+R6 n5 n6 100Meg
+R7 n6 n7 100Meg
+R8 n7 n8 100Meg
+R9 n8 n9 100Meg
+R10 n9 n10 100Meg
+R11 n10 n11 100Meg
+R12 n11 n12 100Meg
+R13 n12 n13 100Meg
+R14 n13 n14 100Meg
+R15 n14 n15 100Meg
+R16 n15 n16 100Meg
+R17 n16 n17 100Meg
+R18 n17 n18 100Meg
+R19 n18 n19 100Meg
+R20 n19 n20 100Meg
+R21 n20 n21 100Meg
+R22 n21 n22 100Meg
+R23 n22 n23 100Meg
+R24 n23 n24 100Meg
+R25 n24 n25 100Meg
+R26 n25 n26 100Meg
+R27 n26 n27 100Meg
+R28 n27 n28 100Meg
+R29 n28 n29 100Meg
+R30 n29 div_lo 100Meg
+R31 div_lo 0 100k
+R34 div_lo mon_hv 1k
+D1a mon_hv k1 DTVS
+D1b 0 k1 DTVS
+.dc VHV -60000 0 1000
+.meas dc vunpl60 find v(mon_hv) at=-60000
+.meas dc vunpl50 find v(mon_hv) at=-50000
+.end

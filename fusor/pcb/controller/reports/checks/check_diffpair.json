@@ -1,0 +1,509 @@
+{
+ "script": "check_diffpair",
+ "status": "violations",
+ "board": "controller.kicad_pcb",
+ "counts": {
+  "total": 9,
+  "by_severity": {
+   "warning": 7,
+   "error": 2
+  },
+  "by_source": {
+   "check_diffpair": 9
+  }
+ },
+ "violations": [
+  {
+   "check": "check_diffpair",
+   "severity": "warning",
+   "pos": [
+    155.5707,
+    157.2413
+   ],
+   "layer": null,
+   "net": "/HV_VP",
+   "refs": [],
+   "msg": "diff pair /HV_VP//HV_VN: /HV_VP trunk is open - cannot connect terminal(s) U6.7; its length 100.33 mm is total copper length, so the reported skew is not a trunk skew",
+   "source": "check_diffpair",
+   "items": [
+    {
+     "msg": "diff pair /HV_VP//HV_VN: /HV_VP trunk is open - cannot connect terminal(s) U6.7; its length 100.33 mm is total copper length, so the reported skew is not a trunk skew",
+     "pos": [
+      155.5707,
+      157.2413
+     ]
+    }
+   ],
+   "kind": "diffpair_open_trunk",
+   "pair": [
+    "/HV_VP",
+    "/HV_VN"
+   ],
+   "length_p_mm": 100.3344,
+   "length_n_mm": 145.851,
+   "branch_free": false,
+   "fallback_length_mm": 100.3344
+  },
+  {
+   "check": "check_diffpair",
+   "severity": "warning",
+   "pos": [
+    195.7661,
+    122.8284
+   ],
+   "layer": null,
+   "net": "/HV_VN",
+   "refs": [],
+   "msg": "diff pair /HV_VP//HV_VN: /HV_VN trunk is open - cannot connect terminal(s) U6.6; its length 145.85 mm is total copper length, so the reported skew is not a trunk skew",
+   "source": "check_diffpair",
+   "items": [
+    {
+     "msg": "diff pair /HV_VP//HV_VN: /HV_VN trunk is open - cannot connect terminal(s) U6.6; its length 145.85 mm is total copper length, so the reported skew is not a trunk skew",
+     "pos": [
+      195.7661,
+      122.8284
+     ]
+    }
+   ],
+   "kind": "diffpair_open_trunk",
+   "pair": [
+    "/HV_VP",
+    "/HV_VN"
+   ],
+   "length_p_mm": 100.3344,
+   "length_n_mm": 145.851,
+   "branch_free": false,
+   "fallback_length_mm": 145.851
+  },
+  {
+   "check": "check_diffpair",
+   "severity": "error",
+   "pos": [
+    155.5707,
+    157.2413
+   ],
+   "layer": null,
+   "net": "/HV_VP",
+   "refs": [],
+   "msg": "diff pair /HV_VP//HV_VN length skew 45.52 mm (~300 ps, eps_r 3.9); limit 5.0 mm",
+   "source": "check_diffpair",
+   "items": [
+    {
+     "msg": "diff pair /HV_VP//HV_VN length skew 45.52 mm (~300 ps, eps_r 3.9); limit 5.0 mm",
+     "pos": [
+      155.5707,
+      157.2413
+     ]
+    }
+   ],
+   "kind": "diffpair_skew",
+   "pair": [
+    "/HV_VP",
+    "/HV_VN"
+   ],
+   "length_p_mm": 100.3344,
+   "length_n_mm": 145.851,
+   "branch_free": false,
+   "skew_mm": 45.5166,
+   "skew_ps": 300.2185,
+   "limit_mm": 5.0
+  },
+  {
+   "check": "check_diffpair",
+   "severity": "warning",
+   "pos": [
+    131.8838,
+    156.0628
+   ],
+   "layer": null,
+   "net": "/I_VP",
+   "refs": [],
+   "msg": "diff pair /I_VP//I_VN: /I_VP trunk is open - cannot connect terminal(s) U7.7; its length 90.76 mm is total copper length, so the reported skew is not a trunk skew",
+   "source": "check_diffpair",
+   "items": [
+    {
+     "msg": "diff pair /I_VP//I_VN: /I_VP trunk is open - cannot connect terminal(s) U7.7; its length 90.76 mm is total copper length, so the reported skew is not a trunk skew",
+     "pos": [
+      131.8838,
+      156.0628
+     ]
+    }
+   ],
+   "kind": "diffpair_open_trunk",
+   "pair": [
+    "/I_VP",
+    "/I_VN"
+   ],
+   "length_p_mm": 90.7647,
+   "length_n_mm": 110.5828,
+   "branch_free": false,
+   "fallback_length_mm": 90.7647
+  },
+  {
+   "check": "check_diffpair",
+   "severity": "warning",
+   "pos": [
+    190.5077,
+    110.4494
+   ],
+   "layer": null,
+   "net": "/I_VN",
+   "refs": [],
+   "msg": "diff pair /I_VP//I_VN: /I_VN trunk is open - cannot connect terminal(s) U7.6; its length 110.58 mm is total copper length, so the reported skew is not a trunk skew",
+   "source": "check_diffpair",
+   "items": [
+    {
+     "msg": "diff pair /I_VP//I_VN: /I_VN trunk is open - cannot connect terminal(s) U7.6; its length 110.58 mm is total copper length, so the reported skew is not a trunk skew",
+     "pos": [
+      190.5077,
+      110.4494
+     ]
+    }
+   ],
+   "kind": "diffpair_open_trunk",
+   "pair": [
+    "/I_VP",
+    "/I_VN"
+   ],
+   "length_p_mm": 90.7647,
+   "length_n_mm": 110.5828,
+   "branch_free": false,
+   "fallback_length_mm": 110.5828
+  },
+  {
+   "check": "check_diffpair",
+   "severity": "error",
+   "pos": [
+    131.8838,
+    156.0628
+   ],
+   "layer": null,
+   "net": "/I_VP",
+   "refs": [],
+   "msg": "diff pair /I_VP//I_VN length skew 19.82 mm (~131 ps, eps_r 3.9); limit 5.0 mm",
+   "source": "check_diffpair",
+   "items": [
+    {
+     "msg": "diff pair /I_VP//I_VN length skew 19.82 mm (~131 ps, eps_r 3.9); limit 5.0 mm",
+     "pos": [
+      131.8838,
+      156.0628
+     ]
+    }
+   ],
+   "kind": "diffpair_skew",
+   "pair": [
+    "/I_VP",
+    "/I_VN"
+   ],
+   "length_p_mm": 90.7647,
+   "length_n_mm": 110.5828,
+   "branch_free": false,
+   "skew_mm": 19.8181,
+   "skew_ps": 130.7165,
+   "limit_mm": 5.0
+  },
+  {
+   "check": "check_diffpair",
+   "severity": "warning",
+   "pos": [
+    131.8838,
+    156.0628
+   ],
+   "layer": null,
+   "net": "/I_VP",
+   "refs": [],
+   "msg": "diff pair /I_VP//I_VN via count asymmetric: /I_VP has 2, /I_VN has 4",
+   "source": "check_diffpair",
+   "items": [
+    {
+     "msg": "diff pair /I_VP//I_VN via count asymmetric: /I_VP has 2, /I_VN has 4",
+     "pos": [
+      131.8838,
+      156.0628
+     ]
+    }
+   ],
+   "kind": "diffpair_via_asymmetry",
+   "pair": [
+    "/I_VP",
+    "/I_VN"
+   ],
+   "length_p_mm": 90.7647,
+   "length_n_mm": 110.5828,
+   "branch_free": false,
+   "vias_p": 2,
+   "vias_n": 4
+  },
+  {
+   "check": "check_diffpair",
+   "severity": "warning",
+   "pos": [
+    172.81,
+    107.3798
+   ],
+   "layer": null,
+   "net": "/USB_DP",
+   "refs": [],
+   "msg": "diff pair /USB_DP//USB_DN length skew 5.70 mm (~38 ps, eps_r 3.9); limit 5.0 mm",
+   "source": "check_diffpair",
+   "items": [
+    {
+     "msg": "diff pair /USB_DP//USB_DN length skew 5.70 mm (~38 ps, eps_r 3.9); limit 5.0 mm",
+     "pos": [
+      172.81,
+      107.3798
+     ]
+    }
+   ],
+   "kind": "diffpair_skew",
+   "pair": [
+    "/USB_DP",
+    "/USB_DN"
+   ],
+   "length_p_mm": 47.1644,
+   "length_n_mm": 41.4687,
+   "branch_free": false,
+   "skew_mm": 5.6958,
+   "skew_ps": 37.5681,
+   "limit_mm": 5.0
+  },
+  {
+   "check": "check_diffpair",
+   "severity": "warning",
+   "pos": [
+    172.81,
+    107.3798
+   ],
+   "layer": null,
+   "net": "/USB_DP",
+   "refs": [],
+   "msg": "diff pair /USB_DP//USB_DN via count asymmetric: /USB_DP has 2, /USB_DN has 3",
+   "source": "check_diffpair",
+   "items": [
+    {
+     "msg": "diff pair /USB_DP//USB_DN via count asymmetric: /USB_DP has 2, /USB_DN has 3",
+     "pos": [
+      172.81,
+      107.3798
+     ]
+    }
+   ],
+   "kind": "diffpair_via_asymmetry",
+   "pair": [
+    "/USB_DP",
+    "/USB_DN"
+   ],
+   "length_p_mm": 47.1644,
+   "length_n_mm": 41.4687,
+   "branch_free": false,
+   "vias_p": 2,
+   "vias_n": 3
+  }
+ ],
+ "checked": [
+  {
+   "pair": [
+    "/HV_VP",
+    "/HV_VN"
+   ],
+   "kind": "diff",
+   "length_p_mm": 100.3344,
+   "length_n_mm": 145.851,
+   "skew_mm": 45.5166,
+   "skew_ps": 300.2185,
+   "branch_free": false,
+   "uncoupled_p_mm": 0.0,
+   "uncoupled_n_mm": 0.0,
+   "coupling_max_mm": 23.5908,
+   "vias_p": 4,
+   "vias_n": 4,
+   "nominal_gap_mm": 7.8636,
+   "gap_min_mm": 0.0029,
+   "gap_median_mm": 7.8636,
+   "gap_p90_mm": 18.8097,
+   "coupled_gap_max_mm": 22.4687,
+   "impedance": {
+    "signal_layer": "B.Cu",
+    "width_mm": 0.2,
+    "gap_mm": 7.6636,
+    "zdiff_ohm": 146.0983,
+    "model": "coated microstrip",
+    "stackup_assumed": false,
+    "layers": {
+     "B.Cu": {
+      "width_mm": 0.2,
+      "gap_mm": 10.5726,
+      "coupled_mm": 75.6069,
+      "zdiff_ohm": 146.1313,
+      "model": "coated microstrip"
+     },
+     "F.Cu": {
+      "width_mm": 0.2,
+      "gap_mm": 3.9638,
+      "coupled_mm": 39.8691,
+      "zdiff_ohm": 145.8688,
+      "model": "coated microstrip"
+     }
+    }
+   }
+  },
+  {
+   "pair": [
+    "/I_VP",
+    "/I_VN"
+   ],
+   "kind": "diff",
+   "length_p_mm": 90.7647,
+   "length_n_mm": 110.5828,
+   "skew_mm": 19.8181,
+   "skew_ps": 130.7165,
+   "branch_free": false,
+   "uncoupled_p_mm": 0.0,
+   "uncoupled_n_mm": 0.0,
+   "coupling_max_mm": 51.6264,
+   "vias_p": 2,
+   "vias_n": 4,
+   "nominal_gap_mm": 17.2088,
+   "gap_min_mm": 1.26,
+   "gap_median_mm": 17.2088,
+   "gap_p90_mm": 25.8545,
+   "coupled_gap_max_mm": 27.6372,
+   "impedance": {
+    "signal_layer": "F.Cu",
+    "width_mm": 0.2,
+    "gap_mm": 17.0088,
+    "zdiff_ohm": 146.1468,
+    "model": "coated microstrip",
+    "stackup_assumed": false,
+    "layers": {
+     "B.Cu": {
+      "width_mm": 0.2,
+      "gap_mm": 30.6953,
+      "coupled_mm": 28.0198,
+      "zdiff_ohm": 146.1484,
+      "model": "coated microstrip"
+     },
+     "F.Cu": {
+      "width_mm": 0.2,
+      "gap_mm": 14.6894,
+      "coupled_mm": 68.4058,
+      "zdiff_ohm": 146.1442,
+      "model": "coated microstrip"
+     }
+    }
+   }
+  },
+  {
+   "pair": [
+    "/USB_DP",
+    "/USB_DN"
+   ],
+   "kind": "diff",
+   "length_p_mm": 47.1644,
+   "length_n_mm": 41.4687,
+   "skew_mm": 5.6958,
+   "skew_ps": 37.5681,
+   "branch_free": false,
+   "uncoupled_p_mm": 0.0,
+   "uncoupled_n_mm": 1.9062,
+   "coupling_max_mm": 7.8957,
+   "vias_p": 2,
+   "vias_n": 3,
+   "nominal_gap_mm": 2.6319,
+   "gap_min_mm": 0.4089,
+   "gap_median_mm": 2.6319,
+   "gap_p90_mm": 7.1164,
+   "coupled_gap_max_mm": 7.8757,
+   "impedance": {
+    "signal_layer": "F.Cu",
+    "width_mm": 0.2,
+    "gap_mm": 2.4319,
+    "zdiff_ohm": 145.3863,
+    "model": "coated microstrip",
+    "stackup_assumed": false,
+    "layers": {
+     "B.Cu": {
+      "width_mm": 0.2,
+      "gap_mm": 4.7218,
+      "coupled_mm": 10.6909,
+      "zdiff_ohm": 145.962,
+      "model": "coated microstrip"
+     },
+     "F.Cu": {
+      "width_mm": 0.2,
+      "gap_mm": 1.4839,
+      "coupled_mm": 28.1632,
+      "zdiff_ohm": 144.1817,
+      "model": "coated microstrip"
+     }
+    }
+   },
+   "phase": {
+    "peak_mm": 5.6958,
+    "end_skew_mm": 5.6958,
+    "limit_mm": 5.0,
+    "window_mm": 5.0,
+    "samples": 75,
+    "excursions": []
+   },
+   "tied_contacts": [
+    {
+     "contacts": [
+      "U5.3/1",
+      "J2.A6/A7"
+     ],
+     "length_p_mm": 44.8644,
+     "length_n_mm": 40.6941,
+     "skew_mm": 4.1704,
+     "stub_p_mm": 2.3,
+     "stub_n_mm": 2.0893
+    },
+    {
+     "contacts": [
+      "U5.3/1",
+      "J2.B6/B7"
+     ],
+     "length_p_mm": 44.8644,
+     "length_n_mm": 40.6941,
+     "skew_mm": 4.1704,
+     "stub_p_mm": 2.3,
+     "stub_n_mm": 1.5373
+    },
+    {
+     "contacts": [
+      "U5.4/6",
+      "J2.A6/A7"
+     ],
+     "length_p_mm": 47.1644,
+     "length_n_mm": 41.4687,
+     "skew_mm": 5.6958,
+     "stub_p_mm": 1.5491,
+     "stub_n_mm": 2.0893
+    },
+    {
+     "contacts": [
+      "U5.4/6",
+      "J2.B6/B7"
+     ],
+     "length_p_mm": 47.1644,
+     "length_n_mm": 41.4687,
+     "skew_mm": 5.6958,
+     "stub_p_mm": 0.7376,
+     "stub_n_mm": 1.0893
+    }
+   ]
+  }
+ ],
+ "stackup_assumed": false,
+ "not_judged": [
+  "/HV_VP//HV_VN: no impedance target, and held to the generic 5 mm skew and uncoupled limits unless declared",
+  "/I_VP//I_VN: no impedance target, and held to the generic 5 mm skew and uncoupled limits unless declared",
+  "/USB_DP//USB_DN: no impedance target, and held to the generic 5 mm skew and uncoupled limits unless declared"
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T07:19:40+00:00",
+ "input": "kicad/controller.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:96a54585ea8123d3d4c0fcec52e85e29e2d9881ab1a6ddf1cd34df36178d0198"
+}

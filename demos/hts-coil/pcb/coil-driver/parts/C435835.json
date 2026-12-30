@@ -1,0 +1,179 @@
+{
+ "mpn": "LDL1117S33R",
+ "lcsc": "C435835",
+ "package": "SOT-223 (3 leads + tab)",
+ "description": "1.2 A high PSRR low-dropout linear regulator, fixed 3.3 V output (order code LDL1117S33R, marking LL33)",
+ "operating_temp_c": [
+  -40,
+  125
+ ],
+ "operating_temp_source": "ST LDL1117 DocID030319 Rev 3 p.8 Table 2: TJ-OP operating junction temperature -40 to 125 C",
+ "output_voltage": 3.3,
+ "pinout": [
+  {
+   "pin": "1",
+   "name": "GND",
+   "type": "ground",
+   "notes": "ST LDL1117 DocID030319 Rev 3 p.6 Table 1: Ground"
+  },
+  {
+   "pin": "2",
+   "name": "VOUT",
+   "type": "power_out",
+   "notes": "ST LDL1117 DocID030319 Rev 3 p.6 Table 1: Output voltage"
+  },
+  {
+   "pin": "3",
+   "name": "VIN",
+   "type": "power_in",
+   "notes": "ST LDL1117 DocID030319 Rev 3 p.6 Table 1: Input voltage"
+  },
+  {
+   "pin": "4",
+   "name": "VOUT",
+   "type": "passive",
+   "notes": "Tab (labelled 4 on p.16 Figure 28). p.6: 'The tab is connected to VOUT.' Typed passive so it does not clash with pin 2's power_out; wire it to the VOUT net."
+  }
+ ],
+ "decoupling": [
+  {
+   "pins": [
+    "3"
+   ],
+   "value": "1uF min ceramic (X5R/X7R) VIN to GND",
+   "placement": "as close as possible to the input pin, returned to a clean analog ground",
+   "notes": "ST LDL1117 DocID030319 Rev 3 p.10 sec 6.2: 'requires an input capacitor with a minimum value of 1 uF'"
+  },
+  {
+   "pins": [
+    "2",
+    "4"
+   ],
+   "value": "4.7uF ceramic (X5R/X7R) VOUT to GND",
+   "placement": "as close as possible to the output pin",
+   "notes": "ST LDL1117 DocID030319 Rev 3 p.10 sec 6.2 suggests 1 uF in + 4.7 uF out; required for loop stability. p.14 Fig 20 (VOUT 5 V) stable for COUT 1-22 uF nominal, ESR@100kHz about 0.01-10 ohm; Fig 21 (VOUT 1.2 V) 3.3-22 uF. 3.3 V not plotted."
+  }
+ ],
+ "pin_requirements": [
+  {
+   "id": "CIN",
+   "pin": "VIN",
+   "to": "GND",
+   "kinds": [
+    "C"
+   ],
+   "value": "1uF",
+   "min": 1e-06,
+   "source": "ST LDL1117 DocID030319 Rev 3 p.10 sec 6.2 'requires an input capacitor with a minimum value of 1 uF'; p.7 Fig 3 CIn 1uF"
+  },
+  {
+   "id": "COUT",
+   "pin": "VOUT",
+   "to": "GND",
+   "kinds": [
+    "C"
+   ],
+   "value": "4.7uF",
+   "source": "ST LDL1117 DocID030319 Rev 3 p.10 sec 6.2 'suggested combination of 1 uF input and 4.7 uF output capacitors'; p.7 Fig 3 COut 4.7uF; p.14 Fig 20/21 stability plan up to 22 uF"
+  }
+ ],
+ "land_pattern": {
+  "package": "SOT-223",
+  "pad_count": 4,
+  "pitch_mm": 2.3,
+  "pitches_mm": [
+   {
+    "pads": [
+     "1",
+     "2",
+     "3"
+    ],
+    "pitch_mm": 2.3
+   }
+  ],
+  "pads_source": "ST LDL1117 DocID030319 Rev 3 p.16 Figure 28 and p.17 Table 5 (package outline only)",
+  "pin1": "1",
+  "notes": "The datasheet gives NO recommended land pattern, only the package: e 2.3 (lead pitch), e1 4.6 (pin 1 to pin 3), B 0.6/0.7/0.85 lead width, B1 2.9/3.0/3.15 tab width, D 6.3/6.5/6.7 body length, E 3.3/3.5/3.7 body width, H 6.7/7.0/7.3 overall span over leads and tab, A 1.8 max height, c 0.24-0.35 lead thickness. Tab (pad 4) is opposite leads 1-3, centred on pin 2, and is VOUT. Pad sizes and courtyard must come from a standard SOT-223 land."
+ },
+ "exposed_pad": {
+  "present": false
+ },
+ "layout_notes": [
+  "CIN (>= 1 uF) as close as possible to VIN, returned to a clean analog ground (p.10 sec 6.2).",
+  "COUT as close as possible to VOUT; keep its capacitance and ESR in the stable region over temperature (p.10, p.14 Fig 20/21).",
+  "Use X5R or X7R ceramics (p.10).",
+  "Tab is VOUT: its copper is the heat path and is at VOUT potential, not GND (p.6).",
+  "Thermal: theta J-A 120 C/W, theta J-C 15 C/W (p.8 Table 3); PDMAX = (125 - TAMB) / RTHJ-A, also derated by the SOA current limit (p.10 Eq 1).",
+  "Protections: current limit typ 2 A (min 1.5 A, power dependent via SOA), thermal shutdown typ 175 C with 25 C hysteresis (p.9, p.10)."
+ ],
+ "abs_max": [
+  {
+   "param": "VIN input supply voltage",
+   "value": "-0.3~20",
+   "unit": "V"
+  },
+  {
+   "param": "VOUT output voltage",
+   "value": "-0.3~VIN+0.3",
+   "unit": "V"
+  },
+  {
+   "param": "IOUT output current",
+   "value": "internally limited",
+   "unit": "A"
+  },
+  {
+   "param": "Pd power dissipation",
+   "value": "internally limited",
+   "unit": "W"
+  },
+  {
+   "param": "TJ-OP operating junction temperature",
+   "value": "-40~125",
+   "unit": "C"
+  },
+  {
+   "param": "TJ-MAX maximum junction temperature",
+   "value": 150,
+   "unit": "C"
+  },
+  {
+   "param": "TSTG storage temperature",
+   "value": "-55~150",
+   "unit": "C"
+  }
+ ],
+ "pin_ratings": [
+  {
+   "pins": [
+    "VIN"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "min": -0.3,
+   "max": 20,
+   "source": "ST LDL1117 DocID030319 Rev 3 p.8 Table 2"
+  },
+  {
+   "pins": [
+    "VOUT"
+   ],
+   "kind": "voltage",
+   "level": "abs_max",
+   "min": -0.3,
+   "max": "VIN+0.3",
+   "source": "ST LDL1117 DocID030319 Rev 3 p.8 Table 2 (min against GND, max against VIN)"
+  },
+  {
+   "pins": [
+    "VIN"
+   ],
+   "kind": "voltage",
+   "level": "recommended",
+   "min": 2.6,
+   "max": 18,
+   "source": "ST LDL1117 DocID030319 Rev 3 p.9 Table 4 operating input voltage"
+  }
+ ],
+ "source_pdf": "parts/datasheets/C435835.pdf"
+}

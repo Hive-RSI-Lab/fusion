@@ -1,0 +1,39 @@
+[
+ {
+  "measure": "bovp_margin_v",
+  "min": 1.0,
+  "severity": "error",
+  "msg": "bus stays at least 1 V under the load-compensated bus OVP"
+ },
+ {
+  "measure": "latch_max",
+  "max": 1.0,
+  "severity": "error",
+  "msg": "no trip"
+ },
+ {
+  "measure": "hv_final",
+  "min": 1.98,
+  "max": 2.02,
+  "severity": "error",
+  "msg": "settles to 40 kV"
+ },
+ {
+  "measure": "overshoot_pct",
+  "max": 5.0,
+  "severity": "error",
+  "msg": "no overshoot above setpoint by more than 5 %"
+ },
+ {
+  "measure": "im_max",
+  "max": 2.0,
+  "severity": "error",
+  "msg": "current stays under the 20 mA limit (I_SP 2.0 V)"
+ },
+ {
+  "measure": "bus_max",
+  "max": 35.3,
+  "severity": "error",
+  "msg": "bus under the ceiling"
+ }
+]

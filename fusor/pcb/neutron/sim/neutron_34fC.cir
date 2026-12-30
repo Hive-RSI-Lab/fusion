@@ -1,0 +1,88 @@
+* neutron: He-3/BF3 channel, 34 fC input charge (34 fC .. 3.4 pC spec range).
+* covers: U5, U6, U7, D15, D21, R32, C31
+* Charge arrives on ANODE as a 0.2 us electron current pulse; ANODE carries
+* 100 pF (tube + about 1 m of SHV cable) and the 200 MOhm bias feed (AC ground).
+* Chain as in kicad/gen/root.py (rework): C31 3.3 nF 3 kV PP film, D21 90 V GDT
+* CPL->GND (off below its spark-over, modelled open), R32 2.2k MELF, BAV199
+* low-leakage clamp, TLC2272A A charge amp (10 pF C0G || 100 MOhm, VMID = 6 V),
+* CR-RC shaper (1 nF / 1k, 47k || 22 pF C0G, gain 47, tau 1.0 / 1.03 us,
+* TLC2272A B), LM393 A (open collector, 10k to 3V3, 4.7M hysteresis to THR),
+* 74LVC1G123 (22k / 1 nF C0G = 22 us retriggerable holdoff, B-input rising
+* edge), 33 Ohm into a 1 m 50 Ohm line ending in 10k (controller GPIO).
+* TLC2272A: single pole A0 = 1e5 (100 dB), GBW 2.2 MHz (datasheet typ, not
+* checked against a vendor model: UNVERIFIED), rail-to-rail output modelled as
+* 0.1 V headroom at this light load, slew 3.6 V/us.  LM393 and LVC1G123 are
+* behavioural (ideal comparator; tw = 1.0 x Rext x Cext).
+.options rshunt=1e14
+.param QIN=34f
+V12 n12 0 DC 12
+V33 n33 0 DC 3.3
+* detector
+CDET nan 0 100p
+RFEED nan 0 200Meg
+IQ nan 0 PULSE(0 {QIN/0.2u} 10u 5n 5n 0.2u 1)
+* front end
+CCPL nan ncpl 3.3n
+RGDT ncpl 0 100G
+RIN ncpl ncsa 2.2k
+D1 0 ncsa DCL
+D2 ncsa n12 DCL
+* BAV199: low leakage (IR ~ 5 pA typ)
+.model DCL D(IS=2p N=1.9 CJO=1.5p RS=2)
+RM1 n12 nvmid 10k
+RM2 nvmid 0 10k
+CM nvmid 0 10u
+XA1 nvmid ncsa ncsaout n12 0 OPA
+CF ncsaout ncsa 10p
+RF ncsaout ncsa 100Meg
+* CR-RC shaper
+CD ncsaout nshd 1n
+RD nshd nshin 1k
+XA2 nvmid nshin nshaped n12 0 OPA
+RSF nshaped nshin 47k
+CSF nshaped nshin 22p
+* comparator threshold: VMID - 10k trimmer (wiper THR) - 100k - GND
+* wiper 0.5k from the VMID end: threshold about 26 mV below VMID
+RV1A nvmid nthr 0.5k
+RV1B nthr nthl 9.5k
+RTL nthl 0 100k
+RHYS ncmp nthr 4.7Meg
+RPU ncmp n33 10k
+CCMP ncmp 0 10p
+* LM393 A: output sinks (on 50 Ohm) while IN- (SHAPED) > IN+ (THR)
+BCMP ncmp 0 I=V(ncmp)/50*0.5*(1+tanh(2000*(V(nshaped)-V(nthr))))
+* 74LVC1G123: B rising edge (A = GND) discharges Cext, Q high while Cext < 2.086 V
+RDL ncmp ndl 1k
+CDL ndl 0 100p
+BTR ntr 0 V=u(V(ncmp)-1.65)*u(1.65-V(ndl))
+SDIS nrc 0 ntr 0 SWD
+.model SWD SW(Ron=5 Roff=1e10 Vt=0.5 Vh=0.1)
+RT n33 nrc 22k
+CT nrc 0 1n
+BQ nq 0 V=3.3*0.5*(1+tanh(50*(2.086-V(nrc))))
+RBT nq nout 33
+TL nout 0 nfar 0 Z0=50 TD=5n
+RLD nfar 0 10k
+.subckt OPA inp inn out vcc vee
+* gm stage limited to +-I so that slew = Imax/C1 = 3.6 V/us
+B1 0 nint I=max(min(1m*(V(inp)-V(inn)),260u),-260u)
+R1 nint nmid 100Meg
+C1 nint nmid 72.3p
+BMID nmid 0 V=(V(vcc)+V(vee))/2
+BO out 0 V=min(max(V(nint),V(vee)+0.1),V(vcc)-0.1)
+.ends
+.tran 5n 60u 0 5n
+.measure tran csa_base FIND v(ncsaout) AT=9u
+.measure tran csa_max MAX v(ncsaout) FROM=10u TO=40u
+.measure tran csa_step PARAM='csa_max-csa_base'
+.measure tran sh_base FIND v(nshaped) AT=9u
+.measure tran sh_min MIN v(nshaped) FROM=10u TO=40u
+.measure tran sh_amp PARAM='sh_base-sh_min'
+.measure tran t_sh_min MIN_AT v(nshaped) FROM=10u TO=40u
+.measure tran t_peak PARAM='t_sh_min-10u'
+.measure tran thr FIND v(nthr) AT=9u
+.measure tran thr_below PARAM='sh_base-thr'
+.measure tran out_width TRIG v(nfar) VAL=1.5 RISE=1 TARG v(nfar) VAL=1.5 FALL=1
+.measure tran out_high MAX v(nfar) FROM=10u TO=55u
+.measure tran cmp_width TRIG v(ncmp) VAL=1.65 RISE=1 TARG v(ncmp) VAL=1.65 FALL=1
+.end

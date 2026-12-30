@@ -1,0 +1,222 @@
+{
+ "script": "route_critical",
+ "status": "violations",
+ "board": "coil-driver.kicad_pcb",
+ "counts": {
+  "total": 1,
+  "by_severity": {
+   "warning": 1
+  },
+  "by_source": {
+   "check_diffpair": 1
+  }
+ },
+ "violations": [
+  {
+   "check": "check_diffpair",
+   "severity": "warning",
+   "pos": [
+    49.875,
+    31.5
+   ],
+   "layer": null,
+   "net": "/USB_DP",
+   "refs": [],
+   "msg": "diff pair /USB_DP//USB_DN via count asymmetric: /USB_DP has 4, /USB_DN has 2",
+   "source": "check_diffpair",
+   "items": [
+    {
+     "msg": "diff pair /USB_DP//USB_DN via count asymmetric: /USB_DP has 4, /USB_DN has 2",
+     "pos": [
+      49.875,
+      31.5
+     ]
+    }
+   ],
+   "kind": "diffpair_via_asymmetry",
+   "pair": [
+    "/USB_DP",
+    "/USB_DN"
+   ],
+   "length_p_mm": 77.4387,
+   "length_n_mm": 77.7437,
+   "branch_free": true,
+   "vias_p": 4,
+   "vias_n": 2
+  }
+ ],
+ "facts": {
+  "routed": [
+   {
+    "kind": "diff",
+    "nets": [
+     "/USB_DP",
+     "/USB_DN"
+    ],
+    "impedance_ohm": 90,
+    "width_mm": 0.3888,
+    "gap_mm": 0.2444,
+    "impedance_width_mm": 0.3888,
+    "ladder_rung": 1,
+    "stub_pads_detached": [],
+    "layers_used": [
+     "B.Cu",
+     "F.Cu"
+    ],
+    "check": {
+     "skew_mm": 0.305,
+     "uncoupled_p_mm": 5.1225,
+     "uncoupled_n_mm": 1.2,
+     "coupling_max_mm": 1.8996,
+     "gap_median_mm": 0.6332
+    },
+    "krt": {
+     "routed_diff_pairs": [
+      "/USB_D"
+     ],
+     "total_vias": 6,
+     "total_time": 0.82,
+     "min_clearance_used": 0.125
+    },
+    "constraint": {
+     "max_skew_mm": 2,
+     "max_uncoupled_mm": 12.0
+    }
+   }
+  ],
+  "skipped": [
+   {
+    "kind": "power",
+    "count": 9,
+    "why": "not in --only/plan"
+   },
+   {
+    "kind": "diff",
+    "count": 7,
+    "pairs": [
+     [
+      "/S1_P",
+      "/S1_N"
+     ],
+     [
+      "/S2_P",
+      "/S2_N"
+     ],
+     [
+      "/COIL_P",
+      "/COIL_CT"
+     ],
+     [
+      "/COIL_CT",
+      "/COIL_N"
+     ],
+     [
+      "/Q1G",
+      "/Q1S"
+     ],
+     [
+      "/Q2G",
+      "/Q2S"
+     ],
+     [
+      "/io/VBAT_P",
+      "/io/VBAT_N"
+     ]
+    ],
+    "why": "sense / low-frequency pair: routed for symmetry, not coupled to an impedance"
+   }
+  ],
+  "drc_delta": {
+   "before": {
+    "silk_overlap": 5,
+    "silk_over_copper": 2,
+    "unconnected_items": 343
+   },
+   "after": {
+    "silk_overlap": 5,
+    "silk_over_copper": 2,
+    "unconnected_items": 341
+   },
+   "new": {},
+   "new_warnings": {}
+  },
+  "diffpair_check": "violations",
+  "diffpair_facts": [
+   {
+    "pair": [
+     "/USB_DP",
+     "/USB_DN"
+    ],
+    "kind": "diff",
+    "length_p_mm": 77.4387,
+    "length_n_mm": 77.7437,
+    "skew_mm": 0.305,
+    "skew_ps": 2.0115,
+    "branch_free": true,
+    "uncoupled_p_mm": 5.1225,
+    "uncoupled_n_mm": 1.2,
+    "coupling_max_mm": 1.8996,
+    "vias_p": 4,
+    "vias_n": 2,
+    "nominal_gap_mm": 0.6332,
+    "gap_min_mm": 0.0235,
+    "gap_median_mm": 0.6332,
+    "gap_p90_mm": 1.2581,
+    "coupled_gap_max_mm": 1.8886,
+    "impedance": {
+     "signal_layer": "F.Cu",
+     "width_mm": 0.3888,
+     "gap_mm": 0.2444,
+     "zdiff_ohm": 90.0006,
+     "model": "coated microstrip",
+     "stackup_assumed": false,
+     "layers": {
+      "F.Cu": {
+       "width_mm": 0.3888,
+       "gap_mm": 0.2444,
+       "coupled_mm": 69.5993,
+       "zdiff_ohm": 90.0006,
+       "model": "coated microstrip"
+      }
+     }
+    },
+    "phase": {
+     "peak_mm": -5.2142,
+     "end_skew_mm": -0.305,
+     "limit_mm": 2.0,
+     "window_mm": 5.0,
+     "samples": 601,
+     "excursions": []
+    }
+   }
+  ],
+  "floors": {
+   "clearance": 0.125,
+   "track_width": 0.1016,
+   "via_diameter": 0.45,
+   "via_drill": 0.2,
+   "edge_clearance": 0.3,
+   "hole_to_hole": 0.5
+  },
+  "net_clearances": {
+   "+12V": 0.125,
+   "+12V_A": 0.125,
+   "+3V3": 0.125,
+   "+3V3_A": 0.125,
+   "+5V_A": 0.125,
+   "/USB_DN": 0.125,
+   "/USB_DP": 0.125,
+   "/power/BST_SW": 0.125,
+   "/power/LDO5_IN": 0.125,
+   "HEAT_P": 0.125,
+   "VBUS": 0.125
+  },
+  "board_updated": true,
+  "work_dir": "~/.cache/h2-tmp/aa741-rc/wd9"
+ },
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T08:12:37+00:00",
+ "input": "~/projects/fusion/demos/hts-coil/pcb/coil-driver/kicad/coil-driver.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:afeb7e28720593420448af98485736a766cb38cc06c5c09e87cedf79caa3b5be"
+}

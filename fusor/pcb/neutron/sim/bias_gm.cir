@@ -1,0 +1,96 @@
+* neutron: GM tube bias at 450 V (GM SET trimmer = 295 k).
+* covers: U9, Q2, ISENSE2, C49, R54
+* Boost 2 is the same UC3843 peak-current stage as boost 1, FET body
+* diode included (see
+* bias_2kV.cir for the model), OVP 2 x 4.7M / 75k = 316 V, into a voltage
+* doubler (1 nF 1 kV pump and reservoir, US1M) so GMRAW = 2 x VB2.
+* Regulation: 5 x 75M 1206 (one 375M here) to TAP2, 1.8M + trimmer to GND,
+* MCP6001 (U10, beside U9) with the 4.7M / 10n PI.  Output: 1M 3 kV, 2.2 nF 2 kV, then
+* 4 x 1.2M to the tube anode (10 pF tube, 100 GOhm leakage) and the 10 pF
+* 3 kV pick-off into GMP (100k/100k from 5 V, 470 pF).
+.options rshunt=1e14 reltol=1e-4 vntol=1e-6 abstol=1e-12 method=gear
+.param RVSET=295000
+V12 n12 0 DC 12
+VVREF nvref 0 DC 5
+V5 n5 0 DC 5
+VCLK nclk 0 PULSE(0 1 0 10n 10n 0.4u 19.23u)
+BVTH nvth 0 V=min(max((V(ncomp)-1.4)/3,0),1)
+BQ 0 nq I=2m*0.5*(1+tanh(40*(V(nclk)-0.5)))*(1-V(nq)) - 20m*0.5*(1+tanh(400*(V(nis)-V(nvth)+5m)))*V(nq)
+CQ nq 0 1p
+RQ nq 0 1e9
+BGATE ngate 0 V=12*0.5*(1+tanh(40*(V(nq)-0.5)))*(1-0.5*(1+tanh(40*(V(nclk)-0.5))))
+BEA 0 ncomp I=min(0.8m,max(-10m,0.1*(2.5-V(nfb))))
+RCO ncomp 0 10Meg
+DCLH ncomp nclh DSIG
+VCLH nclh 0 DC 6
+CCOMP ncomp nfb 10n
+L1 n12 nsw 1m
+SQ nsw ncs ngate 0 SWQ
+.model SWQ SW(Ron=4 Roff=1e9 Vt=6 Vh=1)
+CDS nsw 0 40p
+DBODY ncs nsw DBODY
+.model DBODY D(IS=1e-9 N=1.5 RS=0.05 TT=100n CJO=1p)
+RSENSE ncs 0 10
+RIS ncs nis 1k
+CIS nis 0 470p
+DB nsw nvb DUS1M
+CVB nvb 0 10n
+ROV nvb nfb 9.4Meg
+ROVLO nfb 0 75k
+* --- doubler
+CP nsw nga1 1n
+D1 nvb nga1 DUS1M
+D2 nga1 ngmraw DUS1M
+CS ngmraw nvb 1n
+* --- regulation
+RDIV ngmraw ntap 375Meg
+RB ntap nrb 1.8Meg
+RV nrb 0 {RVSET}
+RREF1 nvref nref 10k
+RREF2 nref 0 10k
+CREF nref 0 100n
+XEA nref ntap nea n5 0 MCP
+RPI nea npi 4.7Meg
+CPI npi ntap 10n
+DOR ncomp nea DSIG
+* --- output filter, anode resistor, tube, pick-off
+RF ngmraw ngmf 1Meg
+CF ngmf 0 2.2n
+RA ngmf ngman 4.8Meg
+CTUBE ngman 0 10p
+RTUBE ngman 0 100G
+CPK ngman ngmp 10p
+RGP1 n5 ngmp 100k
+RGP2 ngmp 0 100k
+CGM ngmp 0 470p
+DG1 0 ngmp DSCH
+DG2 ngmp n5 DSCH
+.model DSCH D(IS=2u N=1.05 CJO=10p RS=2)
+.model DUS1M D(IS=1e-10 N=1.7 RS=0.3 CJO=10p TT=50n BV=1100)
+.model DSIG D(IS=2.5n N=1.75 RS=1 CJO=2p)
+.subckt MCP inp inn out vcc vee
+G1 0 nint inp inn 1m
+R1 nint nmid 100Meg
+C1 nint nmid 159p
+DHI nint nhi DSIG
+VHI nhi nmid DC 2.6
+DLO nlo nint DSIG
+VLO nmid nlo DC 2.6
+BMID nmid 0 V=(V(vcc)+V(vee))/2
+BO nout 0 V=min(max(V(nint),V(vee)+0.02),V(vcc)-0.02)
+RO nout out 50
+.ends
+.ic V(nvb)=225.3 V(nsw)=12 V(nga1)=225.3 V(ngmraw)=450.0 V(ngmf)=450.0 V(ngman)=450.0 V(ngmp)=2.5 V(nfb)=1.784 V(ncomp)=2.74 V(nea)=2.2 V(ntap)=2.5 V(npi)=2.2 V(nref)=2.5 V(nvref)=5 V(n5)=5 V(n12)=12
+.tran 0.2u 60m 0 0.5u uic
+.measure tran gm_mean AVG v(ngmraw) FROM=50m TO=60m
+.measure tran gm_mean_early AVG v(ngmraw) FROM=40m TO=50m
+.measure tran gm_drift PARAM='gm_mean-gm_mean_early'
+.measure tran gm_pp PP v(ngmraw) FROM=56m TO=60m
+.measure tran gmf_pp PP v(ngmf) FROM=56m TO=60m
+.measure tran anode_mean AVG v(ngman) FROM=50m TO=60m
+.measure tran gmp_pp PP v(ngmp) FROM=56m TO=60m
+.measure tran vb_mean AVG v(nvb) FROM=50m TO=60m
+.measure tran vb_max MAX v(nvb) FROM=1m TO=60m
+.measure tran comp_mean AVG v(ncomp) FROM=50m TO=60m
+.measure tran tap_mean AVG v(ntap) FROM=50m TO=60m
+.end

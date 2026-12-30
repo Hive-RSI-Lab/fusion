@@ -1,0 +1,41 @@
+{
+ "script": "check_bom_sync",
+ "status": "pass",
+ "board": "neutron.kicad_pcb",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "legs": {
+  "schematic": true,
+  "parts": true,
+  "fab": true,
+  "packages": 38
+ },
+ "skipped": [
+  "packages: no package on record for C100042, C107088, C137772, C1636, C169373, C17903, C1941, C2073729, C2095568, C22107, C22967, C23140, C23242, C23265, C23345, C2765412, C2779503, C2930153, C2933710, C4172, C5673, C76989, C784255, C91367, C91701, C9807; --live asks JLC"
+ ],
+ "fab_dir": "fab",
+ "fab_files": {
+  "BOM": [
+   "BOM.csv"
+  ],
+  "CPL": [
+   "CPL.csv"
+  ],
+  "BOM-full": [
+   "BOM-full.csv"
+  ]
+ },
+ "parts": "parts/parts.json",
+ "not_judged": [
+  "packages: no package on record for C100042, C107088, C137772, C1636, C169373, C17903, C1941, C2073729, C2095568, C22107, C22967, C23140, C23242, C23265, C23345, C2765412, C2779503, C2930153, C2933710, C4172, C5673, C76989, C784255, C91367, C91701, C9807; --live asks JLC"
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T08:15:54+00:00",
+ "input": "kicad/neutron.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:806b0026aaf8a07d13ddab685dda8143adea681dad3fde8fbc72916b0a02e61b"
+}

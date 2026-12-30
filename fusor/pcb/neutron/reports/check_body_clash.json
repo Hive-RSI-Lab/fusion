@@ -1,0 +1,55 @@
+{
+ "script": "check_body_clash",
+ "status": "violations",
+ "board": "neutron.kicad_pcb",
+ "counts": {
+  "total": 1,
+  "by_severity": {
+   "warning": 1
+  },
+  "by_source": {
+   "check_body_clash": 1
+  }
+ },
+ "violations": [
+  {
+   "check": "check_body_clash",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "J2",
+    "J3",
+    "J4",
+    "J5"
+   ],
+   "msg": "J2 J3 J4 J5: no readable 3D model, so these connectors' bodies were checked against nothing, and a connector is where a body clash costs most. Fix: add the models",
+   "source": "check_body_clash",
+   "items": [
+    {
+     "msg": "J2 J3 J4 J5: no readable 3D model, so these connectors' bodies were checked against nothing, and a connector is where a body clash costs most. Fix: add the models",
+     "pos": null
+    }
+   ],
+   "kind": "body_unjudged"
+  }
+ ],
+ "bodies": 173,
+ "pairs_compared": 0,
+ "open_shells": [],
+ "allowed_overlaps": {},
+ "tallest_mm": 11.5,
+ "not_judged": [
+  "C31",
+  "J2",
+  "J3",
+  "J4",
+  "J5"
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-16T08:15:56+00:00",
+ "input": "kicad/neutron.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:806b0026aaf8a07d13ddab685dda8143adea681dad3fde8fbc72916b0a02e61b"
+}

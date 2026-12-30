@@ -1,0 +1,37 @@
+* u101_step: LDL1117S33R +3V3 rail under the ESP32 WiFi burst (350 mA step).
+* source netlist: kicad/coil-driver.net (U101 out = +3V3, loads incl. U201 ESP32)
+* rename map (sim_run --fragment): +3V3 -> P3V3, VBUS -> VBUS, GND -> 0
+* covers: U101 C105 C201 U201
+* design intent: the +3V3 rail must stay above 3.0 V (ESP32-S3 VDD33 operating
+*   minimum, datasheet) when WiFi TX adds a 350 mA step, starting from the
+*   worst-case low regulation point (-3 % accuracy, ST datasheet, plus 20 mV
+*   load regulation) and the low-capacitance corner (C105 1.6 uF, C201 14 uF,
+*   see u101_stab). ESP32 brownout detector default (about 2.43 V in ESP-IDF)
+*   is from memory and UNVERIFIED; the 3.0 V bound is stricter.
+* model provenance: generic agent-authored, same gm stage as u101_stab (gmA 40 S,
+*   2 MHz internal pole, both ASSUMED, UNVERIFIED). Step 50 mA to 400 mA with a
+*   1 us edge (ESP32 TX edge time ASSUMED), 200 us wide, then back.
+*   Capacitors ESR 5 mOhm, ESL 1 nH. Bench has no current limit and no dropout
+*   model; VBUS at its 4.5 V minimum leaves 1.2 V headroom over the 3.3 V output
+*   (datasheet dropout 1.0-1.3 V at 1.2 A, far above this load).
+.options rshunt=1e9
+.param cc105=1.6u cc201=14u gma=40 vset=3.201
+Vref nref 0 DC {vset}
+Eea e1 0 nref fb 1
+Rp e1 e2 79.6
+Cp e2 0 1n
+Gpass 0 P3V3 e2 0 {gma}
+Vfb P3V3 fb DC 0
+Iload P3V3 0 PWL(0 0.05 20u 0.05 21u 0.4 220u 0.4 221u 0.05 300u 0.05)
+C105 P3V3 c105a {cc105}
+R105e c105a c105b 5m
+L105e c105b 0 1n
+C201 P3V3 c201a {cc201}
+R201e c201a c201b 5m
+L201e c201b 0 1n
+.tran 0.1u 300u
+.meas tran vmin MIN v(p3v3) FROM=20u TO=300u
+.meas tran vpre FIND v(p3v3) AT=19u
+.meas tran vburst FIND v(p3v3) AT=200u
+.meas tran droop param='vpre-vmin'
+.end
