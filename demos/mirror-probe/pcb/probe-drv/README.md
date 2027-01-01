@@ -45,6 +45,13 @@ Stage sign-offs made under "build everything, don't ask", one per line (from `lo
 
 PLACEHOLDER_DECIDED
 
+## One long ground path, left as it is
+
+pcb-flow's `check_decoupling` warns that C15 (1 µF 250 V, +24V input of the buck U3) has 5.5 mm of copper between its
+/VNEG_RAW pad and the next via. The limit is 5.0 mm. At 0.7 nH per mm that is 3.9 nH. C14 (1 µF) and C16 (100 nF) are
+on the same pin with shorter paths, and they carry the fast part of the current. It stays (2027-01-01).
+
+
 ## Open items
 
 PLACEHOLDER_OPEN
