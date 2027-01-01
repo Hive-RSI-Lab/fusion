@@ -189,7 +189,7 @@ Revision 2 (after the independent review), 2026-12-16:
   - check_esd, 9: J5/J6 lines leave the board with no TVS. J5 and J6 go only to the controller board inside the same box; open whether to add clamps or list them as internal.
   - check_creepage, 4: +48V to BK_UV at 0.38-0.40 mm and BK_HB to +12V at 0.49 mm, against IPC-2221 0.60 mm for 60-72 V. Under the U11 pins (0.65 mm pitch, so this cannot be met at the pads) and on the routes next to them. Open: conformal coat this area, or reroute the tracks.
 - Decided (by the F3 owner, on the open items above):
-  - Necks: keep the two-layer stitched pours. At bring-up (HV-DESIGN §11 step 3, 20 mA) read the PRI_B and BR_RTN neck temperatures with a thermocouple or IR thermometer; above 40 °C over ambient, solder a 2.5 mm² bare copper wire along each neck on B.Cu, pad to pad over the stitching vias.
+  - Necks: keep the two-layer stitched pours. In the first 20 mA run on the fusor, read the PRI_B and BR_RTN neck temperatures with thermocouples fitted beforehand, from outside the cage; above 40 °C over ambient, solder a 2.5 mm² bare copper wire along each neck on B.Cu, pad to pad over the stitching vias.
   - Creepage under U11: conformal-coat the U11 area (IPC-2221 B4, coated, allows 0.13 mm at up to 100 V). The pin pitch makes 0.6 mm impossible at the pads anyway.
   - J5/J6: internal links to the controller in the same earthed box, no clamps on this board. The controller clamps its end of the link (U21 ESDA6V1-5SC6 on the J_HV signal lines, D32 SMAJ15A on +12V_F, D33/D34 PESD15VL1BA on EN_LED_A/K, R86 1k ahead of its FAULT input).
   - U1 pin 2 decoupling: C8 (2.2 µF) sits 3.4 mm away and C75 within 11.2 mm; accepted for the 12 V aux buck. If it rings at bring-up, tack a 100 nF 0603 across pins 1-2.

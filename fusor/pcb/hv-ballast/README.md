@@ -7,7 +7,7 @@ feedthrough. HV-DESIGN.md §5 sets it at 210 × 470 Ω MOF 3 W in series
 
 | Case | Per board | Per part |
 |---|---|---|
-| Arc (0.53 A) | 26.1 kV | 248.6 V, 5.8 mJ |
+| Arc (0.53 A) | 26.1 kV | 248.6 V, 12.7 mJ |
 | Running (20 mA) | 0.99 kV | 9.4 V, 0.19 W |
 
 ## Board (one design, build 2)
@@ -89,7 +89,7 @@ The spec's ≥ 52 mm surface path from IN to OUT is met: it is 230 mm per board,
 
 ## Unverified
 
-- The MOF3WS pulse rating for 5.8 mJ / 248.6 V per part in a µs-scale arc. The datasheet's pulse curve was not checked, and verify could not extract ratings.
+- The MOF3WS pulse rating for 12.7 mJ / 248.6 V per part in a µs-scale arc. The datasheet's pulse curve was not checked, and verify could not extract ratings.
 - The HV link lead's type, rating and path in the real tank.
 - The standoff material and length (nylon or PEEK, 25-30 mm).
 - Lead forming: whether the parts should sit 1-2 mm off the board for oil flow and cooling. The layout assumes they lie flat.

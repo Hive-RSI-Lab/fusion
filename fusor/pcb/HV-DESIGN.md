@@ -98,7 +98,7 @@ Decided: **Mean Well SE-1000-48** (48 V, 20.8 A, 1 kW, enclosed, 115/230 VAC). I
   - It is the bound for a double fault (HV_MON low and I_MON reading high at the same time): 6 × 230 × 35.2 V = 48.6 kV ideal with no load (47.9 kV on the sim's light-load slope), under the 50 kV feedthrough rating.
   - At 20 mA the ceiling allows about 41.1 kV, so -40 kV is reachable across 10-20 mA.
   - A bus that runs away to the 43 V maximum duty trips the bus OVP at any I_MON below the 28 mA hard over-current trip.
-  - At bring-up step 3, measure the no-load kV per bus volt on the dummy load (the resonant tank can add gain above the 230 turns ratio). If it comes out above 1.38 kV/V, scale R_BUSOVP's threshold and R_CEIL down by the same factor.
+  - At bring-up step 3, measure the no-load kV per bus volt on the dummy load (the resonant tank can add gain above the 230 turns ratio). If it comes out above 1.38 kV/V, scale the R_BUSOVP threshold and the R_CEIL ceiling voltage down by the same factor (a smaller R_BUSOVP, a **larger** R_CEIL resistor). With f = 1.38 ÷ the measured value, in kΩ: R_BUSOVP = 169 × f − 11 (round down) and R_CEIL = 1 ÷ (0.2899 × f − 0.1466) (round up). Do not scale the resistors by f.
 - Hard over-current: I_MON > 2.8 V (28 mA). This is the backstop if the I_LIMIT loop is stuck.
 - Auxiliary UVLO.
 - The latch is held clear while HV_ENABLE is low (HV_ENABLE drives its active-low CLR), so FAULT reads inactive before the firmware enables again after an arc, as `INTERFACES.md` requires. It cannot clear while HV_ENABLE stays high.
@@ -187,7 +187,7 @@ Decided: 210 × 470 Ω 3 W metal-oxide film (MOF3WS-470Ω, LCSC C121824) in seri
 **Bleeders**
 - 1 GΩ across each of the six CW caps: the `cw-bleeder` board, 10 × 100 MΩ CRHV2512 in series, 2.0 kV per part at the worst case.
 - τ = 2.7 nF × 1 GΩ = 2.7 s, so a cap left on its own falls below 1 % of its voltage in 12.4 s.
-- The divider (3 GΩ) also bleeds the output column. That column is 0.9 nF with 3 GΩ of bleeders across it, so with the divider in parallel τ = 1.35 s. With every bleeder open the divider alone gives 2.7 s, so a measured time constant of 2.0 s or less at HV_MON shows the bleeders are working (`fusor/BUILD.md` s.2).
+- The divider (3 GΩ) also bleeds the output column. That column is 0.9 nF with 3 GΩ of bleeders across it, so with the divider in parallel τ = 1.35 s. With every bleeder open the divider alone gives 2.7 s, and a good set takes HV_MON from 20 to 1 kV in about 4 s. One open bleeder makes that about 9 s, though the first part of the fall still looks fast, so the pass mark is 5 s or less (`fusor/BUILD.md` s.2).
 
 **Dump**
 Decided: a spring-closed earthing contact in oil on the cathode node (the ballast output, where the HV cable ends in oil and the divider top connects).
