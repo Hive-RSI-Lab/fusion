@@ -427,6 +427,18 @@ All 6 testbenches pass with 0 bound violations (`reports/sim.json`, sim_run with
 - Decided: H1 is the PE bond; H4 (field corner) takes a nylon standoff.
 - Decided: U1 moved up so its antenna overhangs the top edge, the ESP32-S3-WROOM-1's preferred placement.
 
+## Two long ground paths, left as they are
+
+pcb-flow's `check_decoupling` warns when a capacitor's ground pad has more than 5 mm of copper to run before the next
+ground via. Two capacitors do that, and both stay (2027-01-01, sums at 0.7 nH per mm):
+
+- C3 (10 µF 50 V, +24V input of the buck U2): 5.3 mm, 3.7 nH. C4 (10 µF) and C5 (100 nF) are on the same pin with
+  shorter ground paths, and they carry the fast part of the current.
+- C47 (100 nF, +3V3 of the buffer U18): 9.5 mm, 6.7 nH, more than the capacitor's own impedance above 6 MHz. A via
+  beside the pad would break this board's own rule of 2.0 mm between the current loop and other copper
+  (`ad6f1B_loop_2mm`): only 0.60 mm would be left. U18 buffers one detector pulse line.
+
+
 ## Where this differs from `pcb/README.md`
 
 - High side: opto + BSS84 P-FET, not the opto's transistor in series.

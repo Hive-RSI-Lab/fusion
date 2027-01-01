@@ -41,6 +41,13 @@ Stage sign-offs made under "build everything, don't ask", one per line.
 
 PLACEHOLDER_DECIDED
 
+## One long ground path, left as it is
+
+pcb-flow's `check_decoupling` warns that C20 (100 nF, +3V3 at U7 pin 5) has 5.1 mm of copper between its ground pad
+and the next ground via. The limit is 5.0 mm. At 0.7 nH per mm that is 3.6 nH, more than the capacitor's own impedance
+only above 8 MHz. It stays for this revision (2027-01-01). At the next change, put a GND via at (227.991, 175.404).
+
+
 ## Open items
 
 PLACEHOLDER_OPEN
